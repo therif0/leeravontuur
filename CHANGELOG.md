@@ -2,6 +2,10 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.35.1 — Frans: aout en diner zijn ook juist
+- Typ je *diner*, *aout* of *s'il te plait* zonder dakje, dan is dat nu overal in Frans juist. Zo staat het ook in de officiële
+  woordenlijst van het basisonderwijs. Bij Werkwoorden was dat al zo, bij Woordenschat nog niet.
+
 ## 1.35.0 — De leerstof om zelf te proberen
 In *Leerstof* kan je nu meer dan lezen. We beginnen met één onderwerp: *Hoofdrekenen* › *Slim × en : (splitsen)*.
 - **Kijk:** een voorbeeld komt regel per regel, met ernaast wat er gebeurt. Jij kiest wanneer de volgende regel komt.

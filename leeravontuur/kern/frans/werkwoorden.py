@@ -197,12 +197,8 @@ def zin_van(v):
 
 # ---- nakijken ----------------------------------------------------------------------------------------------------------
 def _gelijk(a, b):
-    """Gelijk (een accent telt niet in de ASCII-modus). De spelling van 1990 (de scholen in Wallonië en Brussel) mag
-    ook: diner = dîner (geen ^ op i en u)."""
-    if A.gelijk(a, b, accenten_tellen()):
-        return True
-    rec = str.maketrans("îû", "iu")
-    return A.gelijk(a.translate(rec), b.translate(rec), accenten_tellen())
+    """Is het getypte (a) het juiste antwoord (b)? Een accent telt niet in de ASCII-modus."""
+    return A.gelijk(a, b, accenten_tellen())
 
 
 def nakijken(zin, getypt):

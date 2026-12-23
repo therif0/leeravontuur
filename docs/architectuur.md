@@ -435,7 +435,7 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   met het akkoord bij être); de module is een stappenmachine zoals `werkwoorden.py` (wie → [avoir/être] → eerste woord
   → tweede woord → vorm). Een fout in het eerste woord gaat via `werkwoorden.diagnose_vorm` (dezelfde meldingen als
   F3), het tweede woord eerst via het accent. `zin.boven` = regels boven de zin (Omzetten: *Zet om: …*). Bij *je* in
-  de passé composé neemt het gat je mee (`je_mee`, zoals F3: *j'ai joué*), anders verklapt *j'* avoir. `_gelijk` neemt ook de spelling van 1990 aan (*diner*, *î → i*, *û → u*).
+  de passé composé neemt het gat je mee (`je_mee`, zoals F3: *j'ai joué*), anders verklapt *j'* avoir. Overal in Frans is de spelling van 1990 ook juist (*diner*, *aout*, *s'il te plait*; `accenten.gelijk`).
 - **Voornaamwoorden** (0.70, `kern/frans/voornaamwoorden.py`): zes onderwerpen op het kaartjesraamwerk
   (`FransKaartjes`), elk met een eigen lijst in `inhoud/frans/` (onderwerp, beklemtoond, bezittelijk, aanwijzend,
   vragend, lijdend), gemaakt met een script uit de woordenlijst: het lidwoord tussen haakjes komt uit de lijst. Altijd

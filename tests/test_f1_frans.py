@@ -227,6 +227,14 @@ class TestNakijken(unittest.TestCase):
         self.assertEqual(d[0], "fr_verwisseld")
         self.assertIn("le chat", d[1])
 
+    def test_spelling_1990(self):
+        """Bijlage 1 schrijft aout, diner, s'il te plait: elk woord met î of û is ook zonder dakje juist."""
+        met = [w for w in W.lijst()["woorden"] if set(w["fr"]) & set("îû")]
+        self.assertGreater(len(met), 3)
+        for w in met:
+            for getypt in (w["fr"], w["fr"].replace("î", "i").replace("û", "u")):
+                self.assertEqual(self.check(vraag(w["id"], "schrijf_typ"), getypt), (True, None), getypt)
+
     def test_de_vorm_uit_de_zin_is_ook_juist(self):
         """mange = eet, oreilles = oren (en les oreilles), verte = groen: zo staat het in de zin."""
         self.assertTrue(self.check(vraag("manger", "lees_typ"), "eet")[0])
@@ -285,6 +293,16 @@ class TestNakijken(unittest.TestCase):
         with mock.patch.object(SP, "ZONDER_TEKENS", True):
             self.assertTrue(self.check(vraag("ecole", "schrijf_typ"), "l'ecole")[0])
             self.assertEqual(self.check(vraag("ecole", "schrijf_typ"), "ecole")[1][0], "fr_lidwoord_vergeten")
+
+
+class TestSpelling1990(unittest.TestCase):
+    """De officiële woordenlijst (Bijlage 1) schrijft aout, diner, s'il te plait: overal in Frans juist (1.35.1)."""
+
+    def test_gelijk(self):
+        for getypt, juist in (("aout", "août"), ("le diner", "le dîner"), ("s'il te plait", "s'il te plaît"), ("L'ile", "l'île")):
+            self.assertTrue(A.gelijk(getypt, juist), getypt)
+        for getypt, juist in (("août", "août"), ("ecole", "école"), ("vîlle", "ville"), ("sur", "sûr"), ("fete", "fête"), ("fenetre", "fenêtre")):
+            self.assertEqual(A.gelijk(getypt, juist), getypt == juist, getypt)
 
 
 class TestHulp(unittest.TestCase):
