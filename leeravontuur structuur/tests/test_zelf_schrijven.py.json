@@ -3,8 +3,8 @@
  "path": "tests/test_zelf_schrijven.py",
  "kind": "test",
  "layer": "tests",
- "lines": 168,
- "source_sha256": "770cddd87ff2c859d0ad4f5042fc2fcfda62c64a796fe6749e451b5d58913fb3",
+ "lines": 210,
+ "source_sha256": "59c06a75bd222271bff47a8c543af35e93b8949e751857838d6f6e0843a87d1c",
  "purpose": "Tests of writing one's own text (1.23).",
  "details": "Assignments, sheet, saving, handing in, and reading by parent or teacher.",
  "module_docstring": "Zelf schrijven (Taal › Begrijpend lezen, 1.23): opdrachten, het blad, bewaren, inleveren en lezen door ouder/leraar.",
@@ -69,10 +69,62 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.terminal.app",
+   "names": ["App"],
+   "alias": null,
+   "line": 148,
+   "resolves_to": ["leeravontuur/terminal/app.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.nepscherm",
+   "names": ["NepScherm"],
+   "alias": null,
+   "line": 149,
+   "resolves_to": ["leeravontuur/terminal/nepscherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen.ouder",
+   "names": ["Ouderdeel"],
+   "alias": null,
+   "line": 150,
+   "resolves_to": ["leeravontuur/terminal/schermen/ouder.py"],
+   "internal": true
+  },
+  {
+   "module": "types",
+   "names": ["SimpleNamespace"],
+   "alias": null,
+   "line": 180,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern.instellingen",
+   "names": ["Instellingen"],
+   "alias": null,
+   "line": 181,
+   "resolves_to": ["leeravontuur/kern/instellingen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum", "navigatie"],
+   "alias": null,
+   "line": 182,
+   "resolves_to": [
+    "leeravontuur/terminal/__init__.py",
+    "leeravontuur/terminal/curriculum/__init__.py",
+    "leeravontuur/terminal/navigatie.py"
+   ],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.terminal.schermen.schrijven",
    "names": ["LEESBREED", "tekst_regels"],
    "alias": null,
-   "line": 148,
+   "line": 190,
    "resolves_to": ["leeravontuur/terminal/schermen/schrijven.py"],
    "internal": true
   }
@@ -377,7 +429,7 @@
   {
    "name": "TestScherm",
    "qualname": "TestScherm",
-   "lines": [83, 164],
+   "lines": [83, 206],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -497,6 +549,10 @@
       {
        "caller": "tests/test_zelf_schrijven.py::TestScherm.test_ouder_leest_en_schrijft_iets_bij",
        "lines": [143]
+      },
+      {
+       "caller": "tests/test_zelf_schrijven.py::TestScherm.test_ouder_zet_het_uit_en_weer_aan",
+       "lines": [167]
       },
       {
        "caller": "tests/test_zelf_schrijven.py::TestScherm.test_schrijven_stoppen_en_verder",
@@ -710,10 +766,171 @@
      "called_by": []
     },
     {
+     "name": "ouder",
+     "qualname": "TestScherm.ouder",
+     "kind": "method",
+     "lines": [147, 153],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "vararg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays the parent's Teksten screen with the given keys.",
+     "calls": [
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [152]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [151]},
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.__init__", "lines": [152]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "Ouderdeel(App(scherm, self.o, None, kleuren=False)).teksten",
+       "lines": [152],
+       "candidates": [
+        "leeravontuur/terminal/kladblad.py::Kladblad.teksten",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.teksten"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_zelf_schrijven.py::TestScherm.test_ouder_zet_het_uit_en_weer_aan",
+       "lines": [163, 168]
+      },
+      {"caller": "tests/test_zelf_schrijven.py::TestScherm.test_uit_voor_alle_kinderen", "lines": [173, 176]}
+     ]
+    },
+    {
+     "name": "menu_van_het_kind",
+     "qualname": "TestScherm.menu_van_het_kind",
+     "kind": "method",
+     "lines": [155, 158],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het menu Begrijpend lezen, en de leerstof van Taal, zoals het kind ze ziet.",
+     "explanation": "The reading menu as the child sees it.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [158],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": ["test_schermen.naar"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_zelf_schrijven.py::TestScherm.test_ouder_zet_het_uit_en_weer_aan",
+       "lines": [162, 164, 169]
+      }
+     ]
+    },
+    {
+     "name": "test_ouder_zet_het_uit_en_weer_aan",
+     "qualname": "TestScherm.test_ouder_zet_het_uit_en_weer_aan",
+     "kind": "method",
+     "lines": [160, 169],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: the switch hides the topic and brings it back; the text stays stored.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Tekst", "lines": [161]},
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::lever_in", "lines": [161]},
+      {"target": "tests/test_zelf_schrijven.py::TestScherm.laad", "lines": [167]},
+      {"target": "tests/test_zelf_schrijven.py::TestScherm.menu_van_het_kind", "lines": [162, 164, 169]},
+      {"target": "tests/test_zelf_schrijven.py::TestScherm.ouder", "lines": [163, 168]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_uit_voor_alle_kinderen",
+     "qualname": "TestScherm.test_uit_voor_alle_kinderen",
+     "kind": "method",
+     "lines": [171, 177],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: the switch for all children.",
+     "calls": [
+      {"target": "tests/test_zelf_schrijven.py::TestScherm.ouder", "lines": [173, 176]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.instellingen_van",
+       "lines": [175, 177],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.nieuw_kind",
+       "lines": [172],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_uit_is_ook_uit_de_leerstof",
+     "qualname": "TestScherm.test_uit_is_ook_uit_de_leerstof",
+     "kind": "method",
+     "lines": [179, 187],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: a hidden topic also leaves Leerstof; a broken setting is repaired.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [184, 187]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [183]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [183]},
+      {"target": "leeravontuur/terminal/navigatie.py::brieven_van", "lines": [184]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "Instellingen(verborgen='kapot').gecontroleerd",
+       "lines": [187],
+       "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
+       "candidates_count": 1
+      },
+      {"expr": "titels", "lines": [185, 186], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertNotIn", "types.SimpleNamespace"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_de_lezer_toont_elk_woord_zonder_inspringen",
      "qualname": "TestScherm.test_de_lezer_toont_elk_woord_zonder_inspringen",
      "kind": "method",
-     "lines": [147, 153],
+     "lines": [189, 195],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -722,7 +939,7 @@
      "docstring": "",
      "explanation": "Test: de lezer toont elk woord zonder inspringen.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/schrijven.py::tekst_regels", "lines": [150]}
+      {"target": "leeravontuur/terminal/schermen/schrijven.py::tekst_regels", "lines": [192]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertTrue", "all", "len"],
@@ -733,7 +950,7 @@
      "name": "test_wissen_van_een_kind_wist_de_teksten",
      "qualname": "TestScherm.test_wissen_van_een_kind_wist_de_teksten",
      "kind": "method",
-     "lines": [155, 158],
+     "lines": [197, 200],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -742,19 +959,19 @@
      "docstring": "",
      "explanation": "Test: wissen van een kind wist de teksten.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Tekst", "lines": [156]},
-      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::lever_in", "lines": [156]}
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Tekst", "lines": [198]},
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::lever_in", "lines": [198]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.algemeen_met",
-       "lines": [158],
+       "lines": [200],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen_met"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.verwijder_kind",
-       "lines": [157],
+       "lines": [199],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.verwijder_kind"],
        "candidates_count": 1
       }
@@ -767,7 +984,7 @@
      "name": "test_kapotte_gegevens_geven_een_leeg_blad",
      "qualname": "TestScherm.test_kapotte_gegevens_geven_een_leeg_blad",
      "kind": "method",
-     "lines": [160, 164],
+     "lines": [202, 206],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -776,12 +993,12 @@
      "docstring": "",
      "explanation": "Test: kapotte gegevens geven een leeg blad.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::laad", "lines": [163, 164]}
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::laad", "lines": [205, 206]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.zet_algemeen",
-       "lines": [162],
+       "lines": [204],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
        "candidates_count": 1
       }

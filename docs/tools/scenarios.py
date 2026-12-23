@@ -1108,6 +1108,7 @@ def _(d):
     d.wacht("Van welk kind")
     d.toets("1")
     d.wacht("Welke tekst")
+    d.foto("ouder-teksten", "De teksten van een kind, en Zelf schrijven aan of uit")
     d.toets("1")
     d.wacht("ZELF NAGEKEKEN")
     d.foto("ouder-tekst", "Een tekst van het kind lezen")

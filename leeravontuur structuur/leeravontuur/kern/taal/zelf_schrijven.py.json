@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/taal/zelf_schrijven.py",
  "kind": "python",
  "layer": "kern",
- "lines": 203,
- "source_sha256": "ce7c0234bc1e8ba32cff176539da71b7358013ecb27d5b4feaa5d81e00e38f9a",
+ "lines": 204,
+ "source_sha256": "02ca44de7386b109f532b17ac8827f5f8eb955d79752b1a1fa23871dcccfca0f",
  "purpose": "Writing one's own text: the assignments, storing, handing in, reading by a parent or teacher, and the sheet itself.",
  "details": "A text cannot be checked by a program, so this is not an Onderwerp. One text per child and assignment, stored in the general table under schrijven:<child>:<assignment>. Points come only once, after a person has read the text.",
  "module_docstring": "Zelf schrijven (Taal › Begrijpend lezen, 1.23): een eigen tekst bij een opdracht. Het programma kan zo'n tekst niet nakijken; ouder/leraar leest ze en schrijft er iets bij.",
@@ -68,50 +68,57 @@
  ],
  "constants": [
   {
-   "name": "PAD",
+   "name": "MENU_ID",
    "line": 19,
+   "value_type": "Constant",
+   "value_preview": "'taal.lezen.schrijven'",
+   "explanation": "The menu id of Zelf schrijven, used to hide it for a child."
+  },
+  {
+   "name": "PAD",
+   "line": 20,
    "value_type": "BinOp",
    "value_preview": "Path(__file__).resolve().parent.parent.parent / 'inhoud' / 'taal' / '…",
    "explanation": "The assignments file."
   },
   {
    "name": "BEZIG",
-   "line": 20,
+   "line": 21,
    "value_type": "Tuple",
    "value_preview": "('bezig', 'ingeleverd', 'gelezen')",
    "explanation": "State: still writing."
   },
   {
    "name": "INGELEVERD",
-   "line": 20,
+   "line": 21,
    "value_type": "Tuple",
    "value_preview": "('bezig', 'ingeleverd', 'gelezen')",
    "explanation": "State: handed in."
   },
   {
    "name": "GELEZEN",
-   "line": 20,
+   "line": 21,
    "value_type": "Tuple",
    "value_preview": "('bezig', 'ingeleverd', 'gelezen')",
    "explanation": "State: read."
   },
   {
    "name": "LANGST",
-   "line": 21,
+   "line": 22,
    "value_type": "Constant",
    "value_preview": "6000",
    "explanation": "Longest text in characters."
   },
   {
    "name": "VASTE_VINKJES",
-   "line": 22,
+   "line": 23,
    "value_type": "Tuple",
    "value_preview": "('Elke zin begint met een hoofdletter en eindigt met een leesteken.',…",
    "explanation": "The two ticks that every text gets."
   },
   {
    "name": "STAPPEN",
-   "line": 24,
+   "line": 25,
    "value_type": "List",
    "value_preview": "[('SCHRIJVEN IN 4 STAPPEN', 'accent'), (' 1. Denk: voor wie schrijf j…",
    "explanation": "The lesson page: how to write a good text."
@@ -122,32 +129,33 @@
   {
    "name": "Tekst",
    "qualname": "Tekst",
-   "lines": [61, 70],
+   "lines": [62, 71],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "De tekst van een kind bij één opdracht.",
    "explanation": "One text of a child, with its state, ticks and remark.",
    "attributes": [
-    {"name": "opdracht", "line": 63, "scope": "class", "value_preview": null},
-    {"name": "tekst", "line": 64, "scope": "class", "value_preview": "''"},
-    {"name": "stand", "line": 65, "scope": "class", "value_preview": "BEZIG"},
-    {"name": "gevinkt", "line": 66, "scope": "class", "value_preview": "field(default_factory=list)"},
-    {"name": "nota", "line": 67, "scope": "class", "value_preview": "field(default_factory=list)"},
-    {"name": "gezien", "line": 68, "scope": "class", "value_preview": "True"},
-    {"name": "beloond", "line": 69, "scope": "class", "value_preview": "False"},
-    {"name": "gewijzigd", "line": 70, "scope": "class", "value_preview": "''"}
+    {"name": "opdracht", "line": 64, "scope": "class", "value_preview": null},
+    {"name": "tekst", "line": 65, "scope": "class", "value_preview": "''"},
+    {"name": "stand", "line": 66, "scope": "class", "value_preview": "BEZIG"},
+    {"name": "gevinkt", "line": 67, "scope": "class", "value_preview": "field(default_factory=list)"},
+    {"name": "nota", "line": 68, "scope": "class", "value_preview": "field(default_factory=list)"},
+    {"name": "gezien", "line": 69, "scope": "class", "value_preview": "True"},
+    {"name": "beloond", "line": 70, "scope": "class", "value_preview": "False"},
+    {"name": "gewijzigd", "line": 71, "scope": "class", "value_preview": "''"}
    ],
    "instantiated_by": [
     {"caller": "docs/tools/schermafdrukken.py::maak_voorbeeld", "lines": [193]},
-    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::laad", "lines": [81, 83]},
+    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::laad", "lines": [82, 84]},
     {"caller": "tests/test_zelf_schrijven.py::TestScherm.test_alleen_kijken_verandert_niets", "lines": [131]},
     {
      "caller": "tests/test_zelf_schrijven.py::TestScherm.test_ouder_leest_en_schrijft_iets_bij",
      "lines": [139]
     },
+    {"caller": "tests/test_zelf_schrijven.py::TestScherm.test_ouder_zet_het_uit_en_weer_aan", "lines": [161]},
     {
      "caller": "tests/test_zelf_schrijven.py::TestScherm.test_wissen_van_een_kind_wist_de_teksten",
-     "lines": [156]
+     "lines": [198]
     }
    ],
    "methods": []
@@ -155,14 +163,14 @@
   {
    "name": "Schrijfveld",
    "qualname": "Schrijfveld",
-   "lines": [135, 203],
+   "lines": [136, 204],
    "bases": [],
    "decorators": [],
    "docstring": "Een blad om op te schrijven: de tekst, de plaats van de cursor, en de regels op een bepaalde breedte.",
    "explanation": "The sheet: text, cursor and lines, without curses.",
    "attributes": [
-    {"name": "_kolom", "line": 140, "scope": "instance", "value_preview": null},
-    {"name": "tekst", "line": 165, "scope": "instance", "value_preview": null}
+    {"name": "_kolom", "line": 141, "scope": "instance", "value_preview": null},
+    {"name": "tekst", "line": 166, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/terminal/schermen/schrijven.py::Schrijven.schrijf", "lines": [65]},
@@ -186,7 +194,7 @@
      "name": "__init__",
      "qualname": "Schrijfveld.__init__",
      "kind": "method",
-     "lines": [138, 140],
+     "lines": [139, 141],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "tekst", "kind": "positional", "default": "''", "annotation": null},
@@ -222,7 +230,7 @@
      "name": "regels",
      "qualname": "Schrijfveld.regels",
      "kind": "method",
-     "lines": [142, 155],
+     "lines": [143, 156],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "breed", "kind": "positional", "default": null, "annotation": null}
@@ -236,16 +244,16 @@
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.klik", "lines": [189]},
-      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.verticaal", "lines": [197]},
-      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.waar", "lines": [159]}
+      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.klik", "lines": [190]},
+      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.verticaal", "lines": [198]},
+      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.waar", "lines": [160]}
      ]
     },
     {
      "name": "waar",
      "qualname": "Schrijfveld.waar",
      "kind": "method",
-     "lines": [157, 161],
+     "lines": [158, 162],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "breed", "kind": "positional", "default": null, "annotation": null}
@@ -255,21 +263,21 @@
      "docstring": "(rij, kolom) van de cursor.",
      "explanation": "Row and column of the cursor.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.regels", "lines": [159]}
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.regels", "lines": [160]}
      ],
      "unresolved_calls": [],
      "external_calls": ["enumerate", "max"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.naar_rand", "lines": [186]},
-      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.verticaal", "lines": [195]}
+      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.naar_rand", "lines": [187]},
+      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.verticaal", "lines": [196]}
      ]
     },
     {
      "name": "typ",
      "qualname": "Schrijfveld.typ",
      "kind": "method",
-     "lines": [163, 166],
+     "lines": [164, 167],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "teken", "kind": "positional", "default": null, "annotation": null}
@@ -279,7 +287,7 @@
      "docstring": "",
      "explanation": "Adds text at the cursor, up to the longest length.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld._naar", "lines": [166]}
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld._naar", "lines": [167]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
@@ -290,7 +298,7 @@
      "name": "wis",
      "qualname": "Schrijfveld.wis",
      "kind": "method",
-     "lines": [168, 172],
+     "lines": [169, 173],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -299,7 +307,7 @@
      "docstring": "Backspace: het teken vóór de cursor.",
      "explanation": "Removes the character before the cursor.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld._naar", "lines": [172]}
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld._naar", "lines": [173]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -310,7 +318,7 @@
      "name": "wis_na",
      "qualname": "Schrijfveld.wis_na",
      "kind": "method",
-     "lines": [174, 176],
+     "lines": [175, 177],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -328,7 +336,7 @@
      "name": "_naar",
      "qualname": "Schrijfveld._naar",
      "kind": "method",
-     "lines": [178, 179],
+     "lines": [179, 180],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "plek", "kind": "positional", "default": null, "annotation": null}
@@ -342,18 +350,18 @@
      "external_calls": ["len", "max", "min"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.klik", "lines": [192]},
-      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.opzij", "lines": [182]},
-      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.typ", "lines": [166]},
-      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.verticaal", "lines": [202]},
-      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.wis", "lines": [172]}
+      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.klik", "lines": [193]},
+      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.opzij", "lines": [183]},
+      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.typ", "lines": [167]},
+      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.verticaal", "lines": [203]},
+      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.wis", "lines": [173]}
      ]
     },
     {
      "name": "opzij",
      "qualname": "Schrijfveld.opzij",
      "kind": "method",
-     "lines": [181, 182],
+     "lines": [182, 183],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "stap", "kind": "positional", "default": null, "annotation": null}
@@ -363,7 +371,7 @@
      "docstring": "",
      "explanation": "Moves the cursor left or right.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld._naar", "lines": [182]}
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld._naar", "lines": [183]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -374,7 +382,7 @@
      "name": "naar_rand",
      "qualname": "Schrijfveld.naar_rand",
      "kind": "method",
-     "lines": [184, 186],
+     "lines": [185, 187],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "breed", "kind": "positional", "default": null, "annotation": null},
@@ -385,8 +393,8 @@
      "docstring": "Home en End: het begin of het einde van deze regel.",
      "explanation": "To the begin or end of the row.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.klik", "lines": [186]},
-      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.waar", "lines": [186]}
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.klik", "lines": [187]},
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.waar", "lines": [187]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -397,7 +405,7 @@
      "name": "klik",
      "qualname": "Schrijfveld.klik",
      "kind": "method",
-     "lines": [188, 192],
+     "lines": [189, 193],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "rij", "kind": "positional", "default": null, "annotation": null},
@@ -409,21 +417,21 @@
      "docstring": "",
      "explanation": "A click on a row.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld._naar", "lines": [192]},
-      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.regels", "lines": [189]}
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld._naar", "lines": [193]},
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.regels", "lines": [190]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len", "max", "min"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.naar_rand", "lines": [186]}
+      {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.naar_rand", "lines": [187]}
      ]
     },
     {
      "name": "verticaal",
      "qualname": "Schrijfveld.verticaal",
      "kind": "method",
-     "lines": [194, 203],
+     "lines": [195, 204],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "stap", "kind": "positional", "default": null, "annotation": null},
@@ -434,9 +442,9 @@
      "docstring": "",
      "explanation": "Up or down, remembering the column.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld._naar", "lines": [202]},
-      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.regels", "lines": [197]},
-      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.waar", "lines": [195]}
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld._naar", "lines": [203]},
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.regels", "lines": [198]},
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.waar", "lines": [196]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len", "max", "min"],
@@ -451,7 +459,7 @@
    "name": "opdrachten",
    "qualname": "opdrachten",
    "kind": "function",
-   "lines": [40, 41],
+   "lines": [41, 42],
    "params": [],
    "returns": null,
    "decorators": ["lru_cache(maxsize=1)"],
@@ -463,8 +471,8 @@
    "dynamic": [],
    "called_by": [
     {"caller": "docs/tools/schermafdrukken.py::maak_voorbeeld", "lines": [193]},
-    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::ingeleverd", "lines": [109]},
-    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::voor", "lines": [46]},
+    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::ingeleverd", "lines": [110]},
+    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::voor", "lines": [47]},
     {"caller": "tests/test_zelf_schrijven.py::TestOpdrachten.test_elke_opdracht_is_volledig", "lines": [19]}
    ]
   },
@@ -472,7 +480,7 @@
    "name": "voor",
    "qualname": "voor",
    "kind": "function",
-   "lines": [44, 49],
+   "lines": [45, 50],
    "params": [
     {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -481,7 +489,7 @@
    "docstring": "De opdrachten van dit leerjaar; jonger dan het 4de krijgt die van het 4de, ouder dan het 6de die van het 6de.",
    "explanation": "The assignments of a school year; year 3 gets those of year 4, secondary school those of year 6.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::opdrachten", "lines": [46]}
+    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::opdrachten", "lines": [47]}
    ],
    "unresolved_calls": [],
    "external_calls": ["sorted"],
@@ -499,7 +507,7 @@
    "name": "vinkjes",
    "qualname": "vinkjes",
    "kind": "function",
-   "lines": [52, 53],
+   "lines": [53, 54],
    "params": [
     {"name": "opdracht", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -513,7 +521,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "docs/tools/schermafdrukken.py::maak_voorbeeld", "lines": [193]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.lees_tekst", "lines": [604]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.lees_tekst", "lines": [627]},
     {"caller": "leeravontuur/terminal/schermen/schrijven.py::Schrijven.inleveren", "lines": [155]}
    ]
   },
@@ -521,7 +529,7 @@
    "name": "woorden",
    "qualname": "woorden",
    "kind": "function",
-   "lines": [56, 57],
+   "lines": [57, 58],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -534,8 +542,8 @@
    "external_calls": ["any", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::stand_tekst", "lines": [127]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.teksten", "lines": [593]},
+    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::stand_tekst", "lines": [128]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.teksten_van", "lines": [596]},
     {"caller": "leeravontuur/terminal/schermen/schrijven.py::Schrijven.inleveren", "lines": [151]},
     {"caller": "leeravontuur/terminal/schermen/schrijven.py::Schrijven.vraag_toets", "lines": [103]}
    ]
@@ -544,7 +552,7 @@
    "name": "_sleutel",
    "qualname": "_sleutel",
    "kind": "function",
-   "lines": [73, 74],
+   "lines": [74, 75],
    "params": [
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
     {"name": "opdracht_id", "kind": "positional", "default": null, "annotation": null}
@@ -558,15 +566,15 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::bewaar", "lines": [88]},
-    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::laad", "lines": [80]}
+    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::bewaar", "lines": [89]},
+    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::laad", "lines": [81]}
    ]
   },
   {
    "name": "laad",
    "qualname": "laad",
    "kind": "function",
-   "lines": [77, 83],
+   "lines": [78, 84],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -577,13 +585,13 @@
    "docstring": "De bewaarde tekst, of een nieuwe. Onleesbaar of van later: wat bekend is, blijft.",
    "explanation": "The stored text, or an empty one; unreadable data gives an empty sheet.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Tekst", "lines": [81, 83]},
-    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::_sleutel", "lines": [80]}
+    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Tekst", "lines": [82, 84]},
+    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::_sleutel", "lines": [81]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.algemeen",
-     "lines": [80],
+     "lines": [81],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
      "candidates_count": 1
     }
@@ -591,12 +599,12 @@
    "external_calls": ["json.loads"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::ingeleverd", "lines": [113]},
+    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::ingeleverd", "lines": [114]},
     {"caller": "leeravontuur/terminal/schermen/schrijven.py::Schrijven.kies", "lines": [36]},
     {"caller": "tests/test_zelf_schrijven.py::TestScherm.laad", "lines": [94]},
     {
      "caller": "tests/test_zelf_schrijven.py::TestScherm.test_kapotte_gegevens_geven_een_leeg_blad",
-     "lines": [163, 164]
+     "lines": [205, 206]
     }
    ]
   },
@@ -604,7 +612,7 @@
    "name": "bewaar",
    "qualname": "bewaar",
    "kind": "function",
-   "lines": [86, 88],
+   "lines": [87, 89],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -615,13 +623,13 @@
    "docstring": "",
    "explanation": "Stores the text.",
    "calls": [
-    {"target": "leeravontuur/kern/klok.py::iso", "lines": [87]},
-    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::_sleutel", "lines": [88]}
+    {"target": "leeravontuur/kern/klok.py::iso", "lines": [88]},
+    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::_sleutel", "lines": [89]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.zet_algemeen",
-     "lines": [88],
+     "lines": [89],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
      "candidates_count": 1
     }
@@ -629,8 +637,8 @@
    "external_calls": ["dataclasses.asdict", "json.dumps"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::lees_na", "lines": [101]},
-    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::lever_in", "lines": [93]},
+    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::lees_na", "lines": [102]},
+    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::lever_in", "lines": [94]},
     {"caller": "leeravontuur/terminal/schermen/schrijven.py::Schrijven.bewaar", "lines": [82]},
     {"caller": "leeravontuur/terminal/schermen/schrijven.py::Schrijven.open", "lines": [55]}
    ]
@@ -639,7 +647,7 @@
    "name": "lever_in",
    "qualname": "lever_in",
    "kind": "function",
-   "lines": [91, 93],
+   "lines": [92, 94],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -651,7 +659,7 @@
    "docstring": "",
    "explanation": "Hands in the text with the ticks.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::bewaar", "lines": [93]}
+    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::bewaar", "lines": [94]}
    ],
    "unresolved_calls": [],
    "external_calls": ["list"],
@@ -663,9 +671,10 @@
      "caller": "tests/test_zelf_schrijven.py::TestScherm.test_ouder_leest_en_schrijft_iets_bij",
      "lines": [139]
     },
+    {"caller": "tests/test_zelf_schrijven.py::TestScherm.test_ouder_zet_het_uit_en_weer_aan", "lines": [161]},
     {
      "caller": "tests/test_zelf_schrijven.py::TestScherm.test_wissen_van_een_kind_wist_de_teksten",
-     "lines": [156]
+     "lines": [198]
     }
    ]
   },
@@ -673,7 +682,7 @@
    "name": "lees_na",
    "qualname": "lees_na",
    "kind": "function",
-   "lines": [96, 104],
+   "lines": [97, 105],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -685,18 +694,18 @@
    "docstring": "Ouder/leraar las de tekst: de nota erbij en, alleen de eerste keer, de punten. Geeft de punten.",
    "explanation": "The parent or teacher has read it: stores the remark and gives the points once; returns the points.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::bewaar", "lines": [101]}
+    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::bewaar", "lines": [102]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.punten_bij",
-     "lines": [103],
+     "lines": [104],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_bij"],
      "candidates_count": 1
     },
     {
      "expr": "opslag.samen",
-     "lines": [100],
+     "lines": [101],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.samen"],
      "candidates_count": 1
     }
@@ -704,7 +713,7 @@
    "external_calls": ["list"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.lees_tekst", "lines": [615]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.lees_tekst", "lines": [638]},
     {"caller": "tests/test_zelf_schrijven.py::TestScherm.test_alleen_kijken_verandert_niets", "lines": [131]},
     {
      "caller": "tests/test_zelf_schrijven.py::TestScherm.test_inleveren_lezen_en_verbeteren",
@@ -716,7 +725,7 @@
    "name": "ingeleverd",
    "qualname": "ingeleverd",
    "kind": "function",
-   "lines": [107, 117],
+   "lines": [108, 118],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
@@ -726,13 +735,13 @@
    "docstring": "[(opdracht, Tekst)] die ouder/leraar kan lezen: eerst wat nog niet gelezen is, dan het nieuwste.",
    "explanation": "The texts handed in or read, the unread ones first.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::laad", "lines": [113]},
-    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::opdrachten", "lines": [109]}
+    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::laad", "lines": [114]},
+    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::opdrachten", "lines": [110]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.algemeen_met",
-     "lines": [111],
+     "lines": [112],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen_met"],
      "candidates_count": 1
     }
@@ -740,15 +749,15 @@
    "external_calls": ["sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::nieuw", "lines": [122]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.teksten", "lines": [587]}
+    {"caller": "leeravontuur/kern/taal/zelf_schrijven.py::nieuw", "lines": [123]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.teksten_van", "lines": [593]}
    ]
   },
   {
    "name": "nieuw",
    "qualname": "nieuw",
    "kind": "function",
-   "lines": [120, 122],
+   "lines": [121, 123],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_ids", "kind": "positional", "default": null, "annotation": null}
@@ -758,7 +767,7 @@
    "docstring": "Hoeveel ingeleverde teksten wachten op ouder/leraar.",
    "explanation": "Number of texts waiting for a reader.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::ingeleverd", "lines": [122]}
+    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::ingeleverd", "lines": [123]}
    ],
    "unresolved_calls": [],
    "external_calls": ["sum"],
@@ -772,7 +781,7 @@
    "name": "stand_tekst",
    "qualname": "stand_tekst",
    "kind": "function",
-   "lines": [125, 132],
+   "lines": [126, 133],
    "params": [
     {"name": "opdracht", "kind": "positional", "default": null, "annotation": null},
     {"name": "t", "kind": "positional", "default": null, "annotation": null}
@@ -782,7 +791,7 @@
    "docstring": "Naast de titel in het menu van het kind.",
    "explanation": "The state in words for the menu.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::woorden", "lines": [127]}
+    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::woorden", "lines": [128]}
    ],
    "unresolved_calls": [],
    "external_calls": [],

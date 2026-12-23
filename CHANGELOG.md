@@ -2,6 +2,10 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.23.1 — Zelf schrijven aan of uit
+- **Ouder/leraar kan Zelf schrijven uitzetten**, per kind of voor alle kinderen samen (*Teksten*). Het kind ziet het dan niet meer in het menu en
+  in de Leerstof. Wat het al schreef, blijft bewaard.
+
 ## 1.23.0 — Zelf schrijven
 - **Nieuw bij Taal › Begrijpend lezen: Zelf schrijven.** Een verhaal, een brief, een mening, spelregels, een gedicht … 24 opdrachten, 8 per
   leerjaar. Het kind schrijft op een rustig blad, kijkt zelf na met vinkjes en levert in. De tekst wordt vanzelf bewaard.

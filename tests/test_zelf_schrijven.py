@@ -144,6 +144,48 @@ class TestScherm(Basis):
         self.assertEqual((t.stand, t.nota, t.gezien), (ZS.GELEZEN, ["Knap"], False))
         self.assertTrue(self.ergens(scherm, "Er was eens."))
 
+    def ouder(self, *toetsen):
+        from leeravontuur.terminal.app import App
+        from leeravontuur.terminal.nepscherm import NepScherm
+        from leeravontuur.terminal.schermen.ouder import Ouderdeel
+        scherm = NepScherm([*toetsen, ESC, ESC])
+        Ouderdeel(App(scherm, self.o, None, kleuren=False)).teksten()
+        return scherm
+
+    def menu_van_het_kind(self):
+        """Het menu Begrijpend lezen, en de leerstof van Taal, zoals het kind ze ziet."""
+        start = naar_onderwerp("taal.lezen.teksten", "Enter", niveau=None)[:-1]
+        return self.speel([*start, ESC, ESC, ESC], opslag=self.o)[0]
+
+    def test_ouder_zet_het_uit_en_weer_aan(self):
+        ZS.lever_in(self.o, self.kind, ZS.Tekst(self.eerste["id"], "Er was eens."), [])
+        self.assertTrue(self.ergens(self.menu_van_het_kind(), "Zelf schrijven"))
+        self.assertTrue(self.ergens(self.ouder("1", "2"), "uit: je kind ziet het niet"))
+        weg = self.menu_van_het_kind()
+        self.assertTrue(self.ergens(weg, "Tekst ordenen en verbeteren"))
+        self.assertFalse(self.ergens(weg, "Zelf schrijven"))
+        self.assertEqual(self.laad().tekst, "Er was eens.", "de tekst zelf blijft bewaard")
+        self.ouder("1", "2")
+        self.assertTrue(self.ergens(self.menu_van_het_kind(), "Zelf schrijven"))
+
+    def test_uit_voor_alle_kinderen(self):
+        tweede = self.o.nieuw_kind("Tweede", "4").id
+        self.ouder("3", "2", OK)
+        for k in (self.kind, tweede):
+            self.assertEqual(self.o.instellingen_van(k).verborgen, [ZS.MENU_ID])
+        self.ouder("3", "1", OK)
+        self.assertEqual(self.o.instellingen_van(tweede).verborgen, [])
+
+    def test_uit_is_ook_uit_de_leerstof(self):
+        from types import SimpleNamespace
+        from leeravontuur.kern.instellingen import Instellingen
+        from leeravontuur.terminal import curriculum as CU, navigatie
+        d = CU.domein_van(CU.zoek(ZS.MENU_ID))
+        titels = lambda uit: [b.titel for b in navigatie.brieven_van(SimpleNamespace(basis=Instellingen(verborgen=uit)), d)]
+        self.assertIn("Zelf schrijven", titels([]))
+        self.assertNotIn("Zelf schrijven", titels([ZS.MENU_ID]))
+        self.assertEqual(Instellingen(verborgen="kapot").gecontroleerd().verborgen, [])
+
     def test_de_lezer_toont_elk_woord_zonder_inspringen(self):
         from leeravontuur.terminal.schermen.schrijven import LEESBREED, tekst_regels
         tekst = "Een lange zin over de zee. " * 30 + "\n\nSlot."

@@ -407,6 +407,8 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   kijken), maar een eigen modus (`schrijf`) in het leerplan, zonder opslag-id. De tekst staat in `algemeen` (`schrijven:<kind>:<opdracht>`).
   `Schrijfveld` is het blad (tekst, cursor, regels) zonder curses. Bewaard wordt er in de `finally` van `Schrijven.schrijf` en bij elke stilte
   van 5 seconden. Ouder/leraar leest bij *Teksten* (`ouder.py`); pas dan boekt `lees_na` de punten.
+  Uitzetten (1.23.1): `Instellingen.verborgen` is een lijst van menu-ids die `navigatie.zichtbaar` weglaat (menu en Leerstof). Ze werkt voor elk
+  onderwerp, maar enkel Zelf schrijven heeft een knop.
 - **Gemengd en Door elkaar** (0.76): `Gemengd.vak(vak_id)` mengt alle domeinen van een vak; `Gemengd.domein(id, menu)` onthoudt met `menu` het item waarmee je begon, zodat Verder naar
   "Door elkaar › Alle woorden" terugkeert en niet naar een Gemengd dat niet in het menu staat.
 - **`_Meetvlak.maat`** (`terminal/invoer.py`) meet met de echte schermgrootte, zodat een model zijn hoogte juist

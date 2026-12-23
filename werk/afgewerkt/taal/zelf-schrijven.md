@@ -25,5 +25,6 @@ programma geeft een opdracht, een rustig blad en een lijst om zelf na te kijken;
 | Spelling aanduiden? | nee | zonder woordenboek zou het programma fouten zien die er geen zijn |
 | Bewaren | in `algemeen` van de opslag, één tekst per opdracht | geen migratie |
 | Mee in Gemengd, het dagdoel, het rapport? | nee | er is geen antwoord dat juist of fout is; de teksten zelf staan bij *Teksten* |
+| Uitzetten | per kind of voor alle kinderen, bij *Teksten* (de ontwikkelaar, 23/12; 1.23.1) | niet elke ouder of leraar wil teksten lezen |
 
 **Later, als het nodig blijkt:** de schrijftijd mee in het dagdoel, eigen opdrachten van de leraar, een tekst exporteren.

@@ -76,12 +76,17 @@ def vak(app, vak_, kr):
     _menu(app, kr + [vak_.label], "Welk onderwerp?", vak_.domeinen, lambda d, kr_: domein(app, d, kr_), grijs)
 
 
+def zichtbaar(app, domein_):
+    """De onderwerpen van een domein zonder wat ouder/leraar voor dit kind uitzette (Instellingen.verborgen)."""
+    return [o for o in domein_.onderwerpen if o.id not in app.basis.verborgen]
+
+
 def domein(app, domein_, kr):
     """Vak › Domein: de onderwerpen, met per onderwerp de toetsen in de voetregel."""
     sel = 0
     while True:
         try:
-            onderwerpen = domein_.onderwerpen
+            onderwerpen = zichtbaar(app, domein_)
             k = app.s.menu(kr, f"{domein_.label}: wat wil je oefenen?",
                            opties_met_uitleg(app, onderwerpen), start=sel,
                            toetsen=[toetsen_voor(app, o) for o in onderwerpen])
@@ -97,16 +102,16 @@ def domein(app, domein_, kr):
 def spiekbrieven(app, kr):
     """Hoofdmenu › Spiekbrieven › (Vak ›) Domein › de spiekbrief (#20). "Welk vak?" valt weg zolang er één vak is;
     een domein met één spiekbrief opent die meteen, met meer kies je er nog een (elke titel één keer)."""
-    vakken = [v for v in CU.VAKKEN if any(brieven_van(d) for d in v.domeinen)]  # alleen vakken met spiekbrieven
+    vakken = [v for v in CU.VAKKEN if any(brieven_van(app, d) for d in v.domeinen)]  # alleen vakken met spiekbrieven
     if len(vakken) == 1:
         _spiek_domeinen(app, vakken[0], kr)
     else:
         _menu(app, kr, "Welk vak?", vakken, lambda v, kr_: _spiek_domeinen(app, v, kr_))
 
 
-def brieven_van(domein_):
+def brieven_van(app, domein_):
     """De spiekbrieven van een domein, elke titel één keer, in de volgorde van de onderwerpen."""
-    return list({o.spiek.titel: o.spiek for o in domein_.onderwerpen if o.spiek}.values())
+    return list({o.spiek.titel: o.spiek for o in zichtbaar(app, domein_) if o.spiek}.values())
 
 
 def _toon_brief(app, domein_, brief, kr):
@@ -125,14 +130,14 @@ class _SpiekKeuze:
 def _spiek_domeinen(app, vak_, kr):
     keuzes = []
     for d in vak_.domeinen:
-        brieven = brieven_van(d)
+        brieven = brieven_van(app, d)
         if brieven:
             uitleg = d.uitleg if len(brieven) == 1 else \
                 "leerstof: " + ", ".join(b.titel for b in brieven)
             keuzes.append(_SpiekKeuze(d.label, uitleg, d))
 
     def open_domein(keuze, kr_):
-        brieven = brieven_van(keuze.domein)
+        brieven = brieven_van(app, keuze.domein)
         if len(brieven) == 1:
             _toon_brief(app, keuze.domein, brieven[0], kr_)
         else:
@@ -144,7 +149,7 @@ def _spiek_domeinen(app, vak_, kr):
 
 
 def _spiek_lijst(app, domein_, kr):
-    brieven = brieven_van(domein_)
+    brieven = brieven_van(app, domein_)
     sel = 0
     while True:
         try:

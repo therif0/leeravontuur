@@ -178,6 +178,11 @@ nog niet las, staat bovenaan. Onder de tekst staat wat het kind zelf aanvinkte.
 `G` = gelezen: schrijf er iets bij (hoogstens 4 regels, leeg mag ook) en bewaar met `F2`. Begin met iets wat goed is, en geef dan hoogstens één tip.
 Het kind ziet je opmerking bij zijn tekst en krijgt 50 punten, één keer per opdracht. Het kan de tekst daarna verbeteren en opnieuw inleveren.
 
+**Zelf schrijven uitzetten:** kies het kind en dan onderaan **Zelf schrijven** (aan of uit), of kies **Voor alle kinderen**. Staat het uit, dan ziet het
+kind het niet in het menu en niet in de Leerstof. De teksten blijven bewaard.
+
+![De teksten van een kind](beelden/ouder-teksten.svg)
+
 ## Licentie
 
 Het deel ouder/leraar heeft ook een keuze **Licentie** als het programma met licenties werkt. In deze versie staan de
