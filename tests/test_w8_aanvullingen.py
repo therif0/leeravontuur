@@ -1,5 +1,6 @@
 """W8 (0.53): getallenrelaties (relatie, spin) bij Plaatswaarde, een getal in woorden typen op Moeilijk, de
 Foutenjager bij × en :, grootteorde en aantal schatten (een stippenveld dat verdwijnt) bij Schatten."""
+import curses
 import random
 import unittest
 from datetime import timedelta
@@ -98,6 +99,16 @@ class TestSpin(unittest.TestCase):
             uit = obj.toets(TAB if i < len(antwoorden) - 1 else ENTER_TOETS)
         self.assertIsNotNone(uit)
         self.assertTrue(PW.nakijken(v, uit[1]))
+        # ↓ en ↑: rij per rij langs elk vakje, en na het laatste weer naar het eerste (1.34.1)
+        obj, _ = self.scherm(v)
+        n = len(antwoorden)
+        self.assertGreater(n, 2)
+        for toets, verwacht in ((curses.KEY_DOWN, [*range(1, n), 0]), (curses.KEY_UP, [*reversed(range(n))])):
+            langs = []
+            for _ in range(n):
+                obj.toets(toets)
+                langs.append(obj.cursor)
+            self.assertEqual(langs, verwacht)
         # klikken: elk vakje aanklikken (de zone van de cel), dan typen
         obj, _ = self.scherm(v)
         for i in reversed(range(len(antwoorden))):

@@ -19,7 +19,7 @@ VUL_ALLES = "Vul eerst alle lege vakjes in."
 
 class InvultabelInvoer(_Object):
     """B4: de lege vakjes van een tabel invullen. Typ een getal; ←→, Tab of een klik = een ander vakje, ↑↓ = het lege
-    vakje in de andere rij; Enter = nakijken (pas als alles ingevuld is)."""
+    vakje in de rij erboven of eronder; Enter = nakijken (pas als alles ingevuld is)."""
 
     def __init__(self, v, o):
         super().__init__(v, o)
@@ -113,7 +113,7 @@ class InvultabelInvoer(_Object):
         elif k == curses.KEY_LEFT:
             self.cursor = (self.cursor - 1) % n
         elif k in (curses.KEY_UP, curses.KEY_DOWN):
-            self.andere_rij()
+            self.andere_rij(1 if k == curses.KEY_DOWN else -1)
         elif k in BACKSPACE:
             self.bufs[self.cursor] = self.bufs[self.cursor][:-1]
         elif k in ENTER:
@@ -125,12 +125,14 @@ class InvultabelInvoer(_Object):
                 self.melding = ""
         return None
 
-    def andere_rij(self):
-        """Naar het lege vakje in de andere rij dat het dichtst bij deze kolom staat (als er een is)."""
+    def andere_rij(self, stap):
+        """Naar de volgende rij met een leeg vakje, naar onder (1) of naar boven (-1), en na de laatste weer naar de
+        eerste. Daar het lege vakje dat het dichtst bij deze kolom staat."""
         r, k = self.lege[self.cursor]
-        anders = [(abs(kk - k), i) for i, (rr, kk) in enumerate(self.lege) if rr != r]
+        n = len(self.m.rijen)
+        anders = [((rr - r) * stap % n, abs(kk - k), i) for i, (rr, kk) in enumerate(self.lege) if rr != r]
         if anders:
-            self.cursor = min(anders)[1]
+            self.cursor = min(anders)[2]
 
     def klaar(self):
         leeg = [i for i, b in enumerate(self.bufs) if not b.strip()]
