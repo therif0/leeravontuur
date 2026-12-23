@@ -12,6 +12,7 @@ from . import rooster as R
 from . import schatten as SC
 from . import spellingstappen as ST
 from . import speurneus as SP
+from . import spin as SN
 from . import tabel as T
 from . import vraagstuk as VI
 from . import werkwoord as WW
@@ -25,8 +26,8 @@ VAK_STANDAARD = 12
 VAK_ZIN = 44   # een Franse zin typen (Naar het Frans, F7): het vak groeit mee met de verwachte zin
 
 # invoersoorten met een eigen invoer-object
-INVOER = {**R.INVOER, **B.INVOER, **K.INVOER, **IT.INVOER, **RV.INVOER, **VI.INVOER, **SP.INVOER, **SC.INVOER,
-          **T.INVOER, **LT.INVOER, "zinsdelen": ZD.ZinsdelenInvoer,
+INVOER = {**R.INVOER, **B.INVOER, **K.INVOER, **IT.INVOER, **SN.INVOER, **RV.INVOER, **VI.INVOER, **SP.INVOER,
+          **SC.INVOER, **T.INVOER, **LT.INVOER, "zinsdelen": ZD.ZinsdelenInvoer,
           "woordsoorten": WS.WoordsoortenInvoer, "werkwoord": WW.WerkwoordInvoer,
           "spellingstappen": ST.SpellingInvoer}
 # de vaste werkwijze: geen tweede kans waar raden te makkelijk is, of waar het object zelf stap voor stap nakijkt

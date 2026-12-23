@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.37.0 — De spin is een echte spin
+- *Vul de spin aan* (Getallenkennis en Plaatswaarde) was een tabel met 4 rijen. Nu staat het getal in het midden, in het lijf van een spinnetje,
+  en elke poot is een zin met een vakje erin: *[400000] minder dan 1 000 000*.
+- De spin kijkt naar het vakje waar je typt en knippert af en toe met de ogen. Niet in een toets, en niet als *Animaties* uit staat.
+- Met de pijltjes ga je naar het vakje in die richting, met `Tab` ga je ze alle 4 af.
+
 ## 1.36.0 — Frans: alle woorden van de officiële lijst
 - *Woordenschat* heeft er 240 woorden bij, samen 620. Alle woorden die op het einde van het 6de gekend moeten zijn en nog ontbraken, kan je nu
   oefenen: *le numéro de téléphone, s'habiller, à côté de, jusqu'à, il faut* … Elk woord staat in een zin.

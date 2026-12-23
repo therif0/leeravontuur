@@ -56,6 +56,11 @@ onthouden (25 000 + 75 000 = 100 000).
 
 ![Getallenkennis](../beelden/getallen-getallenkennis.svg)
 
+Bij de spin staat het getal in het midden. Elke poot is een zin met een vakje: vul het getal in dat de zin laat kloppen. De spin
+kijkt naar het vakje waar je typt. Met de pijltjes of een klik ga je naar een ander vakje, met `Tab` ga je ze alle 4 af.
+
+![De spin](../beelden/getallen-spin.svg)
+
 **Per leerjaar**
 
 <!-- auto:leerlijn wiskunde.getallen.getallenkennis -->

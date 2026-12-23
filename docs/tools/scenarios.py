@@ -335,6 +335,15 @@ def _(d):
     d.foto("getallen-getallenkennis", "Getallenkennis: een getallenrelatie")
 
 
+@scenario("getallen-spin")
+def _(d):
+    oefen(d, 1, 2)
+    d.wacht("Vrij oefenen")
+    d.zoek("Vul de spin aan", OPNIEUW)
+    d.toets("Right")
+    d.foto("getallen-spin", "De spin: elke poot zegt het getal op een andere manier")
+
+
 @scenario("getallen-afronden")
 def _(d):
     oefen(d, 1, 4)
