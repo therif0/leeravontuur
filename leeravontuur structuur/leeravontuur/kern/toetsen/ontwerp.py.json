@@ -1,0 +1,950 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/toetsen/ontwerp.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 277,
+ "source_sha256": "0fd27929a6a05a27343e716f0f3fd25399e97878279af72dd78ec4ff91eec98d",
+ "purpose": "A test the teacher is still making.",
+ "details": "Stored after every step in algemeen as toetsontwerp:<id>. Publishing turns it into a Publicatie, which never changes.",
+ "module_docstring": "Een toets die de leraar aan het maken is (werk/toetsen.md, \"De leraar maakt een toets\").",
+ "imports": [
+  {"module": "json", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {"module": "re", "names": [], "alias": null, "line": 10, "resolves_to": [], "internal": false},
+  {
+   "module": "dataclasses",
+   "names": ["dataclass", "replace"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "datetime",
+   "names": ["datetime"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["klok", "reeks"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py", "leeravontuur/kern/reeks.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.bewaarvorm",
+   "names": ["Onleesbaar", "pak", "pak_uit"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/kern/bewaarvorm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.herhaling",
+   "names": ["BEHEERST"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/kern/herhaling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["controles"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/controles.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["matrijs"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/matrijs.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["publicatie"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/publicatie.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["raming"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/raming.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["recept"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/recept.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen.voorstel",
+   "names": ["verdeel", "voorstel"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": ["leeravontuur/kern/toetsen/voorstel.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/terminal/schermen/toetsbouwer.py",
+  "leeravontuur/terminal/schermen/toetsdeur.py",
+  "tests/test_toets_bouwer.py"
+ ],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "ONTWERP",
+   "line": 24,
+   "value_type": "Constant",
+   "value_preview": "'toetsontwerp'",
+   "explanation": ""
+  },
+  {"name": "NAKIJKEN", "line": 25, "value_type": "Constant", "value_preview": "3", "explanation": ""},
+  {"name": "MEEST_VRAGEN", "line": 26, "value_type": "Tuple", "value_preview": "(60, 10)", "explanation": ""},
+  {"name": "MEEST_PUNTEN", "line": 26, "value_type": "Tuple", "value_preview": "(60, 10)", "explanation": ""},
+  {
+   "name": "VRAGEN",
+   "line": 27,
+   "value_type": "Tuple",
+   "value_preview": "('vragen', 'punten')",
+   "explanation": ""
+  },
+  {
+   "name": "PUNTEN",
+   "line": 27,
+   "value_type": "Tuple",
+   "value_preview": "('vragen', 'punten')",
+   "explanation": ""
+  },
+  {
+   "name": "NIET_GELEERD",
+   "line": 28,
+   "value_type": "Tuple",
+   "value_preview": "('nog niet geleerd', 'nog niet gezien', 'geoefend', 'beheerst')",
+   "explanation": ""
+  },
+  {
+   "name": "NIET_GEZIEN",
+   "line": 28,
+   "value_type": "Tuple",
+   "value_preview": "('nog niet geleerd', 'nog niet gezien', 'geoefend', 'beheerst')",
+   "explanation": ""
+  },
+  {
+   "name": "GEOEFEND",
+   "line": 28,
+   "value_type": "Tuple",
+   "value_preview": "('nog niet geleerd', 'nog niet gezien', 'geoefend', 'beheerst')",
+   "explanation": ""
+  },
+  {
+   "name": "KENT",
+   "line": 28,
+   "value_type": "Tuple",
+   "value_preview": "('nog niet geleerd', 'nog niet gezien', 'geoefend', 'beheerst')",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Ontwerp",
+   "qualname": "Ontwerp",
+   "lines": [32, 205],
+   "bases": [],
+   "decorators": ["dataclass"],
+   "docstring": "",
+   "explanation": "The draft: kind, topics, questions, options.",
+   "attributes": [
+    {"name": "id", "line": 33, "scope": "class", "value_preview": null},
+    {"name": "zaad", "line": 34, "scope": "class", "value_preview": null},
+    {"name": "soort", "line": 35, "scope": "class", "value_preview": "'toets'"},
+    {"name": "leerjaar", "line": 36, "scope": "class", "value_preview": "'5'"},
+    {"name": "titel", "line": 37, "scope": "class", "value_preview": "''"},
+    {"name": "kinderen", "line": 38, "scope": "class", "value_preview": "()"},
+    {"name": "regels", "line": 39, "scope": "class", "value_preview": "()"},
+    {"name": "limiet", "line": 40, "scope": "class", "value_preview": "None"},
+    {"name": "eigen_limiet", "line": 41, "scope": "class", "value_preview": "False"},
+    {"name": "toets", "line": 42, "scope": "class", "value_preview": "None"},
+    {"name": "nagekeken", "line": 43, "scope": "class", "value_preview": "()"},
+    {"name": "weg", "line": 44, "scope": "class", "value_preview": "()"},
+    {"name": "stap", "line": 45, "scope": "class", "value_preview": "0"},
+    {"name": "nr", "line": 46, "scope": "class", "value_preview": "0"},
+    {"name": "van", "line": 47, "scope": "class", "value_preview": "''"},
+    {"name": "tot", "line": 48, "scope": "class", "value_preview": "''"},
+    {"name": "variant_van", "line": 49, "scope": "class", "value_preview": "''"},
+    {"name": "gemaakt", "line": 50, "scope": "class", "value_preview": "''"},
+    {"name": "regels", "line": 72, "scope": "instance", "value_preview": null},
+    {"name": "toets", "line": 74, "scope": "instance", "value_preview": null},
+    {"name": "nagekeken", "line": 148, "scope": "instance", "value_preview": null},
+    {"name": "weg", "line": 157, "scope": "instance", "value_preview": null},
+    {"name": "nr", "line": 159, "scope": "instance", "value_preview": null},
+    {"name": "limiet", "line": 183, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::nieuw", "lines": [212]}
+   ],
+   "methods": [
+    {
+     "name": "bewaar",
+     "qualname": "Ontwerp.bewaar",
+     "kind": "method",
+     "lines": [54, 55],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Stores the draft.",
+     "calls": [
+      {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [55]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "opslag.zet_algemeen",
+       "lines": [55],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["json.dumps"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "wis",
+     "qualname": "Ontwerp.wis",
+     "kind": "method",
+     "lines": [57, 58],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Removes the draft.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "opslag.verwijder_algemeen",
+       "lines": [58],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.verwijder_algemeen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.publiceer", "lines": [204]}
+     ]
+    },
+    {
+     "name": "matrijs",
+     "qualname": "Ontwerp.matrijs",
+     "kind": "property",
+     "lines": [63, 65],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "The matrix of now.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::Matrijs", "lines": [64]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["tuple"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kies_soort",
+     "qualname": "Ontwerp.kies_soort",
+     "kind": "method",
+     "lines": [67, 74],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "soort", "kind": "positional", "default": null, "annotation": null},
+      {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kinderen", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een andere soort of een ander leerjaar: een nieuw voorstel voor de onderwerpen die er al waren.",
+     "explanation": "Another kind or grade: a new proposal for the same topics.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::niveaus", "lines": [73]},
+      {"target": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [72]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["dataclasses.replace", "tuple"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kies_stof",
+     "qualname": "Ontwerp.kies_stof",
+     "kind": "method",
+     "lines": [76, 83],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "regels", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De gekozen onderwerpen. Wat er al was, houdt zijn aantallen; is alles nieuw, dan het voorstel voor deze soort.",
+     "explanation": "The chosen topics; existing ones keep their numbers.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp._erbij", "lines": [83]},
+      {"target": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [81]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len", "tuple"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_erbij",
+     "qualname": "Ontwerp._erbij",
+     "kind": "method",
+     "lines": [85, 87],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "regel", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A rule for a new topic.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::is_tekst", "lines": [86]},
+      {"target": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp._zoveel", "lines": [86]},
+      {"target": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [86]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["dataclasses.replace"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.kies_stof", "lines": [83]}
+     ]
+    },
+    {
+     "name": "_zoveel",
+     "qualname": "Ontwerp._zoveel",
+     "kind": "method",
+     "lines": [89, 93],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+      {"name": "n", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "n vragen, of zoveel verschillende als er zijn.",
+     "explanation": "n questions, or as many different ones as exist.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::tekort", "lines": [91]},
+      {"target": "leeravontuur/kern/toetsen/voorstel.py::verdeel", "lines": [91]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["dataclasses.replace"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp._erbij", "lines": [86]}
+     ]
+    },
+    {
+     "name": "zet",
+     "qualname": "Ontwerp.zet",
+     "kind": "method",
+     "lines": [95, 120],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "i", "kind": "positional", "default": null, "annotation": null},
+      {"name": "wat", "kind": "positional", "default": null, "annotation": null},
+      {"name": "erbij", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Eén meer of minder in regel i. wat = VRAGEN (verdeeld over Makkelijk en Normaal), PUNTEN of een niveau. \"\" als het lukt, anders waarom niet.",
+     "explanation": "One more or less in a row.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::is_tekst", "lines": [104, 118]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::naam", "lines": [111, 118]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::niveaus", "lines": [110]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::tekort", "lines": [117]},
+      {"target": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp._regel", "lines": [102, 119]},
+      {"target": "leeravontuur/kern/toetsen/voorstel.py::verdeel", "lines": [107]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["dataclasses.replace", "dict", "max", "sorted", "sum", "tuple"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_regel",
+     "qualname": "Ontwerp._regel",
+     "kind": "method",
+     "lines": [122, 123],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "i", "kind": "positional", "default": null, "annotation": null},
+      {"name": "regel", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A changed rule, or False when it cannot.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet", "lines": [102, 119]}
+     ]
+    },
+    {
+     "name": "stel_samen",
+     "qualname": "Ontwerp.stel_samen",
+     "kind": "method",
+     "lines": [127, 132],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kinderen", "kind": "positional", "default": "()", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De vragen bij de matrijs van nu; wat er al was en nog past, blijft. TeWeinigVragen als het niet kan.",
+     "explanation": "The questions for the matrix; what still fits stays.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [132]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "plaatsen",
+     "qualname": "Ontwerp.plaatsen",
+     "kind": "property",
+     "lines": [135, 137],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "Bij elke vraag, in volgorde: de plaats van haar stuk.",
+     "explanation": "The piece of every question.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["enumerate"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "andere",
+     "qualname": "Ontwerp.andere",
+     "kind": "method",
+     "lines": [139, 149],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nr", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kinderen", "kind": "positional", "default": "()", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een andere vraag (of tekst) in de plaats van vraag nr (vanaf 0). False als er geen andere is.",
+     "explanation": "Another question in its place.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/recept.py::vervang", "lines": [144]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len", "set", "tuple"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "haal_weg",
+     "qualname": "Ontwerp.haal_weg",
+     "kind": "method",
+     "lines": [151, 160],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nr", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Vraag nr (met haar hele tekst) uit de toets. False als het de laatste is, of bij een variant B: die heeft evenveel vragen als de eerste toets.",
+     "explanation": "Takes a question out.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/recept.py::zonder", "lines": [154]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len", "min", "tuple"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "zag",
+     "qualname": "Ontwerp.zag",
+     "kind": "method",
+     "lines": [162, 165],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nr", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The teacher saw this question.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "standen",
+     "qualname": "Ontwerp.standen",
+     "kind": "method",
+     "lines": [167, 170],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Bij elke vraag: nagekeken?",
+     "explanation": "Reviewed or not, per question.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["set"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.controleer", "lines": [191]}
+     ]
+    },
+    {
+     "name": "raming",
+     "qualname": "Ontwerp.raming",
+     "kind": "method",
+     "lines": [174, 178],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kinderen", "kind": "positional", "default": "()", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "In minuten, met de echte vragen als die er zijn.",
+     "explanation": "Estimated minutes.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/raming.py::van_matrijs", "lines": [178]},
+      {"target": "leeravontuur/kern/toetsen/raming.py::van_toets", "lines": [177]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.reken_limiet", "lines": [183]}
+     ]
+    },
+    {
+     "name": "reken_limiet",
+     "qualname": "Ontwerp.reken_limiet",
+     "kind": "method",
+     "lines": [180, 183],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kinderen", "kind": "positional", "default": "()", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De tijdslimiet volgt de raming, tot de leraar ze zelf kiest.",
+     "explanation": "The limit follows the estimate until chosen.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.raming", "lines": [183]},
+      {"target": "leeravontuur/kern/toetsen/raming.py::tijdslimiet", "lines": [183]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "controleer",
+     "qualname": "Ontwerp.controleer",
+     "kind": "method",
+     "lines": [187, 193],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kinderen", "kind": "positional", "default": "()", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De controles van de kern, en of alle vragen nagekeken zijn.",
+     "explanation": "The checks, plus the review.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/controles.py::controleer", "lines": [190]},
+      {"target": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.standen", "lines": [191]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::alle", "lines": [189]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".Controle", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "af",
+     "qualname": "Ontwerp.af",
+     "kind": "method",
+     "lines": [195, 197],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De toets zoals ze gepubliceerd wordt.",
+     "explanation": "The test as published.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["dataclasses.replace"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.publiceer", "lines": [201]}
+     ]
+    },
+    {
+     "name": "publiceer",
+     "qualname": "Ontwerp.publiceer",
+     "kind": "method",
+     "lines": [199, 205],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De Publicatie. Het ontwerp is dan weg.",
+     "explanation": "The Publicatie; the draft is gone.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [201]},
+      {"target": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.af", "lines": [201]},
+      {"target": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.wis", "lines": [204]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::Publicatie", "lines": [201]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::bewaar", "lines": [203]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "opslag.samen",
+       "lines": [202],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.samen",
+        "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.samen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "nieuw",
+   "qualname": "nieuw",
+   "kind": "function",
+   "lines": [210, 212],
+   "params": [
+    {"name": "soort", "kind": "positional", "default": "'toets'", "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": "'5'", "annotation": null},
+    {"name": "velden", "kind": "kwarg", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "An empty draft.",
+   "calls": [
+    {"target": "leeravontuur/kern/klok.py::iso", "lines": [212]},
+    {"target": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp", "lines": [212]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".getrandbits", "random.SystemRandom"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::_van", "lines": [217]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::nieuw_ontwerp", "lines": [89]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_aap", "lines": [236]},
+    {"caller": "tests/test_toets_bouwer.py::ontwerp", "lines": [46]}
+   ]
+  },
+  {
+   "name": "_van",
+   "qualname": "_van",
+   "kind": "function",
+   "lines": [215, 217],
+   "params": [
+    {"name": "publicatie", "kind": "positional", "default": null, "annotation": null},
+    {"name": "velden", "kind": "kwarg", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A draft from a published test.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/ontwerp.py::nieuw", "lines": [217]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::kopie", "lines": [223]},
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::variant_b", "lines": [229]}
+   ]
+  },
+  {
+   "name": "kopie",
+   "qualname": "kopie",
+   "kind": "function",
+   "lines": [220, 223],
+   "params": [
+    {"name": "publicatie", "kind": "positional", "default": null, "annotation": null},
+    {"name": "titel", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Dezelfde vragen, om te veranderen: een nieuwe toets met een eigen titel en een eigen ID.",
+   "explanation": "The same questions, to change.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/ontwerp.py::_van", "lines": [223]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::kopie", "lines": [198]},
+    {
+     "caller": "tests/test_toets_bouwer.py::Kern.test_een_kopie_heeft_een_eigen_titel_en_id",
+     "lines": [184, 186]
+    }
+   ]
+  },
+  {
+   "name": "variant_b",
+   "qualname": "variant_b",
+   "kind": "function",
+   "lines": [226, 231],
+   "params": [
+    {"name": "publicatie", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Zelfde matrijs, andere vragen: voor wie ziek was of ernaast zit.",
+   "explanation": "Same matrix, other questions.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/ontwerp.py::_van", "lines": [229]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::variant_b", "lines": [192]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_variant_b", "lines": [172]}
+   ]
+  },
+  {
+   "name": "uur",
+   "qualname": "uur",
+   "kind": "function",
+   "lines": [234, 238],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(uur, minuten) uit wat de leraar typt: 9, 9.00, 9:05, 9u30 of 0930. None als het geen uur is.",
+   "explanation": "(hour, minutes) from typed text.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["int", "re.fullmatch"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::_vraag_uur", "lines": [452]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_uren", "lines": [210, 212]}
+   ]
+  },
+  {
+   "name": "moment",
+   "qualname": "moment",
+   "kind": "function",
+   "lines": [241, 243],
+   "params": [
+    {"name": "dag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tijd", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Deze dag en dit (uur, minuten) op deze computer, zoals een Publicatie het bewaart.",
+   "explanation": "This day and hour as stored.",
+   "calls": [
+    {"target": "leeravontuur/kern/klok.py::iso", "lines": [243]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".astimezone", "datetime.datetime"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::kies_venster", "lines": [441]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_een_ander_uur_houdt_het_id", "lines": [195]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_het_ontwerp_blijft_bewaard", "lines": [153]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_uren", "lines": [213]}
+   ]
+  },
+  {
+   "name": "lees",
+   "qualname": "lees",
+   "kind": "function",
+   "lines": [246, 252],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het ontwerp in deze tekst, of None als het niet te lezen is.",
+   "explanation": "From text, or None.",
+   "calls": [
+    {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [249]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["isinstance", "json.loads"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::alle", "lines": [257]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_aap", "lines": [254]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_aap", "lines": [461]}
+   ]
+  },
+  {
+   "name": "alle",
+   "qualname": "alle",
+   "kind": "function",
+   "lines": [255, 258],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De ontwerpen op deze computer, het nieuwste eerst.",
+   "explanation": "Every draft, newest first.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/ontwerp.py::lees", "lines": [257]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.algemeen_met",
+     "lines": [257],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen_met"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["sorted"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::leraar", "lines": [73]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::mijn_toetsen", "lines": [106]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_het_ontwerp_blijft_bewaard", "lines": [155, 157, 160]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_publiceren", "lines": [166]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_andere_vraag_en_weg", "lines": [351]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_een_eigen_tijdslimiet", "lines": [374]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_een_vast_uur", "lines": [368]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_het_venster_dicht_bij_elke_stap", "lines": [344]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_meer_en_minder", "lines": [358]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_van_begin_tot_id", "lines": [336]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_variant_b_en_kopie", "lines": [396]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_wissen", "lines": [409]}
+   ]
+  },
+  {
+   "name": "stand",
+   "qualname": "stand",
+   "kind": "function",
+   "lines": [263, 268],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kinderen", "kind": "positional", "default": null, "annotation": null},
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Naast een onderwerp: hoe ver de gekozen kinderen ermee staan (\"\" zonder kinderen).",
+   "explanation": "How far the chosen children are with a topic.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/ontwerp.py::_stand", "lines": [265]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.kies_onderwerpen", "lines": [155]},
+    {
+     "caller": "tests/test_toets_bouwer.py::Kern.test_hoe_ver_de_kinderen_staan",
+     "lines": [219, 220, 223, 227]
+    }
+   ]
+  },
+  {
+   "name": "_stand",
+   "qualname": "_stand",
+   "kind": "function",
+   "lines": [271, 277],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kind", "kind": "positional", "default": null, "annotation": null},
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The same for one child.",
+   "calls": [
+    {"target": "leeravontuur/kern/reeks.py::stand", "lines": [276]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::kind_van", "lines": [275]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.instellingen_van",
+     "lines": [272],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::stand", "lines": [265]}
+   ]
+  }
+ ]
+}

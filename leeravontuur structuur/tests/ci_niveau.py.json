@@ -3,8 +3,8 @@
  "path": "tests/ci_niveau.py",
  "kind": "test",
  "layer": "tests",
- "lines": 110,
- "source_sha256": "23ea06b53604f1353c8d9cd0374127a4cad4ef458133126f6f043341148f8c1b",
+ "lines": 111,
+ "source_sha256": "49020fb3ae5c979ebd859d42b8c40f33e731bf5d02d1adf779cf533d6b61cbb8",
  "purpose": "Chooses how much CI runs from the files that changed, and does the final check.",
  "details": "Run by tests.yml: --basis/--kop compares two commits, --vast forces a level (a release, the label ci-maximum), --klaar checks that every job of the level succeeded. In doubt the higher level.",
  "module_docstring": "Hoeveel test de CI? Vier niveaus, volgens de bestanden die veranderden (werk/afgewerkt/ci-niveaus.md).",
@@ -20,7 +20,7 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "tests/ci_niveau.py::main", "lines": [110]}
+    {"target": "tests/ci_niveau.py::main", "lines": [111]}
    ],
    "unresolved_calls": [],
    "external_calls": ["sys.exit"],
@@ -79,21 +79,21 @@
   },
   {
    "name": "ZONDER_TEST",
-   "line": 27,
+   "line": 28,
    "value_type": "Tuple",
    "value_preview": "('werk/', 'leeravontuur structuur/')",
    "explanation": "Folders no test reads."
   },
   {
    "name": "LOSSE_DOCUMENTEN",
-   "line": 28,
+   "line": 29,
    "value_type": "Tuple",
    "value_preview": "('README.md', 'CHANGELOG.md', 'CLAUDE.md', 'LICENSE')",
    "explanation": "Documents in the root."
   },
   {
    "name": "JOBS",
-   "line": 31,
+   "line": 32,
    "value_type": "Dict",
    "value_preview": "{GEEN: (), DOCUMENTEN: ('documenten',), NORMAAL: ('tests', 'windows')…",
    "explanation": "The jobs of tests.yml that must succeed per level."
@@ -106,7 +106,7 @@
    "name": "niveau_van",
    "qualname": "niveau_van",
    "kind": "function",
-   "lines": [34, 44],
+   "lines": [35, 45],
    "params": [
     {"name": "bestand", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -119,7 +119,7 @@
    "external_calls": ["any"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/ci_niveau.py::kies", "lines": [51]},
+    {"caller": "tests/ci_niveau.py::kies", "lines": [52]},
     {"caller": "tests/test_ci_niveau.py::TestNiveau.test_elk_soort_bestand", "lines": [33]}
    ]
   },
@@ -127,7 +127,7 @@
    "name": "kies",
    "qualname": "kies",
    "kind": "function",
-   "lines": [47, 55],
+   "lines": [48, 56],
    "params": [
     {"name": "bestanden", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -136,13 +136,13 @@
    "docstring": "(niveau, reden) voor alles wat veranderde.",
    "explanation": "The level and the reason for all changed files; 20 or more program files is always maximum.",
    "calls": [
-    {"target": "tests/ci_niveau.py::niveau_van", "lines": [51]}
+    {"target": "tests/ci_niveau.py::niveau_van", "lines": [52]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len", "max", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/ci_niveau.py::main", "lines": [104]},
+    {"caller": "tests/ci_niveau.py::main", "lines": [105]},
     {
      "caller": "tests/test_ci_niveau.py::TestNiveau.test_een_grote_verandering_is_maximum",
      "lines": [44, 45, 46]
@@ -155,7 +155,7 @@
    "name": "veranderd",
    "qualname": "veranderd",
    "kind": "function",
-   "lines": [58, 66],
+   "lines": [59, 67],
    "params": [
     {"name": "basis", "kind": "positional", "default": null, "annotation": null},
     {"name": "kop", "kind": "positional", "default": null, "annotation": null}
@@ -169,14 +169,14 @@
    "external_calls": ["print", "subprocess.run"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/ci_niveau.py::main", "lines": [103]}
+    {"caller": "tests/ci_niveau.py::main", "lines": [104]}
    ]
   },
   {
    "name": "ontbreekt",
    "qualname": "ontbreekt",
    "kind": "function",
-   "lines": [69, 75],
+   "lines": [70, 76],
    "params": [
     {"name": "niveau", "kind": "positional", "default": null, "annotation": null},
     {"name": "uitslagen", "kind": "positional", "default": null, "annotation": null}
@@ -190,14 +190,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/ci_niveau.py::main", "lines": [96]}
+    {"caller": "tests/ci_niveau.py::main", "lines": [97]}
    ]
   },
   {
    "name": "meld",
    "qualname": "meld",
    "kind": "function",
-   "lines": [78, 83],
+   "lines": [79, 84],
    "params": [
     {"name": "regel", "kind": "positional", "default": null, "annotation": null},
     {"name": "uitvoer", "kind": "positional", "default": "()", "annotation": null}
@@ -211,14 +211,14 @@
    "external_calls": [".write", "open", "os.environ.get", "print"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/ci_niveau.py::main", "lines": [97, 105]}
+    {"caller": "tests/ci_niveau.py::main", "lines": [98, 106]}
    ]
   },
   {
    "name": "main",
    "qualname": "main",
    "kind": "function",
-   "lines": [86, 106],
+   "lines": [87, 107],
    "params": [
     {"name": "argv", "kind": "positional", "default": "None", "annotation": null}
    ],
@@ -227,16 +227,16 @@
    "docstring": "",
    "explanation": "The command line.",
    "calls": [
-    {"target": "tests/ci_niveau.py::kies", "lines": [104]},
-    {"target": "tests/ci_niveau.py::meld", "lines": [97, 105]},
-    {"target": "tests/ci_niveau.py::ontbreekt", "lines": [96]},
-    {"target": "tests/ci_niveau.py::veranderd", "lines": [103]}
+    {"target": "tests/ci_niveau.py::kies", "lines": [105]},
+    {"target": "tests/ci_niveau.py::meld", "lines": [98, 106]},
+    {"target": "tests/ci_niveau.py::ontbreekt", "lines": [97]},
+    {"target": "tests/ci_niveau.py::veranderd", "lines": [104]}
    ],
    "unresolved_calls": [],
    "external_calls": [".add_argument", ".parse_args", "argparse.ArgumentParser", "json.loads", "sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/ci_niveau.py::<module>", "lines": [110]},
+    {"caller": "tests/ci_niveau.py::<module>", "lines": [111]},
     {"caller": "tests/test_ci_niveau.py::TestKlaar.klaar", "lines": [117]},
     {"caller": "tests/test_ci_niveau.py::TestVergelijken.niveau", "lines": [87]}
    ]

@@ -163,6 +163,7 @@
  "imported_by": [
   "leeravontuur/terminal/app.py",
   "leeravontuur/terminal/curriculum/modi.py",
+  "leeravontuur/terminal/nakijkoefenaar.py",
   "leeravontuur/terminal/schermen/eenheden.py",
   "leeravontuur/terminal/schermen/gemengd.py",
   "leeravontuur/terminal/schermen/instaptoets.py",
@@ -260,10 +261,11 @@
     {"name": "tekst_open", "line": 526, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [750]},
-    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [835]},
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [755]},
+    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [840]},
     {"caller": "leeravontuur/terminal/curriculum/modi.py::_oefenaar", "lines": [19]},
     {"caller": "leeravontuur/terminal/curriculum/modi.py::_spiek_oefenaar", "lines": [64]},
+    {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.__init__", "lines": [29]},
     {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [25]},
     {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel", "lines": [123]},
     {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.__init__", "lines": [45]}
@@ -290,10 +292,11 @@
      "external_calls": ["list"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [750]},
-      {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [835]},
+      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [755]},
+      {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [840]},
       {"caller": "leeravontuur/terminal/curriculum/modi.py::_oefenaar", "lines": [19]},
       {"caller": "leeravontuur/terminal/curriculum/modi.py::_spiek_oefenaar", "lines": [64]},
+      {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.__init__", "lines": [29]},
       {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [25]},
       {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel", "lines": [123]},
       {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.__init__", "lines": [45]}
@@ -730,8 +733,11 @@
       {
        "expr": "self.app.opslag.samen",
        "lines": [273],
-       "candidates": ["leeravontuur/kern/opslag.py::Opslag.samen"],
-       "candidates_count": 1
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.samen",
+        "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.samen"
+       ],
+       "candidates_count": 2
       },
       {"expr": "ses.antwoord", "lines": [274], "candidates": [], "candidates_count": 7}
      ],
@@ -810,9 +816,10 @@
        "lines": [302],
        "candidates": [
         "leeravontuur/kern/sessie.py::Sessie.vraag_getoond",
-        "leeravontuur/kern/toetsen/afname.py::Afname.vraag_getoond"
+        "leeravontuur/kern/toetsen/afname.py::Afname.vraag_getoond",
+        "leeravontuur/terminal/nakijkoefenaar.py::_Niets.vraag_getoond"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": ["random.choice", "types.SimpleNamespace"],
@@ -840,7 +847,7 @@
      ],
      "unresolved_calls": [
       {"expr": "o.diagnose", "lines": [315], "candidates": [], "candidates_count": 66},
-      {"expr": "o.nakijken", "lines": [314], "candidates": [], "candidates_count": 24},
+      {"expr": "o.nakijken", "lines": [314], "candidates": [], "candidates_count": 25},
       {
        "expr": "obj.nagekeken",
        "lines": [322],
@@ -984,6 +991,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
+      {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.uitwerking_leraar", "lines": [53]},
       {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.stappen_tekst", "lines": [359]}
      ]
     },
@@ -1202,7 +1210,7 @@
        "candidates": ["leeravontuur/kern/lopend.py::Stand.betaal_uit"],
        "candidates_count": 1
       },
-      {"expr": "lp.bewaar", "lines": [458, 497], "candidates": [], "candidates_count": 7},
+      {"expr": "lp.bewaar", "lines": [458, 497], "candidates": [], "candidates_count": 9},
       {
        "expr": "lp.liep_vast",
        "lines": [495],
@@ -2076,7 +2084,7 @@
    "external_calls": ["getattr"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [747]},
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [752]},
     {"caller": "leeravontuur/terminal/curriculum/modi.py::_oefenaar", "lines": [20]},
     {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.reeks", "lines": [581]}
    ]
