@@ -33,9 +33,7 @@ de ideeën die nog open zijn (vooral L1–L2). De demo schoof op naar rond half 
   `test_oefenscherm` alleen via discover (`from hulp import`); na een sed-bewerking van gelijke lengte
   `__pycache__` wissen.
 - **Hulpmiddelen** (in de scratchpad, niet in de repo; kunnen verdwijnen): `beelden.py`/`vergelijk_alle.py`
-  (beelden vergelijken), `afkap.py`/`afkap2.py` (afgekapte tekst meten), `st4/` (de kaart van de code bijwerken:
-  `merge.py all`, `build_extra.py`, `check.py`). Zijn ze weg: de suite en tmux volstaan als bewijs; de kaart van de
-  code (`leeravontuur structuur/`) wordt dan pas na de demo bijgewerkt (melden).
+  (beelden vergelijken), `afkap.py`/`afkap2.py` (afgekapte tekst meten). Zijn ze weg: de suite en tmux volstaan als bewijs.
 
 ## Gekozen (de ontwikkelaar, 8/12/2026)
 - Het plan en de planning hieronder; **alle clusters C1–C9 zoals aanbevolen** (de tabellen per cluster, met de

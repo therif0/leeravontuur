@@ -86,7 +86,7 @@ Elke laag kent alleen de lagen eronder. De reden: later kan er een ander scherm 
 - **Het venster is minstens 120×30 tekens.** 80×24 werd losgelaten in 1.4.3: bijna elk scherm is groter, en een kind verdient plaats.
 - **Lezen gaat per pagina, opzoeken gaat scrollend.** Een kind bladert zoals in een boek; een ouder scrolt door een rapport.
 
-Details: [architectuur.md](architectuur.md). Elke functie: [leeravontuur structuur](<../leeravontuur structuur/README.md>).
+Details: [architectuur.md](architectuur.md).
 
 ## 8. Bewaren
 Eén SQLite-bestand op de computer van het gezin. Antwoorden worden alleen toegevoegd; de databank weigert zelf dat iemand ze verandert. Zo kan een nieuw rapport altijd
@@ -170,5 +170,5 @@ Het vaste punt is een **demo in een school, rond half augustus 2027**. De twee w
 | wat er veranderde | [CHANGELOG](../CHANGELOG.md) |
 | de richting en de rij | [koers](koers.md), [werk/zelfstandig.md](../werk/zelfstandig.md) |
 | waarom iets zo gekozen is | [werk/](../werk/README.md) en [werk/afgewerkt/](../werk/README.md) |
-| de techniek | [architectuur](architectuur.md), [de kaart van de code](<../leeravontuur structuur/README.md>) |
+| de techniek | [architectuur](architectuur.md) |
 | de regels voor wie bouwt | [CLAUDE.md](../CLAUDE.md) |

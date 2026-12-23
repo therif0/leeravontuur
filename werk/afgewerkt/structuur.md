@@ -1,6 +1,7 @@
 # Leeravontuur structuur: een kaart van de hele code
 
-**Status:** gebouwd (23/11/2026, "actie" van de ontwikkelaar); bijgewerkt voor 0.43.3, 0.45.1 (8/12), 0.99.8 (#202) en 0.99.14 (#209). Wacht op het nakijken door de ontwikkelaar.
+**Status:** afgewerkt en weggehaald (23/12/2026, de ontwikkelaar): het programma en de tests gebruikten de kaart niet, en ze moest bij elke versie mee
+veranderen. De laatste kaart (1.37.0) staat in de geschiedenis van git. Ze was gebouwd (23/11/2026, "actie" van de ontwikkelaar); bijgewerkt voor 0.43.3, 0.45.1 (8/12), 0.99.8 (#202) en 0.99.14 (#209).
 
 ## Waarom
 De ontwikkelaar wil de code van Claude tot in detail kunnen nakijken: elk bestand, elke klasse, elke functie en wie wie

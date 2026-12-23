@@ -40,7 +40,6 @@ Gouden regels:
 - `docs/architectuur.md`: lagen (kern, venster/klokvenster, terminal) · gegevens, opslag en stabiliteit · de vaste
   werkwijze (klad, tips, tweede kans, spiekbrief, stoppen) · nieuwe onderwerpen en soorten invoer · vraagstukken ·
   punten, wachtwoorden, rapporten en het slot · Gemengd oefenen · Taal · Werkwoordspelling · Menu's.
-- `leeravontuur structuur/README.md`: de kaart van de hele code (elk bestand, elke functie, wie wie aanroept).
 - `werk/licentie.md`: licentiesleutels en de demo.
 
 ## Menu's

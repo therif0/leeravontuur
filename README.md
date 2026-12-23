@@ -175,8 +175,8 @@ korte [testlijst](docs/testlijst.md).
 ## Voor ontwikkelaars
 - Eerst lezen: [de Bijbel](docs/bijbel.md): waarom het programma zo is, en hoe je iets toevoegt.
 - Python 3.10+, alleen de standaardbibliotheek (op Windows `windows-curses`).
-- Structuur en afspraken: [CLAUDE.md](CLAUDE.md) en [docs/architectuur.md](docs/architectuur.md); de kaart van de
-  code: [leeravontuur structuur](<leeravontuur structuur/README.md>). Het plan: [docs/koers.md](docs/koers.md).
+- Structuur en afspraken: [CLAUDE.md](CLAUDE.md) en [docs/architectuur.md](docs/architectuur.md). Het plan:
+  [docs/koers.md](docs/koers.md).
 - Tests: `python3 -m unittest discover -s tests` (ook automatisch op Windows en Linux via GitHub Actions).
 
 ## Licentie

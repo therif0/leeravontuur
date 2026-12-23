@@ -718,7 +718,7 @@ niveau van alle veranderde bestanden telt:
 
 | Niveau | Door | Wat draait |
 |---|---|---|
-| Geen | `werk/`, de kaart van de code | alleen de keuze |
+| Geen | `werk/` | alleen de keuze |
 | Documenten | `docs/`, README, CHANGELOG, CLAUDE.md, LICENSE | `test_handleiding`, `test_release_notes`, de releasetekst |
 | Normaal | al de rest | de volledige suite op 4 combinaties, en de Windows-build |
 | Maximum | `ALTIJD_MAXIMUM` (opslag, wachtwoord, licentie, starten, CI, `tools/`), 20 of meer programmabestanden, een uitgave | Normaal, de suite ook in de Windows-build, en de lange aapjestest |

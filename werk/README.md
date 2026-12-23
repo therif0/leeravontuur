@@ -52,7 +52,6 @@ bouwen, op hun gewone plaats.
 | [licentietekst.md](licentietekst.md) | de uitgewerkte licentietekst (de ontwikkelaar, 7/12); staat nog niet in `LICENSE` |
 | [leerstof.md](leerstof.md) | in aanbouw: fase 1 gebouwd in 1.35.0 (*Kijk* en *Probeer* in het menu Leerstof); hierna: in een reeks hulp die vervaagt |
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de ontwikkelaar) |
-| [structuur.md](structuur.md) | gebouwd (23/11), bijgewerkt tot 0.99.14 (16/12): de kaart van de code in `leeravontuur structuur/`; wacht op het nakijken door de ontwikkelaar |
 | [vaardigheidspunten.md](vaardigheidspunten.md) | fase 1 gebouwd in 1.22.0, de rest wacht (4/12: punten per vaardigheid zoals ELO, oefeningen passen zich aan; een grappige rang voor het kind, de echte punten voor de leerkracht) |
 
 ## Afgewerkt (`werk/afgewerkt/`)
@@ -68,6 +67,7 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 | [pdca.md](afgewerkt/pdca.md) | 0.99.1–0.99.7: elke module nagekeken, de handleiding herschreven; het voorstel 1.0.0 werd [naar-1.0.md](afgewerkt/naar-1.0.md) |
 | [autonoom.md](afgewerkt/autonoom.md) | 12–16/12: het zelfstandige plan (heel Taal, heel Frans, de PDCA) terwijl de ontwikkelaar weg was |
 | [verkoopklaar.md](afgewerkt/verkoopklaar.md) | 1.2.0 (1.0.1–1.0.11): de eerste start, F12, Voor jou, de instaptoets, voorstellen, opmerkingen versturen, `--demo` |
+| [structuur.md](afgewerkt/structuur.md) | 23/11–23/12: de kaart van de hele code; weggehaald op 23/12, want niets gebruikte ze |
 | [ci-niveaus.md](afgewerkt/ci-niveaus.md) | 23/12: de controle op GitHub in vier niveaus, volgens wat er veranderde |
 | [nog-niet-geleerd.md](afgewerkt/nog-niet-geleerd.md) | 1.24.0 en 1.25.0: "nog niet geleerd in de klas" is iets anders dan "moeilijk"; de knop in een oefening, en voor een hele klas |
 | [motivatie.md](afgewerkt/motivatie.md) | 1.4.0, 1.6.0 en 1.9.0: het dagdoel, de badges, achtergronden en huisdieren in de winkel |
