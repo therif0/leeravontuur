@@ -4,13 +4,15 @@ Starten met `bash tools/uitgave.sh` (Linux) of `powershell -ExecutionPolicy Bypa
   --proef    toont alleen wat er zou gebeuren
   --takken   verwijdert ook op GitHub de branches die al helemaal in main zitten, en na een aparte vraag die van een
              pull request die gesloten is zonder samenvoegen
-  --releases kijkt of elke tag haar release met de Windows-zip heeft, en start opnieuw wat mislukte
+  --releases kijkt of de nieuwste tag haar release met de Windows-zip heeft, en start ze opnieuw als dat mislukte
   --alles    --takken en --releases samen
 
 Voor de tags en de samengevoegde branches is alleen git nodig. De rest leest van GitHub; is die repo privé, of moet er
-iets opnieuw starten, dan is ook GitHub CLI nodig (één keer `gh auth login`), of een GH_TOKEN. Een tag van een tussenversie (1.4.0) is genoeg: GitHub bouwt daarna zelf de Windows-zip en maakt de
-release met de tekst uit CHANGELOG.md (.github/workflows/windows-release.yml). Wat al bestaat, blijft zoals het is, en
-het script vraagt eerst of het mag."""
+iets opnieuw starten, dan is ook GitHub CLI nodig (één keer `gh auth login`), of een GH_TOKEN. Een tag van
+een tussenversie (1.4.0) is genoeg: GitHub test en bouwt daarna zelf de Windows-zip en maakt de release met de tekst uit
+CHANGELOG.md (.github/workflows/windows-release.yml). Van een reeks versies krijgt elke versie haar tag, maar alleen de
+laatste een release: de andere tags kosten geen test. Wat al bestaat, blijft zoals het is, en het script vraagt eerst of
+het mag."""
 
 import argparse
 import json
@@ -120,33 +122,36 @@ def gesloten_takken(hub, map_=None):
 
 
 def zonder_release(hub, map_=None):
-    """(ontbreekt, bezig): de tags zonder release met zip, en die waarvan ze nu gebouwd wordt (None = niet te zien)."""
+    """(tag, bezig): de nieuwste tag als ze geen release met zip heeft (anders None), en of GitHub ze nu bouwt (None =
+    niet te zien). Een oudere tag zonder release is geen fout: van een reeks krijgt alleen de laatste er een."""
     tags = {r.split("refs/tags/")[1].removesuffix("^{}") for r in
             git("ls-remote", "--tags", "origin", map_=map_).splitlines()}
     nummer = {t: tuple(map(int, t[1:].split("."))) for t in tags if re.fullmatch(r"v\d+\.\d+\.\d+", t)}
-    zip_, bezig = hub.met_zip(), hub.bezig()
-    kaal = sorted((t for t, n in nummer.items() if n >= VANAF and t not in zip_), key=nummer.get)
-    return [t for t in kaal if bezig is not None and t not in bezig], None if bezig is None else [t for t in kaal if t in bezig]
+    nieuwste = max(nummer, key=nummer.get, default=None)
+    if nieuwste is None or nieuwste in hub.met_zip():
+        return None, False
+    bezig = hub.bezig()
+    return nieuwste, None if bezig is None else nieuwste in bezig
 
 
 def releases_nakijken(hub, mag, proef, map_=None):
-    kaal, bezig = zonder_release(hub, map_)
+    tag, bezig = zonder_release(hub, map_)
+    if tag is None:
+        print("Releases: de nieuwste tag heeft er een, met de Windows-zip.")
+        return
     if bezig is None:
         print("Releases: GitHub bouwt er een opnieuw. Kijk later nog eens.")
         return
     if bezig:
-        print(f"Releases die GitHub nu bouwt: {', '.join(bezig)}")
-    if not kaal:
-        print("Releases: geen enkele mislukte." if bezig else "Releases: elke tag heeft er een, met de Windows-zip.")
+        print(f"Release die GitHub nu bouwt: {tag}")
         return
-    print(f"Tags zonder release, of zonder Windows-zip: {', '.join(kaal)}")
+    print(f"De nieuwste tag heeft geen release, of geen Windows-zip: {tag}")
     if not hub.sleutel:
         print(f"Opnieuw starten: https://github.com/{hub.repo}/actions/workflows/windows-release.yml, knop Run workflow,"
               " of installeer GitHub CLI en doe één keer: gh auth login")
     elif not proef and mag("Deze opnieuw bouwen?"):
-        for tag in kaal:
-            hub.herstart(tag)
-            print(f"opnieuw gestart: {tag}")
+        hub.herstart(tag)
+        print(f"opnieuw gestart: {tag}")
 
 
 def vraag(tekst):
@@ -170,16 +175,16 @@ def main(argv=None, map_=None, mag=vraag, hub=None):
     code = 0
     try:
         git("fetch", "--prune", "origin", map_=map_)
-        if met_releases:   # vóór de nieuwe tags: die hebben natuurlijk nog geen release
+        tags = ontbrekend(map_)
+        if met_releases and not tags:   # komt er een nieuwe tag bij, dan krijgt die straks de release
             try:
                 releases_nakijken(hub or GitHub(map_), mag, args.proef, map_)
             except GeenGitHub as e:
                 print(f"De releases nakijken lukte niet. {e}", file=sys.stderr)
                 code = 1
-        tags = ontbrekend(map_)
         takken = klare_takken(map_) if met_takken else []
         for tag, commit in tags:
-            print(f"Nieuwe uitgave {tag}: {git('log', '-1', '--format=%h %s', commit, map_=map_)}")
+            print(f"{'Nieuwe uitgave' if tag == tags[-1][0] else 'Alleen een tag'} {tag}: {git('log', '-1', '--format=%h %s', commit, map_=map_)}")
         for tak in takken:
             print(f"Weg op GitHub: {tak}")
         if not tags and not takken:
@@ -189,7 +194,9 @@ def main(argv=None, map_=None, mag=vraag, hub=None):
             print("Er is niets veranderd.")
             tags = []
         else:
-            for tag, commit in tags:   # rechtstreeks op GitHub: er blijft geen halve tag op deze computer staan
+            # Rechtstreeks op GitHub: er blijft geen halve tag op deze computer staan. De nieuwste eerst: zo ziet GitHub bij
+            # elke andere tag dat er al een nieuwere is, en slaat het die over.
+            for tag, commit in reversed(tags):
                 git("push", "origin", f"{commit}:refs/tags/{tag}", map_=map_)
                 print(f"✔ {tag}" if (sys.stdout.encoding or "").lower().startswith("utf") else f"ok {tag}")
             takken_weg(takken, map_)
@@ -203,8 +210,8 @@ def main(argv=None, map_=None, mag=vraag, hub=None):
         print(f"Het lukte niet. {e}", file=sys.stderr)
         return 1
     if tags:
-        print("Klaar. GitHub test en bouwt nu elke versie en maakt daarna zelf de release. Eén versie duurt ongeveer een uur;"
-              " veel versies samen duren uren. Kijk daarna met --releases of alles gelukt is.")
+        print(f"Klaar. GitHub test en bouwt nu {tags[-1][0]} en maakt daarna zelf de release. Dat duurt ongeveer een uur."
+              " Kijk daarna met --releases of alles gelukt is.")
     return code
 
 

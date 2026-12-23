@@ -102,7 +102,11 @@ jobs:
         shell: pwsh
         env:
           VERSION: ${{ steps.versie.outputs.version }}
-        run: python tools/release_notes.py $env:VERSION --uitvoermap dist/release-notes
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $releases = gh release list --repo $env:GITHUB_REPOSITORY --limit 1000 --json tagName --jq '.[].tagName'
+          if ($LASTEXITCODE -ne 0) { throw "De lijst van de releases lukt niet." }
+          python tools/release_notes.py $env:VERSION --uitvoermap dist/release-notes --releases $releases
 
       - name: Bundel bewaren
         uses: actions/upload-artifact@v4

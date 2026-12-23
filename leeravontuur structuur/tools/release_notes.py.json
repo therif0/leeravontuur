@@ -3,8 +3,8 @@
  "path": "tools/release_notes.py",
  "kind": "python",
  "layer": "root",
- "lines": 43,
- "source_sha256": "6dd20bdc4f7d1bc70b38e90bbd4f0ad546ce8ddcb1ac8320760cb6eb90847fb9",
+ "lines": 56,
+ "source_sha256": "fa2b6dd97d1f14d1de1a92855abe467b243b352c98b2f72a5e998ec920b9beee",
  "purpose": "Makes the title and the text of a GitHub release from the version's section in CHANGELOG.md.",
  "details": "Used by the Windows release workflow; writes titel.txt and notities.md to an output folder. Fails when the section is missing or empty, so a release never goes out without notes. Tested by tests/test_release_notes.py.",
  "module_docstring": "Maak de titel en tekst voor een GitHub-release uit de sectie in CHANGELOG.md.",
@@ -18,7 +18,7 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "tools/release_notes.py::main", "lines": [43]}
+    {"target": "tools/release_notes.py::main", "lines": [56]}
    ],
    "unresolved_calls": [],
    "external_calls": ["SystemExit"],
@@ -30,47 +30,87 @@
  "classes": [],
  "functions": [
   {
-   "name": "release_notities",
-   "qualname": "release_notities",
+   "name": "nummer",
+   "qualname": "nummer",
    "kind": "function",
-   "lines": [8, 25],
+   "lines": [8, 9],
    "params": [
-    {"name": "changelog", "kind": "positional", "default": null, "annotation": null},
     {"name": "versie", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "(titel, tekst) van een versie. Een tussenversie (1.4.0) neemt de herstelversies sinds de vorige tussenversie mee (1.3.1, 1.3.2 …): die krijgen zelf geen release.",
-   "explanation": "Title and text of a version, with its patch versions, and the titles of the versions since the previous release that got none.",
+   "docstring": "",
+   "explanation": "A version or tag as numbers, to compare.",
    "calls": [],
    "unresolved_calls": [],
-   "external_calls": [".fullmatch", ".match", "ValueError", "enumerate", "len", "next", "range", "re.compile", "re.escape"],
+   "external_calls": ["map", "tuple"],
    "dynamic": [],
    "called_by": [
+    {"caller": "tools/release_notes.py::release_notities", "lines": [30, 34]}
+   ]
+  },
+  {
+   "name": "release_notities",
+   "qualname": "release_notities",
+   "kind": "function",
+   "lines": [12, 37],
+   "params": [
+    {"name": "changelog", "kind": "positional", "default": null, "annotation": null},
+    {"name": "versie", "kind": "positional", "default": null, "annotation": null},
+    {"name": "releases", "kind": "positional", "default": "()", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(titel, tekst) van een versie. Een tussenversie (1.4.0) neemt de herstelversies sinds de vorige tussenversie mee (1.3.1, 1.3.2 …): die krijgen zelf geen release. releases = de tags met een release: van een reeks versies krijgt alleen de la…",
+   "explanation": "Title and text of a version, with its patch versions, and the titles of the versions since the previous release that got none.",
+   "calls": [
+    {"target": "tools/release_notes.py::nummer", "lines": [30, 34]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [
+    ".fullmatch",
+    ".match",
+    "ValueError",
+    "enumerate",
+    "len",
+    "max",
+    "next",
+    "range",
+    "re.compile",
+    "re.escape",
+    "re.fullmatch",
+    "re.match"
+   ],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "tests/test_release_notes.py::TestReleaseNotities.test_de_versies_zonder_eigen_release_staan_eronder",
+     "lines": [29, 30, 31]
+    },
     {
      "caller": "tests/test_release_notes.py::TestReleaseNotities.test_een_tussenversie_neemt_de_herstelversies_mee",
      "lines": [20, 23, 24]
     },
     {
      "caller": "tests/test_release_notes.py::TestReleaseNotities.test_leeg_gedeelte_is_een_fout",
-     "lines": [32]
+     "lines": [39]
     },
     {
      "caller": "tests/test_release_notes.py::TestReleaseNotities.test_ontbrekende_versie_is_een_fout",
-     "lines": [28]
+     "lines": [35]
     },
     {
      "caller": "tests/test_release_notes.py::TestReleaseNotities.test_selecteert_exact_de_gevraagde_sectie",
      "lines": [10]
     },
-    {"caller": "tools/release_notes.py::main", "lines": [35]}
+    {"caller": "tools/release_notes.py::main", "lines": [48]}
    ]
   },
   {
    "name": "main",
    "qualname": "main",
    "kind": "function",
-   "lines": [28, 39],
+   "lines": [40, 52],
    "params": [
     {"name": "argv", "kind": "positional", "default": "None", "annotation": null}
    ],
@@ -79,7 +119,7 @@
    "docstring": "",
    "explanation": "Command line: version and --uitvoermap; reads CHANGELOG.md next to the tools folder and writes titel.txt and notities.md.",
    "calls": [
-    {"target": "tools/release_notes.py::release_notities", "lines": [35]}
+    {"target": "tools/release_notes.py::release_notities", "lines": [48]}
    ],
    "unresolved_calls": [],
    "external_calls": [
@@ -94,7 +134,7 @@
    ],
    "dynamic": [],
    "called_by": [
-    {"caller": "tools/release_notes.py::<module>", "lines": [43]}
+    {"caller": "tools/release_notes.py::<module>", "lines": [56]}
    ]
   }
  ]

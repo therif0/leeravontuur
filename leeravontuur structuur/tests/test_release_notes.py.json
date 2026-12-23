@@ -3,8 +3,8 @@
  "path": "tests/test_release_notes.py",
  "kind": "test",
  "layer": "tests",
- "lines": 36,
- "source_sha256": "23ee98222970c6b9611fe2bbab2c6d132bc186cfabdea763e947a7a096c86e69",
+ "lines": 43,
+ "source_sha256": "eccab5f4f913b1591e49b3f32937232a3f368fe4ec8123201b3754a2c4535c3f",
  "purpose": "Tests tools/release_notes.py: a release's title and text come from exactly its changelog section.",
  "details": "Selects exactly the asked section; a missing version or an empty section is an error.",
  "module_docstring": "De titel en tekst van een uitgave komen uit precies de bijhorende changelog-sectie.",
@@ -29,7 +29,7 @@
   {
    "name": "TestReleaseNotities",
    "qualname": "TestReleaseNotities",
-   "lines": [8, 32],
+   "lines": [8, 39],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -78,10 +78,30 @@
      "called_by": []
     },
     {
+     "name": "test_de_versies_zonder_eigen_release_staan_eronder",
+     "qualname": "TestReleaseNotities.test_de_versies_zonder_eigen_release_staan_eronder",
+     "kind": "method",
+     "lines": [26, 31],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: versions without their own release are listed below.",
+     "calls": [
+      {"target": "tools/release_notes.py::release_notities", "lines": [29, 30, 31]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_ontbrekende_versie_is_een_fout",
      "qualname": "TestReleaseNotities.test_ontbrekende_versie_is_een_fout",
      "kind": "method",
-     "lines": [26, 28],
+     "lines": [33, 35],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -90,7 +110,7 @@
      "docstring": "",
      "explanation": "A missing version is an error.",
      "calls": [
-      {"target": "tools/release_notes.py::release_notities", "lines": [28]}
+      {"target": "tools/release_notes.py::release_notities", "lines": [35]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertRaisesRegex"],
@@ -101,7 +121,7 @@
      "name": "test_leeg_gedeelte_is_een_fout",
      "qualname": "TestReleaseNotities.test_leeg_gedeelte_is_een_fout",
      "kind": "method",
-     "lines": [30, 32],
+     "lines": [37, 39],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -110,7 +130,7 @@
      "docstring": "",
      "explanation": "An empty section is an error.",
      "calls": [
-      {"target": "tools/release_notes.py::release_notities", "lines": [32]}
+      {"target": "tools/release_notes.py::release_notities", "lines": [39]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertRaisesRegex"],

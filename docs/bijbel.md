@@ -128,7 +128,7 @@ Na elke drie versies komt een ronde die alleen nakijkt en opruimt: één werkwij
 - `main` is wat het kind gebruikt. Er wordt nooit rechtstreeks op gewerkt en de geschiedenis wordt nooit herschreven.
 - Elke versie heeft een eigen branch en een pull request, en gaat pas in `main` als *CI klaar* groen is. Hoeveel er
   getest wordt, hangt af van wat er veranderde ([architectuur.md](architectuur.md), CI).
-- Een release komt er bij een hoofd- of tussenversie, met `tools/uitgave.sh` of `tools/uitgave.ps1`.
+- Een hoofd- of tussenversie krijgt een tag, met `tools/uitgave.sh` of `tools/uitgave.ps1`. Van een reeks versies krijgt alleen de laatste een release.
 - Geheime sleutels, prijzen en klanten staan nooit in de repo.
 
 ## 13. Wat we leerden

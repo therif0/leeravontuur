@@ -3,8 +3,8 @@
  "path": "tests/test_uitgave.py",
  "kind": "test",
  "layer": "tests",
- "lines": 174,
- "source_sha256": "7b752621561144bdf1b515f6407c40929e221fcd0bc2c0f9cba06fd299b4731e",
+ "lines": 190,
+ "source_sha256": "ae45b680825f2d0609e733368ab2b87df128e6b06cdb0d1f9ddee3482fef3324",
  "purpose": "Tests of tools/uitgave.py on a rebuilt repo and a fake GitHub.",
  "details": "Nothing touches GitHub: a bare repository in a temporary folder plays the remote.",
  "module_docstring": "tools/uitgave.py: de ontbrekende tags, de releases en de oude branches, op een nagebouwde repo.",
@@ -52,14 +52,14 @@
    ],
    "instantiated_by": [
     {"caller": "tests/test_uitgave.py::TestUitgave.draai", "lines": [76]},
-    {"caller": "tests/test_uitgave.py::TestUitgave.test_een_tak_waar_nog_iets_mee_is_blijft", "lines": [127]},
-    {"caller": "tests/test_uitgave.py::TestUitgave.test_gesloten_takken_na_een_aparte_vraag", "lines": [113]},
-    {"caller": "tests/test_uitgave.py::TestUitgave.test_github_antwoordt_niet_maar_git_wel", "lines": [150]},
+    {"caller": "tests/test_uitgave.py::TestUitgave.test_een_tak_waar_nog_iets_mee_is_blijft", "lines": [141]},
+    {"caller": "tests/test_uitgave.py::TestUitgave.test_gesloten_takken_na_een_aparte_vraag", "lines": [127]},
+    {"caller": "tests/test_uitgave.py::TestUitgave.test_github_antwoordt_niet_maar_git_wel", "lines": [165]},
     {
      "caller": "tests/test_uitgave.py::TestUitgave.test_releases_start_alleen_wat_mislukte",
-     "lines": [134, 135, 136, 137, 139, 141]
+     "lines": [148, 149, 150, 151, 152, 154, 156]
     },
-    {"caller": "tests/test_uitgave.py::TestUitgave.test_zonder_sleutel_alleen_tonen", "lines": [159]}
+    {"caller": "tests/test_uitgave.py::TestUitgave.test_zonder_sleutel_alleen_tonen", "lines": [175]}
    ],
    "methods": [
     {
@@ -86,18 +86,18 @@
       {"caller": "tests/test_uitgave.py::TestUitgave.draai", "lines": [76]},
       {
        "caller": "tests/test_uitgave.py::TestUitgave.test_een_tak_waar_nog_iets_mee_is_blijft",
-       "lines": [127]
+       "lines": [141]
       },
       {
        "caller": "tests/test_uitgave.py::TestUitgave.test_gesloten_takken_na_een_aparte_vraag",
-       "lines": [113]
+       "lines": [127]
       },
-      {"caller": "tests/test_uitgave.py::TestUitgave.test_github_antwoordt_niet_maar_git_wel", "lines": [150]},
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_github_antwoordt_niet_maar_git_wel", "lines": [165]},
       {
        "caller": "tests/test_uitgave.py::TestUitgave.test_releases_start_alleen_wat_mislukte",
-       "lines": [134, 135, 136, 137, 139, 141]
+       "lines": [148, 149, 150, 151, 152, 154, 156]
       },
-      {"caller": "tests/test_uitgave.py::TestUitgave.test_zonder_sleutel_alleen_tonen", "lines": [159]}
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_zonder_sleutel_alleen_tonen", "lines": [175]}
      ]
     },
     {
@@ -125,7 +125,7 @@
   {
    "name": "TestUitgave",
    "qualname": "TestUitgave",
-   "lines": [42, 170],
+   "lines": [42, 186],
    "bases": ["unittest.TestCase"],
    "decorators": ["unittest.skipUnless(shutil.which('git')…"],
    "docstring": "",
@@ -197,22 +197,22 @@
      "called_by": [
       {"caller": "tests/test_uitgave.py::TestUitgave.setUp", "lines": [49, 50, 55, 56, 57, 59]},
       {"caller": "tests/test_uitgave.py::TestUitgave.tags", "lines": [80]},
-      {"caller": "tests/test_uitgave.py::TestUitgave.takken", "lines": [109]},
-      {"caller": "tests/test_uitgave.py::TestUitgave.test_de_repo_uit_het_adres", "lines": [166]},
+      {"caller": "tests/test_uitgave.py::TestUitgave.takken", "lines": [123]},
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_de_repo_uit_het_adres", "lines": [182]},
       {
        "caller": "tests/test_uitgave.py::TestUitgave.test_een_tak_waar_nog_iets_mee_is_blijft",
-       "lines": [121]
+       "lines": [135]
       },
       {
        "caller": "tests/test_uitgave.py::TestUitgave.test_geen_verbinding_geeft_een_gewone_melding",
-       "lines": [103]
+       "lines": [117]
       },
       {
        "caller": "tests/test_uitgave.py::TestUitgave.test_gesloten_takken_na_een_aparte_vraag",
-       "lines": [112]
+       "lines": [126]
       },
-      {"caller": "tests/test_uitgave.py::TestUitgave.test_proef_en_nee_veranderen_niets", "lines": [93]},
-      {"caller": "tests/test_uitgave.py::TestUitgave.test_takken_alleen_wat_in_main_zit", "lines": [97]},
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_proef_en_nee_veranderen_niets", "lines": [107]},
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_takken_alleen_wat_in_main_zit", "lines": [111]},
       {"caller": "tests/test_uitgave.py::TestUitgave.versie", "lines": [69, 70, 71]}
      ]
     },
@@ -267,26 +267,30 @@
        "caller": "tests/test_uitgave.py::TestUitgave.test_alleen_tussenversies_op_de_juiste_commit",
        "lines": [83, 86]
       },
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_de_nieuwste_tag_gaat_eerst", "lines": [97]},
       {
        "caller": "tests/test_uitgave.py::TestUitgave.test_een_tak_waar_nog_iets_mee_is_blijft",
-       "lines": [127]
+       "lines": [141]
       },
       {
        "caller": "tests/test_uitgave.py::TestUitgave.test_geen_verbinding_geeft_een_gewone_melding",
-       "lines": [104]
+       "lines": [118]
       },
       {
        "caller": "tests/test_uitgave.py::TestUitgave.test_gesloten_takken_na_een_aparte_vraag",
-       "lines": [114, 115, 117]
+       "lines": [128, 129, 131]
       },
-      {"caller": "tests/test_uitgave.py::TestUitgave.test_github_antwoordt_niet_maar_git_wel", "lines": [152]},
-      {"caller": "tests/test_uitgave.py::TestUitgave.test_proef_en_nee_veranderen_niets", "lines": [90]},
+      {
+       "caller": "tests/test_uitgave.py::TestUitgave.test_github_antwoordt_niet_maar_git_wel",
+       "lines": [167, 169]
+      },
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_proef_en_nee_veranderen_niets", "lines": [104]},
       {
        "caller": "tests/test_uitgave.py::TestUitgave.test_releases_start_alleen_wat_mislukte",
-       "lines": [131, 144, 146]
+       "lines": [145, 159, 161]
       },
-      {"caller": "tests/test_uitgave.py::TestUitgave.test_takken_alleen_wat_in_main_zit", "lines": [96]},
-      {"caller": "tests/test_uitgave.py::TestUitgave.test_zonder_sleutel_alleen_tonen", "lines": [158, 160]}
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_takken_alleen_wat_in_main_zit", "lines": [110]},
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_zonder_sleutel_alleen_tonen", "lines": [174, 176]}
      ]
     },
     {
@@ -312,8 +316,8 @@
        "caller": "tests/test_uitgave.py::TestUitgave.test_alleen_tussenversies_op_de_juiste_commit",
        "lines": [85]
       },
-      {"caller": "tests/test_uitgave.py::TestUitgave.test_github_antwoordt_niet_maar_git_wel", "lines": [153]},
-      {"caller": "tests/test_uitgave.py::TestUitgave.test_proef_en_nee_veranderen_niets", "lines": [91]}
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_github_antwoordt_niet_maar_git_wel", "lines": [168]},
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_proef_en_nee_veranderen_niets", "lines": [105]}
      ]
     },
     {
@@ -338,10 +342,51 @@
      "called_by": []
     },
     {
+     "name": "test_de_nieuwste_tag_gaat_eerst",
+     "qualname": "TestUitgave.test_de_nieuwste_tag_gaat_eerst",
+     "kind": "method",
+     "lines": [88, 100],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Zo ziet GitHub bij elke andere tag dat er al een nieuwere is: alleen de laatste van een reeks krijgt een release.",
+     "explanation": "Test: the newest tag is pushed first, so GitHub skips the others.",
+     "calls": [
+      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [97]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "git",
+     "qualname": "TestUitgave.test_de_nieuwste_tag_gaat_eerst.git",
+     "kind": "nested",
+     "lines": [92, 95],
+     "params": [
+      {"name": "args", "kind": "vararg", "default": null, "annotation": null},
+      {"name": "extra", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Notes the order of the pushed tags.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "echt", "lines": [95], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_proef_en_nee_veranderen_niets",
      "qualname": "TestUitgave.test_proef_en_nee_veranderen_niets",
      "kind": "method",
-     "lines": [88, 93],
+     "lines": [102, 107],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -350,9 +395,9 @@
      "docstring": "",
      "explanation": "--proef or answering no changes nothing.",
      "calls": [
-      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [90]},
-      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [93]},
-      {"target": "tests/test_uitgave.py::TestUitgave.tags", "lines": [91]}
+      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [104]},
+      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [107]},
+      {"target": "tests/test_uitgave.py::TestUitgave.tags", "lines": [105]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn"],
@@ -363,7 +408,7 @@
      "name": "test_takken_alleen_wat_in_main_zit",
      "qualname": "TestUitgave.test_takken_alleen_wat_in_main_zit",
      "kind": "method",
-     "lines": [95, 100],
+     "lines": [109, 114],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -372,8 +417,8 @@
      "docstring": "",
      "explanation": "Unmerged branches and main stay.",
      "calls": [
-      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [96]},
-      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [97]}
+      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [110]},
+      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [111]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertNotIn"],
@@ -384,7 +429,7 @@
      "name": "test_geen_verbinding_geeft_een_gewone_melding",
      "qualname": "TestUitgave.test_geen_verbinding_geeft_een_gewone_melding",
      "kind": "method",
-     "lines": [102, 106],
+     "lines": [116, 120],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -393,8 +438,8 @@
      "docstring": "",
      "explanation": "No connection: a plain message, no traceback.",
      "calls": [
-      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [104]},
-      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [103]}
+      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [118]},
+      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [117]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", "str"],
@@ -405,7 +450,7 @@
      "name": "takken",
      "qualname": "TestUitgave.takken",
      "kind": "method",
-     "lines": [108, 109],
+     "lines": [122, 123],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -414,7 +459,7 @@
      "docstring": "",
      "explanation": "The branches on the fake remote.",
      "calls": [
-      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [109]}
+      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [123]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -422,20 +467,20 @@
      "called_by": [
       {
        "caller": "tests/test_uitgave.py::TestUitgave.test_een_tak_waar_nog_iets_mee_is_blijft",
-       "lines": [128]
+       "lines": [142]
       },
       {
        "caller": "tests/test_uitgave.py::TestUitgave.test_gesloten_takken_na_een_aparte_vraag",
-       "lines": [116, 118]
+       "lines": [130, 132]
       },
-      {"caller": "tests/test_uitgave.py::TestUitgave.test_github_antwoordt_niet_maar_git_wel", "lines": [154]}
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_github_antwoordt_niet_maar_git_wel", "lines": [170]}
      ]
     },
     {
      "name": "test_gesloten_takken_na_een_aparte_vraag",
      "qualname": "TestUitgave.test_gesloten_takken_na_een_aparte_vraag",
      "kind": "method",
-     "lines": [111, 118],
+     "lines": [125, 132],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -444,11 +489,11 @@
      "docstring": "",
      "explanation": "Test: branches of closed pull requests go only after their own yes.",
      "calls": [
-      {"target": "tests/test_uitgave.py::NepHub.__init__", "lines": [113]},
-      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [114, 115, 117]},
-      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [112]},
-      {"target": "tests/test_uitgave.py::TestUitgave.takken", "lines": [116, 118]},
-      {"target": "tests/test_uitgave.py::pull", "lines": [113]}
+      {"target": "tests/test_uitgave.py::NepHub.__init__", "lines": [127]},
+      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [128, 129, 131]},
+      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [126]},
+      {"target": "tests/test_uitgave.py::TestUitgave.takken", "lines": [130, 132]},
+      {"target": "tests/test_uitgave.py::pull", "lines": [127]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn"],
@@ -459,7 +504,7 @@
      "name": "test_een_tak_waar_nog_iets_mee_is_blijft",
      "qualname": "TestUitgave.test_een_tak_waar_nog_iets_mee_is_blijft",
      "kind": "method",
-     "lines": [120, 128],
+     "lines": [134, 142],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -468,11 +513,11 @@
      "docstring": "",
      "explanation": "Test: a branch with newer work, an open pull request, another owner or a merge elsewhere stays.",
      "calls": [
-      {"target": "tests/test_uitgave.py::NepHub.__init__", "lines": [127]},
-      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [127]},
-      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [121]},
-      {"target": "tests/test_uitgave.py::TestUitgave.takken", "lines": [128]},
-      {"target": "tests/test_uitgave.py::pull", "lines": [122, 123, 124, 125]}
+      {"target": "tests/test_uitgave.py::NepHub.__init__", "lines": [141]},
+      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [141]},
+      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [135]},
+      {"target": "tests/test_uitgave.py::TestUitgave.takken", "lines": [142]},
+      {"target": "tests/test_uitgave.py::pull", "lines": [136, 137, 138, 139]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".subTest"],
@@ -483,7 +528,7 @@
      "name": "test_releases_start_alleen_wat_mislukte",
      "qualname": "TestUitgave.test_releases_start_alleen_wat_mislukte",
      "kind": "method",
-     "lines": [130, 147],
+     "lines": [144, 162],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -492,9 +537,9 @@
      "docstring": "",
      "explanation": "Test: only a tag without release or zip that is not being built is restarted.",
      "calls": [
-      {"target": "tests/test_uitgave.py::NepHub.__init__", "lines": [134, 135, 136, 137, 139, 141]},
-      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [131, 144, 146]},
-      {"target": "tests/test_uitgave.py::release", "lines": [132, 134, 136]}
+      {"target": "tests/test_uitgave.py::NepHub.__init__", "lines": [148, 149, 150, 151, 152, 154, 156]},
+      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [145, 159, 161]},
+      {"target": "tests/test_uitgave.py::release", "lines": [146, 148, 149, 151]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".subTest"],
@@ -505,7 +550,7 @@
      "name": "test_github_antwoordt_niet_maar_git_wel",
      "qualname": "TestUitgave.test_github_antwoordt_niet_maar_git_wel",
      "kind": "method",
-     "lines": [149, 155],
+     "lines": [164, 171],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -514,11 +559,11 @@
      "docstring": "",
      "explanation": "Test: the tags are still made when the GitHub API fails.",
      "calls": [
-      {"target": "tests/test_uitgave.py::NepHub.__init__", "lines": [150]},
-      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [152]},
-      {"target": "tests/test_uitgave.py::TestUitgave.tags", "lines": [153]},
-      {"target": "tests/test_uitgave.py::TestUitgave.takken", "lines": [154]},
-      {"target": "tools/uitgave.py::GeenGitHub", "lines": [151]}
+      {"target": "tests/test_uitgave.py::NepHub.__init__", "lines": [165]},
+      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [167, 169]},
+      {"target": "tests/test_uitgave.py::TestUitgave.tags", "lines": [168]},
+      {"target": "tests/test_uitgave.py::TestUitgave.takken", "lines": [170]},
+      {"target": "tools/uitgave.py::GeenGitHub", "lines": [166]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", "set", "unittest.mock.Mock"],
@@ -529,7 +574,7 @@
      "name": "test_zonder_sleutel_alleen_tonen",
      "qualname": "TestUitgave.test_zonder_sleutel_alleen_tonen",
      "kind": "method",
-     "lines": [157, 162],
+     "lines": [173, 178],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -538,8 +583,8 @@
      "docstring": "",
      "explanation": "Test: without a key nothing is restarted and the link is shown.",
      "calls": [
-      {"target": "tests/test_uitgave.py::NepHub.__init__", "lines": [159]},
-      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [158, 160]}
+      {"target": "tests/test_uitgave.py::NepHub.__init__", "lines": [175]},
+      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [174, 176]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn"],
@@ -550,7 +595,7 @@
      "name": "test_de_repo_uit_het_adres",
      "qualname": "TestUitgave.test_de_repo_uit_het_adres",
      "kind": "method",
-     "lines": [164, 170],
+     "lines": [180, 186],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -559,8 +604,8 @@
      "docstring": "",
      "explanation": "Test: the repo comes from the address of origin, under its current name.",
      "calls": [
-      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [166]},
-      {"target": "tools/uitgave.py::GitHub.__init__", "lines": [170]}
+      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [182]},
+      {"target": "tools/uitgave.py::GitHub.__init__", "lines": [186]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", "unittest.mock.patch.object"],
@@ -594,9 +639,9 @@
    "called_by": [
     {
      "caller": "tests/test_uitgave.py::TestUitgave.test_een_tak_waar_nog_iets_mee_is_blijft",
-     "lines": [122, 123, 124, 125]
+     "lines": [136, 137, 138, 139]
     },
-    {"caller": "tests/test_uitgave.py::TestUitgave.test_gesloten_takken_na_een_aparte_vraag", "lines": [113]}
+    {"caller": "tests/test_uitgave.py::TestUitgave.test_gesloten_takken_na_een_aparte_vraag", "lines": [127]}
    ]
   },
   {
@@ -619,7 +664,7 @@
    "called_by": [
     {
      "caller": "tests/test_uitgave.py::TestUitgave.test_releases_start_alleen_wat_mislukte",
-     "lines": [132, 134, 136]
+     "lines": [146, 148, 149, 151]
     }
    ]
   }

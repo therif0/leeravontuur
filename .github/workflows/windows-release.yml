@@ -1,6 +1,8 @@
 name: Windows-uitgave
 
 # Een uitgave: eerst niveau Maximum op precies deze versie (tests.yml), dan pas de release op GitHub.
+# Alleen de nieuwste tag. Van een reeks versies krijgt elke versie haar tag, maar alleen de laatste wordt getest en
+# uitgebracht. Een oudere tag toch bouwen kan met de hand (Run workflow).
 on:
   push:
     tags:
@@ -16,7 +18,32 @@ permissions:
   contents: read
 
 jobs:
+  nieuwste:
+    name: Is dit de nieuwste tag?
+    runs-on: ubuntu-latest
+    outputs:
+      bouwen: ${{ steps.kijk.outputs.bouwen }}
+    steps:
+      - id: kijk
+        env:
+          MET_DE_HAND: ${{ inputs.tag }}
+          TAG: ${{ github.ref_name }}
+          REPOSITORY: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bouwen=ja
+          if [[ -z "$MET_DE_HAND" ]]; then
+            nieuwste="$(gh api --paginate "repos/$REPOSITORY/git/matching-refs/tags/v" --jq '.[].ref' |
+              sed 's|refs/tags/||' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)"
+            [[ "$nieuwste" == "$TAG" ]] || bouwen=nee
+            echo "Deze tag: $TAG, de nieuwste: $nieuwste, bouwen: $bouwen" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "bouwen=$bouwen" >> "$GITHUB_OUTPUT"
+
   controle:
+    needs: nieuwste
+    if: needs.nieuwste.outputs.bouwen == 'ja'
     uses: ./.github/workflows/tests.yml
     with:
       niveau: maximum
