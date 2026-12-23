@@ -2,7 +2,7 @@
 
 Vier onderwerpen:
 - Korte teksten (`fl`, inhoud/frans/teksten.json): een Franse tekst met vragen in het Nederlands, op het scherm van
-  Taal › Begrijpend lezen (TB5, kern/taal/lezen.py): een reeks = één tekst, na een letterlijke vraag "Waar staat het?";
+  Taal › Begrijpend lezen (TB5, kern/taal/lezen.py): het kind kiest een tekst (1.11, 15 per leerjaar), een reeks = één tekst, na een letterlijke vraag "Waar staat het?";
   Frans in het Frans (#180, 0.99.12): elke vraag heeft ook `vraag_fr`, `keuzes_fr` en `uitleg_fr`; op Normaal de
   vraag in het Frans (de keuzes Nederlands), op Moeilijk ook de keuzes en de uitleg; F4 toont het Nederlands;
 - Naar het Nederlands (`vn`, naar_nl.json): de juiste vertaling kiezen (Op.stap: 4–6 woorden in het 5de, 6–8 in het 6de);
@@ -140,9 +140,8 @@ LEES_SPIEKBRIEF = [
 class KorteTeksten(TekstenLezen):
     id = "frans.lezen.teksten"
     naam = "Korte teksten"
-    omschrijving = "een Franse tekst lezen en vragen beantwoorden (in het Nederlands)"
+    omschrijving = "een Franse tekst kiezen, lezen en vragen beantwoorden"
     hele_tekst = True
-    zelf_kiezen = False  # nog maar 6 teksten per leerjaar (werk/frans/aanvullen.md)
     prefix = "fl"   # nooit hernoemen (bewaarde sleutels)
     pad = Path(__file__).resolve().parent.parent.parent / "inhoud" / "frans" / "teksten.json"
     denkfouten = DENKFOUTEN

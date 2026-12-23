@@ -273,7 +273,7 @@ class TekstenLezen(Onderwerp):
     omschrijving = "een tekst lezen en vragen beantwoorden"
     denkfouten = DENKFOUTEN
     hele_tekst = True  # Oefenaar: een reeks = de vragen van één tekst (reeks_vragen)
-    zelf_kiezen = True  # Oefenaar: eerst kiest het kind een tekst (keuze); Frans › Korte teksten nog niet
+    zelf_kiezen = True  # Oefenaar: eerst kiest het kind een tekst (keuze)
     prefix = PREFIX  # het begin van de groep (lt/tekst/vraag): nooit hernoemen (bewaarde sleutels)
     pad = PAD
     # de teksten voor het kind: een subklasse (Frans › Teksten lezen, F7) zet er eigen teksten in

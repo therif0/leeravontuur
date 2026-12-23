@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.11.0 — Franse teksten waar je iets van leert
+- **27 nieuwe korte teksten bij Frans**: nu 15 per leerjaar in plaats van 6. Over de brandweer, de piramides, vulkanen, de Tour de France, de papa van
+  Kuifje, braille, hoe bijen dansen … Elke nieuwe tekst eindigt met een *Wist je dat?*.
+- **Je kiest zelf je tekst**, zoals bij Teksten lezen: drie titels met het thema erbij, of *Verras mij*. Wat je nog niet las, komt eerst.
+
 ## 1.10.1 — Opgeruimd
 - Je merkt er niets van: wat op 25 plaatsen hetzelfde stond in de code, staat nu op één plaats, en een test bewaakt dat er geen kopieën bijkomen. 18 000
   vragen van vóór en na zijn vergeleken: ze zijn gelijk. Een databank van versie 1.3 speelt gewoon verder.

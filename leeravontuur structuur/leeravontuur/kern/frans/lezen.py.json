@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/frans/lezen.py",
  "kind": "python",
  "layer": "kern",
- "lines": 349,
- "source_sha256": "a2605571509e849a4495b7c552d53544476a38e4a1ef4a0511c30ea9244deaf0",
+ "lines": 348,
+ "source_sha256": "b4fcf9c01715bf62851783bae263e10c5b90421161676a2a5651a94dbb73f4e2",
  "purpose": "Frans › Lezen en vertalen: short French texts with questions, translating to Dutch and to French, and guessing words.",
  "details": "Korte teksten reuses the reading-text topic of Taal (TekstenLezen, the TB5 screen): one series is one text, and a literal question is followed by 'Waar staat het?'. Naar het Nederlands and Naar het Frans are choices (in year 6 also typing a French sentence of 3–5 words with a list of all accepted forms; a missing accent is 'Bijna!'). Raad het woord: transparent words, guessing from context, and false friends on the top level. Misconception codes that already exist in other French topics are borrowed with their texts (one description per code).",
  "module_docstring": "Frans › Lezen en vertalen (F7, 0.72; werk/afgewerkt/frans/lezen-vertalen-schrijven.md). Zonder curses.",
@@ -94,7 +94,7 @@
    "scope": "module",
    "calls": [
     {"target": "leeravontuur/kern/frans/taalniveau.py::registreer", "lines": [117, 118]},
-    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [348]}
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [347]}
    ],
    "unresolved_calls": [],
    "external_calls": ["KeyError"],
@@ -181,35 +181,35 @@
   },
   {
    "name": "KORTE_TEKSTEN",
-   "line": 348,
+   "line": 347,
    "value_type": "Tuple",
    "value_preview": "(KorteTeksten(), NaarNederlands(), NaarFrans(), Raden())",
    "explanation": "Topic instance."
   },
   {
    "name": "NAAR_NL",
-   "line": 348,
+   "line": 347,
    "value_type": "Tuple",
    "value_preview": "(KorteTeksten(), NaarNederlands(), NaarFrans(), Raden())",
    "explanation": "Topic instance."
   },
   {
    "name": "NAAR_FR",
-   "line": 348,
+   "line": 347,
    "value_type": "Tuple",
    "value_preview": "(KorteTeksten(), NaarNederlands(), NaarFrans(), Raden())",
    "explanation": "Topic instance."
   },
   {
    "name": "RADEN",
-   "line": 348,
+   "line": 347,
    "value_type": "Tuple",
    "value_preview": "(KorteTeksten(), NaarNederlands(), NaarFrans(), Raden())",
    "explanation": "Topic instance."
   },
   {
    "name": "ONDERWERPEN",
-   "line": 349,
+   "line": 348,
    "value_type": "Tuple",
    "value_preview": "(KORTE_TEKSTEN, NAAR_NL, NAAR_FR, RADEN)",
    "explanation": "The four topics in menu order."
@@ -220,7 +220,7 @@
   {
    "name": "KorteTeksten",
    "qualname": "KorteTeksten",
-   "lines": [140, 177],
+   "lines": [140, 176],
    "bases": ["TekstenLezen"],
    "decorators": [],
    "docstring": "",
@@ -232,25 +232,24 @@
      "name": "omschrijving",
      "line": 143,
      "scope": "class",
-     "value_preview": "'een Franse tekst lezen en vragen beantwoorden (in het Nede…"
+     "value_preview": "'een Franse tekst kiezen, lezen en vragen beantwoorden'"
     },
     {"name": "hele_tekst", "line": 144, "scope": "class", "value_preview": "True"},
-    {"name": "zelf_kiezen", "line": 145, "scope": "class", "value_preview": "False"},
-    {"name": "prefix", "line": 146, "scope": "class", "value_preview": "'fl'"},
+    {"name": "prefix", "line": 145, "scope": "class", "value_preview": "'fl'"},
     {
      "name": "pad",
-     "line": 147,
+     "line": 146,
      "scope": "class",
      "value_preview": "Path(__file__).resolve().parent.parent.parent / 'inhoud' / …"
     },
-    {"name": "denkfouten", "line": 148, "scope": "class", "value_preview": "DENKFOUTEN"},
+    {"name": "denkfouten", "line": 147, "scope": "class", "value_preview": "DENKFOUTEN"},
     {
      "name": "ZIN_FOUT",
-     "line": 150,
+     "line": 149,
      "scope": "class",
      "value_preview": "('fl_zelfde_woord', 'fl_terugzoeken')"
     },
-    {"name": "jaar_namen", "line": 152, "scope": "class", "value_preview": "JAAR_NAAM"}
+    {"name": "jaar_namen", "line": 151, "scope": "class", "value_preview": "JAAR_NAAM"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -258,7 +257,7 @@
      "name": "vraag",
      "qualname": "KorteTeksten.vraag",
      "kind": "method",
-     "lines": [154, 162],
+     "lines": [153, 161],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "t", "kind": "positional", "default": null, "annotation": null},
@@ -272,9 +271,9 @@
      "docstring": "Frans in het Frans: Normaal = de vraag in het Frans; Moeilijk = ook de keuzes (taalniveau.zet_talen).",
      "explanation": "A text question with its French forms: the question on Normaal, also the choices on Moeilijk.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/taalniveau.py::opties_in", "lines": [161]},
-      {"target": "leeravontuur/kern/frans/taalniveau.py::zet_talen", "lines": [159, 161]},
-      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.vraag", "lines": [156]}
+      {"target": "leeravontuur/kern/frans/taalniveau.py::opties_in", "lines": [160]},
+      {"target": "leeravontuur/kern/frans/taalniveau.py::zet_talen", "lines": [158, 160]},
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.vraag", "lines": [155]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
@@ -285,7 +284,7 @@
      "name": "diagnose",
      "qualname": "KorteTeksten.diagnose",
      "kind": "method",
-     "lines": [164, 169],
+     "lines": [163, 168],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -296,8 +295,8 @@
      "docstring": "Een Franse keuze is dezelfde denkfout als de Nederlandse (de lijst fout heeft de Nederlandse keuzes).",
      "explanation": "A French choice gives the same mistake as its Dutch counterpart.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.diagnose", "lines": [169]},
-      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.tq", "lines": [167]}
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.diagnose", "lines": [168]},
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.tq", "lines": [166]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
@@ -308,7 +307,7 @@
      "name": "uitleg",
      "qualname": "KorteTeksten.uitleg",
      "kind": "method",
-     "lines": [171, 177],
+     "lines": [170, 176],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -318,9 +317,9 @@
      "docstring": "De uitleg van de vraag: op Moeilijk in het Frans (uitleg_fr); F4 toont het Nederlands.",
      "explanation": "The explanation: French on Moeilijk (uitleg_fr), Dutch after F4.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/taalniveau.py::tweetalig", "lines": [176]},
-      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.tq", "lines": [173]},
-      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.uitleg", "lines": [174]}
+      {"target": "leeravontuur/kern/frans/taalniveau.py::tweetalig", "lines": [175]},
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.tq", "lines": [172]},
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.uitleg", "lines": [173]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
@@ -332,15 +331,15 @@
   {
    "name": "_Lezen",
    "qualname": "_Lezen",
-   "lines": [181, 189],
+   "lines": [180, 188],
    "bases": ["FransKaartjes"],
    "decorators": [],
    "docstring": "",
    "explanation": "Base of the translating and guessing card topics.",
    "attributes": [
-    {"name": "denkfouten", "line": 182, "scope": "class", "value_preview": "DENKFOUTEN"},
-    {"name": "DENKFOUT_TEKST", "line": 183, "scope": "class", "value_preview": "TEKST"},
-    {"name": "leerstof_tijdens_vraag", "line": 184, "scope": "class", "value_preview": "False"}
+    {"name": "denkfouten", "line": 181, "scope": "class", "value_preview": "DENKFOUTEN"},
+    {"name": "DENKFOUT_TEKST", "line": 182, "scope": "class", "value_preview": "TEKST"},
+    {"name": "leerstof_tijdens_vraag", "line": 183, "scope": "class", "value_preview": "False"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -348,7 +347,7 @@
      "name": "vraag",
      "qualname": "_Lezen.vraag",
      "kind": "method",
-     "lines": [186, 189],
+     "lines": [185, 188],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -359,13 +358,13 @@
      "docstring": "",
      "explanation": "The card question, marked as a full sentence (no ' ?' added in the results).",
      "calls": [
-      {"target": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.vraag", "lines": [187]}
+      {"target": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.vraag", "lines": [186]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.vraag", "lines": [267]}
+      {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.vraag", "lines": [266]}
      ]
     }
    ]
@@ -373,43 +372,43 @@
   {
    "name": "NaarNederlands",
    "qualname": "NaarNederlands",
-   "lines": [192, 224],
+   "lines": [191, 223],
    "bases": ["_Lezen"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'Naar het Nederlands'.",
    "attributes": [
-    {"name": "id", "line": 193, "scope": "class", "value_preview": "'frans.lezen.naar_nl'"},
-    {"name": "naam", "line": 194, "scope": "class", "value_preview": "'Naar het Nederlands'"},
+    {"name": "id", "line": 192, "scope": "class", "value_preview": "'frans.lezen.naar_nl'"},
+    {"name": "naam", "line": 193, "scope": "class", "value_preview": "'Naar het Nederlands'"},
     {
      "name": "omschrijving",
-     "line": 195,
+     "line": 194,
      "scope": "class",
      "value_preview": "'een Franse zin vertalen: kies wat hij betekent'"
     },
-    {"name": "lijst_pad", "line": 196, "scope": "class", "value_preview": "'frans/naar_nl.json'"},
-    {"name": "prefix", "line": 197, "scope": "class", "value_preview": "'vn'"},
+    {"name": "lijst_pad", "line": 195, "scope": "class", "value_preview": "'frans/naar_nl.json'"},
+    {"name": "prefix", "line": 196, "scope": "class", "value_preview": "'vn'"},
     {
      "name": "_TIPS",
-     "line": 198,
+     "line": 197,
      "scope": "class",
      "value_preview": "['Lees de hele zin eerst. Wie doet het? Wat gebeurt er? Wan…"
     },
     {
      "name": "TIPS",
-     "line": 200,
+     "line": 199,
      "scope": "class",
      "value_preview": "dict.fromkeys(('kort', 'zin', 'lang'), _TIPS)"
     },
     {
      "name": "KOP",
-     "line": 201,
+     "line": 200,
      "scope": "class",
      "value_preview": "dict.fromkeys(('kort', 'zin', 'lang'), 'VERTALEN')"
     },
     {
      "name": "SPIEKBRIEF",
-     "line": 202,
+     "line": 201,
      "scope": "class",
      "value_preview": "[('Frans: vertalen', 'accent'), ('', ''), ('VERTALEN', 'acc…"
     }
@@ -420,7 +419,7 @@
      "name": "tekst",
      "qualname": "NaarNederlands.tekst",
      "kind": "method",
-     "lines": [217, 218],
+     "lines": [216, 217],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -439,7 +438,7 @@
      "name": "frans",
      "qualname": "NaarNederlands.frans",
      "kind": "method",
-     "lines": [220, 221],
+     "lines": [219, 220],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -451,7 +450,7 @@
      "docstring": "",
      "explanation": "The French instruction ('Que veut dire …?'); the Dutch choices stay (they are the subject matter).",
      "calls": [
-      {"target": "leeravontuur/kern/frans/consignes.py::fr", "lines": [221]}
+      {"target": "leeravontuur/kern/frans/consignes.py::fr", "lines": [220]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -462,7 +461,7 @@
      "name": "uitleg_auto",
      "qualname": "NaarNederlands.uitleg_auto",
      "kind": "method",
-     "lines": [223, 224],
+     "lines": [222, 223],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -482,47 +481,47 @@
   {
    "name": "NaarFrans",
    "qualname": "NaarFrans",
-   "lines": [227, 304],
+   "lines": [226, 303],
    "bases": ["_Lezen"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'Naar het Frans'.",
    "attributes": [
-    {"name": "id", "line": 228, "scope": "class", "value_preview": "'frans.lezen.naar_fr'"},
-    {"name": "naam", "line": 229, "scope": "class", "value_preview": "'Naar het Frans'"},
+    {"name": "id", "line": 227, "scope": "class", "value_preview": "'frans.lezen.naar_fr'"},
+    {"name": "naam", "line": 228, "scope": "class", "value_preview": "'Naar het Frans'"},
     {
      "name": "omschrijving",
-     "line": 230,
+     "line": 229,
      "scope": "class",
      "value_preview": "'een Nederlandse zin in het Frans: kiezen, in het 6de ook t…"
     },
-    {"name": "lijst_pad", "line": 231, "scope": "class", "value_preview": "'frans/naar_fr.json'"},
-    {"name": "prefix", "line": 232, "scope": "class", "value_preview": "'vf'"},
+    {"name": "lijst_pad", "line": 230, "scope": "class", "value_preview": "'frans/naar_fr.json'"},
+    {"name": "prefix", "line": 231, "scope": "class", "value_preview": "'vf'"},
     {
      "name": "_TIPS",
-     "line": 233,
+     "line": 232,
      "scope": "class",
      "value_preview": "['Vertaal niet woord voor woord. Wie doet het? Welk werkwoo…"
     },
     {
      "name": "TIPS",
-     "line": 235,
+     "line": 234,
      "scope": "class",
      "value_preview": "dict.fromkeys(('kies', 'typ', 'typ_lang'), _TIPS)"
     },
     {
      "name": "KOP",
-     "line": 236,
+     "line": 235,
      "scope": "class",
      "value_preview": "dict.fromkeys(('kies', 'typ', 'typ_lang'), 'IN HET FRANS')"
     },
     {
      "name": "SPIEKBRIEF",
-     "line": 237,
+     "line": 236,
      "scope": "class",
      "value_preview": "[('Frans: een zin in het Frans', 'accent'), ('', ''), ('IN …"
     },
-    {"name": "OOK_GOED_MAX", "line": 291, "scope": "class", "value_preview": "2"}
+    {"name": "OOK_GOED_MAX", "line": 290, "scope": "class", "value_preview": "2"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -530,7 +529,7 @@
      "name": "spiekbrief",
      "qualname": "NaarFrans.spiekbrief",
      "kind": "method",
-     "lines": [254, 257],
+     "lines": [253, 256],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -548,7 +547,7 @@
      "name": "tekst",
      "qualname": "NaarFrans.tekst",
      "kind": "method",
-     "lines": [259, 261],
+     "lines": [258, 260],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -567,7 +566,7 @@
      "name": "frans",
      "qualname": "NaarFrans.frans",
      "kind": "method",
-     "lines": [263, 264],
+     "lines": [262, 263],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -579,7 +578,7 @@
      "docstring": "",
      "explanation": "The French instruction ('Traduis en français: …'); the Dutch sentence stays.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/consignes.py::fr", "lines": [264]}
+      {"target": "leeravontuur/kern/frans/consignes.py::fr", "lines": [263]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -590,7 +589,7 @@
      "name": "vraag",
      "qualname": "NaarFrans.vraag",
      "kind": "method",
-     "lines": [266, 270],
+     "lines": [265, 269],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -601,7 +600,7 @@
      "docstring": "",
      "explanation": "The card question; a typed sentence gets a wide answer box.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/lezen.py::_Lezen.vraag", "lines": [267]}
+      {"target": "leeravontuur/kern/frans/lezen.py::_Lezen.vraag", "lines": [266]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
@@ -612,7 +611,7 @@
      "name": "diagnose",
      "qualname": "NaarFrans.diagnose",
      "kind": "method",
-     "lines": [272, 277],
+     "lines": [271, 276],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -623,9 +622,9 @@
      "docstring": "",
      "explanation": "The listed misconception, else for a typed answer a swapped pair of neighbouring words.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.diagnose", "lines": [273]},
-      {"target": "leeravontuur/kern/frans/lezen.py::NaarFrans.diagnose_extra", "lines": [275]},
-      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.k", "lines": [275]}
+      {"target": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.diagnose", "lines": [272]},
+      {"target": "leeravontuur/kern/frans/lezen.py::NaarFrans.diagnose_extra", "lines": [274]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.k", "lines": [274]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
@@ -636,7 +635,7 @@
      "name": "diagnose_extra",
      "qualname": "NaarFrans.diagnose_extra",
      "kind": "method",
-     "lines": [279, 289],
+     "lines": [278, 288],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -647,21 +646,21 @@
      "docstring": "Twee woorden naast elkaar omgewisseld (un bleu vélo, getypt): de volgorde. Een andere volgorde van hele stukken (Parce qu'il fait beau, je suis content.) kan ook juist zijn: die staat dan in de lijst.",
      "explanation": "Recognises two neighbouring words swapped compared with an accepted answer ('fl_volgorde').",
      "calls": [
-      {"target": "leeravontuur/kern/kaartjes.py::_woorden", "lines": [282, 284]},
-      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [283]}
+      {"target": "leeravontuur/kern/kaartjes.py::_woorden", "lines": [281, 283]},
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [282]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len", "min", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.diagnose", "lines": [275]}
+      {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.diagnose", "lines": [274]}
      ]
     },
     {
      "name": "uitleg_auto",
      "qualname": "NaarFrans.uitleg_auto",
      "kind": "method",
-     "lines": [293, 304],
+     "lines": [292, 303],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -671,7 +670,7 @@
      "docstring": "",
      "explanation": "The Dutch sentence and the first French form, plus at most two other accepted forms ('en nog n andere').",
      "calls": [
-      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [294]}
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [293]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
@@ -683,37 +682,37 @@
   {
    "name": "Raden",
    "qualname": "Raden",
-   "lines": [307, 345],
+   "lines": [306, 344],
    "bases": ["_Lezen"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'Raad het woord'.",
    "attributes": [
-    {"name": "id", "line": 308, "scope": "class", "value_preview": "'frans.lezen.raden'"},
-    {"name": "naam", "line": 309, "scope": "class", "value_preview": "'Raad het woord'"},
+    {"name": "id", "line": 307, "scope": "class", "value_preview": "'frans.lezen.raden'"},
+    {"name": "naam", "line": 308, "scope": "class", "value_preview": "'Raad het woord'"},
     {
      "name": "omschrijving",
-     "line": 310,
+     "line": 309,
      "scope": "class",
      "value_preview": "'een woord raden: het lijkt op het Nederlands, of de zin he…"
     },
-    {"name": "lijst_pad", "line": 311, "scope": "class", "value_preview": "'frans/raden.json'"},
-    {"name": "prefix", "line": 312, "scope": "class", "value_preview": "'rw'"},
+    {"name": "lijst_pad", "line": 310, "scope": "class", "value_preview": "'frans/raden.json'"},
+    {"name": "prefix", "line": 311, "scope": "class", "value_preview": "'rw'"},
     {
      "name": "TIPS",
-     "line": 313,
+     "line": 312,
      "scope": "class",
      "value_preview": "{'doorzichtig': ['Zeg het woord zacht. Lijkt het op een Ned…"
     },
     {
      "name": "KOP",
-     "line": 319,
+     "line": 318,
      "scope": "class",
      "value_preview": "{'doorzichtig': 'WOORDEN RADEN', 'context': 'WOORDEN RADEN'…"
     },
     {
      "name": "SPIEKBRIEF",
-     "line": 320,
+     "line": 319,
      "scope": "class",
      "value_preview": "[('Frans: een woord raden', 'accent'), ('', ''), ('WOORDEN …"
     }
@@ -724,7 +723,7 @@
      "name": "tekst",
      "qualname": "Raden.tekst",
      "kind": "method",
-     "lines": [335, 336],
+     "lines": [334, 335],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -743,7 +742,7 @@
      "name": "frans",
      "qualname": "Raden.frans",
      "kind": "method",
-     "lines": [338, 339],
+     "lines": [337, 338],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -755,7 +754,7 @@
      "docstring": "",
      "explanation": "The French instruction of Raad het woord; the Dutch choices stay.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/consignes.py::fr", "lines": [339]}
+      {"target": "leeravontuur/kern/frans/consignes.py::fr", "lines": [338]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -766,7 +765,7 @@
      "name": "uitleg_auto",
      "qualname": "Raden.uitleg_auto",
      "kind": "method",
-     "lines": [341, 345],
+     "lines": [340, 344],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
