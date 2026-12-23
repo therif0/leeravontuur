@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/taal/spelling.py",
  "kind": "python",
  "layer": "kern",
- "lines": 1308,
- "source_sha256": "c726269da4f23d0a55c52882d83e7a3c7def86b720d2cce4be8529e3d0bd12d2",
+ "lines": 1309,
+ "source_sha256": "1c46ce141f960c75552af2bc577012956f54f952278817c1e8e9bf147000ce0a",
  "purpose": "Taal › Spelling: plurals, diminutives, open/closed syllables (T2), end letters, ei/ij–au/ou, the dull sound (T3), capitals and punctuation, diaeresis/apostrophe/hyphen, loanwords (T4).",
  "details": "The words come from a list per topic (inhoud/taal/spelling/*.json), each with its rule and grade (Claude writes the lists, the developer checks them). Forms: typ (type the whole word, 'het boek → de …', input 'spelling'), gat (type the missing letters), kies (which spelling is right; a word with a diaeresis or accent only comes here), foutenjager (a sentence with one misspelled word: point at it, then type it right, input 'spellingstappen'), and for capitals/punctuation 'hoofdletters' and 'leesteken'. On Makkelijk and Normaal the syllable topic first asks a step (long or short sound, how do you split?), the end letters a lengthening step (hond → honden). The error makers give, per rule, the wrong forms children write (autos, briefen, boomen, baltje …) each with a misconception: the same list gives the wrong choices and the diagnosis of a typed answer. The repeat group is the word itself with the topic in front ('mv/stad'). From T3 a word with a gap is written 'tr[ei|ij]n' (the first option is right).",
  "module_docstring": "Taal › Spelling (T2, 0.56.0): Meervoud, Verkleinwoord, Open en gesloten lettergreep. T3 (0.57.0): d/t, b/p, ch/g aan het eind (met de verlengstap), ei/ij en au/ou, de doffe klank (-ig, -lijk). T4 (0.58.0): Hoofdletters en leestekens, Trema…",
@@ -36,10 +36,18 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.kern.werkwijze",
+   "names": ["hoofdletter"],
+   "alias": null,
+   "line": 29,
+   "resolves_to": ["leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.kern.taal.werkwoorden",
    "names": ["Stap"],
    "alias": null,
-   "line": 29,
+   "line": 30,
    "resolves_to": ["leeravontuur/kern/taal/werkwoorden.py"],
    "internal": true
   },
@@ -47,7 +55,7 @@
    "module": "leeravontuur.kern.taal.zinnen",
    "names": ["LT", "Woord", "Zin"],
    "alias": null,
-   "line": 30,
+   "line": 31,
    "resolves_to": ["leeravontuur/kern/taal/zinnen.py"],
    "internal": true
   }
@@ -86,7 +94,7 @@
    "calls": [
     {
      "target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__",
-     "lines": [1193, 1194, 1195, 1196, 1197, 1220, 1221, 1222, 1308]
+     "lines": [1194, 1195, 1196, 1197, 1198, 1221, 1222, 1223, 1309]
     }
    ],
    "unresolved_calls": [],
@@ -97,224 +105,224 @@
  "constants": [
   {
    "name": "PAD",
-   "line": 32,
+   "line": 33,
    "value_type": "BinOp",
    "value_preview": "Path(__file__).resolve().parent.parent.parent / 'inhoud' / 'taal' / '…",
    "explanation": "Folder of the spelling lists."
   },
   {
    "name": "BESTAND",
-   "line": 33,
+   "line": 34,
    "value_type": "Dict",
    "value_preview": "{'mv': 'meervoud.json', 'vk': 'verkleinwoord.json', 'lg': 'lettergree…",
    "explanation": "Topic code → its JSON file."
   },
   {
    "name": "KLINKERS",
-   "line": 36,
+   "line": 37,
    "value_type": "Constant",
    "value_preview": "'aeiou'",
    "explanation": "The vowels."
   },
   {
    "name": "GAT",
-   "line": 37,
+   "line": 38,
    "value_type": "Constant",
    "value_preview": "'_'",
    "explanation": "The gap mark."
   },
   {
    "name": "VORMEN",
-   "line": 38,
+   "line": 39,
    "value_type": "Tuple",
    "value_preview": "('typ', 'gat', 'kies', 'foutenjager', 'hoofdletters', 'leesteken')",
    "explanation": "The question forms."
   },
   {
    "name": "ZONDER_TEKENS",
-   "line": 41,
+   "line": 42,
    "value_type": "Constant",
    "value_preview": "False",
    "explanation": "ASCII mode (no diaeresis to type)."
   },
   {
    "name": "EL_CODE",
-   "line": 211,
+   "line": 212,
    "value_type": "Dict",
    "value_preview": "{'d': 'el_d_t', 't': 'el_d_t', 'b': 'el_b_p', 'p': 'el_b_p', 'g': 'el…",
    "explanation": "End letter → its misconception code."
   },
   {
    "name": "VERLENG",
-   "line": 213,
+   "line": 214,
    "value_type": "Tuple",
    "value_preview": "('d', 't', 'b', 'p', 'g', 'ch')",
    "explanation": "End letters where lengthening helps (not -cht or -ds)."
   },
   {
    "name": "TK_CODE",
-   "line": 247,
+   "line": 248,
    "value_type": "Dict",
    "value_preview": "{'bezit_apostrof': 'ap_vergeten', 'bezit_s': 'ap_overal', 'bezit_skla…",
    "explanation": "Sign rule → misconception code."
   },
   {
    "name": "FOUTMAKER",
-   "line": 263,
+   "line": 264,
    "value_type": "Dict",
    "value_preview": "{'mv': _meervoud_fouten, 'vk': _verkleinwoord_fouten, 'lg': _lettergr…",
    "explanation": "Topic code → its error maker."
   },
   {
    "name": "DENKFOUT_TEKST",
-   "line": 282,
+   "line": 283,
    "value_type": "Dict",
    "value_preview": "{'mv_s_en': 'Eindigt het woord op -el, -em, -en, -er, -je of -e? Dan …",
    "explanation": "Code → what the child sees."
   },
   {
    "name": "DENKFOUTEN",
-   "line": 344,
+   "line": 345,
    "value_type": "Dict",
    "value_preview": "{'mv_s_en': '-en gezet waar -s komt (tafelen)', 'mv_en_s': '-s gezet …",
    "explanation": "Code → description."
   },
   {
    "name": "REGEL_UITLEG",
-   "line": 434,
+   "line": 435,
    "value_type": "Dict",
    "value_preview": "{'mv': {'en': 'meestal komt er -en achter het woord.', 's': 'na -el, …",
    "explanation": "Rule → its explanation."
   },
   {
    "name": "TIPS",
-   "line": 528,
+   "line": 529,
    "value_type": "Dict",
    "value_preview": "{'mv': ['Zeg het woord hardop: hoor je -en of -s? Na -el, -em, -en, -…",
    "explanation": "Rule → its tips."
   },
   {
    "name": "KOP",
-   "line": 549,
+   "line": 550,
    "value_type": "Dict",
    "value_preview": "{'mv': 'MEERVOUD', 'vk': 'VERKLEINWOORD', 'lg': 'OPEN EN GESLOTEN LET…",
    "explanation": "Topic → cheat sheet heading."
   },
   {
    "name": "SPIEKBRIEF",
-   "line": 553,
+   "line": 554,
    "value_type": "Dict",
    "value_preview": "{'mv': [('Meervoud: zo schrijf je het', 'accent'), ('', ''), ('MEERVO…",
    "explanation": "Topic → cheat sheet lines."
   },
   {
    "name": "GAT_ZIN",
-   "line": 701,
+   "line": 702,
    "value_type": "Constant",
    "value_preview": "'▢'",
    "explanation": "The gap mark in a punctuation sentence."
   },
   {
    "name": "EINDE",
-   "line": 702,
+   "line": 703,
    "value_type": "Tuple",
    "value_preview": "(('.', '?', '!'), (',', ':', ''))",
    "explanation": ""
   },
   {
    "name": "MIDDEN",
-   "line": 702,
+   "line": 703,
    "value_type": "Tuple",
    "value_preview": "(('.', '?', '!'), (',', ':', ''))",
    "explanation": ""
   },
   {
    "name": "LEESTEKEN_NAAM",
-   "line": 703,
+   "line": 704,
    "value_type": "Dict",
    "value_preview": "{'.': '. (punt)', '?': '? (vraagteken)', '!': '! (uitroepteken)', ','…",
    "explanation": "Mark → its option text."
   },
   {
    "name": "HL_SOORT",
-   "line": 705,
+   "line": 706,
    "value_type": "Dict",
    "value_preview": "{'begin': 'begin van de zin', 'persoon': 'naam', 'plaats': 'plaats of…",
    "explanation": "Capital kind → its name."
   },
   {
    "name": "VALKUIL",
-   "line": 708,
+   "line": 709,
    "value_type": "Dict",
    "value_preview": "{'dag_maand': ('hl_dag_maand', 'dag, maand of seizoen'), 'richting': …",
    "explanation": "Trap kind → (code, name)."
   },
   {
    "name": "LT_UITLEG",
-   "line": 710,
+   "line": 711,
    "value_type": "Dict",
    "value_preview": "{'vraag': 'een vraag: een vraagteken.', 'uitroep': 'een uitroep: een …",
    "explanation": "Punctuation kind → why."
   },
   {
    "name": "MEERVOUD",
-   "line": 1193,
+   "line": 1194,
    "value_type": "Call",
    "value_preview": "Meervoud()",
    "explanation": "The topic object."
   },
   {
    "name": "VERKLEINWOORD",
-   "line": 1194,
+   "line": 1195,
    "value_type": "Call",
    "value_preview": "Verkleinwoord()",
    "explanation": "The topic object."
   },
   {
    "name": "LETTERGREEP",
-   "line": 1195,
+   "line": 1196,
    "value_type": "Call",
    "value_preview": "Lettergreep()",
    "explanation": "The topic object."
   },
   {
    "name": "EINDLETTERS",
-   "line": 1196,
+   "line": 1197,
    "value_type": "Call",
    "value_preview": "Eindletters()",
    "explanation": "The topic object."
   },
   {
    "name": "EI_AU",
-   "line": 1197,
+   "line": 1198,
    "value_type": "Call",
    "value_preview": "EiAu()",
    "explanation": "The topic object."
   },
   {
    "name": "DOFFE_KLANK",
-   "line": 1220,
+   "line": 1221,
    "value_type": "Call",
    "value_preview": "DoffeKlank()",
    "explanation": "The topic object."
   },
   {
    "name": "TEKENS",
-   "line": 1221,
+   "line": 1222,
    "value_type": "Call",
    "value_preview": "Tekens()",
    "explanation": "The topic object."
   },
   {
    "name": "LEENWOORDEN",
-   "line": 1222,
+   "line": 1223,
    "value_type": "Call",
    "value_preview": "Leenwoorden()",
    "explanation": "The topic object."
   },
   {
    "name": "HOOFDLETTERS",
-   "line": 1308,
+   "line": 1309,
    "value_type": "Call",
    "value_preview": "HoofdlettersLeestekens()",
    "explanation": "The topic object."
@@ -325,14 +333,14 @@
   {
    "name": "Spelling",
    "qualname": "Spelling",
-   "lines": [1020, 1114],
+   "lines": [1021, 1115],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "De gemeenschappelijke basis: een woord uit de lijst, een vorm, de herhaalbak per woord.",
    "explanation": "The shared base: a word from the list, a form, the repeat box per word.",
    "attributes": [
-    {"name": "soort", "line": 1022, "scope": "class", "value_preview": "'mv'"},
-    {"name": "denkfouten", "line": 1023, "scope": "class", "value_preview": "DENKFOUTEN"}
+    {"name": "soort", "line": 1023, "scope": "class", "value_preview": "'mv'"},
+    {"name": "denkfouten", "line": 1024, "scope": "class", "value_preview": "DENKFOUTEN"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -340,7 +348,7 @@
      "name": "woorden",
      "qualname": "Spelling.woorden",
      "kind": "method",
-     "lines": [1025, 1029],
+     "lines": [1026, 1030],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null}
@@ -350,24 +358,24 @@
      "docstring": "",
      "explanation": "The words of the grade.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [1028]},
-      {"target": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [1026]},
-      {"target": "leeravontuur/kern/taal/spelling.py::met_teken", "lines": [1028]}
+      {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [1029]},
+      {"target": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [1027]},
+      {"target": "leeravontuur/kern/taal/spelling.py::met_teken", "lines": [1029]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.maak_met", "lines": [1246]},
-      {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.kies_onderwerp", "lines": [1032]},
-      {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.maak_met", "lines": [1040]}
+      {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.maak_met", "lines": [1247]},
+      {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.kies_onderwerp", "lines": [1033]},
+      {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.maak_met", "lines": [1041]}
      ]
     },
     {
      "name": "kies_onderwerp",
      "qualname": "Spelling.kies_onderwerp",
      "kind": "method",
-     "lines": [1031, 1034],
+     "lines": [1032, 1035],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
@@ -379,8 +387,8 @@
      "docstring": "",
      "explanation": "Picks a word weighted by the results.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.woorden", "lines": [1032]},
-      {"target": "leeravontuur/kern/taal/spelling.py::sleutelwoord", "lines": [1033]}
+      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.woorden", "lines": [1033]},
+      {"target": "leeravontuur/kern/taal/spelling.py::sleutelwoord", "lines": [1034]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choices"],
@@ -391,7 +399,7 @@
      "name": "maak_met",
      "qualname": "Spelling.maak_met",
      "kind": "method",
-     "lines": [1036, 1046],
+     "lines": [1037, 1047],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -403,10 +411,10 @@
      "docstring": "",
      "explanation": "Makes the question for a stored or random word in a form the level allows.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1046]},
-      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.woorden", "lines": [1040]},
-      {"target": "leeravontuur/kern/taal/spelling.py::past", "lines": [1041]},
-      {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [1038]}
+      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1047]},
+      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.woorden", "lines": [1041]},
+      {"target": "leeravontuur/kern/taal/spelling.py::past", "lines": [1042]},
+      {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [1039]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice", ".random"],
@@ -417,7 +425,7 @@
      "name": "vraag",
      "qualname": "Spelling.vraag",
      "kind": "method",
-     "lines": [1048, 1077],
+     "lines": [1049, 1078],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "w", "kind": "positional", "default": null, "annotation": null},
@@ -430,19 +438,19 @@
      "docstring": "",
      "explanation": "Builds the question for a word and form (typ, gat, kies, foutenjager).",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [1060]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1059, 1064, 1074, 1075, 1077]},
-      {"target": "leeravontuur/kern/taal/spelling.py::foute_vormen", "lines": [1055]},
-      {"target": "leeravontuur/kern/taal/spelling.py::gatwoord", "lines": [1067]},
-      {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [1053]},
-      {"target": "leeravontuur/kern/taal/spelling.py::met_stap", "lines": [1073]},
-      {"target": "leeravontuur/kern/taal/spelling.py::sleutelwoord", "lines": [1049]},
-      {"target": "leeravontuur/kern/taal/spelling.py::zin_met_fout", "lines": [1062]}
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [1061]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1060, 1065, 1075, 1076, 1078]},
+      {"target": "leeravontuur/kern/taal/spelling.py::foute_vormen", "lines": [1056]},
+      {"target": "leeravontuur/kern/taal/spelling.py::gatwoord", "lines": [1068]},
+      {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [1054]},
+      {"target": "leeravontuur/kern/taal/spelling.py::met_stap", "lines": [1074]},
+      {"target": "leeravontuur/kern/taal/spelling.py::sleutelwoord", "lines": [1050]},
+      {"target": "leeravontuur/kern/taal/spelling.py::zin_met_fout", "lines": [1063]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.kies_tekst",
-       "lines": [1058],
+       "lines": [1059],
        "candidates": [
         "leeravontuur/kern/taal/spelling.py::Meervoud.kies_tekst",
         "leeravontuur/kern/taal/spelling.py::Verkleinwoord.kies_tekst",
@@ -454,7 +462,7 @@
       },
       {
        "expr": "self.typ_tekst",
-       "lines": [1077],
+       "lines": [1078],
        "candidates": [
         "leeravontuur/kern/taal/spelling.py::Meervoud.typ_tekst",
         "leeravontuur/kern/taal/spelling.py::Verkleinwoord.typ_tekst",
@@ -468,14 +476,14 @@
      "external_calls": [".shuffle", "bool", "len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.maak_met", "lines": [1046]}
+      {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.maak_met", "lines": [1047]}
      ]
     },
     {
      "name": "onderwerp_van_sleutel",
      "qualname": "Spelling.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [1079, 1081],
+     "lines": [1080, 1082],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -494,7 +502,7 @@
      "name": "w",
      "qualname": "Spelling.w",
      "kind": "method",
-     "lines": [1083, 1084],
+     "lines": [1084, 1085],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -504,25 +512,25 @@
      "docstring": "",
      "explanation": "The word entry of a question.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [1084]}
+      {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [1085]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.diagnose", "lines": [1294]},
-      {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.uitleg", "lines": [1304]},
-      {"caller": "leeravontuur/kern/taal/spelling.py::Leenwoorden.tips", "lines": [1217]},
-      {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.diagnose", "lines": [1099]},
-      {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.nakijken", "lines": [1095, 1096]},
-      {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.uitleg", "lines": [1102]}
+      {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.diagnose", "lines": [1295]},
+      {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.uitleg", "lines": [1305]},
+      {"caller": "leeravontuur/kern/taal/spelling.py::Leenwoorden.tips", "lines": [1218]},
+      {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.diagnose", "lines": [1100]},
+      {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.nakijken", "lines": [1096, 1097]},
+      {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.uitleg", "lines": [1103]}
      ]
     },
     {
      "name": "lees_vraag",
      "qualname": "Spelling.lees_vraag",
      "kind": "method",
-     "lines": [1086, 1089],
+     "lines": [1087, 1090],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -533,21 +541,21 @@
      "docstring": "",
      "explanation": "Reads the typed word.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [1088]},
-      {"target": "leeravontuur/kern/taal/spelling.py::normaal", "lines": [1089]}
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [1089]},
+      {"target": "leeravontuur/kern/taal/spelling.py::normaal", "lines": [1090]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.lees_vraag", "lines": [1277]}
+      {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.lees_vraag", "lines": [1278]}
      ]
     },
     {
      "name": "nakijken",
      "qualname": "Spelling.nakijken",
      "kind": "method",
-     "lines": [1091, 1096],
+     "lines": [1092, 1097],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -558,9 +566,9 @@
      "docstring": "",
      "explanation": "Checks it.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.w", "lines": [1095, 1096]},
-      {"target": "leeravontuur/kern/taal/spelling.py::antwoorden", "lines": [1096]},
-      {"target": "leeravontuur/kern/taal/spelling.py::normaal", "lines": [1095, 1096]}
+      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.w", "lines": [1096, 1097]},
+      {"target": "leeravontuur/kern/taal/spelling.py::antwoorden", "lines": [1097]},
+      {"target": "leeravontuur/kern/taal/spelling.py::normaal", "lines": [1096, 1097]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -571,7 +579,7 @@
      "name": "diagnose",
      "qualname": "Spelling.diagnose",
      "kind": "method",
-     "lines": [1098, 1099],
+     "lines": [1099, 1100],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -582,8 +590,8 @@
      "docstring": "",
      "explanation": "The misconception.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.w", "lines": [1099]},
-      {"target": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [1099]}
+      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.w", "lines": [1100]},
+      {"target": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [1100]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -594,7 +602,7 @@
      "name": "uitleg",
      "qualname": "Spelling.uitleg",
      "kind": "method",
-     "lines": [1101, 1102],
+     "lines": [1102, 1103],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -604,8 +612,8 @@
      "docstring": "",
      "explanation": "The explanation.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.w", "lines": [1102]},
-      {"target": "leeravontuur/kern/taal/spelling.py::uitleg", "lines": [1102]}
+      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.w", "lines": [1103]},
+      {"target": "leeravontuur/kern/taal/spelling.py::uitleg", "lines": [1103]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -616,7 +624,7 @@
      "name": "tip",
      "qualname": "Spelling.tip",
      "kind": "method",
-     "lines": [1104, 1105],
+     "lines": [1105, 1106],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -635,7 +643,7 @@
      "name": "tips",
      "qualname": "Spelling.tips",
      "kind": "method",
-     "lines": [1107, 1108],
+     "lines": [1108, 1109],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -654,7 +662,7 @@
      "name": "spiekbrief",
      "qualname": "Spelling.spiekbrief",
      "kind": "method",
-     "lines": [1110, 1111],
+     "lines": [1111, 1112],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -672,7 +680,7 @@
      "name": "kop_op_spiekbrief",
      "qualname": "Spelling.kop_op_spiekbrief",
      "kind": "method",
-     "lines": [1113, 1114],
+     "lines": [1114, 1115],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -692,21 +700,21 @@
   {
    "name": "Meervoud",
    "qualname": "Meervoud",
-   "lines": [1117, 1127],
+   "lines": [1118, 1128],
    "bases": ["Spelling"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'Meervoud' (taal.spelling.meervoud).",
    "attributes": [
-    {"name": "id", "line": 1118, "scope": "class", "value_preview": "'taal.spelling.meervoud'"},
-    {"name": "naam", "line": 1119, "scope": "class", "value_preview": "'Meervoud'"},
+    {"name": "id", "line": 1119, "scope": "class", "value_preview": "'taal.spelling.meervoud'"},
+    {"name": "naam", "line": 1120, "scope": "class", "value_preview": "'Meervoud'"},
     {
      "name": "omschrijving",
-     "line": 1120,
+     "line": 1121,
      "scope": "class",
      "value_preview": "\"-en, -s, 's, -eren, f/v en s/z, uitzonderingen\""
     },
-    {"name": "soort", "line": 1121, "scope": "class", "value_preview": "'mv'"}
+    {"name": "soort", "line": 1122, "scope": "class", "value_preview": "'mv'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -714,7 +722,7 @@
      "name": "typ_tekst",
      "qualname": "Meervoud.typ_tekst",
      "kind": "method",
-     "lines": [1123, 1124],
+     "lines": [1124, 1125],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -733,7 +741,7 @@
      "name": "kies_tekst",
      "qualname": "Meervoud.kies_tekst",
      "kind": "method",
-     "lines": [1126, 1127],
+     "lines": [1127, 1128],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -753,21 +761,21 @@
   {
    "name": "Verkleinwoord",
    "qualname": "Verkleinwoord",
-   "lines": [1130, 1140],
+   "lines": [1131, 1141],
    "bases": ["Spelling"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'Verkleinwoord' (taal.spelling.verkleinwoord).",
    "attributes": [
-    {"name": "id", "line": 1131, "scope": "class", "value_preview": "'taal.spelling.verkleinwoord'"},
-    {"name": "naam", "line": 1132, "scope": "class", "value_preview": "'Verkleinwoord'"},
+    {"name": "id", "line": 1132, "scope": "class", "value_preview": "'taal.spelling.verkleinwoord'"},
+    {"name": "naam", "line": 1133, "scope": "class", "value_preview": "'Verkleinwoord'"},
     {
      "name": "omschrijving",
-     "line": 1133,
+     "line": 1134,
      "scope": "class",
      "value_preview": "'-je, -tje, -pje, -etje, -kje, -ootje'"
     },
-    {"name": "soort", "line": 1134, "scope": "class", "value_preview": "'vk'"}
+    {"name": "soort", "line": 1135, "scope": "class", "value_preview": "'vk'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -775,7 +783,7 @@
      "name": "typ_tekst",
      "qualname": "Verkleinwoord.typ_tekst",
      "kind": "method",
-     "lines": [1136, 1137],
+     "lines": [1137, 1138],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -794,7 +802,7 @@
      "name": "kies_tekst",
      "qualname": "Verkleinwoord.kies_tekst",
      "kind": "method",
-     "lines": [1139, 1140],
+     "lines": [1140, 1141],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -814,21 +822,21 @@
   {
    "name": "Lettergreep",
    "qualname": "Lettergreep",
-   "lines": [1143, 1155],
+   "lines": [1144, 1156],
    "bases": ["Spelling"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'Open en gesloten lettergreep' (taal.spelling.lettergreep).",
    "attributes": [
-    {"name": "id", "line": 1144, "scope": "class", "value_preview": "'taal.spelling.lettergreep'"},
-    {"name": "naam", "line": 1145, "scope": "class", "value_preview": "'Open en gesloten lettergreep'"},
+    {"name": "id", "line": 1145, "scope": "class", "value_preview": "'taal.spelling.lettergreep'"},
+    {"name": "naam", "line": 1146, "scope": "class", "value_preview": "'Open en gesloten lettergreep'"},
     {
      "name": "omschrijving",
-     "line": 1146,
+     "line": 1147,
      "scope": "class",
      "value_preview": "'bomen of bommen? verenkelen en verdubbelen'"
     },
-    {"name": "soort", "line": 1147, "scope": "class", "value_preview": "'lg'"}
+    {"name": "soort", "line": 1148, "scope": "class", "value_preview": "'lg'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -836,7 +844,7 @@
      "name": "typ_tekst",
      "qualname": "Lettergreep.typ_tekst",
      "kind": "method",
-     "lines": [1149, 1150],
+     "lines": [1150, 1151],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -855,7 +863,7 @@
      "name": "kies_tekst",
      "qualname": "Lettergreep.kies_tekst",
      "kind": "method",
-     "lines": [1152, 1155],
+     "lines": [1153, 1156],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -875,7 +883,7 @@
   {
    "name": "_MetGat",
    "qualname": "_MetGat",
-   "lines": [1158, 1166],
+   "lines": [1159, 1167],
    "bases": ["Spelling"],
    "decorators": [],
    "docstring": "T3: een woord met een gat uit de lijst (\"hon[d|t]\"). Kiezen toont de zin met ___ waar het woord komt (of de vraag uit de lijst: \"Hoe kort je ‘bladzijde’ af?\").",
@@ -887,7 +895,7 @@
      "name": "kies_tekst",
      "qualname": "_MetGat.kies_tekst",
      "kind": "method",
-     "lines": [1162, 1166],
+     "lines": [1163, 1167],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -897,7 +905,7 @@
      "docstring": "",
      "explanation": "The sentence with ___ where the word goes, or the list's own question.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/spelling.py::zin_met_puntjes", "lines": [1163]}
+      {"target": "leeravontuur/kern/taal/spelling.py::zin_met_puntjes", "lines": [1164]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -909,21 +917,21 @@
   {
    "name": "Eindletters",
    "qualname": "Eindletters",
-   "lines": [1169, 1176],
+   "lines": [1170, 1177],
    "bases": ["_MetGat"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'd/t, b/p, ch/g aan het eind' (taal.spelling.eindletters).",
    "attributes": [
-    {"name": "id", "line": 1170, "scope": "class", "value_preview": "'taal.spelling.eindletters'"},
-    {"name": "naam", "line": 1171, "scope": "class", "value_preview": "'d/t, b/p, ch/g aan het eind'"},
+    {"name": "id", "line": 1171, "scope": "class", "value_preview": "'taal.spelling.eindletters'"},
+    {"name": "naam", "line": 1172, "scope": "class", "value_preview": "'d/t, b/p, ch/g aan het eind'"},
     {
      "name": "omschrijving",
-     "line": 1172,
+     "line": 1173,
      "scope": "class",
      "value_preview": "'maak het woord langer: hond → honden, web → webben'"
     },
-    {"name": "soort", "line": 1173, "scope": "class", "value_preview": "'el'"}
+    {"name": "soort", "line": 1174, "scope": "class", "value_preview": "'el'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -931,7 +939,7 @@
      "name": "typ_tekst",
      "qualname": "Eindletters.typ_tekst",
      "kind": "method",
-     "lines": [1175, 1176],
+     "lines": [1176, 1177],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -951,21 +959,21 @@
   {
    "name": "EiAu",
    "qualname": "EiAu",
-   "lines": [1179, 1183],
+   "lines": [1180, 1184],
    "bases": ["_MetGat"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'ei/ij, au/ou' (taal.spelling.ei_au).",
    "attributes": [
-    {"name": "id", "line": 1180, "scope": "class", "value_preview": "'taal.spelling.ei_au'"},
-    {"name": "naam", "line": 1181, "scope": "class", "value_preview": "'ei/ij, au/ou'"},
+    {"name": "id", "line": 1181, "scope": "class", "value_preview": "'taal.spelling.ei_au'"},
+    {"name": "naam", "line": 1182, "scope": "class", "value_preview": "'ei/ij, au/ou'"},
     {
      "name": "omschrijving",
-     "line": 1182,
+     "line": 1183,
      "scope": "class",
      "value_preview": "'woordbeelden: trein of tijd, auto of oud'"
     },
-    {"name": "soort", "line": 1183, "scope": "class", "value_preview": "'ei'"}
+    {"name": "soort", "line": 1184, "scope": "class", "value_preview": "'ei'"}
    ],
    "instantiated_by": [],
    "methods": []
@@ -973,21 +981,21 @@
   {
    "name": "DoffeKlank",
    "qualname": "DoffeKlank",
-   "lines": [1186, 1190],
+   "lines": [1187, 1191],
    "bases": ["_MetGat"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'De doffe klank (-ig, -lijk)' (taal.spelling.doffe_klank).",
    "attributes": [
-    {"name": "id", "line": 1187, "scope": "class", "value_preview": "'taal.spelling.doffe_klank'"},
-    {"name": "naam", "line": 1188, "scope": "class", "value_preview": "'De doffe klank (-ig, -lijk)'"},
+    {"name": "id", "line": 1188, "scope": "class", "value_preview": "'taal.spelling.doffe_klank'"},
+    {"name": "naam", "line": 1189, "scope": "class", "value_preview": "'De doffe klank (-ig, -lijk)'"},
     {
      "name": "omschrijving",
-     "line": 1189,
+     "line": 1190,
      "scope": "class",
      "value_preview": "'-ig, -lijk, -heid en be-, ge-, ver-'"
     },
-    {"name": "soort", "line": 1190, "scope": "class", "value_preview": "'dk'"}
+    {"name": "soort", "line": 1191, "scope": "class", "value_preview": "'dk'"}
    ],
    "instantiated_by": [],
    "methods": []
@@ -995,21 +1003,21 @@
   {
    "name": "Tekens",
    "qualname": "Tekens",
-   "lines": [1198, 1206],
+   "lines": [1199, 1207],
    "bases": ["_MetGat"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'Trema, apostrof, koppelteken' (taal.spelling.tekens).",
    "attributes": [
-    {"name": "id", "line": 1199, "scope": "class", "value_preview": "'taal.spelling.tekens'"},
-    {"name": "naam", "line": 1200, "scope": "class", "value_preview": "'Trema, apostrof, koppelteken'"},
+    {"name": "id", "line": 1200, "scope": "class", "value_preview": "'taal.spelling.tekens'"},
+    {"name": "naam", "line": 1201, "scope": "class", "value_preview": "'Trema, apostrof, koppelteken'"},
     {
      "name": "omschrijving",
-     "line": 1201,
+     "line": 1202,
      "scope": "class",
      "value_preview": "\"Mila's, ruïne, zee-egel, één, bv. en tv\""
     },
-    {"name": "soort", "line": 1202, "scope": "class", "value_preview": "'tk'"}
+    {"name": "soort", "line": 1203, "scope": "class", "value_preview": "'tk'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -1017,7 +1025,7 @@
      "name": "typ_tekst",
      "qualname": "Tekens.typ_tekst",
      "kind": "method",
-     "lines": [1204, 1206],
+     "lines": [1205, 1207],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -1037,21 +1045,21 @@
   {
    "name": "Leenwoorden",
    "qualname": "Leenwoorden",
-   "lines": [1209, 1217],
+   "lines": [1210, 1218],
    "bases": ["_MetGat"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'Leenwoorden' (taal.spelling.leenwoorden).",
    "attributes": [
-    {"name": "id", "line": 1210, "scope": "class", "value_preview": "'taal.spelling.leenwoorden'"},
-    {"name": "naam", "line": 1211, "scope": "class", "value_preview": "'Leenwoorden'"},
+    {"name": "id", "line": 1211, "scope": "class", "value_preview": "'taal.spelling.leenwoorden'"},
+    {"name": "naam", "line": 1212, "scope": "class", "value_preview": "'Leenwoorden'"},
     {
      "name": "omschrijving",
-     "line": 1212,
+     "line": 1213,
      "scope": "class",
      "value_preview": "'cadeau, chauffeur, cirkel, logisch: niet schrijven wat je …"
     },
-    {"name": "soort", "line": 1213, "scope": "class", "value_preview": "'lw'"}
+    {"name": "soort", "line": 1214, "scope": "class", "value_preview": "'lw'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -1059,7 +1067,7 @@
      "name": "tips",
      "qualname": "Leenwoorden.tips",
      "kind": "method",
-     "lines": [1215, 1217],
+     "lines": [1216, 1218],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1069,7 +1077,7 @@
      "docstring": "De tweede tip noemt de klank van dit woord (de Leerstof heeft de hele tabel).",
      "explanation": "The second tip names this word's sound (the Leerstof has the whole table).",
      "calls": [
-      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.w", "lines": [1217]}
+      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.w", "lines": [1218]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1081,21 +1089,21 @@
   {
    "name": "HoofdlettersLeestekens",
    "qualname": "HoofdlettersLeestekens",
-   "lines": [1225, 1305],
+   "lines": [1226, 1306],
    "bases": ["Spelling"],
    "decorators": [],
    "docstring": "Zinnen: hoofdletters aanduiden, de foutenjager (één hoofdletter fout) en het juiste leesteken kiezen.",
    "explanation": "Topic 'Hoofdletters en leestekens' (taal.spelling.hoofdletters).",
    "attributes": [
-    {"name": "id", "line": 1227, "scope": "class", "value_preview": "'taal.spelling.hoofdletters'"},
-    {"name": "naam", "line": 1228, "scope": "class", "value_preview": "'Hoofdletters en leestekens'"},
+    {"name": "id", "line": 1228, "scope": "class", "value_preview": "'taal.spelling.hoofdletters'"},
+    {"name": "naam", "line": 1229, "scope": "class", "value_preview": "'Hoofdletters en leestekens'"},
     {
      "name": "omschrijving",
-     "line": 1229,
+     "line": 1230,
      "scope": "class",
      "value_preview": "'namen, dagen en maanden; . ? ! , :'"
     },
-    {"name": "soort", "line": 1230, "scope": "class", "value_preview": "'hl'"}
+    {"name": "soort", "line": 1231, "scope": "class", "value_preview": "'hl'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -1103,7 +1111,7 @@
      "name": "past",
      "qualname": "HoofdlettersLeestekens.past",
      "kind": "staticmethod",
-     "lines": [1233, 1240],
+     "lines": [1234, 1241],
      "params": [
       {"name": "w", "kind": "positional", "default": null, "annotation": null},
       {"name": "vorm", "kind": "positional", "default": null, "annotation": null}
@@ -1113,20 +1121,20 @@
      "docstring": "",
      "explanation": "Whether a sentence can get this form.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/spelling.py::hl_fouten", "lines": [1240]}
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_fouten", "lines": [1241]}
      ],
      "unresolved_calls": [],
      "external_calls": ["bool"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.maak_met", "lines": [1247]}
+      {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.maak_met", "lines": [1248]}
      ]
     },
     {
      "name": "maak_met",
      "qualname": "HoofdlettersLeestekens.maak_met",
      "kind": "method",
-     "lines": [1242, 1252],
+     "lines": [1243, 1253],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -1138,10 +1146,10 @@
      "docstring": "",
      "explanation": "Makes the question.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.past", "lines": [1247]},
-      {"target": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1252]},
-      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.woorden", "lines": [1246]},
-      {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [1244]}
+      {"target": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.past", "lines": [1248]},
+      {"target": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1253]},
+      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.woorden", "lines": [1247]},
+      {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [1245]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice", ".random"],
@@ -1152,7 +1160,7 @@
      "name": "vraag",
      "qualname": "HoofdlettersLeestekens.vraag",
      "kind": "method",
-     "lines": [1254, 1271],
+     "lines": [1255, 1272],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "w", "kind": "positional", "default": null, "annotation": null},
@@ -1165,29 +1173,29 @@
      "docstring": "",
      "explanation": "Mark the capitals, hunt the error, or choose the punctuation mark.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [1261]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1260, 1267, 1270]},
-      {"target": "leeravontuur/kern/taal/spelling.py::hl_antwoord", "lines": [1270]},
-      {"target": "leeravontuur/kern/taal/spelling.py::hl_fouten", "lines": [1264]},
-      {"target": "leeravontuur/kern/taal/spelling.py::hl_namen", "lines": [1270]},
-      {"target": "leeravontuur/kern/taal/spelling.py::hl_zin", "lines": [1266, 1269]},
-      {"target": "leeravontuur/kern/taal/spelling.py::lt_delen", "lines": [1260, 1261]},
-      {"target": "leeravontuur/kern/taal/spelling.py::lt_opties", "lines": [1261]},
-      {"target": "leeravontuur/kern/taal/spelling.py::lt_vraagzin", "lines": [1259]},
-      {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [1268]}
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [1262]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1261, 1268, 1271]},
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_antwoord", "lines": [1271]},
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_fouten", "lines": [1265]},
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_namen", "lines": [1271]},
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_zin", "lines": [1267, 1270]},
+      {"target": "leeravontuur/kern/taal/spelling.py::lt_delen", "lines": [1261, 1262]},
+      {"target": "leeravontuur/kern/taal/spelling.py::lt_opties", "lines": [1262]},
+      {"target": "leeravontuur/kern/taal/spelling.py::lt_vraagzin", "lines": [1260]},
+      {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [1269]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice", "bool", "str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.maak_met", "lines": [1252]}
+      {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.maak_met", "lines": [1253]}
      ]
     },
     {
      "name": "lees_vraag",
      "qualname": "HoofdlettersLeestekens.lees_vraag",
      "kind": "method",
-     "lines": [1273, 1283],
+     "lines": [1274, 1284],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -1198,9 +1206,9 @@
      "docstring": "De posities (\"0 3 7\"). Een hele zin mag ook (de verwachte tekst, het rapport): de woorden met een hoofdletter; bij de foutenjager het juist geschreven woord.",
      "explanation": "The positions ('0 3 7'); a whole sentence typed also counts.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.lees_vraag", "lines": [1277]},
-      {"target": "leeravontuur/kern/taal/spelling.py::hl_antwoord", "lines": [1282]},
-      {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [1282]}
+      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.lees_vraag", "lines": [1278]},
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_antwoord", "lines": [1283]},
+      {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [1283]}
      ],
      "unresolved_calls": [],
      "external_calls": ["all", "enumerate", "super"],
@@ -1211,7 +1219,7 @@
      "name": "kop_op_spiekbrief",
      "qualname": "HoofdlettersLeestekens.kop_op_spiekbrief",
      "kind": "method",
-     "lines": [1285, 1286],
+     "lines": [1286, 1287],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1230,7 +1238,7 @@
      "name": "nakijken",
      "qualname": "HoofdlettersLeestekens.nakijken",
      "kind": "method",
-     "lines": [1288, 1291],
+     "lines": [1289, 1292],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -1241,20 +1249,20 @@
      "docstring": "",
      "explanation": "Checks it.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/spelling.py::hl_posities", "lines": [1291]}
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_posities", "lines": [1292]}
      ],
      "unresolved_calls": [],
      "external_calls": ["str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.diagnose", "lines": [1297]}
+      {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.diagnose", "lines": [1298]}
      ]
     },
     {
      "name": "diagnose",
      "qualname": "HoofdlettersLeestekens.diagnose",
      "kind": "method",
-     "lines": [1293, 1301],
+     "lines": [1294, 1302],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -1265,11 +1273,11 @@
      "docstring": "",
      "explanation": "The misconception.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.nakijken", "lines": [1297]},
-      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.w", "lines": [1294]},
-      {"target": "leeravontuur/kern/taal/spelling.py::hl_diagnose", "lines": [1301]},
-      {"target": "leeravontuur/kern/taal/spelling.py::hl_posities", "lines": [1301]},
-      {"target": "leeravontuur/kern/taal/spelling.py::lt_diagnose", "lines": [1296]}
+      {"target": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.nakijken", "lines": [1298]},
+      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.w", "lines": [1295]},
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_diagnose", "lines": [1302]},
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_posities", "lines": [1302]},
+      {"target": "leeravontuur/kern/taal/spelling.py::lt_diagnose", "lines": [1297]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1280,7 +1288,7 @@
      "name": "uitleg",
      "qualname": "HoofdlettersLeestekens.uitleg",
      "kind": "method",
-     "lines": [1303, 1305],
+     "lines": [1304, 1306],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1290,9 +1298,9 @@
      "docstring": "",
      "explanation": "The explanation.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.w", "lines": [1304]},
-      {"target": "leeravontuur/kern/taal/spelling.py::hl_uitleg", "lines": [1305]},
-      {"target": "leeravontuur/kern/taal/spelling.py::lt_uitleg", "lines": [1305]}
+      {"target": "leeravontuur/kern/taal/spelling.py::Spelling.w", "lines": [1305]},
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_uitleg", "lines": [1306]},
+      {"target": "leeravontuur/kern/taal/spelling.py::lt_uitleg", "lines": [1306]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1307,7 +1315,7 @@
    "name": "_gat_delen",
    "qualname": "_gat_delen",
    "kind": "function",
-   "lines": [44, 49],
+   "lines": [45, 50],
    "params": [
     {"name": "markup", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1320,16 +1328,16 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::gat_fouten", "lines": [61]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [55]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::gatwoord", "lines": [191]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::gat_fouten", "lines": [62]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [56]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::gatwoord", "lines": [192]}
    ]
   },
   {
    "name": "gat_uit",
    "qualname": "gat_uit",
    "kind": "function",
-   "lines": [52, 56],
+   "lines": [53, 57],
    "params": [
     {"name": "markup", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1338,35 +1346,35 @@
    "docstring": "\"tr[ei|ij]n\" → (\"trein\", \"tr_n\", (\"ei\", \"ij\"), \"trijn\"): het woord, het gat, de keuzes (op volgorde van het alfabet, zodat de volgorde niets verklapt) en de (eerste) foute vorm.",
    "explanation": "'tr[ei|ij]n' → ('trein', 'tr_n', ('ei', 'ij') in alphabetical order, 'trijn').",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::_gat_delen", "lines": [55]}
+    {"target": "leeravontuur/kern/taal/spelling.py::_gat_delen", "lines": [56]}
    ],
    "unresolved_calls": [],
    "external_calls": ["sorted", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::_doffe_klank_fouten", "lines": [239]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::_ei_au_fouten", "lines": [225]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::_eindletter_fouten", "lines": [218]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::gatwoord", "lines": [192]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [72]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::_doffe_klank_fouten", "lines": [240]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::_ei_au_fouten", "lines": [226]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::_eindletter_fouten", "lines": [219]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::gatwoord", "lines": [193]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [73]},
     {
      "caller": "tests/test_t3_spelling.py::TestGatUit.test_de_volgorde_van_de_keuzes_verklapt_niets",
-     "lines": [46]
+     "lines": [44]
     },
-    {"caller": "tests/test_t3_spelling.py::TestGatUit.test_voorbeelden", "lines": [40, 41, 42, 43]},
+    {"caller": "tests/test_t3_spelling.py::TestGatUit.test_voorbeelden", "lines": [38, 39, 40, 41]},
     {
      "caller": "tests/test_t3_spelling.py::TestLijsten.test_elk_woord_heeft_een_foute_vorm_die_niet_juist_is",
-     "lines": [87]
+     "lines": [85]
     },
-    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_elk_woord_is_volledig", "lines": [54]},
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_gat_met_meer_keuzes", "lines": [33, 35]}
+    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_elk_woord_is_volledig", "lines": [52]},
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_gat_met_meer_keuzes", "lines": [31, 33]}
    ]
   },
   {
    "name": "gat_fouten",
    "qualname": "gat_fouten",
    "kind": "function",
-   "lines": [59, 62],
+   "lines": [60, 63],
    "params": [
     {"name": "markup", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1375,22 +1383,22 @@
    "docstring": "Alle foute vormen van een gat: \"ca[deau|do|doo]\" → [\"cado\", \"cadoo\"].",
    "explanation": "All wrong forms of a gap ('ca[deau|do|doo]' → ['cado', 'cadoo']).",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::_gat_delen", "lines": [61]}
+    {"target": "leeravontuur/kern/taal/spelling.py::_gat_delen", "lines": [62]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::_leenwoord_fouten", "lines": [260]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::_tekens_fouten", "lines": [254]},
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_gat_met_meer_keuzes", "lines": [34]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::_leenwoord_fouten", "lines": [261]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::_tekens_fouten", "lines": [255]},
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_gat_met_meer_keuzes", "lines": [32]}
    ]
   },
   {
    "name": "lijst",
    "qualname": "lijst",
    "kind": "function",
-   "lines": [66, 75],
+   "lines": [67, 76],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1399,70 +1407,70 @@
    "docstring": "De woorden van een onderwerp (\"mv\", \"vk\", \"lg\", \"el\", \"ei\", \"dk\"). Een woord met een gat (\"hon[d|t]\") krijgt er het woord bij, als \"woord\" en als \"antwoord\".",
    "explanation": "The words of a topic (mv, vk, lg, el, ei, dk, tk, lw, hl); a gap word gets its word and answer filled in.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [72]}
+    {"target": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [73]}
    ],
    "unresolved_calls": [],
    "external_calls": [".read_text", "json.loads"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.woorden", "lines": [1026]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [976]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.woorden", "lines": [1027]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [977]},
     {
      "caller": "tests/test_t2_spelling.py::TestDenkfouten.test_elke_melding_past_in_twee_regels_en_verklapt_niets",
-     "lines": [201]
+     "lines": [192]
     },
-    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [185]},
-    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [76]},
+    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [176]},
+    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [73]},
     {
      "caller": "tests/test_t2_spelling.py::TestLijsten.test_elk_woord_heeft_een_foute_vorm_die_niet_juist_is",
-     "lines": [55]
+     "lines": [52]
     },
-    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_elk_woord_is_volledig", "lines": [32]},
-    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_elke_regel_komt_voor", "lines": [51]},
-    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_het_gat_en_het_splitsen", "lines": [64]},
+    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_elk_woord_is_volledig", "lines": [29]},
+    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_elke_regel_komt_voor", "lines": [48]},
+    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_het_gat_en_het_splitsen", "lines": [61]},
     {
      "caller": "tests/test_t3_spelling.py::TestDenkfouten.test_elke_melding_past_in_twee_regels_en_verklapt_niets",
-     "lines": [271]
+     "lines": [263]
     },
-    {"caller": "tests/test_t3_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [262]},
-    {"caller": "tests/test_t3_spelling.py::TestDenkfouten.test_uitleg_tips_en_spiekbrief", "lines": [282]},
-    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [95]},
+    {"caller": "tests/test_t3_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [254]},
+    {"caller": "tests/test_t3_spelling.py::TestDenkfouten.test_uitleg_tips_en_spiekbrief", "lines": [274]},
+    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [93]},
     {
      "caller": "tests/test_t3_spelling.py::TestLijsten.test_elk_woord_heeft_een_foute_vorm_die_niet_juist_is",
-     "lines": [84]
+     "lines": [82]
     },
-    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_elk_woord_is_volledig", "lines": [53]},
-    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_elke_regel_komt_voor", "lines": [71]},
-    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_het_verlengde_woord", "lines": [75]},
+    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_elk_woord_is_volledig", "lines": [51]},
+    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_elke_regel_komt_voor", "lines": [69]},
+    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_het_verlengde_woord", "lines": [73]},
     {
      "caller": "tests/test_t3_spelling.py::TestVerlengstap.test_ei_en_doffe_klank_zonder_stap",
-     "lines": [213]
+     "lines": [205]
     },
-    {"caller": "tests/test_t3_spelling.py::TestVragen.test_ei_en_au_hebben_geen_typvraag", "lines": [179]},
+    {"caller": "tests/test_t3_spelling.py::TestVragen.test_ei_en_au_hebben_geen_typvraag", "lines": [171]},
     {
      "caller": "tests/test_t4_spelling.py::TestDenkfouten.test_elke_melding_past_in_twee_regels_en_verklapt_niets",
-     "lines": [268]
+     "lines": [260]
     },
-    {"caller": "tests/test_t4_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [256]},
+    {"caller": "tests/test_t4_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [248]},
     {
      "caller": "tests/test_t4_spelling.py::TestLeerstofVerklaptNiets.test_geen_woord_van_de_lijst_als_voorbeeld",
-     "lines": [399]
+     "lines": [391]
     },
     {
      "caller": "tests/test_t4_spelling.py::TestLeerstofVerklaptNiets.test_hoofdletters_geen_naam_uit_een_zin",
-     "lines": [408]
+     "lines": [400]
     },
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_elke_regel_komt_voor", "lines": [59]},
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_tekens_en_leenwoorden_volledig", "lines": [40]},
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_trema_en_accent_nooit_typen", "lines": [89]},
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_zinnen_van_hoofdletters", "lines": [63]}
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_elke_regel_komt_voor", "lines": [57]},
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_tekens_en_leenwoorden_volledig", "lines": [38]},
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_trema_en_accent_nooit_typen", "lines": [87]},
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_zinnen_van_hoofdletters", "lines": [61]}
    ]
   },
   {
    "name": "normaal",
    "qualname": "normaal",
    "kind": "function",
-   "lines": [78, 80],
+   "lines": [79, 81],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1475,30 +1483,30 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.lees_vraag", "lines": [1089]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.nakijken", "lines": [1095, 1096]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [413, 416, 420, 423, 425]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::foute_vormen", "lines": [270, 273]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::nakijken_stap", "lines": [943]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [912, 926, 931]},
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.klaar", "lines": [356]},
-    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [81]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.lees_vraag", "lines": [1090]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.nakijken", "lines": [1096, 1097]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [414, 417, 421, 424, 426]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::foute_vormen", "lines": [271, 274]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::nakijken_stap", "lines": [944]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [913, 927, 932]},
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.klaar", "lines": [317]},
+    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [78]},
     {
      "caller": "tests/test_t2_spelling.py::TestLijsten.test_elk_woord_heeft_een_foute_vorm_die_niet_juist_is",
-     "lines": [58, 60]
+     "lines": [55, 57]
     },
     {
      "caller": "tests/test_t3_spelling.py::TestLijsten.test_elk_woord_heeft_een_foute_vorm_die_niet_juist_is",
-     "lines": [89]
+     "lines": [87]
     },
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_tekens_en_leenwoorden_volledig", "lines": [51]}
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_tekens_en_leenwoorden_volledig", "lines": [49]}
    ]
   },
   {
    "name": "antwoorden",
    "qualname": "antwoorden",
    "kind": "function",
-   "lines": [83, 85],
+   "lines": [84, 86],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1511,31 +1519,31 @@
    "external_calls": ["isinstance", "list"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.nakijken", "lines": [1096]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [420]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::foute_vormen", "lines": [270]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::juist", "lines": [89]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [912]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::uitleg", "lines": [680, 690]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.nakijken", "lines": [1097]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [421]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::foute_vormen", "lines": [271]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::juist", "lines": [90]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [913]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::uitleg", "lines": [681, 691]},
     {
      "caller": "tests/test_t2_spelling.py::TestDenkfouten.test_elke_melding_past_in_twee_regels_en_verklapt_niets",
-     "lines": [204]
+     "lines": [195]
     },
-    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [81]},
+    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [78]},
     {
      "caller": "tests/test_t2_spelling.py::TestLijsten.test_elk_woord_heeft_een_foute_vorm_die_niet_juist_is",
-     "lines": [58]
+     "lines": [55]
     },
-    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_elk_woord_is_volledig", "lines": [38]},
-    {"caller": "tests/test_t4_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [257]},
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_tekens_en_leenwoorden_volledig", "lines": [51]}
+    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_elk_woord_is_volledig", "lines": [35]},
+    {"caller": "tests/test_t4_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [249]},
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_tekens_en_leenwoorden_volledig", "lines": [49]}
    ]
   },
   {
    "name": "juist",
    "qualname": "juist",
    "kind": "function",
-   "lines": [88, 89],
+   "lines": [89, 90],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1544,46 +1552,46 @@
    "docstring": "",
    "explanation": "The right answer of a word.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::antwoorden", "lines": [89]}
+    {"target": "leeravontuur/kern/taal/spelling.py::antwoorden", "lines": [90]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1053]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.woorden", "lines": [1028]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [425]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::past", "lines": [986, 987]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::uitleg", "lines": [682]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::zin_met_fout", "lines": [896]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::zin_met_puntjes", "lines": [1014]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1054]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.woorden", "lines": [1029]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [426]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::past", "lines": [987, 988]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::uitleg", "lines": [683]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::zin_met_fout", "lines": [897]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::zin_met_puntjes", "lines": [1015]},
     {
      "caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.juist_met_hulp",
-     "lines": [163, 165, 166]
+     "lines": [124, 126, 127]
     },
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.leg_zin", "lines": [174]},
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.stappen_regels", "lines": [228]},
-    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [186]},
-    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_uitleg_en_tips", "lines": [210]},
-    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [77]},
-    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_elk_woord_is_volledig", "lines": [47]},
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.leg_zin", "lines": [135]},
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.stappen_regels", "lines": [189]},
+    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [177]},
+    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_uitleg_en_tips", "lines": [201]},
+    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [74]},
+    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_elk_woord_is_volledig", "lines": [44]},
     {
      "caller": "tests/test_t4_spelling.py::TestDenkfouten.test_elke_melding_past_in_twee_regels_en_verklapt_niets",
-     "lines": [271]
+     "lines": [263]
     },
     {
      "caller": "tests/test_t4_spelling.py::TestLeerstofVerklaptNiets.test_geen_woord_van_de_lijst_als_voorbeeld",
-     "lines": [400]
+     "lines": [392]
     },
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_trema_en_accent_nooit_typen", "lines": [90]},
-    {"caller": "tests/test_t4_spelling.py::TestVragen.test_ascii_modus", "lines": [223, 226]}
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_trema_en_accent_nooit_typen", "lines": [88]},
+    {"caller": "tests/test_t4_spelling.py::TestVragen.test_ascii_modus", "lines": [215, 218]}
    ]
   },
   {
    "name": "sleutelwoord",
    "qualname": "sleutelwoord",
    "kind": "function",
-   "lines": [92, 97],
+   "lines": [93, 98],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null},
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -1597,23 +1605,23 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.kies_onderwerp", "lines": [1033]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1049]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [976]},
-    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_elk_woord_is_volledig", "lines": [33]},
-    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_elk_woord_is_volledig", "lines": [56]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.kies_onderwerp", "lines": [1034]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1050]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [977]},
+    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_elk_woord_is_volledig", "lines": [30]},
+    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_elk_woord_is_volledig", "lines": [54]},
     {
      "caller": "tests/test_t4_spelling.py::TestLeerstofVerklaptNiets.test_geen_woord_van_de_lijst_als_voorbeeld",
-     "lines": [400]
+     "lines": [392]
     },
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_tekens_en_leenwoorden_volledig", "lines": [43]}
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_tekens_en_leenwoorden_volledig", "lines": [41]}
    ]
   },
   {
    "name": "met_teken",
    "qualname": "met_teken",
    "kind": "function",
-   "lines": [100, 102],
+   "lines": [101, 103],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1626,14 +1634,14 @@
    "external_calls": ["any"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.woorden", "lines": [1028]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::past", "lines": [986, 987]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::zin_met_fout", "lines": [887]},
-    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [77]},
-    {"caller": "tests/test_t2_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [113]},
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_trema_en_accent_nooit_typen", "lines": [90]},
-    {"caller": "tests/test_t4_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [133]},
-    {"caller": "tests/test_t4_spelling.py::TestVragen.test_ascii_modus", "lines": [223, 226]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.woorden", "lines": [1029]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::past", "lines": [987, 988]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::zin_met_fout", "lines": [888]},
+    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [74]},
+    {"caller": "tests/test_t2_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [104]},
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_trema_en_accent_nooit_typen", "lines": [88]},
+    {"caller": "tests/test_t4_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [125]},
+    {"caller": "tests/test_t4_spelling.py::TestVragen.test_ascii_modus", "lines": [215, 218]},
     {"caller": "tests/test_t5_woordenschat.py::TestVragen.test_ascii_modus", "lines": [170]}
    ]
   },
@@ -1641,7 +1649,7 @@
    "name": "_klinker",
    "qualname": "_klinker",
    "kind": "function",
-   "lines": [105, 106],
+   "lines": [106, 107],
    "params": [
     {"name": "c", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1654,16 +1662,16 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::_lettergreep_fouten", "lines": [206]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::_meervoud_fouten", "lines": [137]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::verdubbel", "lines": [111, 112]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::_lettergreep_fouten", "lines": [207]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::_meervoud_fouten", "lines": [138]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::verdubbel", "lines": [112, 113]}
    ]
   },
   {
    "name": "verdubbel",
    "qualname": "verdubbel",
    "kind": "function",
-   "lines": [109, 114],
+   "lines": [110, 115],
    "params": [
     {"name": "woord", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1672,7 +1680,7 @@
    "docstring": "bal → ball (een korte klank voor één medeklinker): None als dat niet past.",
    "explanation": "bal → ball (a short sound before one consonant), or None.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::_klinker", "lines": [111, 112]}
+    {"target": "leeravontuur/kern/taal/spelling.py::_klinker", "lines": [112, 113]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len"],
@@ -1680,16 +1688,16 @@
    "called_by": [
     {
      "caller": "leeravontuur/kern/taal/spelling.py::_meervoud_fouten",
-     "lines": [139, 140, 145, 146, 148, 149]
+     "lines": [140, 141, 146, 147, 149, 150]
     },
-    {"caller": "leeravontuur/kern/taal/spelling.py::_verkleinwoord_fouten", "lines": [163, 164]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::_verkleinwoord_fouten", "lines": [164, 165]}
    ]
   },
   {
    "name": "_fz",
    "qualname": "_fz",
    "kind": "function",
-   "lines": [117, 118],
+   "lines": [118, 119],
    "params": [
     {"name": "woord", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1702,14 +1710,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::_meervoud_fouten", "lines": [142]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::_meervoud_fouten", "lines": [143]}
    ]
   },
   {
    "name": "_meervoud_fouten",
    "qualname": "_meervoud_fouten",
    "kind": "function",
-   "lines": [123, 153],
+   "lines": [124, 154],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1718,13 +1726,13 @@
    "docstring": "",
    "explanation": "The wrong plurals of a word, each with a code.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::_fz", "lines": [142]},
-    {"target": "leeravontuur/kern/taal/spelling.py::_klinker", "lines": [137]},
+    {"target": "leeravontuur/kern/taal/spelling.py::_fz", "lines": [143]},
+    {"target": "leeravontuur/kern/taal/spelling.py::_klinker", "lines": [138]},
     {
      "target": "leeravontuur/kern/taal/spelling.py::_meervoud_fouten.zet",
-     "lines": [131, 133, 135, 138, 140, 142, 144, 146]
+     "lines": [132, 134, 136, 139, 141, 143, 145, 147]
     },
-    {"target": "leeravontuur/kern/taal/spelling.py::verdubbel", "lines": [139, 140, 145, 146, 148, 149]}
+    {"target": "leeravontuur/kern/taal/spelling.py::verdubbel", "lines": [140, 141, 146, 147, 149, 150]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -1735,7 +1743,7 @@
    "name": "zet",
    "qualname": "_meervoud_fouten.zet",
    "kind": "nested",
-   "lines": [127, 128],
+   "lines": [128, 129],
    "params": [
     {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
     {"name": "code", "kind": "positional", "default": null, "annotation": null}
@@ -1751,7 +1759,7 @@
    "called_by": [
     {
      "caller": "leeravontuur/kern/taal/spelling.py::_meervoud_fouten",
-     "lines": [131, 133, 135, 138, 140, 142, 144, 146]
+     "lines": [132, 134, 136, 139, 141, 143, 145, 147]
     }
    ]
   },
@@ -1759,7 +1767,7 @@
    "name": "_verkleinwoord_fouten",
    "qualname": "_verkleinwoord_fouten",
    "kind": "function",
-   "lines": [156, 169],
+   "lines": [157, 170],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1768,7 +1776,7 @@
    "docstring": "",
    "explanation": "The wrong diminutives.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::verdubbel", "lines": [163, 164]}
+    {"target": "leeravontuur/kern/taal/spelling.py::verdubbel", "lines": [164, 165]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -1779,7 +1787,7 @@
    "name": "_gat_van",
    "qualname": "_gat_van",
    "kind": "function",
-   "lines": [172, 185],
+   "lines": [173, 186],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1792,17 +1800,17 @@
    "external_calls": ["len", "min"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::_lettergreep_fouten", "lines": [201]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [418]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::gatwoord", "lines": [194]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::splits_opties", "lines": [871]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::_lettergreep_fouten", "lines": [202]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [419]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::gatwoord", "lines": [195]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::splits_opties", "lines": [872]}
    ]
   },
   {
    "name": "gatwoord",
    "qualname": "gatwoord",
    "kind": "function",
-   "lines": [188, 197],
+   "lines": [189, 198],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1811,25 +1819,25 @@
    "docstring": "(\"b_men\", \"o\", (\"o\", \"oo\")): het woord met het gat, de juiste letters en de twee keuzes.",
    "explanation": "('b_men', 'o', ('o', 'oo')): the word with the gap, the right letters and the two choices.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::_gat_delen", "lines": [191]},
-    {"target": "leeravontuur/kern/taal/spelling.py::_gat_van", "lines": [194]},
-    {"target": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [192]}
+    {"target": "leeravontuur/kern/taal/spelling.py::_gat_delen", "lines": [192]},
+    {"target": "leeravontuur/kern/taal/spelling.py::_gat_van", "lines": [195]},
+    {"target": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [193]}
    ],
    "unresolved_calls": [],
    "external_calls": ["sorted", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1067]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [415]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [924]},
-    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_het_gat_en_het_splitsen", "lines": [65]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1068]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [416]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [925]},
+    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_het_gat_en_het_splitsen", "lines": [62]}
    ]
   },
   {
    "name": "_lettergreep_fouten",
    "qualname": "_lettergreep_fouten",
    "kind": "function",
-   "lines": [200, 208],
+   "lines": [201, 209],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1838,8 +1846,8 @@
    "docstring": "",
    "explanation": "The wrong forms of a syllable word.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::_gat_van", "lines": [201]},
-    {"target": "leeravontuur/kern/taal/spelling.py::_klinker", "lines": [206]}
+    {"target": "leeravontuur/kern/taal/spelling.py::_gat_van", "lines": [202]},
+    {"target": "leeravontuur/kern/taal/spelling.py::_klinker", "lines": [207]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len"],
@@ -1850,7 +1858,7 @@
    "name": "_eindletter_fouten",
    "qualname": "_eindletter_fouten",
    "kind": "function",
-   "lines": [216, 221],
+   "lines": [217, 222],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1859,7 +1867,7 @@
    "docstring": "",
    "explanation": "The wrong end letters (d/t, b/p, g/ch).",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [218]}
+    {"target": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [219]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -1870,7 +1878,7 @@
    "name": "_ei_au_fouten",
    "qualname": "_ei_au_fouten",
    "kind": "function",
-   "lines": [224, 225],
+   "lines": [225, 226],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1879,7 +1887,7 @@
    "docstring": "",
    "explanation": "The wrong ei/ij or au/ou form.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [225]}
+    {"target": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [226]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -1890,7 +1898,7 @@
    "name": "_dk_code",
    "qualname": "_dk_code",
    "kind": "function",
-   "lines": [228, 235],
+   "lines": [229, 236],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null},
     {"name": "vorm", "kind": "positional", "default": null, "annotation": null}
@@ -1904,14 +1912,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::_doffe_klank_fouten", "lines": [240, 242]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::_doffe_klank_fouten", "lines": [241, 243]}
    ]
   },
   {
    "name": "_doffe_klank_fouten",
    "qualname": "_doffe_klank_fouten",
    "kind": "function",
-   "lines": [238, 243],
+   "lines": [239, 244],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1920,8 +1928,8 @@
    "docstring": "",
    "explanation": "The wrong forms of -ig, -lijk, -heid, be-, ge-, ver-.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::_dk_code", "lines": [240, 242]},
-    {"target": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [239]}
+    {"target": "leeravontuur/kern/taal/spelling.py::_dk_code", "lines": [241, 243]},
+    {"target": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [240]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -1932,7 +1940,7 @@
    "name": "_tekens_fouten",
    "qualname": "_tekens_fouten",
    "kind": "function",
-   "lines": [252, 255],
+   "lines": [253, 256],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1941,7 +1949,7 @@
    "docstring": "",
    "explanation": "The wrong forms with a diaeresis, apostrophe or hyphen.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::gat_fouten", "lines": [254]}
+    {"target": "leeravontuur/kern/taal/spelling.py::gat_fouten", "lines": [255]}
    ],
    "unresolved_calls": [],
    "external_calls": ["list"],
@@ -1952,7 +1960,7 @@
    "name": "_leenwoord_fouten",
    "qualname": "_leenwoord_fouten",
    "kind": "function",
-   "lines": [258, 260],
+   "lines": [259, 261],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1961,7 +1969,7 @@
    "docstring": "De foute vorm die kinderen het meest schrijven eerst (kado), dan die van het gat (cado).",
    "explanation": "The wrong form children write most first (kado), then the gap's (cado).",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::gat_fouten", "lines": [260]}
+    {"target": "leeravontuur/kern/taal/spelling.py::gat_fouten", "lines": [261]}
    ],
    "unresolved_calls": [],
    "external_calls": ["list"],
@@ -1972,7 +1980,7 @@
    "name": "foute_vormen",
    "qualname": "foute_vormen",
    "kind": "function",
-   "lines": [268, 276],
+   "lines": [269, 277],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null},
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -1982,48 +1990,48 @@
    "docstring": "[(vorm, code)]: de foute vormen van dit woord (nooit een juiste, elk één keer).",
    "explanation": "[(form, code)]: the wrong forms of a word (never a right one, each once).",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::antwoorden", "lines": [270]},
-    {"target": "leeravontuur/kern/taal/spelling.py::normaal", "lines": [270, 273]}
+    {"target": "leeravontuur/kern/taal/spelling.py::antwoorden", "lines": [271]},
+    {"target": "leeravontuur/kern/taal/spelling.py::normaal", "lines": [271, 274]}
    ],
    "unresolved_calls": [],
    "external_calls": ["set"],
    "dynamic": [
-    {"kind": "subscript-call", "line": 272, "expr": "FOUTMAKER[soort]"}
+    {"kind": "subscript-call", "line": 273, "expr": "FOUTMAKER[soort]"}
    ],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1055]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [418, 422]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::past", "lines": [984]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::zin_met_fout", "lines": [887]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1056]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [419, 423]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::past", "lines": [985]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::zin_met_fout", "lines": [888]},
     {
      "caller": "tests/test_t2_spelling.py::TestDenkfouten.test_elke_melding_past_in_twee_regels_en_verklapt_niets",
-     "lines": [202]
+     "lines": [193]
     },
     {
      "caller": "tests/test_t2_spelling.py::TestLijsten.test_elk_woord_heeft_een_foute_vorm_die_niet_juist_is",
-     "lines": [56]
+     "lines": [53]
     },
     {
      "caller": "tests/test_t3_spelling.py::TestDenkfouten.test_elke_melding_past_in_twee_regels_en_verklapt_niets",
-     "lines": [272]
+     "lines": [264]
     },
     {
      "caller": "tests/test_t3_spelling.py::TestLijsten.test_elk_woord_heeft_een_foute_vorm_die_niet_juist_is",
-     "lines": [85]
+     "lines": [83]
     },
     {
      "caller": "tests/test_t4_spelling.py::TestDenkfouten.test_elke_melding_past_in_twee_regels_en_verklapt_niets",
-     "lines": [269]
+     "lines": [261]
     },
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_tekens_en_leenwoorden_volledig", "lines": [47]},
-    {"caller": "tests/test_t4_spelling.py::TestVragen.test_leenwoorden", "lines": [210]}
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_tekens_en_leenwoorden_volledig", "lines": [45]},
+    {"caller": "tests/test_t4_spelling.py::TestVragen.test_leenwoorden", "lines": [202]}
    ]
   },
   {
    "name": "diagnose",
    "qualname": "diagnose",
    "kind": "function",
-   "lines": [411, 429],
+   "lines": [412, 430],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null},
     {"name": "w", "kind": "positional", "default": null, "annotation": null},
@@ -2035,37 +2043,37 @@
    "docstring": "(code, wat het programma zegt) bij een fout antwoord, of None als het juist is.",
    "explanation": "(code, message) for a wrong answer, or None when right.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::_gat_van", "lines": [418]},
-    {"target": "leeravontuur/kern/taal/spelling.py::antwoorden", "lines": [420]},
-    {"target": "leeravontuur/kern/taal/spelling.py::foute_vormen", "lines": [418, 422]},
-    {"target": "leeravontuur/kern/taal/spelling.py::gatwoord", "lines": [415]},
-    {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [425]},
-    {"target": "leeravontuur/kern/taal/spelling.py::normaal", "lines": [413, 416, 420, 423, 425]}
+    {"target": "leeravontuur/kern/taal/spelling.py::_gat_van", "lines": [419]},
+    {"target": "leeravontuur/kern/taal/spelling.py::antwoorden", "lines": [421]},
+    {"target": "leeravontuur/kern/taal/spelling.py::foute_vormen", "lines": [419, 423]},
+    {"target": "leeravontuur/kern/taal/spelling.py::gatwoord", "lines": [416]},
+    {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [426]},
+    {"target": "leeravontuur/kern/taal/spelling.py::normaal", "lines": [414, 417, 421, 424, 426]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.diagnose", "lines": [1099]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [959]},
-    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_de_bekende_fouten", "lines": [181]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.diagnose", "lines": [1100]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [960]},
+    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_de_bekende_fouten", "lines": [172]},
     {
      "caller": "tests/test_t2_spelling.py::TestDenkfouten.test_elke_melding_past_in_twee_regels_en_verklapt_niets",
-     "lines": [197]
+     "lines": [188]
     },
-    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_het_gat", "lines": [190, 191]},
-    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [186]},
-    {"caller": "tests/test_t3_spelling.py::TestDenkfouten.test_de_bekende_fouten", "lines": [251]},
-    {"caller": "tests/test_t3_spelling.py::TestDenkfouten.test_het_gat", "lines": [255, 256, 257, 258]},
-    {"caller": "tests/test_t3_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [263]},
-    {"caller": "tests/test_t4_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [258]}
+    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_het_gat", "lines": [181, 182]},
+    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [177]},
+    {"caller": "tests/test_t3_spelling.py::TestDenkfouten.test_de_bekende_fouten", "lines": [243]},
+    {"caller": "tests/test_t3_spelling.py::TestDenkfouten.test_het_gat", "lines": [247, 248, 249, 250]},
+    {"caller": "tests/test_t3_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [255]},
+    {"caller": "tests/test_t4_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [250]}
    ]
   },
   {
    "name": "uitleg",
    "qualname": "uitleg",
    "kind": "function",
-   "lines": [676, 691],
+   "lines": [677, 692],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null},
     {"name": "w", "kind": "positional", "default": null, "annotation": null},
@@ -2076,27 +2084,27 @@
    "docstring": "Na het nakijken: het juiste woord, met de regel.",
    "explanation": "After checking: the right word with its rule.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::antwoorden", "lines": [680, 690]},
-    {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [682]}
+    {"target": "leeravontuur/kern/taal/spelling.py::antwoorden", "lines": [681, 691]},
+    {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [683]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.uitleg", "lines": [1102]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [915, 926]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.uitleg", "lines": [1103]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [916, 927]},
     {
      "caller": "tests/test_t3_spelling.py::TestDenkfouten.test_uitleg_tips_en_spiekbrief",
-     "lines": [283, 290, 291]
+     "lines": [275, 282, 283]
     },
-    {"caller": "tests/test_t4_spelling.py::TestDenkfouten.test_uitleg_tips_en_spiekbrief", "lines": [280]}
+    {"caller": "tests/test_t4_spelling.py::TestDenkfouten.test_uitleg_tips_en_spiekbrief", "lines": [272]}
    ]
   },
   {
    "name": "stukken",
    "qualname": "stukken",
    "kind": "function",
-   "lines": [719, 730],
+   "lines": [720, 731],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2109,22 +2117,22 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.lees_vraag", "lines": [1282]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1268]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::hl_fouten", "lines": [780]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::hl_juiste_woorden", "lines": [775]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::hl_namen", "lines": [736]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::hl_uitleg", "lines": [805]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::hl_valkuilen", "lines": [749]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::hl_zin", "lines": [763]},
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_zinnen_van_hoofdletters", "lines": [78, 82]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.lees_vraag", "lines": [1283]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1269]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::hl_fouten", "lines": [781]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::hl_juiste_woorden", "lines": [776]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::hl_namen", "lines": [737]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::hl_uitleg", "lines": [806]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::hl_valkuilen", "lines": [750]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::hl_zin", "lines": [764]},
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_zinnen_van_hoofdletters", "lines": [76, 80]}
    ]
   },
   {
    "name": "hl_namen",
    "qualname": "hl_namen",
    "kind": "function",
-   "lines": [733, 743],
+   "lines": [734, 744],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2133,24 +2141,24 @@
    "docstring": "{positie: soort} van de woorden met een hoofdletter; het eerste woord heet \"begin\".",
    "explanation": "{position: kind} of the words with a capital; the first word is 'begin'.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [736]}
+    {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [737]}
    ],
    "unresolved_calls": [],
    "external_calls": ["enumerate"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1270]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::hl_diagnose", "lines": [789]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::hl_fouten", "lines": [783]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::hl_uitleg", "lines": [807]},
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_zinnen_van_hoofdletters", "lines": [74]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1271]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::hl_diagnose", "lines": [790]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::hl_fouten", "lines": [784]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::hl_uitleg", "lines": [808]},
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_zinnen_van_hoofdletters", "lines": [72]}
    ]
   },
   {
    "name": "hl_valkuilen",
    "qualname": "hl_valkuilen",
    "kind": "function",
-   "lines": [746, 749],
+   "lines": [747, 750],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2159,22 +2167,22 @@
    "docstring": "{positie: soort} van de woorden die klein blijven, ook al denk je aan een hoofdletter (vrijdag, noorden).",
    "explanation": "{position: kind} of words that stay lower case though you'd think of a capital (vrijdag, noorden).",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [749]}
+    {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [750]}
    ],
    "unresolved_calls": [],
    "external_calls": ["enumerate"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::hl_diagnose", "lines": [789]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::hl_fouten", "lines": [781]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::hl_uitleg", "lines": [808]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::hl_diagnose", "lines": [790]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::hl_fouten", "lines": [782]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::hl_uitleg", "lines": [809]}
    ]
   },
   {
    "name": "hl_antwoord",
    "qualname": "hl_antwoord",
    "kind": "function",
-   "lines": [752, 753],
+   "lines": [753, 754],
    "params": [
     {"name": "posities", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2187,16 +2195,16 @@
    "external_calls": ["sorted", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.lees_vraag", "lines": [1282]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1270]},
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.toets", "lines": [268]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.lees_vraag", "lines": [1283]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1271]},
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.toets", "lines": [229]}
    ]
   },
   {
    "name": "hl_posities",
    "qualname": "hl_posities",
    "kind": "function",
-   "lines": [756, 757],
+   "lines": [757, 758],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2209,16 +2217,16 @@
    "external_calls": ["int", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.diagnose", "lines": [1301]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.nakijken", "lines": [1291]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [954]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.diagnose", "lines": [1302]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.nakijken", "lines": [1292]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [955]}
    ]
   },
   {
    "name": "hl_zin",
    "qualname": "hl_zin",
    "kind": "function",
-   "lines": [760, 770],
+   "lines": [761, 771],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null},
     {"name": "fout", "kind": "positional", "default": "None", "annotation": null}
@@ -2228,22 +2236,22 @@
    "docstring": "De Zin om aan te duiden: alles in kleine letters; met fout = (positie, tekst) één woord fout geschreven.",
    "explanation": "The Zin to mark: all lower case; with fout one word misspelled.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [763]},
-    {"target": "leeravontuur/kern/taal/zinnen.py::Woord", "lines": [765, 767, 769]},
-    {"target": "leeravontuur/kern/taal/zinnen.py::Zin", "lines": [770]}
+    {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [764]},
+    {"target": "leeravontuur/kern/taal/zinnen.py::Woord", "lines": [766, 768, 770]},
+    {"target": "leeravontuur/kern/taal/zinnen.py::Zin", "lines": [771]}
    ],
    "unresolved_calls": [],
    "external_calls": ["enumerate"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1266, 1269]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1267, 1270]}
    ]
   },
   {
    "name": "hl_juiste_woorden",
    "qualname": "hl_juiste_woorden",
    "kind": "function",
-   "lines": [773, 775],
+   "lines": [774, 776],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2252,20 +2260,20 @@
    "docstring": "De woorden van de zin zoals hij hoort (om na het nakijken te tonen).",
    "explanation": "The sentence's words as they should be.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [775]}
+    {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [776]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.leg_zin", "lines": [173]}
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.leg_zin", "lines": [134]}
    ]
   },
   {
    "name": "hl_fouten",
    "qualname": "hl_fouten",
    "kind": "function",
-   "lines": [778, 784],
+   "lines": [779, 785],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2274,23 +2282,24 @@
    "docstring": "[(positie, foute tekst, code)]: de fouten die de foutenjager kan maken (niet in het eerste woord).",
    "explanation": "[(position, wrong text, code)]: the errors the error hunter can make (not in the first word).",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::hl_namen", "lines": [783]},
-    {"target": "leeravontuur/kern/taal/spelling.py::hl_valkuilen", "lines": [781]},
-    {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [780]}
+    {"target": "leeravontuur/kern/taal/spelling.py::hl_namen", "lines": [784]},
+    {"target": "leeravontuur/kern/taal/spelling.py::hl_valkuilen", "lines": [782]},
+    {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [781]},
+    {"target": "leeravontuur/kern/werkwijze.py::hoofdletter", "lines": [782]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.past", "lines": [1240]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1264]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.past", "lines": [1241]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1265]}
    ]
   },
   {
    "name": "hl_diagnose",
    "qualname": "hl_diagnose",
    "kind": "function",
-   "lines": [787, 801],
+   "lines": [788, 802],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null},
     {"name": "gekozen", "kind": "positional", "default": null, "annotation": null}
@@ -2300,18 +2309,18 @@
    "docstring": "(code, wat het programma zegt) als de aangeduide woorden niet kloppen, of None.",
    "explanation": "(code, message) when the marked words don't match, or None.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::hl_namen", "lines": [789]},
-    {"target": "leeravontuur/kern/taal/spelling.py::hl_valkuilen", "lines": [789]}
+    {"target": "leeravontuur/kern/taal/spelling.py::hl_namen", "lines": [790]},
+    {"target": "leeravontuur/kern/taal/spelling.py::hl_valkuilen", "lines": [790]}
    ],
    "unresolved_calls": [],
    "external_calls": ["min", "set", "sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.diagnose", "lines": [1301]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [954]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.diagnose", "lines": [1302]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [955]},
     {
      "caller": "tests/test_t4_spelling.py::TestDenkfouten.test_hoofdletters",
-     "lines": [246, 247, 248, 249, 250, 251, 252]
+     "lines": [238, 239, 240, 241, 242, 243, 244]
     }
    ]
   },
@@ -2319,7 +2328,7 @@
    "name": "hl_uitleg",
    "qualname": "hl_uitleg",
    "kind": "function",
-   "lines": [804, 811],
+   "lines": [805, 812],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2328,23 +2337,23 @@
    "docstring": "",
    "explanation": "Why these words get a capital.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::hl_namen", "lines": [807]},
-    {"target": "leeravontuur/kern/taal/spelling.py::hl_valkuilen", "lines": [808]},
-    {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [805]}
+    {"target": "leeravontuur/kern/taal/spelling.py::hl_namen", "lines": [808]},
+    {"target": "leeravontuur/kern/taal/spelling.py::hl_valkuilen", "lines": [809]},
+    {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [806]}
    ],
    "unresolved_calls": [],
    "external_calls": ["sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.uitleg", "lines": [1305]},
-    {"caller": "tests/test_t4_spelling.py::TestDenkfouten.test_uitleg_tips_en_spiekbrief", "lines": [282]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.uitleg", "lines": [1306]},
+    {"caller": "tests/test_t4_spelling.py::TestDenkfouten.test_uitleg_tips_en_spiekbrief", "lines": [274]}
    ]
   },
   {
    "name": "lt_delen",
    "qualname": "lt_delen",
    "kind": "function",
-   "lines": [814, 818],
+   "lines": [815, 819],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2357,19 +2366,19 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1260, 1261]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::lt_diagnose", "lines": [838]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::lt_juiste_zin", "lines": [827]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::lt_opties", "lines": [832]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::lt_vraagzin", "lines": [822]},
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_zinnen_van_hoofdletters", "lines": [68]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1261, 1262]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::lt_diagnose", "lines": [839]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::lt_juiste_zin", "lines": [828]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::lt_opties", "lines": [833]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::lt_vraagzin", "lines": [823]},
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_zinnen_van_hoofdletters", "lines": [66]}
    ]
   },
   {
    "name": "lt_vraagzin",
    "qualname": "lt_vraagzin",
    "kind": "function",
-   "lines": [821, 823],
+   "lines": [822, 824],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2378,20 +2387,20 @@
    "docstring": "",
    "explanation": "The sentence with the punctuation gap.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::lt_delen", "lines": [822]}
+    {"target": "leeravontuur/kern/taal/spelling.py::lt_delen", "lines": [823]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1259]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1260]}
    ]
   },
   {
    "name": "lt_juiste_zin",
    "qualname": "lt_juiste_zin",
    "kind": "function",
-   "lines": [826, 828],
+   "lines": [827, 829],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2400,20 +2409,20 @@
    "docstring": "",
    "explanation": "The sentence with the right mark.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::lt_delen", "lines": [827]}
+    {"target": "leeravontuur/kern/taal/spelling.py::lt_delen", "lines": [828]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::lt_uitleg", "lines": [851]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::lt_uitleg", "lines": [852]}
    ]
   },
   {
    "name": "lt_opties",
    "qualname": "lt_opties",
    "kind": "function",
-   "lines": [831, 833],
+   "lines": [832, 834],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2422,20 +2431,20 @@
    "docstring": "",
    "explanation": "The punctuation choices.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::lt_delen", "lines": [832]}
+    {"target": "leeravontuur/kern/taal/spelling.py::lt_delen", "lines": [833]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1261]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1262]}
    ]
   },
   {
    "name": "lt_diagnose",
    "qualname": "lt_diagnose",
    "kind": "function",
-   "lines": [836, 847],
+   "lines": [837, 848],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null},
     {"name": "gekozen", "kind": "positional", "default": null, "annotation": null}
@@ -2445,20 +2454,20 @@
    "docstring": "gekozen = de tekst van de optie (\"? (vraagteken)\").",
    "explanation": "(code, message) for a wrong punctuation mark (chosen = the option text).",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::lt_delen", "lines": [838]}
+    {"target": "leeravontuur/kern/taal/spelling.py::lt_delen", "lines": [839]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.diagnose", "lines": [1296]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.diagnose", "lines": [1297]}
    ]
   },
   {
    "name": "lt_uitleg",
    "qualname": "lt_uitleg",
    "kind": "function",
-   "lines": [850, 851],
+   "lines": [851, 852],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2467,20 +2476,20 @@
    "docstring": "",
    "explanation": "Why this punctuation mark.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::lt_juiste_zin", "lines": [851]}
+    {"target": "leeravontuur/kern/taal/spelling.py::lt_juiste_zin", "lines": [852]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.uitleg", "lines": [1305]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.uitleg", "lines": [1306]}
    ]
   },
   {
    "name": "_hl_stappen",
    "qualname": "_hl_stappen",
    "kind": "function",
-   "lines": [854, 862],
+   "lines": [855, 863],
    "params": [
     {"name": "v", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2489,20 +2498,20 @@
    "docstring": "",
    "explanation": "The steps of the capitals error hunter.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/werkwoorden.py::Stap", "lines": [858, 861]}
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::Stap", "lines": [859, 862]}
    ],
    "unresolved_calls": [],
    "external_calls": ["tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [910]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [911]}
    ]
   },
   {
    "name": "splits_opties",
    "qualname": "splits_opties",
    "kind": "function",
-   "lines": [867, 880],
+   "lines": [868, 881],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2511,21 +2520,21 @@
    "docstring": "De keuze bij het splitsen: (de opties, het nummer van de juiste). Lang of kort, met de lettergrepen.",
    "explanation": "The choice when splitting: (options, number of the right one): long or short, with the syllables.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::_gat_van", "lines": [871]}
+    {"target": "leeravontuur/kern/taal/spelling.py::_gat_van", "lines": [872]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len", "min", "sorted", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [934]},
-    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_het_gat_en_het_splitsen", "lines": [70]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [935]},
+    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_het_gat_en_het_splitsen", "lines": [67]}
    ]
   },
   {
    "name": "zin_met_fout",
    "qualname": "zin_met_fout",
    "kind": "function",
-   "lines": [883, 903],
+   "lines": [884, 904],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null},
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -2535,28 +2544,29 @@
    "docstring": "(de Zin met het fout geschreven woord, de plaats van dat woord, de foute vorm) of None (geen zin).",
    "explanation": "(the Zin with the misspelled word, its position, the wrong form) or None.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::foute_vormen", "lines": [887]},
-    {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [896]},
-    {"target": "leeravontuur/kern/taal/spelling.py::met_teken", "lines": [887]},
-    {"target": "leeravontuur/kern/taal/zinnen.py::Woord", "lines": [898, 900]},
-    {"target": "leeravontuur/kern/taal/zinnen.py::Zin", "lines": [903]}
+    {"target": "leeravontuur/kern/taal/spelling.py::foute_vormen", "lines": [888]},
+    {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [897]},
+    {"target": "leeravontuur/kern/taal/spelling.py::met_teken", "lines": [888]},
+    {"target": "leeravontuur/kern/taal/zinnen.py::Woord", "lines": [899, 901]},
+    {"target": "leeravontuur/kern/taal/zinnen.py::Zin", "lines": [904]},
+    {"target": "leeravontuur/kern/werkwijze.py::hoofdletter", "lines": [898]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1062]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::past", "lines": [986]},
-    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [79]},
-    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [98]},
-    {"caller": "tests/test_t4_spelling.py::TestVragen.test_leenwoorden", "lines": [215]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1063]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::past", "lines": [987]},
+    {"caller": "tests/test_t2_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [76]},
+    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [96]},
+    {"caller": "tests/test_t4_spelling.py::TestVragen.test_leenwoorden", "lines": [207]}
    ]
   },
   {
    "name": "stappen",
    "qualname": "stappen",
    "kind": "function",
-   "lines": [906, 937],
+   "lines": [907, 938],
    "params": [
     {"name": "v", "kind": "positional", "default": null, "annotation": null},
     {"name": "direct", "kind": "positional", "default": "False", "annotation": null}
@@ -2566,42 +2576,42 @@
    "docstring": "De stappen van een vraag met invoer \"spellingstappen\". direct = meteen typen (Tab, of Moeilijk).",
    "explanation": "The steps of a 'spellingstappen' question; direct = type at once (Tab, or Moeilijk).",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::_hl_stappen", "lines": [910]},
-    {"target": "leeravontuur/kern/taal/spelling.py::antwoorden", "lines": [912]},
-    {"target": "leeravontuur/kern/taal/spelling.py::gatwoord", "lines": [924]},
-    {"target": "leeravontuur/kern/taal/spelling.py::normaal", "lines": [912, 926, 931]},
-    {"target": "leeravontuur/kern/taal/spelling.py::splits_opties", "lines": [934]},
-    {"target": "leeravontuur/kern/taal/spelling.py::uitleg", "lines": [915, 926]},
-    {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [911]},
-    {"target": "leeravontuur/kern/taal/werkwoorden.py::Stap", "lines": [915, 919, 925, 930, 935]}
+    {"target": "leeravontuur/kern/taal/spelling.py::_hl_stappen", "lines": [911]},
+    {"target": "leeravontuur/kern/taal/spelling.py::antwoorden", "lines": [913]},
+    {"target": "leeravontuur/kern/taal/spelling.py::gatwoord", "lines": [925]},
+    {"target": "leeravontuur/kern/taal/spelling.py::normaal", "lines": [913, 927, 932]},
+    {"target": "leeravontuur/kern/taal/spelling.py::splits_opties", "lines": [935]},
+    {"target": "leeravontuur/kern/taal/spelling.py::uitleg", "lines": [916, 927]},
+    {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [912]},
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::Stap", "lines": [916, 920, 926, 931, 936]}
    ],
    "unresolved_calls": [],
    "external_calls": ["tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.__init__", "lines": [45]},
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.wissel", "lines": [310]},
-    {"caller": "tests/test_t2_spelling.py::TestStappen.test_foutenjager", "lines": [225]},
-    {"caller": "tests/test_t2_spelling.py::TestStappen.test_splitsen", "lines": [238]},
-    {"caller": "tests/test_t2_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [121, 123]},
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.__init__", "lines": [44]},
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.wissel", "lines": [271]},
+    {"caller": "tests/test_t2_spelling.py::TestStappen.test_foutenjager", "lines": [216]},
+    {"caller": "tests/test_t2_spelling.py::TestStappen.test_splitsen", "lines": [229]},
+    {"caller": "tests/test_t2_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [112, 114]},
     {
      "caller": "tests/test_t3_spelling.py::TestDenkfouten.test_elke_melding_past_in_twee_regels_en_verklapt_niets",
-     "lines": [276]
+     "lines": [268]
     },
-    {"caller": "tests/test_t3_spelling.py::TestVerlengstap.test_eerst_verlengen_dan_het_gat", "lines": [191]},
+    {"caller": "tests/test_t3_spelling.py::TestVerlengstap.test_eerst_verlengen_dan_het_gat", "lines": [183]},
     {
      "caller": "tests/test_t3_spelling.py::TestVerlengstap.test_tab_en_moeilijk_vullen_meteen_het_gat_in",
-     "lines": [203]
+     "lines": [195]
     },
-    {"caller": "tests/test_t3_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [144, 146]},
-    {"caller": "tests/test_t4_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [143]}
+    {"caller": "tests/test_t3_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [136, 138]},
+    {"caller": "tests/test_t4_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [135]}
    ]
   },
   {
    "name": "nakijken_stap",
    "qualname": "nakijken_stap",
    "kind": "function",
-   "lines": [940, 943],
+   "lines": [941, 944],
    "params": [
     {"name": "stap", "kind": "positional", "default": null, "annotation": null},
     {"name": "antwoord", "kind": "positional", "default": null, "annotation": null}
@@ -2611,29 +2621,29 @@
    "docstring": "",
    "explanation": "Whether a step's answer is right.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::normaal", "lines": [943]}
+    {"target": "leeravontuur/kern/taal/spelling.py::normaal", "lines": [944]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [947]},
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.kies", "lines": [324]},
-    {"caller": "tests/test_t2_spelling.py::TestStappen.test_foutenjager", "lines": [228]},
-    {"caller": "tests/test_t2_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [125]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [948]},
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.kies", "lines": [285]},
+    {"caller": "tests/test_t2_spelling.py::TestStappen.test_foutenjager", "lines": [219]},
+    {"caller": "tests/test_t2_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [116]},
     {
      "caller": "tests/test_t3_spelling.py::TestVerlengstap.test_eerst_verlengen_dan_het_gat",
-     "lines": [193, 194, 198]
+     "lines": [185, 186, 190]
     },
-    {"caller": "tests/test_t3_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [148]},
-    {"caller": "tests/test_t4_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [145]}
+    {"caller": "tests/test_t3_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [140]},
+    {"caller": "tests/test_t4_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [137]}
    ]
   },
   {
    "name": "diagnose_stap",
    "qualname": "diagnose_stap",
    "kind": "function",
-   "lines": [946, 959],
+   "lines": [947, 960],
    "params": [
     {"name": "v", "kind": "positional", "default": null, "annotation": null},
     {"name": "stap", "kind": "positional", "default": null, "annotation": null},
@@ -2644,26 +2654,26 @@
    "docstring": "",
    "explanation": "(code, message) for a wrong step.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [959]},
-    {"target": "leeravontuur/kern/taal/spelling.py::hl_diagnose", "lines": [954]},
-    {"target": "leeravontuur/kern/taal/spelling.py::hl_posities", "lines": [954]},
-    {"target": "leeravontuur/kern/taal/spelling.py::nakijken_stap", "lines": [947]},
-    {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [950]}
+    {"target": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [960]},
+    {"target": "leeravontuur/kern/taal/spelling.py::hl_diagnose", "lines": [955]},
+    {"target": "leeravontuur/kern/taal/spelling.py::hl_posities", "lines": [955]},
+    {"target": "leeravontuur/kern/taal/spelling.py::nakijken_stap", "lines": [948]},
+    {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [951]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.kies", "lines": [330]},
-    {"caller": "tests/test_t2_spelling.py::TestStappen.test_foutenjager", "lines": [229, 230, 231]},
-    {"caller": "tests/test_t2_spelling.py::TestStappen.test_splitsen", "lines": [240, 241]},
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.kies", "lines": [291]},
+    {"caller": "tests/test_t2_spelling.py::TestStappen.test_foutenjager", "lines": [220, 221, 222]},
+    {"caller": "tests/test_t2_spelling.py::TestStappen.test_splitsen", "lines": [231, 232]},
     {
      "caller": "tests/test_t3_spelling.py::TestDenkfouten.test_elke_melding_past_in_twee_regels_en_verklapt_niets",
-     "lines": [276]
+     "lines": [268]
     },
     {
      "caller": "tests/test_t3_spelling.py::TestVerlengstap.test_eerst_verlengen_dan_het_gat",
-     "lines": [195, 199]
+     "lines": [187, 191]
     }
    ]
   },
@@ -2671,7 +2681,7 @@
    "name": "kort",
    "qualname": "kort",
    "kind": "function",
-   "lines": [962, 970],
+   "lines": [963, 971],
    "params": [
     {"name": "stap", "kind": "positional", "default": null, "annotation": null},
     {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -2685,15 +2695,15 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.kies", "lines": [327, 343]},
-    {"caller": "tests/test_t3_spelling.py::TestVerlengstap.test_eerst_verlengen_dan_het_gat", "lines": [196]}
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.kies", "lines": [288, 304]},
+    {"caller": "tests/test_t3_spelling.py::TestVerlengstap.test_eerst_verlengen_dan_het_gat", "lines": [188]}
    ]
   },
   {
    "name": "woord_van",
    "qualname": "woord_van",
    "kind": "function",
-   "lines": [975, 976],
+   "lines": [976, 977],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null},
     {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -2703,66 +2713,66 @@
    "docstring": "",
    "explanation": "The word stored under a key.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [976]},
-    {"target": "leeravontuur/kern/taal/spelling.py::sleutelwoord", "lines": [976]}
+    {"target": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [977]},
+    {"target": "leeravontuur/kern/taal/spelling.py::sleutelwoord", "lines": [977]}
    ],
    "unresolved_calls": [],
    "external_calls": ["next"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.maak_met", "lines": [1244]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.maak_met", "lines": [1038]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.w", "lines": [1084]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [950]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [911]},
-    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_de_bekende_fouten", "lines": [179]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.maak_met", "lines": [1245]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.maak_met", "lines": [1039]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.w", "lines": [1085]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [951]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [912]},
+    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_de_bekende_fouten", "lines": [170]},
     {
      "caller": "tests/test_t2_spelling.py::TestDenkfouten.test_elke_melding_past_in_twee_regels_en_verklapt_niets",
-     "lines": [197]
+     "lines": [188]
     },
-    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_het_gat", "lines": [189]},
-    {"caller": "tests/test_t2_spelling.py::TestScherm.test_kiezen", "lines": [325]},
-    {"caller": "tests/test_t2_spelling.py::TestStappen._vraag", "lines": [219]},
-    {"caller": "tests/test_t2_spelling.py::TestVragen.test_apostrof_typen", "lines": [136]},
-    {"caller": "tests/test_t2_spelling.py::TestVragen.test_twee_juiste_meervouden", "lines": [143]},
-    {"caller": "tests/test_t2_spelling.py::vaste_vraag", "lines": [250]},
-    {"caller": "tests/test_t3_spelling.py::TestDenkfouten.test_de_bekende_fouten", "lines": [249]},
+    {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_het_gat", "lines": [180]},
+    {"caller": "tests/test_t2_spelling.py::TestScherm.test_kiezen", "lines": [316]},
+    {"caller": "tests/test_t2_spelling.py::TestStappen._vraag", "lines": [210]},
+    {"caller": "tests/test_t2_spelling.py::TestVragen.test_apostrof_typen", "lines": [127]},
+    {"caller": "tests/test_t2_spelling.py::TestVragen.test_twee_juiste_meervouden", "lines": [134]},
+    {"caller": "tests/test_t2_spelling.py::vaste_vraag", "lines": [241]},
+    {"caller": "tests/test_t3_spelling.py::TestDenkfouten.test_de_bekende_fouten", "lines": [241]},
     {
      "caller": "tests/test_t3_spelling.py::TestDenkfouten.test_elke_melding_past_in_twee_regels_en_verklapt_niets",
-     "lines": [275]
+     "lines": [267]
     },
-    {"caller": "tests/test_t3_spelling.py::TestDenkfouten.test_het_gat", "lines": [254, 258]},
+    {"caller": "tests/test_t3_spelling.py::TestDenkfouten.test_het_gat", "lines": [246, 250]},
     {
      "caller": "tests/test_t3_spelling.py::TestDenkfouten.test_uitleg_tips_en_spiekbrief",
-     "lines": [290, 291]
+     "lines": [282, 283]
     },
-    {"caller": "tests/test_t3_spelling.py::TestScherm.test_kiezen_met_de_zin", "lines": [342]},
-    {"caller": "tests/test_t3_spelling.py::TestVerlengstap.vraag", "lines": [186]},
-    {"caller": "tests/test_t3_spelling.py::TestVragen.test_het_gat_toont_het_lidwoord", "lines": [153]},
-    {"caller": "tests/test_t3_spelling.py::TestVragen.test_kiezen_toont_de_zin", "lines": [171]},
-    {"caller": "tests/test_t3_spelling.py::TestVragen.test_typen_bij_de_eindletters", "lines": [162, 166]},
-    {"caller": "tests/test_t4_spelling.py::TestDenkfouten.test_hoofdletters", "lines": [245, 251, 252]},
+    {"caller": "tests/test_t3_spelling.py::TestScherm.test_kiezen_met_de_zin", "lines": [334]},
+    {"caller": "tests/test_t3_spelling.py::TestVerlengstap.vraag", "lines": [178]},
+    {"caller": "tests/test_t3_spelling.py::TestVragen.test_het_gat_toont_het_lidwoord", "lines": [145]},
+    {"caller": "tests/test_t3_spelling.py::TestVragen.test_kiezen_toont_de_zin", "lines": [163]},
+    {"caller": "tests/test_t3_spelling.py::TestVragen.test_typen_bij_de_eindletters", "lines": [154, 158]},
+    {"caller": "tests/test_t4_spelling.py::TestDenkfouten.test_hoofdletters", "lines": [237, 243, 244]},
     {
      "caller": "tests/test_t4_spelling.py::TestDenkfouten.test_uitleg_tips_en_spiekbrief",
-     "lines": [280, 282]
+     "lines": [272, 274]
     },
-    {"caller": "tests/test_t4_spelling.py::TestScherm.test_foutenjager", "lines": [331]},
-    {"caller": "tests/test_t4_spelling.py::TestVragen.test_foutenjager", "lines": [167]},
-    {"caller": "tests/test_t4_spelling.py::TestVragen.test_hoofdletters_aanduiden", "lines": [155]},
-    {"caller": "tests/test_t4_spelling.py::TestVragen.test_leenwoorden", "lines": [209, 215]},
-    {"caller": "tests/test_t4_spelling.py::TestVragen.test_leesteken", "lines": [179, 184]},
+    {"caller": "tests/test_t4_spelling.py::TestScherm.test_foutenjager", "lines": [323]},
+    {"caller": "tests/test_t4_spelling.py::TestVragen.test_foutenjager", "lines": [159]},
+    {"caller": "tests/test_t4_spelling.py::TestVragen.test_hoofdletters_aanduiden", "lines": [147]},
+    {"caller": "tests/test_t4_spelling.py::TestVragen.test_leenwoorden", "lines": [201, 207]},
+    {"caller": "tests/test_t4_spelling.py::TestVragen.test_leesteken", "lines": [171, 176]},
     {
      "caller": "tests/test_t4_spelling.py::TestVragen.test_tekens_typen_en_kiezen",
-     "lines": [192, 196, 198, 201, 204]
+     "lines": [184, 188, 190, 193, 196]
     },
-    {"caller": "tests/test_t4_spelling.py::vaste_zin", "lines": [289]}
+    {"caller": "tests/test_t4_spelling.py::vaste_zin", "lines": [281]}
    ]
   },
   {
    "name": "past",
    "qualname": "past",
    "kind": "function",
-   "lines": [979, 997],
+   "lines": [980, 998],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null},
     {"name": "w", "kind": "positional", "default": null, "annotation": null},
@@ -2774,25 +2784,25 @@
    "docstring": "Kan dit woord deze vorm krijgen op dit niveau?",
    "explanation": "Whether this word can get this form on this level.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::foute_vormen", "lines": [984]},
-    {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [986, 987]},
-    {"target": "leeravontuur/kern/taal/spelling.py::met_teken", "lines": [986, 987]},
-    {"target": "leeravontuur/kern/taal/spelling.py::zin_met_fout", "lines": [986]}
+    {"target": "leeravontuur/kern/taal/spelling.py::foute_vormen", "lines": [985]},
+    {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [987, 988]},
+    {"target": "leeravontuur/kern/taal/spelling.py::met_teken", "lines": [987, 988]},
+    {"target": "leeravontuur/kern/taal/spelling.py::zin_met_fout", "lines": [987]}
    ],
    "unresolved_calls": [],
    "external_calls": ["bool"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.maak_met", "lines": [1041]},
-    {"caller": "tests/test_t3_spelling.py::TestVragen.test_ei_en_au_hebben_geen_typvraag", "lines": [180]},
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_trema_en_accent_nooit_typen", "lines": [92, 93]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.maak_met", "lines": [1042]},
+    {"caller": "tests/test_t3_spelling.py::TestVragen.test_ei_en_au_hebben_geen_typvraag", "lines": [172]},
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_trema_en_accent_nooit_typen", "lines": [90, 91]}
    ]
   },
   {
    "name": "met_stap",
    "qualname": "met_stap",
    "kind": "function",
-   "lines": [1000, 1004],
+   "lines": [1001, 1005],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null},
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -2806,14 +2816,14 @@
    "external_calls": ["bool"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1073]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1074]}
    ]
   },
   {
    "name": "zin_met_puntjes",
    "qualname": "zin_met_puntjes",
    "kind": "function",
-   "lines": [1007, 1017],
+   "lines": [1008, 1018],
    "params": [
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2822,15 +2832,15 @@
    "docstring": "De zin met ___ op de plaats van het woord (de vraag bij kiezen), of None.",
    "explanation": "The sentence with ___ where the word goes (the question for kies), or None.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [1014]}
+    {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [1015]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/spelling.py::_MetGat.kies_tekst", "lines": [1163]},
-    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [100]},
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_tekens_en_leenwoorden_volledig", "lines": [53]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::_MetGat.kies_tekst", "lines": [1164]},
+    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [98]},
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_tekens_en_leenwoorden_volledig", "lines": [51]}
    ]
   }
  ]

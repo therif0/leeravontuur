@@ -1,8 +1,11 @@
 """Wat een invoer-object met eigen stappen deelt (Zinsdelen, Werkwoordspelling): de tips per stap, de spiekbrief na
 de laatste tip en de schakelaars die de Oefenaar volgens de `Hulp` zet. Zo maakt een nieuw object (Woordsoorten …)
-geen derde kopie."""
+geen derde kopie. StapVoorStap is er voor een denkschema uit de kern (Werkwoordspelling, Frans, Spelling)."""
 
 from .invoer import Plaats
+from .scherm import ENTER_TOETS, ESC, HULP, TAB
+
+SPATIE = ord(" ")
 
 
 class StappenHulp(Plaats):
@@ -46,3 +49,41 @@ class StappenHulp(Plaats):
 
     def rijen(self):
         return []
+
+
+class StapVoorStap(StappenHulp):
+    """Een vraag in stappen (`stappen`, een lijst uit de kern; `stap` = de hoeveelste): een keuze, een woord aanduiden of
+    typen, met Tab = meteen typen (`kan_wisselen`, `direct`)."""
+    stappen_breed = None  # de maat van het vak Stappen (gezet door het scherm): de tekst van een stap breekt af,
+    stappen_hoog = None   # tenzij het dan niet meer past (dan één regel, met … op het einde)
+
+    @property
+    def nu(self):
+        return self.stappen[min(self.stap, len(self.stappen) - 1)]
+
+    def knoppen(self):
+        k = {"keuze": [("↑↓", "kies", None), ("Enter", "ok", ENTER_TOETS)],
+             "woord": [("←→", "woord", None), ("Enter", "kies", ENTER_TOETS)],
+             "woorden": [("←→", "woord", None), ("Spatie", "aan/uit", SPATIE), ("Enter", "klaar", ENTER_TOETS)],
+             }.get(self.nu.soort, [("Enter", "controleren", ENTER_TOETS)])
+        k.append(("F1", "tip", HULP))
+        if self.kan_wisselen:
+            k.append(("Tab", "stappen" if self.direct else "meteen typen", TAB))
+        return k + [("Esc", "stoppen", ESC)]
+
+    @property
+    def toon_stappen(self):
+        """Meteen typen (Tab, of Moeilijk) is één stap: dan geen vak Stappen (het maatje krijgt de kolom)."""
+        return len(self.stappen) > 1
+
+    def tab_tekst(self):
+        return ("Tab stappen" if self.direct else "Tab meteen typen") if self.kan_wisselen else ""
+
+    def tip_aantal(self):
+        return len(self.nu.tips) or 1
+
+    def spiek_kop(self):
+        return self.nu.kop
+
+    def vak_hoogte(self, breed, uitslag=None, examen=False):
+        return self.teken_vak(None, 0, 0, breed, uitslag, examen)

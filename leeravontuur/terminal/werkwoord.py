@@ -17,16 +17,16 @@ from ..kern.frans import accenten as FA
 from ..kern.frans import taalniveau as FT
 from ..kern.taal import spelling as SP
 from ..kern.taal import werkwoorden as W
-from ..kern.werkwijze import HINTS
+from ..kern.werkwijze import HINTS, hoofdletter
 from .accentbalk import accentbalk
-from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
-from .stappenhulp import StappenHulp
+from .scherm import BACKSPACE, ENTER, HULP, TAB, teken_van
+from .stappenhulp import StapVoorStap
 from .tekst import leesbaar
 
 MAX_WOORD = 26         # zoveel letters kan je typen (F4: twee woorden, soms met het onderwerp)
 
 
-class WerkwoordInvoer(StappenHulp):
+class WerkwoordInvoer(StapVoorStap):
 
     def __init__(self, v, o):
         self.v, self.o, self.zin = v, o, v.model
@@ -47,24 +47,6 @@ class WerkwoordInvoer(StappenHulp):
         self.hint = ""
         self.getypt = ""            # de vorm die het kind typte (voor het beeld na het nakijken)
 
-    # ---- wat er nu gevraagd wordt -------------------------------------------------------------------
-    @property
-    def nu(self):
-        return self.stappen[min(self.stap, len(self.stappen) - 1)]
-
-    # ---- vorm ---------------------------------------------------------------------------------------
-    def knoppen(self):
-        if self.nu.soort == "keuze":
-            k = [("↑↓", "kies", None), ("Enter", "ok", ENTER_TOETS)]
-        elif self.nu.soort == "woord":
-            k = [("←→", "woord", None), ("Enter", "kies", ENTER_TOETS)]
-        else:
-            k = [("Enter", "controleren", ENTER_TOETS)]
-        k.append(("F1", "tip", HULP))
-        if self.kan_wisselen:
-            k.append(("Tab", "stappen" if self.direct else "meteen typen", TAB))
-        return k + [("Esc", "stoppen", ESC)]
-
     # ---- tekenen ------------------------------------------------------------------------------------
     def teken_kofschip(self, s, y, x=None):
         """'t kofschip, letter per letter; de letter van dit werkwoord licht op zodra die stap klaar is."""
@@ -76,17 +58,6 @@ class WerkwoordInvoer(StappenHulp):
             x += len(stuk) + 1 + (stuk == "'t")
 
     # ---- de schermen met vakken (terminal/taalvakken.py) ----------------------------------------------------
-    stappen_breed = None  # de maat van het vak Stappen (gezet door het scherm): de tekst van een stap breekt af,
-    stappen_hoog = None   # tenzij het dan niet meer past (dan één regel, met … op het einde)
-
-    @property
-    def toon_stappen(self):
-        """Meteen typen (Tab, of Moeilijk) is één stap: dan geen vak Stappen (het maatje krijgt de kolom)."""
-        return len(self.stappen) > 1
-
-    def tab_tekst(self):
-        return ("Tab stappen" if self.direct else "Tab meteen typen") if self.kan_wisselen else ""
-
     def opdracht_regels(self, breed):
         stap = self.nu
         vraag = FT.in_taal(self.v, stap.vraag, stap.vraag_fr)
@@ -100,12 +71,6 @@ class WerkwoordInvoer(StappenHulp):
         return {"keuze": "↑↓ of het cijfer, Enter = kies", "woord": "←→ woord, Enter = dit is de persoonsvorm"
                 }.get(self.nu.soort, typ)
 
-    def tip_aantal(self):
-        return len(self.nu.tips) or 1
-
-    def spiek_kop(self):
-        return self.nu.kop
-
     def juist_getypt(self):
         return bool(self.getypt) and self.W.nakijken(self.zin, self.getypt)
 
@@ -117,9 +82,6 @@ class WerkwoordInvoer(StappenHulp):
             uit += [("", ""), ("De zin in de verleden tijd:" if self.zin.omzetten else "De zin met de juiste vorm:",
                               "bold")]
         return uit
-
-    def vak_hoogte(self, breed, uitslag=None, examen=False):
-        return self.teken_vak(None, 0, 0, breed, uitslag, examen)
 
     def teken_vak(self, s, y, x, breed, uitslag=None, examen=False):
         """Het werk in Vraag (onder de opdracht): de zin met het gat of het vak; bij Zet in de verleden tijd de bron
@@ -195,7 +157,7 @@ class WerkwoordInvoer(StappenHulp):
         elif rol == "veld":
             stukken.append(dict(t=vak, rol="veld", veld=max(len(zin.antwoord), len(vak), 8) + 2, spatie=plak))
         else:  # nagekeken: de juiste vorm, met een hoofdletter als de zin ermee begint
-            stukken.append(dict(t=vak if zin.voor else vak[:1].upper() + vak[1:], rol=rol, spatie=plak))
+            stukken.append(dict(t=vak if zin.voor else hoofdletter(vak), rol=rol, spatie=plak))
         for i, w in enumerate(zin.na.split()):
             stukken.append(dict(t=w, spatie=0 if i == 0 and w[:1] in ".?!," else 1))
         if not zin.omzetten:

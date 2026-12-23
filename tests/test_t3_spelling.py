@@ -3,15 +3,13 @@ De lijsten met een gat ("hon[d|t]"), gat_uit, de foutmakers en de denkfouten, de
 per woord en de verlengstap."""
 
 import curses
-import json
 import random
 import textwrap
 import unittest
 from collections import Counter
 
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
-from leeravontuur.kern import leerlijnen, reeks
-from leeravontuur.kern.onderwerp import ONDERWERPEN
+from leeravontuur.kern import reeks
 from leeravontuur.kern.taal import spelling as S
 from leeravontuur.terminal import curriculum as CU
 try:
@@ -101,12 +99,6 @@ class TestLijsten(unittest.TestCase):
 
 
 class TestLeerlijnen(unittest.TestCase):
-    def test_geldig(self):
-        for o in ONDERWERP.values():
-            pad = leerlijnen.MAP / f"{o.id}.json"
-            self.assertEqual(leerlijnen.valideer(json.loads(pad.read_text(encoding="utf-8"))), [])
-            self.assertIn(o.id, ONDERWERPEN)
-
     def test_elk_leerjaar_heeft_woorden(self):
         for o in ONDERWERP.values():
             for jaar in JAREN:

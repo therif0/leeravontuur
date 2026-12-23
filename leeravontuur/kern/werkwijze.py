@@ -175,6 +175,11 @@ def kop_goed(lof, extra):
     return "✔ " + lof + extra
 
 
+def hoofdletter(tekst):
+    """Een hoofdletter vooraan (alleen de eerste letter: "zak A" → "Zak A")."""
+    return tekst[:1].upper() + tekst[1:]
+
+
 def met_punt(tekst):
     """Een punt achter een zin, maar niet als er al een leesteken staat ("a) Kom hier!", geen "Kom hier!.")."""
     tekst = str(tekst)

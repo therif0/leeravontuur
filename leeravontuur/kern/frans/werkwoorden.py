@@ -18,6 +18,7 @@ from dataclasses import asdict, dataclass
 from ..modellen import Invultabel, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from ..taal.werkwoorden import GAT, Stap
+from ..werkwijze import hoofdletter
 from . import accenten as A
 from . import consignes as C
 from . import taalniveau as T
@@ -111,10 +112,6 @@ def met_je(vorm):
     return f"j'{vorm}" if klinker(vorm) else f"je {vorm}"
 
 
-def hoofd(tekst):
-    return tekst[:1].upper() + tekst[1:]
-
-
 def plak(voor, midden, na):
     uit = f"{voor} {midden}".strip()
     return uit + na if na[:1] in ".,!" else f"{uit} {na}"
@@ -149,7 +146,7 @@ class FrZin:
 
     @property
     def voor(self):
-        return "" if self.je_mee else hoofd(self.o)
+        return "" if self.je_mee else hoofdletter(self.o)
 
     @property
     def na(self):
@@ -185,7 +182,7 @@ class FrZin:
 
     def vol(self, vorm=None):
         vorm = self.antwoord if vorm is None else vorm
-        return plak(self.voor, vorm if self.voor else hoofd(vorm), self.na)
+        return plak(self.voor, vorm if self.voor else hoofdletter(vorm), self.na)
 
     @property
     def leeftijd_val(self):
@@ -457,8 +454,7 @@ class _Werkwoorden(Onderwerp):
     prefix = "fw"
     machine = None                   # deze module (de stappenhulp in terminal/werkwoord.py): onderaan gezet
 
-    def jaar_naam(self, jaar):
-        return JAAR_NAAM.get(jaar) or super().jaar_naam(jaar)
+    jaar_namen = JAAR_NAAM
 
     # ---- kiezen ----------------------------------------------------------------------------------------------------
     @staticmethod
@@ -556,27 +552,27 @@ class _Werkwoorden(Onderwerp):
     def nakijken(self, v, getal):
         if v.invoer == "meerkeuze":
             return getal == v.antwoord
-        return nakijken(zin_van(v), getal)
+        return self.machine.nakijken(self.machine.zin_van(v), getal)
 
     def diagnose(self, v, getal):
-        return diagnose_vorm(zin_van(v), getal)
+        return self.machine.diagnose_vorm(self.machine.zin_van(v), getal)
 
     # ---- uitleg en hulp ----------------------------------------------------------------------------------------------
     def uitleg(self, v):
-        return uitleg(zin_van(v))
+        return self.machine.uitleg(self.machine.zin_van(v))
 
     def tips(self, v):
-        return list(stappen(zin_van(v), False)[0].tips)
+        return list(self.machine.stappen(self.machine.zin_van(v), False)[0].tips)
 
     def tip(self, v):
         return self.tips(v)[0]
 
     def spiekbrief(self):
-        return _brief()
+        return self.machine._brief()
 
     def kop_op_spiekbrief(self, v):
-        kop = v.data.get("spiek_kop") or stappen(zin_van(v), False)[0].kop
-        return kop if kop in {t for t, rol in _brief() if rol == "accent"} else None
+        kop = v.data.get("spiek_kop") or self.machine.stappen(self.machine.zin_van(v), False)[0].kop
+        return kop if kop in {t for t, rol in self.machine._brief() if rol == "accent"} else None
 
 
 class EtreAvoir(_Werkwoorden):
@@ -608,7 +604,7 @@ class WieDoetHet(_Werkwoorden):
         zin = self.kies_zin(p, rng, data)
         vorm = zin.vorm
         d = lijst()
-        juist = "J'" if zin.persoon == 0 and klinker(vorm) else hoofd(zin.o)
+        juist = "J'" if zin.persoon == 0 and klinker(vorm) else hoofdletter(zin.o)
         andere, personen = [], {zin.persoon}
         kandidaten = [o for o in d["onderwerpen"] if o["leerjaar"] <= p["max_leerjaar"]]
         rng.shuffle(kandidaten)
@@ -617,7 +613,7 @@ class WieDoetHet(_Werkwoorden):
             vo = ww(zin.inf)["vormen"][o["persoon"]]
             if o["persoon"] in personen or vo == vorm:
                 continue
-            andere.append("J'" if o["persoon"] == 0 and klinker(vo) else hoofd(o["o"]))
+            andere.append("J'" if o["persoon"] == 0 and klinker(vo) else hoofdletter(o["o"]))
             personen.add(o["persoon"])
             if len(andere) == 3:
                 break
@@ -629,11 +625,11 @@ class WieDoetHet(_Werkwoorden):
 
     def diagnose(self, v, getal):
         zin = zin_van(v)
-        o = next((x for x in lijst()["onderwerpen"] if hoofd(x["o"]) == getal), None)
+        o = next((x for x in lijst()["onderwerpen"] if hoofdletter(x["o"]) == getal), None)
         if not o or getal == "J'":
             return None
         vorm = ww(zin.inf)["vormen"][o["persoon"]]
-        return "fr_ww_persoon", f"Met {getal} wordt het ‘{hoofd(met_je(vorm)) if o['persoon'] == 0 else getal + ' ' + vorm}’, niet ‘{zin.vorm}’."
+        return "fr_ww_persoon", f"Met {getal} wordt het ‘{hoofdletter(met_je(vorm)) if o['persoon'] == 0 else getal + ' ' + vorm}’, niet ‘{zin.vorm}’."
 
     def uitleg(self, v):
         zin = zin_van(v)

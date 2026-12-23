@@ -23,7 +23,8 @@ from . import werkwoord as WW
 from . import woordsoorten as WS
 from . import zinsdelen as ZD
 from ..kern import verhaal as V
-from ..kern.werkwijze import GEEN_TIPS, KORT_HULP, LOF, kop_fout, kop_goed, tip_titel, tip_zonder_nummer
+from ..kern.werkwijze import (GEEN_TIPS, KORT_HULP, LOF, hoofdletter, kop_fout, kop_goed, tip_titel,
+                              tip_zonder_nummer)
 from ..kern.wiskunde import vraagstukken as VS
 from .indeling import Rechthoek
 from .kladblad import kort
@@ -262,7 +263,7 @@ class VraagstukVakken:
         if not obj.tiptekst:
             return "Tip", "F1", f"F1 = tip 1 van {obj.aantal_tips}", "dim"
         tekst = tip_zonder_nummer(obj.tiptekst)  # het nummer staat al in de rand
-        tekst = tekst[:1].upper() + tekst[1:]
+        tekst = hoofdletter(tekst)
         if tekst.endswith(KORT_HULP):
             tekst = tekst[:-len(KORT_HULP)]
         if spiek and obj.tips_op:

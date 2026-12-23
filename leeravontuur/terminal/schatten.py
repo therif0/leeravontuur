@@ -6,7 +6,7 @@ import textwrap
 
 from ..kern import verhaal as V
 from ..kern.wiskunde import vraagstukken as VS
-from .scherm import ENTER, ENTER_TOETS, ESC, HULP, teken_van
+from .scherm import ENTER, HULP, teken_van
 from .vraagstuk import _MetTip
 
 NAAST_MAATJE = 58  # de vraag: hoogstens zo breed (zo staat ze naast het maatje)
@@ -26,10 +26,6 @@ class KeuzeInvoer(_MetTip):
         self.uitleg_na, self.extra = [], None
         letters = ", ".join("abc"[:len(self.m.opties)])
         self.hint = f"{letters} (of ↑↓ en Enter, of klik) = kies"
-
-    def knoppen(self):
-        return [("↑↓", "kiezen", None), ("Enter", "ok", ENTER_TOETS), ("F1", "leerstof" if self.tip_aan else "tip", HULP),
-                ("Esc", "stoppen", ESC)]
 
     def toets(self, k):
         if k == HULP:

@@ -105,8 +105,7 @@ class Getallen(Onderwerp):
     denkfouten = DENKFOUTEN
     leerstof_tijdens_vraag = False   # de tabel verklapt het antwoord
 
-    def jaar_naam(self, jaar):
-        return JAAR_NAAM.get(jaar) or super().jaar_naam(jaar)
+    jaar_namen = JAAR_NAAM
 
     # ---- kiezen ----------------------------------------------------------------------------------------------------
     @staticmethod

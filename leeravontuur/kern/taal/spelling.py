@@ -26,6 +26,7 @@ from pathlib import Path
 
 from ..modellen import meerkeuze
 from ..onderwerp import Onderwerp, Vraag
+from ..werkwijze import hoofdletter
 from .werkwoorden import Stap
 from .zinnen import LT, Woord, Zin
 
@@ -778,7 +779,7 @@ def hl_juiste_woorden(w):
 def hl_fouten(w):
     """[(positie, foute tekst, code)]: de fouten die de foutenjager kan maken (niet in het eerste woord)."""
     toks = stukken(w["zin"])
-    uit = [(i, toks[i][0][:1].upper() + toks[i][0][1:], VALKUIL[s][0]) for i, s in hl_valkuilen(w).items()]
+    uit = [(i, hoofdletter(toks[i][0]), VALKUIL[s][0]) for i, s in hl_valkuilen(w).items()]
     uit += [(i, toks[i][0].lower(), "hl_afleiding" if s == "afleiding" else "hl_vergeten")
             for i, s in hl_namen(w).items() if s != "begin"]
     return uit
@@ -894,7 +895,7 @@ def zin_met_fout(soort, w):
         kern = stuk.rstrip(".,!?")
         rest = stuk[len(kern):]
         if plek is None and kern.lower() == juist(w).lower():
-            plek, kern = len(woorden), (fout[:1].upper() + fout[1:] if kern[:1].isupper() else fout)
+            plek, kern = len(woorden), (hoofdletter(fout) if kern[:1].isupper() else fout)
         woorden.append(Woord(kern))
         for teken in rest:
             woorden.append(Woord(teken, LT))

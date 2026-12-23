@@ -28,6 +28,7 @@ from .. import kaartjesmaker as KM
 from ..kaartjes import Kaartjes
 from ..modellen import Ordenlijst, meerkeuze, orden_tekst
 from ..onderwerp import Onderwerp, Vraag
+from ..werkwijze import hoofdletter
 from . import zinnenmachine as M
 
 # ---- Soorten zinnen -------------------------------------------------------------------------------------------------
@@ -61,18 +62,18 @@ GEWICHT_SOORT = 15   # hoe zwaar de taferelen per soort zin wegen tegenover de g
 # een regel niet kan maken: weet (een vraagwoord in een mededelende zin), wat (Wat een …!), roep (Oei, …!), bevel
 # (rustig, met een punt) en bevel_roep (met een !: dan is "uitroepend" ook juist, zeiden de zes lezers van 1.2.1).
 SJABLONEN_SZ = (
-    KM.Sjabloon("gewoon", 3, lambda t: KM.hoofdletter(f"{t['wie']} {t['pv']} {t['rest']}."), MEDEDELEND,
+    KM.Sjabloon("gewoon", 3, lambda t: hoofdletter(f"{t['wie']} {t['pv']} {t['rest']}."), MEDEDELEND,
                 "Je vertelt iets: een mededelende zin.", {VRAGEND: "", UITROEPEND: ""}),
-    KM.Sjabloon("vooraan", 3, lambda t: KM.hoofdletter(f"{t['vooraan']} {t['pv']} {t['wie']} {t['rest']}."), MEDEDELEND,
+    KM.Sjabloon("vooraan", 3, lambda t: hoofdletter(f"{t['vooraan']} {t['pv']} {t['wie']} {t['rest']}."), MEDEDELEND,
                 "Je vertelt iets, en er staat een punt: een mededelende zin.", {VRAGEND: "", UITROEPEND: ""}),
     KM.Sjabloon("weet", 3, lambda t: t["weet"], MEDEDELEND,
                 "Je vertelt iets; je stelt zelf geen vraag. Er staat een punt.",
                 {VRAGEND: "zs_eerste_woord", UITROEPEND: ""}),
-    KM.Sjabloon("janee", 3, lambda t: KM.hoofdletter(f"{t['pv']} {t['wie']} {t['rest']}?"), VRAGEND,
+    KM.Sjabloon("janee", 3, lambda t: hoofdletter(f"{t['pv']} {t['wie']} {t['rest']}?"), VRAGEND,
                 "Het werkwoord staat vooraan en je vraagt iets: een vragende zin.", {MEDEDELEND: "", UITROEPEND: ""}),
     KM.Sjabloon("wie", 3, lambda t: f"Wie {t.get('pv_ev', t['pv'])} {t['rest']}?", VRAGEND,
                 "Je vraagt wie het doet: een vragende zin.", {MEDEDELEND: "", UITROEPEND: ""}),
-    KM.Sjabloon("vraagwoord", 3, lambda t: KM.hoofdletter(f"{t['vraagwoord']} {t['pv']} {t['wie']} {t['rest']}?"),
+    KM.Sjabloon("vraagwoord", 3, lambda t: hoofdletter(f"{t['vraagwoord']} {t['pv']} {t['wie']} {t['rest']}?"),
                 VRAGEND, "Je vraagt iets, met een vraagwoord vooraan: een vragende zin.",
                 {MEDEDELEND: "", UITROEPEND: ""}),
     KM.Sjabloon("wat", 3, lambda t: t["wat"], UITROEPEND,
@@ -224,17 +225,13 @@ def _klein(tekst, eerste):
     return f"{eerste} {rest}".strip() if woord.lower() == eerste.lower() else tekst
 
 
-def _groot(tekst):
-    return tekst[:1].upper() + tekst[1:]
-
-
 def _woorden(tekst):
     """De woorden van een antwoord, zonder schuine strepen, leestekens of hoofdletters."""
     return re.sub(rf"[{TEKEN}.!?]", " ", tekst or "").lower().split()
 
 
 def _zin(delen, leesteken="."):
-    return _groot(" ".join(delen)) + leesteken
+    return hoofdletter(" ".join(delen)) + leesteken
 
 
 class ZinBouwen(Onderwerp):

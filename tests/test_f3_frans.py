@@ -6,15 +6,15 @@ import unittest
 from unittest import mock
 
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
-from leeravontuur.kern import leerlijnen
 from leeravontuur.kern.frans import werkwoorden as F
 from leeravontuur.kern.taal import spelling as SP
+from leeravontuur.kern.werkwijze import hoofdletter
 from leeravontuur.terminal import curriculum as CU
 
 try:
-    from .test_schermen import ESC, OK, Basis, naar
+    from .test_schermen import OK, Basis
 except ImportError:
-    from test_schermen import ESC, OK, Basis, naar
+    from test_schermen import OK, Basis
 
 TAB = 9
 NIVEAUS = ("4", "5", "6", "m1")
@@ -85,7 +85,7 @@ class TestLijst(unittest.TestCase):
             for optie in v.model.opties:
                 if optie == v.antwoord or optie == "J'":
                     continue
-                o = next(x for x in F.lijst()["onderwerpen"] if F.hoofd(x["o"]) == optie)
+                o = next(x for x in F.lijst()["onderwerpen"] if hoofdletter(x["o"]) == optie)
                 self.assertNotEqual(F.ww(z.inf)["vormen"][o["persoon"]], z.vorm, (v.tekst, optie))
 
     def test_spiekbrief_past(self):
@@ -95,8 +95,6 @@ class TestLijst(unittest.TestCase):
             self.assertLessEqual(len(t), 112, t)
 
     def test_leerlijnen_en_menu(self):
-        for o in F.ONDERWERPEN:
-            self.assertEqual(leerlijnen.valideer(leerlijnen.laad(o.id)), [])
         ids = [o.id for v in CU.VAKKEN for d in v.domeinen if d.id == "frans.werkwoorden" for o in d.onderwerpen]
         self.assertEqual(ids[:len(F.ONDERWERPEN)], [o.id for o in F.ONDERWERPEN])   # F4 komt erachter
 
@@ -186,11 +184,6 @@ class TestNakijken(unittest.TestCase):
 
 
 class TestScherm(Basis):
-    def speel_vast(self, o, maak, toetsen, **opties):
-        with mock.patch.object(type(o), "maak_met", side_effect=lambda p, rng, data=None: maak()):
-            scherm, app = self.speel([*naar(o.id, "Enter", niveau=OK), *toetsen, ESC, ESC, ESC], **opties)
-        return scherm, app.opslag.recente_antwoorden(app.kind.id, o.id, 5)
-
     def stel(self, o, z, vorm="typ", jaar="5"):
         return lambda: o.stel(z, o.parameters(jaar), random.Random(0), vorm)
 

@@ -2,6 +2,10 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.10.1 — Opgeruimd
+- Je merkt er niets van: wat op 25 plaatsen hetzelfde stond in de code, staat nu op één plaats, en een test bewaakt dat er geen kopieën bijkomen. 18 000
+  vragen van vóór en na zijn vergeleken: ze zijn gelijk. Een databank van versie 1.3 speelt gewoon verder.
+
 ## 1.10.0 — Lange teksten
 - **Zes lange leesteksten van 6 pagina's**, bij Teksten lezen. Voor het 5de: het graf van Toetanchamon, de nacht van de Titanic, en het internet op de
   zeebodem (met haaien!). Voor het 6de: de Belgica in het ijs, de landing op de maan, en de pokken, de ziekte die niet meer bestaat.

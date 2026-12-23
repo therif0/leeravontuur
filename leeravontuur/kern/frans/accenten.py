@@ -13,6 +13,8 @@
 import re
 import unicodedata
 
+from ..werkwijze import hoofdletter
+
 ACCENTEN = "éèêëàâçîïôùû"   # de rij om op te klikken
 SNELCODES = {"e'": "é", "e`": "è", "e^": "ê", 'e"': "ë", "a`": "à", "a^": "â", "c,": "ç", "i^": "î", 'i"': "ï",
              "o^": "ô", "u`": "ù", "u^": "û"}
@@ -43,7 +45,7 @@ def oe_woord(buf):
     if not m or SP.ZONDER_TEKENS or (nieuw := _OE.get(m.group().lower())) is None:
         return buf
     if m.group()[0].isupper():
-        nieuw = nieuw[0].upper() + nieuw[1:]   # Soeur → Sœur, Oeuf → Œuf
+        nieuw = hoofdletter(nieuw)   # Soeur → Sœur, Oeuf → Œuf
     return buf[:m.start()] + nieuw
 
 

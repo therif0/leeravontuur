@@ -7,7 +7,6 @@ import unittest
 from unittest import mock
 
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
-from leeravontuur.kern import leerlijnen
 from leeravontuur.kern.frans import getallen as G
 from leeravontuur.kern.frans import lidwoorden as L
 from leeravontuur.kern.frans import woordenschat as W
@@ -16,9 +15,9 @@ from leeravontuur.kern.kaartjes import juiste, opties, vorm
 from leeravontuur.kern.taal import spelling as SP
 from leeravontuur.terminal import curriculum as CU
 try:
-    from .test_schermen import ESC, OK, Basis, naar
+    from .test_schermen import OK, Basis
 except ImportError:
-    from test_schermen import ESC, OK, Basis, naar
+    from test_schermen import OK, Basis
 
 JAREN = ("3", "4", "5", "6", "m1")
 KAARTJES = L.ONDERWERPEN + (WV.WOORDVELD,)
@@ -96,8 +95,6 @@ class TestLijsten(unittest.TestCase):
                         self.assertTrue(o.tips(v))
 
     def test_leerlijnen(self):
-        for o in ALLE:
-            self.assertEqual(leerlijnen.valideer(leerlijnen.laad(o.id)), [], o.id)
         self.assertEqual(L.LIDWOORD.jaar_naam("4"), "begin Frans, 5de leerjaar")
         # begin Frans: alleen le/la/un/une bij een woord met een medeklinker
         ks = L.LIDWOORD.kaartjes(L.LIDWOORD.parameters("4"))
@@ -258,11 +255,6 @@ class TestGetallen(unittest.TestCase):
 
 
 class TestScherm(Basis):
-    def speel_vast(self, o, maak, toetsen, **opties):
-        with mock.patch.object(type(o), "maak_met", side_effect=lambda p, rng, data=None: maak()):
-            scherm, app = self.speel([*naar(o.id, "Enter", niveau=OK), *toetsen, ESC, ESC, ESC], **opties)
-        return scherm, app.opslag.recente_antwoorden(app.kind.id, o.id, 5)
-
     def test_lidwoord_kiezen(self):
         v = kaartje(L.LIDWOORD, "b_ecole")
         scherm, a = self.speel_vast(L.LIDWOORD, lambda: kaartje(L.LIDWOORD, "b_ecole"),

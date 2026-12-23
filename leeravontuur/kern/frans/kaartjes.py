@@ -29,8 +29,7 @@ def invullen(zin, stuk):
 class FransKaartjes(Kaartjes):
     """De basis voor de kaartjes van Frans: een subklasse zet lijst_pad, prefix, DENKFOUT_TEKST … (kern/kaartjes.py)."""
 
-    def jaar_naam(self, jaar):
-        return JAAR_NAAM.get(jaar) or super().jaar_naam(jaar)
+    jaar_namen = JAAR_NAAM
 
     def kaartjes(self, p):
         uit = [k for k in self.alle() if k["leerjaar"] <= p["max_leerjaar"] and k["soort"] in p["soorten"]]

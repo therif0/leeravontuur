@@ -19,9 +19,9 @@ import textwrap
 
 from ..kern.taal import spelling as S
 from ..kern.taal.zinnen import LT
-from ..kern.werkwijze import HINTS
-from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
-from .stappenhulp import StappenHulp
+from ..kern.werkwijze import HINTS, hoofdletter
+from .scherm import BACKSPACE, ENTER, HULP, TAB, teken_van
+from .stappenhulp import SPATIE, StapVoorStap
 
 MAX_WOORD = 20         # zoveel letters kan je typen (zoals het gewone vak, VAK["spelling"])
 
@@ -31,10 +31,9 @@ STAP_NAAM = {"woord": "fout woord", "splits": "splitsen", "verleng": "verlengen"
 # hoe een stap heet in "Juist, met een tweede kans bij: …"
 NAAM = {"woord": "het foute woord", "splits": "het splitsen", "verleng": "het verlengen", "vorm": "het woord",
         "hoofdletters": "de hoofdletters"}
-SPATIE = ord(" ")
 
 
-class SpellingInvoer(StappenHulp):
+class SpellingInvoer(StapVoorStap):
 
     def __init__(self, v, o):
         self.v, self.o, self.zin = v, o, v.model
@@ -58,35 +57,6 @@ class SpellingInvoer(StappenHulp):
         self.hint = ""
         self.getypt = ""
 
-    @property
-    def nu(self):
-        return self.stappen[min(self.stap, len(self.stappen) - 1)]
-
-    # ---- vorm ---------------------------------------------------------------------------------------
-    def knoppen(self):
-        if self.nu.soort == "keuze":
-            k = [("↑↓", "kies", None), ("Enter", "ok", ENTER_TOETS)]
-        elif self.nu.soort == "woord":
-            k = [("←→", "woord", None), ("Enter", "kies", ENTER_TOETS)]
-        elif self.nu.soort == "woorden":
-            k = [("←→", "woord", None), ("Spatie", "aan/uit", SPATIE), ("Enter", "klaar", ENTER_TOETS)]
-        else:
-            k = [("Enter", "controleren", ENTER_TOETS)]
-        k.append(("F1", "tip", HULP))
-        if self.kan_wisselen:
-            k.append(("Tab", "stappen" if self.direct else "meteen typen", TAB))
-        return k + [("Esc", "stoppen", ESC)]
-
-    stappen_breed = None  # gezet door het scherm (zoals bij de werkwoordmachine)
-    stappen_hoog = None
-
-    @property
-    def toon_stappen(self):
-        return len(self.stappen) > 1
-
-    def tab_tekst(self):
-        return ("Tab stappen" if self.direct else "Tab meteen typen") if self.kan_wisselen else ""
-
     def opdracht_regels(self, breed):
         stap = self.nu
         kop = stap.vraag if len(self.stappen) == 1 else f"Stap {self.stap + 1} van {len(self.stappen)}: {stap.vraag}"
@@ -101,12 +71,6 @@ class SpellingInvoer(StappenHulp):
                 }.get(self.nu.soort, HINTS["typ_woord"] if self.foutenjager or self.nu.naam == "verleng"
                       else "Typ de letters, Enter = klaar")
 
-    def tip_aantal(self):
-        return len(self.nu.tips) or 1
-
-    def spiek_kop(self):
-        return self.nu.kop
-
     def juist_getypt(self):
         return bool(self.getypt) and self.o.nakijken(self.v, self.getypt)
 
@@ -117,9 +81,6 @@ class SpellingInvoer(StappenHulp):
         if not examen:
             uit += [("", ""), ("Zo schrijf je het:", "bold")]
         return uit
-
-    def vak_hoogte(self, breed, uitslag=None, examen=False):
-        return self.teken_vak(None, 0, 0, breed, uitslag, examen)
 
     def teken_vak(self, s, y, x, breed, uitslag=None, examen=False):
         """Het werk in Vraag: de zin (foutenjager) of de keuzes en het woord met het gat. Nagekeken: de zin of het
@@ -179,9 +140,9 @@ class SpellingInvoer(StappenHulp):
             if juist and hl_juist is not None:      # hoofdletters: de zin zoals hij hoort
                 t, veranderd = hl_juist[i], hl_juist[i] != wd.tekst
             elif juist and i == plek:
-                t = goed[:1].upper() + goed[1:] if t[:1].isupper() else goed
+                t = hoofdletter(goed) if t[:1].isupper() else goed
             elif i in self.gemerkt:
-                t = t[:1].upper() + t[1:]
+                t = hoofdletter(t)
             lt = wd.soort == LT
             spatie = 0 if lt or cx == x else 1
             if cx > x and cx + spatie + len(t) > x + breed:

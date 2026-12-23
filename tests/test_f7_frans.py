@@ -239,11 +239,6 @@ class TestScherm(Basis):
                 self.assertLessEqual(len(regel), opties.get("breedte", 120), regel)
         return scherm, app.opslag.recente_antwoorden(app.kind.id, O.id, 20)
 
-    def speel_vast(self, o, maak, toetsen, **opties):
-        with mock.patch.object(type(o), "maak_met", side_effect=lambda p, rng, data=None: maak()):
-            scherm, app = self.speel([*naar(o.id, "Enter", niveau=OK), *toetsen, ESC, ESC, ESC], **opties)
-        return scherm, app.opslag.recente_antwoorden(app.kind.id, o.id, 5)
-
     def test_tekst_met_waar_staat_het_en_een_tweede_kans(self):
         t = O.zoek_tekst("f5_mer")
         q = next(q for q in t["vragen"] if q.get("waar"))

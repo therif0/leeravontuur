@@ -22,6 +22,7 @@ from ..kaartjes import PAD
 from ..modellen import meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from ..taal import spelling as SP
+from ..werkwijze import hoofdletter
 from . import accenten as A
 from . import consignes as C
 from . import taalniveau as T
@@ -179,8 +180,7 @@ class Woorden(Onderwerp):
         self.omschrijving = f"Frans: woorden van ‘{self.naam}’ lezen en schrijven, in een zin"
         super().__init__()
 
-    def jaar_naam(self, jaar):
-        return JAAR_NAAM.get(jaar) or super().jaar_naam(jaar)
+    jaar_namen = JAAR_NAAM
 
     # ---- kiezen ----------------------------------------------------------------------------------------------------
     def woorden(self, p):
@@ -197,8 +197,7 @@ class Woorden(Onderwerp):
         return {"onderwerp": rng.choices(groepen, weights=g, k=1)[0]}
 
     def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":", 1)
-        return delen[1] if len(delen) == 2 and delen[0] == self.id and delen[1].startswith(PREFIX + "/") else None
+        return self.groep_van_sleutel(sleutel, PREFIX)
 
     def maak_met(self, p, rng, data=None):
         groep = (data or {}).get("onderwerp")
@@ -276,7 +275,7 @@ class Woorden(Onderwerp):
         vooraan in de zin."""
         m, vol, _ = plan
         s = x["fr"] if vol else zonder_lidwoord(x["fr"])
-        return s[:1].upper() + s[1:] if m.start() == 0 else s
+        return hoofdletter(s) if m.start() == 0 else s
 
     def gat_woorden(self, w, plan, rng, max_leerjaar=6, aantal=3):
         """De foute keuzes voor een woord met een gat: uit hetzelfde thema en ze passen in de zin (hetzelfde lidwoord

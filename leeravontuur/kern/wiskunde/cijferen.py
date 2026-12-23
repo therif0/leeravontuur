@@ -276,7 +276,19 @@ def optel_kolommen(getallen):
     return uit
 
 
-class Optellen(_Cijferen):
+class _MetFoutenjager(_Cijferen):
+    """Optellen en Aftrekken: ook de foutenjager, en het onderdeel is de soort getallen."""
+
+    def tip(self, v):
+        return FJ_TIP if v.data.get("soort") == "foutenjager" else super().tip(v)
+
+    def onderwerp_van_sleutel(self, sleutel):
+        if not sleutel.startswith(self.id + ":"):
+            return None
+        return "kommagetallen" if "," in sleutel else "natuurlijke getallen"
+
+
+class Optellen(_MetFoutenjager):
     id = "wiskunde.cijferen.optellen"
     naam = "Cijferend optellen"
     spiek_kop = "OPTELLEN"
@@ -327,9 +339,6 @@ class Optellen(_Cijferen):
     def getallen(self, v):
         return [D(t) for t in v.data["termen"]]
 
-    def tip(self, v):
-        return FJ_TIP if v.data.get("soort") == "foutenjager" else super().tip(v)
-
     def uitleg(self, v):
         if v.data.get("soort") == "foutenjager":
             return list(v.data["uitleg"])
@@ -369,11 +378,6 @@ class Optellen(_Cijferen):
                         (f" en onthoud {uit} (zet die {uit} bovenaan in de kolom links)." if uit else "."))
         return "In deze kolom komt niets: daar staan geen cijfers en je hoeft niets meer te onthouden."
 
-    def onderwerp_van_sleutel(self, sleutel):
-        if not sleutel.startswith(self.id + ":"):
-            return None
-        return "kommagetallen" if "," in sleutel else "natuurlijke getallen"
-
 
 # ---- aftrekken ---------------------------------------------------------------------------------------
 
@@ -408,7 +412,7 @@ def _aftrek_met_fout(a, b, k, soort):
     return uit
 
 
-class Aftrekken(_Cijferen):
+class Aftrekken(_MetFoutenjager):
     id = "wiskunde.cijferen.aftrekken"
     naam = "Cijferend aftrekken"
     spiek_kop = "AFTREKKEN"
@@ -476,9 +480,6 @@ class Aftrekken(_Cijferen):
     def ab(self, v):
         return D(v.data["a"]), D(v.data["b"])
 
-    def tip(self, v):
-        return FJ_TIP if v.data.get("soort") == "foutenjager" else super().tip(v)
-
     def uitleg(self, v):
         if v.data.get("soort") == "foutenjager":
             return list(v.data["uitleg"])
@@ -513,11 +514,6 @@ class Aftrekken(_Cijferen):
                     return begin + f"{nu} − {onder} kan niet: leen 1 bij de kolom links. {nu + 10} − {onder} = {schrijf}."
                 return begin + f"{nu} − {onder} = {schrijf}."
         return "In deze kolom komt niets."
-
-    def onderwerp_van_sleutel(self, sleutel):
-        if not sleutel.startswith(self.id + ":"):
-            return None
-        return "kommagetallen" if "," in sleutel else "natuurlijke getallen"
 
 
 # ---- vermenigvuldigen --------------------------------------------------------------------------------

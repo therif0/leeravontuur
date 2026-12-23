@@ -149,8 +149,7 @@ class KorteTeksten(TekstenLezen):
     DENKFOUT_TEKST, TIPS, TIP_ZONDER_BRON, KOP, SPIEKBRIEF = TEKST, LEES_TIPS, LEES_ZONDER_BRON, LEES_KOP, LEES_SPIEKBRIEF
     ZIN_FOUT = ("fl_zelfde_woord", "fl_terugzoeken")
 
-    def jaar_naam(self, jaar):
-        return JAAR_NAAM.get(jaar) or super().jaar_naam(jaar)
+    jaar_namen = JAAR_NAAM
 
     def vraag(self, t, q, rng, waar=False, leerjaar=None):
         """Frans in het Frans: Normaal = de vraag in het Frans; Moeilijk = ook de keuzes (taalniveau.zet_talen)."""

@@ -534,10 +534,14 @@ INVOER = {"vraagstuk": VraagstukInvoer}
 # ---- gedeeld door de Speurneus (speurneus.py) en de keuzevragen (schatten.py) ----------------------------
 
 class _MetTip(Plaats):
+    """Een invoer-object dat zelf de tip toont (onderaan) en bewaart of er een tip gebruikt werd."""
     uitwerking = True  # na het nakijken tonen wat juist was; zonder hulp (een examen) niet: dat zet de Oefenaar
     x0 = X
-    """Een invoer-object dat zelf de tip toont (onderaan) en bewaart of er een tip gebruikt werd."""
     tip_aan = False
+
+    def knoppen(self):
+        return [("↑↓", "kiezen", None), ("Enter", "ok", ENTER_TOETS), ("F1", "leerstof" if self.tip_aan else "tip", HULP),
+                ("Esc", "stoppen", ESC)]
 
     @property
     def tips_op(self):

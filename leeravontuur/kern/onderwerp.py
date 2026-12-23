@@ -229,9 +229,11 @@ class Onderwerp:
     def parameters(self, leerjaar):
         return leerlijnen.parameters(self.id, leerjaar)
 
+    jaar_namen = NAMEN  # Frans: "begin Frans, 5de leerjaar" voor 4
+
     def jaar_naam(self, jaar):
-        """Hoe het leerjaar van een niveau heet in "Hoe moeilijk?" (Frans: "begin Frans, 5de leerjaar" voor 4)."""
-        return NAMEN.get(jaar, jaar)
+        """Hoe het leerjaar van een niveau heet in "Hoe moeilijk?"."""
+        return self.jaar_namen.get(jaar) or NAMEN.get(jaar, jaar)
 
     def aangeboden(self, leerjaar):
         return self.parameters(leerjaar) is not None
@@ -316,3 +318,8 @@ class Onderwerp:
         """Het onderdeel (bv. "tafel 7") uit een sleutel `<id>:<onderdeel>:…`, of None."""
         delen = sleutel.split(":")
         return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
+
+    def groep_van_sleutel(self, sleutel, prefix):
+        """Hetzelfde voor een sleutel `<id>:<prefix>/<groep>` (kaartjes, teksten, woorden): "<prefix>/<groep>", of None."""
+        begin, _, groep = sleutel.partition(":")
+        return groep if begin == self.id and groep.startswith(prefix + "/") else None

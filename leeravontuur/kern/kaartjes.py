@@ -147,8 +147,7 @@ class Kaartjes(Onderwerp):
         return self.kaartje(v.data["id"])
 
     def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":", 1)
-        return delen[1] if len(delen) == 2 and delen[0] == self.id and delen[1].startswith(self.prefix + "/") else None
+        return self.groep_van_sleutel(sleutel, self.prefix)
 
     # ---- nakijken ------------------------------------------------------------------
     def lees_vraag(self, v, tekst):

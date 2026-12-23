@@ -25,10 +25,6 @@ class Sjabloon:
     ook: tuple = ()   # andere keuzes die ook juist zijn (kern/kaartjes.py)
 
 
-def hoofdletter(tekst):
-    return tekst[:1].upper() + tekst[1:]
-
-
 def schrijf_uit(sjablonen, taferelen, soort):
     """Elk sjabloon met elk tafereel: een tuple kaartjes. `patroon` = het sjabloon (voor het gewicht en de tests)."""
     uit = []
