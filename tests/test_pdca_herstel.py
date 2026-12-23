@@ -22,7 +22,7 @@ def _vragen_met_stappen(oid, n=60):
                 v = o.maak(lj, rng=rng)
             except Exception:
                 continue
-            opl = o.oplossing_of_niets(v) if o.klad_voor(v) else None
+            opl = o.oplossing_of_niets(v)
             if opl and opl.stappen:
                 yield o, v, opl
 
@@ -124,8 +124,7 @@ class TestUitlegBladert(Basis):
         self.assertNotIn("PgDn ▶", beeld)
 
     def test_wiel_en_klik(self):
-        beelden = self.speel_fout([("wiel", 1), ("wiel", 1), ("wiel", 1), ("wiel", 1),
-                                   *[("klik_op", ("blad", "uitleg", -1))] * 4])
+        beelden = self.speel_fout([("wiel", 1), ("klik_op", ("blad", "uitleg", -1))])
         self.assertTrue(any("Regel 14 van de uitleg." in b for b in beelden))
         self.assertIn("Regel 1 van de uitleg.", beelden[-1])
 

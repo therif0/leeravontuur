@@ -662,7 +662,7 @@ class TestGerichteAap(Basis):
         rondes = int(os.environ.get("LEERAVONTUUR_AAP_RONDES", "1"))
         with mock.patch.dict(os.environ, {"LEERAVONTUUR_DEBUG": "1"}):
             for seed in range(8 * rondes):
-                rng = random.Random(1200 + seed)
+                rng = random.Random(TestAapjes.BEGIN + 1200 + seed)
                 o, niveau = ONDERWERPEN[seed % len(ONDERWERPEN)], "1234"[seed % 3 + seed % 2]
                 toetsen = [e for e in TestAapjes.gebeurtenissen(self, rng, 400) if e != ESC]
                 try:

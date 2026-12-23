@@ -390,7 +390,7 @@ class TestMuis(Basis):
         self.assertTrue(self.ergens(scherm, "Welke kleuren wil je op het scherm?"))
 
     def test_knop_in_voetbalk(self):
-        scherm2, _ = self.speel([OK, OK, hm("Wiskunde"), ("klik_op", ESC)])
+        scherm2, _ = self.speel([OK, OK, hm("Wiskunde"), ("klik_op", 27)])
         # na de klik op [Esc] staan we terug in het hoofdmenu
         self.assertIn("Wat wil je doen?", scherm2.beelden[-1])
 

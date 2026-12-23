@@ -147,9 +147,9 @@ class Onderwerp:
 
     def oplossing_of_niets(self, v):
         """oplossing(v), maar nooit een fout: lukt het niet, dan staat het in het foutenlogboek en is er geen
-        uitwerking (de oefening gaat gewoon verder)."""
+        uitwerking (de oefening gaat gewoon verder). Een vraag zonder klad heeft er geen."""
         try:
-            return self.oplossing(v)
+            return self.oplossing(v) if self.klad_voor(v) else None
         except Exception as e:  # het kind mag hier nooit iets van merken
             foutlog.schrijf(f"oplossing van {self.id}: {v.sleutel}", e)
             return None
@@ -181,7 +181,7 @@ class Onderwerp:
         t = self.tip(v)
         if t:
             uit.append(t)
-        opl = self.oplossing_of_niets(v) if self.klad_voor(v) else None
+        opl = self.oplossing_of_niets(v)
         if opl and opl.stappen:
             b = begin_van(opl.stappen[0].reken)
             if b:

@@ -2,6 +2,10 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.37.3 — Fouten kunnen zich niet meer verstoppen
+- Voor jou verandert er niets. Achter de schermen: gaat er iets mis in het programma, dan valt dat nu op bij het testen, ook als het kind er niets van
+  zou merken. De test met willekeurige toetsen zoekt elke keer op andere plekken, en over het hele scherm.
+
 ## 1.37.2 — De juiste leerstof, en vanzelf de nieuwste versie
 - *Dit leerde ik nog niet* (`F5`) › *Leg het me uit* opent de leerstof nu bij het stuk over jouw vraag. In *Maten gemengd* stond er niets over bruto en netto,
   aflezen of schatten: dat staat er nu wel, ook in het menu *Leerstof*.

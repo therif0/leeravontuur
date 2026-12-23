@@ -211,7 +211,7 @@ class GewoneVraag:
     def nagekeken(self, o, v, t, goed, d, analyse, klad_ok, extra, vrij):
         """Wat er na het nakijken staat: de kop (in het vak Vraag), de uitleg ("Wat ging er mis?") en, waar de kern
         een voorbeeld heeft, "Zo kan het" (de stappen; naast jouw klad als er een klad-kolom is)."""
-        opl = o.oplossing_of_niets(v) if o.klad_voor(v) else None
+        opl = o.oplossing_of_niets(v)
         stappen = [st.reken for st in opl.stappen] if opl and opl.stappen else []
         waarom = o.waarom_na(v, opl) if stappen else o.uitleg(v)
         t.zo, t.waarom = [], []

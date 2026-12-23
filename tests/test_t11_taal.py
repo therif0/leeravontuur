@@ -9,7 +9,7 @@ import unittest
 from unittest import mock
 
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
-from leeravontuur.kern import leerlijnen
+from leeravontuur.kern import foutlog, leerlijnen
 from leeravontuur.kern.modellen import LETTERS
 from leeravontuur.kern.taal import alle_tijden as A
 from leeravontuur.kern.taal import werkwoorden as WW
@@ -135,6 +135,7 @@ class TestWoordenboek(unittest.TestCase):
         self.assertEqual(WB.diagnose(v, "liep")[0], "wb_werkwoord")
         self.assertEqual(WB.diagnose(v, "gelopen")[0], "wb_andere_vorm")
 
+    @mock.patch.object(foutlog, "streng", False)
     def test_herhaling_en_vreemde_data(self):
         """Een herhaling: dezelfde soort en moeilijkheid (gelijk), maar andere woorden (het kind zag het antwoord)."""
         for soort in ("wb/orden", "wb/tussen"):

@@ -1,5 +1,5 @@
 """1.37.1: een vraag van Meten in het echt in Maten gemengd, langs elke weg: juist, 1 of 2 keer fout, F5, fouten opnieuw, ▶ Verder en
-Herhalen. Elke test kijkt ook in het foutenlogboek: het vangnet van het programma verbergt een fout voor een gewone schermtest."""
+Herhalen. Een onverwachte fout maakt de test rood (foutlog.streng)."""
 
 import curses
 import os
@@ -9,13 +9,11 @@ import unittest
 from dataclasses import replace
 from unittest import mock
 
-from leeravontuur.kern import foutlog
 from leeravontuur.kern.getal import fmt
 from leeravontuur.kern.leerjaren import LEERJAREN
 from leeravontuur.kern.onderwerp import Onderwerp
 from leeravontuur.kern.wiskunde import eenheden as E
 from leeravontuur.kern.wiskunde.echt import ECHT, MatenMetEcht
-from leeravontuur.terminal.nepscherm import ToetsenOp
 
 try:
     from .test_schermen import ESC, OK, Basis, hm, naar
@@ -40,27 +38,22 @@ def vraag(jaar, soort):
 class TestMatenGemengd(Basis):
     def setUp(self):
         super().setUp()
-        self.fouten = []
-        for p in (mock.patch.object(foutlog, "schrijf", side_effect=lambda waar, e: self.fouten.append(e)),
-                  mock.patch.object(MatenMetEcht, "KANS", 1)):
-            p.start()
-            self.addCleanup(p.stop)
+        p = mock.patch.object(MatenMetEcht, "KANS", 1)
+        p.start()
+        self.addCleanup(p.stop)
 
     def elk_geval(self, proef):
         """proef(opslag, kind, vraag, juist, fout) voor elke soort vraag in elk leerjaar, telkens met een nieuwe databank."""
         for jaar, soort in GEVALLEN:
             with self.subTest(jaar=jaar, soort=soort):
-                self.fouten.clear()
                 os.environ["LEERAVONTUUR_DATA"] = tempfile.mkdtemp(dir=self.tmp.name)
                 o = self.opslag(("Test", jaar))
                 proef(o, o.kinderen()[0].id, *vraag(jaar, soort))
 
     def doe(self, o, v, *toetsen):
-        """Speelt de toetsen; elke nieuwe vraag van Maten gemengd is v. Geeft het nepscherm; er mag niets in het logboek staan."""
+        """Speelt de toetsen; elke nieuwe vraag van Maten gemengd is v. Geeft het nepscherm."""
         with mock.patch.object(MatenMetEcht, "maak", return_value=v):
             scherm, _ = self.speel(list(toetsen), opslag=o)
-        self.assertEqual([repr(e) for e in self.fouten if not isinstance(e, ToetsenOp)], [])
-        self.fouten.clear()
         return scherm
 
     def juist(self, o, kind):
