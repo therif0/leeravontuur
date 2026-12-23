@@ -3,6 +3,7 @@
 import curses
 import os
 import random
+import tempfile
 import unittest
 from unittest import mock
 
@@ -232,6 +233,7 @@ class TestGerichteAap(Basis):
                 rng = random.Random(TestAapjes.BEGIN + 900 + seed)
                 niveau = "123"[seed % 3]
                 toetsen = [e for e in TestAapjes.gebeurtenissen(self, rng, 400) if e != ESC]
+                os.environ["LEERAVONTUUR_DATA"] = tempfile.mkdtemp(dir=self.tmp.name)   # een vorige aap zei misschien F5: nog niet geleerd
                 try:
                     scherm, _ = self.speel([*naar(ONDERWERP, "Enter", niveau=niveau), *toetsen, *[ESC] * 10])
                 except HangtFout as e:
