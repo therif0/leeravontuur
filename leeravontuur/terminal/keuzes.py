@@ -37,6 +37,7 @@ class _Object(Plaats):
 class MeerkeuzeInvoer(_Object):
     """B1: een gewone meerkeuzevraag: de letter typen, ↑↓ en Enter, of klikken op een optie."""
     geen_tweede_kans = True  # kiezen: raden is te makkelijk
+    cursor_is_keuze = True
 
     def __init__(self, v, o):
         super().__init__(v, o)
@@ -239,6 +240,9 @@ class OrdenInvoer(_Object):
             tekst = orden_tekst(self.items, self.m.teken)
             return tekst, tekst
         return None
+
+    def werk(self):
+        return list(self.items)
 
     def schuif(self, naar):
         """Het opgepakte getal naar plaats `naar` (de andere schuiven op)."""

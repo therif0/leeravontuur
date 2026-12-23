@@ -138,6 +138,7 @@ def getal_soorten(vaardigheid, leerjaar):
 
 GEEN_GETAL = "Dat is geen getal. Gebruik een komma voor kommagetallen, bv. 0,25."  # ONLEESBAAR voor de rest
 LEEG = "Typ eerst je antwoord."
+KLEUR_EERST = "Duid eerst iets aan."   # een toets: Enter zonder dat er iets gekleurd is
 KLAD_HINT = "Rekenregel + Enter (bv. 70 : 7 = 10) · lege regel of Tab = antwoord"
 # Vraagstukken › Oplossen: de hint per stap (terminal/vraagstuk.py, hint_tekst) en wat er op de schermen met vakken bij
 # komt (↑↓ = een andere stap); de hint krijgt hoogstens 3 regels (indeling.HINT_KLEIN_MAX, 0.45.1)

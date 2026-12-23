@@ -20,6 +20,10 @@ class StappenHulp(Plaats):
         self.spiekbrief_aan = True  # idem: na de laatste tip opent F1 de spiekbrief (bij het kopje van de stap)
         self.aantal_tips = 2
 
+    def kies_iets(self, tekst):
+        """Een toets: Enter zonder dat er iets staat."""
+        self.melding, self.melding_rol = tekst, "accent"
+
     def geef_tip(self, tips, kop):
         """De volgende tip van deze stap; `kop` = waar de spiekbrief daarna opent."""
         self.aantal_tips = len(tips)
@@ -54,6 +58,17 @@ class StappenHulp(Plaats):
 class StapVoorStap(StappenHulp):
     """Een vraag in stappen (`stappen`, een lijst uit de kern; `stap` = de hoeveelste): een keuze, een woord aanduiden of
     typen, met Tab = meteen typen (`kan_wisselen`, `direct`)."""
+    def zet_stil(self):
+        """Een toets: meteen typen; stap voor stap zegt het object bij elke stap of ze juist is."""
+        super().zet_stil()
+        if self.kan_wisselen:
+            self.wissel()
+            self.kan_wisselen = False
+
+    @property
+    def cursor_is_keuze(self):
+        return self.nu.soort in ("keuze", "woord")
+
     stappen_breed = None  # de maat van het vak Stappen (gezet door het scherm): de tekst van een stap breekt af,
     stappen_hoog = None   # tenzij het dan niet meer past (dan één regel, met … op het einde)
 

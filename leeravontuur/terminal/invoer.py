@@ -50,6 +50,20 @@ class Plaats:
     in_vak = False
     breed = None
 
+    # ---- in een toets (terminal/toetsoefenaar.py) ----
+    stil = False              # geen enkel teken van juist of fout tijdens de vraag
+    cursor_is_keuze = False   # Enter neemt waar de cursor staat: wie zonder Enter weggaat, koos nog niets
+
+    def zet_stil(self):
+        self.stil = True
+
+    def naar_antwoord(self):
+        """Het kind gaat weg zonder Enter: naar het vak waar Enter het antwoord neemt."""
+
+    def werk(self):
+        """Wat het kind al maakte, als Enter ook iets neemt waar het kind nog niets deed. Anders None."""
+        return None
+
     def plaats(self, x, breed):
         self.x0, self.breed, self.in_vak = x, breed, True
 

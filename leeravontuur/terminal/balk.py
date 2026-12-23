@@ -228,6 +228,9 @@ class VeldInvoer(Plaats):
             self.rij()
         return None
 
+    def werk(self):
+        return set(self.gekleurd)
+
     def rij(self):
         """Kleur de rij van de cursor helemaal (of maak ze leeg als ze al vol is)."""
         rij = set(range(self.cursor // 10 * 10, self.cursor // 10 * 10 + 10))
@@ -242,6 +245,7 @@ class VeldInvoer(Plaats):
 
 class CoordInvoer(Plaats):
     """De schatkaart of het assenstelsel: zet een kruisje met de pijltjes en Enter, of met een klik."""
+    cursor_is_keuze = True
     x0 = 8
 
     def __init__(self, v, o):
@@ -354,6 +358,9 @@ class KlokInvoer(Plaats):
         if k in ENTER:
             return klok_tekst(self.t), Decimal(self.t)
         return None
+
+    def werk(self):
+        return self.t
 
     def hulp(self, o):
         return o.tip(self.v)

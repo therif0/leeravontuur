@@ -17,6 +17,7 @@ import curses
 import textwrap
 
 from ..kern.taal import woordsoorten as W
+from ..kern.werkwijze import KLEUR_EERST
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .stappenhulp import StappenHulp
 
@@ -49,6 +50,14 @@ class WoordsoortenInvoer(StappenHulp):
         self.melding, self.melding_rol = "", "fout"
         self.cursor_pos, self.extra, self.uitleg_na = None, None, []
         self.hint = ""
+
+    def zet_stil(self):
+        """Een toets: meteen elk woord zijn soort; stap voor stap zegt het object bij elke stap of ze juist is."""
+        super().zet_stil()
+        self.stap_voor_stap, self.vrij = False, True
+
+    def werk(self):
+        return dict(self.markering)
 
     # ---- wat er nu gevraagd wordt -------------------------------------------------------------------
     @property
@@ -387,6 +396,8 @@ class WoordsoortenInvoer(StappenHulp):
         return self.klaar()
 
     def nakijken_vrij(self):
+        if self.stil and not self.markering:
+            return self.kies_iets(KLEUR_EERST)
         fout, d = W.nakijken_vrij(self.zin, self.soorten, self.markering)
         if not fout:
             return self.klaar()
@@ -420,6 +431,8 @@ class WoordsoortenInvoer(StappenHulp):
         juist = not self.mislukt
         self.extra = {"woordsoorten": 1, "tips": self.tips, "eerste_fout": self.eerste_fout,
                       "mislukt": list(self.mislukt), "vrij": self.vrij}
+        if self.stil:  # het antwoord zelf is maar "juist" of "fout": de leraar wil zien wat het kind koos
+            self.extra["keuze"] = {self.zin.woorden[p].tekst: s for p, s in sorted(self.markering.items())}
         if juist and self.eerste_fout is None:
             kop = ["Elk woord juist, meteen!"]
         elif juist:

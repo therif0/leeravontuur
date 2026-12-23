@@ -14,6 +14,7 @@ class SpeurInvoer(_MetTip):
     """Kies de foute regel (of 'alles is juist'), en dan waarom (a, b of c)."""
     HINT_REGEL = "↑↓ = kies een regel · Enter = hier zit de fout (of kies 'Alles is juist')"
     geen_tweede_kans = True  # kiezen: raden is te makkelijk
+    cursor_is_keuze = True
 
     def __init__(self, v, o):
         self.v, self.o, self.m = v, o, v.model
@@ -106,7 +107,7 @@ class SpeurInvoer(_MetTip):
         """Het vak Stappen: 1 Welke regel? en 2 Waarom fout? (✔ gedaan, ▸ nu; na het nakijken ✔ of ✘)."""
         m = self.m
         if uitslag is None:
-            een = ("✔", "goed") if self.regel else ("▸", "bold")
+            een = (("•", "") if self.stil else ("✔", "goed")) if self.regel else ("▸", "bold")
             twee = ("▸", "bold") if self.regel else (" ", "dim")
         elif examen:
             een, twee = ("·", ""), ((" ", "") if self.sel == 0 else ("·", ""))

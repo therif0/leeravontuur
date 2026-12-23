@@ -187,7 +187,7 @@ class LeestekstScherm:
         s = self.s
         h, w = s.maat()
         klok = s.klokvenster is not None and s.klokvenster.toont()
-        ind = I.oefenscherm(h, w, maatje=self.app.inst.avatar, klokvenster=klok)
+        ind = I.oefenscherm(h, w, maatje=self.met_maatje, klokvenster=klok)
         if ind.maatje and ind.links.binnen.w < TEKST_B:
             ind = I.oefenscherm(h, w, maatje=False)
         return ind
@@ -210,7 +210,7 @@ class LeestekstScherm:
         hint = hint_regels(obj.hint, b.w)[:2] if bezig else []
         tiptekst = self.taal(obj.tiptekst + (KORT_HULP if spiek and obj.tips_op else "")) if obj.tiptekst else ""
         if bezig:
-            onder_h = 2 + max(1, len(regels(tiptekst, b.w)) if self.hulp.tips and tiptekst else 1)
+            onder_h = 0 if self.hulp.stil else 2 + max(1, len(regels(tiptekst, b.w)) if self.hulp.tips and tiptekst else 1)
         else:
             onder = [(self.taal(kop), rol), ("", "")] + list(uitleg)
             onder_h = 2 + len(uitleg_regels(onder, b.w))
@@ -230,7 +230,7 @@ class LeestekstScherm:
         if rest() < nodig and not bezig:
             onder.pop(1)
             onder_h -= 1
-        onder_h = max(3, onder_h - max(0, nodig - rest()))
+        onder_h = onder_h and max(3, onder_h - max(0, nodig - rest()))
         tekst_h = min(rest(), nodig + 2)  # veel plaats: een lege rij boven en onder de tekst; de rest gaat naar onderen
         vraag_h = 2 + len(vraag) + tussen + len(keuzes) + na + len(mel) + len(hint)
         tekst_r = I.Rechthoek(links.y, links.x, tekst_h, links.w)
@@ -253,7 +253,7 @@ class LeestekstScherm:
             vak.melding_hint(s, y, b.x, mel, "fout" if getattr(self, "kans_melding", "") else obj.melding_rol, hint,
                              na if not mel else None)
         # Tip of de uitleg
-        if onder_r.h >= 3:
+        if onder_r.h >= 3 and not self.hulp.stil:
             if not bezig:
                 self.teken_uitleg(onder_r, rol, onder)
             elif not self.hulp.tips:

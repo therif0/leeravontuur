@@ -68,6 +68,14 @@ class VraagstukInvoer(Plaats):
     def buf(self, tekst):
         self.kb.buf = tekst
 
+    # ---- in een toets ---
+    def zet_stil(self):
+        super().zet_stil()
+        self.kb.stil = True
+
+    def naar_antwoord(self):
+        self.ga(CONTROLE)
+
     # ---- vorm ----------------------------------------------------------------------------------------
     def knoppen(self):
         k = [("Tab", ("uit het klad" if self.fase == REKEN else "klad") if self.vakken else "volgende stap", TAB)]
@@ -98,7 +106,7 @@ class VraagstukInvoer(Plaats):
                         if bezig and self.fase == LEES and not self.onder and self.ids[self.cur] == gid:
                             rol = self.cursor_rol
                         elif gid in self.aangeduid and (bezig or self.uitwerking):
-                            rol = "goedvak" if gid in nodig else "foutvak"
+                            rol = "accent2" if self.stil else "goedvak" if gid in nodig else "foutvak"
                         elif self.tips >= 1 or not bezig and self.uitwerking:
                             rol = "accent2" if gid in nodig else "dim"
                         else:
@@ -127,11 +135,11 @@ class VraagstukInvoer(Plaats):
             s.put(r, xx, "duid aan wat nodig is (←→ en spatie, klik)"[:max(0, rechts - xx)], "dim")
         for gid in self.aangeduid:
             g = m.gegevens[gid]
-            stuk = f"{g.tekst} {'✔' if g.nodig else '(niet nodig)'}"
+            stuk = g.tekst if self.stil else f"{g.tekst} {'✔' if g.nodig else '(niet nodig)'}"
             if xx + len(stuk) > rechts:
                 s.put(r, xx, "…", "dim")
                 break
-            s.put(r, xx, stuk, "goed" if g.nodig else "dim")
+            s.put(r, xx, stuk, "accent2" if self.stil else "goed" if g.nodig else "dim")
             s.zones.voeg(r, xx, 1, len(stuk), ("gegeven", gid))
             xx += len(stuk) + 3
         s.put(r + 1, x, "Gevraagd:", "dim")
@@ -149,8 +157,11 @@ class VraagstukInvoer(Plaats):
             s.zones.voeg(gy, gx + 2, 1, len(tekst), ("kies",))
             s.zones.voeg(gy, gx + 3 + len(tekst), 1, 1, ("optie", 1))
         else:
-            ok = m.opties[self.gevraagd] == m.gevraagd
+            ok = self.gevraagd_mis is False
             tekst = m.opties[self.gevraagd]
+            if self.stil:
+                s.put(gy, gx, tekst, "accent2")
+                return 3 if gevraagd_onder else 2
             uitleg = "✔" if ok else "✘ lees de vraag nog eens (←→ = opnieuw kiezen)"
             s.put(gy, gx, tekst, "goed" if ok else "fout")
             ux = gx + 1 + len(tekst)
@@ -204,13 +215,15 @@ class VraagstukInvoer(Plaats):
         m = self.m
         nodig = [k for k, g in m.gegevens.items() if g.nodig]
         gevonden = sum(1 for k in self.aangeduid if k in nodig)
-        gevraagd_ok = self.gevraagd is not None and m.opties[self.gevraagd] == m.gevraagd
+        gevraagd_ok = self.gevraagd_mis is False
         klad_ok = bool(self.klad) and all(r.juist is not False for _, r in self.klad)
-        gedaan = {LEES: gevraagd_ok and gevonden == len(nodig), PLAN: bool(self.plan), REKEN: bool(self.klad),
+        gelezen = self.gevraagd is not None and bool(self.aangeduid) if self.stil else \
+            gevraagd_ok and gevonden == len(nodig)
+        gedaan = {LEES: gelezen, PLAN: bool(self.plan), REKEN: bool(self.klad),
                   CONTROLE: uitslag is True}
-        kort = {LEES: f"{gevonden} van {len(nodig)}" if self.aangeduid else "",
+        kort = {LEES: "" if self.stil or not self.aangeduid else f"{gevonden} van {len(nodig)}",
                 PLAN: " dan ".join(self.plan)[:12],
-                REKEN: (f"{len(self.klad)} regel{'s' if len(self.klad) != 1 else ''}" + (" ✔" if klad_ok else ""))
+                REKEN: (f"{len(self.klad)} regel{'s' if len(self.klad) != 1 else ''}" + (" ✔" if klad_ok and not self.stil else ""))
                 if self.klad else "",
                 CONTROLE: "bewaard" if examen and uitslag is not None else ""}
         uit = []
@@ -223,7 +236,7 @@ class VraagstukInvoer(Plaats):
             elif fase == REKEN and uitslag is not None and not examen and (self.extra or {}).get("klad_fout"):
                 teken, rol = "!", "accent"
             else:
-                teken, rol = ("✔", "goed") if gedaan[fase] else (" ", "dim" if uitslag is None else "")
+                teken, rol = (("•", "") if self.stil else ("✔", "goed")) if gedaan[fase] else (" ", "dim" if uitslag is None else "")
             uit.append((f"{teken} {plan['nr']} {plan['naam']}", rol, ("fase", fase) if uitslag is None else None))
             if kort[fase]:
                 uit.append((f"    {kort[fase]}", "dim", ("fase", fase) if uitslag is None else None))
@@ -329,7 +342,7 @@ class VraagstukInvoer(Plaats):
             self.ga(LEES)
             self.onder = True
             self.optie = (self.optie + k[1]) % len(self.m.opties)
-            if self.gevraagd is not None and self.m.opties[self.gevraagd] != self.m.gevraagd:
+            if self.nog_kiezen:
                 self.gevraagd = None
         elif soort == "kies":
             self.ga(LEES)
@@ -346,6 +359,16 @@ class VraagstukInvoer(Plaats):
             self.kb.haal_terug(k[1])
         return None
 
+    @property
+    def gevraagd_mis(self):
+        """Koos het kind bij Gevraagd iets anders dan wat er gevraagd wordt? None = nog niets gekozen."""
+        return None if self.gevraagd is None else self.m.opties[self.gevraagd] != self.m.gevraagd
+
+    @property
+    def nog_kiezen(self):
+        """Mag het kind bij Gevraagd opnieuw kiezen? Oefenen: alleen als het fout is. Een toets: altijd."""
+        return bool(self.gevraagd_mis) or self.stil and self.gevraagd is not None
+
     def toets_lees(self, k, ch):
         if k == curses.KEY_DOWN:
             if self.onder:
@@ -359,8 +382,8 @@ class VraagstukInvoer(Plaats):
             stap = -1 if k == curses.KEY_LEFT else 1
             if self.onder:
                 self.optie = (self.optie + stap) % len(self.m.opties)
-                if self.gevraagd is not None and self.m.opties[self.gevraagd] != self.m.gevraagd:
-                    self.gevraagd = None  # fout gekozen: opnieuw kiezen
+                if self.nog_kiezen:
+                    self.gevraagd = None
             elif self.ids:
                 self.cur = (self.cur + stap) % len(self.ids)
             return None
@@ -371,7 +394,7 @@ class VraagstukInvoer(Plaats):
                 self.duid_aan()
             return None
         if k in ENTER:
-            if self.onder or self.gevraagd is not None and self.m.opties[self.gevraagd] != self.m.gevraagd:
+            if self.onder or self.gevraagd_mis and not self.stil:
                 self.onder = True
                 self.kies_gevraagd()
             elif self.gevraagd is None:
@@ -389,6 +412,8 @@ class VraagstukInvoer(Plaats):
             self.melding = ""
             return
         self.aangeduid.append(gid)
+        if self.stil:
+            return
         g = self.m.gegevens[gid]
         if g.nodig:
             self.melding, self.melding_rol = f"✔ {g.tekst}: {g.naam}.", "goed"
@@ -399,13 +424,16 @@ class VraagstukInvoer(Plaats):
             self.melding += " Kies nu wat er gevraagd wordt (↓)."
 
     def kies_gevraagd(self):
-        if self.gevraagd is not None and self.m.opties[self.gevraagd] != self.m.gevraagd:
+        if self.nog_kiezen:
             self.gevraagd = None  # opnieuw kiezen
             return
         self.gevraagd = self.optie
         ok = self.m.opties[self.optie] == self.m.gevraagd
         if self.gevraagd_eerst is None:
             self.gevraagd_eerst = ok
+        if self.stil:
+            self.onder = False
+            return
         if ok:
             self.melding, self.melding_rol = "✔ Dat wordt er gevraagd. Tab = verder naar het plan.", "goed"
             self.onder = False

@@ -50,12 +50,14 @@ class ObjectVraag:
         kans (niet waar het object zelf stap voor stap nakijkt: GEEN_TWEEDE_KANS)."""
         obj = INVOER[v.invoer](v, o)
         if hasattr(obj, "plaatswaarden"):  # het rooster: de keuze van het kind (#18)
-            obj.plaatswaarden = self.app.inst.plaatswaarden
+            obj.plaatswaarden = self.plaatswaarden
         if hasattr(obj, "zet_niveau"):  # het rooster: hulp op Makkelijk en Normaal (#19)
             obj.zet_niveau(self.niveau)
+        if self.hulp.stil:
+            obj.zet_stil()
         spiek = bool(o.spiekbrief()) and self.hulp.spiekbrief
         t = SimpleNamespace(goed=None, buf="", tip=False, gezicht="normaal", ballon="", spring=False, kop="", rol="",
-                            uitleg=[], eerste_fout=None, laatste_hulp=None)  # laatste_hulp: nog eens F1 = de spiekbrief
+                            uitleg=[], eerste_fout=None, laatste_hulp=None, obj=obj)  # laatste_hulp: nog eens F1 = de spiekbrief
         tip_gebruikt = False
         tweede = v.invoer not in GEEN_TWEEDE_KANS and self.hulp.tweede_kans
         self.kans_melding = ""  # na een eerste fout: het hulpje (tot de volgende toets), in plaats van obj.melding
@@ -78,10 +80,9 @@ class ObjectVraag:
                     t.laatste_hulp = hulp
                 return
             uit = obj.toets(k)
-            if getattr(obj, "plaatswaarden", None) not in (None, self.app.inst.plaatswaarden):
-                self.app.inst.plaatswaarden = obj.plaatswaarden  # p: onthouden voor dit kind
-                self.app.bewaar()
-            if uit is None:
+            if getattr(obj, "plaatswaarden", None) not in (None, self.plaatswaarden):
+                self.zet_plaatswaarden(obj.plaatswaarden)
+            if uit is None or self.zet_alleen:
                 self.kans_melding = ""
                 return
             t.buf, getal = uit
@@ -127,7 +128,7 @@ class ObjectVraag:
         h, w = s.maat()
         breed = obj.breedte(s)  # eerst meten: de wijzers zetten zo ook de klok in het klokvenster (of niet)
         klok = s.klokvenster is not None and s.klokvenster.toont()
-        ind = I.oefenscherm(h, w, maatje=self.app.inst.avatar, klokvenster=klok)
+        ind = I.oefenscherm(h, w, maatje=self.met_maatje, klokvenster=klok)
         obj.plaats(ind.links.binnen.x, ind.links.binnen.w)
         if ind.maatje and max(breed, obj.breedte(s)) > ind.links.binnen.w:
             ind = I.oefenscherm(h, w, maatje=False)
@@ -143,7 +144,11 @@ class ObjectVraag:
               gezicht, ballon, spring):
         s = self.s
         ind = self.indeling(obj)
-        links, b = ind.links, ind.links.binnen
+        kader = ind.links
+        links = self.midden(kader, max(obj.breedte(s) + 2 * I.BINNEN_X, len(ruim(v.tekst)) + 8))
+        if links is not kader:
+            obj.plaats(links.binnen.x, links.binnen.w)
+        b = links.binnen
         bezig = goed is None
         self.teken_reeks(ind, ses, nr, resultaten, vrij, goed)
         vy = links.y + 2      # de vraag, op een band met een rij erboven en eronder
@@ -152,7 +157,7 @@ class ObjectVraag:
         melding = self.taal(getattr(self, "kans_melding", "") or obj.melding)
         open_tip = self.taal(obj.hulp(o)) if bezig and tip and self.hulp.tips else ""
         kop, uitleg = self.taal(kop), self.taal(list(uitleg))   # Frans op Moeilijk: in het Frans (#180)
-        tip_h = self.tip_rijen(links, open_tip)
+        tip_h = 0 if self.hulp.stil else self.tip_rijen(links, open_tip)
         alles = [] if bezig else [(kop, rol), ("", "")] + list(uitleg)  # na het nakijken: de kop en de uitleg
         obj.teken(s, oy, goed, tip)   # eerst: de wijzers weten pas dan of de klok in het klokvenster staat
         # de eerste rij onder het object: daar komt de rand (of de melding); gemeten, want niet elk object telt zijn
@@ -180,7 +185,9 @@ class ObjectVraag:
             onder_hint = vak.melding_hint(s, my, mx, mel, melding_rol, hint, tussen)
             if not naast:
                 onder = onder_hint
-        if bezig:
+        if self.hulp.stil:
+            vraag_r, tip_r, spiek_r = kader, None, None
+        elif bezig:
             vraag_r, tip_r, spiek_r = self.verdeel_tip(links, onder - links.y + 1,
                                                        spiek and getattr(o, "leerstof_tijdens_vraag", True), open_tip)
         else:
