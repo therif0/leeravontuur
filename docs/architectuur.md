@@ -549,6 +549,10 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   van het object in Tip (`teken_tipvak`, ook voor een gewone vraag) en na het nakijken `teken_uitleg`. Een object met
   een eigen scherm (Eenheden: `tabel.TabelInvoer`/`EenheidInvoer`) gaat door `Oefenaar._stel_vraag_scherm`;
   `OefenScherm.teken_scherm` tekent het in het vak Vraag (`plaats(x, breed, y, onder)`: in een vak breekt de tekst af op de breedte en stopt boven de rand). **Rustig** (F3) is `Instellingen.rustig` (per kind, in de JSON: geen migratie). Het plan en de fasen: `werk/afgewerkt/schermen.md`, de inventaris: `werk/afgewerkt/schermen-inventaris.md`.
+- **Een kader rond elk ander scherm** (1.15.0, #95): `Scherm.nieuw` tekent een vak van rij 1 tot h - 2 met de naam van het
+  scherm in de rand; de tekst staat in de rijen 2 tot h - 3 en vanaf kolom 4. Bladeren, ▲ ▼ en een korte melding staan in
+  de rand (`in_de_rand`). Alleen een scherm met eigen vakken zet het uit (`kader=False`: de oefeningen, het titelscherm en
+  het scherm Venster). In de tests geeft `NepScherm` een fout (`DoorDeRand`) zodra een tekst door of tegen de rand loopt.
 - `terminal/vak.py`: een vak met een rand en een titel in de rand (zoals btop), een toets in de onderrand (klikbaar),
   een rand in de rol `rand_focus` voor het vak waar het kind typt, en de aanduiding om te bladeren (`blad_rand`, `blad_teken`,
   `blad_stap`). In ASCII-modus worden de randen + - | (`tekens.py`).

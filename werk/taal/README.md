@@ -13,7 +13,7 @@
   eindletters` prefix `el`, `taal.spelling.ei_au` prefix `ei`, `taal.spelling.doffe_klank` prefix `dk`) + leerlijnen +
   `tests/test_t3_spelling.py`; (2) de verlengstap (Makkelijk en Normaal: eerst het langere woord typen, dan het gat),
   Gemengd (een reeks over de 6 onderwerpen van Spelling), het menu (7 items), schermtests; (3) bewijs, documenten, PR.
-- **Bewijs per versie:** de suite, de lange aapjestest, Gemengd, tmux 80×24 en 120×40 (toetsen en muis); VERSIE,
+- **Bewijs per versie:** de suite, de lange aapjestest, Gemengd, tmux 120×30 en 120×40 (toetsen en muis); VERSIE,
   CHANGELOG, README, `python3 docs/tools/handleiding.py`; een nieuw onderwerp in `NOG_TE_BESCHRIJVEN`.
 - **Valkuilen:** een woordenlijst of tekst voor het kind wordt altijd door de ontwikkelaar nagekeken vóór ze in `main` komt;
   geen geluid; ASCII-modus zet accenten om (oefeningen met é, ë werken daar niet); hoogstens 10 per menu; bewaarde

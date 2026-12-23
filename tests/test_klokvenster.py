@@ -170,8 +170,8 @@ class TestBeheerder(unittest.TestCase):
         kv = Klokvenster()
         kv.OPDRACHT = ["-c", "import json; print(json.dumps({'klaar': True}), flush=True)"]
         self.addCleanup(kv.stop)
-        kv.toon(205)
-        self.assertEqual(self.wacht_op(kv, 1), [{"dicht": True}])  # opnieuw tekenen …
+        if kv.toon(205):   # stopt het proces al vóór dit bericht, dan tekent de terminal de klok meteen
+            self.assertEqual(self.wacht_op(kv, 1), [{"dicht": True}])  # opnieuw tekenen …
         self.assertFalse(kv.toon(205))  # … met de klok in de terminal
 
     def test_geen_start(self):

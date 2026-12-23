@@ -3,7 +3,7 @@
 **Status:** in aanbouw ("actie" voor alles wat gepland of geparkeerd is, de ontwikkelaar, 22/12/2026).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** nakijkronde 3, dan 1.15 (#95). Daarna de rij hieronder, van boven naar onder.
+- **Nu:** #157 (Taal). Windows voor scholen wacht op de test en de keuzes van de ontwikkelaar. Daarna de rij hieronder, van boven naar onder.
 - **Wat klaar is**, staat afgevinkt in de rij, met het nummer van de pull request.
 
 ## Waarvoor we het doen
@@ -45,10 +45,12 @@ Na elke 3 versies komt een ronde die alleen nakijkt en opruimt.
 | [x] | 🌍 | **1.12** 20 leesteksten voor het 6de, met reeks B | [leesteksten](afgewerkt/taal/leesteksten.md) |
 | [x] | 🌍 | **1.13** 20 leesteksten voor het 4de, met reeks B | [leesteksten](afgewerkt/taal/leesteksten.md) |
 | [x] | 🌍 | **1.14** Frans: de rest (A4), de markeerders met de muis (#179) | [aanvullen](frans/aanvullen.md) |
-| [ ] | | **nakijkronde 3** | |
-| [ ] | 🌍 | **1.15** schermen: een kader rond ouder/leraar, kinderkeuze en winkel (#95) | |
-| [ ] | 🌍 | **1.16** Windows voor scholen: het installatieprogramma en de uitrolgids | [windows-scholen](windows-scholen.md) |
-| [ ] | 🌍 | **daarna** wat overblijft in de issues: #157, #168, #128 | |
+| [x] | | **nakijkronde 3** (in 1.15.0): een databank van 1.4 speelt verder in 1.14, en geen nieuwe dode of dubbele code | |
+| [x] | 🌍 | **1.15** schermen: een kader rond elk scherm zonder eigen vakken (#95) | |
+| wacht | 🌍 | Windows voor scholen: het installatieprogramma en de uitrolgids (eerst de test op een echte Windows-computer en de keuzes) | [windows-scholen](windows-scholen.md) |
+| [ ] | 🧒 | **1.16** Taal: scheidbare werkwoorden en het bijvoeglijk voltooid deelwoord (#157) | |
+| [ ] | 🌍 | **1.17** Frans: uit het geheugen schrijven en een tekst aanvullen (#168) | |
+| [ ] | 🌍 | **1.18** Wiskunde: wat overblijft van het rasterveld (#128) | |
 
 Een fout die het kind merkt, gaat altijd voor.
 
@@ -56,4 +58,5 @@ Een fout die het kind merkt, gaat altijd voor.
 - **Releases:** in het weekend `bash tools/uitgave.sh --takken` (Linux), in de week
   `powershell -ExecutionPolicy Bypass -File tools\uitgave.ps1 --takken` (Windows). Met `--proef` erbij zie je eerst wat er gebeurt.
 - Nakijken wat alleen op een echte computer kan: `docs/testlijst.md`.
+- **Windows voor scholen:** de test in [windows-scholen](windows-scholen.md) op een echte Windows-computer, en de keuzes daar. Daarna "actie".
 - De officiële Franse woordenlijst (Bijlage 1, #161): zonder die lijst blijven de woordthema's zoals ze zijn.

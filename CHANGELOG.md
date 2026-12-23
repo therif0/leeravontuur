@@ -2,6 +2,10 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.15.0 — Elk scherm in een kader
+- **De menu's, de winkel, de kast, de leerstof en het deel ouder/leraar staan nu in een kader**, net als de oefeningen, met de naam van het scherm in de
+  rand. Bladeren en *▼ meer* staan ook in de rand, overal op dezelfde plaats.
+
 ## 1.14.0 — Meer Frans
 - **Meer dan 300 nieuwe vragen bij Frans**: *petit, petite*, *il, elle*, *moi, toi*, *quel, quelle*, *le, la, les*, zinnen bouwen, ontkennen, vragen
   stellen en *Wat hoort er niet bij?*. Elk van die onderwerpen heeft nu minstens 60 verschillende vragen in het 5de en in het 6de.

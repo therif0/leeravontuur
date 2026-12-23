@@ -408,7 +408,7 @@ class TestGewoneVraag(Basis):
                     for b in scherm.beelden:
                         self.assertTrue(all(len(r) <= w for r in b.splitlines()))
                         self.assertLessEqual(len(b.splitlines()), h)
-                        if "╭─┤ Vraag" in b and "[F1]" in b and "F3 alles" not in b:  # ook bij een invoer-object:
+                        if "╭─┤ Vraag " in b and "[F1]" in b and "F3 alles" not in b:  # ook bij een invoer-object:
                             self.assertIn("╭─┤ Tip", b)  # de vraag laat altijd plaats voor het vak Tip
                             rijen = b.splitlines()
                             tip = next(i for i, r in enumerate(rijen) if "╭─┤ Tip" in r)
@@ -854,7 +854,7 @@ class TestSpeurneusSchatten(Basis):
                         self.assertEqual(len(app.opslag.antwoorden(app.kind.id)), 12)
                         ind = I.oefenscherm(h, w, maatje=True)
                         kolommen = {ind.links.x, ind.links.rechts - 1, ind.maatje.x, ind.maatje.rechts - 1}
-                        beelden = [b for b in scherm.beelden if "╭─┤ Vraag" in b]
+                        beelden = [b for b in scherm.beelden if "╭─┤ Vraag " in b]
                         self.assertGreater(len(beelden), 24)
                         for b in beelden:
                             rijen = b.splitlines()

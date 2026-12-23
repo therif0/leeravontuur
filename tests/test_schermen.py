@@ -449,10 +449,10 @@ class TestMuis(Basis):
         scherm, _ = self.speel([OK, OK])
         menu = next(b for b in scherm.beelden if "Wat wil je doen?" in b).split("\n")
         for kop, rij in (("OEFENEN", 5), ("VAKKEN", 10), ("JIJ", 16)):
-            self.assertEqual(menu[rij][:40].strip(), kop)  # (rechts staan de avatar en de punten)
+            self.assertEqual(menu[rij][:40].strip(" │"), kop)  # (rechts staan de avatar en de punten)
         self.assertEqual(len(menu), 30)
-        self.assertTrue(menu[20].strip().startswith("0. Stoppen"))
-        self.assertTrue(menu[27].strip().startswith("F12 (of Fn + F12) = zeg het ons, overal"))
+        self.assertTrue(menu[20].strip(" │").startswith("0. Stoppen"))
+        self.assertTrue(menu[27].strip(" │").startswith("F12 (of Fn + F12) = zeg het ons, overal"))
         groot, _ = self.speel([OK, OK], hoogte=40, breedte=120)   # veel plaats: om de andere rij
         rijen = next(b for b in groot.beelden if "Wat wil je doen?" in b).split("\n")
         nrs = [i for i, r in enumerate(rijen) if any(f" {n}. " in r[:14] for n in range(10))]
@@ -762,7 +762,7 @@ class TestWerkwijze(Basis):
         self.assertIn("[F1] leerstof", next(b for b in reversed(scherm.beelden) if staat_in(b, v.tekst)))
         scherm, app = self.speel([*toetsen, F1, ESC, F1, *antwoord[1:], OK], opslag=o)
         brief = next(b for b in scherm.beelden if "› Leerstof" in b)
-        self.assertIn("▸ TAFELS", [r.strip() for r in brief.split("\n")], brief)  # de pagina met het kopje
+        self.assertIn("▸ TAFELS", [r.strip(" │") for r in brief.split("\n")], brief)  # de pagina met het kopje
         self.assertIn("[Esc] terug naar je vraag", brief)
         terug = scherm.beelden[scherm.beelden.index(brief) + 1]
         self.assertTrue(staat_in(terug, v.tekst))
@@ -779,7 +779,7 @@ class TestWerkwijze(Basis):
             with self.subTest(o.id):
                 scherm, _ = self.speel([*naar(o), *[F1] * n, ESC])
                 brief = next(b for b in scherm.beelden if "› Leerstof" in b)
-                self.assertIn("▸ " + kop, [r.strip() for r in brief.split("\n")])
+                self.assertIn("▸ " + kop, [r.strip(" │") for r in brief.split("\n")])
                 self.assertFalse(any("› Leerstof" in b for b in scherm.beelden[:scherm.beelden.index(brief)]))
         scherm, _ = self.speel([*naar("wiskunde.meten.massa"), F1, F1, ESC])
         self.assertTrue(self.ergens(scherm, "Nog hulp nodig? Druk nog eens F1: de leerstof."))

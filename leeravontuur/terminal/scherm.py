@@ -11,6 +11,7 @@ from ..kern import bladeren as BL
 from ..kern import schermmaat
 from ..kern.taal import spelling as SP
 from . import tekens, thema, vak
+from .indeling import Rechthoek
 from .klikzones import Klikzones
 from .tekst import leesbaar
 from .tekst import regels as breek
@@ -122,6 +123,7 @@ class Scherm:
         if getattr(win, "nep", False):  # tests: klikken op de zone van een actie (NepScherm, ("klik_op", actie))
             win.zones = self.zones
         self.kruimel = []
+        self.kader = None      # het vak rond het werk (nieuw), of None: het scherm heeft eigen vakken
         self.status = ""       # rechts in de titelbalk
         self.status_kort = ""  # als er weinig plaats is
         self.slot = None       # seconden zonder toets waarna Vergrendeld volgt (None = nooit)
@@ -190,8 +192,10 @@ class Scherm:
             except curses.error:
                 pass
 
-    def nieuw(self, kruimel, knoppen=()):
-        """Leeg scherm met titelbalk (broodkruimel, klikbaar) en een voetbalk met knoppen."""
+    def nieuw(self, kruimel, knoppen=(), kader=True):
+        """Leeg scherm met titelbalk (broodkruimel, klikbaar) en een voetbalk met knoppen. kader = een vak rond het
+        werk, met de naam van het scherm in de rand (#95); de tekst staat in de rijen 2 tot h - 3. Een scherm met eigen
+        vakken (een oefening, het titelscherm) zet het uit."""
         self.win.erase()
         if self.kleuren:
             thema.nieuw_beeld()
@@ -221,7 +225,18 @@ class Scherm:
             if status and x + 3 + len(status) < w:
                 self.put(0, w - len(status) - 1, status, "titel")
                 break
+        self.kader = Rechthoek(1, 0, h - 2, w) if kader else None
+        if getattr(self.win, "nep", False):
+            self.win.kader = self.kader   # tests: niets mag door de rand schrijven (NepScherm)
+        if kader:
+            vak.teken(self, 1, 0, h - 2, w, delen[-1] if len(delen) > 1 else "")
         self.voet(knoppen)
+
+    def in_de_rand(self, tekst, rol="accent", boven=False, links=False):
+        """Een korte tekst in de rand van het kader: hoe er meer is (▲ ▼), of een melding."""
+        r = self.kader
+        x = r.x + 2 if links else r.rechts - 6 - len(tekst)
+        vak.label(self, r.y if boven else r.onder - 1, x, tekst, rol)
 
     def voet(self, knoppen):
         """knoppen = [(toets, uitleg, actie)]; elke knop is klikbaar en doet hetzelfde als de toets."""
@@ -536,7 +551,7 @@ class Scherm:
                 self.put(y, 6, tekst, "cursor" if i == sel else "dim" if i in grijs else "")
                 if uitleg:
                     uitleg = leesbaar(uitleg)   # ASCII: ma sœur als ma soeur (#177)
-                    ruimte = (uitleg_tot or w) - 8 - len(tekst)
+                    ruimte = (uitleg_tot or w - 4) - 8 - len(tekst)
                     if len(uitleg) > ruimte > 1:
                         uitleg = uitleg[:ruimte - 1].rstrip(" ,·") + "…"
                     self.put(y, 8 + len(tekst), uitleg, "dim")
@@ -603,7 +618,7 @@ class Scherm:
             self.nieuw(kruimel, knoppen)
             h, w = self.win.getmaxyx()
             self.put(3, 4, vraag, "bold")
-            zicht = max(1, h - 7)  # regels 5 … h-3; h-2 is voor de melding en ▼
+            zicht = max(1, h - 7)  # regels 5 … h-3; de melding, ▲ en ▼ staan in de rand
             r = rij_van[sel]
             if r < top:
                 top = r - 1 if r and rijen[r - 1][0] == "kop" else r  # naar boven: het kopje mee in beeld
@@ -622,11 +637,11 @@ class Scherm:
                         self.put(y, 8 + len(tekst), uitleg[:max(0, w - 10 - len(tekst))], "dim")
                     self.zones.voeg(y, 4, 1, w - 6, ("vink", waarde))
             if top > 0:
-                self.put(4, w - 12, "▲ meer ▲", "accent")
+                self.in_de_rand("▲ meer", boven=True)
             if top + zicht < len(rijen):
-                self.put(h - 2, w - 12, "▼ meer ▼", "accent")
+                self.in_de_rand("▼ meer")
             if melding:
-                self.put(h - 2, 4, melding, "fout")
+                self.in_de_rand(melding, "fout", links=True)
             k = self.toets()
             melding = ""
             if isinstance(k, tuple):
@@ -658,25 +673,25 @@ class Scherm:
         regels = [(tekst, rol)]; toetsen = {toets of actie: terugwaarde}; begin = de tekst van een regel (bv. een
         kopje): de pagina met die regel gaat eerst open, met ▸ ernaast. Een lijst om iets in op te zoeken: `lijst_lezer`."""
         van = None  # de regel waar de pagina begint
+        x = 6 if begin else 4   # met een begin: plaats voor ▸, zoals in het vak Leerstof
         stappen = {curses.KEY_UP: -1, curses.KEY_DOWN: 1, ord(" "): 1}
         while True:
             if self.te_klein():
                 continue
             self.cursor(False)
             h, w = self.win.getmaxyx()
-            lijnen, vervolg = self._gebroken(regels, w - 8)
+            lijnen, vervolg = self._gebroken(regels, w - 4 - x)
             bladen = BL.paginas([BL.is_leeg(x) for x in lijnen], h - 4, BL.knippen(lijnen, vervolg))
             if van is None:
                 van = next((i for i, (t, _) in enumerate(lijnen) if begin and t.strip() == begin), 0)
             nr = BL.pagina_van(bladen, van)
             self.nieuw(kruimel, knoppen)
             for i, (tekst, rol) in enumerate(lijnen[slice(*bladen[nr])]):
-                self.put(2 + i, 4, tekst, rol)
+                self.put(2 + i, x, tekst, rol)
                 if begin and tekst.strip() == begin:  # hier staat wat bij de vraag past
-                    self.put(2 + i, 2, "▸", "accent")
+                    self.put(2 + i, 4, "▸", "accent")
             if len(bladen) > 1:
-                vak.blad_teken(self, h - 2, w - 6 - sum(map(len, vak.blad_tekst(nr, len(bladen)))), "lezer", nr,
-                               len(bladen))
+                vak.blad_rand(self, self.kader, "lezer", nr, len(bladen))
             k = self.toets()
             if k in toetsen:
                 return toetsen[k]
@@ -715,7 +730,7 @@ class Scherm:
             for i, (tekst, rol) in enumerate(lijnen[top:top + zicht]):
                 self.put(2 + i, 4, tekst, rol)
             if top + zicht < len(lijnen):
-                self.put(h - 2, w - 22, "▼ scroll voor meer ▼", "accent")
+                self.in_de_rand("▼ scroll voor meer")
             k = self.toets()
             if k in toetsen:
                 return toetsen[k]
@@ -751,10 +766,9 @@ class Scherm:
             y, x = max(1, h // 2 - 4 - extra), max(0, (w - breed) // 2)
             self.zones.wis()
             self.cursor(False)
-            self.put(y, x, "┌" + "─" * (breed - 2) + "┐", "accent")
             for i in range(1, 6 + extra):
-                self.put(y + i, x, "│" + " " * (breed - 2) + "│", "accent")
-            self.put(y + 6 + extra, x, "└" + "─" * (breed - 2) + "┘", "accent")
+                self.put(y + i, x, " " * breed)
+            vak.teken(self, y, x, 7 + extra, breed, rand="accent")
             self.put(y + 1, x + 3, vraag, "bold")
             for i, regel in enumerate(uitleg):
                 self.put(y + 2 + i, x + 3, regel, "dim")
