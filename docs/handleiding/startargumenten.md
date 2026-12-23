@@ -46,6 +46,8 @@ python3 leeravontuur.py --help
 
 - **De resultaten** staan bij *Voor de leraar* › *Resultaten*, en ook bij *Ouder/leraar* › *Rapporten* › *Toetsen*. Het kind ziet zijn resultaat pas als je
   het vrijgeeft, tenzij je bij het maken van de toets iets anders koos.
+- **Delen met een collega:** *Mijn toetsen* › je toets › *Delen* geeft een deelcode of een toetsbestand. Je collega opent ze met *Toets openen*. Wie de code
+  heeft, heeft de antwoorden: kinderen krijgen alleen het ID.
 - **Pauze tijdens een toets:** `F9`, en dan het wachtwoord van de leraar. Die toets staat niet op het scherm.
 - **Wat het programma niet kan:** een ander venster of de browser blokkeren. Tijdens een toets houdt de leraar dat zelf in het oog.
 

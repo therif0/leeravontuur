@@ -179,9 +179,16 @@ def opnieuw(app, kr, r):
                          "Dit resultaat blijft bewaard."])
 
 
-def exporteer(app, kr, resultaten, titel):
+def mag_bewaren(app, kr):
+    """Een bestand maken: in de demo niet."""
     if app.demo:
-        return TB.zeg(app, kr, ["In de demo wordt niets bewaard.", "", "Met een licentie komt dit in Documenten › Leeravontuur."])
+        TB.zeg(app, kr, ["In de demo wordt niets bewaard.", "", "Met een licentie komt dit in Documenten › Leeravontuur."])
+    return not app.demo
+
+
+def exporteer(app, kr, resultaten, titel):
+    if not mag_bewaren(app, kr):
+        return None
     try:
         paden = VS.exporteer(resultaten, documenten_map(), titel)
     except OSError as e:

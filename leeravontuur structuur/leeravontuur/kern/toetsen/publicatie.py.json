@@ -60,14 +60,17 @@
   }
  ],
  "imported_by": [
+  "leeravontuur/kern/toetsen/deel.py",
   "leeravontuur/kern/toetsen/ontwerp.py",
   "leeravontuur/kern/toetsen/resultaat.py",
   "leeravontuur/terminal/schermen/toetsbouwer.py",
+  "leeravontuur/terminal/schermen/toetsdelen.py",
   "leeravontuur/terminal/schermen/toetsdeur.py",
   "leeravontuur/terminal/schermen/toetsstart.py",
   "leeravontuur/terminal/schermen/toetsverslag.py",
   "tests/test_toets_afname.py",
   "tests/test_toets_bouwer.py",
+  "tests/test_toets_delen.py",
   "tests/test_toets_toezicht.py",
   "tests/test_toets_verslag.py"
  ],
@@ -132,6 +135,8 @@
     {"name": "meteen", "line": 28, "scope": "class", "value_preview": "False"}
    ],
    "instantiated_by": [
+    {"caller": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [111]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [78]},
     {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.publiceer", "lines": [210]},
     {"caller": "leeravontuur/kern/toetsen/publicatie.py::lees", "lines": [63]},
     {
@@ -143,6 +148,9 @@
      "lines": [203]
     },
     {"caller": "tests/test_toets_bouwer.py::Schermen.test_veel_toetsen", "lines": [416]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_bestanden", "lines": [105]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_elke_soort_vraag_in_een_bestand", "lines": [47]},
+    {"caller": "tests/test_toets_delen.py::publicatie", "lines": [31]},
     {"caller": "tests/test_toets_toezicht.py::Toezicht.publiceer", "lines": [69, 70]},
     {"caller": "tests/test_toets_verslag.py::Basis.publiceer", "lines": [48]},
     {
@@ -279,6 +287,7 @@
    "external_calls": ["json.dumps", "vars"],
    "dynamic": [],
    "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/deel.py::voeg_toe", "lines": [153]},
     {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.publiceer", "lines": [212]},
     {"caller": "leeravontuur/kern/toetsen/publicatie.py::met_venster", "lines": [90]},
     {
@@ -290,6 +299,9 @@
      "lines": [203]
     },
     {"caller": "tests/test_toets_bouwer.py::Schermen.test_veel_toetsen", "lines": [416]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_een_bestand", "lines": [171]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_kopieren", "lines": [147]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_wat_er_al_staat_blijft", "lines": [120]},
     {"caller": "tests/test_toets_toezicht.py::Toezicht.publiceer", "lines": [71]},
     {"caller": "tests/test_toets_verslag.py::Basis.publiceer", "lines": [49]}
    ]
@@ -346,8 +358,10 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/deel.py::voeg_toe", "lines": [151]},
     {"caller": "leeravontuur/kern/toetsen/resultaat.py::nieuw_voor", "lines": [208]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::zoek", "lines": [57]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::probeer", "lines": [98]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::zoek", "lines": [58]},
     {
      "caller": "tests/test_toets_afname.py::TestAfname.test_de_toets_blijft_bewaard_zoals_ze_is",
      "lines": [105, 107, 109]
@@ -360,6 +374,10 @@
     {"caller": "tests/test_toets_bouwer.py::Kern.test_een_kopie_heeft_een_eigen_titel_en_id", "lines": [191]},
     {"caller": "tests/test_toets_bouwer.py::Kern.test_publiceren", "lines": [166]},
     {"caller": "tests/test_toets_bouwer.py::Kern.test_variant_b", "lines": [180]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_een_bestand", "lines": [177, 181]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_een_code_plakken", "lines": [166]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_openen_van_het_klembord", "lines": [158]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_wat_er_al_staat_blijft", "lines": [122]},
     {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_een_halve_publicatie", "lines": [191]},
     {"caller": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [93]}
    ]
@@ -392,15 +410,16 @@
    "called_by": [
     {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.controleer", "lines": [198]},
     {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::titel_vragen", "lines": [401]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::leraar", "lines": [73]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::mijn_toetsen", "lines": [109]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::leraar", "lines": [74]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::mijn_toetsen", "lines": [114]},
     {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toetsen", "lines": [42]},
     {"caller": "tests/test_toets_bouwer.py::Kern.test_een_ander_uur_houdt_het_id", "lines": [196]},
     {"caller": "tests/test_toets_bouwer.py::Kern.test_publiceren", "lines": [166]},
     {"caller": "tests/test_toets_bouwer.py::Schermen.test_van_begin_tot_id", "lines": [332]},
     {"caller": "tests/test_toets_bouwer.py::Schermen.test_variant_b_en_kopie", "lines": [392, 393]},
     {"caller": "tests/test_toets_bouwer.py::Schermen.test_wissen", "lines": [409]},
-    {"caller": "tests/test_toets_bouwer.py::Schermen.test_wissen_kan_niet_als_een_kind_begon", "lines": [403]}
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_wissen_kan_niet_als_een_kind_begon", "lines": [403]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_niet_nodig", "lines": [186]}
    ]
   },
   {
@@ -420,11 +439,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::bouw", "lines": [98]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::een_toets", "lines": [141, 153]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::titel", "lines": [120]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::wis", "lines": [204]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::app_naam", "lines": [214]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::bewaar_bestand", "lines": [122]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::delen", "lines": [23]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::probeer", "lines": [99, 101]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::bouw", "lines": [103]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::een_toets", "lines": [146, 159]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::titel", "lines": [125]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::wis", "lines": [210]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::app_naam", "lines": [221]},
     {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [120]},
     {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [67, 82]},
     {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toetsen", "lines": [45, 48]},
@@ -454,7 +476,7 @@
    "external_calls": ["dataclasses.replace"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::wanneer", "lines": [182]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::wanneer", "lines": [188]},
     {"caller": "tests/test_toets_bouwer.py::Kern.test_een_ander_uur_houdt_het_id", "lines": [195]}
    ]
   },
@@ -483,7 +505,8 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::wis", "lines": [206]}
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::wis", "lines": [212]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_een_bestand", "lines": [175, 178]}
    ]
   }
  ]

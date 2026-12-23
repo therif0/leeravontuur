@@ -878,16 +878,16 @@ class Scherm:
                 buf += ch
 
     @deelscherm
-    def regels_invoer(self, kruimel, vraag, regels=(), max_regels=8, max_lengte=40, uitleg=()):
+    def regels_invoer(self, kruimel, vraag, regels=(), max_regels=8, max_lengte=40, uitleg=(), klaar="bewaren"):
         """Een tekst van een paar regels laten typen of plakken (bv. een versje om van buiten te leren). Enter = een
         nieuwe regel (zo werkt plakken ook), ↑↓ of een klik = een andere regel, Backspace in een lege regel = terug
         naar de vorige. Een te lange regel loopt door op de volgende (op een spatie). Zijn alle regels vol, dan valt
         de rest weg (nooit aan een andere regel geplakt). F2 = bewaren, F3 = alles leegmaken, Esc = terug zonder te
-        bewaren. Geeft de regels (een lijst) of None bij Esc."""
+        bewaren. klaar = wat er bij F2 staat. Geeft de regels (een lijst) of None bij Esc."""
         rs = list(regels)[:max_regels] or [""]
         rij = len(rs) - 1
         weg = False   # na Enter op de laatste regel die er nog bij kon: de rest van een plakbeurt valt weg
-        knoppen = [("F2", "bewaren", curses.KEY_F2), ("F3", "leegmaken", curses.KEY_F3), ("Esc", "terug", ESC)]
+        knoppen = [("F2", klaar, curses.KEY_F2), ("F3", "leegmaken", curses.KEY_F3), ("Esc", "terug", ESC)]
         while True:
             if self.te_klein():
                 continue

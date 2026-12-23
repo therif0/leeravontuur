@@ -42,9 +42,14 @@ class AndereVragen(ValueError):
     def __init__(self, nummers, gemaakt_met):
         self.nummers, self.gemaakt_met = nummers, gemaakt_met
         welke = f"vraag {M.opsomming(nummers)}" if nummers else "de vragen"
-        nieuwer = _nummer(gemaakt_met) > _nummer(VERSIE)
+        nieuwer = is_nieuwer(gemaakt_met)
         super().__init__(f"Deze toets is gemaakt met {gemaakt_met}. Jij hebt {VERSIE}, en die maakt {welke} anders. "
                          + ("Werk bij, of vraag het toetsbestand." if nieuwer else "Vraag het toetsbestand."))
+
+
+def is_nieuwer(versie):
+    """Is dit een nieuwere versie van het programma dan deze?"""
+    return _nummer(versie) > _nummer(VERSIE)
 
 
 def _nummer(versie):

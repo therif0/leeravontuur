@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 950,
- "source_sha256": "6106a0b0e904d18b9fe49250cd0764c13fae1809acc85131d091acdf808825cf",
+ "source_sha256": "4f50d861e891b484bbaa3a8ef60c2ec600c3944c640490daa5c8455d078fc07c",
  "purpose": "The base of every screen: drawing with roles, the title bar with breadcrumb, footer buttons, mouse and keyboard input, and the general screens (menu, tick list, reader, confirm box, text input).",
  "details": "A Scherm wraps a curses window (or the fake one of tests) and the child's settings. put() draws text with a colour role (never a colour; ASCII fallback through tekens.py); nieuw() starts a screen with the title bar (breadcrumb, each part clickable) and a footer of clickable buttons; every clickable thing registers a click zone with the action of its key (Klikzones). toets() waits for a key or click and returns a code (letters as ord), a tuple action from a click zone, or raises TerugNaar (click on the breadcrumb) or Vergrendeld (too long idle in a protected area). A guard (bewaak) makes leaving an unfinished question or round ask 'Wil je stoppen?' first; deelscherm marks screens on top of another so Esc belongs to them. It also translates the numeric keypad (Windows PDCurses codes and ncurses names), keys from the clock window, and typed characters whose code collides with a curses key (teken_van). The F1 key is the help key (not '?', which the child types in the klad).",
  "module_docstring": "De basis van elk scherm: tekenen met rollen, titel met broodkruimel, knoppen, muis en invoer.",
@@ -151,6 +151,7 @@
   "tests/test_stabiliteit.py",
   "tests/test_toets_afname.py",
   "tests/test_toets_bouwer.py",
+  "tests/test_toets_delen.py",
   "tests/test_toets_toezicht.py",
   "tests/test_toets_verslag.py",
   "tests/test_vakken.py",
@@ -1725,7 +1726,8 @@
       {"name": "regels", "kind": "positional", "default": "()", "annotation": null},
       {"name": "max_regels", "kind": "positional", "default": "8", "annotation": null},
       {"name": "max_lengte", "kind": "positional", "default": "40", "annotation": null},
-      {"name": "uitleg", "kind": "positional", "default": "()", "annotation": null}
+      {"name": "uitleg", "kind": "positional", "default": "()", "annotation": null},
+      {"name": "klaar", "kind": "positional", "default": "'bewaren'", "annotation": null}
      ],
      "returns": null,
      "decorators": ["deelscherm"],

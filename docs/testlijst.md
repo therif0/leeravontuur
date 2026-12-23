@@ -164,6 +164,8 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
   ★ Voor jou toont een uitdaging. ▶ Verder gaat gewoon door met de vorige oefening.
 - [ ] **Een toets maken** (1.29.0): start *Leeravontuur Toetsen* › *Voor de leraar* › *Nieuwe toets*. Lukt het in 5 minuten, zonder uitleg? Kijk bij het
   nakijken of de uitwerking klopt, wissel een vraag, en doe de proefrit. Open de toets daarna als kind met het ID.
+- [ ] **Een toets delen** (1.31.0): kopieer de deelcode op de ene computer, mail ze, en open ze op de andere (Linux en Windows). Is het ID hetzelfde? Doe het ook
+  met een toetsbestand.
 - [ ] **De resultaten van een toets** (1.30.0): maak een toets als kind, met een pauze (`F9`) en één keer het venster dicht. Vind je in *Resultaten* elke
   pauze en reden terug? Reken een antwoord half goed, geef vrij, en kijk als kind wat je ziet bij de start.
 - [ ] **De korte check** (1.0.11): zet de datum van de computer 6 weken vooruit na een instaptoets en minstens 8 vragen in

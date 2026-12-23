@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.31.0 — Een toets delen
+De zesde stap van overhoring, toets en examen: jouw toets op de computer van een collega.
+- **Een deelcode,** met één klik op het klembord, om in een mail te plakken. De andere computer maakt er precies dezelfde vragen mee, met dezelfde titel en
+  hetzelfde ID. Lukt dat niet, dan zegt het programma welke vraag anders is, in plaats van een andere toets te geven.
+- **Een toetsbestand** (`.toets`), met de vragen zelf: dat werkt ook als de andere computer een andere versie heeft.
+- **Openen:** *Voor de leraar* › *Toets openen*. Staat de code op het klembord, dan is één keuze genoeg. Een bestand vindt het programma zelf in
+  Documenten, Downloads of op het bureaublad.
+- **Let op:** de code en het bestand zijn de oplossingensleutel. Kinderen krijgen alleen het ID.
+
 ## 1.30.0 — De resultaten van een toets
 De vijfde stap van overhoring, toets en examen: wat de leraar te weten komt, en wat het kind ziet.
 - **Het verslag per kind:** de punten, per onderwerp *zit goed*, *bijna* of *nog oefenen*, elke vraag met het antwoord en de tijd, en alles wat er gebeurde.

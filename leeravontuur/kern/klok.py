@@ -25,6 +25,11 @@ def datum(d):
     return (datetime.fromisoformat(d) if isinstance(d, str) else d).strftime("%d/%m/%Y")
 
 
+def van_bestand(pad):
+    """Wanneer dit bestand het laatst veranderde."""
+    return datetime.fromtimestamp(pad.stat().st_mtime).astimezone()
+
+
 def dag(tijdstip=None):
     """De lokale datum als 'JJJJ-MM-DD'."""
     return (tijdstip or nu()).date().isoformat()

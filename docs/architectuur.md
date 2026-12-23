@@ -309,6 +309,11 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   - **Vrijgeven is de enige weg naar `antwoorden`** (`Resultaat.geef_vrij`, alles of niets): modus `toets`, met het uur van toen. Half goed is daar niet
     juist; een lege vraag komt er niet bij, want ze zegt niets over wat het kind kan.
   - `reeks.vraagtekst` is de vraag zoals ze in elk rapport staat; `HELE_VRAAG` zegt bij welke invoer er geen vraagteken bij komt.
+- **Delen** (1.31.0): `kern/toetsen/deel.py` (deelcode `LT1-…` = het recept, toetsbestand = de vragen zelf), `terminal/klembord.py` (de opdrachten van het
+  systeem) en `terminal/schermen/toetsdelen.py`.
+  - Alles komt van buiten: onzin is altijd een `ReceptFout`, met een grens aan de grootte en zonder stuurtekens in de teksten.
+  - `tests/oude_deelcodes.json` bewaart oude codes en bestanden; de CI opent ze op Linux en Windows. Een oude code mag ooit weigeren (`anders_vanaf`, en in de
+    CHANGELOG), een oud bestand nooit.
 - **Het grote bewijs** (1000 toetsen per leerjaar): `LEERAVONTUUR_TOETSEN=1000 python3 -m unittest tests.test_toets_kern`.
 
 ## Taal
