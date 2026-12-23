@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/curriculum/modi.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 113,
- "source_sha256": "081fb8ca5b2620467b76de09da48caf8c123965f1821a633dfba569b12154992",
+ "lines": 123,
+ "source_sha256": "ee3fe411e15de9195331d15324f47d14fb1a4f2429a37aee627eece69bba9e5e",
  "purpose": "The starters of the practice modes: each is a function f(app, breadcrumb) that opens an existing screen.",
  "details": "They do what the old menus did after a form was chosen: ask for the level where relevant, remember the exercise for 'Verder' (continue), and start it. Registered in the curriculum as functools.partial objects so the menu can call them. The practice-screen class comes from terminal/beta (the new panel layout for Cijferen when LEERAVONTUUR_BETA=1).",
  "module_docstring": "Starters voor de modi: elk een functie f(app, kruimel) die een bestaand oefenscherm opent.",
@@ -82,11 +82,19 @@
    "internal": true
   },
   {
-   "module": "leeravontuur.terminal.schermen.schrijven",
-   "names": ["Schrijven"],
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["ENTER", "ESC"],
+   "alias": null,
+   "line": 58,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen.les",
+   "names": ["Les"],
    "alias": null,
    "line": 68,
-   "resolves_to": ["leeravontuur/terminal/schermen/schrijven.py"],
+   "resolves_to": ["leeravontuur/terminal/schermen/les.py"],
    "internal": true
   },
   {
@@ -98,11 +106,11 @@
    "internal": true
   },
   {
-   "module": "leeravontuur.terminal.scherm",
-   "names": ["ENTER", "ESC"],
+   "module": "leeravontuur.terminal.schermen.schrijven",
+   "names": ["Schrijven"],
    "alias": null,
-   "line": 58,
-   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "line": 78,
+   "resolves_to": ["leeravontuur/terminal/schermen/schrijven.py"],
    "internal": true
   }
  ],
@@ -130,7 +138,7 @@
   },
   {
    "name": "spiek_eenheden",
-   "line": 113,
+   "line": 123,
    "value_type": "Name",
    "value_preview": "_spiek_eenheden",
    "explanation": "The units cheat-sheet starter (the function itself)."
@@ -370,31 +378,37 @@
    "called_by": []
   },
   {
-   "name": "zelf_schrijven",
-   "qualname": "zelf_schrijven",
+   "name": "_les",
+   "qualname": "_les",
    "kind": "function",
    "lines": [67, 69],
    "params": [
+    {"name": "vid", "kind": "positional", "default": null, "annotation": null},
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
    "decorators": [],
    "docstring": "",
-   "explanation": "Starts writing one's own text.",
+   "explanation": "Starts the lesson screen for a topic.",
    "calls": [
-    {"target": "leeravontuur/terminal/schermen/schrijven.py::Schrijven.__init__", "lines": [69]}
+    {"target": "leeravontuur/terminal/schermen/les.py::Les.__init__", "lines": [69]}
    ],
    "unresolved_calls": [
-    {"expr": "Schrijven(app, kr).kies", "lines": [69], "candidates": [], "candidates_count": 7}
+    {
+     "expr": "Les(app, catalogus.ONDERWERPEN[vid]).kies",
+     "lines": [69],
+     "candidates": [],
+     "candidates_count": 8
+    }
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": []
   },
   {
-   "name": "spiek_schrijven",
-   "qualname": "spiek_schrijven",
+   "name": "zelf_schrijven",
+   "qualname": "zelf_schrijven",
    "kind": "function",
    "lines": [72, 74],
    "params": [
@@ -404,14 +418,37 @@
    "returns": null,
    "decorators": [],
    "docstring": "",
-   "explanation": "The lesson page of writing.",
+   "explanation": "Starts writing one's own text.",
    "calls": [
     {"target": "leeravontuur/terminal/schermen/schrijven.py::Schrijven.__init__", "lines": [74]}
    ],
    "unresolved_calls": [
+    {"expr": "Schrijven(app, kr).kies", "lines": [74], "candidates": [], "candidates_count": 8}
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "spiek_schrijven",
+   "qualname": "spiek_schrijven",
+   "kind": "function",
+   "lines": [77, 79],
+   "params": [
+    {"name": "app", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kr", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The lesson page of writing.",
+   "calls": [
+    {"target": "leeravontuur/terminal/schermen/schrijven.py::Schrijven.__init__", "lines": [79]}
+   ],
+   "unresolved_calls": [
     {
      "expr": "Schrijven(app, kr).stappen",
-     "lines": [74],
+     "lines": [79],
      "candidates": [
       "leeravontuur/kern/frans/markeerders.py::Markeerders.stappen",
       "leeravontuur/kern/taal/spelling.py::Spelling.stappen",
@@ -429,7 +466,7 @@
    "name": "_spiek_eenheden",
    "qualname": "_spiek_eenheden",
    "kind": "function",
-   "lines": [77, 78],
+   "lines": [82, 83],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null}
@@ -439,7 +476,7 @@
    "docstring": "",
    "explanation": "Opens the units cheat sheet.",
    "calls": [
-    {"target": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [78]}
+    {"target": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [83]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -450,7 +487,7 @@
    "name": "oefenaar",
    "qualname": "oefenaar",
    "kind": "function",
-   "lines": [81, 82],
+   "lines": [86, 87],
    "params": [
     {"name": "vid", "kind": "positional", "default": null, "annotation": null},
     {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
@@ -477,7 +514,7 @@
    "name": "eenheden",
    "qualname": "eenheden",
    "kind": "function",
-   "lines": [85, 86],
+   "lines": [90, 91],
    "params": [
     {"name": "maat", "kind": "positional", "default": null, "annotation": null},
     {"name": "vorm", "kind": "positional", "default": null, "annotation": null}
@@ -498,7 +535,7 @@
    "name": "snel",
    "qualname": "snel",
    "kind": "function",
-   "lines": [89, 90],
+   "lines": [94, 95],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null},
     {"name": "modus", "kind": "positional", "default": null, "annotation": null}
@@ -520,7 +557,7 @@
    "name": "gemengd",
    "qualname": "gemengd",
    "kind": "function",
-   "lines": [93, 96],
+   "lines": [98, 101],
    "params": [
     {"name": "domein_id", "kind": "positional", "default": null, "annotation": null},
     {"name": "menu", "kind": "positional", "default": "None", "annotation": null}
@@ -534,7 +571,7 @@
    "external_calls": ["functools.partial"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/curriculum/__init__.py::gemengd_onderwerp", "lines": [65]},
+    {"caller": "leeravontuur/terminal/curriculum/__init__.py::gemengd_onderwerp", "lines": [70]},
     {"caller": "leeravontuur/terminal/curriculum/frans.py::<module>", "lines": [109]}
    ]
   },
@@ -542,7 +579,7 @@
    "name": "vak_gemengd",
    "qualname": "vak_gemengd",
    "kind": "function",
-   "lines": [99, 101],
+   "lines": [104, 106],
    "params": [
     {"name": "vak_id", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -562,7 +599,7 @@
    "name": "met_eigen_tekst",
    "qualname": "met_eigen_tekst",
    "kind": "function",
-   "lines": [104, 106],
+   "lines": [109, 111],
    "params": [
     {"name": "starter", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -582,7 +619,7 @@
    "name": "spiek_oefenaar",
    "qualname": "spiek_oefenaar",
    "kind": "function",
-   "lines": [109, 110],
+   "lines": [114, 115],
    "params": [
     {"name": "vid", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -601,6 +638,26 @@
     {"caller": "leeravontuur/terminal/curriculum/taal.py::<module>", "lines": [43, 94]},
     {"caller": "leeravontuur/terminal/curriculum/taal.py::oefenaar", "lines": [31]},
     {"caller": "leeravontuur/terminal/curriculum/wiskunde.py::oefenaar", "lines": [31]}
+   ]
+  },
+  {
+   "name": "les",
+   "qualname": "les",
+   "kind": "function",
+   "lines": [118, 120],
+   "params": [
+    {"name": "kern", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Kijk en Probeer voor een onderwerp van de kern, of None als het dat niet heeft.",
+   "explanation": "The starter of a lesson, or None.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["functools.partial"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/curriculum/wiskunde.py::oefenaar", "lines": [32]}
    ]
   }
  ]
