@@ -3,17 +3,18 @@
  "path": "leeravontuur/kern/niet_geleerd.py",
  "kind": "python",
  "layer": "kern",
- "lines": 57,
- "source_sha256": "2199fdd3da5bcd01508e0e4c93d4b7905b8d4e6c3133a0a6ee76b66ffd481d57",
+ "lines": 129,
+ "source_sha256": "fb721b46f93f23ce6afaba5ef8a12125008ee5660f4b01fb6d8eabcd174bc7eb",
  "purpose": "Not taught in class yet: something other than difficult (1.24.0).",
  "details": "Kept per child as {topic id: day} in the settings. What was not taught is left out of everything the program proposes; the menu stays open and nothing stored changes.",
- "module_docstring": "Nog niet geleerd in de klas: iets anders dan moeilijk (1.24.0, werk/nog-niet-geleerd.md).",
+ "module_docstring": "Nog niet geleerd in de klas: iets anders dan moeilijk (1.24.0, werk/afgewerkt/nog-niet-geleerd.md).",
  "imports": [
+  {"module": "datetime", "names": ["date"], "alias": null, "line": 18, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern",
    "names": ["klok"],
    "alias": null,
-   "line": 15,
+   "line": 20,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py"],
    "internal": true
   }
@@ -22,12 +23,42 @@
   "leeravontuur/kern/onboarding.py",
   "leeravontuur/terminal/app.py",
   "leeravontuur/terminal/navigatie.py",
+  "leeravontuur/terminal/nog_niet.py",
   "leeravontuur/terminal/schermen/onboarding.py",
   "leeravontuur/terminal/schermen/ouder.py",
   "tests/test_niet_geleerd.py"
  ],
  "module_calls": [],
- "constants": [],
+ "constants": [
+  {
+   "name": "VANGNET",
+   "line": 22,
+   "value_type": "Constant",
+   "value_preview": "3",
+   "explanation": "Number of first answers, all wrong, before the program asks."
+  },
+  {
+   "name": "WACHT",
+   "line": 23,
+   "value_type": "Constant",
+   "value_preview": "28",
+   "explanation": "Days before it asks again."
+  },
+  {
+   "name": "TUSSEN",
+   "line": 24,
+   "value_type": "Constant",
+   "value_preview": "7",
+   "explanation": "Least days between two moments."
+  },
+  {
+   "name": "HOOGSTENS",
+   "line": 25,
+   "value_type": "Constant",
+   "value_preview": "3",
+   "explanation": "Most lines at a time."
+  }
+ ],
  "registries": [],
  "classes": [],
  "functions": [
@@ -35,7 +66,7 @@
    "name": "zet",
    "qualname": "zet",
    "kind": "function",
-   "lines": [18, 24],
+   "lines": [28, 34],
    "params": [
     {"name": "niet", "kind": "positional", "default": null, "annotation": null},
     {"name": "erbij", "kind": "positional", "default": "()", "annotation": null},
@@ -47,22 +78,25 @@
    "docstring": "De nieuwe waarde van Instellingen.niet_geleerd. Wat er al stond, houdt zijn dag.",
    "explanation": "The new value after adding and removing topics; what was there keeps its day.",
    "calls": [
-    {"target": "leeravontuur/kern/klok.py::dag", "lines": [20]}
+    {"target": "leeravontuur/kern/klok.py::dag", "lines": [30]}
    ],
    "unresolved_calls": [],
    "external_calls": ["set"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/niet_geleerd.py::zet_domeinen", "lines": [41]},
+    {"caller": "leeravontuur/kern/niet_geleerd.py::zet_domeinen", "lines": [51]},
     {"caller": "leeravontuur/terminal/navigatie.py::intussen_geleerd", "lines": [54]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.niet_geleerd", "lines": [913]}
+    {"caller": "leeravontuur/terminal/nog_niet.py::NogNiet.zeg_nog_niet", "lines": [55]},
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::intussen_geleerd", "lines": [128]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.klas_geleerd", "lines": [762]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.niet_geleerd", "lines": [958]}
    ]
   },
   {
    "name": "hele_domeinen",
    "qualname": "hele_domeinen",
    "kind": "function",
-   "lines": [27, 29],
+   "lines": [37, 39],
    "params": [
     {"name": "niet", "kind": "positional", "default": null, "annotation": null},
     {"name": "domeinen", "kind": "positional", "default": null, "annotation": null}
@@ -76,28 +110,28 @@
    "external_calls": ["all"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/niet_geleerd.py::zet_domeinen", "lines": [35]},
+    {"caller": "leeravontuur/kern/niet_geleerd.py::zet_domeinen", "lines": [45]},
     {"caller": "leeravontuur/kern/onboarding.py::zet_niet_geleerd", "lines": [78]},
     {"caller": "leeravontuur/terminal/navigatie.py::opties_met_uitleg", "lines": [70]},
     {"caller": "leeravontuur/terminal/schermen/onboarding.py::eerste_vragen", "lines": [109]},
-    {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_geleerd", "lines": [129]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.gemengd_oefenen", "lines": [1020]},
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_geleerd", "lines": [145]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.gemengd_oefenen", "lines": [1065]},
     {
      "caller": "tests/test_niet_geleerd.py::TestKern.test_een_deel_van_een_domein_blijft_zoals_het_is",
-     "lines": [37]
+     "lines": [42]
     },
     {
      "caller": "tests/test_niet_geleerd.py::TestKern.test_een_heel_domein_zijn_al_zijn_onderwerpen",
-     "lines": [31]
+     "lines": [36]
     },
-    {"caller": "tests/test_niet_geleerd.py::TestKind.test_een_nieuw_kind_twee_vragen", "lines": [89]}
+    {"caller": "tests/test_niet_geleerd.py::TestKind.test_een_nieuw_kind_twee_vragen", "lines": [94]}
    ]
   },
   {
    "name": "zet_domeinen",
    "qualname": "zet_domeinen",
    "kind": "function",
-   "lines": [32, 41],
+   "lines": [42, 51],
    "params": [
     {"name": "niet", "kind": "positional", "default": null, "annotation": null},
     {"name": "gekozen", "kind": "positional", "default": null, "annotation": null},
@@ -109,8 +143,8 @@
    "docstring": "Het kind vinkte hele domeinen aan. Alleen wat veranderde, telt: een domein waarvan maar een deel nog niet geleerd is, staat niet aangevinkt en blijft zoals het is.",
    "explanation": "The child ticked whole domains; a domain that is only partly not taught stays as it was.",
    "calls": [
-    {"target": "leeravontuur/kern/niet_geleerd.py::hele_domeinen", "lines": [35]},
-    {"target": "leeravontuur/kern/niet_geleerd.py::zet", "lines": [41]}
+    {"target": "leeravontuur/kern/niet_geleerd.py::hele_domeinen", "lines": [45]},
+    {"target": "leeravontuur/kern/niet_geleerd.py::zet", "lines": [51]}
    ],
    "unresolved_calls": [],
    "external_calls": ["set"],
@@ -119,11 +153,11 @@
     {"caller": "leeravontuur/kern/onboarding.py::zet_niet_geleerd", "lines": [77]},
     {
      "caller": "tests/test_niet_geleerd.py::TestKern.test_een_deel_van_een_domein_blijft_zoals_het_is",
-     "lines": [38, 39]
+     "lines": [43, 44]
     },
     {
      "caller": "tests/test_niet_geleerd.py::TestKern.test_een_heel_domein_zijn_al_zijn_onderwerpen",
-     "lines": [29, 32]
+     "lines": [34, 37]
     }
    ]
   },
@@ -131,7 +165,7 @@
    "name": "bewaarde_ids",
    "qualname": "bewaarde_ids",
    "kind": "function",
-   "lines": [44, 48],
+   "lines": [54, 58],
    "params": [
     {"name": "niet", "kind": "positional", "default": null, "annotation": null},
     {"name": "onderwerpen", "kind": "positional", "default": null, "annotation": null}
@@ -146,14 +180,14 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/app.py::App.niet_geleerd", "lines": [94]},
-    {"caller": "tests/test_niet_geleerd.py::TestKern.test_een_id_van_twee_onderwerpen", "lines": [44, 45]}
+    {"caller": "tests/test_niet_geleerd.py::TestKern.test_een_id_van_twee_onderwerpen", "lines": [49, 50]}
    ]
   },
   {
    "name": "zonder",
    "qualname": "zonder",
    "kind": "function",
-   "lines": [51, 57],
+   "lines": [61, 67],
    "params": [
     {"name": "themas", "kind": "positional", "default": null, "annotation": null},
     {"name": "weg", "kind": "positional", "default": null, "annotation": null}
@@ -168,7 +202,185 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/app.py::App.geleerd", "lines": [98]},
-    {"caller": "tests/test_niet_geleerd.py::TestKern.test_themas_zonder", "lines": [49]}
+    {"caller": "tests/test_niet_geleerd.py::TestKern.test_themas_zonder", "lines": [54]}
+   ]
+  },
+  {
+   "name": "is_nieuw_en_fout",
+   "qualname": "is_nieuw_en_fout",
+   "kind": "function",
+   "lines": [70, 73],
+   "params": [
+    {"name": "antwoorden", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het vangnet. antwoorden = de nieuwste antwoorden van het kind op dit onderwerp (minstens VANGNET + 1 gevraagd): zijn het er precies zoveel en allemaal fout? Zo komt de vraag maar één keer.",
+   "explanation": "The safety net: exactly the first answers of a topic, and all wrong.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["any", "len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/nog_niet.py::NogNiet.vangnet", "lines": [65]},
+    {"caller": "tests/test_niet_geleerd.py::TestKernLater.test_het_vangnet", "lines": [165, 167]}
+   ]
+  },
+  {
+   "name": "_dagen",
+   "qualname": "_dagen",
+   "kind": "function",
+   "lines": [76, 81],
+   "params": [
+    {"name": "van", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tot", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Hoeveel dagen tussen twee bewaarde dagen; een onleesbare dag is lang geleden.",
+   "explanation": "Days between two stored days; unreadable = long ago.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["datetime.date.fromisoformat"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/niet_geleerd.py::na_vraag", "lines": [112]},
+    {"caller": "leeravontuur/kern/niet_geleerd.py::te_vragen", "lines": [95]},
+    {"caller": "leeravontuur/kern/niet_geleerd.py::te_vragen.sinds", "lines": [103]}
+   ]
+  },
+  {
+   "name": "_datum",
+   "qualname": "_datum",
+   "kind": "function",
+   "lines": [84, 88],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A stored day as a readable date, or ?.",
+   "calls": [
+    {"target": "leeravontuur/kern/klok.py::datum", "lines": [86]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/niet_geleerd.py::rapport_regels", "lines": [128]}
+   ]
+  },
+  {
+   "name": "te_vragen",
+   "qualname": "te_vragen",
+   "kind": "function",
+   "lines": [91, 105],
+   "params": [
+    {"name": "niet", "kind": "positional", "default": null, "annotation": null},
+    {"name": "gevraagd", "kind": "positional", "default": null, "annotation": null},
+    {"name": "domeinen", "kind": "positional", "default": null, "annotation": null},
+    {"name": "dag", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Wat het programma nu zelf nog eens vraagt: [(id, [onderwerp-ids])], een heel domein als één regel (dan is id het domein). gevraagd = {onderwerp-id: dag van de laatste keer}. Wat het langst wacht, staat eerst.",
+   "explanation": "What the program asks again after four weeks: at most three lines, a whole domain as one line, at most once a week.",
+   "calls": [
+    {"target": "leeravontuur/kern/klok.py::dag", "lines": [94]},
+    {"target": "leeravontuur/kern/niet_geleerd.py::_dagen", "lines": [95]},
+    {"target": "leeravontuur/kern/niet_geleerd.py::te_vragen.sinds", "lines": [104, 105]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["any", "sorted"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::intussen_geleerd", "lines": [119]},
+    {
+     "caller": "tests/test_niet_geleerd.py::TestKernLater.test_hoogstens_drie_en_niet_elke_dag",
+     "lines": [179, 183, 184, 185]
+    },
+    {"caller": "tests/test_niet_geleerd.py::TestKernLater.test_na_vier_weken", "lines": [171, 172, 173, 174]}
+   ]
+  },
+  {
+   "name": "sinds",
+   "qualname": "te_vragen.sinds",
+   "kind": "nested",
+   "lines": [102, 103],
+   "params": [
+    {"name": "ids", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "How many days a line has been waiting.",
+   "calls": [
+    {"target": "leeravontuur/kern/niet_geleerd.py::_dagen", "lines": [103]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["max", "min"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/niet_geleerd.py::te_vragen", "lines": [104, 105]}
+   ]
+  },
+  {
+   "name": "na_vraag",
+   "qualname": "na_vraag",
+   "kind": "function",
+   "lines": [108, 113],
+   "params": [
+    {"name": "niet", "kind": "positional", "default": null, "annotation": null},
+    {"name": "gevraagd", "kind": "positional", "default": null, "annotation": null},
+    {"name": "ids", "kind": "positional", "default": null, "annotation": null},
+    {"name": "dag", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De nieuwe waarde van Instellingen.niet_geleerd_gevraagd: deze onderwerpen zijn vandaag gevraagd. Wat geleerd is en langer geleden gevraagd werd, valt weg.",
+   "explanation": "Remembers what was asked today.",
+   "calls": [
+    {"target": "leeravontuur/kern/klok.py::dag", "lines": [111]},
+    {"target": "leeravontuur/kern/niet_geleerd.py::_dagen", "lines": [112]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::intussen_geleerd", "lines": [129]},
+    {
+     "caller": "tests/test_niet_geleerd.py::TestKernLater.test_hoogstens_drie_en_niet_elke_dag",
+     "lines": [181]
+    }
+   ]
+  },
+  {
+   "name": "rapport_regels",
+   "qualname": "rapport_regels",
+   "kind": "function",
+   "lines": [116, 129],
+   "params": [
+    {"name": "niet", "kind": "positional", "default": null, "annotation": null},
+    {"name": "naam", "kind": "positional", "default": null, "annotation": null},
+    {"name": "domeinen", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het lijstje in het rapport van ouder/leraar: [(tekst, rol)]. domeinen = [(label, [(onderwerp-id, label)])].",
+   "explanation": "The list for the parent's report, with dates.",
+   "calls": [
+    {"target": "leeravontuur/kern/niet_geleerd.py::_datum", "lines": [128]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len", "max", "min"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.zegt_en_meet", "lines": [439]},
+    {
+     "caller": "tests/test_niet_geleerd.py::TestKernLater.test_het_lijstje_in_het_rapport",
+     "lines": [189, 190]
+    }
    ]
   }
  ]

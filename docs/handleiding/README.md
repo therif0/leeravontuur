@@ -122,7 +122,8 @@ Een nieuwe installatie, en één keer ook een bestaande: een **volwassene** stel
 
 - **Wat heb je nog niet geleerd in de klas?** Elke klas volgt haar eigen volgorde. Wat het kind aanvinkt, vraagt het
   programma nog niet: niet bij Voor jou, Herhalen of de instaptoets. In het menu blijft het open, met *nog niet geleerd*
-  erbij. Opent het kind het later, dan vraagt het programma of het dit intussen leerde.
+  erbij. Opent het kind het later, dan vraagt het programma of het dit intussen leerde. Na 4 weken vraagt het dat ook zelf.
+  Komt zo'n vraag toch voor, dan is er de knop [`F5`](#nog-niet-geleerd).
 
   ![Nog niet geleerd](beelden/welkom-geleerd.svg)
 
@@ -195,6 +196,7 @@ toetsen die nu werken. Elke knop kun je ook **aanklikken**.
 | `Tab` | Naar het klad en terug naar het antwoord. |
 | `F1` | Een tip bij de vraag; na de laatste tip de Leerstof. |
 | `F3` | **Rustig**: alleen de vraag en het klad (nog eens `F3` = alles terug). Het programma onthoudt dat per kind. |
+| `F5` | **Nog niet geleerd:** deze leerstof zag je nog niet in de klas ([hieronder](#nog-niet-geleerd)). |
 | `F12` | **Melden**, overal: iets laten weten, met de vraag en het scherm erbij ([Zeg het ons](zeg-het-ons.md#overal-melden-met-f12)). |
 | `F4` | **Frans:** de opdracht in het Nederlands (nog eens `F4` = terug in het Frans). Alleen op Normaal en Moeilijk; ook met de knop NL. |
 | `PgUp` `PgDn` | Bladeren in wat je leest: een tekst, de leerstof, een lange uitleg ("Wat ging er mis?"), het resultaat. In de rand staat *pagina 2 van 4*. Het muiswiel en een klik op ◀ ▶ doen hetzelfde. |
@@ -205,6 +207,19 @@ Een eenheid achter je antwoord mag (`3,5 km`), het programma kijkt alleen naar h
 
 > Werkt de muis niet goed, of wil je tekst selecteren om te kopiëren? Zet de muis uit in het deel ouder/leraar (Kinderen ›
 > Weergave) of start met `--geen-muis` (zie [Startargumenten](startargumenten.md)).
+
+## Nog niet geleerd
+
+Komt er een vraag over iets dat je klas nog niet zag? Druk op `F5` (of klik op *nog niet geleerd*). De vraag telt niet als
+fout en geeft geen punten. Wat al in de pot zat, krijg je.
+
+![Nog niet geleerd](beelden/oefenen-nog-niet.svg)
+
+- **Leg het me uit:** eerst de leerstof, daarna een reeks op Makkelijk.
+- **Iets anders oefenen:** terug naar het menu.
+
+In [Gemengd oefenen](herhalen.md#gemengd-oefenen) en bij je herhaalvragen gaat de reeks gewoon verder, zonder dat onderwerp.
+Zijn de eerste 3 vragen van een nieuw onderwerp fout, dan vraagt het programma één keer zelf of je het al geleerd hebt.
 
 ## Een onderwerp kiezen
 

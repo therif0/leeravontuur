@@ -1198,6 +1198,18 @@ def _(d):
     d.foto("welkom-instaptoets", "De instaptoets: vrijwillig")
 
 
+@scenario("oefenen-nog-niet")
+def _(d):
+    wiskunde(d, 2, 3)   # Hoofdrekenen › Tafels
+    d.toets("v")
+    d.wacht("Hoe moeilijk")
+    d.toets("2")
+    d.wacht("nog niet geleerd")
+    d.toets("F5")
+    d.wacht("Wat wil je doen")
+    d.foto("oefenen-nog-niet", "F5: dit leerde ik nog niet")
+
+
 @scenario("melden")
 def _(d):
     wiskunde(d, 2, 3)   # Hoofdrekenen › Tafels

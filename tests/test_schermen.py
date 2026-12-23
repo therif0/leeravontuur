@@ -78,7 +78,14 @@ def leerstof_vak(vak):
 
 
 class Basis(unittest.TestCase):
+    vangnet = False  # na 3 eerste fouten vraagt het programma "al geleerd?" (terminal/nog_niet.py); hier uit, zodat een test
+    # die met opzet fout antwoordt, over haar eigen onderwerp gaat. tests/test_niet_geleerd.py zet het aan.
+
     def setUp(self):
+        if not self.vangnet:
+            stil = mock.patch("leeravontuur.kern.niet_geleerd.is_nieuw_en_fout", return_value=False)
+            stil.start()
+            self.addCleanup(stil.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.oud = os.environ.get("LEERAVONTUUR_DATA")
         os.environ["LEERAVONTUUR_DATA"] = self.tmp.name

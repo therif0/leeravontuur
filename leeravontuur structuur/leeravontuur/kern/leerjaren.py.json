@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/leerjaren.py",
  "kind": "python",
  "layer": "kern",
- "lines": 31,
- "source_sha256": "5be6348b24b5ffc33d5b14b3b5799d4ea806bc1221140530caa1c583d6b3a144",
+ "lines": 36,
+ "source_sha256": "61a477ffd246df0da35dedfb027b1dda124256fd32bfb4b300d6b2d508c5d3ba",
  "purpose": "The school years and the relative difficulty levels (Makkelijk, Normaal, Moeilijk, Heel moeilijk).",
  "details": "Levels are relative to the child's own year: Makkelijk = one year lower, Heel moeilijk = two higher, so when the child moves up a year everything shifts along and mostly only leerlijn data must be added (CLAUDE.md). Years are the strings 3, 4, 5, 6, m1, m2.",
  "module_docstring": "Leerjaren en niveaus.",
@@ -21,6 +21,7 @@
   "leeravontuur/kern/voorstel.py",
   "leeravontuur/kern/winkel.py",
   "leeravontuur/terminal/app.py",
+  "leeravontuur/terminal/nog_niet.py",
   "leeravontuur/terminal/oefenaar.py",
   "leeravontuur/terminal/schermen/eenheden.py",
   "leeravontuur/terminal/schermen/kinderen.py",
@@ -98,18 +99,41 @@
    "called_by": [
     {"caller": "leeravontuur/kern/voorstel.py::beheerst_heel_moeilijk", "lines": [115]},
     {"caller": "leeravontuur/kern/voorstel.py::niveaus", "lines": [73, 83]},
-    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.kies_niveau", "lines": [78]},
-    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.start", "lines": [103]},
+    {"caller": "leeravontuur/terminal/nog_niet.py::NogNiet.makkelijk", "lines": [98]},
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.kies_niveau", "lines": [79]},
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.start", "lines": [104]},
     {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.keuze", "lines": [70]},
     {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.kies_niveau", "lines": [79]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.niveau_per_domein", "lines": [979]}
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.niveau_per_domein", "lines": [1024]}
+   ]
+  },
+  {
+   "name": "dichtste_niveau",
+   "qualname": "dichtste_niveau",
+   "kind": "function",
+   "lines": [28, 30],
+   "params": [
+    {"name": "kan", "kind": "positional", "default": null, "annotation": null},
+    {"name": "doel", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het niveau (nummer) dat het dichtst bij doel ligt en kan (kan = per niveau True of False); kan er geen, dan Normaal.",
+   "explanation": "The possible level closest to the wanted one.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["abs", "len", "min", "range"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/nog_niet.py::NogNiet.makkelijk", "lines": [98]},
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.kies_niveau", "lines": [92]}
    ]
   },
   {
    "name": "volgend",
    "qualname": "volgend",
    "kind": "function",
-   "lines": [28, 31],
+   "lines": [33, 36],
    "params": [
     {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null}
    ],

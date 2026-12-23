@@ -45,6 +45,7 @@ class NepScherm:
         self.schermmaat = schermmaat
         self.toetsen = list(toetsen)
         self.raster = [[" "] * breedte for _ in range(hoogte)]
+        self.laatste = None  # het beeld toen de toetsen op waren
         self.beelden = []  # tekst van elk getoond scherm (bij elke refresh)
         self._muis = (0, 0, 0, 0, 0)
         self._zonder_toets = 0
@@ -100,6 +101,7 @@ class NepScherm:
     def get_wch(self):
         self._zonder_toets = 0
         if not self.toetsen:
+            self.laatste = self.laatste or (self.beelden[-1] if self.beelden else "")
             raise ToetsenOp()
         k = self.toetsen.pop(0)
         if isinstance(k, tuple):

@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.25.0 — Dit leerde ik nog niet
+- **In elke oefening een knop: `F5` nog niet geleerd.** De vraag telt dan niet als fout en geeft geen punten. Het kind kiest: *Leg het me uit* (de
+  leerstof, en dan proberen op Makkelijk) of *Iets anders oefenen*. Wat al in de pot zat, krijgt het. In Gemengd oefenen en de herhaalvragen gaat
+  de reeks verder zonder dat onderwerp.
+- **Zijn de eerste 3 vragen van een nieuw onderwerp fout,** dan vraagt het programma één keer zelf: *heb je dit al geleerd in de klas?*
+- **Na 4 weken** vraagt het programma of iets intussen geleerd is: hoogstens 3 regels, en hoogstens één keer per week.
+- **Voor een klas:** ouder/leraar vinkt in één keer voor alle kinderen aan wat de klas nog niet, of nu wel, geleerd heeft.
+- **In het rapport** staat wat het kind nog niet leerde, met de datum.
+
 ## 1.24.0 — Nog niet geleerd
 Een nieuw kind vinkte bij *Wat vind je moeilijk?* aan wat het in de klas nog niet geleerd had, en kreeg net dat om te oefenen. Dat zijn nu twee
 vragen.

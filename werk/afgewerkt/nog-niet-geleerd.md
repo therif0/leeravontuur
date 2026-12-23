@@ -1,13 +1,12 @@
 # Nog niet geleerd: iets anders dan moeilijk
 
-**Status:** in aanbouw ("actie" van de ontwikkelaar, 23/12/2026; de 6 aanbevelingen gelden). 1.24.0 is gebouwd, 1.25.0 volgt.
+**Status:** afgewerkt: gebouwd in 1.24.0 (#275) en 1.25.0 (23/12/2026). Alle 6 de aanbevelingen zijn gekozen.
 
-## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 1.25.0 (branch `versie-1.25.0`, op `versie-1.24.0`): de knop in een oefening en de rest van de tabel onderaan.
-- **Wacht op de ontwikkelaar:** niets.
-- **Bewijs:** `tests/test_niet_geleerd.py`, de volledige suite met de lange aapjestest, en de weg van dit kind in tmux.
-- **Valkuilen:** één bewaarde id kan bij meer onderwerpen horen (de maten): `niet_geleerd.bewaarde_ids`. Een kind dat enkel een deel van
-  een domein niet leerde, mag dat niet verliezen als het de domeinen opnieuw aanvinkt.
+Wat anders werd dan in het voorstel:
+- In Gemengd oefenen en de herhaalvragen gaat de reeks na de knop verder zonder dat onderwerp; ze geeft dan geen bonus meer.
+- Wat al in de pot zat, krijgt het kind.
+- Na 4 weken: een heel domein is één regel (anders duurt het maanden bij wie veel aanvinkte), en hoogstens één keer per week.
+- Voor een klas zijn het twee keuzes (*Nog niet geleerd* en *Nu wel geleerd*): alleen wat aangevinkt is, verandert.
 
 ## Waarom
 Een nieuw kind uit het 5de leerjaar (23/12) deed de eerste start en vinkte bij *Wat vind je moeilijk?* aan wat het in de

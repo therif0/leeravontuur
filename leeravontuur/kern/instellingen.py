@@ -77,6 +77,7 @@ class Instellingen:
     # nog niet geleerd in de klas (kern/niet_geleerd.py): {onderwerp-id: dag}, en of het kind die vraag al kreeg
     niet_geleerd: dict = field(default_factory=dict)
     niet_geleerd_klaar: bool = False
+    niet_geleerd_gevraagd: dict = field(default_factory=dict)  # wanneer het programma vroeg of het intussen geleerd is
     # de instaptoets (kern/instaptoets.py): {thema-id: {"staat": …, "dag": …}}, en of het kind ze nog krijgt
     instap: dict = field(default_factory=dict)
     instap_klaar: bool = False
@@ -150,9 +151,10 @@ class Instellingen:
             self.verborgen = []
         if not isinstance(self.moeilijk_klaar, bool):
             self.moeilijk_klaar = False
-        if not isinstance(self.niet_geleerd, dict):
-            self.niet_geleerd = {}
-        self.niet_geleerd = {o: d for o, d in self.niet_geleerd.items() if isinstance(o, str) and isinstance(d, str)}
+        for veld in ("niet_geleerd", "niet_geleerd_gevraagd"):
+            w = getattr(self, veld)
+            setattr(self, veld, {o: d for o, d in w.items() if isinstance(o, str) and isinstance(d, str)}
+                    if isinstance(w, dict) else {})
         if not isinstance(self.niet_geleerd_klaar, bool):
             self.niet_geleerd_klaar = False
         if not isinstance(self.instap, dict):

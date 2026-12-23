@@ -152,6 +152,12 @@ def te_leren():
     return [(d.id, [o.id for o in d.onderwerpen if o.opslag]) for _, d, _ in gemengd_themas()]
 
 
+def geleerd_namen():
+    """[(naam van het domein, [(onderwerp-id, label)])] bij te_leren(), voor lijstjes en vragen over "nog niet geleerd"."""
+    per = {d.id: d for d in domeinen()}
+    return [(domein_naam(per[i]), [(o, zoek(o).label) for o in ids]) for i, ids in te_leren()]
+
+
 def gemengd_themas():
     """De thema's van Gemengd oefenen (kern/reeks.py): elk domein met onderwerpen die een reeks hebben, per vak.
     [(vak, domein, (bewaarde ids, ...))]. Een nieuw vak (Taal) komt er vanzelf bij."""

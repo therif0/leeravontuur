@@ -25,6 +25,11 @@ def leerjaar_voor_niveau(leerjaar, niveau):
     return LEERJAREN[max(0, min(i, len(LEERJAREN) - 1))]
 
 
+def dichtste_niveau(kan, doel):
+    """Het niveau (nummer) dat het dichtst bij doel ligt en kan (kan = per niveau True of False); kan er geen, dan Normaal."""
+    return min((i for i in range(len(kan)) if kan[i]), key=lambda i: (abs(i - doel), -i), default=1)
+
+
 def volgend(leerjaar):
     """Het leerjaar na dit leerjaar (blijft op het laatste staan)."""
     i = LEERJAREN.index(leerjaar)

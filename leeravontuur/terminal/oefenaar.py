@@ -18,8 +18,9 @@ from ..kern.frans import taalniveau as FT
 from ..kern.klad import analyseer
 from ..kern.rapporten import seconden
 from ..kern.werkwijze import BEWAARD, LOF, MEER_HULP, tip_titel
+from .nog_niet import NogNiet
 from .oefenscherm import OefenScherm
-from .scherm import ENTER, ENTER_TOETS, ESC, HULP, NIETS, TAAL, TerugNaar, Vergrendeld, teken_van
+from .scherm import ENTER, ENTER_TOETS, ESC, HULP, NIET_GELEERD, NIETS, TAAL, TerugNaar, Vergrendeld, teken_van
 from .schermen.reeksen import haal, maak_plaats
 from .tekst import klein
 from .taalvakken import TaalVakken
@@ -40,7 +41,7 @@ class HerspeelFout(Exception):
     """De bewaarde toetsen van een vraag passen niet meer: de vraag begint opnieuw (stel_vraag)."""
 
 
-class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
+class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
     scherm_id = "oefenaar"  # welk scherm een lopende reeks weer opent (schermen/reeksen.py)
     toon_soort = False  # Gemengd oefenen: per vraag het thema en het onderwerp in de rand van Vraag (vraag_titel)
     uitleg_naast = False  # na het nakijken: de uitleg staat naast een hoog model (vraag_inhoud)
@@ -88,7 +89,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                   for i, ((naam, _), j) in enumerate(zip(leerjaren.NIVEAUS, jaren))]
         gekozen = self.app.niveau_voor(o.id)   # wat ouder/leraar koos voor dit domein (stap 3), of None
         doel = gekozen if gekozen is not None else 1
-        start = min((i for i in range(len(kan)) if kan[i]), key=lambda i: (abs(i - doel), -i), default=1)
+        start = leerjaren.dichtste_niveau(kan, doel)
         info = [f"Jouw leerjaar: {leerjaren.NAMEN[eigen]}"]
         if gekozen is not None and gekozen != 1:
             info[0] += f" · voor jou klaargezet: {leerjaren.NIVEAUS[gekozen][0]}"
@@ -140,6 +141,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             if self._af_te_spelen and lp.plaatswaarden is not None:
                 self.app.inst.plaatswaarden = lp.plaatswaarden
             ses.al_bezig = lp.tijd
+        self.onderwerp_nu = o
         self.vraag_nu = FT.pas_toe(v, self.niveau)  # Frans: de taal van het gekozen niveau (#180), eerst weer Frans
         vorige = self.s.melden_extra
         self.s.melden_extra = lambda: {"onderwerp": o.id, "sleutel": v.sleutel, "vraag": v.tekst,
@@ -206,7 +208,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                 laatste = not vrij and nr == self.totaal - 1
                 kn = [("Enter", "naar je resultaat" if laatste else volgende, ENTER_TOETS), ("Esc", "stoppen", ESC)]
             else:
-                kn = knoppen()
+                kn = self.met_nog_niet(knoppen())
             s.nieuw(kr, self.met_taalknop(kn), kader=False)
             self.blad_zicht = {}  # wat er nu te bladeren valt: het tekenen vult het in (OefenScherm.pagina)
             if self._af_te_spelen:
@@ -222,6 +224,11 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             if k in (curses.KEY_RESIZE, NIETS):  # opnieuw tekenen (ook na "Nee, verder" in het kader)
                 continue
             if k == TAAL and FT.wissel(self.vraag_nu):  # F4 of de knop: Frans ↔ Nederlands (#180)
+                continue
+            if k == NIET_GELEERD:  # F5 of de knop: dit leerde ik nog niet (nog_niet.py)
+                if t.goed is None and self.zeg_nog_niet(kr, self.ses.modus):
+                    s.cursor(False)
+                    return None
                 continue
             if eerst and eerst(k):
                 continue
@@ -242,7 +249,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             if self.lopend and t.goed is None:  # om deze vraag later terug te halen zoals ze nu is
                 self.lopend.toets(k, self.ses.bezig(), meteen=k in ENTER or teken_van(k) is None)
 
-    vraag_nu = None  # de vraag die nu getoond wordt (voor de schakelaar F4)
+    vraag_nu = onderwerp_nu = None  # de vraag die nu getoond wordt (voor F4 en F5), en haar onderwerp
 
     def met_taalknop(self, knoppen):
         """Frans op Normaal of Moeilijk (#180): de knop F4 vóór Esc, met de taal waar ze naartoe gaat (NL of FR)."""
@@ -446,17 +453,33 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                 lp.bewaar()
             self.bij_antwoord = bij_antwoord
             try:
-                for nr in range(len(resultaten), len(vragen)):
+                while (nr := len(resultaten)) < len(vragen):
                     o, v = vragen[nr]
                     if lp and nr >= len(lp.vragen):
                         lp.voeg(o, v)
                     gesteld.append((o, v))
                     nieuw["vraag"] = nr, o, v
                     uit = self.stel_vraag(kr, o, v, soorten[nr] if soorten else soort, ses, nr, resultaten)
-                    if uit is None:
+                    if uit is not None:
+                        resultaten.append(nieuw.pop("r"))
+                        if not uit[-1]:
+                            self.vangnet(kr, modus, o, v, uit[1])
+                    if self.nog_niet and self.alleen_dit(self.nog_niet, modus):
+                        if lp and lp.open:
+                            lp.betaal_uit()
                         break
-                    resultaten.append(nieuw.pop("r"))
-                    if uit[-1]:
+                    if self.nog_niet:  # Gemengd, herhalen: de reeks gaat verder zonder dit onderwerp
+                        houden = self.zonder_onderwerp(vragen, len(resultaten))
+                        vragen, soorten, items = ([x[i] for i in houden] if x else x for x in (vragen, soorten, items))
+                        self.themas = [self.themas[i] for i in houden] if self.themas and modus not in BIJREEKS else self.themas
+                        self.totaal = len(vragen)
+                        if lp and lp.open:
+                            lp.schrap(houden, dict(soorten=soorten, themas=None if modus in BIJREEKS else self.themas))
+                        if self.uitleg_na:
+                            self.spiekbrief(kr + ["Leerstof"], o)
+                        self.nog_niet = None
+                        continue
+                    if uit is None or uit[-1]:
                         break
                 if lp:
                     lp.onderbreek()  # niet af: het kind stopte zelf
@@ -475,7 +498,9 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                 for o in {id(o): o for o, _ in gesteld}.values():  # niet elk onderwerp erft van Onderwerp (Maten)
                     if klaar := getattr(o, "reeks_klaar", None):
                         klaar([v for oo, v in gesteld if oo is o])
-        return resultaten, len(resultaten) < len(vragen)
+        if self.nog_niet:
+            self.na_nog_niet(kr)
+        return resultaten, not resultaten or len(resultaten) < len(vragen)
 
     def wacht_regel(self, gestopt):
         """De regel in het resultaat van een reeks die op het kind wacht, of None als ze af is."""
@@ -691,8 +716,10 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                 self.verwerk(o, v, uit[1] and not self.herkansing)
                 if not uit[1]:
                     fouten.append(dict(o=o, v=v, antw=uit[0], goed=False, tijd=ses.laatste_tijd_ms))
-                if uit[2]:
+                if uit[2] or self.vangnet(kr, "vrij", o, v, uit[1]):
                     break
+        if self.nog_niet:
+            self.na_nog_niet(kr)
         if fouten:
             k = self.s.menu(kr, f"Je had {len(fouten)} {'fout' if len(fouten) == 1 else 'fouten'}. "
                                 "Wil je ze nog eens proberen?",
