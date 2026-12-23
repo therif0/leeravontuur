@@ -270,7 +270,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   een tweede reeks vragen hebben (`vragen_b`, eigen ids): eerst A, dan B, daarna om beurten (`reeks_van`). Een nieuwe weettekst heeft
   `thema`, `weetje` en `bron_feiten` (minstens 2 bronnen). Een **lange tekst** (1.10.0) heeft het veld `paginas`: elke alinea is
   precies een pagina (dat bewaakt `tests/test_t8_lezen.py`) en de vragen gaan door elkaar over de pagina's. Waar de tekst openligt als een vraag
-  begint, staat in de stand van de lopende reeks (`Stand.blad`). `zelf_kiezen = False` voor Tekstsoorten en Frans › Korte teksten.
+  begint, staat in de stand van de lopende reeks (`Stand.blad`). `zelf_kiezen = False` voor Tekstsoorten; bij Frans › Korte teksten kiest het kind sinds 1.11 ook zelf (15 per leerjaar).
 - Een object met eigen stappen (Zinsdelen, Werkwoordspelling, later Woordsoorten) erft van
   `terminal/stappenhulp.StappenHulp` (tips per stap, spiekbrief, de schakelaars van de `Hulp`); met een denkschema uit de kern `StapVoorStap` (stap, toetsen, Tab).
 - **Taal** (0.25, het plan in `docs/taal.md`; de ontwikkelaar: thuis het katholieke leerplan):
