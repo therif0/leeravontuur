@@ -3,8 +3,8 @@
  "path": "tests/test_hoofdrekenen.py",
  "kind": "test",
  "layer": "tests",
- "lines": 206,
- "source_sha256": "e39e285a1f8c3fa857f6e077407e06ba5e6f628fa8aa0644e96d9a6262381894",
+ "lines": 208,
+ "source_sha256": "d7ad1c84cad62a7ace6ea2c764142209a5a4f5ba5ad3e8595734e91b29cd6dc5",
  "purpose": "Tests the Hoofdrekenen (mental arithmetic) topics: generators, thinking errors and screens including Snelrekenen.",
  "details": "Covers kern/wiskunde/hoofdrekenen (H.TAFELS, H.PLUSMIN, H.MAALDEEL10, ...) and the speed arithmetic screen with a patched question source and a fake clock.",
  "module_docstring": "",
@@ -99,7 +99,7 @@
   {
    "name": "TestGeneratoren",
    "qualname": "TestGeneratoren",
-   "lines": [38, 77],
+   "lines": [38, 79],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -111,7 +111,7 @@
      "name": "test_alle_leerjaren",
      "qualname": "TestGeneratoren.test_alle_leerjaren",
      "kind": "method",
-     "lines": [39, 57],
+     "lines": [39, 59],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -121,7 +121,7 @@
      "explanation": "Every topic makes valid, correct questions in every year it is offered in.",
      "calls": [
       {"target": "tests/test_hoofdrekenen.py::nieuw", "lines": [47]},
-      {"target": "tests/test_hoofdrekenen.py::reken", "lines": [50]}
+      {"target": "tests/test_hoofdrekenen.py::reken", "lines": [52]}
      ],
      "unresolved_calls": [
       {
@@ -130,7 +130,7 @@
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
-      {"expr": "o.diagnose", "lines": [56], "candidates": [], "candidates_count": 66},
+      {"expr": "o.diagnose", "lines": [58], "candidates": [], "candidates_count": 66},
       {
        "expr": "o.maak",
        "lines": [46],
@@ -141,8 +141,8 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "o.tip", "lines": [55], "candidates": [], "candidates_count": 56},
-      {"expr": "o.uitleg", "lines": [54], "candidates": [], "candidates_count": 67}
+      {"expr": "o.tip", "lines": [57], "candidates": [], "candidates_count": 56},
+      {"expr": "o.uitleg", "lines": [56], "candidates": [], "candidates_count": 67}
      ],
      "external_calls": [".assertEqual", ".assertTrue", "decimal.Decimal", "random.Random", "range"],
      "dynamic": [],
@@ -152,7 +152,7 @@
      "name": "test_niveaus",
      "qualname": "TestGeneratoren.test_niveaus",
      "kind": "method",
-     "lines": [59, 69],
+     "lines": [61, 71],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -161,18 +161,18 @@
      "docstring": "",
      "explanation": "Plus/minus levels respect the limits of the 4th year.",
      "calls": [
-      {"target": "tests/test_hoofdrekenen.py::nieuw", "lines": [63]}
+      {"target": "tests/test_hoofdrekenen.py::nieuw", "lines": [65]}
      ],
      "unresolved_calls": [
       {
        "expr": "H.MAALDEEL10.aangeboden",
-       "lines": [69],
+       "lines": [71],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
       {
        "expr": "H.PLUSMIN.maak",
-       "lines": [62, 68],
+       "lines": [64, 70],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -198,7 +198,7 @@
      "name": "test_herhaling_behoudt_de_tafel",
      "qualname": "TestGeneratoren.test_herhaling_behoudt_de_tafel",
      "kind": "method",
-     "lines": [71, 77],
+     "lines": [73, 79],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -210,7 +210,7 @@
      "unresolved_calls": [
       {
        "expr": "H.TAFELS.herhaal_data",
-       "lines": [73],
+       "lines": [75],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.herhaal_data",
@@ -220,7 +220,7 @@
       },
       {
        "expr": "H.TAFELS.maak",
-       "lines": [72],
+       "lines": [74],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -230,7 +230,7 @@
       },
       {
        "expr": "H.TAFELS.maak_herhaling",
-       "lines": [76],
+       "lines": [78],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak_herhaling",
@@ -238,7 +238,7 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "H.TAFELS.onderwerp_van_sleutel", "lines": [77], "candidates": [], "candidates_count": 24}
+      {"expr": "H.TAFELS.onderwerp_van_sleutel", "lines": [79], "candidates": [], "candidates_count": 24}
      ],
      "external_calls": [".assertEqual", "range"],
      "dynamic": [],
@@ -249,7 +249,7 @@
   {
    "name": "TestDiagnose",
    "qualname": "TestDiagnose",
-   "lines": [80, 114],
+   "lines": [82, 116],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -261,7 +261,7 @@
      "name": "vraag",
      "qualname": "TestDiagnose.vraag",
      "kind": "method",
-     "lines": [81, 82],
+     "lines": [83, 84],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -275,7 +275,7 @@
      "unresolved_calls": [
       {
        "expr": "o.maak",
-       "lines": [82],
+       "lines": [84],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -292,7 +292,7 @@
      "name": "test_tafels",
      "qualname": "TestDiagnose.test_tafels",
      "kind": "method",
-     "lines": [84, 93],
+     "lines": [86, 95],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -301,11 +301,11 @@
      "docstring": "",
      "explanation": "Times-table errors such as 'plus instead of times' are recognised.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [85, 91]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [87, 93]}
      ],
      "unresolved_calls": [
-      {"expr": "H.TAFELS.diagnose", "lines": [87, 88, 89], "candidates": [], "candidates_count": 66},
-      {"expr": "H.TAFELS.uitleg", "lines": [90, 93], "candidates": [], "candidates_count": 67}
+      {"expr": "H.TAFELS.diagnose", "lines": [89, 90, 91], "candidates": [], "candidates_count": 66},
+      {"expr": "H.TAFELS.uitleg", "lines": [92, 95], "candidates": [], "candidates_count": 67}
      ],
      "external_calls": [".assertEqual", ".assertIn", ".assertIsNone", "decimal.Decimal"],
      "dynamic": [],
@@ -315,7 +315,7 @@
      "name": "test_plusmin",
      "qualname": "TestDiagnose.test_plusmin",
      "kind": "method",
-     "lines": [95, 102],
+     "lines": [97, 104],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -324,11 +324,11 @@
      "docstring": "",
      "explanation": "Errors in compensating and splitting additions are recognised.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [96]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [98]}
      ],
      "unresolved_calls": [
-      {"expr": "H.PLUSMIN.diagnose", "lines": [99, 100, 101], "candidates": [], "candidates_count": 66},
-      {"expr": "H.PLUSMIN.uitleg", "lines": [102], "candidates": [], "candidates_count": 67}
+      {"expr": "H.PLUSMIN.diagnose", "lines": [101, 102, 103], "candidates": [], "candidates_count": 66},
+      {"expr": "H.PLUSMIN.uitleg", "lines": [104], "candidates": [], "candidates_count": 67}
      ],
      "external_calls": [".assertEqual", ".assertIn", "decimal.Decimal"],
      "dynamic": [],
@@ -338,7 +338,7 @@
      "name": "test_maaldeel10_en_dubbel",
      "qualname": "TestDiagnose.test_maaldeel10_en_dubbel",
      "kind": "method",
-     "lines": [104, 109],
+     "lines": [106, 111],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -347,11 +347,11 @@
      "docstring": "",
      "explanation": "Wrong direction and wrong number of places for ×10 and :10 are recognised.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [105, 108]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [107, 110]}
      ],
      "unresolved_calls": [
-      {"expr": "H.DUBBELHELFT.diagnose", "lines": [109], "candidates": [], "candidates_count": 66},
-      {"expr": "H.MAALDEEL10.diagnose", "lines": [106, 107], "candidates": [], "candidates_count": 66}
+      {"expr": "H.DUBBELHELFT.diagnose", "lines": [111], "candidates": [], "candidates_count": 66},
+      {"expr": "H.MAALDEEL10.diagnose", "lines": [108, 109], "candidates": [], "candidates_count": 66}
      ],
      "external_calls": [".assertEqual", "decimal.Decimal"],
      "dynamic": [],
@@ -361,7 +361,7 @@
      "name": "test_negatief_lezen",
      "qualname": "TestDiagnose.test_negatief_lezen",
      "kind": "method",
-     "lines": [111, 114],
+     "lines": [113, 116],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -370,7 +370,7 @@
      "docstring": "",
      "explanation": "lees_getal reads negative numbers with − and -, and a lone minus is unreadable.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [112, 113, 114]}
+      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [114, 115, 116]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIsNone", "decimal.Decimal"],
@@ -382,7 +382,7 @@
   {
    "name": "TestSchermen",
    "qualname": "TestSchermen",
-   "lines": [117, 202],
+   "lines": [119, 204],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -394,7 +394,7 @@
      "name": "test_reeks_tafels",
      "qualname": "TestSchermen.test_reeks_tafels",
      "kind": "method",
-     "lines": [118, 135],
+     "lines": [120, 137],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -403,12 +403,12 @@
      "docstring": "",
      "explanation": "A series of tables is played on the fake screen with results and points.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [120]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [122]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [129],
+       "lines": [131],
        "candidates": [
         "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
@@ -418,13 +418,13 @@
       },
       {
        "expr": "o.herhaalbak",
-       "lines": [135],
+       "lines": [137],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaalbak"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [127],
+       "lines": [129],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -454,7 +454,7 @@
      "name": "test_snelrekenen_20_sommen",
      "qualname": "TestSchermen.test_snelrekenen_20_sommen",
      "kind": "method",
-     "lines": [137, 145],
+     "lines": [139, 147],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -463,13 +463,13 @@
      "docstring": "",
      "explanation": "A round of 20 sums ends with the result.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [139]},
-      {"target": "leeravontuur/kern/snelrekenen.py::record", "lines": [145]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [141]},
+      {"target": "leeravontuur/kern/snelrekenen.py::record", "lines": [147]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [141],
+       "lines": [143],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -494,7 +494,7 @@
      "name": "test_snelrekenen_60_seconden_met_klok",
      "qualname": "TestSchermen.test_snelrekenen_60_seconden_met_klok",
      "kind": "method",
-     "lines": [147, 156],
+     "lines": [149, 158],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -503,12 +503,12 @@
      "docstring": "",
      "explanation": "A 60-second round uses the fake clock and ends at the time limit.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [150]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [152]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [153],
+       "lines": [155],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -534,7 +534,7 @@
      "name": "test_snelrekenen_esc_vraagt_eerst",
      "qualname": "TestSchermen.test_snelrekenen_esc_vraagt_eerst",
      "kind": "method",
-     "lines": [158, 167],
+     "lines": [160, 169],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -543,12 +543,12 @@
      "docstring": "#33: Esc tijdens een ronde: eerst \"Wil je stoppen met deze ronde?\" (Nee = verder, ← + Enter = stoppen).",
      "explanation": "Esc in a round first asks 'Wil je stoppen met deze ronde?' (#33).",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [161]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [163]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [163],
+       "lines": [165],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -572,7 +572,7 @@
      "name": "test_snelrekenen_kruimel_vraagt_eerst_en_toont_de_uitslag",
      "qualname": "TestSchermen.test_snelrekenen_kruimel_vraagt_eerst_en_toont_de_uitslag",
      "kind": "method",
-     "lines": [169, 178],
+     "lines": [171, 180],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -581,12 +581,12 @@
      "docstring": "#33 (opnieuw): de broodkruimel tijdens een ronde vraagt eerst; na Ja eerst de uitslag, dan het menu.",
      "explanation": "A breadcrumb click in a round asks first; after yes the result is shown before the menu.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [172]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [174]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [174],
+       "lines": [176],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -613,7 +613,7 @@
      "name": "test_zonder_timer_alleen_20_sommen",
      "qualname": "TestSchermen.test_zonder_timer_alleen_20_sommen",
      "kind": "method",
-     "lines": [180, 189],
+     "lines": [182, 191],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -625,7 +625,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [183, 186],
+       "lines": [185, 188],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -642,7 +642,7 @@
      "name": "test_herhalen_tafel",
      "qualname": "TestSchermen.test_herhalen_tafel",
      "kind": "method",
-     "lines": [191, 202],
+     "lines": [193, 204],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -651,25 +651,25 @@
      "docstring": "",
      "explanation": "A repeat-bin item of a times table is replayed with new numbers.",
      "calls": [
-      {"target": "leeravontuur/kern/herhaling.py::aan_de_beurt", "lines": [202]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [195]}
+      {"target": "leeravontuur/kern/herhaling.py::aan_de_beurt", "lines": [204]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [197]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.herhaal_zet",
-       "lines": [194],
+       "lines": [196],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaal_zet"],
        "candidates_count": 1
       },
       {
        "expr": "o.herhaalbak",
-       "lines": [201],
+       "lines": [203],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaalbak"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [193],
+       "lines": [195],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -678,7 +678,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [198],
+       "lines": [200],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -721,7 +721,7 @@
    "external_calls": [".group", "decimal.Decimal", "re.findall", "re.search"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_hoofdrekenen.py::TestGeneratoren.test_alle_leerjaren", "lines": [50]}
+    {"caller": "tests/test_hoofdrekenen.py::TestGeneratoren.test_alle_leerjaren", "lines": [52]}
    ]
   },
   {
@@ -742,7 +742,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "tests/test_hoofdrekenen.py::TestGeneratoren.test_alle_leerjaren", "lines": [47]},
-    {"caller": "tests/test_hoofdrekenen.py::TestGeneratoren.test_niveaus", "lines": [63]}
+    {"caller": "tests/test_hoofdrekenen.py::TestGeneratoren.test_niveaus", "lines": [65]}
    ]
   }
  ]

@@ -254,7 +254,7 @@ de ideeën die nog open zijn (vooral L1–L2). De demo schoof op naar rond half 
   bewerkingen-breuken (#128, af in W9); getallen-lezen-schrijven, cijferen, afronden-schatten en vraagstukken (af in W8);
   tafels (de tafelkaart in het rapport, na de demo);
   getallen-tot-100 en optellen-aftrekken-tot-100 (L1–L2, na de demo); breuken.md (af: breuken leren zien kwam in 1.20.0) en
-  rekentaal.md (een idee, ruimer dan wat gebouwd is). De L1–L2-stukken van de afgewerkte bestanden komen na de demo.
+  rekentaal.md (af: wat nog ontbrak, kwam in 1.21.0). De L1–L2-stukken van de afgewerkte bestanden komen na de demo.
 - **W7, nakijken door de ontwikkelaar:** de stoffen en hun massa per cm³ (`kern/wiskunde/vraagstukken.py`, `STOFFEN`) en de
   hoeken samenstellen zonder graden (`kern/wiskunde/meetkunde.py`, `SAMEN_ZONDER_GRADEN`).
 - **W8, kleine keuzes:** de getallenrelaties zijn twee soorten bij Plaatswaarde (geen nieuw kern-id, geen menu-item):
@@ -433,7 +433,7 @@ Komt: Klok+ (tot op 1 minuut in L3, dagdelen, de ankerstap) · nieuw **Kalender*
 mogelijk stukken, winst en verlies) · Snelheid vanaf L5.
 | Vraag (bron) | Aanbeveling |
 |---|---|
-| Ankerstap (half drie → 2:30 → "10 voor") ([klok](../afgewerkt/wiskunde/klok.md), [rekentaal](rekentaal.md)) | ja, als tip en als soort |
+| Ankerstap (half drie → 2:30 → "10 voor") ([klok](../afgewerkt/wiskunde/klok.md), [rekentaal](../afgewerkt/wiskunde/rekentaal.md)) | ja, als tip en als soort |
 | Kalender als nieuw onderwerp? ([tijdsduur-kalender](../afgewerkt/wiskunde/tijdsduur-kalender.md)) | ja |
 | Eeuwen en jaartallen | hier, in Kalender |
 | De beurs als nieuw invoer-object? ([geld](../afgewerkt/wiskunde/geld.md)) | **anders:** de invultabel (B4): per munt of biljet hoeveel stuks |

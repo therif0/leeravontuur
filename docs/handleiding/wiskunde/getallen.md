@@ -27,7 +27,7 @@ en een getal in woorden typen. De uitleg zegt bij welke plaats het cijfer staat 
 |---|---|---|---|---|---|
 | **hoogstens cijfers** | 4 | 5 | 7 | 11 | idem |
 | **hoogstens cijfers na de komma** | 0 | 2 | 3 | idem | idem |
-| **soorten vragen** | cijfer, waarde, samenstellen, schrijven, de wijzerklok lezen, herstructureren, getallenrelatie (7 500 is … keer 2 500), de spin (één getal, 4 omschrijvingen) | idem | + miljoen | + romeins | idem |
+| **soorten vragen** | cijfer, waarde, samenstellen, schrijven, de wijzerklok lezen, herstructureren, getallenrelatie (7 500 is … keer 2 500), de spin (één getal, 4 omschrijvingen), 3 T vóór of na een getal | idem | + miljoen | + romeins | idem |
 | **getallenrelaties met (stuk, stuk, tot)** | (250, 200, 1000) | (2500, 2000, 10 000) | (25 000, 20 000, 100 000), (250 000, 200 000, 1 000 000) | + (0,25, 0,2, 1) | (250 000, 200 000, 1 000 000), (2 500 000, 2 000 000, 10 000 000), (0,25, 0,2, 1) |
 | **een getal in woorden typen** | nee | idem | idem | ja | idem |
 <!-- /auto -->
@@ -63,7 +63,7 @@ onthouden (25 000 + 75 000 = 100 000).
 |---|---|---|---|---|---|
 | **hoogstens cijfers** | 4 | 5 | 7 | 11 | idem |
 | **hoogstens cijfers na de komma** | 0 | 2 | 3 | idem | idem |
-| **soorten vragen** | getallenrelatie (7 500 is … keer 2 500), de spin (één getal, 4 omschrijvingen) | idem | idem | idem | idem |
+| **soorten vragen** | getallenrelatie (7 500 is … keer 2 500), de spin (één getal, 4 omschrijvingen), 3 T vóór of na een getal | idem | idem | idem | idem |
 | **getallenrelaties met (stuk, stuk, tot)** | (250, 200, 1000) | (2500, 2000, 10 000) | (25 000, 20 000, 100 000), (250 000, 200 000, 1 000 000) | + (0,25, 0,2, 1) | (250 000, 200 000, 1 000 000), (2 500 000, 2 000 000, 10 000 000), (0,25, 0,2, 1) |
 | **een getal in woorden typen** | nee | idem | idem | ja | idem |
 <!-- /auto -->
@@ -214,6 +214,7 @@ Meer dan en minder dan: zoek je het grote of het kleine getal?
   Pas op! Staat "is" vooraan? Dan is het net omgekeerd:
   75 000 is 25 000 minder dan …     75 000 + 25 000 = 100 000 (groter!)
   60 000 is 35 D meer dan …         60 000 − 35 000 = 25 000 (kleiner!)
+  Vóór = minder, na = meer:  3 T vóór 899 is 899 − 30 = 869
   Twijfel je? Zet beide getallen op de getallenlijn.
   Controle: zet je antwoord terug in de zin.
   75 000 is 25 000 minder dan 100 000? Klopt!

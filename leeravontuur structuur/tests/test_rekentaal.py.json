@@ -1,0 +1,363 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_rekentaal.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 98,
+ "source_sha256": "2f9b9353425371d48d404bae00c1c695de80eb695c1827fa55fdbcd59171ca64",
+ "purpose": "Tests of the maths-language questions (1.21).",
+ "details": "Steps of one place, threefold to tenfold, the reversed question, quick maths and the clock explanation.",
+ "module_docstring": "Rekentaal (1.21): \"3 T vóór 899\", het drievoud, en \"750 is de helft van …\" (werk/afgewerkt/wiskunde/rekentaal.md).",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 2, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["snelrekenen"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/snelrekenen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde.getallen",
+   "names": ["GETALLENKENNIS", "PLAATSWAARDE"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/wiskunde/getallen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde.hoofdrekenen",
+   "names": ["DUBBELHELFT", "WOORD_SOORTEN"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/wiskunde/hoofdrekenen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde.klok",
+   "names": ["KLOK"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/wiskunde/klok.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "JAREN",
+   "line": 11,
+   "value_type": "Tuple",
+   "value_preview": "('3', '4', '5', '6', 'm1')",
+   "explanation": "The school years."
+  },
+  {
+   "name": "PLAATS",
+   "line": 12,
+   "value_type": "Dict",
+   "value_preview": "{'T': 10, 'H': 100, 'D': 1000, 'TD': 10000, 'HD': 100000, 'M': 100000…",
+   "explanation": "Value of each place."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestStap",
+   "qualname": "TestStap",
+   "lines": [21, 48],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "Een stap van 1 plaats, met een gewoon getal.",
+   "explanation": "A step of one place.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_het_antwoord_klopt_met_de_zin",
+     "qualname": "TestStap.test_het_antwoord_klopt_met_de_zin",
+     "kind": "method",
+     "lines": [24, 35],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: het antwoord klopt met de zin.",
+     "calls": [
+      {"target": "tests/test_rekentaal.py::vragen", "lines": [26]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertGreater", ".assertLess", "decimal.Decimal"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_beide_zinnen_en_beide_richtingen",
+     "qualname": "TestStap.test_beide_zinnen_en_beide_richtingen",
+     "kind": "method",
+     "lines": [37, 40],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: beide zinnen en beide richtingen.",
+     "calls": [
+      {"target": "tests/test_rekentaal.py::vragen", "lines": [38]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_omgekeerd_en_verkeerde_plaats_worden_herkend",
+     "qualname": "TestStap.test_omgekeerd_en_verkeerde_plaats_worden_herkend",
+     "kind": "method",
+     "lines": [42, 48],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: omgekeerd en verkeerde plaats worden herkend.",
+     "calls": [
+      {"target": "tests/test_rekentaal.py::vragen", "lines": [44]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertLessEqual",
+      ".assertTrue",
+      "decimal.Decimal",
+      "leeravontuur.kern.wiskunde.getallen.GETALLENKENNIS.diagnose",
+      "leeravontuur.kern.wiskunde.getallen.GETALLENKENNIS.tip",
+      "leeravontuur.kern.wiskunde.getallen.GETALLENKENNIS.uitleg",
+      "set"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestVoud",
+   "qualname": "TestVoud",
+   "lines": [51, 79],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "Drievoud tot tienvoud, en de omgekeerde vraag.",
+   "explanation": "Threefold to tenfold.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_het_antwoord_klopt_met_de_zin",
+     "qualname": "TestVoud.test_het_antwoord_klopt_met_de_zin",
+     "kind": "method",
+     "lines": [54, 61],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: het antwoord klopt met de zin.",
+     "calls": [
+      {"target": "tests/test_rekentaal.py::vragen", "lines": [57]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "decimal.Decimal", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_3de_krijgt_de_moeilijkste_nog_niet",
+     "qualname": "TestVoud.test_het_3de_krijgt_de_moeilijkste_nog_niet",
+     "kind": "method",
+     "lines": [63, 66],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: het 3de krijgt de moeilijkste nog niet.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertEqual",
+      ".assertNotIn",
+      "leeravontuur.kern.wiskunde.hoofdrekenen.DUBBELHELFT.maak",
+      "leeravontuur.kern.wiskunde.hoofdrekenen.DUBBELHELFT.parameters",
+      "random.Random",
+      "range"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_klein_en_groot_verwisseld",
+     "qualname": "TestVoud.test_klein_en_groot_verwisseld",
+     "kind": "method",
+     "lines": [68, 72],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: klein en groot verwisseld.",
+     "calls": [
+      {"target": "tests/test_rekentaal.py::vragen", "lines": [69, 71]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "decimal.Decimal", "leeravontuur.kern.wiskunde.hoofdrekenen.DUBBELHELFT.diagnose"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_bewaarde_vraag_van_vroeger_blijft_werken",
+     "qualname": "TestVoud.test_een_bewaarde_vraag_van_vroeger_blijft_werken",
+     "kind": "method",
+     "lines": [74, 79],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Antwoorden van voor 1.21 hebben alleen `getal` en `soort`.",
+     "explanation": "Test: een bewaarde vraag van vroeger blijft werken.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIn",
+      "leeravontuur.kern.wiskunde.hoofdrekenen.DUBBELHELFT.maak",
+      "random.Random"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestSnelrekenen",
+   "qualname": "TestSnelrekenen",
+   "lines": [82, 87],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Quick maths stays as it was.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_een_snelle_ronde_blijft_kaal",
+     "qualname": "TestSnelrekenen.test_een_snelle_ronde_blijft_kaal",
+     "kind": "method",
+     "lines": [83, 87],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Geen zinnen om te lezen in 60 seconden: de records van vroeger blijven vergelijkbaar.",
+     "explanation": "Test: een snelle ronde blijft kaal.",
+     "calls": [
+      {"target": "leeravontuur/kern/snelrekenen.py::vraag", "lines": [85]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestKlok",
+   "qualname": "TestKlok",
+   "lines": [90, 94],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The clock explanation.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_nooit_nog_nul_minuten",
+     "qualname": "TestKlok.test_nooit_nog_nul_minuten",
+     "kind": "method",
+     "lines": [91, 94],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: nooit nog nul minuten.",
+     "calls": [
+      {"target": "tests/test_rekentaal.py::vragen", "lines": [93]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertNotIn", "leeravontuur.kern.wiskunde.klok.KLOK.uitleg"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "vragen",
+   "qualname": "vragen",
+   "kind": "function",
+   "lines": [15, 18],
+   "params": [
+    {"name": "ond", "kind": "positional", "default": null, "annotation": null},
+    {"name": "soort", "kind": "positional", "default": null, "annotation": null},
+    {"name": "jaren", "kind": "positional", "default": "JAREN", "annotation": null},
+    {"name": "aantal", "kind": "positional", "default": "60", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Many questions of one kind, per school year.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "ond.maak",
+     "lines": [18],
+     "candidates": [
+      "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+      "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+      "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+     ],
+     "candidates_count": 3
+    }
+   ],
+   "external_calls": ["random.Random", "range"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_rekentaal.py::TestKlok.test_nooit_nog_nul_minuten", "lines": [93]},
+    {"caller": "tests/test_rekentaal.py::TestStap.test_beide_zinnen_en_beide_richtingen", "lines": [38]},
+    {"caller": "tests/test_rekentaal.py::TestStap.test_het_antwoord_klopt_met_de_zin", "lines": [26]},
+    {
+     "caller": "tests/test_rekentaal.py::TestStap.test_omgekeerd_en_verkeerde_plaats_worden_herkend",
+     "lines": [44]
+    },
+    {"caller": "tests/test_rekentaal.py::TestVoud.test_het_antwoord_klopt_met_de_zin", "lines": [57]},
+    {"caller": "tests/test_rekentaal.py::TestVoud.test_klein_en_groot_verwisseld", "lines": [69, 71]}
+   ]
+  }
+ ]
+}

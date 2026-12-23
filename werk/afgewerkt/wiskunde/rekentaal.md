@@ -1,7 +1,7 @@
 # Rekentaal: een oefenbundel als voorbeeld voor oefeningen in het programma
 
-**Status:** idee, in overleg (3/12/2026). De ontwikkelaar gaf een oefenbundel en wil dat "zo'n oefeningen" in het programma
-komen. Dit bestand beschrijft de bundel en doet een voorstel; er wordt niets gebouwd voor hij "actie" zegt.
+**Status:** afgewerkt in 1.21.0 ("actie" voor alles wat geparkeerd was, 22/12/2026, met de aanbevelingen). De ontwikkelaar gaf een oefenbundel
+(3/12/2026) en wil dat "zo'n oefeningen" in het programma komen. Dit bestand beschrijft de bundel; wat er kwam, staat onder **Gebouwd**.
 De PDF zelf staat niet in de repo (7,5 MB, en niet door ons gemaakt): zeg het als ze er toch in moet.
 
 ## De bundel
@@ -67,28 +67,17 @@ een opmaakfout in het bestand).
 4. **Elke dag eerst terughalen** ("Weet je het nog?"), dan nieuw, en een **test zonder kaarten** op het einde.
 5. **Woord ↔ teken**: het kind leest het woord (helft, dubbel, voor, na) en kiest de bewerking.
 
-## Voorstel (de ontwikkelaar beslist)
-Wiskunde is niet meer bevroren (de ontwikkelaar, 7/12; `docs/koers.md`); toch eerst de vragen, dan bouwen.
+## Gebouwd
+Het voorstel van 3/12 was een eigen domein *Rekentaal*. Sindsdien kwam het meeste al in de bestaande onderwerpen; een eigen domein zou
+dezelfde vragen op een tweede plaats zetten. Dus alleen wat nog ontbrak, waar het thuishoort:
 
-**Vragen**
-1. **Wanneer?** Nu, als uitzondering voor deze oefeningen · of geparkeerd tot wiskunde v2 (`docs/todo.md`).
-2. **Waar in het menu?** Een nieuw domein **Rekentaal** onder Wiskunde (max. 10 per menu) · of in de bestaande
-   domeinen (Tijd, geld en snelheid; Getallen; Hoofdrekenen).
-3. **Hoeveel?** Alleen wat nieuw is (zie ✘ en ◐ hierboven), of ook het anker in de bestaande klok-oefeningen.
-4. **De 10 dagen** als eigen "bundel" in het programma (een dagschema met kalender), of dat bewaren voor de Dagtaak
-   (juni 2027) en Examens (Pasen 2027)?
-5. **De PDF** in de repo (docs/), of alleen deze beschrijving?
-6. **Frans** (*deux heures et demie*): wachten tot het vak Frans bestaat, of de vergelijking al als tekst in de
-   spiekbrief?
+| Uit de bundel | Waar | Sinds |
+|---|---|---|
+| De ankerstap (half drie = 2.30, dan 10 minuten eraf) | *De klok*, als soort en als tip | W6 |
+| "750 is de helft van …", "is 3 keer …", meer en minder, de spin: met structuurgetallen | *Plaatswaarde*, *Getallenkennis* | W8, 0.99.12 |
+| Het getal net vóór en net na, een ontbrekend getal in een rij | *Getallenlijn* | W2, W8 |
+| **3 T vóór 899**, 2 H na 4 950, 869 is 3 T minder dan …: met gewone getallen | *Getallenkennis*, *Plaatswaarde* | **1.21.0** |
+| **Drievoud, viervoud, vijfvoud, tienvoud**; "118 is de helft van …", "120 is het drievoud van …" | *Verdubbelen en halveren* | **1.21.0** |
 
-**Aanbeveling (Claude):** 1 → geparkeerd tot na de examens en voor de wiskunde-v2, tenzij de ontwikkelaar het nu wil; 2 → een
-domein **Rekentaal** met drie onderwerpen: *Half, voor en over* (met de anker-stap, bovenop de klok), *Voor en na
-bij getallen* (nieuw) en *Helft, dubbel, drievoud* (nieuw, met de omgekeerde vorm); 3 → alleen wat nieuw is; 4 → bewaren
-voor de Dagtaak; 5 → alleen de beschrijving; 6 → wachten.
-
-**Fasen (pas na "actie")**
-1. De kern: het onderwerp *Voor en na bij getallen* (generator, diagnose, leerlijn-JSON, tests) en de omgekeerde
-   vorm in *Helft, dubbel, drievoud*.
-2. De anker-stap voor *Half, voor en over* als invoer-object met `StappenHulp`.
-3. De spiekbrieven uit de leerkaarten, het menu (een regel in `terminal/curriculum/wiskunde.py`), de handleiding-todo
-   (`NOG_TE_BESCHRIJVEN`) en de testlijst.
+**Niet gebouwd:** de 10 dagen als bundel (dat is werk voor de Dagtaak), de Franse vergelijking van *half drie*, en de PDF zelf (niet van ons).
+"Welk rekenteken hoort erbij?" zit al in *Bewerkingen begrijpen* (kies de bewerking bij een verhaal).

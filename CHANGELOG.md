@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.21.0 — Rekentaal
+- **Verdubbelen en halveren** kan meer: het drievoud, viervoud, vijfvoud en tienvoud, en de omgekeerde vraag: *118 is de helft van …* en *120 is het
+  drievoud van …* (vanaf het 4de). Wie het kleine en het grote getal verwisselt, krijgt uitleg.
+- **Getallenkennis en Plaatswaarde** vragen nu ook *3 T vóór 899 is …* en *869 is 3 T minder dan …*, met gewone getallen.
+- De uitleg bij de klok zegt niet meer *nog 0 min erbij*.
+
 ## 1.20.0 — Breuken zien
 - **Nieuw bij Breuken: Breuken zien** (vanaf het 3de). Kijk naar de breukenmuur: welke breuk is even lang? Snijd zelf elk stuk van een balk in
   kleinere stukken, tot je 1/3 en 2/9 kan optellen. En zeg waarom: *1/3 is even lang als 3/9. Waarom?*

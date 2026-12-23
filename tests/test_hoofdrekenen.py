@@ -46,7 +46,9 @@ class TestGeneratoren(unittest.TestCase):
                     v = o.maak(jaar, rng=rng)
                     if nieuw(v):  # rekenen met inzicht (0.48): test_inzicht.py
                         continue
-                    if o is not H.DUBBELHELFT:
+                    if v.data.get("soort") in H.WOORD_SOORTEN:  # het drievoud, "is de helft van …": test_rekentaal.py
+                        pass
+                    elif o is not H.DUBBELHELFT:
                         self.assertEqual(reken(v.tekst), v.antwoord, v.tekst)
                     else:
                         g = Decimal(v.data["getal"])

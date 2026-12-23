@@ -4,7 +4,7 @@
 Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Tijd, geld en snelheid › De klok (bestaat) · **Leerjaren:** L1–L6 · **Op.stap:** Meten
 en metend rekenen › Tijdstip en tijdsduur › Tijdstip; begrippen · **Minimumdoel:** 4-2.3.x (analoge en digitale
-klok tot op 1 minuut) · **Zie ook:** [rekentaal.md](../../wiskunde/rekentaal.md) (half, voor en over met de anker-stap; na de middag)
+klok tot op 1 minuut) · **Zie ook:** [rekentaal.md](rekentaal.md) (half, voor en over met de anker-stap; na de middag)
 
 ## Waarom
 ✔ `wiskunde.eenheden.klok` (lezen, zetten, woorden, 24 uur, later, vroeger) en het klokvenster. Op.stap legt een

@@ -337,12 +337,12 @@ class Klok(Onderwerp):
         b, du = d["begin"], d["duur"]
         if s == "later":
             tot_uur = (60 - b % 60) % 60
-            if 0 < tot_uur <= du:
+            if 0 < tot_uur < du:
                 return [f"Van {klok_tekst(b)} tot {klok_tekst(b + tot_uur)} is {tot_uur} min.",
                         f"Nog {duur_tekst(du - tot_uur)} erbij: {klok_tekst(b + du)}."]
             return [f"{klok_tekst(b)} + {duur_tekst(du)} = {klok_tekst(b + du)}."]
         terug = b % 60
-        if 0 < terug <= du:
+        if 0 < terug < du:
             return [f"Van {klok_tekst(b)} terug tot {klok_tekst(b - terug)} is {terug} min.",
                     f"Nog {duur_tekst(du - terug)} terug: {klok_tekst(b - du)}."]
         return [f"{klok_tekst(b)} − {duur_tekst(du)} = {klok_tekst(b - du)}."]

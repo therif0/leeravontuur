@@ -6,7 +6,7 @@ Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 metend rekenen › Tijdstip en tijdsduur (tijdsduur, tijdstip: kalender, begrippen) · **Minimumdoelen:** 4-2.3.x (uur,
 minuut, seconde; maanden, datums, schrikkeljaar; tijdsduur in dagen, maanden, jaren, uren en minuten), 6-2.3.x
 (trimester, semester, decennium, eeuw, millennium; jaartal in een eeuw; tijdsduur in u, min, s) · **Zie ook:**
-[rekentaal.md](../../wiskunde/rekentaal.md) (het sprongenschema, "ongeveer": een maand ≈ 30 dagen)
+[rekentaal.md](rekentaal.md) (het sprongenschema, "ongeveer": een maand ≈ 30 dagen)
 
 ## Waarom
 ✔ `wiskunde.eenheden.tijd`: omrekenen, tijdsduur, eindtijd. Nog niet:

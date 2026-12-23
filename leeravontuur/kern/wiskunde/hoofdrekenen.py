@@ -440,16 +440,37 @@ class MaalDeel10(Onderwerp):
 
 # ---- verdubbelen en halveren ------------------------------------------------------------------
 
+VOUD = {2: "dubbel", 3: "drievoud", 4: "viervoud", 5: "vijfvoud", 10: "tienvoud"}
+WOORD_SOORTEN = ("voud", "van_helft", "van_voud")
+
+
 class DubbelHelft(Onderwerp):
     id = "wiskunde.hoofdrekenen.dubbelhelft"
     naam = "Verdubbelen en halveren"
     spiek_kop = "VERDUBBELEN EN HALVEREN"
     omschrijving = "het dubbel en de helft uit het hoofd"
-    denkfouten = {"helft_dubbel": "het dubbel en de helft verwisseld", "dubbel_onthouden": "een tiental vergeten"}
+    denkfouten = {"helft_dubbel": "het dubbel en de helft verwisseld", "dubbel_onthouden": "een tiental vergeten",
+                  "voud_omgekeerd": "bij \"… is de helft (of het drievoud) van …\" het kleine en het grote getal verwisseld"}
     vast = ("soort",)
     klad = "ja"
 
+    def _woorden(self, p, rng, soort):
+        """Rekentaal (1.21): het drievoud van 40, 750 is de helft van …, 120 is het drievoud van …"""
+        f = 2 if soort == "van_helft" else rng.choice([x for x in VOUD if soort != "voud" or x > 2])
+        klein = D(rng.randint(2, max(10, 2 * p["max"] // f)))
+        groot = klein * f
+        d = {"soort": soort, "f": f, "klein": str(klein), "onderwerp": soort}
+        if soort == "voud":
+            return Vraag(self.id, f"{self.id}:voud:{f}:{klein}", f"Het {VOUD[f]} van {fmt(klein)} =", groot, data=d)
+        if soort == "van_helft":
+            return Vraag(self.id, f"{self.id}:van_helft:{klein}", f"{fmt(klein)} is de helft van …", groot, data=d)
+        return Vraag(self.id, f"{self.id}:van_voud:{f}:{groot}", f"{fmt(groot)} is het {VOUD[f]} van …", klein, data=d)
+
     def oplossing(self, v):
+        if v.data["soort"] in WOORD_SOORTEN:
+            f, klein = v.data["f"], D(v.data["klein"])
+            return oplossing_van(f"{fmt(klein * f)} : {f} = {fmt(klein)}" if v.data["soort"] == "van_voud" else
+                                 f"{f} × {fmt(klein)} = {fmt(klein * f)}")
         g = D(v.data["getal"])
         if v.data["soort"] == "dubbel":
             delen = _splits(g)
@@ -468,7 +489,9 @@ class DubbelHelft(Onderwerp):
                              f"{fmt(g / 2)}")
 
     def maak_met(self, p, rng, data=None):
-        soort = data["soort"] if data and "soort" in data else rng.choice(["dubbel", "helft"])
+        soort = self.soort(p, rng, data)
+        if soort in WOORD_SOORTEN:
+            return self._woorden(p, rng, soort)
         schaal = 10 ** p["decimalen"]
         n = rng.randint(max(11, p["max"] // 20), p["max"]) * (1 if not p["decimalen"] else 1)
         getal = D(n) / schaal if p["decimalen"] and rng.random() < 0.5 else D(n)
@@ -480,6 +503,15 @@ class DubbelHelft(Onderwerp):
         return Vraag(self.id, f"{self.id}:{soort}:{fmt(getal)}", tekst, uit.normalize(), data=d)
 
     def uitleg(self, v):
+        if v.data["soort"] in WOORD_SOORTEN:
+            f, klein, groot = v.data["f"], fmt(D(v.data["klein"])), fmt(D(v.data["klein"]) * v.data["f"])
+            if v.data["soort"] == "voud":
+                return [f"Het {VOUD[f]} = {f} keer zoveel: {f} × {klein} = {groot}."]
+            if v.data["soort"] == "van_helft":
+                return [f"{klein} is maar de helft: het getal dat je zoekt, is groter.",
+                        f"2 × {klein} = {groot}. Lees na: {klein} is de helft van {groot}."]
+            return [f"{groot} is al {f} keer zoveel: het getal dat je zoekt, is kleiner.",
+                    f"{groot} : {f} = {klein}. Lees na: {groot} is het {VOUD[f]} van {klein}."]
         g = D(v.data["getal"])
         if v.data["soort"] == "dubbel":
             delen = _splits(g)
@@ -495,10 +527,21 @@ class DubbelHelft(Onderwerp):
                 f"{fmt(rest / 2)}. Samen: {fmt(g / 2)}."]
 
     def tip(self, v):
+        if v.data["soort"] == "voud":
+            return f"Het {VOUD[v.data['f']]} van een getal is {v.data['f']} keer dat getal."
+        if v.data["soort"] in WOORD_SOORTEN:
+            return "Is het getal dat je zoekt groter of kleiner? Zet je antwoord daarna in de zin: klopt het?"
         return "Splits het getal in stukken die je makkelijk verdubbelt of halveert."
 
     def diagnose(self, v, getal):
         if getal is None or getal == v.antwoord:
+            return None
+        if v.data["soort"] in WOORD_SOORTEN:
+            f, klein = v.data["f"], D(v.data["klein"])
+            if v.data["soort"] == "van_helft" and getal == klein / 2:
+                return "voud_omgekeerd", f"Je nam de helft van {fmt(klein)}. Maar {fmt(klein)} is zelf de helft: zoek het grote getal."
+            if v.data["soort"] == "van_voud" and getal == klein * f * f:
+                return "voud_omgekeerd", f"{fmt(klein * f)} is zelf het {VOUD[f]}: zoek het kleine getal."
             return None
         g = D(v.data["getal"])
         if getal == (g / 2 if v.data["soort"] == "dubbel" else g * 2):
@@ -708,6 +751,9 @@ SPIEKBRIEF = [
     ("VERDUBBELEN EN HALVEREN", "accent"),
     ("  dubbel van 37 = dubbel van 30 + dubbel van 7 = 60 + 14 = 74", ""),
     ("  helft van 74 = helft van 60 + helft van 14 = 30 + 7 = 37", ""),
+    ("  drievoud = 3 keer · viervoud = 4 keer · vijfvoud = 5 keer · tienvoud = 10 keer", ""),
+    ("  Pas op! 750 is de helft van …: 750 is al de helft, dus 2 × 750 = 1500", ""),
+    ("  120 is het drievoud van …: 120 is al 3 keer zoveel, dus 120 : 3 = 40", ""),
     ("", ""),
     ("NEGATIEVE GETALLEN", "accent"),
     ("  −3 + 5 = 2   (op de getallenlijn 5 naar rechts)", ""),
