@@ -10,6 +10,7 @@
 - Het lidwoord: le, la, l', les (bepaald) en un, une, des (onbepaald) vooraan.
 """
 
+import functools
 import re
 import unicodedata
 
@@ -55,6 +56,7 @@ def zonder_accent(tekst):
     return "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
 
 
+@functools.lru_cache(maxsize=8192)   # dezelfde woorden worden duizenden keren vergeleken
 def normaal(tekst):
     """Zo kijken we na: kleine letters, ’ → ', œ → oe, geen spatie na l' (of j', d'), geen . ! ? op het einde."""
     t = (tekst or "").replace("’", "'").replace("‘", "'").replace("œ", "oe").replace("Œ", "oe").lower()
@@ -89,6 +91,7 @@ _OUD_NAAR_NIEUW = tuple((re.compile(oud, re.IGNORECASE), nieuw) for oud, nieuw i
     (r"\bentraîn", "entrain"), (r"\bmaître", "maitre"), (r"\bweek-end", "weekend"), (r"\bpetit-déjeuner", "petit déjeuner")))
 
 
+@functools.lru_cache(maxsize=8192)
 def nieuwe_spelling(tekst):
     """Hetzelfde in de spelling van 1990 (août → aout, le week-end → le weekend)."""
     for oud, nieuw in _OUD_NAAR_NIEUW:
