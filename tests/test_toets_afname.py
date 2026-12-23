@@ -24,7 +24,7 @@ from leeravontuur.terminal import keuzes as K
 from leeravontuur.terminal import zinsdelen as ZD
 from leeravontuur.terminal.app import App
 from leeravontuur.terminal.nepscherm import NepScherm, ToetsenOp
-from leeravontuur.terminal.scherm import ENTER_TOETS, ESC, HULP, NIET_GELEERD, TAB
+from leeravontuur.terminal.scherm import ESC, HULP, NIET_GELEERD, TAB
 from leeravontuur.terminal.toetsoefenaar import ToetsOefenaar
 
 KEER = int(os.environ.get("LEERAVONTUUR_AAP_RONDES", "1"))
