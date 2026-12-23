@@ -273,6 +273,7 @@ class Opslag:
         self.pad = str(pad)
         self.probleem = None  # tekst als er iets niet bewaard kon worden
         self.bewaart = True        # lukte de laatste keer bewaren? (de waarschuwing bovenaan elk scherm)
+        self.leest = True          # lukte de laatste leesopdracht? (niets gevonden is iets anders dan niet kunnen lezen)
         self.net_mislukt = False   # mislukte er iets sinds de laatste toets? (dan zegt het scherm geen "✔ bewaard"; terminal/scherm.py)
         self.iets_kwijt = False    # mislukte er in deze sessie ooit iets?
         self._nood = False         # de databank ging niet open: alles staat alleen in het geheugen
@@ -482,9 +483,11 @@ class Opslag:
     def _lees(self, sql, waarden=()):
         """De rijen van een leesopdracht. Lukt lezen niet (bv. de databank is vergrendeld of beschadigd), dan een
         lege lijst en een melding: het programma mag daardoor nooit crashen."""
+        self.leest = True
         try:
             return self.con.execute(sql, waarden).fetchall()
         except sqlite3.Error as e:
+            self.leest = False
             self.probleem = f"Lezen uit de databank lukte niet ({e})."
             return []
 
@@ -511,7 +514,9 @@ class Opslag:
                       "ON CONFLICT(sleutel) DO UPDATE SET waarde = excluded.waarde", (sleutel, waarde))
 
     def verwijder_algemeen(self, sleutel):
-        self._schrijf("DELETE FROM algemeen WHERE sleutel = ?", (sleutel,))
+        """True als er echt iets weg is (False: het was er al niet meer, bv. door een 2de venster, of het lukte niet)."""
+        voor = self.con.total_changes
+        return self._schrijf("DELETE FROM algemeen WHERE sleutel = ?", (sleutel,)) and self.con.total_changes > voor
 
     def algemeen_met(self, begin):
         """[(sleutel, waarde)] van alles waarvan de sleutel zo begint."""

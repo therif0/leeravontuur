@@ -115,17 +115,20 @@ class Stand:
                                                                  ensure_ascii=False))
 
     def wis(self):
+        """False als de reeks er al niet meer was (afgemaakt in een 2de venster)."""
         self.open = False
         with self.opslag.samen():
-            self.opslag.verwijder_algemeen(self.sleutel(STAND))
+            was_er = self.opslag.verwijder_algemeen(self.sleutel(STAND))
             self.opslag.verwijder_algemeen(self.sleutel(VRAGEN))
+        return was_er
 
     def betaal_uit(self):
-        """De pot gaat naar de punten van het kind en de reeks is weg: samen, dus nooit twee keer en nooit verloren."""
+        """De pot gaat naar de punten van het kind en de reeks is weg: samen, dus nooit twee keer (ook niet met twee
+        vensters open) en nooit verloren (ook niet als de reeks zelf eerder niet bewaard raakte)."""
         with self.opslag.samen():
-            for punten, reden, sleutel in self.boekingen:
-                self.opslag.punten_bij(self.kind_id, punten, reden, sleutel)
-            self.wis()
+            if self.wis() or self.opslag.iets_kwijt:
+                for punten, reden, sleutel in self.boekingen:
+                    self.opslag.punten_bij(self.kind_id, punten, reden, sleutel)
 
     def laat_vallen(self):
         """Het kind koos zelf om deze reeks te stoppen: de pot is weg, maar haar vragen tellen later weer mee."""

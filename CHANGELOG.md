@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.37.7 — Kleine fouten weg
+- Klad: `20:10 = 2` is een deling en geen uur meer.
+- Schatten: de schatting ligt nu altijd dicht bij de echte uitkomst (hoogstens een tiende ernaast), en de vraag is altijd een goede zin.
+- Winkel: lukt het bewaren halfweg niet, dan ben je geen punten kwijt. Staat het programma twee keer open, dan telt de pot van een reeks maar één keer.
+- Stond de klok van de computer even fout, dan komt een herhaalvraag toch gewoon terug.
+- Na een stroompanne tijdens een toets start het programma altijd weer. Het merkt nu ook altijd dat het al openstaat, ook als je twee keer snel na elkaar klikt.
+- Zijn de gegevens even niet te lezen, dan zegt Ouder/leraar dat.
+
 ## 1.37.6 — Gewist is echt gewist
 - *Ouder/leraar › Kinderen › Alles van dit kind wissen* wist nu ook de reservekopieën, het foutenlogboek en een heel oud instellingenbestand. Vroeger
   bleef de naam daar staan. Een ander kind verliest niets, en het gewiste kind komt niet terug uit een reservekopie.

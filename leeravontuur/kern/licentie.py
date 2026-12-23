@@ -15,7 +15,7 @@ import base64
 import json
 import os
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 
 from . import ed25519, klok
 
@@ -25,6 +25,7 @@ VOORVOEGSEL = "LA1"
 WAARSCHUW_DAGEN = 30  # zoveel dagen voor het einde krijgt de ouder een melding
 SLEUTEL_OPSLAG = "licentie"
 GEZIEN_OPSLAG = "licentie_gezien"  # de laatste datum die het programma zag (wie de klok terugzet, wint niets)
+SPRONG = 7   # dagen
 
 
 @dataclass(frozen=True)
@@ -115,7 +116,8 @@ def controleer(tekst, vandaag=None, publiek=None):
 # ---- voor het programma (met de opslag) --------------------------------------------------------------------------
 
 def _vandaag(opslag):
-    """Vandaag, maar nooit vroeger dan de laatste datum die het programma al zag; die datum wordt bijgewerkt."""
+    """Vandaag, maar nooit vroeger dan de laatste datum die het programma al zag; die datum wordt bijgewerkt. Ze schuift per
+    keer hoogstens SPRONG dagen op: één start met een klok die jaren voorloopt, maakt een licentie niet voorgoed ongeldig."""
     vandaag = klok.nu().date()
     try:
         gezien = date.fromisoformat(opslag.algemeen(GEZIEN_OPSLAG) or "")
@@ -124,7 +126,8 @@ def _vandaag(opslag):
     if gezien is not None and gezien > vandaag:
         return gezien
     if gezien != vandaag:
-        opslag.zet_algemeen(GEZIEN_OPSLAG, vandaag.isoformat())
+        nu = vandaag if gezien is None else min(vandaag, gezien + timedelta(days=SPRONG))
+        opslag.zet_algemeen(GEZIEN_OPSLAG, nu.isoformat())
     return vandaag
 
 

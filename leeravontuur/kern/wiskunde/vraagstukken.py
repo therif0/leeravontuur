@@ -1572,7 +1572,7 @@ class Schatten(_MetVerhaal):
         rng.shuffle(waarden)
         opties = [f"ongeveer {tekst_getal(w, e)}" for w in waarden]
         juist = waarden.index(x)
-        vraag = f"Reken nog niet uit, maar schat: hoeveel is {m.gevraagd} ongeveer?"
+        vraag = f"Reken nog niet uit, maar schat. Gevraagd is {m.gevraagd}. Hoeveel is dat ongeveer?"
         uitleg = [f"Het juiste antwoord is {v.verwacht}: dat is ongeveer {tekst_getal(x, e)}."]
         if m.controle:
             uitleg.append(f"Controle: {m.controle[2]}")
@@ -1612,6 +1612,8 @@ class Schatten(_MetVerhaal):
             if ruw <= 0 or a % 10 == 0 or b % 10 == 0 or len({ruw, ruw * 10, ruw / 10}) < 3:
                 continue
             precies = a * b if op == "×" else a + b if op == "+" else a - b
+            if abs(ruw - precies) * 10 > precies:   # 129 439 + 230 663 is niet "ongeveer 300 000"
+                continue
             waarden = [ruw, ruw * 10, ruw / 10]
             opties = [f"ongeveer {fmt_groot(D(w).normalize())}" for w in waarden]
             uitleg = [f"Rond af: {fmt_groot(D(sa))} {op} {fmt_groot(D(sb))} = {fmt_groot(D(ruw))}.",

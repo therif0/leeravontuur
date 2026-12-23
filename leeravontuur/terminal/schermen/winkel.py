@@ -289,6 +289,9 @@ class AvatarSchermen:
             tweede = True
         juist = antw == ch.antwoord
         levering = W.koop(self.o, self.kind.id, item, ch.betalen, juist, self.app.inst.winkel_straf)
+        if self.o.net_mislukt:   # niets betaald en niets gekocht
+            self.s.niet_bewaard(kr + [item.naam])
+            return
         if juist:
             lof = "Goed dat je het nakeek!" if tweede else "Goed gerekend!"
             regels = [f"✔ {lof} Je hebt nog {ch.antwoord} punten.", "", f"{item.naam} zit in je kast."]

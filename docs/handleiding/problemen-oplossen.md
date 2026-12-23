@@ -23,7 +23,7 @@ Met de omgevingsvariabele `LEERAVONTUUR_DATA` kies je een andere map (zie [Start
 | `fouten.log` | Het foutenlogboek. |
 | `gebruikslog.jsonl` | Het [gebruikslog](ouderdeel.md#rapporten): wanneer, hoelang en welke onderwerpen; geen namen of scores. |
 | `feedback.txt` | Oude opmerkingen, van vóór versie 1.0.2 (de nieuwe staan in de databank). |
-| `leeravontuur.lock` | Het slotbestand zolang het programma openstaat. |
+| `leeravontuur.lock` | Het slotbestand: zo merkt het programma dat het al openstaat. Het mag blijven staan. |
 
 Geëxporteerde rapporten komen in **Documenten/Leeravontuur** (zie [het deel ouder/leraar](ouderdeel.md#rapporten)).
 
