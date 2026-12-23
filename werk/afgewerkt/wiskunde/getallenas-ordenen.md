@@ -4,7 +4,7 @@
 Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Getallen › Getallenlijn (bestaat) · **Leerjaren:** L1–L6 · **Op.stap:** Getallenkennis ›
 Natuurlijke getallen › "een getal interpreteren als een rangorde" en "hoeveelheid" (tellen met sprongen) ·
-**Minimumdoelen:** 4-2.1.x (vergelijken, ordenen, sprongen), 6-2.1.x · **Zie ook:** [rekentaal.md](../../wiskunde/rekentaal.md)
+**Minimumdoelen:** 4-2.1.x (vergelijken, ordenen, sprongen), 6-2.1.x · **Zie ook:** [rekentaal.md](rekentaal.md)
 (*Voor en na bij getallen*: 3T voor 899)
 
 ## Waarom

@@ -3,7 +3,7 @@
 **Status:** in aanbouw ("actie" voor alles wat gepland of geparkeerd is, de ontwikkelaar, 22/12/2026).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 1.21, daarna de rij hieronder, van boven naar onder. Windows voor scholen wacht op de test en de keuzes van de ontwikkelaar.
+- **Nu:** 1.22, daarna de rij hieronder, van boven naar onder. Windows voor scholen wacht op de test en de keuzes van de ontwikkelaar.
 - **Wat klaar is**, staat afgevinkt in de rij, met het nummer van de pull request.
 
 ## Waarvoor we het doen
@@ -55,7 +55,7 @@ Na elke 3 versies komt een ronde die alleen nakijkt en opruimt.
 | [x] | 🌍 | **1.19** de winkel dicht en de klasstand, voor scholen en coaches | [avatar-ouders](afgewerkt/avatar-ouders.md) |
 | [x] | | **nakijkronde 4** (in 1.19.0): een databank van 1.4.1 speelt verder in 1.19, en het aanduiden van woorden zonder doorgeefregels | |
 | [x] | 🧒 | **1.20** Breuken zien: de breukenmuur, balken snijden en waarom? (deel C) | [breuken](afgewerkt/wiskunde/breuken.md) |
-| [ ] | 🧒 | **1.21** Rekentaal: voor en na bij getallen, helft en dubbel omgekeerd, wat er nog ontbreekt | [rekentaal](wiskunde/rekentaal.md) |
+| [x] | 🧒 | **1.21** Rekentaal: vóór en na bij getallen, drievoud tot tienvoud, "750 is de helft van …" | [rekentaal](afgewerkt/wiskunde/rekentaal.md) |
 | [ ] | 🌍 | **1.22** vaardigheidspunten, fase 1: meten uit de bewaarde antwoorden, alleen in het rapport | [vaardigheidspunten](vaardigheidspunten.md) |
 
 Een fout die het kind merkt, gaat altijd voor.

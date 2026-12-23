@@ -23,7 +23,7 @@ uit te bouwen.
   vakdiscipline 2 (wiskunde), domein 1; **6-1.2.4** = 6de, Nederlands, schrijven, doel 4. Voor wiskunde staan de
   doelnummers niet exact in de bestanden ("x"): ze komen bij het bouwen uit de Excel (kolom MD).
 - **Het programma** zoals het nu is (`terminal/curriculum/`, `inhoud/leerlijnen/`), en de bestaande werkbestanden
-  ([breuken.md](afgewerkt/wiskunde/breuken.md), [rekentaal.md](wiskunde/rekentaal.md)) en `docs/taal.md`.
+  ([breuken.md](afgewerkt/wiskunde/breuken.md), [rekentaal.md](afgewerkt/wiskunde/rekentaal.md)) en `docs/taal.md`.
 
 De Excel-bestanden en de PDF staan nu in de root van de repo. Ze zijn van Katholiek Onderwijs Vlaanderen.
 

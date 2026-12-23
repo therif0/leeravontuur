@@ -6,7 +6,7 @@ Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Leerjaren:** L1–L6 · **Op.stap:** Bewerkingen › Hoofdrekenen: handig rekenen (eigenschappen en relaties,
 analogieën met parate kennis) · **Minimumdoelen:** 4-2.2.x (van plaats wisselen, schakelen, compenseren, × en : 10,
 100, 1 000), 6-2.2.x (factoren ontbinden; × en : 0,1 · 0,01 · 0,001 · 0,2 · 0,5 · 2 · 5 · 25 · 50 · 10 000 · 4 · 8)
-· **Zie ook:** [rekentaal.md](../../wiskunde/rekentaal.md) (helft, dubbel, drievoud)
+· **Zie ook:** [rekentaal.md](rekentaal.md) (helft, dubbel, drievoud)
 
 ## Waarom
 ◐ Het programma heeft × en : met 10/100/1 000 (vanaf L4, met 0,1 en 0,01 in m1), Verdubbelen en halveren, en Slim × en :

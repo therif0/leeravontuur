@@ -41,7 +41,7 @@ class _Getallen(Onderwerp):
 # ---- plaatswaarde ----------------------------------------------------------------------
 
 LEES_SOORTEN = ("schrijven", "lezen", "herstructureren", "miljoen", "romeins")
-RELATIE_SOORTEN = ("relatie", "spin")
+RELATIE_SOORTEN = ("relatie", "spin", "stap")
 LEES_TIPS = {
     "schrijven": "Schrijf eerst de miljoenen, dan de duizendtallen, dan de rest. Een lege plaats krijgt een 0.",
     "lezen": "Lees het getal per groepje van drie cijfers: eerst de duizenden, dan de rest.",
@@ -1051,7 +1051,7 @@ SPIEKBRIEF = [
 class Getallenkennis(Plaatswaarde):
     """Alleen de getallenrelaties van Plaatswaarde (de ontwikkelaar, 16/12): "75 000 is … keer 25 000", "… minder dan
     100 000", de spin. Dezelfde vragen, uitleg, tips en denkfouten (relaties.py); Plaatswaarde blijft zoals het is.
-    De leerlijn (wiskunde.getallen.getallenkennis) heeft alleen de soorten relatie en spin."""
+    De leerlijn (wiskunde.getallen.getallenkennis) heeft alleen de soorten relatie, spin en stap ("3 T vóór 899", 1.21)."""
     id = "wiskunde.getallen.getallenkennis"
     naam = "Getallenkennis"
     spiek_kop = "GETALLENKENNIS"

@@ -163,6 +163,8 @@ SOORTEN = {  # de interne namen van soorten vragen → leesbaar
     "figuur": "figuurpatroon (figuur 4 kleuren)", "verschuiven": "verschuiven", "experiment": "kans-simulatie (turven)",
     "toren": "toren", "hoek": "hoek", "trap": "trap", "vierkant": "vierkant",
     # 0.53
+    "stap": "3 T vóór of na een getal", "dubbel": "het dubbel", "helft": "de helft", "voud": "drievoud tot tienvoud",
+    "van_helft": "… is de helft van …", "van_voud": "… is het drievoud van …",
     "relatie": "getallenrelatie (7 500 is … keer 2 500)", "spin": "de spin (één getal, 4 omschrijvingen)",
     "aanzicht_rechts": "aanzicht van rechts",
     "wiskunde.vraagstukken.schatten.grootte": "grootteorde",

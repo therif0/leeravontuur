@@ -32,6 +32,8 @@ def _alleen_kaal(onderwerp, rng):
         return {"strategie": rng.choice(["compenseren", "splitsen"])}
     if onderwerp is PR.OMZETTEN:
         return {"paraat": True}
+    if onderwerp is H.DUBBELHELFT:  # geen zinnen ("118 is de helft van …"): zo blijven de records vergelijkbaar
+        return {"soort": rng.choice(["dubbel", "helft"])}
     return None
 
 

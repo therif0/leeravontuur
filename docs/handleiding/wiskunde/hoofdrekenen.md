@@ -55,6 +55,8 @@ rond is, anders **splitsen** in honderdtallen, tientallen en eenheden.
 ## Verdubbelen en halveren
 
 Het dubbel en de helft uit het hoofd, door te splitsen: het dubbel van 37 = het dubbel van 30 + het dubbel van 7.
+Ook het drievoud, viervoud, vijfvoud en tienvoud, en de omgekeerde vraag: "118 is de helft van …" (zoek het grote getal) en "120 is het drievoud
+van …" (zoek het kleine getal, vanaf het 4de). Tip: lees je antwoord terug in de zin.
 
 ![Verdubbelen en halveren](../beelden/hoofdrekenen-dubbel.svg)
 
@@ -65,6 +67,7 @@ Het dubbel en de helft uit het hoofd, door te splitsen: het dubbel van 37 = het 
 |---|---|---|---|---|---|
 | **getallen tot** | 50 | 200 | 1000 | idem | 10 000 |
 | **hoogstens cijfers na de komma** | 0 | idem | idem | 1 | 2 |
+| **soorten vragen** | het dubbel, de helft, drievoud tot tienvoud, … is de helft van … | + … is het drievoud van … | idem | idem | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -72,6 +75,7 @@ Het dubbel en de helft uit het hoofd, door te splitsen: het dubbel van 37 = het 
 <!-- auto:denkfouten wiskunde.hoofdrekenen.dubbelhelft -->
 - het dubbel en de helft verwisseld
 - een tiental vergeten
+- bij "… is de helft (of het drievoud) van …" het kleine en het grote getal verwisseld
 <!-- /auto -->
 
 ## Maal- en deeltafels
@@ -226,6 +230,9 @@ TAFELS
 VERDUBBELEN EN HALVEREN
   dubbel van 37 = dubbel van 30 + dubbel van 7 = 60 + 14 = 74
   helft van 74 = helft van 60 + helft van 14 = 30 + 7 = 37
+  drievoud = 3 keer · viervoud = 4 keer · vijfvoud = 5 keer · tienvoud = 10 keer
+  Pas op! 750 is de helft van …: 750 is al de helft, dus 2 × 750 = 1500
+  120 is het drievoud van …: 120 is al 3 keer zoveel, dus 120 : 3 = 40
 
 NEGATIEVE GETALLEN
   −3 + 5 = 2   (op de getallenlijn 5 naar rechts)

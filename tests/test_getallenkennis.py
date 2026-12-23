@@ -25,10 +25,10 @@ class TestKern(unittest.TestCase):
 
     def test_alleen_relatie_en_spin_in_elk_leerjaar(self):
         for jaar in JAREN:
-            self.assertEqual(GK.parameters(jaar)["soorten"], ["relatie", "spin"], jaar)
+            self.assertEqual(GK.parameters(jaar)["soorten"], ["relatie", "spin", "stap"], jaar)
             self.assertEqual(GK.parameters(jaar)["relaties"], G.PLAATSWAARDE.parameters(jaar)["relaties"], jaar)
             soorten = {GK.maak(jaar, rng=random.Random(z)).data["soort"] for z in range(40)}
-            self.assertEqual(soorten, {"relatie", "spin"}, jaar)
+            self.assertEqual(soorten, {"relatie", "spin", "stap"}, jaar)
 
     def test_plaatswaarde_blijft_zoals_het_was(self):
         self.assertIn("cijfer", G.PLAATSWAARDE.parameters("5")["soorten"])
@@ -85,7 +85,7 @@ class TestKern(unittest.TestCase):
                 v = onderwerp.maak("5")
                 kop = onderwerp.kop_op_spiekbrief(v)
                 van, tot = bladeren.stuk_van(brief, [t for t, _ in brief].index(kop))
-                if v.data["soort"] in ("relatie", "spin"):
+                if v.data["soort"] in ("relatie", "spin", "stap"):
                     self.assertLess(tot - van, 12)
                     gezien.add(kop)
                 else:

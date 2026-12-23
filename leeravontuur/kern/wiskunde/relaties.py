@@ -46,10 +46,12 @@ def g(x):
 
 
 def maak(rng, p, soort):
-    """(tekst, antwoord, invoer, model, data) voor een vraag van de soort "relatie" of "spin"."""
+    """(tekst, antwoord, invoer, model, data) voor een vraag van de soort "relatie", "spin" of "stap"."""
     s = rng.choice(structuren(p))
     if soort == "spin":
         return _spin(rng, s)
+    if soort == "stap":
+        return _stap(rng, p)
     for _ in range(200):
         uit = _relatie(rng, s, rng.choice(VORMEN))
         if uit:
@@ -119,6 +121,28 @@ def _relatie(rng, s, vorm):
         d.update(x=str(t), k=k, fout=[str(t - u), str(t + k * u)])
         return f"{g(t)} is … meer dan {k} keer {g(u)}.", t - k * u, None, None, d
     return None
+
+
+def _stap(rng, p):
+    """Een gewoon getal en een stap van 1 plaats (Rekentaal, 1.21): "3 T vóór 899 is …" of "869 is 3 T minder dan …". De
+    vormen zijn plaats_uit en plaats_terug, dus ook hun uitleg, tip en denkfouten."""
+    top = max(t for _, _, t in structuren(p))
+    while True:
+        x = D(rng.randint(int(top) // 10, int(top)))
+        k = rng.choice([k for k, _ in PLAATS_AFK if 1 <= k and D(10) ** k < x])
+        n, afk = rng.randint(1, 9), dict(PLAATS_AFK)[k]
+        verschil, meer = n * D(10) ** k, rng.random() < 0.5
+        t = x + verschil if meer else x - verschil
+        if 0 < t <= top:
+            break
+    woord = "meer" if meer else "minder"
+    d = {"u": str(D(10) ** k), "top": str(top), "x": str(x), "t": str(t), "n": n, "k": k, "afk": afk, "woord": woord}
+    if rng.random() < 0.7:
+        d.update(vorm="plaats_uit", fout=[str(x - (t - x)), str(x + (t - x) / 10), str(x + (t - x) * 10)])
+        hoe = rng.choice([f"{woord} dan", "na" if meer else "vóór"])
+        return f"{n} {afk} {hoe} {g(x)} is …", t, None, None, d
+    d.update(vorm="plaats_terug", fout=[str(t - (x - t)), str(t + (x - t) / 10), str(t + (x - t) * 10)])
+    return f"{g(t)} is {n} {afk} {woord} dan …", x, None, None, d
 
 
 SPIN_VORMEN = ("min_top", "meer_dan", "keer", "plaats_minder", "en_en", "minder_dan_keer", "helft")
@@ -293,6 +317,7 @@ SPIEK = [
     ("  Pas op! Staat \"is\" vooraan? Dan is het net omgekeerd:", ""),
     ("  75 000 is 25 000 minder dan …     75 000 + 25 000 = 100 000 (groter!)", ""),
     ("  60 000 is 35 D meer dan …         60 000 − 35 000 = 25 000 (kleiner!)", ""),
+    ("  Vóór = minder, na = meer:  3 T vóór 899 is 899 − 30 = 869", ""),
     ("  Twijfel je? Zet beide getallen op de getallenlijn.", ""),
     ("  Controle: zet je antwoord terug in de zin.", ""),
     ("  75 000 is 25 000 minder dan 100 000? Klopt!", ""),
@@ -332,7 +357,7 @@ def kop(v):
     soort, vorm = v.data.get("soort"), v.data.get("vorm")
     if soort == "spin":
         return KOPJES["spin"]
-    if soort != "relatie":
+    if soort not in ("relatie", "stap"):
         return None
     return KOPJES["meer_minder" if vorm in ("plaats_uit", "plaats_terug") else "verschil" if vorm == "hoeveel_plaats" else
                   "keer"]

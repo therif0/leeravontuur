@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/snelrekenen.py",
  "kind": "python",
  "layer": "kern",
- "lines": 76,
- "source_sha256": "f64800f1123e5ade29c798e23e4268565abfe61b7a9d9c3f159aea86faae70ce",
+ "lines": 78,
+ "source_sha256": "b367782c08e5c9061bf9319fb751e1faf43b7234a58fe63b35611ebc54280251",
  "purpose": "Speed practice: 60 seconds as many as possible, or 20 sums as fast as possible, with records and history.",
  "details": "Questions come from the hoofdrekenen topics (tables, plus and minus, doubles and halves). A round's score is the number correct for 60 s, or negative time with 5 s penalty per mistake for 20 sums (only complete rounds count). Bonus points: a new record (+25) and the first round of the day with at least 10 correct (+10). Rounds are stored as sessions in the storage with skill id 'snelrekenen.<kind>'.",
  "module_docstring": "Snelrekenen: 60 seconden zoveel mogelijk, of 20 sommen om het snelst. Met records en een verloop. Ook \"paraat\": de breuken, procenten en kommagetallen die je vanbuiten kent (1/4 = 25 % = 0,25).",
@@ -42,7 +42,8 @@
   "leeravontuur/terminal/schermen/snelrekenen.py",
   "tests/test_hoofdrekenen.py",
   "tests/test_inzicht.py",
-  "tests/test_procenten.py"
+  "tests/test_procenten.py",
+  "tests/test_rekentaal.py"
  ],
  "module_calls": [],
  "constants": [
@@ -116,9 +117,9 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/rapporten.py::maak_rapport", "lines": [93]},
-    {"caller": "leeravontuur/kern/snelrekenen.py::beloon", "lines": [70]},
-    {"caller": "leeravontuur/kern/snelrekenen.py::record", "lines": [55]},
-    {"caller": "leeravontuur/kern/snelrekenen.py::verloop", "lines": [60]},
+    {"caller": "leeravontuur/kern/snelrekenen.py::beloon", "lines": [72]},
+    {"caller": "leeravontuur/kern/snelrekenen.py::record", "lines": [57]},
+    {"caller": "leeravontuur/kern/snelrekenen.py::verloop", "lines": [62]},
     {"caller": "leeravontuur/terminal/curriculum/wiskunde.py::<module>", "lines": [81]},
     {"caller": "leeravontuur/terminal/curriculum/wiskunde.py::oefenaar", "lines": [30]},
     {"caller": "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.ronde", "lines": [29]},
@@ -129,7 +130,7 @@
    "name": "_alleen_kaal",
    "qualname": "_alleen_kaal",
    "kind": "function",
-   "lines": [27, 35],
+   "lines": [27, 37],
    "params": [
     {"name": "onderwerp", "kind": "positional", "default": null, "annotation": null},
     {"name": "rng", "kind": "positional", "default": null, "annotation": null}
@@ -143,14 +144,14 @@
    "external_calls": [".choice"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/snelrekenen.py::vraag", "lines": [40]}
+    {"caller": "leeravontuur/kern/snelrekenen.py::vraag", "lines": [42]}
    ]
   },
   {
    "name": "vraag",
    "qualname": "vraag",
    "kind": "function",
-   "lines": [38, 40],
+   "lines": [40, 42],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null},
     {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
@@ -162,12 +163,12 @@
    "docstring": "",
    "explanation": "Picks a random topic of this kind and makes a question for the year; returns (topic, question).",
    "calls": [
-    {"target": "leeravontuur/kern/snelrekenen.py::_alleen_kaal", "lines": [40]}
+    {"target": "leeravontuur/kern/snelrekenen.py::_alleen_kaal", "lines": [42]}
    ],
    "unresolved_calls": [
     {
      "expr": "onderwerp.maak",
-     "lines": [40],
+     "lines": [42],
      "candidates": [
       "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
       "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -180,14 +181,15 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel", "lines": [54, 97]},
-    {"caller": "tests/test_inzicht.py::TestSnelrekenen.test_alleen_kale_sommen", "lines": [155]}
+    {"caller": "tests/test_inzicht.py::TestSnelrekenen.test_alleen_kale_sommen", "lines": [155]},
+    {"caller": "tests/test_rekentaal.py::TestSnelrekenen.test_een_snelle_ronde_blijft_kaal", "lines": [85]}
    ]
   },
   {
    "name": "score",
    "qualname": "score",
    "kind": "function",
-   "lines": [43, 50],
+   "lines": [45, 52],
    "params": [
     {"name": "modus", "kind": "positional", "default": null, "annotation": null},
     {"name": "ronde", "kind": "positional", "default": null, "annotation": null}
@@ -201,15 +203,15 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/snelrekenen.py::beloon", "lines": [66, 67]},
-    {"caller": "leeravontuur/kern/snelrekenen.py::record", "lines": [55, 56]}
+    {"caller": "leeravontuur/kern/snelrekenen.py::beloon", "lines": [68, 69]},
+    {"caller": "leeravontuur/kern/snelrekenen.py::record", "lines": [57, 58]}
    ]
   },
   {
    "name": "record",
    "qualname": "record",
    "kind": "function",
-   "lines": [53, 56],
+   "lines": [55, 58],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -221,13 +223,13 @@
    "docstring": "De beste ronde tot nu toe (of None).",
    "explanation": "The best earlier round of this mode and kind (by score), or None.",
    "calls": [
-    {"target": "leeravontuur/kern/snelrekenen.py::score", "lines": [55, 56]},
-    {"target": "leeravontuur/kern/snelrekenen.py::vaardigheid", "lines": [55]}
+    {"target": "leeravontuur/kern/snelrekenen.py::score", "lines": [57, 58]},
+    {"target": "leeravontuur/kern/snelrekenen.py::vaardigheid", "lines": [57]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.sessie_overzicht",
-     "lines": [55],
+     "lines": [57],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.sessie_overzicht"],
      "candidates_count": 1
     }
@@ -236,7 +238,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.ronde", "lines": [22]},
-    {"caller": "tests/test_hoofdrekenen.py::TestSchermen.test_snelrekenen_20_sommen", "lines": [145]},
+    {"caller": "tests/test_hoofdrekenen.py::TestSchermen.test_snelrekenen_20_sommen", "lines": [147]},
     {"caller": "tests/test_procenten.py::TestSchermen.test_paraat_snelrekenen", "lines": [135]}
    ]
   },
@@ -244,7 +246,7 @@
    "name": "verloop",
    "qualname": "verloop",
    "kind": "function",
-   "lines": [59, 60],
+   "lines": [61, 62],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -257,12 +259,12 @@
    "docstring": "",
    "explanation": "The last few rounds (default 8) of this mode and kind, oldest first, for the progress view.",
    "calls": [
-    {"target": "leeravontuur/kern/snelrekenen.py::vaardigheid", "lines": [60]}
+    {"target": "leeravontuur/kern/snelrekenen.py::vaardigheid", "lines": [62]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.sessie_overzicht",
-     "lines": [60],
+     "lines": [62],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.sessie_overzicht"],
      "candidates_count": 1
     }
@@ -277,7 +279,7 @@
    "name": "beloon",
    "qualname": "beloon",
    "kind": "function",
-   "lines": [63, 76],
+   "lines": [65, 78],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -291,20 +293,20 @@
    "docstring": "Bonuspunten na een ronde. Geeft [(punten, reden)].",
    "explanation": "Awards and stores the bonus points after a round (new record, first good round of the day) and returns them as (points, reason) tuples.",
    "calls": [
-    {"target": "leeravontuur/kern/klok.py::dag", "lines": [69]},
-    {"target": "leeravontuur/kern/snelrekenen.py::score", "lines": [66, 67]},
-    {"target": "leeravontuur/kern/snelrekenen.py::vaardigheid", "lines": [70]}
+    {"target": "leeravontuur/kern/klok.py::dag", "lines": [71]},
+    {"target": "leeravontuur/kern/snelrekenen.py::score", "lines": [68, 69]},
+    {"target": "leeravontuur/kern/snelrekenen.py::vaardigheid", "lines": [72]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.punten_bij",
-     "lines": [75],
+     "lines": [77],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_bij"],
      "candidates_count": 1
     },
     {
      "expr": "opslag.sessie_overzicht",
-     "lines": [70],
+     "lines": [72],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.sessie_overzicht"],
      "candidates_count": 1
     }
