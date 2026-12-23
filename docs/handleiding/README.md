@@ -5,7 +5,7 @@ drie vakken: **Wiskunde**, **Taal** en **Frans**. Deze handleiding is voor wie h
 leerkracht of de coach. Ze zegt wat elk onderdeel leert, welke keuzes er zijn, hoe je iets doet en welke denkfouten
 het programma herkent. Het kind zelf heeft ze niet nodig: elk scherm zegt onderaan welke toetsen werken.
 
-De schermafdrukken zijn echte beelden van het programma (80 × 24 tekens), met het voorbeeldkind Mila uit het
+De schermafdrukken zijn echte beelden van het programma (120 × 30 tekens), met het voorbeeldkind Mila uit het
 5de leerjaar. Bij jou kunnen de vragen anders zijn: elke vraag wordt nieuw gemaakt.
 
 Elke pagina is nagekeken tegen het programma (0.99.7; wat er sinds 1.0 bijkwam, tegen 1.2.0). Wat er daarna veranderde,
@@ -143,13 +143,14 @@ deed, krijgt ze daarna nog één keer. En ze staan altijd bij [Voor jou](#voor-j
 | **3. Herhalen (n)** | De vragen die je moeilijk vond, met nieuwe getallen, en gemengd oefenen. Het getal = hoeveel er vandaag klaarstaan. Zie [Herhalen](herhalen.md). |
 | **4. Wiskunde**, **5. Taal**, **6. Frans** | Een vak: daarna kies je een domein en een onderwerp (zie hieronder). |
 | **7. Leerstof** | De uitleg (spiekbrief) van elk domein, om terug te lezen. Zie [Spiekbrieven](spiekbrieven.md). |
-| **8. Mijn avatar** | Je avatar, je kast en de schermkleuren. Zie [Mijn avatar en de winkel](avatar-en-winkel.md). |
+| **8. Mijn avatar** | Je avatar, je kast, je badges en de schermkleuren. Zie [Mijn avatar en de winkel](avatar-en-winkel.md). |
 | **9. Winkel** | Iets kopen met je punten. |
 | **0. Stoppen** | Terug naar het beginscherm (een ander kind kan dan kiezen). Alles is al bewaard. Heeft de ouder Stoppen op slot gezet, dan vraagt het programma eerst de pin van ouder/leraar. |
 
 Onderaan staat hoe je iets laat weten: met **F12**, overal (zie [Zeg het ons](zeg-het-ons.md)).
 
-Rechts staat je **avatar** met je **punten**. Bovenaan rechts staat **Vandaag: x/y juist** zodra je vandaag
+Rechts staat je **avatar** met je **punten**, en daaronder je laatste **badges** en de volgende (`B`, of een klik, toont ze
+allemaal; zie [Badges](avatar-en-winkel.md#badges)). Bovenaan rechts staat **Vandaag: x/y juist** zodra je vandaag
 geoefend hebt. Wat vroeger bij Opties stond (kleuren, muis, typrichting …), zet de ouder nu per kind in het
 ouder/leraar (Kinderen › Weergave, zie [Weergave](opties.md)); de schermkleuren kiest het kind zelf bij Mijn avatar.
 

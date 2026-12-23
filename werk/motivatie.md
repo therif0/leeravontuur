@@ -1,7 +1,6 @@
 # Motivatie: regelmaat, badges en de winkel
 
-**Status:** R1 is gebouwd (1.4.0, 22/12/2026), met het voorbeeldscherm goedgekeurd. R2 en R3
-wachten op een eigen "actie".
+**Status:** R1 (1.4.0) en R2 (1.6.0) zijn gebouwd. R3, de winkel, komt in 1.9 (`werk/zelfstandig.md`).
 **Hoort bij:** [hervatten.md](afgewerkt/hervatten.md) (de pot en de bonus "in één keer") en [avatar-ouders.md](avatar-ouders.md) (de winkel pas
 open na het doel van vandaag).
 
@@ -54,7 +53,7 @@ een straf, net als opnieuw beginnen het moeilijkst is. Na een week of langer: *"
 
 **Voor ouder/leraar:** in het rapport de weken met het aantal gehaalde dagen en de minuten per dag.
 
-## Deel 2 · Badges (voorstel: na 1.4.0)
+## Deel 2 · Badges (gebouwd, 1.6.0: `leeravontuur/inhoud/badges.json`)
 Een badge verdien je, je kan ze niet kopen, en je verliest ze nooit. Eén scherm bij JIJ, met wat al gehaald is en hoe ver de
 volgende is.
 
@@ -112,6 +111,6 @@ De week komt op de lege regel onder "Hallo": het menu schuift niet op en er komt
 ## Fasen (pas na "actie")
 - **R1 · 1.4.0 Regelmaat** (gebouwd): de kern (minuten, dag, week, bonus), de keuze in Ouder/leraar, de week in het hoofdmenu en in het
   rapport, de winkel na het dagdoel.
-- **R2 · Badges:** de kern, het scherm, de melding na een oefening, de speciale items.
+- **R2 · Badges** (gebouwd): de kern, het scherm, de melding na een oefening, de speciale items.
 - **R3 · De winkel:** achtergronden en maatjes, getekend in 16×16 zoals de rest; de prijzen nagerekend met de meting hierboven.
 - **Let op:** de regel met de week verandert het hoofdmenu; het voorbeeldscherm gaat eerst langs de ontwikkelaar.

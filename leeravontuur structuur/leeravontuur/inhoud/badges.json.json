@@ -1,0 +1,23 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/badges.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 25,
+ "source_sha256": "9c45c299a681e0bb8d4ff2f760fd97dcc1f86c8530ea49c8af9796053bb30a61",
+ "purpose": "The twelve badges, in four kinds.",
+ "details": "Loaded by kern/badges.py. Never rename an id: it is part of the stored key.",
+ "keys": ["uitleg", "soorten"],
+ "shape": {
+  "uitleg": "string",
+  "soorten": {"$list": 4, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/badges.py"],
+ "field_notes": [
+  {"key": "uitleg", "explanation": "Short note on the fields."},
+  {
+   "key": "soorten",
+   "explanation": "Per kind a heading and its badges: id, naam, wat (what to do), doel (how many times), item (optional: [layer, part id] in avatar/onderdelen.json, not for sale)."
+  }
+ ]
+}

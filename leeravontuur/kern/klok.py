@@ -20,6 +20,11 @@ def iso(tijdstip=None):
     return (tijdstip or nu()).isoformat(timespec="seconds")
 
 
+def datum(d):
+    """Een datum (date, datetime of ISO-tekst) zoals iemand ze leest: 22/12/2026."""
+    return (datetime.fromisoformat(d) if isinstance(d, str) else d).strftime("%d/%m/%Y")
+
+
 def dag(tijdstip=None):
     """De lokale datum als 'JJJJ-MM-DD'."""
     return (tijdstip or nu()).date().isoformat()

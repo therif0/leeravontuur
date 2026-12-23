@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/lopend.py",
  "kind": "python",
  "layer": "kern",
- "lines": 286,
- "source_sha256": "b10a454277e9dde27e32fded59d65ec540020086663a55ef657790f68977ad79",
+ "lines": 289,
+ "source_sha256": "f7bb305695923ef4f713c9a7ad4c11c9ce211d08adb7f2bb9b3059c3990b5557",
  "purpose": "Running series (1.3.0): a series that is not finished can go on later, also after a crash; its points wait in a pot.",
  "details": "At most MAX_OPEN per child. Stored in the table algemeen in two parts: the questions ('reeks:…') and the small state ('stand:…': answers, pot, typed keys of the current question). The state stays readable even when a question is not. A finished series pays out the pot with the bonuses; only a series the child drops itself loses it.",
  "module_docstring": "Lopende reeksen (1.3.0): een reeks die nog niet af is, kan later verder, ook als het programma onverwacht stopte.",
@@ -13,10 +13,15 @@
   {"module": "time", "names": [], "alias": null, "line": 17, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern",
-   "names": ["klok", "reeks"],
+   "names": ["badges", "klok", "reeks"],
    "alias": null,
    "line": 19,
-   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py", "leeravontuur/kern/reeks.py"],
+   "resolves_to": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/badges.py",
+    "leeravontuur/kern/klok.py",
+    "leeravontuur/kern/reeks.py"
+   ],
    "internal": true
   },
   {
@@ -71,6 +76,7 @@
  "imported_by": [
   "leeravontuur/terminal/oefenaar.py",
   "leeravontuur/terminal/schermen/reeksen.py",
+  "tests/test_badges.py",
   "tests/test_kaartjesmaker.py",
   "tests/test_lopend.py",
   "tests/test_schermen.py"
@@ -319,8 +325,8 @@
      "dynamic": [],
      "called_by": [
       {"caller": "leeravontuur/kern/lopend.py::Lopend.antwoord", "lines": [245]},
-      {"caller": "leeravontuur/kern/lopend.py::Lopend.liep_vast", "lines": [286]},
-      {"caller": "leeravontuur/kern/lopend.py::Lopend.onderbreek", "lines": [273]},
+      {"caller": "leeravontuur/kern/lopend.py::Lopend.liep_vast", "lines": [289]},
+      {"caller": "leeravontuur/kern/lopend.py::Lopend.onderbreek", "lines": [276]},
       {"caller": "leeravontuur/kern/lopend.py::Lopend.opnieuw", "lines": [237]},
       {"caller": "leeravontuur/kern/lopend.py::Lopend.toets", "lines": [232]}
      ]
@@ -357,7 +363,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/lopend.py::Lopend.onderbreek", "lines": [270]},
+      {"caller": "leeravontuur/kern/lopend.py::Lopend.onderbreek", "lines": [273]},
       {"caller": "leeravontuur/kern/lopend.py::Stand.betaal_uit", "lines": [127]},
       {"caller": "leeravontuur/kern/lopend.py::Stand.laat_vallen", "lines": [134]}
      ]
@@ -394,8 +400,8 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/lopend.py::Lopend.antwoord", "lines": [254]},
-      {"caller": "leeravontuur/kern/lopend.py::Lopend.liep_vast", "lines": [282]}
+      {"caller": "leeravontuur/kern/lopend.py::Lopend.antwoord", "lines": [257]},
+      {"caller": "leeravontuur/kern/lopend.py::Lopend.liep_vast", "lines": [285]}
      ]
     },
     {
@@ -436,7 +442,7 @@
   {
    "name": "Lopend",
    "qualname": "Lopend",
-   "lines": [150, 286],
+   "lines": [150, 289],
    "bases": ["Stand"],
    "decorators": [],
    "docstring": "Een lopende reeks met haar vragen: zo speelt de Oefenaar ze. kader = wat het scherm nodig heeft om verder te gaan (broodkruimel, titel, leerjaar, niveau, de regel per vraag …); de kern kijkt er niet in.",
@@ -448,8 +454,8 @@
     {"name": "_bewaard", "line": 159, "scope": "instance", "value_preview": null},
     {"name": "plaatswaarden", "line": 222, "scope": "instance", "value_preview": null},
     {"name": "tijd", "line": 228, "scope": "instance", "value_preview": null},
-    {"name": "in_een_keer", "line": 272, "scope": "instance", "value_preview": null},
-    {"name": "fouten", "line": 280, "scope": "instance", "value_preview": null}
+    {"name": "in_een_keer", "line": 275, "scope": "instance", "value_preview": null},
+    {"name": "fouten", "line": 283, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -533,6 +539,8 @@
      "dynamic": [],
      "called_by": [
       {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.speel", "lines": [413]},
+      {"caller": "tests/test_badges.py::BadgeBasis.reeks", "lines": [38]},
+      {"caller": "tests/test_badges.py::TestTellen.test_een_te_korte_reeks_telt_niet", "lines": [116]},
       {"caller": "tests/test_lopend.py::MetKind.nieuw", "lines": [92]},
       {"caller": "tests/test_lopend.py::TestDePot.test_kind_wissen", "lines": [188]},
       {"caller": "tests/test_lopend.py::TestVijfPlaatsen.vul", "lines": [369]}
@@ -737,14 +745,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/lopend.py::Lopend.liep_vast", "lines": [284]}
+      {"caller": "leeravontuur/kern/lopend.py::Lopend.liep_vast", "lines": [287]}
      ]
     },
     {
      "name": "antwoord",
      "qualname": "Lopend.antwoord",
      "kind": "method",
-     "lines": [239, 255],
+     "lines": [239, 258],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "r", "kind": "positional", "default": null, "annotation": null},
@@ -755,12 +763,20 @@
      "docstring": "De vraag van nu is nagekeken. r = het resultaat zonder onderwerp en vraag (die staan al bij de vragen). Was het de laatste, dan komen de bonussen erbij en wordt de pot uitbetaald. Geeft de bonus \"in één keer\".",
      "explanation": "Stores the result; after the last one adds the bonuses and pays out. Returns the 'in one go' bonus.",
      "calls": [
+      {"target": "leeravontuur/kern/badges.py::reeks_af", "lines": [256]},
       {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [242]},
       {"target": "leeravontuur/kern/lopend.py::Lopend.boek", "lines": [250, 253]},
-      {"target": "leeravontuur/kern/lopend.py::Stand.betaal_uit", "lines": [254]},
+      {"target": "leeravontuur/kern/lopend.py::Stand.betaal_uit", "lines": [257]},
       {"target": "leeravontuur/kern/lopend.py::Stand.bewaar", "lines": [245]}
      ],
-     "unresolved_calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.opslag.samen",
+       "lines": [254],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.samen"],
+       "candidates_count": 1
+      }
+     ],
      "external_calls": ["all"],
      "dynamic": [],
      "called_by": []
@@ -769,7 +785,7 @@
      "name": "resultaten",
      "qualname": "Lopend.resultaten",
      "kind": "method",
-     "lines": [257, 258],
+     "lines": [260, 261],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -778,7 +794,7 @@
      "docstring": "",
      "explanation": "The results so far, as the result screen needs them.",
      "calls": [
-      {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [258]}
+      {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [261]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict", "zip"],
@@ -789,7 +805,7 @@
      "name": "bonus_op_spel",
      "qualname": "Lopend.bonus_op_spel",
      "kind": "property",
-     "lines": [261, 263],
+     "lines": [264, 266],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -807,7 +823,7 @@
      "name": "onderbreek",
      "qualname": "Lopend.onderbreek",
      "kind": "method",
-     "lines": [265, 273],
+     "lines": [268, 276],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -816,8 +832,8 @@
      "docstring": "Het kind stopt zelf (Esc of de broodkruimel). Nog niets beantwoord: dan is er geen reeks om op te wachten.",
      "explanation": "The child stops itself: bonus gone, or the whole record when nothing was answered.",
      "calls": [
-      {"target": "leeravontuur/kern/lopend.py::Stand.bewaar", "lines": [273]},
-      {"target": "leeravontuur/kern/lopend.py::Stand.wis", "lines": [270]}
+      {"target": "leeravontuur/kern/lopend.py::Stand.bewaar", "lines": [276]},
+      {"target": "leeravontuur/kern/lopend.py::Stand.wis", "lines": [273]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -828,7 +844,7 @@
      "name": "liep_vast",
      "qualname": "Lopend.liep_vast",
      "kind": "method",
-     "lines": [275, 286],
+     "lines": [278, 289],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -837,9 +853,9 @@
      "docstring": "Het programma liep vast in deze vraag. De tweede keer begint ze opnieuw; blijft het misgaan, dan stopt de reeks en krijgt het kind zijn pot (zo blijft nooit een plaats bezet).",
      "explanation": "The program crashed in this question: second time it starts again, after MAX_FOUTEN times the pot is paid out.",
      "calls": [
-      {"target": "leeravontuur/kern/lopend.py::Lopend.opnieuw", "lines": [284]},
-      {"target": "leeravontuur/kern/lopend.py::Stand.betaal_uit", "lines": [282]},
-      {"target": "leeravontuur/kern/lopend.py::Stand.bewaar", "lines": [286]}
+      {"target": "leeravontuur/kern/lopend.py::Lopend.opnieuw", "lines": [287]},
+      {"target": "leeravontuur/kern/lopend.py::Stand.betaal_uit", "lines": [285]},
+      {"target": "leeravontuur/kern/lopend.py::Stand.bewaar", "lines": [289]}
      ],
      "unresolved_calls": [],
      "external_calls": [],

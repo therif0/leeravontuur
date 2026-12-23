@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.6.0 — Badges
+- **Twaalf badges om te verdienen**, voor regelmaat, volhouden, bijleren en proberen. Een badge koop je niet, en je verliest ze nooit. Er is geen badge voor
+  snel zijn of voor alles juist, en geen vergelijking met andere kinderen.
+- **De trofeeënbalk in het hoofdmenu:** onder de avatar staan de laatste drie badges en hoe ver de volgende is. Een klik erop, of `B`, toont ze allemaal.
+- **Vier items die je niet kan kopen:** een lauwerkrans, een trofee, een medaille en een gouden gloed. Ze horen bij een badge en liggen meteen in de kast.
+- **Wat je vroeger deed, telt mee:** wie al lang oefent, krijgt zijn badges bij de eerste start.
+
 ## 1.5.0 — Meer te lezen
 - **Tien nieuwe teksten voor het 5de** bij Begrijpend lezen › Teksten lezen: *Je belt 112. Wat nu?*, *Hoe bouw je een piramide?*, *Een dag in het
   oude Rome*, *Pest in de stad*, *De eerste boekdrukkers*, *Kinderen in de mijn*, *Windmolens op zee*, *De eerste fiets had geen trappers*,

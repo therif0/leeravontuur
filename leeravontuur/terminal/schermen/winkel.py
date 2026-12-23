@@ -48,7 +48,8 @@ class AvatarSchermen:
         kr = [HOOFD, "Mijn avatar"]
         gezichten = list(A.onderdelen()["uitdrukkingen"])
         i = gezichten.index("blij")
-        knoppen = [("W", "winkel", ord("w")), ("K", "kast", ord("k")), ("L", "schermkleuren", ord("l")),
+        knoppen = [("W", "winkel", ord("w")), ("K", "kast", ord("k")), ("B", "badges", ord("b")),
+                   ("L", "schermkleuren", ord("l")),
                    ("←→", "gezichtje", None), ("Esc", "terug", ESC)]
         while True:
             if s.te_klein():
@@ -73,8 +74,10 @@ class AvatarSchermen:
             s.zones.voeg(max(y, 14), x, 1, 36, ord("w"))
             s.put(max(y, 14) + 1, x, "[K] naar je kast: trek iets anders aan", "")
             s.zones.voeg(max(y, 14) + 1, x, 1, 38, ord("k"))
-            s.put(max(y, 14) + 2, x, "[L] schermkleuren: kies andere kleuren", "")
-            s.zones.voeg(max(y, 14) + 2, x, 1, 38, ord("l"))
+            s.put(max(y, 14) + 2, x, "[B] je badges: wat heb je al verdiend?", "")
+            s.zones.voeg(max(y, 14) + 2, x, 1, 38, ord("b"))
+            s.put(max(y, 14) + 3, x, "[L] schermkleuren: kies andere kleuren", "")
+            s.zones.voeg(max(y, 14) + 3, x, 1, 38, ord("l"))
             k = s.toets()
             if k in (ESC, ord("q")):
                 return
@@ -86,6 +89,8 @@ class AvatarSchermen:
                 self.winkel()
             elif k in (ord("k"), ord("K")):
                 self.kast()
+            elif k in (ord("b"), ord("B")):
+                self.app.mijn_badges(kr + ["Badges"])
             elif k in (ord("l"), ord("L")):
                 self.schermkleuren()
 

@@ -10,7 +10,7 @@ from dataclasses import replace
 from datetime import timedelta
 
 from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE
-from ..kern import feedback, foutlog, herhaling, klok, leerjaren, licentie, regelmaat, schermmaat, stopslot
+from ..kern import badges, feedback, foutlog, herhaling, klok, leerjaren, licentie, regelmaat, schermmaat, stopslot
 from ..kern import demo as DM
 from ..kern import gebruikslog as GL
 from ..kern import instaptoets as IT
@@ -327,8 +327,10 @@ class App:
                 from ..kern import winkel as W
                 for item in W.lever_pakjes(self.opslag, self.kind.id):
                     info.append(f"Je pakje is aangekomen: {item.naam}! Kijk in je kast.")
+                info += badges.melding(self.nieuwe_badges())
                 if self.opslag.probleem:
                     info.append(self.opslag.probleem)
+                self.badge_balk = badges.balk(self.badges())
                 te_herhalen = len(self.aan_de_beurt())
                 # in groepen, zoals in een spel (de ontwikkelaar, 0.23): kopjes OEFENEN, VAKKEN en JIJ
                 keuzes = [("▶ Verder", self.voorstel()[0], lambda: self.voorstel()[1]()),
@@ -341,7 +343,7 @@ class App:
                 keuzes.append(("Leerstof", "uitleg om terug te kijken",
                                lambda: navigatie.spiekbrieven(self, [HOOFD, "Leerstof"])))
                 koppen[len(keuzes)] = "JIJ"
-                keuzes += [("Mijn avatar", "kast en schermkleuren", self.mijn_avatar),
+                keuzes += [("Mijn avatar", "kast, badges en schermkleuren", self.mijn_avatar),
                            ("Winkel", self.winkel_uitleg(), self.winkel)]
                 koppen[len(keuzes)] = ""
                 keuzes.append(("Stoppen", "terug naar het beginscherm", None))
@@ -349,7 +351,11 @@ class App:
                                 [(label, uitleg) for label, uitleg, _ in keuzes], info=info,
                                 onder="F12 (of Fn + F12) = zeg het ons, overal: leuk, moeilijk of kapot?",
                                 extra=self.teken_hoofdmenu,
-                                uitleg_tot=self.avatar_links(), koppen=koppen, grijs=grijs, esc="stoppen")
+                                uitleg_tot=self.avatar_links(), koppen=koppen, grijs=grijs, esc="stoppen",
+                                letters={"b": "badges"})
+                if k == "b":
+                    self.mijn_badges([HOOFD, "Badges"])
+                    continue
                 if k is None or keuzes[k][2] is None:  # Esc of Stoppen: naar het titelscherm
                     if stopslot.heeft_slot(self.opslag, self.kind.id) and not self.slotscherm():
                         continue  # op slot: terug naar het hoofdmenu
@@ -442,9 +448,7 @@ class App:
                      {k: None for k in (*ENTER, ESC, ("ok",))})
 
     def avatar_links(self):
-        """De kolom waar de avatar in het hoofdmenu begint (de uitleg stopt ervoor), of None zonder avatar."""
-        if not self.inst.avatar:
-            return None
+        """De kolom waar de avatar en de badges in het hoofdmenu beginnen: de uitleg stopt ervoor."""
         from . import avatar as AV
         return self.s.maat()[1] - AV.BREEDTE - 3
 
@@ -456,17 +460,38 @@ class App:
             for tekst, rol in regelmaat.regel(w):
                 self.s.put(4, x, tekst, rol)
                 x += len(tekst)
-        self.teken_avatar_menu(5 if w else 4)
+        self.teken_badges_menu(self.teken_avatar_menu(5 if w else 4))
 
     def teken_avatar_menu(self, y):
-        """Rechts in het hoofdmenu: de avatar en de punten. Met de week erboven een rij lager (een hoed is tot boven)."""
+        """Rechts in het hoofdmenu: de avatar en de punten. Met de week erboven een rij lager (een hoed is tot boven).
+        Geeft de rij eronder."""
         if not self.inst.avatar:
-            return
+            return y
         from . import avatar as AV
-        h, w = self.s.maat()
-        x = w - AV.BREEDTE - 2
+        x = self.avatar_links() + 1
         AV.teken(self.s, y, x, self.avatar_config(), "blij")
         self.s.put(y + AV.HOOGTE + 1, x, f"★ {self.opslag.punten_saldo(self.kind.id)} punten", "accent")
+        return y + AV.HOOGTE + 3
+
+    def teken_badges_menu(self, y):
+        """De trofeeënbalk onder de avatar (kern/badges.py). Een klik erop doet hetzelfde als B."""
+        x = self.avatar_links() + 1
+        for i, (tekst, rol) in enumerate(self.badge_balk):
+            self.s.put(y + i, x, tekst, rol)
+        self.s.zones.voeg(y, x, len(self.badge_balk), self.s.maat()[1] - x, ord("b"))
+
+    # ---- badges (kern/badges.py, 1.6.0) --------------------------------------------------------
+
+    def badges(self):
+        return badges.standen(self.opslag, self.kind.id, self.inst, self.voor_jou())
+
+    def nieuwe_badges(self):
+        """Wat het kind net verdiende (bewaard, dus elke badge komt hier één keer uit)."""
+        return badges.verdien(self.opslag, self.kind.id, self.inst, self.voor_jou())
+
+    def mijn_badges(self, kr):
+        self.s.lezer(kr, badges.scherm(self.badges()), [("Enter", "terug", ("ok",))],
+                     {k: None for k in (*ENTER, ESC, ("ok",))})
 
     def mijn_avatar(self):
         from .schermen.winkel import AvatarSchermen
@@ -584,7 +609,12 @@ class App:
     def open_uitdaging(self, u):
         _, o, toets = u
         d = CU.domein_van(o)
-        navigatie.start(self, o, toets, [HOOFD, CU.vak_van(d).label, d.label, o.label])
+        vroeger = self.vandaag()[0]
+        try:
+            navigatie.start(self, o, toets, [HOOFD, CU.vak_van(d).label, d.label, o.label])
+        finally:
+            if self.vandaag()[0] - vroeger >= badges.MIN_UITDAGING:
+                badges.tel(self.opslag, self.kind.id, badges.UITDAGING)
 
     def herhalen_of_verder(self, verder, n):
         """De vorige oefening is af: eerst herhalen voorstellen, maar Verder staat gekozen (0.23)."""

@@ -35,10 +35,14 @@ class Domein:
         return self.juist / self.aantal if self.aantal else 0.0
 
     @property
+    def beheerst(self):
+        return self.deel >= BEHEERST
+
+    @property
     def staat(self):
         if self.aantal < MIN_ANTWOORDEN:
             return self.instap or ONBEKEND
-        if self.deel >= BEHEERST:
+        if self.beheerst:
             return STAAT_BEHEERST
         return STAAT_BIJNA if self.deel >= BIJNA else OEFENEN
 

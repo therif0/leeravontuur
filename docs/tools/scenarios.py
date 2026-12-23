@@ -1485,3 +1485,10 @@ def _(d):
     frans(d, 8, 1, vorm="Enter")  # Van buiten leren heeft alleen een reeks
     d.wacht("Écris le mot|Typ het woord")
     d.foto("frans-van-buiten", "Je me présente: de tekst met gaten, één gat is aan de beurt")
+
+
+@scenario("avatar-badges")
+def _(d):
+    d.toets("b")
+    d.wacht("Een badge verlies je nooit")
+    d.foto("avatar-badges", "Mijn badges")

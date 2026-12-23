@@ -10,7 +10,7 @@ nieuwe dingen in de winkel.
 
 - `←` `→` (of een klik op de avatar): de gezichtjes bekijken (blij, trots, verrast, denken …).
 - Een **pakje onderweg** staat er met een balkje: hoeveel je nog moet oefenen tot het aankomt.
-- `W`: naar de **winkel**. `K`: naar je **kast**. `L`: de **schermkleuren**. `Esc`: terug.
+- `W`: naar de **winkel**. `K`: naar je **kast**. `B`: je **badges**. `L`: de **schermkleuren**. `Esc`: terug.
 
 ## De winkel
 
@@ -68,6 +68,18 @@ De punten zijn altijd betaald, ook als het pakje later komt.
 - `C`: **combinaties**: een bewaarde combinatie aantrekken, of er een weggooien.
 
 ![Combinaties](beelden/avatar-combinaties.svg)
+
+## Badges
+
+![Mijn badges](beelden/avatar-badges.svg)
+
+Een badge verdien je: je kan ze niet kopen, en je verliest ze nooit. Er zijn er twaalf, in vier soorten: **regelmaat** (je dagdoel en je
+weekdoel halen), **volhouden** (reeksen afmaken), **bijleren** (een vraag juist die eerst fout was, herhaalvragen, een onderdeel onder de
+knie) en **proberen** (elk vak, een uitdaging). Bij elke badge staat hoe ver je bent.
+
+- `B` in het hoofdmenu of bij Mijn avatar toont ze allemaal. In het hoofdmenu staan de laatste drie en de volgende onder de avatar.
+- Bij vier badges hoort een **item dat niet te koop is**: het ligt meteen in je kast.
+- Wat het kind vroeger al deed, telt mee. Zonder dagdoel telt een dag van 20 minuten oefenen.
 
 ## Schermkleuren
 

@@ -164,7 +164,6 @@ def uitleg(lic):
 
 def _datum(iso):
     try:
-        d = date.fromisoformat(iso)
+        return klok.datum(date.fromisoformat(iso))
     except (ValueError, TypeError):
         return iso
-    return f"{d.day:02d}/{d.month:02d}/{d.year}"

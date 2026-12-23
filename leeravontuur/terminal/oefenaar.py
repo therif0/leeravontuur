@@ -12,7 +12,7 @@ from decimal import Decimal
 from types import SimpleNamespace
 
 from ..kern import avatar as A
-from ..kern import herhaling, leerjaren, lopend, reeks, selectie
+from ..kern import badges, herhaling, leerjaren, lopend, reeks, selectie
 from ..kern import punten as P
 from ..kern.frans import taalniveau as FT
 from ..kern.klad import analyseer
@@ -606,7 +606,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                            f"{self.app.opslag.punten_saldo(self.app.kind.id)}.", "accent"))
         if self.in_een_keer:
             regels.append((f"In één keer afgemaakt: {self.in_een_keer} punten extra (al meegeteld).", "goed"))
-        regels += [(f"★ {tekst}", "goed") for tekst in self.regelmaat]
+        regels += [(f"★ {tekst}", "goed") for tekst in self.regelmaat + badges.melding(self.app.nieuwe_badges())]
         if self.app.inst.timer_zichtbaar and totaal:
             gem = round(sum(r['tijd'] for r in resultaten) / totaal / 1000)
             regels.append((f"Gemiddeld {seconden(gem)} per vraag.", "info"))

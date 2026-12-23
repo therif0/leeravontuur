@@ -466,12 +466,13 @@ class Scherm:
 
     @deelscherm
     def menu(self, kruimel, vraag, opties, info=(), onder="", start=0, extra=None, toetsen=None, uitleg_tot=None,
-             koppen=None, grijs=None, esc="terug"):
+             koppen=None, grijs=None, esc="terug", letters=None):
         """Keuzemenu. opties = [(label, uitleg)]. Geeft de index terug, of None bij Esc/terug.
         uitleg_tot = de kolom waar de uitleg moet stoppen (bv. vóór de avatar); te lang = ingekort met '…'.
         koppen = {index: "VAKKEN"}: een kopje vóór die keuze ("" = alleen een lege regel), zoals in een spel.
         grijs = {index: melding}: een keuze die je ziet maar niet kan kiezen (↑↓ slaan ze over; het cijfer of een
         klik toont de melding, bv. "Taal komt binnenkort."). esc = wat er bij [Esc] in de voetregel staat.
+        letters = {"b": "badges"}: een extra toets voor het hele menu, ook in de voetregel; geeft de letter terug.
 
         toetsen (de aanroeper bepaalt ze per keuze): [[("Enter", uitleg), ("v", uitleg), …], …], de eerste is
         altijd Enter. Dan is de terugwaarde (index, toets): "Enter" bij Enter, een cijfer of een klik op de keuze,
@@ -482,7 +483,9 @@ class Scherm:
         while sel in grijs and len(grijs) < len(opties):
             sel = (sel + 1) % len(opties)
         breed = max(len(o[0]) for o in opties)
-        knoppen = [("↑↓", "kiezen", None), ("Enter", "ok", ENTER_TOETS), ("Esc", esc, ESC)]
+        letters = {ord(x): (x, uitleg) for x, uitleg in (letters or {}).items()}
+        knoppen = [("↑↓", "kiezen", None), ("Enter", "ok", ENTER_TOETS),
+                   *((x.upper(), uitleg, k) for k, (x, uitleg) in letters.items()), ("Esc", esc, ESC)]
         melding = ""
 
         def gekozen(i, toets="Enter"):
@@ -554,6 +557,8 @@ class Scherm:
                 elif k[0] == "scroll":
                     sel = stap_naar(sel, k[1])
                 continue
+            if letters and k | 32 in letters:   # ook met Shift
+                return letters[k | 32][0]
             if k in (curses.KEY_UP, ord("k")):
                 sel = stap_naar(sel, -1)
             elif k in (curses.KEY_DOWN, ord("j"), 9):

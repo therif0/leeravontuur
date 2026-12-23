@@ -954,7 +954,7 @@ class TestWerkwijze(Basis):
         for regel in menu[6:14]:   # de avatar begint op rij 5, onder de week (1.4.0)
             self.assertEqual(regel[tot:tot + 2].strip(), "", regel)
         self.assertTrue(any("rekenen, meten en meetkunde" in r for r in menu))
-        self.assertTrue(any("kast en schermkleuren" in r for r in menu))
+        self.assertTrue(any("kast, badges en schermkleuren" in r for r in menu))
 
     def test_lege_regel_in_het_klad_gaat_terug_naar_het_antwoord(self):
         o = self.opslag(("Test", "5"))

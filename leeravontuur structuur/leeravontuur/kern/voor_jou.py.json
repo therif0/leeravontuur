@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/voor_jou.py",
  "kind": "python",
  "layer": "kern",
- "lines": 110,
- "source_sha256": "110b146eb5c8532569db145a45de20b5dcd8b8e051a7f59ae1ae70e4e1bb2584",
+ "lines": 114,
+ "source_sha256": "04cfdcaf39a081d572c133ff8cc28b8cdfedc06a493882640737b130215365f5",
  "purpose": "Voor jou: what the child says it finds difficult next to what the program measures per domain; suggestions for the child and a comparison for ouder/leraar.",
  "details": "Counts answers of the last 60 days per domain (a Gemengd theme); fewer than 8 answers = not known yet. Suggestions rank measured 'oefenen' first, then said-difficult and not mastered, then 'bijna'; the child never sees 'zwak'. The caller passes the themes (the core does not know the curriculum).",
  "module_docstring": "Voor jou: wat het kind zegt (Wat vind je moeilijk?) naast wat het programma meet (werk/afgewerkt/verkoopklaar.md, stap 1).",
@@ -23,6 +23,7 @@
   "leeravontuur/kern/voorstel.py",
   "leeravontuur/terminal/app.py",
   "leeravontuur/terminal/schermen/ouder.py",
+  "tests/test_badges.py",
   "tests/test_instaptoets.py",
   "tests/test_pdca_12.py",
   "tests/test_uitdaging_en_check.py",
@@ -77,7 +78,7 @@
   {
    "name": "Domein",
    "qualname": "Domein",
-   "lines": [25, 57],
+   "lines": [25, 61],
    "bases": [],
    "decorators": ["dataclass(frozen=True)"],
    "docstring": "",
@@ -91,7 +92,13 @@
     {"name": "instap", "line": 31, "scope": "class", "value_preview": "''"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [72]},
+    {"caller": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [76]},
+    {"caller": "tests/test_badges.py::TestTellen.test_een_gewist_kind_laat_niets_achter", "lines": [152]},
+    {
+     "caller": "tests/test_badges.py::TestTellen.test_het_item_ligt_in_de_kast_en_een_badge_blijft",
+     "lines": [142]
+    },
+    {"caller": "tests/test_badges.py::TestTellen.test_rechtgezet_herhaald_en_beheerst", "lines": [127]},
     {"caller": "tests/test_pdca_12.py::Test.test_het_rapport_past_op_een_regel", "lines": [131]}
    ],
    "methods": [
@@ -114,10 +121,28 @@
      "called_by": []
     },
     {
+     "name": "beheerst",
+     "qualname": "Domein.beheerst",
+     "kind": "property",
+     "lines": [38, 39],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "Is the share of correct answers high enough to call it mastered?",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "staat",
      "qualname": "Domein.staat",
      "kind": "property",
-     "lines": [38, 43],
+     "lines": [42, 47],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -135,7 +160,7 @@
      "name": "duiding",
      "qualname": "Domein.duiding",
      "kind": "property",
-     "lines": [46, 57],
+     "lines": [50, 61],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -157,7 +182,7 @@
    "name": "domeinen",
    "qualname": "domeinen",
    "kind": "function",
-   "lines": [60, 73],
+   "lines": [64, 77],
    "params": [
     {"name": "themas", "kind": "positional", "default": null, "annotation": null},
     {"name": "telling", "kind": "positional", "default": null, "annotation": null},
@@ -169,14 +194,14 @@
    "docstring": "themas = [(id, label, onderwerp-ids)], telling = {onderwerp-id: (aantal, juist)}, moeilijk = de thema-ids die het kind aanvinkte, instap = Instellingen.instap. Geeft een Domein per thema, in de volgorde van het leerplan.",
    "explanation": "Builds a Domein per theme from the counts and the child's answer.",
    "calls": [
-    {"target": "leeravontuur/kern/voor_jou.py::Domein", "lines": [72]}
+    {"target": "leeravontuur/kern/voor_jou.py::Domein", "lines": [76]}
    ],
    "unresolved_calls": [],
    "external_calls": ["isinstance", "set"],
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/voorstel.py::jaren", "lines": [97]},
-    {"caller": "leeravontuur/terminal/app.py::App.voor_jou", "lines": [613]},
+    {"caller": "leeravontuur/terminal/app.py::App.voor_jou", "lines": [643]},
     {
      "caller": "tests/test_instaptoets.py::TestKern.test_voor_jou_gebruikt_de_instaptoets",
      "lines": [55, 61, 64]
@@ -196,7 +221,7 @@
    "name": "voorstellen",
    "qualname": "voorstellen",
    "kind": "function",
-   "lines": [76, 88],
+   "lines": [80, 92],
    "params": [
     {"name": "lijst", "kind": "positional", "default": null, "annotation": null},
     {"name": "aantal", "kind": "positional", "default": "MAX_VOORSTELLEN", "annotation": null}
@@ -206,13 +231,13 @@
    "docstring": "De domeinen om voor te stellen aan het kind, het belangrijkste eerst.",
    "explanation": "The domains to suggest to the child, most important first.",
    "calls": [
-    {"target": "leeravontuur/kern/voor_jou.py::voorstellen.rang", "lines": [87]}
+    {"target": "leeravontuur/kern/voor_jou.py::voorstellen.rang", "lines": [91]}
    ],
    "unresolved_calls": [],
    "external_calls": ["sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [507]},
+    {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [532]},
     {"caller": "tests/test_instaptoets.py::TestKern.test_voor_jou_gebruikt_de_instaptoets", "lines": [57]},
     {"caller": "tests/test_voor_jou.py::TestKern.test_te_weinig_is_nog_niet_bekend", "lines": [26]},
     {"caller": "tests/test_voor_jou.py::TestKern.test_volgorde_van_de_voorstellen", "lines": [35]},
@@ -223,7 +248,7 @@
    "name": "rang",
    "qualname": "voorstellen.rang",
    "kind": "nested",
-   "lines": [78, 86],
+   "lines": [82, 90],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -236,14 +261,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/voor_jou.py::voorstellen", "lines": [87]}
+    {"caller": "leeravontuur/kern/voor_jou.py::voorstellen", "lines": [91]}
    ]
   },
   {
    "name": "rapport_regels",
    "qualname": "rapport_regels",
    "kind": "function",
-   "lines": [91, 110],
+   "lines": [95, 114],
    "params": [
     {"name": "lijst", "kind": "positional", "default": null, "annotation": null},
     {"name": "naam", "kind": "positional", "default": null, "annotation": null}
