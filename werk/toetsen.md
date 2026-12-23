@@ -4,11 +4,12 @@
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Klaar:** E1 (1.26.0, de kern), E2 (1.27.0, branch `toetsen-e2`: het kind maakt een toets), E3 (1.28.0, branch `toetsen-e3`: tijd en toezicht) en
-  E4 (1.29.0, branch `toetsen-e4`: de leraar maakt een toets), E5 (1.30.0, branch `toetsen-e5`: het verslag), E6 (1.31.0, branch `toetsen-e6`: delen).
-- **Nu:** E7 (de klas), branch `toetsen-e7` op `toetsen-e6`. Daarna E8 en E9. E10 vraagt echte kinderen.
+  E4 (1.29.0, branch `toetsen-e4`: de leraar maakt een toets), E5 (1.30.0, branch `toetsen-e5`: het verslag), E6 (1.31.0, branch `toetsen-e6`: delen), E7
+  (1.32.0, branch `toetsen-e7`: de klas).
+- **Nu:** E8 (de andere aanpassingen), branch `toetsen-e8` op `toetsen-e7`. Daarna E9. E10 vraagt echte kinderen.
 - **Bewijs:** `python3 -m unittest tests.test_toets_kern`, en 1000 toetsen per leerjaar met `LEERAVONTUUR_TOETSEN=1000` ervoor. E2:
   `tests.test_toets_afname`, lang met `LEERAVONTUUR_AAP_RONDES=20` ervoor. E3: `tests.test_toets_toezicht`, een test per rij van de 2 tabellen.
-  E4: `tests.test_toets_bouwer`. E5: `tests.test_toets_verslag`. E6: `tests.test_toets_delen`.
+  E4: `tests.test_toets_bouwer`. E5: `tests.test_toets_verslag`. E6: `tests.test_toets_delen`. E7: `tests.test_toets_klas`.
 - **Valkuilen:** een toets hangt nooit af van wat een kind deed; het toeval komt altijd uit het startgetal, nooit uit `random` zelf.
 
 ## Waarom

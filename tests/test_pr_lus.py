@@ -44,6 +44,12 @@ OUD = {
 # Wat er los bewaard wordt (Opslag.zet_algemeen): bestand en sleutel. Iets nieuws? Kijk eerst of het geen toets of plaats op
 # het scherm is (punt 4 van docs/pr-loop.md) en zet het er dan bij.
 BEWAARD = {
+    ("kern/opslag.py", "f'gast:{kind.id}'"),
+    ("kern/toetsen/toetsmap.py", "MAP"),
+    ("kern/toetsen/toetsmap.py", "f'{AF.AFNAME}:{begin}'"),
+    ("kern/toetsen/toetsmap.py", "f'{AF.VRAAG}:{begin}:{n}'"),
+    ("kern/toetsen/toetsmap.py", "f'{RS.RESULTAAT}:{begin}'"),
+    ("kern/toetsen/toetsmap.py", "sleutel"),
     ("kern/badges.py", "f'{BADGE}:{kind_id}:{b.id}'"),
     ("kern/badges.py", "sleutel"),
     ("kern/feedback.py", "_OUD"),

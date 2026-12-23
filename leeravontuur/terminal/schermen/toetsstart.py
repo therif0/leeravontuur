@@ -2,10 +2,13 @@
 
 from ...kern import punten as P
 from ...kern.bewaarvorm import Onleesbaar
+from ...kern.instellingen import WINKEL_DICHT
+from ...kern.toetsen import aanpassing as AP
 from ...kern.toetsen import afname as AF
 from ...kern.toetsen import matrijs as M
 from ...kern.toetsen import publicatie as PB
 from ...kern.toetsen import resultaat as RS
+from ...kern.toetsen import toetsmap as TM
 from .. import digitaal, vak
 from ..scherm import ENTER, ENTER_TOETS, ESC
 from ..toezicht import Toezicht, grote_klok, uur
@@ -24,6 +27,8 @@ class ToetsStart:
 
     def open(self):
         """True als de toets nu ingeleverd is."""
+        if self.p.klas:
+            TM.werk_bij(self.app.opslag, self.app.kind.id)     # gaf de leraar iets vrij, of mag het kind opnieuw?
         try:
             af = AF.Afname.laad(self.app.opslag, self.app.kind.id, self.p.toets,
                                 AF.laatste_poging(self.app.opslag, self.app.kind.id, self.p.id))
@@ -38,15 +43,26 @@ class ToetsStart:
             af = self.verder(af) if af else self.begin()
         if af is None:
             return False
+        self.verstuur(af)
         if af.staat == AF.BEZIG and not ToetsOefenaar(self.app, af, self.toezicht).maak():
+            self.verstuur(af)
             return False
         return self.klaar(af)
 
     # ---- de tijd voor dit kind ----
 
     @property
+    def anders(self):
+        """Wat dit kind anders krijgt dan de rest (kern/toetsen/aanpassing.py)."""
+        return AP.voor(self.p, self.app.kind, self.app.inst)
+
+    @property
     def limiet(self):
-        return self.matrijs.limiet
+        return self.anders.limiet(self.matrijs.limiet)
+
+    def verstuur(self, af):
+        """In een klas: het werk naar de toetsmap. False als dat (nog) niet lukt; het programma probeert het later opnieuw."""
+        return not self.p.klas or TM.verstuur(self.app.opslag, RS.Resultaat(self.app.opslag, af))
 
     # ---- beginnen ----
 
@@ -64,8 +80,8 @@ class ToetsStart:
             if keuze is None:
                 return None
             limiet, reden = keuze
-        return AF.Afname.nieuw(self.app.opslag, self.app.kind.id, self.p.toets, ToetsOefenaar.keuzes(self.app.inst),
-                               poging=poging, limiet=limiet, reden=" · ".join(x for x in (waarom, reden) if x))
+        keuzes = {**ToetsOefenaar.keuzes(self.app.inst), "punten": not self.p.klas and self.app.inst.winkel != WINKEL_DICHT}
+        return AF.Afname.nieuw(self.app.opslag, self.app.kind.id, self.p.toets, keuzes, anders=self.anders, poging=poging, limiet=limiet, reden=" · ".join(x for x in (waarom, reden) if x))
 
     def startscherm(self, stand):
         s = self.s
@@ -118,7 +134,7 @@ class ToetsStart:
         reden = self.toezicht.mag_met_reden("Waarom later?")
         if reden is None:
             return None
-        over = self.p.nog_met_de_klas(self.limiet)
+        over = self.p.nog_met_de_klas(self.matrijs.limiet)
         if over is None:
             return self.limiet, reden
         k = self.s.menu(self.kr, "Hoeveel tijd?", [("Volle tijd", f"{self.limiet} minuten"),
@@ -152,9 +168,13 @@ class ToetsStart:
             ["✔ Je toets is ingeleverd."]
         if af.kreeg_punten:
             eerst.append(f"+{P.BONUS_TOETS} punten voor het inleveren")
+        r = RS.Resultaat(self.app.opslag, af)
         if self.p.meteen:
-            r = RS.Resultaat(self.app.opslag, af)
             r.geef_vrij()
+        if not self.verstuur(af):
+            eerst += ["", "! Je toets staat nog niet in de toetsmap van je leraar. Er is niets kwijt:",
+                      "het programma probeert het opnieuw als het nog eens start."]
+        if self.p.meteen:
             self.melding(eerst)
             voor_het_kind(self.app, self.kr, r)
         else:

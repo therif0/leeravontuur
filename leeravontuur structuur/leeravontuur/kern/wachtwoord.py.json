@@ -19,6 +19,7 @@
   "leeravontuur/kern/stopslot.py",
   "leeravontuur/terminal/schermen/kinderen.py",
   "leeravontuur/terminal/schermen/ouder.py",
+  "leeravontuur/terminal/schermen/toetsklas.py",
   "leeravontuur/terminal/toezicht.py",
   "tests/test_herstel.py",
   "tests/test_niet_geleerd.py",
@@ -29,6 +30,7 @@
   "tests/test_stabiliteit.py",
   "tests/test_stopslot.py",
   "tests/test_toets_bouwer.py",
+  "tests/test_toets_klas.py",
   "tests/test_toets_toezicht.py",
   "tests/test_toets_verslag.py",
   "tests/test_winkeltijd.py"
@@ -95,9 +97,10 @@
    "called_by": [
     {"caller": "docs/tools/schermafdrukken.py::maak_voorbeeld", "lines": [189]},
     {"caller": "leeravontuur/kern/stopslot.py::zet_pin", "lines": [36]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.nieuw_wachtwoord", "lines": [112]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.pincode", "lines": [1133]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toegang", "lines": [89]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.nieuw_wachtwoord", "lines": [114]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.pincode", "lines": [1140]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toegang", "lines": [91]},
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::toetswachtwoord", "lines": [97]},
     {
      "caller": "tests/test_herstel.py::TestCodes.test_ontgrendelen_wist_wachtwoord_en_vraag_eenmalig",
      "lines": [86, 94]
@@ -121,9 +124,12 @@
     {"caller": "tests/test_stabiliteit.py::TestAapjes.test_aapjes_vanaf_de_eerste_start", "lines": [286]},
     {"caller": "tests/test_stopslot.py::TestStartMetSlot.test_meteen_bij_het_kind", "lines": [59]},
     {"caller": "tests/test_toets_bouwer.py::Schermen.setUp", "lines": [306]},
+    {"caller": "tests/test_toets_klas.py::<module>", "lines": [35]},
+    {"caller": "tests/test_toets_klas.py::Schermen.test_de_toetsmap_kiezen", "lines": [383]},
+    {"caller": "tests/test_toets_klas.py::Schermen.test_het_wachtwoord_van_ouder_leraar_niet", "lines": [374]},
     {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_het_toetswachtwoord", "lines": [178]},
     {"caller": "tests/test_toets_toezicht.py::Toezicht.setUp", "lines": [60]},
-    {"caller": "tests/test_toets_verslag.py::Basis.setUp", "lines": [44]},
+    {"caller": "tests/test_toets_verslag.py::Basis.setUp", "lines": [49]},
     {"caller": "tests/test_winkeltijd.py::TestSchermen.test_ouder_leraar_kiest_de_tijd", "lines": [141]}
    ]
   },
@@ -147,8 +153,9 @@
    "called_by": [
     {"caller": "leeravontuur/kern/stopslot.py::pin_ok", "lines": [32]},
     {"caller": "leeravontuur/terminal/schermen/kinderen.py::pincode_ok", "lines": [70]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toegang", "lines": [87]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.wachtwoord_wijzigen", "lines": [119]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toegang", "lines": [89]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.wachtwoord_wijzigen", "lines": [121]},
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::toetswachtwoord", "lines": [90]},
     {"caller": "leeravontuur/terminal/toezicht.py::Toezicht.mag", "lines": [30]},
     {
      "caller": "tests/test_onboarding.py::TestScherm.test_bestaande_installatie_vraagt_eerst_het_wachtwoord",
@@ -156,8 +163,9 @@
     },
     {"caller": "tests/test_onboarding.py::TestScherm.test_ouder_stelt_in", "lines": [107]},
     {"caller": "tests/test_ouder.py::TestToegang.test_eerste_keer_wachtwoord_kiezen", "lines": [48]},
-    {"caller": "tests/test_ouder.py::TestWachtwoordEnDatum.test_wachtwoord_wijzigen", "lines": [367, 368]},
-    {"caller": "tests/test_rapporten.py::TestWachtwoord.test_maken_en_controleren", "lines": [18, 19, 22]}
+    {"caller": "tests/test_ouder.py::TestWachtwoordEnDatum.test_wachtwoord_wijzigen", "lines": [372, 373]},
+    {"caller": "tests/test_rapporten.py::TestWachtwoord.test_maken_en_controleren", "lines": [18, 19, 22]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_niemand_leest_het_zomaar", "lines": [215]}
    ]
   },
   {
@@ -177,7 +185,7 @@
    "external_calls": ["int"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toegang", "lines": [88]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toegang", "lines": [90]},
     {"caller": "tests/test_rapporten.py::TestWachtwoord.test_maken_en_controleren", "lines": [21, 23]}
    ]
   }

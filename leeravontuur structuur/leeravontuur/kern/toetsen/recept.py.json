@@ -73,6 +73,7 @@
   "tests/test_toets_bouwer.py",
   "tests/test_toets_delen.py",
   "tests/test_toets_kern.py",
+  "tests/test_toets_klas.py",
   "tests/test_toets_toezicht.py",
   "tests/test_toets_verslag.py"
  ],
@@ -203,10 +204,10 @@
    "explanation": "Not a readable recipe.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/toetsen/deel.py::_open", "lines": [43, 46]},
-    {"caller": "leeravontuur/kern/toetsen/deel.py::lees_bestand", "lines": [132, 135]},
-    {"caller": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [97, 101, 108, 110, 115]},
-    {"caller": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [73, 77]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::lees_bestand", "lines": [133, 136]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::open_", "lines": [44, 47]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [98, 102, 109, 111, 116]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [74, 78]},
     {"caller": "leeravontuur/kern/toetsen/recept.py::_instellingen", "lines": [362]},
     {"caller": "leeravontuur/kern/toetsen/recept.py::_opnieuw", "lines": [372]},
     {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [320, 327, 348]}
@@ -300,11 +301,12 @@
     {"caller": "tests/test_toets_bouwer.py::Schermen.test_nakijken_toont_elke_soort_vraag", "lines": [442]},
     {"caller": "tests/test_toets_bouwer.py::Schermen.test_veel_toetsen", "lines": [416]},
     {"caller": "tests/test_toets_delen.py::Delen.test_elke_soort_vraag_in_een_bestand", "lines": [46]},
+    {"caller": "tests/test_toets_klas.py::Klas.publiceer", "lines": [61]},
     {
      "caller": "tests/test_toets_verslag.py::HetResultaat.test_elke_soort_vraag_kan_vrijgegeven_worden",
-     "lines": [156]
+     "lines": [161]
     },
-    {"caller": "tests/test_toets_verslag.py::Schermen.test_elke_soort_vraag", "lines": [378]}
+    {"caller": "tests/test_toets_verslag.py::Schermen.test_elke_soort_vraag", "lines": [383]}
    ],
    "methods": [
     {
@@ -414,7 +416,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [107]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [108]},
     {"caller": "leeravontuur/kern/toetsen/recept.py::AndereVragen.__init__", "lines": [45]}
    ]
   },
@@ -495,7 +497,7 @@
     {"caller": "tests/test_toets_toezicht.py::Toezicht.publiceer", "lines": [69]},
     {
      "caller": "tests/test_toets_verslag.py::HetResultaat.test_een_examen_oordeelt_per_domein",
-     "lines": [181]
+     "lines": [186]
     }
    ]
   },
@@ -828,7 +830,7 @@
    "external_calls": [".shuffle", "len", "random.Random", "range", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.nieuw", "lines": [84]},
+    {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.nieuw", "lines": [86]},
     {"caller": "tests/test_toets_kern.py::DeMatrijs.test_begint_makkelijk_of_kort", "lines": [231, 233]},
     {"caller": "tests/test_toets_kern.py::ElkeToetsKlopt.volgorde_klopt", "lines": [100]}
    ]
@@ -861,7 +863,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/deel.py::code", "lines": [61]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::code", "lines": [62]},
     {"caller": "tests/test_toets_kern.py::EenAnderRecept.test_een_ander_proces", "lines": [124]},
     {
      "caller": "tests/test_toets_kern.py::EenAnderRecept.test_een_onderwerp_dat_hier_niet_bestaat",
@@ -911,7 +913,7 @@
    "external_calls": ["dataclasses.replace", "enumerate", "len", "range", "sorted", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [78]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [79]},
     {"caller": "tests/test_toets_kern.py::EenAnderRecept.test_een_vraag_anders", "lines": [151]},
     {"caller": "tests/test_toets_kern.py::EenAnderRecept.test_oude_recepten", "lines": [136]},
     {"caller": "tests/test_toets_kern.py::heen_en_terug", "lines": [61]}

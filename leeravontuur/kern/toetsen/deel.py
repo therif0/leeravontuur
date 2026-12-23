@@ -24,17 +24,18 @@ from .recept import ReceptFout
 CODE, BESTAND = "LT1-", "LEERAVONTUUR-TOETS-1\n"     # waarmee ze beginnen; een nieuwe vorm = een nieuw nummer
 EINDE = ".toets"
 GROOTST = 8_000_000                                 # tekens: groter is geen toets (en maakt de computer niet vast)
+STUURTEKEN = re.compile(r"[\x00-\x09\x0b-\x1f\x7f-\x9f\u202a-\u202e\ud800-\udfff]")   # alles behalve een nieuwe regel
 GEEN_CODE = "Dit is geen deelcode, of er ontbreekt een stuk."
 GEEN_BESTAND = "Dit is geen toetsbestand, of het is beschadigd."
 
 
 # ---- inpakken ----------------------------------------------------------------------------------------------------------
 
-def _dicht(gegevens):
+def dicht(gegevens):
     return base64.urlsafe_b64encode(zlib.compress(json.dumps(gegevens, ensure_ascii=False, separators=(",", ":")).encode(), 9)).decode()
 
 
-def _open(tekst, fout):
+def open_(tekst, fout):
     """De gegevens terug, of ReceptFout. Wat van buiten komt, mag groot noch vreemd zijn."""
     try:
         uit = zlib.decompressobj()
@@ -46,19 +47,19 @@ def _open(tekst, fout):
         raise ReceptFout(fout) from e
 
 
-def _gewoon(x):
+def gewoon(x):
     """Alleen tekst die een scherm mag tonen: geen stuurtekens."""
     if isinstance(x, str):
-        return x.replace("\n", "").isprintable()
+        return not STUURTEKEN.search(x)
     if isinstance(x, dict):
-        return all(_gewoon(k) and _gewoon(w) for k, w in x.items())
-    return all(_gewoon(y) for y in x) if isinstance(x, list) else True
+        return all(gewoon(k) and gewoon(w) for k, w in x.items())
+    return all(gewoon(y) for y in x) if isinstance(x, list) else True
 
 
 # ---- de deelcode ---------------------------------------------------------------------------------------------------------
 
 def code(publicatie):
-    return CODE + _dicht([recept.naar_recept(publicatie.toets), publicatie.variant_van]).rstrip("=")
+    return CODE + dicht([recept.naar_recept(publicatie.toets), publicatie.variant_van]).rstrip("=")
 
 
 def is_code(tekst):
@@ -72,13 +73,13 @@ def van_code(tekst):
     if not kaal.startswith(CODE):
         raise ReceptFout(GEEN_CODE)
     kaal = kaal[len(CODE):]
-    gegevens = _open(kaal + "=" * (-len(kaal) % 4), GEEN_CODE)
+    gegevens = open_(kaal + "=" * (-len(kaal) % 4), GEEN_CODE)
     if not (isinstance(gegevens, list) and len(gegevens) == 2 and isinstance(gegevens[0], dict)):
         raise ReceptFout(GEEN_CODE)
-    return PB.Publicatie(recept.van_recept(gegevens[0]), variant_van=_id(gegevens[1]), gemaakt=klok.iso(), versie=gegevens[0]["versie"])
+    return PB.Publicatie(recept.van_recept(gegevens[0]), variant_van=id_of_leeg(gegevens[1]), gemaakt=klok.iso(), versie=gegevens[0]["versie"])
 
 
-def _id(x):
+def id_of_leeg(x):
     return x if isinstance(x, str) and re.fullmatch(f"[A-Z0-9]{{{recept.ID_LENGTE}}}", x) else ""
 
 
@@ -86,7 +87,7 @@ def _id(x):
 
 def bestand(publicatie):
     """De tekst van het toetsbestand."""
-    return BESTAND + _dicht({"id": publicatie.id, "variant_van": publicatie.variant_van, "versie": publicatie.versie,
+    return BESTAND + dicht({"id": publicatie.id, "variant_van": publicatie.variant_van, "versie": publicatie.versie,
                              "toets": pak(publicatie.toets)}) + "\n"
 
 
@@ -95,9 +96,9 @@ def van_bestand(tekst):
     tekst = tekst.replace("\r\n", "\n")
     if not tekst.startswith(BESTAND):
         raise ReceptFout(GEEN_BESTAND)
-    d = _open(tekst[len(BESTAND):].strip(), GEEN_BESTAND)
+    d = open_(tekst[len(BESTAND):].strip(), GEEN_BESTAND)
     try:
-        if not _gewoon(d):
+        if not gewoon(d):
             raise ReceptFout(GEEN_BESTAND)
         try:
             toets = pak_uit(d["toets"])
@@ -108,7 +109,7 @@ def van_bestand(tekst):
             raise ReceptFout(f"Dit bestand is gemaakt met {d['versie']}. Jij hebt {VERSIE}. Werk eerst bij.")
         if not kent or toets.id != d["id"]:
             raise ReceptFout(GEEN_BESTAND)
-        return PB.Publicatie(toets, variant_van=_id(d["variant_van"]), gemaakt=klok.iso(), versie=str(d["versie"]))
+        return PB.Publicatie(toets, variant_van=id_of_leeg(d["variant_van"]), gemaakt=klok.iso(), versie=str(d["versie"]))
     except ReceptFout:
         raise
     except (KeyError, IndexError, TypeError, ValueError, AttributeError, RecursionError) as e:

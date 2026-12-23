@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/instellingen.py",
  "kind": "python",
  "layer": "kern",
- "lines": 207,
- "source_sha256": "e4a96332113921728db1fa071029fe58404b6af70c6b52f36f6fc1c342382fb9",
+ "lines": 212,
+ "source_sha256": "9ee19f7e5a89c91833e41361af15a3178ae51cfb06cdcb9f85ac6c4c576db85e",
  "purpose": "The per-child settings (name, year, colours, mouse, locks, mixed-practice choices) and their validation.",
  "details": "Settings are stored per child as JSON in the database by Opslag; this module defines the dataclass and makes sure a damaged or hand-edited value falls back to a default instead of crashing. Start arguments override settings for one session only (App.voorrang in the terminal) and are not stored. The legacy file instellingen.json from the first phase is still readable through laad_json so it can be moved into the database on first start.",
  "module_docstring": "Instellingen van een kind (naam, leerjaar, kleuren, muis …). Ze worden bewaard via kern/opslag.py.",
@@ -54,7 +54,7 @@
    "module": "leeravontuur.kern.frans.uit_het_hoofd",
    "names": ["schoon"],
    "alias": null,
-   "line": 178,
+   "line": 183,
    "resolves_to": ["leeravontuur/kern/frans/uit_het_hoofd.py"],
    "internal": true
   }
@@ -66,6 +66,7 @@
   "leeravontuur/kern/regelmaat.py",
   "leeravontuur/terminal/app.py",
   "leeravontuur/terminal/schermen/ouder.py",
+  "leeravontuur/terminal/schermen/toetsstart.py",
   "leeravontuur/terminal/schermen/winkel.py",
   "tests/test_cijferen.py",
   "tests/test_f8_frans.py",
@@ -160,7 +161,7 @@
   {
    "name": "Instellingen",
    "qualname": "Instellingen",
-   "lines": [52, 184],
+   "lines": [52, 189],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "",
@@ -211,38 +212,40 @@
     {"name": "winkel_na_doel", "line": 96, "scope": "class", "value_preview": "False"},
     {"name": "winkeltijd", "line": 98, "scope": "class", "value_preview": "WINKELTIJD"},
     {"name": "verborgen", "line": 100, "scope": "class", "value_preview": "field(default_factory=list)"},
-    {"name": "verborgen", "line": 104, "scope": "instance", "value_preview": null},
-    {"name": "naam", "line": 115, "scope": "instance", "value_preview": null},
-    {"name": "eigen_titel", "line": 144, "scope": "instance", "value_preview": null},
-    {"name": "moeilijk", "line": 149, "scope": "instance", "value_preview": null},
-    {"name": "instap", "line": 162, "scope": "instance", "value_preview": null},
-    {"name": "leerjaar_vak", "line": 173, "scope": "instance", "value_preview": null},
-    {"name": "niveaus", "line": 176, "scope": "instance", "value_preview": null},
-    {"name": "eigen_tekst", "line": 179, "scope": "instance", "value_preview": null},
-    {"name": "leerjaar", "line": 117, "scope": "instance", "value_preview": null},
-    {"name": "thema", "line": 119, "scope": "instance", "value_preview": null},
-    {"name": "ascii", "line": 121, "scope": "instance", "value_preview": null},
-    {"name": "muis", "line": 123, "scope": "instance", "value_preview": null},
-    {"name": "typrichting", "line": 125, "scope": "instance", "value_preview": null},
-    {"name": "winkel_straf", "line": 127, "scope": "instance", "value_preview": null},
-    {"name": "winkel", "line": 129, "scope": "instance", "value_preview": null},
-    {"name": "winkeltijd", "line": 131, "scope": "instance", "value_preview": null},
-    {"name": "gemengd_themas", "line": 134, "scope": "instance", "value_preview": null},
-    {"name": "gemengd_ouder", "line": 138, "scope": "instance", "value_preview": null},
-    {"name": "moeilijk_klaar", "line": 153, "scope": "instance", "value_preview": null},
-    {"name": "niet_geleerd_klaar", "line": 159, "scope": "instance", "value_preview": null},
-    {"name": "instap_klaar", "line": 164, "scope": "instance", "value_preview": null},
-    {"name": "check_later", "line": 166, "scope": "instance", "value_preview": null},
-    {"name": "dagdoel", "line": 168, "scope": "instance", "value_preview": null},
-    {"name": "dagdoel_sinds", "line": 170, "scope": "instance", "value_preview": null}
+    {"name": "aanpassing", "line": 103, "scope": "class", "value_preview": "field(default_factory=dict)"},
+    {"name": "verborgen", "line": 107, "scope": "instance", "value_preview": null},
+    {"name": "naam", "line": 118, "scope": "instance", "value_preview": null},
+    {"name": "eigen_titel", "line": 147, "scope": "instance", "value_preview": null},
+    {"name": "moeilijk", "line": 152, "scope": "instance", "value_preview": null},
+    {"name": "instap", "line": 165, "scope": "instance", "value_preview": null},
+    {"name": "leerjaar_vak", "line": 178, "scope": "instance", "value_preview": null},
+    {"name": "niveaus", "line": 181, "scope": "instance", "value_preview": null},
+    {"name": "eigen_tekst", "line": 184, "scope": "instance", "value_preview": null},
+    {"name": "leerjaar", "line": 120, "scope": "instance", "value_preview": null},
+    {"name": "thema", "line": 122, "scope": "instance", "value_preview": null},
+    {"name": "ascii", "line": 124, "scope": "instance", "value_preview": null},
+    {"name": "muis", "line": 126, "scope": "instance", "value_preview": null},
+    {"name": "typrichting", "line": 128, "scope": "instance", "value_preview": null},
+    {"name": "winkel_straf", "line": 130, "scope": "instance", "value_preview": null},
+    {"name": "winkel", "line": 132, "scope": "instance", "value_preview": null},
+    {"name": "winkeltijd", "line": 134, "scope": "instance", "value_preview": null},
+    {"name": "gemengd_themas", "line": 137, "scope": "instance", "value_preview": null},
+    {"name": "gemengd_ouder", "line": 141, "scope": "instance", "value_preview": null},
+    {"name": "moeilijk_klaar", "line": 156, "scope": "instance", "value_preview": null},
+    {"name": "niet_geleerd_klaar", "line": 162, "scope": "instance", "value_preview": null},
+    {"name": "instap_klaar", "line": 167, "scope": "instance", "value_preview": null},
+    {"name": "check_later", "line": 169, "scope": "instance", "value_preview": null},
+    {"name": "dagdoel", "line": 171, "scope": "instance", "value_preview": null},
+    {"name": "aanpassing", "line": 173, "scope": "instance", "value_preview": null},
+    {"name": "dagdoel_sinds", "line": 175, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "docs/tools/schermafdrukken.py::maak_voorbeeld", "lines": [191]},
     {"caller": "leeravontuur/kern/demo.py::laad", "lines": [58]},
-    {"caller": "leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd", "lines": [112, 138]},
-    {"caller": "leeravontuur/kern/instellingen.py::laad_json", "lines": [205, 207]},
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.instellingen_van", "lines": [458]},
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.nieuw_kind", "lines": [436]},
+    {"caller": "leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd", "lines": [115, 141]},
+    {"caller": "leeravontuur/kern/instellingen.py::laad_json", "lines": [210, 212]},
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.instellingen_van", "lines": [488]},
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.nieuw_kind", "lines": [466]},
     {"caller": "leeravontuur/terminal/app.py::App.__init__", "lines": [75]},
     {"caller": "tests/test_cijferen.py::TestPlaatswaarden.teken", "lines": [165]},
     {
@@ -324,7 +327,7 @@
      "name": "zet_zichtbaar",
      "qualname": "Instellingen.zet_zichtbaar",
      "kind": "method",
-     "lines": [102, 104],
+     "lines": [105, 107],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "menu_id", "kind": "positional", "default": null, "annotation": null},
@@ -344,7 +347,7 @@
      "name": "leerjaar_voor",
      "qualname": "Instellingen.leerjaar_voor",
      "kind": "method",
-     "lines": [106, 108],
+     "lines": [109, 111],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "vak_id", "kind": "positional", "default": null, "annotation": null}
@@ -363,7 +366,7 @@
      "name": "gecontroleerd",
      "qualname": "Instellingen.gecontroleerd",
      "kind": "method",
-     "lines": [110, 184],
+     "lines": [113, 189],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -372,9 +375,9 @@
      "docstring": "Zet ongeldige waarden terug op de standaard.",
      "explanation": "Resets every invalid field to its default (name trimmed to 20 characters, year in the known list, theme and penalty in their tables, booleans really boolean, mixed-practice choices well-formed) and returns self.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::schoon", "lines": [179]},
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [112, 138]},
-      {"target": "leeravontuur/kern/instellingen.py::nieuwe_themas", "lines": [136, 140, 149]}
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::schoon", "lines": [184]},
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [115, 141]},
+      {"target": "leeravontuur/kern/instellingen.py::nieuwe_themas", "lines": [139, 143, 152]}
      ],
      "unresolved_calls": [],
      "external_calls": ["all", "getattr", "isinstance", "setattr"],
@@ -402,14 +405,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd", "lines": [136, 140, 149]}
+    {"caller": "leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd", "lines": [139, 143, 152]}
    ]
   },
   {
    "name": "zet_klas",
    "qualname": "zet_klas",
    "kind": "function",
-   "lines": [187, 193],
+   "lines": [192, 198],
    "params": [
     {"name": "inst", "kind": "positional", "default": null, "annotation": null},
     {"name": "aan", "kind": "positional", "default": null, "annotation": null}
@@ -423,7 +426,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.voor_een_klas", "lines": [739]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.voor_een_klas", "lines": [741]},
     {"caller": "tests/test_regelmaat.py::TestSchermen.test_de_klasstand_voor_alle_kinderen", "lines": [232]}
    ]
   },
@@ -431,14 +434,14 @@
    "name": "pad",
    "qualname": "pad",
    "kind": "function",
-   "lines": [196, 198],
+   "lines": [201, 203],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "Het instellingenbestand van fase 1. Wordt bij de eerste start overgezet naar de databank.",
    "explanation": "Path of the legacy instellingen.json in the data folder.",
    "calls": [
-    {"target": "leeravontuur/kern/paden.py::data_map", "lines": [198]}
+    {"target": "leeravontuur/kern/paden.py::data_map", "lines": [203]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -452,7 +455,7 @@
    "name": "laad_json",
    "qualname": "laad_json",
    "kind": "function",
-   "lines": [201, 207],
+   "lines": [206, 212],
    "params": [
     {"name": "bestand", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -461,12 +464,12 @@
    "docstring": "",
    "explanation": "Reads a settings JSON file, keeps only known fields, and returns validated Instellingen; any read or parse error gives the defaults.",
    "calls": [
-    {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [205, 207]}
+    {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [210, 212]}
    ],
    "unresolved_calls": [
     {
      "expr": "Instellingen(**{k: v for k, v in data.items() if k in namen…",
-     "lines": [207],
+     "lines": [212],
      "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
      "candidates_count": 1
     }
@@ -474,7 +477,7 @@
    "external_calls": [".read_text", "dataclasses.fields", "json.loads"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_om_uit_json", "lines": [476]}
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_om_uit_json", "lines": [506]}
    ]
   }
  ]

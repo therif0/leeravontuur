@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/toetsen/deel.py",
  "kind": "python",
  "layer": "kern",
- "lines": 154,
- "source_sha256": "428e1a24355711b8a6f8c40076885256b5a0e719e16374be49da6784854dcca5",
+ "lines": 155,
+ "source_sha256": "4443e46bd99c962a219d791a34a42a36f3c6fb38bb8777b43603a3b56985d15b",
  "purpose": "Share a test with another computer: a share code (the recipe) or a test file (the questions).",
  "details": "Everything comes from outside: nonsense always gives ReceptFout, with a size limit and no control characters.",
  "module_docstring": "Een toets delen met een andere computer (werk/toetsen.md, \"Delen\"): als deelcode of als toetsbestand.",
@@ -79,8 +79,15 @@
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/schermen/toetsdelen.py", "tests/test_toets_delen.py"],
- "module_calls": [],
+ "imported_by": [
+  "leeravontuur/kern/toetsen/toetsmap.py",
+  "leeravontuur/terminal/schermen/toetsdelen.py",
+  "tests/test_toets_delen.py",
+  "tests/test_toets_klas.py"
+ ],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["re.compile"], "dynamic": []}
+ ],
  "constants": [
   {
    "name": "CODE",
@@ -99,15 +106,22 @@
   {"name": "EINDE", "line": 25, "value_type": "Constant", "value_preview": "'.toets'", "explanation": ""},
   {"name": "GROOTST", "line": 26, "value_type": "Constant", "value_preview": "8000000", "explanation": ""},
   {
-   "name": "GEEN_CODE",
+   "name": "STUURTEKEN",
    "line": 27,
+   "value_type": "Call",
+   "value_preview": "re.compile('[\\\\x00-\\\\x09\\\\x0b-\\\\x1f\\\\x7f-\\\\x9f\\\\u202a-\\\\u202e\\\\ud800-…",
+   "explanation": ""
+  },
+  {
+   "name": "GEEN_CODE",
+   "line": 28,
    "value_type": "Constant",
    "value_preview": "'Dit is geen deelcode, of er ontbreekt een stuk.'",
    "explanation": ""
   },
   {
    "name": "GEEN_BESTAND",
-   "line": 28,
+   "line": 29,
    "value_type": "Constant",
    "value_preview": "'Dit is geen toetsbestand, of het is beschadigd.'",
    "explanation": ""
@@ -117,10 +131,10 @@
  "classes": [],
  "functions": [
   {
-   "name": "_dicht",
-   "qualname": "_dicht",
+   "name": "dicht",
+   "qualname": "dicht",
    "kind": "function",
-   "lines": [33, 34],
+   "lines": [34, 35],
    "params": [
     {"name": "gegevens", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -133,18 +147,21 @@
    "external_calls": ["base64.urlsafe_b64encode", "json.dumps", "zlib.compress"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/deel.py::bestand", "lines": [89]},
-    {"caller": "leeravontuur/kern/toetsen/deel.py::code", "lines": [61]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::bestand", "lines": [90]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::code", "lines": [62]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::_schrijf.doe", "lines": [90]},
     {"caller": "tests/test_toets_delen.py::Delen.test_een_ander_id_is_beschadigd", "lines": [90]},
     {"caller": "tests/test_toets_delen.py::Delen.test_een_nieuwere_versie", "lines": [97]},
-    {"caller": "tests/test_toets_delen.py::Delen.test_onzin_is_altijd_een_nette_fout", "lines": [74, 75]}
+    {"caller": "tests/test_toets_delen.py::Delen.test_onzin_is_altijd_een_nette_fout", "lines": [74, 75]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemd_antwoord_van_de_leraar", "lines": [263]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemde_bestanden.met", "lines": [236]}
    ]
   },
   {
-   "name": "_open",
-   "qualname": "_open",
+   "name": "open_",
+   "qualname": "open_",
    "kind": "function",
-   "lines": [37, 46],
+   "lines": [38, 47],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
     {"name": "fout", "kind": "positional", "default": null, "annotation": null}
@@ -154,47 +171,50 @@
    "docstring": "De gegevens terug, of ReceptFout. Wat van buiten komt, mag groot noch vreemd zijn.",
    "explanation": "Back, or ReceptFout.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/recept.py::ReceptFout", "lines": [43, 46]}
+    {"target": "leeravontuur/kern/toetsen/recept.py::ReceptFout", "lines": [44, 47]}
    ],
    "unresolved_calls": [],
    "external_calls": [".decompress", "base64.b64decode", "json.loads", "zlib.decompressobj"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [98]},
-    {"caller": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [75]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [99]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [76]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::_ontcijfer", "lines": [108]},
     {"caller": "tests/test_toets_delen.py::Delen.test_een_ander_id_is_beschadigd", "lines": [88]},
     {"caller": "tests/test_toets_delen.py::Delen.test_een_nieuwere_versie", "lines": [94]},
     {"caller": "tests/test_toets_delen.py::Delen.test_heen_en_terug", "lines": [41]}
    ]
   },
   {
-   "name": "_gewoon",
-   "qualname": "_gewoon",
+   "name": "gewoon",
+   "qualname": "gewoon",
    "kind": "function",
-   "lines": [49, 55],
+   "lines": [50, 56],
    "params": [
     {"name": "x", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
    "decorators": [],
    "docstring": "Alleen tekst die een scherm mag tonen: geen stuurtekens.",
-   "explanation": "Only text a screen may show.",
+   "explanation": "No control characters?",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/deel.py::_gewoon", "lines": [54, 55]}
+    {"target": "leeravontuur/kern/toetsen/deel.py::gewoon", "lines": [55, 56]}
    ],
    "unresolved_calls": [],
-   "external_calls": ["all", "isinstance"],
+   "external_calls": [".search", "all", "isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/deel.py::_gewoon", "lines": [54, 55]},
-    {"caller": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [100]}
+    {"caller": "leeravontuur/kern/toetsen/deel.py::gewoon", "lines": [55, 56]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [101]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::_netjes", "lines": [301]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::_ontcijfer", "lines": [109]}
    ]
   },
   {
    "name": "code",
    "qualname": "code",
    "kind": "function",
-   "lines": [60, 61],
+   "lines": [61, 62],
    "params": [
     {"name": "publicatie", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -203,28 +223,29 @@
    "docstring": "",
    "explanation": "The share code.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/deel.py::_dicht", "lines": [61]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::naar_recept", "lines": [61]}
+    {"target": "leeravontuur/kern/toetsen/deel.py::dicht", "lines": [62]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::naar_recept", "lines": [62]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::kopieer", "lines": [32]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::kopieer", "lines": [31]},
     {"caller": "tests/test_toets_delen.py::DeSchermen.test_een_code_plakken", "lines": [164]},
     {"caller": "tests/test_toets_delen.py::DeSchermen.test_niet_nodig", "lines": [185]},
     {"caller": "tests/test_toets_delen.py::DeSchermen.test_openen_van_het_klembord", "lines": [155, 159]},
     {"caller": "tests/test_toets_delen.py::Delen.test_een_code_uit_een_mail", "lines": [63]},
     {"caller": "tests/test_toets_delen.py::Delen.test_heen_en_terug", "lines": [38]},
     {"caller": "tests/test_toets_delen.py::Delen.test_onzin_is_altijd_een_nette_fout", "lines": [71]},
-    {"caller": "tests/test_toets_delen.py::Delen.test_wat_er_al_staat_blijft", "lines": [121]}
+    {"caller": "tests/test_toets_delen.py::Delen.test_wat_er_al_staat_blijft", "lines": [121]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_niemand_leest_het_zomaar", "lines": [216]}
    ]
   },
   {
    "name": "is_code",
    "qualname": "is_code",
    "kind": "function",
-   "lines": [64, 65],
+   "lines": [65, 66],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -237,7 +258,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::van_code", "lines": [66]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::van_code", "lines": [65]},
     {"caller": "tests/test_toets_delen.py::Delen.test_een_code_uit_een_mail", "lines": [65]}
    ]
   },
@@ -245,7 +266,7 @@
    "name": "van_code",
    "qualname": "van_code",
    "kind": "function",
-   "lines": [68, 78],
+   "lines": [69, 79],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -254,12 +275,12 @@
    "docstring": "De Publicatie uit een deelcode (nog niet bewaard). Spaties en regeleinden uit een mail tellen niet. ReceptFout of AndereVragen, met een melding voor de leraar.",
    "explanation": "The Publicatie in a code.",
    "calls": [
-    {"target": "leeravontuur/kern/klok.py::iso", "lines": [78]},
-    {"target": "leeravontuur/kern/toetsen/deel.py::_id", "lines": [78]},
-    {"target": "leeravontuur/kern/toetsen/deel.py::_open", "lines": [75]},
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::Publicatie", "lines": [78]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::ReceptFout", "lines": [73, 77]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [78]}
+    {"target": "leeravontuur/kern/klok.py::iso", "lines": [79]},
+    {"target": "leeravontuur/kern/toetsen/deel.py::id_of_leeg", "lines": [79]},
+    {"target": "leeravontuur/kern/toetsen/deel.py::open_", "lines": [76]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::Publicatie", "lines": [79]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::ReceptFout", "lines": [74, 78]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [79]}
    ],
    "unresolved_calls": [],
    "external_calls": ["isinstance", "len"],
@@ -269,14 +290,15 @@
     {"caller": "tests/test_toets_delen.py::Delen.test_een_code_uit_een_mail", "lines": [66]},
     {"caller": "tests/test_toets_delen.py::Delen.test_heen_en_terug", "lines": [38]},
     {"caller": "tests/test_toets_delen.py::Delen.test_oude_codes_en_bestanden", "lines": [59]},
-    {"caller": "tests/test_toets_delen.py::Delen.test_wat_er_al_staat_blijft", "lines": [121]}
+    {"caller": "tests/test_toets_delen.py::Delen.test_wat_er_al_staat_blijft", "lines": [121]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_niemand_leest_het_zomaar", "lines": [216]}
    ]
   },
   {
-   "name": "_id",
-   "qualname": "_id",
+   "name": "id_of_leeg",
+   "qualname": "id_of_leeg",
    "kind": "function",
-   "lines": [81, 82],
+   "lines": [82, 83],
    "params": [
     {"name": "x", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -289,15 +311,16 @@
    "external_calls": ["isinstance", "re.fullmatch"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [111]},
-    {"caller": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [78]}
+    {"caller": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [112]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [79]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::zoek", "lines": [138]}
    ]
   },
   {
    "name": "bestand",
    "qualname": "bestand",
    "kind": "function",
-   "lines": [87, 90],
+   "lines": [88, 91],
    "params": [
     {"name": "publicatie", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -306,26 +329,27 @@
    "docstring": "De tekst van het toetsbestand.",
    "explanation": "The text of a test file.",
    "calls": [
-    {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [90]},
-    {"target": "leeravontuur/kern/toetsen/deel.py::_dicht", "lines": [89]}
+    {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [91]},
+    {"target": "leeravontuur/kern/toetsen/deel.py::dicht", "lines": [90]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/deel.py::bewaar_bestand", "lines": [124]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::bewaar_bestand", "lines": [125]},
     {"caller": "tests/test_toets_delen.py::Delen.test_een_ander_id_is_beschadigd", "lines": [88]},
     {"caller": "tests/test_toets_delen.py::Delen.test_een_nieuwere_versie", "lines": [94]},
     {"caller": "tests/test_toets_delen.py::Delen.test_elke_soort_vraag_in_een_bestand", "lines": [47]},
     {"caller": "tests/test_toets_delen.py::Delen.test_heen_en_terug", "lines": [38, 41]},
-    {"caller": "tests/test_toets_delen.py::Delen.test_onzin_is_altijd_een_nette_fout", "lines": [71]}
+    {"caller": "tests/test_toets_delen.py::Delen.test_onzin_is_altijd_een_nette_fout", "lines": [71]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_niemand_leest_het_zomaar", "lines": [216]}
    ]
   },
   {
    "name": "van_bestand",
    "qualname": "van_bestand",
    "kind": "function",
-   "lines": [93, 115],
+   "lines": [94, 116],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -334,32 +358,33 @@
    "docstring": "De Publicatie uit een toetsbestand (nog niet bewaard), of ReceptFout.",
    "explanation": "The Publicatie in a file.",
    "calls": [
-    {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [103]},
-    {"target": "leeravontuur/kern/klok.py::iso", "lines": [111]},
-    {"target": "leeravontuur/kern/toetsen/deel.py::_gewoon", "lines": [100]},
-    {"target": "leeravontuur/kern/toetsen/deel.py::_id", "lines": [111]},
-    {"target": "leeravontuur/kern/toetsen/deel.py::_open", "lines": [98]},
-    {"target": "leeravontuur/kern/toetsen/matrijs.py::doet_mee", "lines": [104]},
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::Publicatie", "lines": [111]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::ReceptFout", "lines": [97, 101, 108, 110, 115]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::is_nieuwer", "lines": [107]}
+    {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [104]},
+    {"target": "leeravontuur/kern/klok.py::iso", "lines": [112]},
+    {"target": "leeravontuur/kern/toetsen/deel.py::gewoon", "lines": [101]},
+    {"target": "leeravontuur/kern/toetsen/deel.py::id_of_leeg", "lines": [112]},
+    {"target": "leeravontuur/kern/toetsen/deel.py::open_", "lines": [99]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::doet_mee", "lines": [105]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::Publicatie", "lines": [112]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::ReceptFout", "lines": [98, 102, 109, 111, 116]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::is_nieuwer", "lines": [108]}
    ],
    "unresolved_calls": [],
    "external_calls": ["all", "isinstance", "len", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/deel.py::lees_bestand", "lines": [133]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::lees_bestand", "lines": [134]},
     {"caller": "tests/test_toets_delen.py::Delen.test_een_nieuwere_versie", "lines": [97]},
     {"caller": "tests/test_toets_delen.py::Delen.test_elke_soort_vraag_in_een_bestand", "lines": [47]},
     {"caller": "tests/test_toets_delen.py::Delen.test_heen_en_terug", "lines": [38]},
-    {"caller": "tests/test_toets_delen.py::Delen.test_oude_codes_en_bestanden", "lines": [54]}
+    {"caller": "tests/test_toets_delen.py::Delen.test_oude_codes_en_bestanden", "lines": [54]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_niemand_leest_het_zomaar", "lines": [216]}
    ]
   },
   {
    "name": "bewaar_bestand",
    "qualname": "bewaar_bestand",
    "kind": "function",
-   "lines": [118, 125],
+   "lines": [119, 126],
    "params": [
     {"name": "publicatie", "kind": "positional", "default": null, "annotation": null},
     {"name": "map_", "kind": "positional", "default": "None", "annotation": null}
@@ -369,15 +394,15 @@
    "docstring": "Schrijft het toetsbestand (standaard in Documenten › Leeravontuur) en geeft het pad. Mag OSError geven.",
    "explanation": "Writes the file.",
    "calls": [
-    {"target": "leeravontuur/kern/paden.py::documenten_map", "lines": [120]},
-    {"target": "leeravontuur/kern/toetsen/deel.py::bestand", "lines": [124]},
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::naam", "lines": [122]}
+    {"target": "leeravontuur/kern/paden.py::documenten_map", "lines": [121]},
+    {"target": "leeravontuur/kern/toetsen/deel.py::bestand", "lines": [125]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::naam", "lines": [123]}
    ],
    "unresolved_calls": [],
    "external_calls": [".mkdir", ".write_text", "re.sub"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::maak_bestand", "lines": [43]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::maak_bestand", "lines": [42]},
     {"caller": "tests/test_toets_delen.py::Delen.test_bestanden", "lines": [107]}
    ]
   },
@@ -385,7 +410,7 @@
    "name": "lees_bestand",
    "qualname": "lees_bestand",
    "kind": "function",
-   "lines": [128, 135],
+   "lines": [129, 136],
    "params": [
     {"name": "pad", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -394,8 +419,8 @@
    "docstring": "De Publicatie in dit bestand, of ReceptFout.",
    "explanation": "Reads a file.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [133]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::ReceptFout", "lines": [132, 135]}
+    {"target": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [134]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::ReceptFout", "lines": [133, 136]}
    ],
    "unresolved_calls": [],
    "external_calls": [".read_text", ".stat", "isinstance"],
@@ -408,20 +433,20 @@
    "name": "bestanden",
    "qualname": "bestanden",
    "kind": "function",
-   "lines": [138, 146],
+   "lines": [139, 147],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "De toetsbestanden waar een leraar ze zou zetten of downloaden, het nieuwste eerst.",
    "explanation": "Test files on this computer, newest first.",
    "calls": [
-    {"target": "leeravontuur/kern/paden.py::vindplaatsen", "lines": [141]}
+    {"target": "leeravontuur/kern/paden.py::vindplaatsen", "lines": [142]}
    ],
    "unresolved_calls": [],
    "external_calls": [".glob", ".resolve", ".stat", "sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::van_bestand", "lines": [76]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::van_bestand", "lines": [75]},
     {"caller": "tests/test_toets_delen.py::DeSchermen.test_een_bestand", "lines": [179]},
     {"caller": "tests/test_toets_delen.py::Delen.test_bestanden", "lines": [109]}
    ]
@@ -430,7 +455,7 @@
    "name": "voeg_toe",
    "qualname": "voeg_toe",
    "kind": "function",
-   "lines": [149, 154],
+   "lines": [150, 155],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "publicatie", "kind": "positional", "default": null, "annotation": null}
@@ -440,14 +465,14 @@
    "docstring": "Bewaart een toets van iemand anders bij de eigen toetsen. Staat ze er al, dan blijft die (met haar uur). Geeft de Publicatie.",
    "explanation": "Adds it to the own tests.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::bewaar", "lines": [153]},
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [151]}
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::bewaar", "lines": [154]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [152]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::probeer", "lines": [100, 105]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::probeer", "lines": [99, 104]},
     {"caller": "tests/test_toets_delen.py::Delen.test_wat_er_al_staat_blijft", "lines": [121]}
    ]
   }

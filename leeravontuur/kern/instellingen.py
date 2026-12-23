@@ -99,6 +99,9 @@ class Instellingen:
     # onderwerpen (menu-ids) die ouder/leraar uitzette: ze staan niet in het menu en niet in Leerstof (nu enkel Zelf schrijven)
     verborgen: list = field(default_factory=list)
 
+    # wat dit kind bij een toets anders krijgt, bv. {"tijd": 25} (kern/toetsen/aanpassing.py): de maatregel, nooit waarom
+    aanpassing: dict = field(default_factory=dict)
+
     def zet_zichtbaar(self, menu_id, zichtbaar):
         """Een onderwerp in het menu van dit kind zetten, of eruit. Wat het kind al deed, blijft bewaard."""
         self.verborgen = [m for m in self.verborgen if m != menu_id] + ([] if zichtbaar else [menu_id])
@@ -166,6 +169,8 @@ class Instellingen:
             self.check_later = ""
         if isinstance(self.dagdoel, bool) or self.dagdoel not in (0, 10, 20, 30, 40):   # regelmaat.KEUZES
             self.dagdoel = std.dagdoel
+        if not isinstance(self.aanpassing, dict):
+            self.aanpassing = {}
         if not isinstance(self.dagdoel_sinds, str):
             self.dagdoel_sinds = ""
         if not isinstance(self.leerjaar_vak, dict):

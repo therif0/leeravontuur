@@ -133,7 +133,8 @@ class App:
         self.s.pas_toe()
         self.zet_klokvenster()
         UH.zet_eigen(self.inst.eigen_titel, self.inst.eigen_tekst)   # Frans › Van buiten leren › Mijn eigen tekst
-        self.opslag.zet_algemeen("laatste_kind", kind.id)
+        if not self.opslag.is_gast(kind.id):
+            self.opslag.zet_algemeen("laatste_kind", kind.id)
         self.ververs_status()
 
     def zet_klokvenster(self, aan=None):

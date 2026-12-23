@@ -16,6 +16,7 @@ from ... import VERSIE
 from .. import klok
 from .. import punten as P
 from ..bewaarvorm import Onleesbaar, pak, pak_uit
+from . import aanpassing
 from . import matrijs as M
 from . import recept
 
@@ -63,6 +64,7 @@ class Afname:
         self.nummers = tuple(n for deel in self.delen for n in deel)
         self.nu = int(data["nu"])                       # de plaats van de vraag van nu; `aantal` = het overzicht
         self.staat = str(data["staat"])
+        self.aanpassing = aanpassing.lees(data.get("aanpassing"))   # wat er voor dit kind gold, voor het verslag
         self.keuzes = dict(data["keuzes"])              # hoe het rooster en de tabel stonden toen het kind begon
         self.begin, self.einde = str(data["begin"]), data.get("einde")
         self.versie = str(data["versie"])
@@ -79,12 +81,13 @@ class Afname:
         self._sinds, self._bewaard, self._hartslag = None, 0.0, 0.0
 
     @classmethod
-    def nieuw(cls, opslag, kind_id, toets, keuzes=None, poging=1, limiet=None, reden=""):
-        """Het kind begint. limiet = de minuten voor dit kind (None = zonder)."""
+    def nieuw(cls, opslag, kind_id, toets, keuzes=None, poging=1, limiet=None, reden="", anders=None):
+        """Het kind begint. limiet = de minuten voor dit kind (None = zonder), anders = zijn Aanpassing."""
         delen = recept.volgorde(toets, f"{toets.id}:{kind_id}:{poging}")
         a = cls(opslag, kind_id, toets, {"poging": poging, "delen": delen, "nu": 0, "staat": BEZIG, "versie": VERSIE,
                                          "keuzes": keuzes or {}, "begin": klok.iso(), "limiet": limiet, "gebruikt": 0,
                                          "gebeurd": [], "leven": klok.iso(), "loopt": True,
+                                         "aanpassing": anders and anders.data(),
                                          "onderwerpen": [(r.vaardigheid, r.menu) for r in toets.matrijs.regels]})
         a.meld(GESTART, reden)
         return a
@@ -114,7 +117,7 @@ class Afname:
     def bewaar(self):
         velden = ("poging", "delen", "nu", "staat", "keuzes", "begin", "einde", "versie", "limiet", "gebruikt", "gebeurd", "leven",
                   "loopt", "onderwerpen")
-        self.opslag.zet_algemeen(self._sleutel(AFNAME), json.dumps({v: getattr(self, v) for v in velden}))
+        self.opslag.zet_algemeen(self._sleutel(AFNAME), json.dumps({**{v: getattr(self, v) for v in velden}, "aanpassing": self.aanpassing.data()}))
 
     def bewaar_vraag(self):
         self._bewaard = time.monotonic()
@@ -247,8 +250,9 @@ class Afname:
 
     @property
     def verdient_punten(self):
-        """Punten voor het inleveren, nooit voor de score: minstens de helft is ingevuld, en één keer per toets."""
-        return 2 * len(self.leeg()) <= self.aantal and not self.kreeg_punten
+        """Punten voor het inleveren, nooit voor de score: minstens de helft is ingevuld, en één keer per toets.
+        In een klas geen (keuzes["punten"])."""
+        return self.keuzes.get("punten", True) and 2 * len(self.leeg()) <= self.aantal and not self.kreeg_punten
 
     @property
     def kreeg_punten(self):

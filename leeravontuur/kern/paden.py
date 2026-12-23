@@ -45,6 +45,11 @@ def documenten_map():
     return thuis / "Leeravontuur"
 
 
+def van_tekst(tekst):
+    """Een pad dat iemand typte of in het venster sleepte: met aanhalingstekens of ~ erbij."""
+    return Path(tekst.strip("\"' ")).expanduser().absolute()
+
+
 def vindplaatsen():
     """Waar iemand een bestand zou zetten of downloaden: Documenten (en Leeravontuur erin), Downloads en het bureaublad."""
     eigen, thuis = documenten_map(), Path.home()

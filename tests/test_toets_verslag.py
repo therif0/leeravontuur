@@ -35,6 +35,11 @@ DAG = datetime(2027, 1, 12, 9, 0).astimezone()
 
 class Basis(unittest.TestCase):
     def setUp(self):
+        documenten = tempfile.TemporaryDirectory()      # een test schrijft nooit in de echte Documenten
+        self.addCleanup(documenten.cleanup)
+        omgeving = mock.patch.dict(os.environ, LEERAVONTUUR_DOCUMENTEN=documenten.name)
+        omgeving.start()
+        self.addCleanup(omgeving.stop)
         self.opslag = Opslag()
         self.addCleanup(self.opslag.sluit)
         self.addCleanup(klok.zet, None)

@@ -107,8 +107,13 @@ class TestKinderenBeheren(OuderBasis):
 
     def test_timer_verbergen(self):
         o = self.met_wachtwoord(("Test", "5"))
-        self.beheer(o, ("klik_op", ("kies", 3)))
+        self.beheer(o, ("klik_op", ("kies", 2)), ("klik_op", ("kies", 7)), ESC)
         self.assertFalse(o.instellingen_van(o.kinderen()[0].id).timer_zichtbaar)
+
+    def test_meer_tijd_bij_een_toets(self):
+        o = self.met_wachtwoord(("Test", "5"))
+        self.beheer(o, ("klik_op", ("kies", 3)), ("klik_op", ("kies", 1)))
+        self.assertEqual(o.instellingen_van(o.kinderen()[0].id).aanpassing, {"tijd": 25})
 
     def test_pincode_instellen_en_gebruiken(self):
         o = self.met_wachtwoord(("Test", "5"))

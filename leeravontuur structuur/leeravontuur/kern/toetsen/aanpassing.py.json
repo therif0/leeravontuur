@@ -1,0 +1,296 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/toetsen/aanpassing.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 67,
+ "source_sha256": "42ecf87bec57c037fbfc8f929cdd67f03a7162c20073556f05b8dfece20b1c15",
+ "purpose": "What a child gets differently in a test: the measure, never the reason.",
+ "details": "The test goes before the child's own setting.",
+ "module_docstring": "Wat een kind bij een toets anders krijgt (werk/toetsen.md, \"Aanpassingen\"). We bewaren de maatregel, nooit waarom: dat is een gezondheidsgegeven van een kind.",
+ "imports": [
+  {"module": "re", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {
+   "module": "dataclasses",
+   "names": ["dataclass", "fields"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": [],
+   "internal": false
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/toetsen/afname.py",
+  "leeravontuur/kern/toetsen/publicatie.py",
+  "leeravontuur/terminal/schermen/ouder.py",
+  "leeravontuur/terminal/schermen/toetsklas.py",
+  "leeravontuur/terminal/schermen/toetsstart.py",
+  "tests/test_toets_klas.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.dataclass"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {"name": "ZONDER", "line": 10, "value_type": "UnaryOp", "value_preview": "-1", "explanation": ""},
+  {
+   "name": "TIJDEN",
+   "line": 11,
+   "value_type": "Tuple",
+   "value_preview": "(0, 25, 50, ZONDER)",
+   "explanation": ""
+  },
+  {"name": "MEEST", "line": 12, "value_type": "Constant", "value_preview": "200", "explanation": ""}
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Aanpassing",
+   "qualname": "Aanpassing",
+   "lines": [16, 37],
+   "bases": [],
+   "decorators": ["dataclass(frozen=True)"],
+   "docstring": "",
+   "explanation": "The measures of one child.",
+   "attributes": [
+    {"name": "tijd", "line": 17, "scope": "class", "value_preview": "0"}
+   ],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/toetsen/aanpassing.py::Aanpassing.__bool__", "lines": [20]},
+    {"caller": "leeravontuur/kern/toetsen/aanpassing.py::lees", "lines": [48]},
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::kies_aanpassing", "lines": [134, 135]},
+    {"caller": "tests/test_toets_klas.py::Aanpassingen.test_de_limiet", "lines": [311, 312]},
+    {"caller": "tests/test_toets_klas.py::Aanpassingen.test_in_het_verslag_de_maatregel", "lines": [334]}
+   ],
+   "methods": [
+    {
+     "name": "__bool__",
+     "qualname": "Aanpassing.__bool__",
+     "kind": "method",
+     "lines": [19, 20],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Is anything different?",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/aanpassing.py::Aanpassing", "lines": [20]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "limiet",
+     "qualname": "Aanpassing.limiet",
+     "kind": "method",
+     "lines": [22, 24],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "minuten", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De minuten voor dit kind, naar boven afgerond, of None zonder limiet.",
+     "explanation": "The minutes for this child.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "teksten",
+     "qualname": "Aanpassing.teksten",
+     "kind": "property",
+     "lines": [27, 29],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "Elke maatregel in gewone taal, voor het verslag en de menu's.",
+     "explanation": "Every measure in plain words.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/aanpassing.py::tijd_tekst", "lines": [29]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tekst",
+     "qualname": "Aanpassing.tekst",
+     "kind": "property",
+     "lines": [32, 33],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "The same in one line.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "data",
+     "qualname": "Aanpassing.data",
+     "kind": "method",
+     "lines": [35, 37],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Alleen wat afwijkt, voor de databank.",
+     "explanation": "Only what differs, to store.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["dataclasses.fields", "getattr"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "tijd_tekst",
+   "qualname": "tijd_tekst",
+   "kind": "function",
+   "lines": [40, 41],
+   "params": [
+    {"name": "tijd", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "In plain words.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/aanpassing.py::Aanpassing.teksten", "lines": [29]}
+   ]
+  },
+  {
+   "name": "lees",
+   "qualname": "lees",
+   "kind": "function",
+   "lines": [44, 48],
+   "params": [
+    {"name": "data", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De Aanpassing uit bewaarde gegevens; wat niet klopt, geldt niet.",
+   "explanation": "From stored data; what is wrong does not count.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/aanpassing.py::Aanpassing", "lines": [48]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["isinstance", "type"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/aanpassing.py::schoon", "lines": [53]},
+    {"caller": "leeravontuur/kern/toetsen/aanpassing.py::voor", "lines": [66, 67]},
+    {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.__init__", "lines": [67]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kind_beheren", "lines": [798, 826]},
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::aanpassingen", "lines": [145, 157]},
+    {"caller": "tests/test_toets_klas.py::Aanpassingen.test_wat_niet_klopt_geldt_niet", "lines": [316]}
+   ]
+  },
+  {
+   "name": "schoon",
+   "qualname": "schoon",
+   "kind": "function",
+   "lines": [51, 53],
+   "params": [
+    {"name": "data", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "{kind-id of klasnummer: gegevens}, zonder wat niet klopt.",
+   "explanation": "Cleans the measures of a test.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/aanpassing.py::lees", "lines": [53]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "lees(d).data",
+     "lines": [53],
+     "candidates": ["leeravontuur/kern/toetsen/aanpassing.py::Aanpassing.data"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["isinstance", "str"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/publicatie.py::lees", "lines": [68]},
+    {"caller": "tests/test_toets_klas.py::Aanpassingen.test_wat_niet_klopt_geldt_niet", "lines": [317]}
+   ]
+  },
+  {
+   "name": "klasnummer",
+   "qualname": "klasnummer",
+   "kind": "function",
+   "lines": [56, 59],
+   "params": [
+    {"name": "kind", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "\"12\" bij een kind van een andere computer (toetsmap.gast), anders \"\".",
+   "explanation": "The class number of a guest.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["re.search"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/aanpassing.py::voor", "lines": [64]},
+    {"caller": "tests/test_toets_klas.py::Gast.test_dezelfde_gast", "lines": [299]}
+   ]
+  },
+  {
+   "name": "voor",
+   "qualname": "voor",
+   "kind": "function",
+   "lines": [62, 67],
+   "params": [
+    {"name": "publicatie", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kind", "kind": "positional", "default": null, "annotation": null},
+    {"name": "inst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Wat er bij deze toets voor dit kind geldt.",
+   "explanation": "What holds for this child in this test.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/aanpassing.py::klasnummer", "lines": [64]},
+    {"target": "leeravontuur/kern/toetsen/aanpassing.py::lees", "lines": [66, 67]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::aanpassingen", "lines": [144]},
+    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.anders", "lines": [57]},
+    {"caller": "tests/test_toets_klas.py::Aanpassingen.test_wat_voorgaat", "lines": [327, 328, 331]}
+   ]
+  }
+ ]
+}

@@ -6,6 +6,7 @@ from ...kern.paden import documenten_map
 from ...kern.toetsen import afname as AF
 from ...kern.toetsen import publicatie as PB
 from ...kern.toetsen import resultaat as RS
+from ...kern.toetsen import toetsmap as TM
 from ...kern.toetsen import verslag as VS
 from ..resultaatoefenaar import GOED, HALF, TERUG_NAAR_FOUT, ResultaatOefenaar
 from ..scherm import ENTER, ENTER_TOETS, ESC
@@ -35,14 +36,25 @@ def uit_lijst(app, kr, vraag, lijst, keuze, van=0, volgende="Volgende", vorige="
 
 # ---- de leraar ----------------------------------------------------------------------------------------------------------
 
+def ververs(app, toetsen=None):
+    """Het werk uit de toetsmap ophalen. Geeft de regels die de leraar daarover moet weten."""
+    try:
+        stuk = TM.haal_op(app.opslag, toetsen)
+    except TM.MapWeg:
+        return ["! De toetsmap is er nu niet: dit is wat er de vorige keer in stond. Wat je nu vrijgeeft, vertrekt later."]
+    return [f"! {TB.hoeveel(stuk, 'bestand', 'bestanden')} in de toetsmap {'is' if stuk == 1 else 'zijn'} niet te lezen."] if stuk else []
+
+
 def toetsen(app, kr):
     """Elke toets waar een kind aan begon, de nieuwste eerst."""
     n = 0
     while True:
+        info = ververs(app)
         lijst = [p for p in PB.alle(app.opslag) if AF.van_toets(app.opslag, p.id)]
         if not lijst:
             return TB.zeg(app, kr, ["Er is nog geen toets gemaakt.", "", "Een toets klaarzetten doe je in Leeravontuur Toetsen."])
-        n = uit_lijst(app, kr, "Welke toets?", lijst, lambda p: (PB.naam(p), toets_info(app, p)), n, "Oudere toetsen", "Nieuwere toetsen")
+        n = uit_lijst(app, kr, "Welke toets?", lijst, lambda p: (PB.naam(p), toets_info(app, p)), n, "Oudere toetsen", "Nieuwere toetsen",
+                      info)
         if n is None:
             return None
         een_toets(app, [*kr, PB.naam(lijst[n])], lijst[n])
@@ -58,11 +70,12 @@ def toets_info(app, p):
 def een_toets(app, kr, p):
     n = 0
     while True:
+        info = ververs(app, [p])       # ook wat de leraar hier net deed, vertrekt zo naar de toetsmap
         alle, stuk = RS.van_toets(app.opslag, p.toets)
         mijn = RS.laatste(alle)
         klaar = [r for r in mijn if r.ingeleverd]
         vrij = [r for r in klaar if not r.vrijgegeven]
-        info = [f"! {TB.hoeveel(stuk, 'toets is', 'toetsen zijn')} niet meer te lezen."] if stuk else []
+        info += [f"! {TB.hoeveel(stuk, 'toets is', 'toetsen zijn')} niet meer te lezen."] if stuk else []
         niemand = "Er heeft nog niemand ingeleverd."
         k = app.s.menu(kr, f"{PB.naam(p)}  ·  ID {p.id}  ·  {leerjaren.NAMEN[p.toets.matrijs.leerjaar]}", [
             ("De kinderen", f"{len(klaar)} van {len(mijn)} klaar"), ("De klas", "wat ging goed, en welke vragen waren moeilijk?"),
@@ -213,6 +226,7 @@ def voor_het_kind(app, kr, r):
 
 def nieuwe_resultaten(app):
     """Bij de start van het gewone programma: een toets die de leraar vrijgaf en die het kind nog niet zag."""
+    TM.werk_bij(app.opslag, app.kind.id)
     for p, r in RS.nieuw_voor(app.opslag, app.kind.id):
         voor_het_kind(app, [app_naam(p)], r)
 

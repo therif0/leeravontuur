@@ -192,7 +192,7 @@ class Kern(unittest.TestCase):
 
     def test_een_ander_uur_houdt_het_id(self):
         p = ontwerp(OPTELLEN).publiceer(self.opslag)
-        q = PB.met_venster(self.opslag, p, OW.moment(date(2027, 1, 12), (9, 0)), OW.moment(date(2027, 1, 12), (9, 15)))
+        q = PB.verander(self.opslag, p, van=OW.moment(date(2027, 1, 12), (9, 0)), tot=OW.moment(date(2027, 1, 12), (9, 15)))
         self.assertEqual((q.id, len(PB.alle(self.opslag)), PB.laad(self.opslag, p.id).van), (p.id, 1, q.van))
 
     def test_het_overzicht_zegt_wat_scheelt(self):
@@ -380,7 +380,7 @@ class Schermen(unittest.TestCase):
         p = ontwerp(OPTELLEN).publiceer(self.opslag)
         voor = self.opslag.algemeen_met("")
         for toetsen in ([*[VOLGENDE] * 20, ord("2")], [*typ("1/2"), VOLGENDE, ESC, LINKS, ENTER]):
-            beelden = self.speel([*self.NAAR_LERAAR, ord("2"), ord("1"), ord("3"), *toetsen])
+            beelden = self.speel([*self.NAAR_LERAAR, ord("2"), ord("1"), ord("5"), *toetsen])
             self.assertIn("Er is niets bewaard.", beelden[-1])
             self.assertIn("De raming voor een kind is", beelden[-1])
         self.assertEqual(self.opslag.algemeen_met(""), voor)
@@ -388,24 +388,24 @@ class Schermen(unittest.TestCase):
 
     def test_variant_b_en_kopie(self):
         ontwerp(OPTELLEN).publiceer(self.opslag)
-        self.speel([*self.NAAR_LERAAR, ord("2"), ord("1"), ord("4"), *[VOLGENDE] * 20, ENTER, ENTER, LINKS, ENTER, ENTER])
+        self.speel([*self.NAAR_LERAAR, ord("2"), ord("1"), ord("6"), *[VOLGENDE] * 20, ENTER, ENTER, LINKS, ENTER, ENTER])
         self.assertEqual([PB.naam(p) for p in PB.alle(self.opslag)].count("Breuken · B"), 1)
         eerste = next(i for i, p in enumerate(PB.alle(self.opslag)) if not p.variant_van)
-        beelden = self.speel([*self.NAAR_LERAAR, ord("2"), ord("1") + eerste, ord("6"), *typ(" 2"), ENTER])
+        beelden = self.speel([*self.NAAR_LERAAR, ord("2"), ord("1") + eerste, ord("8"), *typ(" 2"), ENTER])
         self.assertIn("Breuken 2", beelden[-1])
         self.assertEqual([o.titel for o in OW.alle(self.opslag)], ["Breuken 2"])
 
     def test_wissen_kan_niet_als_een_kind_begon(self):
         p = ontwerp(OPTELLEN).publiceer(self.opslag)
         AF.Afname.nieuw(self.opslag, self.kind.id, p.toets)
-        beelden = self.speel([*self.NAAR_LERAAR, ord("2"), ord("1"), ord("8")])
+        beelden = self.speel([*self.NAAR_LERAAR, ord("2"), ord("1"), ord("0")])
         self.assertIn("Er begonnen al kinderen aan", beelden[-1])
         self.assertTrue(PB.alle(self.opslag))
 
     def test_wissen(self):
         ontwerp(OPTELLEN).publiceer(self.opslag)
         ontwerp(OPTELLEN, titel="Half").bewaar(self.opslag)
-        self.speel([*self.NAAR_LERAAR, ord("2"), ord("1"), ord("2"), LINKS, ENTER, ord("1"), ord("7"), LINKS, ENTER])
+        self.speel([*self.NAAR_LERAAR, ord("2"), ord("1"), ord("2"), LINKS, ENTER, ord("1"), ord("9"), LINKS, ENTER])
         self.assertEqual((OW.alle(self.opslag), PB.alle(self.opslag)), ([], []))
 
     def test_veel_toetsen(self):

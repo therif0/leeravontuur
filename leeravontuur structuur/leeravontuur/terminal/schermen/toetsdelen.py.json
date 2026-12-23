@@ -3,26 +3,33 @@
  "path": "leeravontuur/terminal/schermen/toetsdelen.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 105,
- "source_sha256": "db795b8e711e07d43c189094e3f13a5c20f45b8f2d3687219d014ae8ad03a46f",
+ "lines": 104,
+ "source_sha256": "85defb56338528655ec61c8dad437877c26b3ca8b0128057a1171bcea5468400",
  "purpose": "Sharing a test with a colleague, and opening one.",
  "details": "Warns that the code is the answer key.",
  "module_docstring": "Een toets delen met een collega, en een toets van een collega openen (kern/toetsen/deel.py).",
  "imports": [
-  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 3, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern",
    "names": ["klok", "leerjaren"],
    "alias": null,
-   "line": 5,
+   "line": 3,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py", "leeravontuur/kern/leerjaren.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.paden",
+   "names": ["van_tekst"],
+   "alias": null,
+   "line": 4,
+   "resolves_to": ["leeravontuur/kern/paden.py"],
    "internal": true
   },
   {
    "module": "leeravontuur.kern.toetsen",
    "names": ["deel"],
    "alias": null,
-   "line": 6,
+   "line": 5,
    "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/deel.py"],
    "internal": true
   },
@@ -30,7 +37,7 @@
    "module": "leeravontuur.kern.toetsen",
    "names": ["matrijs"],
    "alias": null,
-   "line": 7,
+   "line": 6,
    "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/matrijs.py"],
    "internal": true
   },
@@ -38,7 +45,7 @@
    "module": "leeravontuur.kern.toetsen",
    "names": ["publicatie"],
    "alias": null,
-   "line": 8,
+   "line": 7,
    "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/publicatie.py"],
    "internal": true
   },
@@ -46,7 +53,7 @@
    "module": "leeravontuur.kern.toetsen.recept",
    "names": ["AndereVragen", "ReceptFout"],
    "alias": null,
-   "line": 9,
+   "line": 8,
    "resolves_to": ["leeravontuur/kern/toetsen/recept.py"],
    "internal": true
   },
@@ -54,7 +61,7 @@
    "module": "leeravontuur.terminal",
    "names": ["klembord"],
    "alias": null,
-   "line": 10,
+   "line": 9,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/klembord.py"],
    "internal": true
   },
@@ -62,7 +69,7 @@
    "module": "leeravontuur.terminal.schermen",
    "names": ["toetsbouwer"],
    "alias": null,
-   "line": 11,
+   "line": 10,
    "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/toetsbouwer.py"],
    "internal": true
   },
@@ -70,7 +77,7 @@
    "module": "leeravontuur.terminal.schermen.toetsverslag",
    "names": ["mag_bewaren", "uit_lijst"],
    "alias": null,
-   "line": 12,
+   "line": 11,
    "resolves_to": ["leeravontuur/terminal/schermen/toetsverslag.py"],
    "internal": true
   }
@@ -80,13 +87,13 @@
  "constants": [
   {
    "name": "GEHEIM",
-   "line": 14,
+   "line": 13,
    "value_type": "List",
    "value_preview": "['! Wie de code of het bestand opent, ziet alle antwoorden. Geef ze a…",
    "explanation": ""
   },
-  {"name": "REGELS", "line": 16, "value_type": "Tuple", "value_preview": "(20, 100)", "explanation": ""},
-  {"name": "BREED", "line": 16, "value_type": "Tuple", "value_preview": "(20, 100)", "explanation": ""}
+  {"name": "REGELS", "line": 15, "value_type": "Tuple", "value_preview": "(20, 100)", "explanation": ""},
+  {"name": "BREED", "line": 15, "value_type": "Tuple", "value_preview": "(20, 100)", "explanation": ""}
  ],
  "registries": [],
  "classes": [],
@@ -95,7 +102,7 @@
    "name": "delen",
    "qualname": "delen",
    "kind": "function",
-   "lines": [19, 28],
+   "lines": [18, 27],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -106,12 +113,12 @@
    "docstring": "",
    "explanation": "Code or file.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::naam", "lines": [23]}
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::naam", "lines": [22]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.menu",
-     "lines": [23],
+     "lines": [22],
      "candidates": [
       "leeravontuur/terminal/scherm.py::Scherm.menu",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -127,7 +134,7 @@
    "name": "kopieer",
    "qualname": "kopieer",
    "kind": "function",
-   "lines": [31, 36],
+   "lines": [30, 35],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -138,9 +145,9 @@
    "docstring": "",
    "explanation": "Copies the code.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/deel.py::code", "lines": [32]},
-    {"target": "leeravontuur/terminal/klembord.py::kopieer", "lines": [32]},
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [33, 36]}
+    {"target": "leeravontuur/kern/toetsen/deel.py::code", "lines": [31]},
+    {"target": "leeravontuur/terminal/klembord.py::kopieer", "lines": [31]},
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [32, 35]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -151,7 +158,7 @@
    "name": "maak_bestand",
    "qualname": "maak_bestand",
    "kind": "function",
-   "lines": [39, 46],
+   "lines": [38, 45],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -162,9 +169,9 @@
    "docstring": "",
    "explanation": "Writes the file.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/deel.py::bewaar_bestand", "lines": [43]},
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [45, 46]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::mag_bewaren", "lines": [40]}
+    {"target": "leeravontuur/kern/toetsen/deel.py::bewaar_bestand", "lines": [42]},
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [44, 45]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::mag_bewaren", "lines": [39]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -175,7 +182,7 @@
    "name": "openen",
    "qualname": "openen",
    "kind": "function",
-   "lines": [51, 60],
+   "lines": [50, 59],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null}
@@ -188,7 +195,7 @@
    "unresolved_calls": [
     {
      "expr": "app.s.menu",
-     "lines": [55],
+     "lines": [54],
      "candidates": [
       "leeravontuur/terminal/scherm.py::Scherm.menu",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -199,14 +206,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::leraar", "lines": [89]}
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::leraar", "lines": [93]}
    ]
   },
   {
    "name": "van_code",
    "qualname": "van_code",
    "kind": "function",
-   "lines": [63, 72],
+   "lines": [62, 71],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null}
@@ -216,14 +223,14 @@
    "docstring": "Staat er een deelcode op het klembord, dan is dat ze; anders plakt de leraar ze zelf.",
    "explanation": "From the clipboard, or pasted.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/deel.py::is_code", "lines": [66]},
-    {"target": "leeravontuur/terminal/klembord.py::lees", "lines": [65]},
-    {"target": "leeravontuur/terminal/schermen/toetsdelen.py::probeer", "lines": [72]}
+    {"target": "leeravontuur/kern/toetsen/deel.py::is_code", "lines": [65]},
+    {"target": "leeravontuur/terminal/klembord.py::lees", "lines": [64]},
+    {"target": "leeravontuur/terminal/schermen/toetsdelen.py::probeer", "lines": [71]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.regels_invoer",
-     "lines": [67],
+     "lines": [66],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.regels_invoer"],
      "candidates_count": 1
     }
@@ -236,7 +243,7 @@
    "name": "van_bestand",
    "qualname": "van_bestand",
    "kind": "function",
-   "lines": [75, 88],
+   "lines": [74, 87],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null}
@@ -246,21 +253,22 @@
    "docstring": "",
    "explanation": "Choose a file.",
    "calls": [
-    {"target": "leeravontuur/kern/klok.py::datum", "lines": [78]},
-    {"target": "leeravontuur/kern/klok.py::van_bestand", "lines": [78]},
-    {"target": "leeravontuur/kern/toetsen/deel.py::bestanden", "lines": [76]},
-    {"target": "leeravontuur/terminal/schermen/toetsdelen.py::probeer", "lines": [88]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::uit_lijst", "lines": [77]}
+    {"target": "leeravontuur/kern/klok.py::datum", "lines": [77]},
+    {"target": "leeravontuur/kern/klok.py::van_bestand", "lines": [77]},
+    {"target": "leeravontuur/kern/paden.py::van_tekst", "lines": [86]},
+    {"target": "leeravontuur/kern/toetsen/deel.py::bestanden", "lines": [75]},
+    {"target": "leeravontuur/terminal/schermen/toetsdelen.py::probeer", "lines": [87]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::uit_lijst", "lines": [76]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.invoer",
-     "lines": [84],
+     "lines": [83],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.invoer"],
      "candidates_count": 1
     }
    ],
-   "external_calls": [".expanduser", "pathlib.Path"],
+   "external_calls": [],
    "dynamic": [],
    "called_by": []
   },
@@ -268,7 +276,7 @@
    "name": "probeer",
    "qualname": "probeer",
    "kind": "function",
-   "lines": [91, 105],
+   "lines": [90, 104],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -280,26 +288,26 @@
    "docstring": "Toont wat erin zit en vraagt of het bij de toetsen mag. Geeft de Publicatie, of None.",
    "explanation": "Shows what is in it, then adds it.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/deel.py::voeg_toe", "lines": [100, 105]},
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [98]},
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::naam", "lines": [99, 101]},
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [102]},
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [96, 99]}
+    {"target": "leeravontuur/kern/toetsen/deel.py::voeg_toe", "lines": [99, 104]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [97]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::naam", "lines": [98, 100]},
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [101]},
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [95, 98]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.bevestig",
-     "lines": [101],
+     "lines": [100],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.bevestig"],
      "candidates_count": 1
     },
-    {"expr": "lees", "lines": [94], "candidates": [], "candidates_count": 0}
+    {"expr": "lees", "lines": [93], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::van_bestand", "lines": [88]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::van_code", "lines": [72]}
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::van_bestand", "lines": [87]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::van_code", "lines": [71]}
    ]
   }
  ]
