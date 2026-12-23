@@ -1,0 +1,797 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_zelf_schrijven.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 168,
+ "source_sha256": "770cddd87ff2c859d0ad4f5042fc2fcfda62c64a796fe6749e451b5d58913fb3",
+ "purpose": "Tests of writing one's own text (1.23).",
+ "details": "Assignments, sheet, saving, handing in, and reading by parent or teacher.",
+ "module_docstring": "Zelf schrijven (Taal › Begrijpend lezen, 1.23): opdrachten, het blad, bewaren, inleveren en lezen door ouder/leraar.",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 2, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.punten",
+   "names": ["BONUS_TEKST"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": ["leeravontuur/kern/punten.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["zelf_schrijven"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/zelf_schrijven.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.terminal.schermen.ouder",
+   "names": ["Ouderdeel"],
+   "alias": null,
+   "line": 136,
+   "resolves_to": ["leeravontuur/terminal/schermen/ouder.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.app",
+   "names": ["App"],
+   "alias": null,
+   "line": 137,
+   "resolves_to": ["leeravontuur/terminal/app.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.nepscherm",
+   "names": ["NepScherm"],
+   "alias": null,
+   "line": 138,
+   "resolves_to": ["leeravontuur/terminal/nepscherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen.schrijven",
+   "names": ["LEESBREED", "tekst_regels"],
+   "alias": null,
+   "line": 148,
+   "resolves_to": ["leeravontuur/terminal/schermen/schrijven.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "F2",
+   "line": 14,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_F2, ('kruimel', 0))",
+   "explanation": "The F2 key."
+  },
+  {
+   "name": "TERUG",
+   "line": 14,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_F2, ('kruimel', 0))",
+   "explanation": "A click on the first breadcrumb."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestOpdrachten",
+   "qualname": "TestOpdrachten",
+   "lines": [17, 34],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The assignments.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elke_opdracht_is_volledig",
+     "qualname": "TestOpdrachten.test_elke_opdracht_is_volledig",
+     "kind": "method",
+     "lines": [18, 28],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: elke opdracht is volledig.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::opdrachten", "lines": [19]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertLess", ".assertRegex", ".assertTrue", "all", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_acht_per_leerjaar_en_niemand_zonder",
+     "qualname": "TestOpdrachten.test_acht_per_leerjaar_en_niemand_zonder",
+     "kind": "method",
+     "lines": [30, 34],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: acht per leerjaar en niemand zonder.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::voor", "lines": [32, 33, 34]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestSchrijfveld",
+   "qualname": "TestSchrijfveld",
+   "lines": [37, 80],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The sheet without a screen.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_regels_breken_op_een_spatie_en_verliezen_niets",
+     "qualname": "TestSchrijfveld.test_regels_breken_op_een_spatie_en_verliezen_niets",
+     "kind": "method",
+     "lines": [38, 42],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: regels breken op een spatie en verliezen niets.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.__init__", "lines": [39, 42]}
+     ],
+     "unresolved_calls": [
+      {"expr": "ZS.Schrijfveld('x' * 25).regels", "lines": [42], "candidates": [], "candidates_count": 8},
+      {"expr": "v.regels", "lines": [40], "candidates": [], "candidates_count": 8}
+     ],
+     "external_calls": [".assertEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_typen_wissen_en_bewegen",
+     "qualname": "TestSchrijfveld.test_typen_wissen_en_bewegen",
+     "kind": "method",
+     "lines": [44, 60],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: typen wissen en bewegen.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.__init__", "lines": [45, 54]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "v.naar_rand",
+       "lines": [59],
+       "candidates": ["leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.naar_rand"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "v.opzij",
+       "lines": [46, 52],
+       "candidates": ["leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.opzij"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "v.typ",
+       "lines": [47],
+       "candidates": [
+        "leeravontuur/kern/datumveld.py::DatumVeld.typ",
+        "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.typ",
+        "leeravontuur/terminal/schermen/schrijven.py::Schrijven.typ"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "v.verticaal",
+       "lines": [55, 57],
+       "candidates": ["leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.verticaal"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "v.waar",
+       "lines": [56, 58, 60],
+       "candidates": ["leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.waar"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "v.wis",
+       "lines": [49],
+       "candidates": [
+        "leeravontuur/kern/lopend.py::Stand.wis",
+        "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.wis",
+        "leeravontuur/terminal/klikzones.py::Klikzones.wis"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "v.wis_na",
+       "lines": [50],
+       "candidates": ["leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.wis_na"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_door_elkaar_blijft_de_cursor_altijd_in_de_tekst",
+     "qualname": "TestSchrijfveld.test_door_elkaar_blijft_de_cursor_altijd_in_de_tekst",
+     "kind": "method",
+     "lines": [62, 75],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: door elkaar blijft de cursor altijd in de tekst.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.__init__", "lines": [64]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "rng.choice((lambda: v.typ(rng.choice('a…",
+       "lines": [67],
+       "candidates": [],
+       "candidates_count": 0
+      },
+      {
+       "expr": "v.klik",
+       "lines": [69],
+       "candidates": [
+        "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.klik",
+        "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.klik",
+        "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.klik",
+        "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.klik",
+        "leeravontuur/venster/klokvenster.py::Venster.klik"
+       ],
+       "candidates_count": 5
+      },
+      {
+       "expr": "v.naar_rand",
+       "lines": [69],
+       "candidates": ["leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.naar_rand"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "v.opzij",
+       "lines": [68],
+       "candidates": ["leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.opzij"],
+       "candidates_count": 1
+      },
+      {"expr": "v.regels", "lines": [71], "candidates": [], "candidates_count": 8},
+      {
+       "expr": "v.typ",
+       "lines": [67],
+       "candidates": [
+        "leeravontuur/kern/datumveld.py::DatumVeld.typ",
+        "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.typ",
+        "leeravontuur/terminal/schermen/schrijven.py::Schrijven.typ"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "v.verticaal",
+       "lines": [68],
+       "candidates": ["leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.verticaal"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "v.waar",
+       "lines": [70],
+       "candidates": ["leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.waar"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertTrue",
+      ".choice",
+      ".random",
+      ".randrange",
+      "all",
+      "len",
+      "random.Random",
+      "range"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_langste_tekst",
+     "qualname": "TestSchrijfveld.test_langste_tekst",
+     "kind": "method",
+     "lines": [77, 80],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: langste tekst.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.__init__", "lines": [78]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "v.typ",
+       "lines": [79],
+       "candidates": [
+        "leeravontuur/kern/datumveld.py::DatumVeld.typ",
+        "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.typ",
+        "leeravontuur/terminal/schermen/schrijven.py::Schrijven.typ"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestScherm",
+   "qualname": "TestScherm",
+   "lines": [83, 164],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The screens of child and parent.",
+   "attributes": [
+    {"name": "o", "line": 86, "scope": "instance", "value_preview": null},
+    {"name": "kind", "line": 87, "scope": "instance", "value_preview": null},
+    {"name": "eerste", "line": 88, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "setUp",
+     "qualname": "TestScherm.setUp",
+     "kind": "method",
+     "lines": [84, 88],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A database with one child of year 5.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::voor", "lines": [88]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.kinderen",
+       "lines": [87],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".opslag", ".setUp", "super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "naar",
+     "qualname": "TestScherm.naar",
+     "kind": "method",
+     "lines": [90, 91],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "vararg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The keys to the assignments.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["test_schermen.naar"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_zelf_schrijven.py::TestScherm.test_alleen_kijken_verandert_niets",
+       "lines": [132]
+      },
+      {
+       "caller": "tests/test_zelf_schrijven.py::TestScherm.test_de_broodkruimel_en_een_afgesloten_venster_verliezen_niets",
+       "lines": [104, 106]
+      },
+      {
+       "caller": "tests/test_zelf_schrijven.py::TestScherm.test_een_leeg_blad_kan_niet_ingeleverd_worden",
+       "lines": [110]
+      },
+      {
+       "caller": "tests/test_zelf_schrijven.py::TestScherm.test_inleveren_lezen_en_verbeteren",
+       "lines": [116, 123]
+      },
+      {
+       "caller": "tests/test_zelf_schrijven.py::TestScherm.test_schrijven_stoppen_en_verder",
+       "lines": [97, 99]
+      }
+     ]
+    },
+    {
+     "name": "laad",
+     "qualname": "TestScherm.laad",
+     "kind": "method",
+     "lines": [93, 94],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The stored text of the first assignment.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::laad", "lines": [94]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_zelf_schrijven.py::TestScherm.test_alleen_kijken_verandert_niets",
+       "lines": [133]
+      },
+      {
+       "caller": "tests/test_zelf_schrijven.py::TestScherm.test_de_broodkruimel_en_een_afgesloten_venster_verliezen_niets",
+       "lines": [105, 107]
+      },
+      {
+       "caller": "tests/test_zelf_schrijven.py::TestScherm.test_een_leeg_blad_kan_niet_ingeleverd_worden",
+       "lines": [112]
+      },
+      {
+       "caller": "tests/test_zelf_schrijven.py::TestScherm.test_inleveren_lezen_en_verbeteren",
+       "lines": [117, 126]
+      },
+      {
+       "caller": "tests/test_zelf_schrijven.py::TestScherm.test_ouder_leest_en_schrijft_iets_bij",
+       "lines": [143]
+      },
+      {
+       "caller": "tests/test_zelf_schrijven.py::TestScherm.test_schrijven_stoppen_en_verder",
+       "lines": [98, 100]
+      }
+     ]
+    },
+    {
+     "name": "test_schrijven_stoppen_en_verder",
+     "qualname": "TestScherm.test_schrijven_stoppen_en_verder",
+     "kind": "method",
+     "lines": [96, 101],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: schrijven stoppen en verder.",
+     "calls": [
+      {"target": "tests/test_zelf_schrijven.py::TestScherm.laad", "lines": [98, 100]},
+      {"target": "tests/test_zelf_schrijven.py::TestScherm.naar", "lines": [97, 99]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [97, 99],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_broodkruimel_en_een_afgesloten_venster_verliezen_niets",
+     "qualname": "TestScherm.test_de_broodkruimel_en_een_afgesloten_venster_verliezen_niets",
+     "kind": "method",
+     "lines": [103, 107],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: de broodkruimel en een afgesloten venster verliezen niets.",
+     "calls": [
+      {"target": "tests/test_zelf_schrijven.py::TestScherm.laad", "lines": [105, 107]},
+      {"target": "tests/test_zelf_schrijven.py::TestScherm.naar", "lines": [104, 106]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [104, 106],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_leeg_blad_kan_niet_ingeleverd_worden",
+     "qualname": "TestScherm.test_een_leeg_blad_kan_niet_ingeleverd_worden",
+     "kind": "method",
+     "lines": [109, 112],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: een leeg blad kan niet ingeleverd worden.",
+     "calls": [
+      {"target": "tests/test_zelf_schrijven.py::TestScherm.laad", "lines": [112]},
+      {"target": "tests/test_zelf_schrijven.py::TestScherm.naar", "lines": [110]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [110],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_inleveren_lezen_en_verbeteren",
+     "qualname": "TestScherm.test_inleveren_lezen_en_verbeteren",
+     "kind": "method",
+     "lines": [114, 128],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: inleveren lezen en verbeteren.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::lees_na", "lines": [121, 128]},
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::nieuw", "lines": [120]},
+      {"target": "tests/test_zelf_schrijven.py::TestScherm.laad", "lines": [117, 126]},
+      {"target": "tests/test_zelf_schrijven.py::TestScherm.naar", "lines": [116, 123]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.punten_saldo",
+       "lines": [115, 119, 122],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [116, 123],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_alleen_kijken_verandert_niets",
+     "qualname": "TestScherm.test_alleen_kijken_verandert_niets",
+     "kind": "method",
+     "lines": [130, 133],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: alleen kijken verandert niets.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Tekst", "lines": [131]},
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::lees_na", "lines": [131]},
+      {"target": "tests/test_zelf_schrijven.py::TestScherm.laad", "lines": [133]},
+      {"target": "tests/test_zelf_schrijven.py::TestScherm.naar", "lines": [132]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [132],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_ouder_leest_en_schrijft_iets_bij",
+     "qualname": "TestScherm.test_ouder_leest_en_schrijft_iets_bij",
+     "kind": "method",
+     "lines": [135, 145],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: ouder leest en schrijft iets bij.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Tekst", "lines": [139]},
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::lever_in", "lines": [139]},
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [141]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [140]},
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.__init__", "lines": [142]},
+      {"target": "tests/test_zelf_schrijven.py::TestScherm.laad", "lines": [143]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "Ouderdeel(app).teksten",
+       "lines": [142],
+       "candidates": [
+        "leeravontuur/terminal/kladblad.py::Kladblad.teksten",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.teksten"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_lezer_toont_elk_woord_zonder_inspringen",
+     "qualname": "TestScherm.test_de_lezer_toont_elk_woord_zonder_inspringen",
+     "kind": "method",
+     "lines": [147, 153],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: de lezer toont elk woord zonder inspringen.",
+     "calls": [
+      {"target": "leeravontuur/terminal/schermen/schrijven.py::tekst_regels", "lines": [150]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".assertTrue", "all", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_wissen_van_een_kind_wist_de_teksten",
+     "qualname": "TestScherm.test_wissen_van_een_kind_wist_de_teksten",
+     "kind": "method",
+     "lines": [155, 158],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: wissen van een kind wist de teksten.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Tekst", "lines": [156]},
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::lever_in", "lines": [156]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.algemeen_met",
+       "lines": [158],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen_met"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.verwijder_kind",
+       "lines": [157],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.verwijder_kind"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_kapotte_gegevens_geven_een_leeg_blad",
+     "qualname": "TestScherm.test_kapotte_gegevens_geven_een_leeg_blad",
+     "kind": "method",
+     "lines": [160, 164],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: kapotte gegevens geven een leeg blad.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/zelf_schrijven.py::laad", "lines": [163, 164]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.zet_algemeen",
+       "lines": [162],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

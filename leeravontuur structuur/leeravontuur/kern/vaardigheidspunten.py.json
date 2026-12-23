@@ -3,18 +3,19 @@
  "path": "leeravontuur/kern/vaardigheidspunten.py",
  "kind": "python",
  "layer": "kern",
- "lines": 102,
- "source_sha256": "0643107c66d7dbc624a64b87885a8dc4afc83abfe433ae5e49c2310e2d0732aa",
+ "lines": 103,
+ "source_sha256": "924aa6c9afd6c3397bf30066d9f95684ad06c1d5271a149103b97b6218779958",
  "purpose": "Skill points, phase 1: how far a child is per skill, computed from the stored answers.",
  "details": "An Elo-like rating: 100 points = one school year. Never stored and shown nowhere in the program; only tools/vaardigheidspunten.py shows it.",
  "module_docstring": "Vaardigheidspunten, fase 1 (werk/vaardigheidspunten.md): onzichtbaar meten hoe ver een kind staat, per vaardigheid.",
  "imports": [
   {"module": "json", "names": [], "alias": null, "line": 13, "resolves_to": [], "internal": false},
+  {"module": "math", "names": [], "alias": null, "line": 14, "resolves_to": [], "internal": false},
   {
    "module": "dataclasses",
    "names": ["dataclass", "field"],
    "alias": null,
-   "line": 14,
+   "line": 15,
    "resolves_to": [],
    "internal": false
   },
@@ -22,7 +23,7 @@
    "module": "leeravontuur.kern",
    "names": ["leerjaren"],
    "alias": null,
-   "line": 16,
+   "line": 17,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerjaren.py"],
    "internal": true
   },
@@ -30,13 +31,14 @@
    "module": "leeravontuur.kern.snelrekenen",
    "names": ["MODI"],
    "alias": null,
-   "line": 17,
+   "line": 18,
    "resolves_to": ["leeravontuur/kern/snelrekenen.py"],
    "internal": true
   }
  ],
  "imported_by": ["tests/test_vaardigheidspunten.py", "tools/vaardigheidspunten.py"],
  "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["math.log10"], "dynamic": []},
   {
    "scope": "<class Stand>",
    "calls": [],
@@ -48,70 +50,70 @@
  "constants": [
   {
    "name": "PER_JAAR",
-   "line": 19,
+   "line": 20,
    "value_type": "Constant",
    "value_preview": "100",
    "explanation": "Points per school year."
   },
   {
    "name": "DOEL",
-   "line": 20,
+   "line": 21,
    "value_type": "Constant",
    "value_preview": "0.75",
    "explanation": "Share right at one's own level."
   },
   {
    "name": "SCHAAL",
-   "line": 21,
-   "value_type": "Constant",
-   "value_preview": "209.6",
+   "line": 22,
+   "value_type": "BinOp",
+   "value_preview": "PER_JAAR / math.log10(DOEL / (1 - DOEL))",
    "explanation": "Scale that gives 3 of 4 at one's own level and half a year higher."
   },
   {
    "name": "SNEL",
-   "line": 22,
+   "line": 23,
    "value_type": "Tuple",
    "value_preview": "(20, 40, 14)",
    "explanation": "Number of fast first questions."
   },
   {
    "name": "STAP_SNEL",
-   "line": 22,
+   "line": 23,
    "value_type": "Tuple",
    "value_preview": "(20, 40, 14)",
    "explanation": "Step size in those questions."
   },
   {
    "name": "STAP",
-   "line": 22,
+   "line": 23,
    "value_type": "Tuple",
    "value_preview": "(20, 40, 14)",
    "explanation": "Step size afterwards."
   },
   {
    "name": "LAAGST",
-   "line": 23,
+   "line": 24,
    "value_type": "Tuple",
    "value_preview": "(200, 900)",
    "explanation": "Lowest points."
   },
   {
    "name": "HOOGST",
-   "line": 23,
+   "line": 24,
    "value_type": "Tuple",
    "value_preview": "(200, 900)",
    "explanation": "Highest points."
   },
   {
    "name": "GENOEG",
-   "line": 24,
+   "line": 25,
    "value_type": "Constant",
    "value_preview": "10",
    "explanation": "Minimum number of questions for a number."
   },
   {
    "name": "GRENZEN",
-   "line": 25,
+   "line": 26,
    "value_type": "Tuple",
    "value_preview": "(0.0, 0.6, 0.7, 0.8, 0.9, 1.01)",
    "explanation": "Limits of the groups in klopt_het."
@@ -122,26 +124,26 @@
   {
    "name": "Stand",
    "qualname": "Stand",
-   "lines": [52, 77],
+   "lines": [53, 78],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "De punten van één vaardigheid, met het verloop (na elke vraag).",
    "explanation": "The points of one skill with their course.",
    "attributes": [
-    {"name": "vaardigheid", "line": 54, "scope": "class", "value_preview": null},
-    {"name": "start", "line": 55, "scope": "class", "value_preview": null},
-    {"name": "verloop", "line": 56, "scope": "class", "value_preview": "field(default_factory=list)"},
-    {"name": "voorspeld", "line": 57, "scope": "class", "value_preview": "field(default_factory=list)"}
+    {"name": "vaardigheid", "line": 55, "scope": "class", "value_preview": null},
+    {"name": "start", "line": 56, "scope": "class", "value_preview": null},
+    {"name": "verloop", "line": 57, "scope": "class", "value_preview": "field(default_factory=list)"},
+    {"name": "voorspeld", "line": 58, "scope": "class", "value_preview": "field(default_factory=list)"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/vaardigheidspunten.py::standen", "lines": [88]}
+    {"caller": "leeravontuur/kern/vaardigheidspunten.py::standen", "lines": [89]}
    ],
    "methods": [
     {
      "name": "punten",
      "qualname": "Stand.punten",
      "kind": "property",
-     "lines": [60, 61],
+     "lines": [61, 62],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -159,7 +161,7 @@
      "name": "aantal",
      "qualname": "Stand.aantal",
      "kind": "property",
-     "lines": [64, 65],
+     "lines": [65, 66],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -177,7 +179,7 @@
      "name": "genoeg",
      "qualname": "Stand.genoeg",
      "kind": "property",
-     "lines": [68, 69],
+     "lines": [69, 70],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -195,7 +197,7 @@
      "name": "erbij",
      "qualname": "Stand.erbij",
      "kind": "method",
-     "lines": [71, 77],
+     "lines": [72, 78],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
@@ -206,7 +208,7 @@
      "docstring": "",
      "explanation": "Moves the points after one answer; faster in the first questions.",
      "calls": [
-      {"target": "leeravontuur/kern/vaardigheidspunten.py::verwacht", "lines": [73]}
+      {"target": "leeravontuur/kern/vaardigheidspunten.py::verwacht", "lines": [74]}
      ],
      "unresolved_calls": [],
      "external_calls": ["max", "min"],
@@ -221,7 +223,7 @@
    "name": "van_leerjaar",
    "qualname": "van_leerjaar",
    "kind": "function",
-   "lines": [28, 30],
+   "lines": [29, 31],
    "params": [
     {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -234,8 +236,8 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/vaardigheidspunten.py::standen", "lines": [88]},
-    {"caller": "leeravontuur/kern/vaardigheidspunten.py::verwacht", "lines": [35]},
+    {"caller": "leeravontuur/kern/vaardigheidspunten.py::standen", "lines": [89]},
+    {"caller": "leeravontuur/kern/vaardigheidspunten.py::verwacht", "lines": [36]},
     {
      "caller": "tests/test_vaardigheidspunten.py::TestBerekening.test_drie_op_vier_op_het_eigen_niveau",
      "lines": [31]
@@ -246,7 +248,7 @@
    "name": "verwacht",
    "qualname": "verwacht",
    "kind": "function",
-   "lines": [33, 35],
+   "lines": [34, 36],
    "params": [
     {"name": "punten", "kind": "positional", "default": null, "annotation": null},
     {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null}
@@ -256,13 +258,13 @@
    "docstring": "De kans (0 tot 1) dat een vraag van dit leerjaar meteen juist is.",
    "explanation": "The chance that a question of this school year is right at once.",
    "calls": [
-    {"target": "leeravontuur/kern/vaardigheidspunten.py::van_leerjaar", "lines": [35]}
+    {"target": "leeravontuur/kern/vaardigheidspunten.py::van_leerjaar", "lines": [36]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/vaardigheidspunten.py::Stand.erbij", "lines": [73]},
+    {"caller": "leeravontuur/kern/vaardigheidspunten.py::Stand.erbij", "lines": [74]},
     {
      "caller": "tests/test_vaardigheidspunten.py::TestBerekening.test_drie_op_vier_op_het_eigen_niveau",
      "lines": [32, 33, 34]
@@ -274,7 +276,7 @@
    "name": "score",
    "qualname": "score",
    "kind": "function",
-   "lines": [38, 48],
+   "lines": [39, 49],
    "params": [
     {"name": "antwoord", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -287,7 +289,7 @@
    "external_calls": ["isinstance", "json.loads"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/vaardigheidspunten.py::standen", "lines": [89]},
+    {"caller": "leeravontuur/kern/vaardigheidspunten.py::standen", "lines": [90]},
     {
      "caller": "tests/test_vaardigheidspunten.py::TestBerekening.test_hulp_telt_half",
      "lines": [37, 38, 40, 42]
@@ -298,7 +300,7 @@
    "name": "standen",
    "qualname": "standen",
    "kind": "function",
-   "lines": [80, 90],
+   "lines": [81, 91],
    "params": [
     {"name": "antwoorden", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -307,14 +309,14 @@
    "docstring": "{vaardigheid: Stand} uit de bewaarde antwoorden van één kind, oudste eerst (opslag.antwoorden).",
    "explanation": "A Stand per skill from all answers of one child; quick maths is left out.",
    "calls": [
-    {"target": "leeravontuur/kern/vaardigheidspunten.py::Stand", "lines": [88]},
-    {"target": "leeravontuur/kern/vaardigheidspunten.py::score", "lines": [89]},
-    {"target": "leeravontuur/kern/vaardigheidspunten.py::van_leerjaar", "lines": [88]}
+    {"target": "leeravontuur/kern/vaardigheidspunten.py::Stand", "lines": [89]},
+    {"target": "leeravontuur/kern/vaardigheidspunten.py::score", "lines": [90]},
+    {"target": "leeravontuur/kern/vaardigheidspunten.py::van_leerjaar", "lines": [89]}
    ],
    "unresolved_calls": [
     {
      "expr": "s.erbij",
-     "lines": [89],
+     "lines": [90],
      "candidates": ["leeravontuur/kern/vaardigheidspunten.py::Stand.erbij"],
      "candidates_count": 1
     }
@@ -346,7 +348,7 @@
    "name": "klopt_het",
    "qualname": "klopt_het",
    "kind": "function",
-   "lines": [93, 102],
+   "lines": [94, 103],
    "params": [
     {"name": "alle", "kind": "positional", "default": null, "annotation": null}
    ],

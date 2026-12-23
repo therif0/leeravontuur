@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "kern",
  "lines": 800,
- "source_sha256": "fd413b3e0ed40ab0136a575d8feae01107e9987097743154cc6cd222711cf660",
+ "source_sha256": "53de9a352ecf5be0e1d8c5a3d7da387b23cd6ce5567b6df8db255f0a4f291cca",
  "purpose": "The database layer (SQLite): children, settings, sessions, answers, points, avatar, shop, repeat bin, parent secrets, backups and migrations.",
  "details": "Everything that is stored goes through the Opslag class (golden rule 4). Answers are only ever added, never changed (a database trigger aborts any UPDATE on them), every record has a UUID, and the schema grows only by appending a script to MIGRATIES (currently 5 versions; a copy of the database is made before any migration). Reading uses _lees/_een (a failure gives an empty or default result and sets `probleem`), writing uses _schrijf (a failure rolls back and sets `probleem`), so the child never sees a crash or lost work. A daily backup goes to the 'reserve' folder (7 kept) and is refreshed on closing; a corrupt file is set aside and the newest good backup restored; if even opening fails the program runs on an in-memory database and warns that progress is not saved. Since 1.3.0 samen() groups writes into one transaction.",
  "module_docstring": "De databank (SQLite): kinderen, instellingen per kind, sessies en antwoorden.",
@@ -358,7 +358,7 @@
      "external_calls": [".mkdir", "pathlib.Path"],
      "dynamic": [],
      "called_by": [
-      {"caller": "docs/tools/schermafdrukken.py::maak_voorbeeld", "lines": [180]},
+      {"caller": "docs/tools/schermafdrukken.py::maak_voorbeeld", "lines": [188]},
       {"caller": "leeravontuur/__main__.py::licentie_invoeren", "lines": [120]},
       {"caller": "leeravontuur/__main__.py::main", "lines": [205]},
       {"caller": "leeravontuur/__main__.py::wachtwoord_vergeten", "lines": [76]},
