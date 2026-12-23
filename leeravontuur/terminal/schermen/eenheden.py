@@ -162,4 +162,5 @@ def herhalen(scherm, kr, items):
 
 
 def spiekbrief(app, kr):
-    MatenOefenaar(app, kr).spiekbrief(kr, E.Maten())
+    """Het ene blad van alle maten in Leerstof, ook met Meten in het echt (dat heeft geen eigen plaats in het menu)."""
+    MatenOefenaar(app, kr).spiekbrief(kr, MatenMetEcht())

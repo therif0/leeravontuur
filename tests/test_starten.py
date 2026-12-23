@@ -17,7 +17,7 @@ def versie(opdracht):
     """De uitvoer van `<opdracht> --versie`, gestart vanuit een andere map (zoals een dubbelklik of snelkoppeling)."""
     uit = subprocess.run([*opdracht, "--versie"], cwd=Path.home(), capture_output=True, timeout=60,
                          stdin=subprocess.DEVNULL,  # een 'pause' in het .bat-bestand wacht dan niet
-                         env={**os.environ, "PYTHONIOENCODING": "utf-8"}, encoding="utf-8", errors="replace")
+                         env={**os.environ, "PYTHONIOENCODING": "utf-8", "LEERAVONTUUR_BIJWERKEN": "nee"}, encoding="utf-8", errors="replace")
     return uit.stdout
 
 

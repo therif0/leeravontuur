@@ -165,7 +165,9 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
 - [ ] **Een toets maken** (1.29.0): start *Leeravontuur Toetsen* › *Voor de leraar* › *Nieuwe toets*. Lukt het in 5 minuten, zonder uitleg? Kijk bij het
   nakijken of de uitwerking klopt, wissel een vraag, en doe de proefrit. Open de toets daarna als kind met het ID.
 - [ ] **Maten gemengd** (1.37.1): een paar reeksen, tot je een schaal afleest of bruto en netto krijgt. Antwoord juist, antwoord fout, en doe eens `F5` ›
-  *Leg het me uit*. Nergens *Oei, er ging iets mis*.
+  *Leg het me uit*: gaat de leerstof over jouw vraag? Nergens *Oei, er ging iets mis*.
+- [ ] **Bijwerken** (1.37.2): start met het startbestand, op Windows en op Linux. Na een nieuwe versie zie je even *Bijgewerkt: van versie … naar …*. Doe het
+  ook eens zonder internet: het programma start gewoon.
 - [ ] **De spin** (1.37.0): Getallen › Getallenkennis, tot er een spin komt. Kijkt ze naar het vakje waar je typt? Gaan de pijltjes naar waar je ze verwacht?
   Laat het testkind er een paar maken.
 - [ ] **Franse woorden** (1.36.0): Frans › Woordenschat › *Vrije tijd en op weg*, een reeks op Normaal. Kloppen de nieuwe woorden met wat het testkind op school

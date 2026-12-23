@@ -109,9 +109,9 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
         else:
             self.reeks(o, jaar, soort)
 
-    def spiekbrief(self, kr, o, v=None):
+    def spiekbrief(self, kr, o, v=None, weg=False):
         """De spiekbrief. Met een vraag v (vanuit de oefening, #20): bij het kopje van die vraag, en Esc = terug naar
-        de vraag."""
+        de vraag. weg = die vraag komt niet terug (F5: nog niet geleerd)."""
         if self.speelt_af:  # het kind las ze al
             return
         regels = []
@@ -120,7 +120,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
             regels += ([("", "")] if regels else []) + (x.spiekbrief() or [(x.naam, "accent"), ("", ""),
                                                                             (x.omschrijving, "")])
         regels = FT.leerstof(alle[0], regels) if alle else regels  # Frans: onderaan "Les consignes" (#180)
-        self.s.lezer(kr, regels, [("Esc", "terug naar je vraag" if v else "terug", ("terug",))],
+        self.s.lezer(kr, regels, [("Esc", "terug naar je vraag" if v and not weg else "terug", ("terug",))],
                      {k: None for k in (ESC, ord("q"), *ENTER, ("terug",))},
                      begin=o.kop_op_spiekbrief(v) if v is not None else None)
 
