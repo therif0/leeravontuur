@@ -33,6 +33,9 @@ def toetsen_voor(app, onderwerp):
 
 def start(app, onderwerp, toets, kr):
     """Wat er gebeurt na een toets op een onderwerp (kr eindigt op het onderwerp)."""
+    if onderwerp.id in app.toets_dicht():
+        app.nog_een_toets(kr)
+        return
     if toets != CU.SPIEK_TOETS and onderwerp.id in app.inst.niet_geleerd and not intussen_geleerd(app, onderwerp, kr):
         return
     app.gebruik.onderwerp(onderwerp.id)

@@ -49,6 +49,9 @@ class Winkeltijd:
     def op(self):
         return self.over <= 0
 
+    def tik(self):
+        """De tijd loopt vanzelf (`over`); bewaren gebeurt per minuut."""
+
     def sla_over(self, seconden):
         self.begin += seconden
 

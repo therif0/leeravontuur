@@ -2,8 +2,8 @@
 
 Van elke vraag apart bewaren we het antwoord, de getypte toetsen (zo komt ook het klad terug: het scherm speelt ze
 opnieuw af, zoals bij kern/lopend.py) en de tijd. Alles staat in `algemeen`, los van de gewone antwoorden:
-- `toets:<ID>`: de gepubliceerde toets met haar vragen zelf, zodat een update van het programma niets verandert;
-- `afname:<kind>:<ID>:<poging>`: waar het kind is;
+- `toets:<ID>`: de gepubliceerde toets (kern/toetsen/publicatie.py);
+- `afname:<kind>:<ID>:<poging>`: waar het kind is, de tijd en wat er gebeurde (de tijdlijn van het verslag);
 - `toetsvraag:<kind>:<ID>:<poging>:<vast nummer>`: één vraag.
 
 Bladeren telt vanaf 0, in de volgorde van dit kind; `nummer` geeft het vaste nummer, dat van de oplossingensleutel."""
@@ -18,24 +18,14 @@ from ..bewaarvorm import Onleesbaar, pak, pak_uit
 from . import matrijs as M
 from . import recept
 
-TOETS, AFNAME, VRAAG = "toets", "afname", "toetsvraag"   # het begin van de sleutels in `algemeen`
+AFNAME, VRAAG = "afname", "toetsvraag"   # het begin van de sleutels in `algemeen`
 BEZIG, INGELEVERD = "bezig", "ingeleverd"
 INGEVULD, OVERGESLAGEN, NIET_GEZIEN = "ingevuld", "overgeslagen", "niet gezien"
+# wat er gebeurde, voor de tijdlijn: elk {"wat", "uur"} en soms "reden" en "duur" (seconden)
+GESTART, PAUZE, VERDER, GESTOPT, WEG, HERVAT, TIJD_OP, INGELEVERD_ZELF, AFGESLOTEN, SLIEP = (
+    "gestart", "pauze", "verder", "gestopt", "weg", "hervat", "tijd op", "ingeleverd", "afgesloten", "computer sliep")
+HARTSLAG = 5.0           # seconden: zo vaak bewaren we dat het kind nog bezig is
 BEWAAR_NA = 1.0          # seconden: letters en cijfers gaan hoogstens zo vaak naar de databank, al de rest meteen
-
-
-# ---- de gepubliceerde toets -----------------------------------------------------------------------------------
-
-def bewaar_toets(opslag, toets):
-    opslag.zet_algemeen(f"{TOETS}:{toets.id}", json.dumps({"versie": VERSIE, "toets": pak(toets)}, ensure_ascii=False))
-
-
-def laad_toets(opslag, id_):
-    """De gepubliceerde toets, of None als ze hier niet staat of niet meer te lezen is."""
-    try:
-        return pak_uit(json.loads(opslag.algemeen(f"{TOETS}:{id_}") or "null")["toets"])
-    except (Onleesbaar, ValueError, KeyError, TypeError):
-        return None
 
 
 # ---- één vraag ----------------------------------------------------------------------------------------------------
@@ -62,6 +52,7 @@ class Vraagstaat:
 class Afname:
     """De Oefenaar gebruikt dit ook als zijn sessie: vraag_getoond, bezig en pauze meten de tijd per vraag."""
     met_punten, punten, op_rij, modus = False, 0, 0, "toets"
+    PAUZE, VERDER = PAUZE, VERDER
 
     def __init__(self, opslag, kind_id, toets, data):
         self.opslag, self.kind_id, self.toets, self.id = opslag, kind_id, toets, toets.id
@@ -73,18 +64,27 @@ class Afname:
         self.keuzes = dict(data["keuzes"])              # hoe het rooster en de tabel stonden toen het kind begon
         self.begin, self.einde = str(data["begin"]), data.get("einde")
         self.versie = str(data["versie"])
+        self.limiet = data["limiet"] and int(data["limiet"])   # minuten voor dit kind, of None
+        self.gebruikt = float(data["gebruikt"])         # seconden toetstijd: een pauze of onderbreking telt niet
+        self.gebeurd = list(data["gebeurd"])
+        self.leven = str(data["leven"])                 # het laatste teken van leven
+        self.loopt = bool(data["loopt"])                # viel het programma stil, dan staat dit nog aan
+        self.onderwerpen = [list(o) for o in data["onderwerpen"]]   # [vaardigheid, menu-id]: dicht zolang de toets niet af is
         self._vragen = dict(toets.vragen)
         if sorted(self.nummers) != sorted(self._vragen) or not 0 <= self.nu <= len(self.nummers):
             raise Onleesbaar("de afname past niet bij de toets")
         self.staten = {n: self._lees(n) for n in self.nummers}
-        self._sinds, self._bewaard = None, 0.0
+        self._sinds, self._bewaard, self._hartslag = None, 0.0, 0.0
 
     @classmethod
-    def nieuw(cls, opslag, kind_id, toets, keuzes=None, poging=1):
+    def nieuw(cls, opslag, kind_id, toets, keuzes=None, poging=1, limiet=None, reden=""):
+        """Het kind begint. limiet = de minuten voor dit kind (None = zonder)."""
         delen = recept.volgorde(toets, f"{toets.id}:{kind_id}:{poging}")
         a = cls(opslag, kind_id, toets, {"poging": poging, "delen": delen, "nu": 0, "staat": BEZIG, "versie": VERSIE,
-                                         "keuzes": keuzes or {}, "begin": klok.iso()})
-        a.bewaar()
+                                         "keuzes": keuzes or {}, "begin": klok.iso(), "limiet": limiet, "gebruikt": 0,
+                                         "gebeurd": [], "leven": klok.iso(), "loopt": True,
+                                         "onderwerpen": [(r.vaardigheid, r.menu) for r in toets.matrijs.regels]})
+        a.meld(GESTART, reden)
         return a
 
     @classmethod
@@ -110,7 +110,8 @@ class Afname:
             raise Onleesbaar(str(e)) from e
 
     def bewaar(self):
-        velden = ("poging", "delen", "nu", "staat", "keuzes", "begin", "einde", "versie")
+        velden = ("poging", "delen", "nu", "staat", "keuzes", "begin", "einde", "versie", "limiet", "gebruikt", "gebeurd", "leven",
+                  "loopt", "onderwerpen")
         self.opslag.zet_algemeen(self._sleutel(AFNAME), json.dumps({v: getattr(self, v) for v in velden}))
 
     def bewaar_vraag(self):
@@ -225,8 +226,55 @@ class Afname:
     def sluit_vraag(self):
         """Het kind gaat weg van deze vraag."""
         self._meet()
+        self._sinds = None
         self.bewaar_vraag()
 
-    def lever_in(self):
+    def lever_in(self, wat=INGELEVERD_ZELF, reden=""):
+        """Klaar: het kind levert in, de tijd is om, of de leraar sluit af."""
+        self._viel_stil()
         self.staat, self.einde = INGELEVERD, klok.iso()
+        self.meld(wat, reden)
+
+    # ---- toezicht: de tijd en wat er gebeurde ----
+
+    def meld(self, wat, reden="", uur=None, **meer):
+        self.gebeurd.append({"wat": wat, "uur": uur or klok.iso(), **({"reden": reden} if reden else {}), **meer})
+        self.leven = klok.iso()
+        self.loopt = wat != GESTOPT and self.staat == BEZIG
+        self.bewaar()
+
+    def leeft(self, seconden, meteen=False):
+        """Zoveel seconden toetstijd erbij, en af en toe bewaren dat het kind nog bezig is."""
+        self.gebruikt += seconden
+        nu = time.monotonic()
+        if not meteen and nu - self._hartslag < HARTSLAG:
+            return
+        self._hartslag, self.leven = nu, klok.iso()
+        self.bewaar()
+        if self._sinds is not None and self.staat == BEZIG and not self.in_overzicht:
+            self._meet()
+            self.bewaar_vraag()
+
+    def sliep(self, seconden):
+        """Het programma liep een tijd niet (bv. de laptop was dicht): dat is geen toetstijd, maar het verslag zegt het."""
+        self.pauze(seconden)
+        self.meld(SLIEP, duur=round(seconden))
+
+    def _viel_stil(self):
+        """Het venster ging dicht zonder dat het kind stopte of inleverde: het laatste teken van leven telt."""
+        if self.loopt and self.leven != klok.iso():
+            self.meld(WEG, uur=self.leven)
+
+    def hervat(self, reden):
+        if self.loopt:
+            self.meld(WEG, uur=self.leven)
+        self.meld(HERVAT, reden)
+
+    @property
+    def toon_tijd(self):
+        return self.keuzes.get("tijd", True)
+
+    def wissel_tijd(self):
+        """Het kind verbergt of toont de tijd."""
+        self.keuzes["tijd"] = not self.toon_tijd
         self.bewaar()

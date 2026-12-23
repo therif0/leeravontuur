@@ -1,0 +1,306 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/toetsen/toezicht.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 76,
+ "source_sha256": "cf8a0ee5f7e8baf69ec05dc567926c2e723ad47524ebf541b359f3534534072c",
+ "purpose": "Supervision of a test: the time, the reasons, and what is closed while a test is unfinished.",
+ "details": "Test time uses the monotonic clock, so changing the hour gives no extra time.",
+ "module_docstring": "Toezicht op een toets: de tijd, de redenen, en wat er dicht is zolang een toets onderbroken is.",
+ "imports": [
+  {"module": "json", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {"module": "math", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "time", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {
+   "module": "datetime",
+   "names": ["datetime", "timedelta"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["klok"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["afname"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/afname.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/terminal/app.py",
+  "leeravontuur/terminal/toetsoefenaar.py",
+  "leeravontuur/terminal/toezicht.py",
+  "tests/test_toets_toezicht.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["datetime.timedelta"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {"name": "ANDERE", "line": 15, "value_type": "Constant", "value_preview": "'andere'", "explanation": ""},
+  {
+   "name": "REDENEN",
+   "line": 16,
+   "value_type": "Tuple",
+   "value_preview": "('klas voorbereiden', 'te laat', 'ziek geweest', 'technisch probleem'…",
+   "explanation": ""
+  },
+  {
+   "name": "REDENEN_PAUZE",
+   "line": 17,
+   "value_type": "Tuple",
+   "value_preview": "('toilet', 'even rust', ANDERE)",
+   "explanation": ""
+  },
+  {
+   "name": "OPEN_NA",
+   "line": 18,
+   "value_type": "Call",
+   "value_preview": "timedelta(days=7)",
+   "explanation": ""
+  },
+  {"name": "MELDING_BIJ", "line": 19, "value_type": "Constant", "value_preview": "5", "explanation": ""},
+  {"name": "SLIEP", "line": 20, "value_type": "Constant", "value_preview": "30", "explanation": ""}
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Toetsklok",
+   "qualname": "Toetsklok",
+   "lines": [23, 60],
+   "bases": [],
+   "decorators": [],
+   "docstring": "De wekker van een toets (terminal/scherm.met_wekker): de tijd die het kind al gebruikte, en de limiet.",
+   "explanation": "The timer of a test.",
+   "attributes": [
+    {"name": "sinds", "line": 57, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.__init__", "lines": [46]}
+   ],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "Toetsklok.__init__",
+     "kind": "method",
+     "lines": [26, 27],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "afname", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "For one attempt.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["time.monotonic"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.__init__", "lines": [46]}
+     ]
+    },
+    {
+     "name": "tik",
+     "qualname": "Toetsklok.tik",
+     "kind": "method",
+     "lines": [29, 35],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Adds the time since the last tick; a long gap means the computer slept.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.afname.leeft",
+       "lines": [35],
+       "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.leeft"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.afname.sliep",
+       "lines": [33],
+       "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.sliep"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["time.monotonic"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "over",
+     "qualname": "Toetsklok.over",
+     "kind": "property",
+     "lines": [38, 40],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "Hoeveel seconden er nog zijn, of None zonder limiet.",
+     "explanation": "Seconds left, None without a limit.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["max"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "op",
+     "qualname": "Toetsklok.op",
+     "kind": "property",
+     "lines": [43, 44],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "Is the time up?",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "bijna_om",
+     "qualname": "Toetsklok.bijna_om",
+     "kind": "property",
+     "lines": [47, 50],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "De ene melding: één minuut lang, als er nog 5 minuten zijn. Bij een korte toets niet meteen in het begin.",
+     "explanation": "Show the one message at 5 minutes?",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tekst",
+     "qualname": "Toetsklok.tekst",
+     "kind": "method",
+     "lines": [52, 54],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Voor de titelbalk, in hele minuten (\"\" zonder limiet, of als het kind de tijd verbergt).",
+     "explanation": "Minutes left for the title bar.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["math.ceil"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "sla_over",
+     "qualname": "Toetsklok.sla_over",
+     "kind": "method",
+     "lines": [56, 57],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "seconden", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Seconds that do not count.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "bewaar",
+     "qualname": "Toetsklok.bewaar",
+     "kind": "method",
+     "lines": [59, 60],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Stores a sign of life now.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.afname.leeft",
+       "lines": [60],
+       "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.leeft"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "onderbroken",
+   "qualname": "onderbroken",
+   "kind": "function",
+   "lines": [65, 76],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
+    {"name": "nu", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "[(vaardigheid, menu-id)] van elke toets die dit kind begon en die nog niet af is: die onderwerpen en Leerstof zijn dicht in het gewone programma. Na OPEN_NA gaan ze vanzelf open; de toets blijft onderbroken.",
+   "explanation": "The topics of every unfinished test of a child, for at most 7 days.",
+   "calls": [
+    {"target": "leeravontuur/kern/klok.py::nu", "lines": [72]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.algemeen_met",
+     "lines": [69],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen_met"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["datetime.datetime.fromisoformat", "json.loads", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.toets_dicht", "lines": [96]},
+    {
+     "caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.test_vreemde_gegevens_houden_niets_dicht",
+     "lines": [430]
+    }
+   ]
+  }
+ ]
+}

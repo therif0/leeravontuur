@@ -1,0 +1,472 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/toezicht.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 113,
+ "source_sha256": "0604f48743654f800edbe63de20e017433ed529da3b3ce2287ddd9f0cc06143e",
+ "purpose": "Supervision screens: password, reason, pause and countdown.",
+ "details": "The core is in kern/toetsen/.",
+ "module_docstring": "Toezicht op een toets (werk/toetsen.md, E3): het wachtwoord, de redenen, de pauze en het aftellen. De kern: kern/toetsen/.",
+ "imports": [
+  {"module": "time", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["klok", "wachtwoord"],
+   "alias": null,
+   "line": 5,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py", "leeravontuur/kern/wachtwoord.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["toezicht"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/toezicht.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["digitaal", "vak"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/digitaal.py", "leeravontuur/terminal/vak.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["ENTER", "ENTER_TOETS", "ESC"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen.ouder",
+   "names": ["Ouderdeel"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": ["leeravontuur/terminal/schermen/ouder.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/terminal/schermen/toetsstart.py", "tests/test_toets_afname.py"],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "VRAAG_WACHTWOORD",
+   "line": 10,
+   "value_type": "Constant",
+   "value_preview": "'Wachtwoord van je leraar:'",
+   "explanation": ""
+  },
+  {"name": "MAX_REDEN", "line": 11, "value_type": "Constant", "value_preview": "60", "explanation": ""},
+  {"name": "BREED", "line": 12, "value_type": "Constant", "value_preview": "60", "explanation": ""}
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Toezicht",
+   "qualname": "Toezicht",
+   "lines": [15, 97],
+   "bases": [],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "What needs the teacher during a test.",
+   "attributes": [],
+   "instantiated_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.__init__", "lines": [20]},
+    {"caller": "tests/test_toets_afname.py::Kind.maak", "lines": [90]}
+   ],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "Toezicht.__init__",
+     "kind": "method",
+     "lines": [16, 17],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "app", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kruimel", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetswachtwoord", "kind": "positional", "default": "''", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "For one test.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["list"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.__init__", "lines": [20]},
+      {"caller": "tests/test_toets_afname.py::Kind.maak", "lines": [90]}
+     ]
+    },
+    {
+     "name": "mag",
+     "qualname": "Toezicht.mag",
+     "kind": "method",
+     "lines": [19, 32],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het toetswachtwoord van deze toets, of dat van ouder/leraar. False bij Esc.",
+     "explanation": "The test password or the parent/teacher password.",
+     "calls": [
+      {"target": "leeravontuur/kern/wachtwoord.py::controleer", "lines": [30]},
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.__init__", "lines": [24]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "Ouderdeel(self.app).toegang",
+       "lines": [24],
+       "candidates": ["leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toegang"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.app.opslag.ouder_wachtwoord",
+       "lines": [21],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.ouder_wachtwoord"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.s.invoer",
+       "lines": [27],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.invoer"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["any"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/toezicht.py::Toezicht.mag_met_reden", "lines": [44]},
+      {"caller": "leeravontuur/terminal/toezicht.py::Toezicht.pauze", "lines": [82]}
+     ]
+    },
+    {
+     "name": "reden",
+     "qualname": "Toezicht.reden",
+     "kind": "method",
+     "lines": [34, 41],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vraag", "kind": "positional", "default": null, "annotation": null},
+      {"name": "redenen", "kind": "positional", "default": "TZ.REDENEN", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De reden, voor het verslag, of None bij Esc.",
+     "explanation": "A ready reason, or typed.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.s.invoer",
+       "lines": [40],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.invoer"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.s.menu",
+       "lines": [37],
+       "candidates": [
+        "leeravontuur/terminal/scherm.py::Scherm.menu",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/toezicht.py::Toezicht.mag_met_reden", "lines": [44]}
+     ]
+    },
+    {
+     "name": "mag_met_reden",
+     "qualname": "Toezicht.mag_met_reden",
+     "kind": "method",
+     "lines": [43, 44],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vraag", "kind": "positional", "default": null, "annotation": null},
+      {"name": "redenen", "kind": "positional", "default": "TZ.REDENEN", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Password, then reason.",
+     "calls": [
+      {"target": "leeravontuur/terminal/toezicht.py::Toezicht.mag", "lines": [44]},
+      {"target": "leeravontuur/terminal/toezicht.py::Toezicht.reden", "lines": [44]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/toezicht.py::Toezicht.pauze", "lines": [71]}
+     ]
+    },
+    {
+     "name": "_wacht",
+     "qualname": "Toezicht._wacht",
+     "kind": "method",
+     "lines": [48, 66],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "regels", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tot", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een leeg vak met deze regels() midden op het scherm, tot tot() iets geeft (of Esc of Enter: dat).",
+     "explanation": "An empty box in the middle until something happens.",
+     "calls": [
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [61]}
+     ],
+     "unresolved_calls": [
+      {"expr": "regels", "lines": [57], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "s.cursor",
+       "lines": [56],
+       "candidates": [
+        "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
+        "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
+        "leeravontuur/terminal/scherm.py::Scherm.cursor"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "s.maat",
+       "lines": [59],
+       "candidates": [
+        "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
+        "leeravontuur/terminal/scherm.py::Scherm.maat",
+        "leeravontuur/venster/klokvenster.py::Venster.maat"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "s.nieuw",
+       "lines": [58],
+       "candidates": [
+        "leeravontuur/kern/lopend.py::Lopend.nieuw",
+        "leeravontuur/kern/toetsen/afname.py::Afname.nieuw",
+        "leeravontuur/terminal/scherm.py::Scherm.nieuw"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "s.put",
+       "lines": [63],
+       "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+       "candidates_count": 2
+      },
+      {
+       "expr": "s.te_klein",
+       "lines": [54],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.te_klein"],
+       "candidates_count": 1
+      },
+      {"expr": "s.toets", "lines": [64], "candidates": [], "candidates_count": 27},
+      {"expr": "tot", "lines": [52], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": ["enumerate", "len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/toezicht.py::Toezicht.aftellen", "lines": [95]},
+      {"caller": "leeravontuur/terminal/toezicht.py::Toezicht.pauze", "lines": [82]}
+     ]
+    },
+    {
+     "name": "pauze",
+     "qualname": "Toezicht.pauze",
+     "kind": "method",
+     "lines": [68, 85],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "afname", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "F9: wachtwoord en reden, dan een leeg scherm met alleen de pauzetijd. De toetstijd staat stil vanaf F9.",
+     "explanation": "F9: blank screen, the test time stands still.",
+     "calls": [
+      {"target": "leeravontuur/terminal/toezicht.py::Toezicht._wacht", "lines": [82]},
+      {"target": "leeravontuur/terminal/toezicht.py::Toezicht.mag", "lines": [82]},
+      {"target": "leeravontuur/terminal/toezicht.py::Toezicht.mag_met_reden", "lines": [71]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "afname.meld",
+       "lines": [75, 84],
+       "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.meld"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "afname.pauze",
+       "lines": [85],
+       "candidates": [
+        "leeravontuur/kern/sessie.py::Sessie.pauze",
+        "leeravontuur/kern/toetsen/afname.py::Afname.pauze",
+        "leeravontuur/terminal/scherm.py::Scherm.pauze",
+        "leeravontuur/terminal/toezicht.py::Toezicht.pauze"
+       ],
+       "candidates_count": 4
+      },
+      {
+       "expr": "s.wekker_stil",
+       "lines": [81],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.wekker_stil"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["round", "time.monotonic"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "regels",
+     "qualname": "Toezicht.pauze.regels",
+     "kind": "nested",
+     "lines": [78, 80],
+     "params": [],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The pause time.",
+     "calls": [
+      {"target": "leeravontuur/terminal/toezicht.py::minuten", "lines": [80]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "afname.leeft",
+       "lines": [79],
+       "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.leeft"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["time.monotonic"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "aftellen",
+     "qualname": "Toezicht.aftellen",
+     "kind": "method",
+     "lines": [87, 97],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "titel", "kind": "positional", "default": null, "annotation": null},
+      {"name": "begin", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Klaargezet: aftellen tot het begin (een datetime); dan start de toets vanzelf. False bij Esc.",
+     "explanation": "Counts down to the start.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::nu", "lines": [95]},
+      {"target": "leeravontuur/terminal/toezicht.py::Toezicht._wacht", "lines": [95]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "regels",
+     "qualname": "Toezicht.aftellen.regels",
+     "kind": "nested",
+     "lines": [89, 93],
+     "params": [],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The countdown text.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::nu", "lines": [90]},
+      {"target": "leeravontuur/terminal/toezicht.py::minuten", "lines": [93]},
+      {"target": "leeravontuur/terminal/toezicht.py::uur", "lines": [92]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".total_seconds"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "minuten",
+   "qualname": "minuten",
+   "kind": "function",
+   "lines": [100, 103],
+   "params": [
+    {"name": "seconden", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "90 -> \"1:30\".",
+   "explanation": "90 -> 1:30.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["divmod", "int", "max"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/toezicht.py::Toezicht.aftellen.regels", "lines": [93]},
+    {"caller": "leeravontuur/terminal/toezicht.py::Toezicht.pauze.regels", "lines": [80]}
+   ]
+  },
+  {
+   "name": "uur",
+   "qualname": "uur",
+   "kind": "function",
+   "lines": [106, 107],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "9.05 u.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.regels", "lines": [91, 93]},
+    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.vroeg", "lines": [103]},
+    {"caller": "leeravontuur/terminal/toezicht.py::Toezicht.aftellen.regels", "lines": [92]}
+   ]
+  },
+  {
+   "name": "grote_klok",
+   "qualname": "grote_klok",
+   "kind": "function",
+   "lines": [110, 113],
+   "params": [
+    {"name": "s", "kind": "positional", "default": null, "annotation": null},
+    {"name": "y", "kind": "positional", "default": null, "annotation": null},
+    {"name": "x", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het uur van de computer, groot: staat het fout, dan ziet de leraar het.",
+   "explanation": "The computer's time in big digits.",
+   "calls": [
+    {"target": "leeravontuur/kern/klok.py::nu", "lines": [112]},
+    {"target": "leeravontuur/terminal/digitaal.py::teken", "lines": [113]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.startscherm", "lines": [75]}
+   ]
+  }
+ ]
+}

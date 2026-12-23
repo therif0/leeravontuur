@@ -5,29 +5,35 @@
 - Enter bewaart en gaat verder. Wie weggaat zonder Enter: wat er staat, telt ook, als het een antwoord is. Waar Enter neemt
   waar de cursor staat (meerkeuze), moet het kind wel kiezen.
 - Uit: het maatje, tips, leerstof, punten, F5 en elk teken van juist of fout, ook in het klad.
+- De tijd in minuten (titelbalk), met één melding bij 5 minuten; F3 verbergt haar. Is ze om, dan telt wat er staat.
+- F9 = pauze en Esc = stoppen: allebei met het wachtwoord van de leraar weer verder (terminal/toezicht.py). F9 staat niet op het
+  scherm, wel in de handleiding.
 - Na de laatste vraag komt het overzicht; inleveren kan alleen daar.
 De kern (kern/toetsen/afname.py) bewaart per vraag het antwoord, de toetsen en de tijd."""
 
+import contextlib
 import curses
 from dataclasses import replace
 from types import SimpleNamespace
 
-from ..kern import reeks
+from ..kern import reeks, slot
 from ..kern.frans import taalniveau as FT
 from ..kern.toetsen import afname as AF
 from ..kern.toetsen.matrijs import opsomming
+from ..kern.toetsen.toezicht import MELDING_BIJ, Toetsklok
 from ..kern.werkwijze import zonder_nakijken
 from . import vak
 from .indeling import Rechthoek, oefenscherm
 from .oefenaar import HerspeelFout, Oefenaar
-from .scherm import ENTER, ENTER_TOETS, ESC, HULP, NIET_GELEERD, NIETS, TAAL, TAB, teken_van
+from .scherm import ENTER, ENTER_TOETS, ESC, HULP, NIET_GELEERD, NIETS, TAAL, TAB, TijdOp, teken_van
 from .vraag_gewoon import REGEL_NAKIJKEN, RUSTIG
 from .werkwijze import INVOER, KLAD
 
 STIL_BREED = 60                       # zo breed is de vraag in het midden minstens
-UIT = (HULP, NIET_GELEERD, RUSTIG)    # deze toetsen doen niets in een toets
+UIT = (HULP, NIET_GELEERD)    # deze toetsen doen niets in een toets
 TEKEN = {AF.INGEVULD: "●", AF.OVERGESLAGEN: "○", AF.NIET_GEZIEN: "·"}
-WEG = ("Wil je stoppen?", "Je toets is nog niet ingeleverd. Wat je al maakte, blijft bewaard.")
+PAUZE = curses.KEY_F9
+WEG = ("Wil je stoppen?", "Als je stopt, kan alleen je leraar je weer laten beginnen.", "Stoppen", "Verder werken")
 STOP = "stop"
 
 
@@ -35,9 +41,9 @@ class ToetsOefenaar(Oefenaar):
     rustig = True
     met_maatje = False
 
-    def __init__(self, app, afname):
+    def __init__(self, app, afname, toezicht):
         super().__init__(app, [f"Toets: {afname.toets.matrijs.titel}"])
-        self.afname = afname
+        self.afname, self.toezicht, self.klok = afname, toezicht, Toetsklok(afname)
         self.hulp = reeks.Hulp.TOETS
         self.totaal = afname.aantal
         self.enter_bewaart = True
@@ -70,15 +76,30 @@ class ToetsOefenaar(Oefenaar):
 
     def maak(self):
         """Tot het kind inlevert (True) of stopt (False)."""
-        status, self.s.status = (self.s.status, self.s.status_kort), ""
-        self.s.status_kort = ""
-        try:
-            while self.afname.staat == AF.BEZIG:
-                if (self.overzicht() if self.afname.in_overzicht else self.een_vraag()) == STOP:
-                    return False
+        af = self.afname
+        with self.bezig(), self.s.met_wekker(self.klok):
+            try:
+                while af.staat == AF.BEZIG:
+                    if (self.overzicht() if af.in_overzicht else self.een_vraag()) == STOP:
+                        af.meld(AF.GESTOPT)
+                        return False
+            except TijdOp:
+                af.lever_in(AF.TIJD_OP)
             return True
+
+    @contextlib.contextmanager
+    def bezig(self):
+        """Zolang de toets loopt: geen 2de venster, en Ctrl-C doet niets."""
+        from .app import zonder_onderbreken
+        s = self.s
+        s.in_toets = True
+        slot.zet_toets(True)
+        try:
+            with zonder_onderbreken():
+                yield
         finally:
-            self.s.status, self.s.status_kort = status
+            slot.zet_toets(False)
+            s.in_toets = False
 
     def een_vraag(self):
         af = self.afname
@@ -113,7 +134,14 @@ class ToetsOefenaar(Oefenaar):
                 self._speel_af(teken, toets)
                 continue
             teken()
-            k = s.toets(wacht())
+            try:
+                k = s.toets(wacht())
+                if self.voor_de_toets(k):
+                    continue
+            except TijdOp:   # wat er staat, telt
+                with s.wekker_stil():
+                    self.weg(t, toets, begin)
+                raise
             if k in (curses.KEY_RESIZE, NIETS, *UIT) or k == TAAL and FT.wissel(self.vraag_nu):
                 continue
             naar = {curses.KEY_PPAGE: nr - 1, curses.KEY_NPAGE: nr + 1}.get(k)
@@ -137,6 +165,17 @@ class ToetsOefenaar(Oefenaar):
             if t.goed is not None:   # bewaard (bewaar_antwoord)
                 af.ga(nr + 1)
                 return None
+
+    def voor_de_toets(self, k):
+        """De toetsen die bij elk scherm van de toets horen: F9 (pauze) en F3 (de tijd verbergen of tonen)."""
+        if k == PAUZE:
+            self.toezicht.pauze(self.afname)
+        elif k == RUSTIG and self.afname.limiet:
+            self.afname.wissel_tijd()
+        return k in (PAUZE, RUSTIG)
+
+    def tijd_knop(self):
+        return [("F3", f"tijd {'verbergen' if self.afname.toon_tijd else 'tonen'}", RUSTIG)] if self.afname.limiet else []
 
     def weg(self, t, toets, begin):
         """Het kind gaat weg zonder Enter: wat er staat, telt als het een antwoord is."""
@@ -170,12 +209,12 @@ class ToetsOefenaar(Oefenaar):
             wat = "de tekst" if self.in_tekst else "de vragen"
             uit = [("PgUp PgDn", f"door {wat}", None), ("Tab", "de vragen" if self.in_tekst else "de tekst", TAB)]
         for label, uitleg, actie in knoppen:
-            if actie in (*UIT, ESC, curses.KEY_NPAGE):
+            if actie in (*UIT, RUSTIG, ESC, curses.KEY_NPAGE):
                 continue
             if actie == ENTER_TOETS and uitleg != REGEL_NAKIJKEN and self.enter_bewaart:
                 uitleg = "bewaren"
             uit.append((label, zonder_nakijken(uitleg), actie))
-        return self.met_taalknop(uit + [("Esc", "stoppen", ESC)])
+        return self.met_taalknop(uit + self.tijd_knop() + [("Esc", "stoppen", ESC)])
 
     def vraag_titel(self, links, soort, nr, vrij, goed):
         af = self.afname
@@ -200,6 +239,8 @@ class ToetsOefenaar(Oefenaar):
             s.put(r.y + 1, x, "▶" if hier else TEKEN[stand], "accent" if hier else "")
             s.zones.voeg(r.y + 1, x, 1, tussen, ("vraag", i))
             x += tussen
+        if self.klok.bijna_om:
+            vak.label(s, r.onder - 1, r.x + 3, f"nog {MELDING_BIJ} minuten: werk rustig verder", "accent")
 
     # ---- het overzicht ----
 
@@ -213,7 +254,8 @@ class ToetsOefenaar(Oefenaar):
             n = af.aantal - len(leeg)
             naar = leeg[0] if leeg else 0
             s.cursor(False)
-            s.nieuw(self.kruimel, [("PgUp", "vorige", curses.KEY_PPAGE), ("Esc", "stoppen", ESC)], kader=False)
+            s.nieuw(self.kruimel, [("PgUp", "vorige", curses.KEY_PPAGE), *self.tijd_knop(), ("Esc", "stoppen", ESC)],
+                    kader=False)
             h, w = s.maat()
             ind = oefenscherm(h, w, maatje=False)
             self.teken_reeks(ind, af, None, None, False, None)
@@ -234,6 +276,8 @@ class ToetsOefenaar(Oefenaar):
                 x += len(tekst) + 6
             with s.bewaak(lambda: True, tekst=lambda: WEG):
                 k = s.toets()
+            if self.voor_de_toets(k):
+                continue
             if k == ESC:
                 return STOP
             if isinstance(k, tuple) and k[0] == "vraag":
