@@ -16,7 +16,9 @@ JAREN = ("3", "4", "5", "6", "m1")
 # Frans, aangevuld in 1.8 (werk/frans/aanvullen.md, A1 en A2). A3 en A4 zetten er hun onderwerpen bij.
 FRANS = tuple(f"frans.{x}" for x in (
     "lidwoorden.deel", "lidwoorden.samen", "lidwoorden.structuren", "zinnen.antwoorden", "zinnen.verbinden",
-    "lezen.naar_nl", "lezen.naar_fr", "lezen.raden", "cultuur.waar", "cultuur.belgie", "cultuur.weetjes"))
+    "lezen.naar_nl", "lezen.naar_fr", "lezen.raden", "cultuur.waar", "cultuur.belgie", "cultuur.weetjes",
+    "lidwoorden.bijvoeglijk", "woordenschat.woordveld", "voornaamwoorden.onderwerp", "voornaamwoorden.beklemtoond",
+    "voornaamwoorden.vragend", "voornaamwoorden.lijdend", "zinnen.bouwen", "zinnen.ontkennen", "zinnen.vragen"))
 FRANS_JAREN = ("5", "6")   # in het 4de begint Frans pas: kortere lijsten
 
 
