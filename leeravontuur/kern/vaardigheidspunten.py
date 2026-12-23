@@ -11,6 +11,7 @@ wie 500 punten heeft, maakt ongeveer 3 op 4 vragen van het 5de juist, en de helf
 """
 
 import json
+import math
 from dataclasses import dataclass, field
 
 from . import leerjaren
@@ -18,7 +19,7 @@ from .snelrekenen import MODI as SNELREKENEN
 
 PER_JAAR = 100
 DOEL = 0.75            # zoveel juist op het eigen niveau
-SCHAAL = 209.6         # zo is het 3 op 4 op het eigen niveau, en de helft bij een leerjaar hoger
+SCHAAL = PER_JAAR / math.log10(DOEL / (1 - DOEL))   # DOEL op het eigen niveau, de helft bij een leerjaar hoger
 SNEL, STAP_SNEL, STAP = 20, 40, 14
 LAAGST, HOOGST = 200, 900
 GENOEG = 10            # minder vragen: nog geen betrouwbaar getal
