@@ -533,9 +533,8 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         """Begrijpend lezen: het kind kiest zelf zijn tekst (1.3.1). Geeft de vragen van die tekst, of None bij Esc."""
         gezien = self.app.opslag.laatst_gezien(self.app.kind.id, o.id)
         rij = o.keuze(jaar, gezien)
-        opties = [(t["titel"], t.get("thema", "") + (" · las je al" if al else "")) for t, al in rij]
-        info = ["Je las al deze teksten al. Eerst komt wat het langst geleden is."] if all(al for _, al in rij) else []
-        i = self.s.menu(kr, "Welke tekst wil je lezen?", opties + [("Verras mij", "")], info)
+        opties, info = o.keuze_tekst(rij)
+        i = self.s.menu(kr, "Welke tekst wil je lezen?", opties + [("Verras mij", "")], [info] if info else [])
         if i is None:
             return None
         return [(o, v) for v in o.reeks_vragen(jaar, gezien, tekst=rij[i][0] if i < len(rij) else None)]

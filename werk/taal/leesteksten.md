@@ -1,6 +1,6 @@
 # Leesteksten waar je iets van leert
 
-**Status:** in aanbouw ("actie", 22/12/2026): L1 in 1.3.1. Alle aanbevelingen hieronder zijn goedgekeurd.
+**Status:** in aanbouw ("actie", 22/12/2026): L1 in 1.3.1, L2 en L5 (5de) in 1.5.0. Alle aanbevelingen hieronder zijn goedgekeurd.
 **Vak › domein:** Taal › Begrijpend lezen › Teksten lezen. Zie ook [begrijpend-lezen](../afgewerkt/taal/begrijpend-lezen.md).
 
 ## Waarom
@@ -80,7 +80,7 @@ Bronnen: Australian Museum, Sydney University Museum, Smithsonian, Natural Histo
 4. Welke thema's van de tabel moeten erbij of weg? (laat het testkind er 5 aanduiden: die komen eerst)
 5. Mag de tekst langer zijn dan nu (120–190 woorden)? (nee, even lang: het blijft een oefening van ± 10 minuten)
 
-## Ideeën van de ontwikkelaar (22/12, tijdens L1): wachten op "actie"
+## Ideeën van de ontwikkelaar (22/12, tijdens L1): "actie" op 22/12 (`werk/zelfstandig.md`)
 **A. Andere vragen bij dezelfde tekst.** Leest het kind een tekst opnieuw, dan krijgt het een tweede reeks vragen.
 - Elke tekst krijgt een reeks A en een reeks B van 5 à 6 vragen. Bij de eerste keer A, bij de tweede keer B, daarna om beurten.
 - Reeks B vraagt meer denkwerk (conclusie, woordbetekenis, mening), want het kind kent de tekst al.
@@ -105,6 +105,6 @@ pagina, niet scrollen.** Bladeren is gebouwd in 1.4.2 voor alle teksten; de lang
 
 ## Fasen (pas na "actie")
 - **L1** (gebouwd, 1.3.1): zelf kiezen, "Wist je dat?", de volgorde als alles gelezen is, de test; de eerste 10 teksten voor het 5de.
-- **L2:** nog 10 voor het 5de.
+- **L2** (gebouwd, 1.5.0): nog 10 voor het 5de.
 - **L3:** 20 voor het 6de. **L4:** 20 voor het 4de.
-- **L5 (voorstel):** andere vragen bij dezelfde tekst. **L6 (voorstel):** lange teksten op meer pagina's.
+- **L5** (gebouwd voor het 5de, 1.5.0): andere vragen bij dezelfde tekst; het 6de en het 4de samen met L3 en L4. **L6** (1.10): lange teksten op meer pagina's.

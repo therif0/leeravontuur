@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.5.0 — Meer te lezen
+- **Tien nieuwe teksten voor het 5de** bij Begrijpend lezen › Teksten lezen: *Je belt 112. Wat nu?*, *Hoe bouw je een piramide?*, *Een dag in het
+  oude Rome*, *Pest in de stad*, *De eerste boekdrukkers*, *Kinderen in de mijn*, *Windmolens op zee*, *De eerste fiets had geen trappers*,
+  *Waarom beeft de aarde?* en *Waarom slaap je?* Het 5de heeft nu 36 teksten.
+- **Een tekst opnieuw lezen is niet meer hetzelfde:** elke tekst van het 5de heeft een tweede reeks vragen, waarvoor je wat meer moet nadenken. Bij de
+  keuze staat dan *las je al, nieuwe vragen*. Daarna komen de twee reeksen om beurten.
+- **Raden aan de lengte lukt niet meer:** in de oudere teksten was het juiste antwoord vaak het langste. De foute keuzes zijn nu even lang.
+
 ## 1.4.3 — Een groter venster
 - **Het venster is voortaan minstens 120×30 tekens** (vroeger 80×24). Het best blijft 120×40.
 - **Het programma vraagt zelf een groter venster** als het te klein is. Lukt dat niet, dan zegt het scherm *Venster* wat je kan doen, bv. de letters
