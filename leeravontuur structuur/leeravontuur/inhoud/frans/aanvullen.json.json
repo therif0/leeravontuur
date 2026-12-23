@@ -1,0 +1,30 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/frans/aanvullen.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 30,
+ "source_sha256": "3b8eef4451d0501a74599a10c8d88c1f77aeba09688bee38c1db6e1865ad2ee4",
+ "purpose": "Short French messages with four words to fill in.",
+ "details": "Read by kern/frans/lezen.py (berichten), which makes one card per gap.",
+ "keys": ["lijst", "berichten"],
+ "shape": {
+  "lijst": "string",
+  "berichten": {
+   "$list": 25,
+   "$items": {
+    "id": "string",
+    "leerjaar": "number",
+    "regels": {"$items": "string", "$list": 5}
+   }
+  }
+ },
+ "read_by": ["leeravontuur/kern/frans/lezen.py"],
+ "field_notes": [
+  {"key": "lijst", "explanation": "The name of the list."},
+  {"key": "berichten", "explanation": "The messages."},
+  {"key": "berichten[].id", "explanation": "Stable id; the card id is this plus the number of the gap."},
+  {"key": "berichten[].leerjaar", "explanation": "School year of the message."},
+  {"key": "berichten[].regels", "explanation": "The lines; a word between [ ] becomes a numbered gap."}
+ ]
+}

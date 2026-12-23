@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.19.0 — De winkel dicht, voor de klas
+- **Ouder/leraar kiest wanneer de winkel open is:** altijd, na het dagdoel, of dicht (*Kinderen › kind › Dagdoel en winkel*). Is ze dicht, dan
+  is de kast dat ook: de avatar blijft zoals hij is, en de punten tellen gewoon verder. De schermkleuren kan het kind altijd kiezen.
+- **Nieuw: Voor een klas** (onderaan *Kinderen*). Eén keuze voor alle kinderen samen: de avatar blijft, winkel en kast dicht, geen beweging.
+
 ## 1.18.0 — Het taaldossier
 - **Nieuw bij Zinsontleding: Taaldossier.** Een kort verhaal van vijf zinnen, zoals het taaldossier van school. Per zin duid je het onderwerp, de
   persoonsvorm of de bijvoeglijke naamwoorden aan, en daarna zet je de zin in de verleden tijd. Je kiest zelf je verhaal; 24 verhalen, en doe je

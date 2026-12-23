@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/tekst.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 65,
- "source_sha256": "459ceb8e37eb577eec829d1c4571e165fcea23307644d3a9f82788b01ada9216",
+ "lines": 72,
+ "source_sha256": "6893511e486929af21f515f36bbed76d2219ec66f82f140cdeb120c3cd2cdc71",
  "purpose": "Wrapping text for a panel in one place, so every screen breaks a message, hint or explanation the same way.",
  "details": "Added in 0.43.1 (consistency audit). Used by oefenscherm, vraag_gewoon, vraag_object, taalvakken, vraagstukvakken and vak.py. The line limits per kind of text are in terminal/indeling.py.",
  "module_docstring": "Tekst afbreken voor een vak: één plaats, zodat elk scherm een melding, hint of uitleg op dezelfde manier breekt.",
@@ -48,6 +48,7 @@
   "tests/test_pdca_herstel.py",
   "tests/test_pdca_taal.py",
   "tests/test_t8_lezen.py",
+  "tests/test_taaldossier.py",
   "tests/test_verhoudingen.py",
   "tests/test_w5_meten.py"
  ],
@@ -132,11 +133,12 @@
     {"caller": "leeravontuur/terminal/scherm.py::Scherm._gebroken", "lines": [712]},
     {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_uitleg", "lines": [113]},
     {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [55, 64]},
-    {"caller": "leeravontuur/terminal/tekst.py::hint_regels", "lines": [47]},
-    {"caller": "leeravontuur/terminal/tekst.py::melding_regels", "lines": [34, 36]},
-    {"caller": "leeravontuur/terminal/tekst.py::uitleg_regels", "lines": [55]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [532, 533]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [276, 361]},
+    {"caller": "leeravontuur/terminal/tekst.py::hint_regels", "lines": [54]},
+    {"caller": "leeravontuur/terminal/tekst.py::melding_regels", "lines": [41, 43]},
+    {"caller": "leeravontuur/terminal/tekst.py::uitleg_regels", "lines": [62]},
+    {"caller": "leeravontuur/terminal/tekst.py::vraag_regels", "lines": [35]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [535, 536]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [364]},
     {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken_tip", "lines": [226]},
     {"caller": "leeravontuur/terminal/vraag_object.py::vraag_regels", "lines": [37]},
     {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.groei_tip", "lines": [280]},
@@ -172,10 +174,37 @@
    ]
   },
   {
+   "name": "vraag_regels",
+   "qualname": "vraag_regels",
+   "kind": "function",
+   "lines": [31, 35],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
+    {"name": "breed", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een vraag die niet op één regel past. Een opdracht met een zin erachter (\"Wat betekent: J'ai un chat noir.\") breekt eerst na de dubbele punt, zodat de zin aan een nieuwe regel begint.",
+   "explanation": "A question that doesn't fit on one line: an instruction with a sentence after it breaks after the colon first.",
+   "calls": [
+    {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [35]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [279]},
+    {
+     "caller": "tests/test_taaldossier.py::Scherm.test_een_lange_vraag_breekt_tussen_de_opdracht_en_de_zin",
+     "lines": [116, 118]
+    }
+   ]
+  },
+  {
    "name": "melding_regels",
    "qualname": "melding_regels",
    "kind": "function",
-   "lines": [31, 37],
+   "lines": [38, 44],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
     {"name": "breed", "kind": "positional", "default": null, "annotation": null},
@@ -186,14 +215,14 @@
    "docstring": "Een melding in hoogstens zoveel regels. Past ze niet, dan valt eerst \" Probeer nog eens.\" weg (het Maatje zegt het ook), zodat de uitleg zelf nooit halverwege stopt (F6: \"Probeer nog\" bleef staan).",
    "explanation": "A message in at most n lines; ' Probeer nog eens.' drops first.",
    "calls": [
-    {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [34, 36]}
+    {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [41, 43]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [209]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [357]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [360]},
     {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [169]},
     {
      "caller": "tests/test_f6_frans.py::TestMeldingPast.test_probeer_nog_eens_valt_weg_als_het_niet_past",
@@ -205,7 +234,7 @@
    "name": "hint_regels",
    "qualname": "hint_regels",
    "kind": "function",
-   "lines": [40, 47],
+   "lines": [47, 54],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
     {"name": "breed", "kind": "positional", "default": null, "annotation": null}
@@ -215,7 +244,7 @@
    "docstring": "Een hint met \" · \" ertussen: een nieuwe regel tussen de stukken, niet midden in een stuk.",
    "explanation": "Wraps a hint made of ' · '-separated pieces, breaking between pieces rather than inside one.",
    "calls": [
-    {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [47]}
+    {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [54]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len"],
@@ -223,7 +252,7 @@
    "called_by": [
     {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [210]},
     {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [56]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [358]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [361]},
     {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [170]},
     {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [347]},
     {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraag_rijen", "lines": [161]},
@@ -235,7 +264,7 @@
    "name": "uitleg_regels",
    "qualname": "uitleg_regels",
    "kind": "function",
-   "lines": [50, 56],
+   "lines": [57, 63],
    "params": [
     {"name": "uitleg", "kind": "positional", "default": null, "annotation": null},
     {"name": "breed", "kind": "positional", "default": null, "annotation": null}
@@ -245,7 +274,7 @@
    "docstring": "De regels van het vak \"Wat ging er mis?\", gebroken op breed: (tekst, rol); een regel zonder rol springt in.",
    "explanation": "The (text, role) lines of the 'Wat ging er mis?' panel; lines without a role are indented.",
    "calls": [
-    {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [55]}
+    {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [62]}
    ],
    "unresolved_calls": [],
    "external_calls": ["isinstance"],
@@ -254,8 +283,8 @@
     {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [216]},
     {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [222]},
     {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_uitleg", "lines": [211]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [426]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [365]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [429]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [368]},
     {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [189, 190]}
    ]
   },
@@ -263,7 +292,7 @@
    "name": "klein",
    "qualname": "klein",
    "kind": "function",
-   "lines": [59, 65],
+   "lines": [66, 72],
    "params": [
     {"name": "naam", "kind": "positional", "default": null, "annotation": null}
    ],

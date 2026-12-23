@@ -1,0 +1,434 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_taaldossier.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 122,
+ "source_sha256": "6c72dbcf651838219fdf7d18e55cccb21ec4a4d138c618f33c8feb76dac63aa5",
+ "purpose": "Tests of Taaldossier (1.18).",
+ "details": "Stories, series, checking and the shared input.",
+ "module_docstring": "Taal › Zinsontleding › Taaldossier (1.18, #157): de verhalen, de reeksen, het nakijken en het scherm.",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "re", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["spelling"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/spelling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["taaldossier"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/taaldossier.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal.zinnen",
+   "names": ["LT"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/taal/zinnen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.spellingstappen",
+   "names": ["SpellingInvoer"],
+   "alias": null,
+   "line": 100,
+   "resolves_to": ["leeravontuur/terminal/spellingstappen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.tekst",
+   "names": ["vraag_regels"],
+   "alias": null,
+   "line": 115,
+   "resolves_to": ["leeravontuur/terminal/tekst.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "O",
+   "line": 11,
+   "value_type": "Attribute",
+   "value_preview": "TD.TAALDOSSIER",
+   "explanation": "The topic."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Verhalen",
+   "qualname": "Verhalen",
+   "lines": [20, 42],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The stories.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elk_verhaal_klopt",
+     "qualname": "Verhalen.test_elk_verhaal_klopt",
+     "kind": "method",
+     "lines": [22, 38],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Five sentences; subject, verb and adjectives occur in the sentence; number matches in both tenses.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [29]},
+      {"target": "leeravontuur/kern/taal/taaldossier.py::verhalen", "lines": [23, 25]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".assertNotEqual", ".assertNotIn", ".assertTrue", ".subTest", "len", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_genoeg_verhalen_per_leerjaar",
+     "qualname": "Verhalen.test_genoeg_verhalen_per_leerjaar",
+     "kind": "method",
+     "lines": [40, 42],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "At least eight stories per school year.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/taaldossier.py::verhalen", "lines": [42]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertGreaterEqual", "sum"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Reeksen",
+   "qualname": "Reeksen",
+   "lines": [45, 60],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The series.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_een_reeks_is_een_verhaal_en_daarna_de_andere_vragen",
+     "qualname": "Reeksen.test_een_reeks_is_een_verhaal_en_daarna_de_andere_vragen",
+     "kind": "method",
+     "lines": [47, 55],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A series is one story; the next time other questions come.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "O.reeks_vragen",
+       "lines": [49, 52],
+       "candidates": ["leeravontuur/kern/taal/lezen.py::TekstenLezen.reeks_vragen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "O.zoek_tekst",
+       "lines": [48],
+       "candidates": [
+        "leeravontuur/kern/taal/lezen.py::TekstenLezen.zoek_tekst",
+        "leeravontuur/kern/taal/taaldossier.py::Taaldossier.zoek_tekst"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertNotEqual", "set", "zip"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_herhalen_maakt_dezelfde_vraag",
+     "qualname": "Reeksen.test_herhalen_maakt_dezelfde_vraag",
+     "kind": "method",
+     "lines": [57, 60],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Reviewing rebuilds the same question from its key.",
+     "calls": [
+      {"target": "tests/test_taaldossier.py::alle_vragen", "lines": [58]}
+     ],
+     "unresolved_calls": [
+      {"expr": "O.maak_met", "lines": [59], "candidates": [], "candidates_count": 55},
+      {"expr": "O.onderwerp_van_sleutel", "lines": [59], "candidates": [], "candidates_count": 24},
+      {
+       "expr": "O.parameters",
+       "lines": [59],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Nakijken",
+   "qualname": "Nakijken",
+   "lines": [63, 94],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Checking answers.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_het_juiste_antwoord_is_juist_en_de_tips_verklappen_niets",
+     "qualname": "Nakijken.test_het_juiste_antwoord_is_juist_en_de_tips_verklappen_niets",
+     "kind": "method",
+     "lines": [65, 71],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The right answer is right; hints don't contain it.",
+     "calls": [
+      {"target": "tests/test_taaldossier.py::alle_vragen", "lines": [66]}
+     ],
+     "unresolved_calls": [
+      {"expr": "O.diagnose", "lines": [69], "candidates": [], "candidates_count": 65},
+      {"expr": "O.lees_vraag", "lines": [68], "candidates": [], "candidates_count": 27},
+      {"expr": "O.nakijken", "lines": [68], "candidates": [], "candidates_count": 23},
+      {"expr": "O.tips", "lines": [71], "candidates": [], "candidates_count": 18}
+     ],
+     "external_calls": [".assertIsNone", ".assertNotIn", ".assertTrue", ".subTest", "re.findall"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_onderwerp_staat_aan_elkaar",
+     "qualname": "Nakijken.test_het_onderwerp_staat_aan_elkaar",
+     "kind": "method",
+     "lines": [73, 78],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "'de lamp de hele straat': de tweede 'de' hoort niet bij het onderwerp.",
+     "explanation": "The same word elsewhere in the sentence is not part of the subject.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "O.gegeven_tekst",
+       "lines": [77],
+       "candidates": [
+        "leeravontuur/kern/taal/aanduiden.py::Aanduiden.gegeven_tekst",
+        "leeravontuur/kern/taal/spelling.py::Spelling.gegeven_tekst",
+        "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.gegeven_tekst"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "O.vraag", "lines": [76], "candidates": [], "candidates_count": 15},
+      {
+       "expr": "O.zoek_tekst",
+       "lines": [75],
+       "candidates": [
+        "leeravontuur/kern/taal/lezen.py::TekstenLezen.zoek_tekst",
+        "leeravontuur/kern/taal/taaldossier.py::Taaldossier.zoek_tekst"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_denkfouten",
+     "qualname": "Nakijken.test_denkfouten",
+     "kind": "method",
+     "lines": [80, 94],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Each misconception is recognised.",
+     "calls": [
+      {
+       "target": "tests/test_taaldossier.py::Nakijken.test_denkfouten.code",
+       "lines": [87, 88, 89, 90, 91, 92, 93, 94]
+      }
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "O.zoek_tekst",
+       "lines": [81],
+       "candidates": [
+        "leeravontuur/kern/taal/lezen.py::TekstenLezen.zoek_tekst",
+        "leeravontuur/kern/taal/taaldossier.py::Taaldossier.zoek_tekst"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIsNone"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "code",
+     "qualname": "Nakijken.test_denkfouten.code",
+     "kind": "nested",
+     "lines": [83, 86],
+     "params": [
+      {"name": "soort", "kind": "positional", "default": null, "annotation": null},
+      {"name": "antwoord", "kind": "positional", "default": null, "annotation": null},
+      {"name": "zin", "kind": "positional", "default": "0", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The misconception code for an answer.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "O.diagnose", "lines": [85], "candidates": [], "candidates_count": 65},
+      {"expr": "O.vraag", "lines": [85], "candidates": [], "candidates_count": 15}
+     ],
+     "external_calls": ["next", "random.Random"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_taaldossier.py::Nakijken.test_denkfouten",
+       "lines": [87, 88, 89, 90, 91, 92, 93, 94]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Scherm",
+   "qualname": "Scherm",
+   "lines": [97, 118],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The screen.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_aanduiden_met_de_zelfde_invoer",
+     "qualname": "Scherm.test_aanduiden_met_de_zelfde_invoer",
+     "kind": "method",
+     "lines": [99, 111],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The shared input with a second chance.",
+     "calls": [
+      {"target": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.__init__", "lines": [102]}
+     ],
+     "unresolved_calls": [
+      {"expr": "O.nakijken", "lines": [111], "candidates": [], "candidates_count": 23},
+      {"expr": "O.vraag", "lines": [101], "candidates": [], "candidates_count": 15},
+      {
+       "expr": "O.zoek_tekst",
+       "lines": [101],
+       "candidates": [
+        "leeravontuur/kern/taal/lezen.py::TekstenLezen.zoek_tekst",
+        "leeravontuur/kern/taal/taaldossier.py::Taaldossier.zoek_tekst"
+       ],
+       "candidates_count": 2
+      },
+      {"expr": "inv.toets", "lines": [104, 105, 107, 108, 109], "candidates": [], "candidates_count": 26}
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertIsNone", ".assertTrue", "enumerate", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_lange_vraag_breekt_tussen_de_opdracht_en_de_zin",
+     "qualname": "Scherm.test_een_lange_vraag_breekt_tussen_de_opdracht_en_de_zin",
+     "kind": "method",
+     "lines": [114, 118],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A long question breaks between instruction and sentence.",
+     "calls": [
+      {"target": "leeravontuur/terminal/tekst.py::vraag_regels", "lines": [116, 118]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "alle_vragen",
+   "qualname": "alle_vragen",
+   "kind": "function",
+   "lines": [14, 17],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Every question of every story.",
+   "calls": [
+    {"target": "leeravontuur/kern/taal/taaldossier.py::verhalen", "lines": [15]}
+   ],
+   "unresolved_calls": [
+    {"expr": "O.vraag", "lines": [17], "candidates": [], "candidates_count": 15}
+   ],
+   "external_calls": ["random.Random"],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "tests/test_taaldossier.py::Nakijken.test_het_juiste_antwoord_is_juist_en_de_tips_verklappen_niets",
+     "lines": [66]
+    },
+    {"caller": "tests/test_taaldossier.py::Reeksen.test_herhalen_maakt_dezelfde_vraag", "lines": [58]}
+   ]
+  }
+ ]
+}

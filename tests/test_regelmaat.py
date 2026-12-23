@@ -8,7 +8,7 @@ from unittest import mock
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import klok, rapporten, wachtwoord
 from leeravontuur.kern import regelmaat as R
-from leeravontuur.kern.instellingen import Instellingen
+from leeravontuur.kern.instellingen import Instellingen, zet_klas
 from leeravontuur.kern.sessie import Sessie
 try:
     from .test_schermen import ESC, OK, Basis, hm, naar
@@ -176,19 +176,19 @@ class TestSchermen(Dagen):
 
     def test_de_winkel_wacht_op_het_dagdoel(self):
         self.oefen(12)
-        self.inst.winkel_na_doel = True
+        self.inst.winkel = "doel"
         self.o.bewaar_instellingen(self.kind.id, self.inst)
         scherm, _ = self.speel([OK, OK, hm("Winkel"), OK, ESC, ESC], opslag=self.o)
         self.assertTrue(self.ergens(scherm, "open na je dagdoel: nog 8 min"))
-        self.assertTrue(self.ergens(scherm, "De winkel is nog dicht."))
+        self.assertTrue(self.ergens(scherm, "De winkel is nu dicht."))
         self.oefen(8)
         scherm, _ = self.speel([OK, OK, hm("Winkel"), ESC, ESC], opslag=self.o)
-        self.assertFalse(self.ergens(scherm, "De winkel is nog dicht."))
+        self.assertFalse(self.ergens(scherm, "De winkel is nu dicht."))
         self.assertTrue(self.ergens(scherm, "Wat wil je bekijken?"))
 
     def test_zonder_dagdoel_is_de_winkel_open(self):
-        self.inst.winkel_na_doel, self.inst.dagdoel = True, 0
-        self.assertEqual(R.winkel_dicht(self.o, self.kind.id, self.inst), 0)
+        self.inst.winkel, self.inst.dagdoel = "doel", 0
+        self.assertIsNone(R.winkel_dicht(self.o, self.kind.id, self.inst))
 
     def test_het_resultaat_zegt_dat_het_dagdoel_gehaald_is(self):
         with mock.patch.object(R, "na_antwoord", side_effect=[[(20, "Dagdoel gehaald: 20 punten extra.")]] + [[]] * 30):
@@ -204,10 +204,39 @@ class TestSchermen(Dagen):
             neer = [curses.KEY_DOWN]
             scherm, _ = self.speel([*menu, *neer * 7, OK, OK, "5", *neer, OK, ESC, ESC, ESC, ESC, ESC], opslag=self.o)
         self.assertTrue(self.ergens(scherm, "Hoeveel minuten per dag?"))
-        self.assertTrue(any("Winkel pas na het dagdoel  " in b for b in scherm.beelden))   # los van de waarde ernaast
+        self.assertTrue(any("De winkel  " in b for b in scherm.beelden))   # los van de waarde ernaast
         self.assertTrue(self.ergens(scherm, "40 minuten per dag · winkel daarna open"))
         inst = self.o.instellingen_van(self.kind.id)
-        self.assertEqual((inst.dagdoel, inst.winkel_na_doel), (40, True))
+        self.assertEqual((inst.dagdoel, inst.winkel), (40, "doel"))
+
+    def test_de_winkel_en_de_kast_dicht(self):
+        self.inst.winkel = "dicht"
+        self.o.bewaar_instellingen(self.kind.id, self.inst)
+        self.o.punten_bij(self.kind.id, 500, "test")
+        scherm, _ = self.speel([OK, OK, hm("Winkel"), OK, hm("Mijn avatar"), "k", OK, "l", ESC, ESC, ESC], opslag=self.o)
+        for tekst in ("nu dicht, je punten blijven staan", "De winkel is nu dicht.", "De kast is nu dicht.",
+                      "Welke kleuren wil je op het scherm?"):   # de kleuren blijven: soms heeft een kind ze nodig
+            self.assertTrue(self.ergens(scherm, tekst), tekst)
+        self.assertFalse(self.ergens(scherm, "Wat wil je bekijken?"))
+        self.assertEqual(self.o.punten_saldo(self.kind.id), 500)
+
+    def test_de_klasstand_voor_alle_kinderen(self):
+        ander = self.o.nieuw_kind("Noor", "4")
+        with mock.patch.object(wachtwoord, "ITERATIES", 1000):
+            self.o.zet_ouder_wachtwoord(wachtwoord.maak("geheim"))
+            scherm, _ = self.speel([OK, "4", *"geheim", OK, "3", "3", "1", OK, ESC, ESC, ESC], opslag=self.o)
+        self.assertTrue(self.ergens(scherm, "Klasstand aan voor 2 kinderen."))
+        for kid in (self.kind.id, getattr(ander, "id", ander)):
+            inst = self.o.instellingen_van(kid)
+            self.assertEqual((inst.winkel, inst.animaties, inst.avatar), ("dicht", False, True))
+            zet_klas(inst, False)
+            self.assertEqual((inst.winkel, inst.animaties), ("open", True))
+
+    def test_een_oude_keuze_blijft(self):
+        """1.4–1.18 bewaarde winkel_na_doel."""
+        self.assertEqual(Instellingen(winkel_na_doel=True).gecontroleerd().winkel, "doel")
+        self.assertEqual(Instellingen().gecontroleerd().winkel, "open")
+        self.assertEqual(Instellingen(winkel="open", winkel_na_doel=True).gecontroleerd().winkel, "open")
 
 
 if __name__ == "__main__":

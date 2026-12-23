@@ -3,8 +3,8 @@
  "path": "tests/test_menu_architecture.py",
  "kind": "test",
  "layer": "tests",
- "lines": 344,
- "source_sha256": "3fcc000ebf4f9f480ce4c79fb7fda79414a0f476054705938b681ca5c9069a48",
+ "lines": 345,
+ "source_sha256": "4bde2ed9bf542460c99fca1e2e809044ef6b334725e0a0ba55f4e6c3e1f69ce3",
  "purpose": "Guards the fixed menu structure: the curriculum (terminal/curriculum) is the only source of the menus.",
  "details": "Its docstring says: never weaken or skip these tests to make a change pass; ask the developer first. TestRegistry checks ids, modes, cheat sheets, stored ids, maximum ten per menu, unique keys and labels; TestModiStarten starts every mode and cheat sheet for real; TestNavigatie walks the menus (main menu order, three choices per topic, going back, old exercise resume, cheat-sheet menu, clickable footer, breadcrumb clicks, no names in menu modules).",
  "module_docstring": "Bewaakt de vaste menustructuur: het leerplan (terminal/curriculum) is de enige bron van de menu's. Deze tests nooit afzwakken of overslaan om een wijziging te laten slagen; vraag het eerst aan de ontwikkelaar.",
@@ -68,13 +68,13 @@
    "module": "leeravontuur.kern",
    "names": ["catalogus"],
    "alias": null,
-   "line": 102,
+   "line": 103,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py"],
    "internal": true
   },
-  {"module": "curses", "names": [], "alias": null, "line": 243, "resolves_to": [], "internal": false},
-  {"module": "json", "names": [], "alias": null, "line": 253, "resolves_to": [], "internal": false},
-  {"module": "curses", "names": [], "alias": null, "line": 318, "resolves_to": [], "internal": false}
+  {"module": "curses", "names": [], "alias": null, "line": 244, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 254, "resolves_to": [], "internal": false},
+  {"module": "curses", "names": [], "alias": null, "line": 319, "resolves_to": [], "internal": false}
  ],
  "imported_by": [],
  "module_calls": [
@@ -122,7 +122,7 @@
   {
    "name": "TestRegistry",
    "qualname": "TestRegistry",
-   "lines": [72, 151],
+   "lines": [73, 152],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -134,7 +134,7 @@
      "name": "test_ids_uniek_en_goed_gevormd",
      "qualname": "TestRegistry.test_ids_uniek_en_goed_gevormd",
      "kind": "method",
-     "lines": [73, 82],
+     "lines": [74, 83],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -143,7 +143,7 @@
      "docstring": "",
      "explanation": "Topic ids are unique and well formed.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [74]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [75]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertRegex", ".assertTrue", ".subTest", "len", "set"],
@@ -154,7 +154,7 @@
      "name": "test_elk_onderwerp_heeft_modi",
      "qualname": "TestRegistry.test_elk_onderwerp_heeft_modi",
      "kind": "method",
-     "lines": [84, 90],
+     "lines": [85, 91],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -163,7 +163,7 @@
      "docstring": "",
      "explanation": "Every topic has at least one mode.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [85]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [86]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertTrue", ".subTest", "callable"],
@@ -174,7 +174,7 @@
      "name": "test_spiekbrieven",
      "qualname": "TestRegistry.test_spiekbrieven",
      "kind": "method",
-     "lines": [92, 97],
+     "lines": [93, 98],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -183,7 +183,7 @@
      "docstring": "",
      "explanation": "Cheat-sheet definitions are valid.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [93]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [94]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".subTest", "callable"],
@@ -194,7 +194,7 @@
      "name": "test_zelfde_titel_zelfde_spiekbrief",
      "qualname": "TestRegistry.test_zelfde_titel_zelfde_spiekbrief",
      "kind": "method",
-     "lines": [99, 112],
+     "lines": [100, 113],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -203,12 +203,12 @@
      "docstring": "Spiekbrieven › domein toont elke titel één keer: onderwerpen met dezelfde titel tonen dus dezelfde spiekbrief (anders zou er een wegvallen of een spiekbrief van een ander domein verschijnen).",
      "explanation": "Topics with the same cheat-sheet title show the same cheat sheet.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [104]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [105]}
      ],
      "unresolved_calls": [
       {
        "expr": "catalogus.ONDERWERPEN[args[0]].spiekbrief",
-       "lines": [107],
+       "lines": [108],
        "candidates": [],
        "candidates_count": 42
       }
@@ -221,7 +221,7 @@
      "name": "test_niets_bewaard_zonder_onderwerp",
      "qualname": "TestRegistry.test_niets_bewaard_zonder_onderwerp",
      "kind": "method",
-     "lines": [114, 116],
+     "lines": [115, 117],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -230,7 +230,7 @@
      "docstring": "",
      "explanation": "The set of stored ids equals the BEWAARD list (no id loses its menu entry).",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [115]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [116]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -241,7 +241,7 @@
      "name": "test_elke_vaardigheid_staat_in_het_menu",
      "qualname": "TestRegistry.test_elke_vaardigheid_staat_in_het_menu",
      "kind": "method",
-     "lines": [118, 121],
+     "lines": [119, 122],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -250,7 +250,7 @@
      "docstring": "Een nieuw onderwerp in de kern moet ook in het leerplan (anders kan het kind er niet bij).",
      "explanation": "Every registered skill appears in the curriculum.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [120]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [121]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertLessEqual", "set"],
@@ -261,7 +261,7 @@
      "name": "test_hoogstens_tien_per_menu",
      "qualname": "TestRegistry.test_hoogstens_tien_per_menu",
      "kind": "method",
-     "lines": [123, 129],
+     "lines": [124, 130],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -279,7 +279,7 @@
      "name": "test_altijd_iets_te_starten",
      "qualname": "TestRegistry.test_altijd_iets_te_starten",
      "kind": "method",
-     "lines": [131, 135],
+     "lines": [132, 136],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -288,7 +288,7 @@
      "docstring": "Ook als de ouder de timer verbergt (geen 60 seconden) heeft elk onderwerp nog een modus voor Enter.",
      "explanation": "Every topic has a mode that does not need the timer.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [133]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [134]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".subTest", "set"],
@@ -299,7 +299,7 @@
      "name": "test_toetsen_botsen_niet",
      "qualname": "TestRegistry.test_toetsen_botsen_niet",
      "kind": "method",
-     "lines": [137, 145],
+     "lines": [138, 146],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -317,7 +317,7 @@
      "name": "test_labels_uniek_per_menu",
      "qualname": "TestRegistry.test_labels_uniek_per_menu",
      "kind": "method",
-     "lines": [147, 151],
+     "lines": [148, 152],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -336,16 +336,16 @@
   {
    "name": "TestModiStarten",
    "qualname": "TestModiStarten",
-   "lines": [154, 205],
+   "lines": [155, 206],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "Elke modus en spiekbrief opent echt het bestaande scherm (zonder fout).",
    "explanation": "Every mode starts.",
    "attributes": [
-    {"name": "tmp", "line": 158, "scope": "instance", "value_preview": null},
-    {"name": "oud", "line": 159, "scope": "instance", "value_preview": null},
-    {"name": "opslag", "line": 161, "scope": "instance", "value_preview": null},
-    {"name": "kind", "line": 163, "scope": "instance", "value_preview": null}
+    {"name": "tmp", "line": 159, "scope": "instance", "value_preview": null},
+    {"name": "oud", "line": 160, "scope": "instance", "value_preview": null},
+    {"name": "opslag", "line": 162, "scope": "instance", "value_preview": null},
+    {"name": "kind", "line": 164, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -353,7 +353,7 @@
      "name": "setUp",
      "qualname": "TestModiStarten.setUp",
      "kind": "method",
-     "lines": [157, 163],
+     "lines": [158, 164],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -362,19 +362,19 @@
      "docstring": "",
      "explanation": "Temporary data and storage with a child.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [163]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [161]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [164]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [162]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.opslag.nieuw_kind",
-       "lines": [163],
+       "lines": [164],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       },
       {
        "expr": "self.opslag.zet_algemeen",
-       "lines": [162],
+       "lines": [163],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
        "candidates_count": 1
       }
@@ -387,7 +387,7 @@
      "name": "tearDown",
      "qualname": "TestModiStarten.tearDown",
      "kind": "method",
-     "lines": [165, 171],
+     "lines": [166, 172],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -399,7 +399,7 @@
      "unresolved_calls": [
       {
        "expr": "self.opslag.sluit",
-       "lines": [166],
+       "lines": [167],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       }
@@ -412,7 +412,7 @@
      "name": "start",
      "qualname": "TestModiStarten.start",
      "kind": "method",
-     "lines": [173, 182],
+     "lines": [174, 183],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "f", "kind": "positional", "default": null, "annotation": null},
@@ -423,30 +423,30 @@
      "docstring": "",
      "explanation": "Starts the app on the fake screen with keys.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [175]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [174]}
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [176]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [175]}
      ],
      "unresolved_calls": [
       {
        "expr": "app.activeer",
-       "lines": [177],
+       "lines": [178],
        "candidates": ["leeravontuur/terminal/app.py::App.activeer"],
        "candidates_count": 1
       },
-      {"expr": "f", "lines": [179], "candidates": [], "candidates_count": 0}
+      {"expr": "f", "lines": [180], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_menu_architecture.py::TestModiStarten.test_elke_modus", "lines": [188]},
-      {"caller": "tests/test_menu_architecture.py::TestModiStarten.test_elke_spiekbrief", "lines": [204]}
+      {"caller": "tests/test_menu_architecture.py::TestModiStarten.test_elke_modus", "lines": [189]},
+      {"caller": "tests/test_menu_architecture.py::TestModiStarten.test_elke_spiekbrief", "lines": [205]}
      ]
     },
     {
      "name": "test_elke_modus",
      "qualname": "TestModiStarten.test_elke_modus",
      "kind": "method",
-     "lines": [184, 198],
+     "lines": [185, 199],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -455,8 +455,8 @@
      "docstring": "",
      "explanation": "Every mode of every topic opens its screen without error.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [185]},
-      {"target": "tests/test_menu_architecture.py::TestModiStarten.start", "lines": [188]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [186]},
+      {"target": "tests/test_menu_architecture.py::TestModiStarten.start", "lines": [189]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".subTest"],
@@ -467,7 +467,7 @@
      "name": "test_elke_spiekbrief",
      "qualname": "TestModiStarten.test_elke_spiekbrief",
      "kind": "method",
-     "lines": [200, 205],
+     "lines": [201, 206],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -476,8 +476,8 @@
      "docstring": "",
      "explanation": "Every cheat sheet opens.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [201]},
-      {"target": "tests/test_menu_architecture.py::TestModiStarten.start", "lines": [204]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [202]},
+      {"target": "tests/test_menu_architecture.py::TestModiStarten.start", "lines": [205]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertGreater", ".subTest", "len"],
@@ -489,14 +489,14 @@
   {
    "name": "TestNavigatie",
    "qualname": "TestNavigatie",
-   "lines": [208, 340],
+   "lines": [209, 341],
    "bases": ["TestModiStarten"],
    "decorators": [],
    "docstring": "",
    "explanation": "Navigation.",
    "attributes": [
-    {"name": "scherm", "line": 212, "scope": "instance", "value_preview": null},
-    {"name": "app", "line": 220, "scope": "instance", "value_preview": null}
+    {"name": "scherm", "line": 213, "scope": "instance", "value_preview": null},
+    {"name": "app", "line": 221, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -504,7 +504,7 @@
      "name": "speel",
      "qualname": "TestNavigatie.speel",
      "kind": "method",
-     "lines": [209, 221],
+     "lines": [210, 222],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
@@ -515,19 +515,19 @@
      "docstring": "",
      "explanation": "Runs the app with keys for the last child and returns the screens.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [213]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [211]}
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [214]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [212]}
      ],
      "unresolved_calls": [
       {
        "expr": "app.start",
-       "lines": [217],
+       "lines": [218],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       },
       {
        "expr": "self.opslag.zet_algemeen",
-       "lines": [210],
+       "lines": [211],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
        "candidates_count": 1
       }
@@ -537,39 +537,39 @@
      "called_by": [
       {
        "caller": "tests/test_menu_architecture.py::TestNavigatie.test_broodkruimel_uit_elke_soort_oefening",
-       "lines": [329]
+       "lines": [330]
       },
       {
        "caller": "tests/test_menu_architecture.py::TestNavigatie.test_elk_onderwerp_in_drie_keuzes",
-       "lines": [235]
+       "lines": [236]
       },
       {
        "caller": "tests/test_menu_architecture.py::TestNavigatie.test_gedeelde_spiekbrief_een_keer",
-       "lines": [292]
+       "lines": [293]
       },
       {
        "caller": "tests/test_menu_architecture.py::TestNavigatie.test_hoofdmenu_vaste_volgorde",
-       "lines": [224]
+       "lines": [225]
       },
       {
        "caller": "tests/test_menu_architecture.py::TestNavigatie.test_spiekbrieven_kort",
-       "lines": [266, 269, 272, 275, 278, 281, 286]
+       "lines": [267, 270, 273, 276, 279, 282, 287]
       },
       {
        "caller": "tests/test_menu_architecture.py::TestNavigatie.test_terug_op_hetzelfde_onderwerp",
-       "lines": [246]
+       "lines": [247]
       },
       {
        "caller": "tests/test_menu_architecture.py::TestNavigatie.test_verder_met_een_oefening_van_versie_019",
-       "lines": [257]
+       "lines": [258]
       },
       {
        "caller": "tests/test_menu_architecture.py::TestNavigatie.test_voetregel_in_eenvoudige_tekens",
-       "lines": [309]
+       "lines": [310]
       },
       {
        "caller": "tests/test_menu_architecture.py::TestNavigatie.test_voetregel_klikbaar_in_het_echte_menu",
-       "lines": [303]
+       "lines": [304]
       }
      ]
     },
@@ -577,7 +577,7 @@
      "name": "test_hoofdmenu_vaste_volgorde",
      "qualname": "TestNavigatie.test_hoofdmenu_vaste_volgorde",
      "kind": "method",
-     "lines": [223, 226],
+     "lines": [224, 227],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -586,7 +586,7 @@
      "docstring": "",
      "explanation": "The main menu has the fixed order of HOOFDMENU.",
      "calls": [
-      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [224]}
+      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [225]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".group", "next", "re.match"],
@@ -597,7 +597,7 @@
      "name": "test_elk_onderwerp_in_drie_keuzes",
      "qualname": "TestNavigatie.test_elk_onderwerp_in_drie_keuzes",
      "kind": "method",
-     "lines": [228, 239],
+     "lines": [229, 240],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -606,7 +606,7 @@
      "docstring": "Hoofdmenu → Vak → Domein → Onderwerp: drie keuzes (met cijfers), dan start de oefening (Enter).",
      "explanation": "Every topic is reachable in three digit choices, then Enter starts.",
      "calls": [
-      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [235]}
+      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [236]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertTrue", ".subTest", "any", "enumerate", "str"],
@@ -617,7 +617,7 @@
      "name": "test_terug_op_hetzelfde_onderwerp",
      "qualname": "TestNavigatie.test_terug_op_hetzelfde_onderwerp",
      "kind": "method",
-     "lines": [241, 249],
+     "lines": [242, 250],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -626,8 +626,8 @@
      "docstring": "Na een spiekbrief (of oefening) staat dezelfde keuze nog gemarkeerd: de voetregel is die van dat onderwerp.",
      "explanation": "After a cheat sheet or exercise the same topic is still highlighted.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::domeinen", "lines": [244]},
-      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [246]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domeinen", "lines": [245]},
+      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [247]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertNotIn", "enumerate", "next", "str"],
@@ -638,7 +638,7 @@
      "name": "test_verder_met_een_oefening_van_versie_019",
      "qualname": "TestNavigatie.test_verder_met_een_oefening_van_versie_019",
      "kind": "method",
-     "lines": [251, 260],
+     "lines": [252, 261],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -647,12 +647,12 @@
      "docstring": "Een vorige oefening zoals 0.19.0 ze bewaarde (met het oude domein 'Procenten') start via het leerplan.",
      "explanation": "A last exercise stored by version 0.19 resumes via the curriculum.",
      "calls": [
-      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [257]}
+      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [258]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.opslag.zet_algemeen",
-       "lines": [254],
+       "lines": [255],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
        "candidates_count": 1
       }
@@ -665,7 +665,7 @@
      "name": "test_spiekbrieven_kort",
      "qualname": "TestNavigatie.test_spiekbrieven_kort",
      "kind": "method",
-     "lines": [262, 288],
+     "lines": [263, 289],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -676,7 +676,7 @@
      "calls": [
       {
        "target": "tests/test_menu_architecture.py::TestNavigatie.speel",
-       "lines": [266, 269, 272, 275, 278, 281, 286]
+       "lines": [267, 270, 273, 276, 279, 282, 287]
       }
      ],
      "unresolved_calls": [],
@@ -688,7 +688,7 @@
      "name": "test_gedeelde_spiekbrief_een_keer",
      "qualname": "TestNavigatie.test_gedeelde_spiekbrief_een_keer",
      "kind": "method",
-     "lines": [290, 295],
+     "lines": [291, 296],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -697,7 +697,7 @@
      "docstring": "",
      "explanation": "A shared cheat sheet is listed once.",
      "calls": [
-      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [292]}
+      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [293]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertNotIn", "enumerate", "next", "str"],
@@ -708,7 +708,7 @@
      "name": "naar_hoofdrekenen",
      "qualname": "TestNavigatie.naar_hoofdrekenen",
      "kind": "method",
-     "lines": [297, 299],
+     "lines": [298, 300],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -723,11 +723,11 @@
      "called_by": [
       {
        "caller": "tests/test_menu_architecture.py::TestNavigatie.test_voetregel_in_eenvoudige_tekens",
-       "lines": [309]
+       "lines": [310]
       },
       {
        "caller": "tests/test_menu_architecture.py::TestNavigatie.test_voetregel_klikbaar_in_het_echte_menu",
-       "lines": [303]
+       "lines": [304]
       }
      ]
     },
@@ -735,7 +735,7 @@
      "name": "test_voetregel_klikbaar_in_het_echte_menu",
      "qualname": "TestNavigatie.test_voetregel_klikbaar_in_het_echte_menu",
      "kind": "method",
-     "lines": [301, 305],
+     "lines": [302, 306],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -744,8 +744,8 @@
      "docstring": "Een klik op \"[V] vrij\" in de voetregel doet hetzelfde als de toets V.",
      "explanation": "A click on '[V] vrij' in the footer does the same as pressing V.",
      "calls": [
-      {"target": "tests/test_menu_architecture.py::TestNavigatie.naar_hoofdrekenen", "lines": [303]},
-      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [303]}
+      {"target": "tests/test_menu_architecture.py::TestNavigatie.naar_hoofdrekenen", "lines": [304]},
+      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [304]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", "ord"],
@@ -756,7 +756,7 @@
      "name": "test_voetregel_in_eenvoudige_tekens",
      "qualname": "TestNavigatie.test_voetregel_in_eenvoudige_tekens",
      "kind": "method",
-     "lines": [307, 313],
+     "lines": [308, 314],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -765,8 +765,8 @@
      "docstring": "Met --ascii alleen gewone tekens, ook in de labels (×) en de voetregel van het onderwerpenmenu.",
      "explanation": "With --ascii the footer and labels use plain characters.",
      "calls": [
-      {"target": "tests/test_menu_architecture.py::TestNavigatie.naar_hoofdrekenen", "lines": [309]},
-      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [309]}
+      {"target": "tests/test_menu_architecture.py::TestNavigatie.naar_hoofdrekenen", "lines": [310]},
+      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [310]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertTrue", "all", "ord"],
@@ -777,7 +777,7 @@
      "name": "test_broodkruimel_uit_elke_soort_oefening",
      "qualname": "TestNavigatie.test_broodkruimel_uit_elke_soort_oefening",
      "kind": "method",
-     "lines": [315, 331],
+     "lines": [316, 332],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -786,9 +786,9 @@
      "docstring": "Een klik op de broodkruimel midden in een oefening (gewone reeks, maten, snelrekenen) vraagt eerst \"Wil je stoppen?\" (#33); Ja (← Enter) gaat naar dat niveau.",
      "explanation": "A breadcrumb click in any kind of exercise first asks 'Wil je stoppen?' (#33).",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [322]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [321]},
-      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [329]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [323]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [322]},
+      {"target": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [330]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertTrue", ".subTest", "any", "enumerate", "str"],
@@ -799,7 +799,7 @@
      "name": "test_geen_namen_in_de_menumodules",
      "qualname": "TestNavigatie.test_geen_namen_in_de_menumodules",
      "kind": "method",
-     "lines": [333, 340],
+     "lines": [334, 341],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -808,8 +808,8 @@
      "docstring": "Namen van vakken, domeinen en onderwerpen staan alleen in het leerplan (terminal/curriculum).",
      "explanation": "Names of subjects, domains and topics occur only in the curriculum, not in menu modules.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::domeinen", "lines": [335]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [335]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domeinen", "lines": [336]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [336]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".read_text", ".subTest", "ast.parse", "ast.walk", "isinstance", "set"],

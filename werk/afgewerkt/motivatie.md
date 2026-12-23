@@ -1,7 +1,7 @@
 # Motivatie: regelmaat, badges en de winkel
 
 **Status:** afgewerkt: R1 (1.4.0), R2 (1.6.0) en R3 (1.9.0) zijn gebouwd.
-**Hoort bij:** [hervatten.md](hervatten.md) (de pot en de bonus "in één keer") en [avatar-ouders.md](../avatar-ouders.md) (de winkel pas
+**Hoort bij:** [hervatten.md](hervatten.md) (de pot en de bonus "in één keer") en [avatar-ouders.md](avatar-ouders.md) (de winkel pas
 open na het doel van vandaag).
 
 ## Waarom
@@ -78,7 +78,7 @@ volgende is.
 - Niet: verrassingsdozen, "alleen vandaag" of punten kopen. Dat is gokken en druk, en het past niet bij "zonder afleiding".
 - De prijzen van wat er nu is, veranderen niet.
 
-**Leerkrachten** vinden de winkel soms een afleiding. [avatar-ouders.md](../avatar-ouders.md) stelt daarom voor: de winkel gaat open als het
+**Leerkrachten** vinden de winkel soms een afleiding. [avatar-ouders.md](avatar-ouders.md) stelt daarom voor: de winkel gaat open als het
 doel van vandaag gehaald is. Dat dagdoel is hetzelfde als in deel 1, dus het past er bijna vanzelf bij.
 
 ## Voorbeeldscherm: het hoofdmenu (goedgekeurd, 22/12)

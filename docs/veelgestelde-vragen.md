@@ -36,6 +36,9 @@ iets voor.
 
 **Kan mijn kind iets kopen met echt geld?** Nee. De winkel werkt alleen met punten die het kind verdient.
 
+**Leiden de avatar en de winkel niet af?** Je kiest zelf. De winkel kan altijd open zijn, pas na het dagdoel, of helemaal dicht. Voor een klas zet je
+dat in één keer voor alle kinderen (*Ouder/leraar › Kinderen › Voor een klas*). De punten tellen altijd verder.
+
 ## Als ouder of leraar
 **Hoe zie ik wat mijn kind deed?** Bij *Wie ben jij?* kies je Ouder/leraar. Daar staan rapporten, elk antwoord en de denkfouten.
 

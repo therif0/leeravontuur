@@ -1,0 +1,30 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/taal/zinsontleding/taaldossier.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 29,
+ "source_sha256": "642c199ab81bfe5f0ded4379a22e138a749ea43d7d30d54f42f0679d7be056a0",
+ "purpose": "The 24 short stories of Taaldossier, five sentences each.",
+ "details": "Read by kern/taal/taaldossier.py, which makes the questions from it; checked by tests/test_taaldossier.py.",
+ "keys": ["lijst", "teksten"],
+ "shape": {
+  "lijst": "string",
+  "teksten": {"$list": 24, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/taal/taaldossier.py"],
+ "field_notes": [
+  {"key": "lijst", "explanation": "The name of the list."},
+  {"key": "teksten", "explanation": "The stories."},
+  {"key": "teksten[].id", "explanation": "Stable id; part of the stored question key."},
+  {"key": "teksten[].titel", "explanation": "Title."},
+  {"key": "teksten[].thema", "explanation": "Theme, shown when the child chooses."},
+  {"key": "teksten[].leerjaar", "explanation": "School year (a string)."},
+  {"key": "teksten[].zinnen", "explanation": "The five sentences."},
+  {"key": "teksten[].zinnen[].zin", "explanation": "The sentence in the present tense."},
+  {"key": "teksten[].zinnen[].o", "explanation": "The whole subject, as it stands in the sentence."},
+  {"key": "teksten[].zinnen[].pv", "explanation": "The finite verb."},
+  {"key": "teksten[].zinnen[].vt", "explanation": "The finite verb in the past tense."},
+  {"key": "teksten[].zinnen[].bn", "explanation": "All adjectives of the sentence."}
+ ]
+}
