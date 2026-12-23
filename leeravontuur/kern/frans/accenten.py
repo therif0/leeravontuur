@@ -80,7 +80,19 @@ def kaal(tekst):
     return lidwoord(tekst)[1]
 
 
-def gelijk(a, b, accenten=True):
-    """Zijn a en b hetzelfde (na normaal)? accenten=False: zonder op de accenten te letten (de ASCII-modus)."""
-    a, b = normaal(a), normaal(b)
-    return a == b if accenten else zonder_accent(a) == zonder_accent(b)
+# Hier houdt de spelling van 1990 de û: anders is het een ander woord (du, sur, mur, mure).
+_HOUDT_DAKJE = re.compile(r"\b(?:dû|sûre?s?|mûre?s?)\b")
+
+
+def spelling_1990(tekst):
+    """Hetzelfde in de spelling van 1990 (Bijlage 1, de scholen in Wallonië en Brussel): geen ^ op i en u (aout, diner)."""
+    if _HOUDT_DAKJE.search(tekst):
+        return tekst
+    return tekst.translate(str.maketrans("îûÎÛ", "iuIU"))
+
+
+def gelijk(getypt, juist, accenten=True):
+    """Is het getypte hetzelfde als het juiste antwoord (na normaal)? De spelling van 1990 is ook juist (diner = dîner), een ^ te veel
+    niet. accenten=False: zonder op de accenten te letten (de ASCII-modus)."""
+    a, b = normaal(getypt), normaal(juist)
+    return a in (b, spelling_1990(b)) if accenten else zonder_accent(a) == zonder_accent(b)

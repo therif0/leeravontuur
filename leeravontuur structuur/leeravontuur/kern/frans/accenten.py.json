@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/frans/accenten.py",
  "kind": "python",
  "layer": "kern",
- "lines": 86,
- "source_sha256": "6bd4f83e17a48b1929e895b0fe7706dbe6e6eaca44013ebd4a7b470537fc87f9",
+ "lines": 98,
+ "source_sha256": "9e2fdaf12bcb94109f45f83b509b6c28daa5176be4dcd85577004601c6ab0474",
  "purpose": "Typing and checking French: accents, quick codes (e' → é), œ words and the article.",
  "details": "Used by the French answer box (terminal) and every French topic that checks typed text. A typed e' becomes é, soeur becomes sœur; checking ignores case, the kind of apostrophe, œ vs oe, a space after l' and the final punctuation. Without accents (ASCII mode) letters are compared without their accents.",
  "module_docstring": "Frans typen en nakijken (F1, 0.66): accenten, snelcodes, het lidwoord. Zonder curses.",
@@ -106,6 +106,13 @@
    "value_type": "Tuple",
    "value_preview": "('un', 'une', 'des')",
    "explanation": "The indefinite articles."
+  },
+  {
+   "name": "_HOUDT_DAKJE",
+   "line": 84,
+   "value_type": "Call",
+   "value_preview": "re.compile('\\\\b(?:dû|sûre?s?|mûre?s?)\\\\b')",
+   "explanation": "Words that keep their circumflex in the 1990 spelling."
   }
  ],
  "registries": [],
@@ -192,7 +199,7 @@
    "called_by": [
     {"caller": "docs/tools/scenarios.py::_", "lines": [1473]},
     {"caller": "docs/tools/scenarios.py::_met_accent", "lines": [1459]},
-    {"caller": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [86]},
+    {"caller": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [98]},
     {"caller": "leeravontuur/kern/frans/getallen.py::<module>", "lines": [85]},
     {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.nakijken", "lines": [198]},
     {"caller": "leeravontuur/kern/frans/getallen.py::lees_getal", "lines": [91]},
@@ -200,7 +207,7 @@
     {"caller": "leeravontuur/kern/frans/tijden.py::_diagnose_pc", "lines": [334]},
     {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [273, 275, 281]},
     {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.diagnose", "lines": [221, 222, 227]},
-    {"caller": "leeravontuur/kern/frans/werkwoorden.py::diagnose_vorm", "lines": [235]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::diagnose_vorm", "lines": [231]},
     {"caller": "leeravontuur/kern/frans/werkwoorden.py::klinker", "lines": [102]},
     {"caller": "tests/test_f1_frans.py::TestAccenten.test_normaal_en_gelijk", "lines": [60]},
     {
@@ -226,7 +233,7 @@
    "external_calls": ["re.sub"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [85]},
+    {"caller": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [97]},
     {"caller": "leeravontuur/kern/frans/accenten.py::lidwoord", "lines": [67]},
     {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.bij_juist", "lines": [209]},
     {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.lees_vraag", "lines": [185]},
@@ -238,13 +245,13 @@
     {"caller": "leeravontuur/kern/frans/tijden.py::nakijken", "lines": [249]},
     {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.diagnose", "lines": [221, 222, 227]},
     {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.lees_vraag", "lines": [210]},
-    {"caller": "leeravontuur/kern/frans/werkwoorden.py::Tabel.cel_juist", "lines": [686]},
-    {"caller": "leeravontuur/kern/frans/werkwoorden.py::Tabel.diagnose", "lines": [700]},
-    {"caller": "leeravontuur/kern/frans/werkwoorden.py::Tabel.lees_vraag", "lines": [678]},
-    {"caller": "leeravontuur/kern/frans/werkwoorden.py::_Werkwoorden.lees_vraag", "lines": [550]},
-    {"caller": "leeravontuur/kern/frans/werkwoorden.py::diagnose_stap", "lines": [369]},
-    {"caller": "leeravontuur/kern/frans/werkwoorden.py::diagnose_vorm", "lines": [232, 235]},
-    {"caller": "leeravontuur/kern/frans/werkwoorden.py::nakijken", "lines": [210]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::Tabel.cel_juist", "lines": [682]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::Tabel.diagnose", "lines": [696]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::Tabel.lees_vraag", "lines": [674]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::_Werkwoorden.lees_vraag", "lines": [546]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::diagnose_stap", "lines": [365]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::diagnose_vorm", "lines": [228, 231]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::nakijken", "lines": [206]},
     {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.gat_plan", "lines": [261, 262]},
     {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.gat_woorden", "lines": [288]},
     {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.gevraagd", "lines": [312]},
@@ -311,22 +318,43 @@
    ]
   },
   {
+   "name": "spelling_1990",
+   "qualname": "spelling_1990",
+   "kind": "function",
+   "lines": [87, 91],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Hetzelfde in de spelling van 1990 (Bijlage 1, de scholen in Wallonië en Brussel): geen ^ op i en u (aout, diner).",
+   "explanation": "The 1990 spelling: no circumflex on i and u, except where it is another word (sûr, dû, mûr).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".maketrans", ".search", ".translate"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [98]}
+   ]
+  },
+  {
    "name": "gelijk",
    "qualname": "gelijk",
    "kind": "function",
-   "lines": [83, 86],
+   "lines": [94, 98],
    "params": [
-    {"name": "a", "kind": "positional", "default": null, "annotation": null},
-    {"name": "b", "kind": "positional", "default": null, "annotation": null},
+    {"name": "getypt", "kind": "positional", "default": null, "annotation": null},
+    {"name": "juist", "kind": "positional", "default": null, "annotation": null},
     {"name": "accenten", "kind": "positional", "default": "True", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "Zijn a en b hetzelfde (na normaal)? accenten=False: zonder op de accenten te letten (de ASCII-modus).",
+   "docstring": "Is het getypte hetzelfde als het juiste antwoord (na normaal)? De spelling van 1990 is ook juist (diner = dîner), een ^ te veel niet. accenten=False: zonder op de accenten te letten (de ASCII-modus).",
    "explanation": "Whether two texts are the same after normalising; optionally without looking at accents.",
    "calls": [
-    {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [85]},
-    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [86]}
+    {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [97]},
+    {"target": "leeravontuur/kern/frans/accenten.py::spelling_1990", "lines": [98]},
+    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [98]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -336,7 +364,7 @@
     {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.nakijken", "lines": [77]},
     {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.diagnose", "lines": [218]},
     {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.nakijken", "lines": [213]},
-    {"caller": "leeravontuur/kern/frans/werkwoorden.py::_gelijk", "lines": [202, 205]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::_gelijk", "lines": [201]},
     {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.ander_gat", "lines": [390]},
     {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.ander_woord", "lines": [382]},
     {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.andere.kan", "lines": [217]},
@@ -347,7 +375,8 @@
     {
      "caller": "tests/test_f1_frans.py::TestLijst.test_elk_woord_heeft_drie_foute_keuzes_die_echt_fout_zijn",
      "lines": [119]
-    }
+    },
+    {"caller": "tests/test_f1_frans.py::TestSpelling1990.test_gelijk", "lines": [303, 305]}
    ]
   }
  ]

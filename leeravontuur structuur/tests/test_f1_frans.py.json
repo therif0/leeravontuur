@@ -3,8 +3,8 @@
  "path": "tests/test_f1_frans.py",
  "kind": "test",
  "layer": "tests",
- "lines": 412,
- "source_sha256": "24a19acd6ba775bcb0718b615d0fbdada975445c116216bde2fbf271f81a18a4",
+ "lines": 430,
+ "source_sha256": "b249dd6f6f8bb758c9211c54ed88d50cebd3fae978be2f0f8c6404d4daf2c76c",
  "purpose": "Tests Frans F1 (0.66): accents and shortcodes, the article, Woordenschat (1), the accent bar, the French main-menu entry.",
  "details": "kern/frans/accenten.py (accents, shortcodes, the article) and Woordenschat (1) (inhoud/frans/woorden.json: 8 themes, reading and writing, in a sentence); also French in the main menu, the row of accented letters under the answer box and the colours of le, la and l'.",
  "module_docstring": "Frans F1 (0.66): de basis (kern/frans/accenten.py: accenten, snelcodes, het lidwoord) en Woordenschat (1) (kern/frans/woordenschat.py, inhoud/frans/woorden.json: 8 thema's, lezen en schrijven, in een zin). Ook het vak Frans in het hoofdmen…",
@@ -81,18 +81,18 @@
    "names": ["ESC", "OK", "Basis", "naar"],
    "alias": null,
    "line": 19,
-   "resolves_to": [],
-   "internal": false
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
   },
   {
    "module": "leeravontuur.terminal.werkwijze",
    "names": ["VAK"],
    "alias": null,
-   "line": 360,
+   "line": 378,
    "resolves_to": ["leeravontuur/terminal/werkwijze.py"],
    "internal": true
   },
-  {"module": "curses", "names": [], "alias": null, "line": 373, "resolves_to": [], "internal": false}
+  {"module": "curses", "names": [], "alias": null, "line": 391, "resolves_to": [], "internal": false}
  ],
  "imported_by": [],
  "module_calls": [
@@ -518,7 +518,7 @@
   {
    "name": "TestNakijken",
    "qualname": "TestNakijken",
-   "lines": [214, 287],
+   "lines": [214, 295],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -551,23 +551,24 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_f1_frans.py::TestNakijken.test_accent_is_bijna", "lines": [247, 248, 249]},
+      {"caller": "tests/test_f1_frans.py::TestNakijken.test_accent_is_bijna", "lines": [255, 256, 257]},
       {
        "caller": "tests/test_f1_frans.py::TestNakijken.test_ascii_modus_telt_de_accenten_niet",
-       "lines": [286, 287]
+       "lines": [294, 295]
       },
       {
        "caller": "tests/test_f1_frans.py::TestNakijken.test_de_vorm_uit_de_zin_is_ook_juist",
-       "lines": [232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243]
+       "lines": [240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251]
       },
       {
        "caller": "tests/test_f1_frans.py::TestNakijken.test_het_lidwoord",
-       "lines": [255, 256, 257, 259, 260, 261, 265]
+       "lines": [263, 264, 265, 267, 268, 269, 273]
       },
       {"caller": "tests/test_f1_frans.py::TestNakijken.test_lezen_typen", "lines": [224, 225]},
+      {"caller": "tests/test_f1_frans.py::TestNakijken.test_spelling_1990", "lines": [236]},
       {
        "caller": "tests/test_f1_frans.py::TestNakijken.test_valse_vriend_en_verwisseld",
-       "lines": [268, 269, 270, 273]
+       "lines": [276, 277, 278, 281]
       }
      ]
     },
@@ -593,10 +594,32 @@
      "called_by": []
     },
     {
+     "name": "test_spelling_1990",
+     "qualname": "TestNakijken.test_spelling_1990",
+     "kind": "method",
+     "lines": [230, 236],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Bijlage 1 schrijft aout, diner, s'il te plait: elk woord met î of û is ook zonder dakje juist.",
+     "explanation": "",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::lijst", "lines": [232]},
+      {"target": "tests/test_f1_frans.py::TestNakijken.check", "lines": [236]},
+      {"target": "tests/test_f1_frans.py::vraag", "lines": [236]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertGreater", ".replace", "len", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_de_vorm_uit_de_zin_is_ook_juist",
      "qualname": "TestNakijken.test_de_vorm_uit_de_zin_is_ook_juist",
      "kind": "method",
-     "lines": [230, 243],
+     "lines": [238, 251],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -607,11 +630,11 @@
      "calls": [
       {
        "target": "tests/test_f1_frans.py::TestNakijken.check",
-       "lines": [232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243]
+       "lines": [240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251]
       },
       {
        "target": "tests/test_f1_frans.py::vraag",
-       "lines": [232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243]
+       "lines": [240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251]
       }
      ],
      "unresolved_calls": [],
@@ -623,7 +646,7 @@
      "name": "test_accent_is_bijna",
      "qualname": "TestNakijken.test_accent_is_bijna",
      "kind": "method",
-     "lines": [245, 251],
+     "lines": [253, 259],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -632,8 +655,8 @@
      "docstring": "",
      "explanation": "A missing accent is 'Bijna!'.",
      "calls": [
-      {"target": "tests/test_f1_frans.py::TestNakijken.check", "lines": [247, 248, 249]},
-      {"target": "tests/test_f1_frans.py::vraag", "lines": [246]}
+      {"target": "tests/test_f1_frans.py::TestNakijken.check", "lines": [255, 256, 257]},
+      {"target": "tests/test_f1_frans.py::vraag", "lines": [254]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertFalse", ".assertTrue"],
@@ -644,7 +667,7 @@
      "name": "test_het_lidwoord",
      "qualname": "TestNakijken.test_het_lidwoord",
      "kind": "method",
-     "lines": [253, 265],
+     "lines": [261, 273],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -653,8 +676,8 @@
      "docstring": "",
      "explanation": "The article is checked.",
      "calls": [
-      {"target": "tests/test_f1_frans.py::TestNakijken.check", "lines": [255, 256, 257, 259, 260, 261, 265]},
-      {"target": "tests/test_f1_frans.py::vraag", "lines": [254, 258, 264]}
+      {"target": "tests/test_f1_frans.py::TestNakijken.check", "lines": [263, 264, 265, 267, 268, 269, 273]},
+      {"target": "tests/test_f1_frans.py::vraag", "lines": [262, 266, 272]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertTrue"],
@@ -665,7 +688,7 @@
      "name": "test_valse_vriend_en_verwisseld",
      "qualname": "TestNakijken.test_valse_vriend_en_verwisseld",
      "kind": "method",
-     "lines": [267, 274],
+     "lines": [275, 282],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -674,8 +697,8 @@
      "docstring": "",
      "explanation": "False friends and swapped words get their misconception.",
      "calls": [
-      {"target": "tests/test_f1_frans.py::TestNakijken.check", "lines": [268, 269, 270, 273]},
-      {"target": "tests/test_f1_frans.py::vraag", "lines": [268, 269, 270, 273]}
+      {"target": "tests/test_f1_frans.py::TestNakijken.check", "lines": [276, 277, 278, 281]},
+      {"target": "tests/test_f1_frans.py::vraag", "lines": [276, 277, 278, 281]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn"],
@@ -686,7 +709,7 @@
      "name": "test_de_schrijfvraag_verklapt_niets",
      "qualname": "TestNakijken.test_de_schrijfvraag_verklapt_niets",
      "kind": "method",
-     "lines": [276, 282],
+     "lines": [284, 290],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -696,7 +719,7 @@
      "explanation": "A writing question doesn't show the French sentence or name the right word.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "W.WOORDEN[w['thema']].vraag", "lines": [281], "candidates": [], "candidates_count": 17}
+      {"expr": "W.WOORDEN[w['thema']].vraag", "lines": [289], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertLessEqual", ".assertNotIn", "len", "random.Random"],
      "dynamic": [],
@@ -706,7 +729,7 @@
      "name": "test_ascii_modus_telt_de_accenten_niet",
      "qualname": "TestNakijken.test_ascii_modus_telt_de_accenten_niet",
      "kind": "method",
-     "lines": [284, 287],
+     "lines": [292, 295],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -715,8 +738,8 @@
      "docstring": "",
      "explanation": "In ASCII mode accents don't count.",
      "calls": [
-      {"target": "tests/test_f1_frans.py::TestNakijken.check", "lines": [286, 287]},
-      {"target": "tests/test_f1_frans.py::vraag", "lines": [286, 287]}
+      {"target": "tests/test_f1_frans.py::TestNakijken.check", "lines": [294, 295]},
+      {"target": "tests/test_f1_frans.py::vraag", "lines": [294, 295]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertTrue", "unittest.mock.patch.object"],
@@ -728,7 +751,7 @@
   {
    "name": "TestHulp",
    "qualname": "TestHulp",
-   "lines": [290, 327],
+   "lines": [308, 345],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -740,7 +763,7 @@
      "name": "test_spiekbrief",
      "qualname": "TestHulp.test_spiekbrief",
      "kind": "method",
-     "lines": [291, 300],
+     "lines": [309, 318],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -749,20 +772,20 @@
      "docstring": "",
      "explanation": "The cheat sheet.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/woordenschat.py::met_geslacht", "lines": [300]},
-      {"target": "leeravontuur/kern/frans/woordenschat.py::woorden", "lines": [299]}
+      {"target": "leeravontuur/kern/frans/woordenschat.py::met_geslacht", "lines": [318]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woorden", "lines": [317]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kop",
-       "lines": [295],
+       "lines": [313],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.kop",
         "leeravontuur/kern/frans/woordenschat.py::Woorden.kop"
        ],
        "candidates_count": 2
       },
-      {"expr": "o.spiekbrief", "lines": [293], "candidates": [], "candidates_count": 42}
+      {"expr": "o.spiekbrief", "lines": [311], "candidates": [], "candidates_count": 42}
      ],
      "external_calls": [".assertIn", ".assertLessEqual", ".assertTrue", "any", "len"],
      "dynamic": [],
@@ -772,7 +795,7 @@
      "name": "test_met_geslacht",
      "qualname": "TestHulp.test_met_geslacht",
      "kind": "method",
-     "lines": [302, 305],
+     "lines": [320, 323],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -781,8 +804,8 @@
      "docstring": "",
      "explanation": "Nouns with their gender.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/woordenschat.py::met_geslacht", "lines": [303, 304, 305]},
-      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [303, 304, 305]}
+      {"target": "leeravontuur/kern/frans/woordenschat.py::met_geslacht", "lines": [321, 322, 323]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [321, 322, 323]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -793,7 +816,7 @@
      "name": "test_tips",
      "qualname": "TestHulp.test_tips",
      "kind": "method",
-     "lines": [307, 315],
+     "lines": [325, 333],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -802,10 +825,10 @@
      "docstring": "",
      "explanation": "The tips.",
      "calls": [
-      {"target": "tests/test_f1_frans.py::vraag", "lines": [309, 310, 311, 313]}
+      {"target": "tests/test_f1_frans.py::vraag", "lines": [327, 328, 329, 331]}
      ],
      "unresolved_calls": [
-      {"expr": "o.tips", "lines": [309, 310, 311, 313], "candidates": [], "candidates_count": 18}
+      {"expr": "o.tips", "lines": [327, 328, 329, 331], "candidates": [], "candidates_count": 18}
      ],
      "external_calls": [".assertEqual", ".assertIn", ".assertNotIn"],
      "dynamic": [],
@@ -815,7 +838,7 @@
      "name": "test_kleuren_voor_het_lidwoord",
      "qualname": "TestHulp.test_kleuren_voor_het_lidwoord",
      "kind": "method",
-     "lines": [317, 327],
+     "lines": [335, 345],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -824,8 +847,8 @@
      "docstring": "",
      "explanation": "The colour roles of le, la and l'.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/woordenschat.py::rol", "lines": [326]},
-      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [326]}
+      {"target": "leeravontuur/kern/frans/woordenschat.py::rol", "lines": [344]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [344]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertNotIn", ".subTest"],
@@ -837,7 +860,7 @@
   {
    "name": "TestScherm",
    "qualname": "TestScherm",
-   "lines": [330, 408],
+   "lines": [348, 426],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -849,7 +872,7 @@
      "name": "speel_woord",
      "qualname": "TestScherm.speel_woord",
      "kind": "method",
-     "lines": [331, 335],
+     "lines": [349, 353],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "id_", "kind": "positional", "default": null, "annotation": null},
@@ -863,13 +886,15 @@
      "docstring": "",
      "explanation": "Plays a series with one fixed word.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [332]},
-      {"target": "tests/test_f1_frans.py::vast_woord", "lines": [333]}
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [350]},
+      {"target": "tests/test_f1_frans.py::vast_woord", "lines": [351]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [352]},
+      {"target": "tests/test_schermen.py::naar", "lines": [352]}
      ],
      "unresolved_calls": [
       {
        "expr": "app.opslag.recente_antwoorden",
-       "lines": [335],
+       "lines": [353],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
        "candidates_count": 1
       },
@@ -887,16 +912,16 @@
      "external_calls": ["test_schermen.naar"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_f1_frans.py::TestScherm.test_ascii_zonder_accentenrij", "lines": [391]},
-      {"caller": "tests/test_f1_frans.py::TestScherm.test_kiezen", "lines": [367]},
-      {"caller": "tests/test_f1_frans.py::TestScherm.test_klikken_op_een_accent", "lines": [350]},
-      {"caller": "tests/test_f1_frans.py::TestScherm.test_past_op_elke_grootte", "lines": [400]},
-      {"caller": "tests/test_f1_frans.py::TestScherm.test_snelcode_op_de_laatste_plaats", "lines": [362]},
-      {"caller": "tests/test_f1_frans.py::TestScherm.test_typen_met_snelcode", "lines": [344]},
-      {"caller": "tests/test_f1_frans.py::TestScherm.test_vergeten_accent_is_een_tweede_kans", "lines": [355]},
+      {"caller": "tests/test_f1_frans.py::TestScherm.test_ascii_zonder_accentenrij", "lines": [409]},
+      {"caller": "tests/test_f1_frans.py::TestScherm.test_kiezen", "lines": [385]},
+      {"caller": "tests/test_f1_frans.py::TestScherm.test_klikken_op_een_accent", "lines": [368]},
+      {"caller": "tests/test_f1_frans.py::TestScherm.test_past_op_elke_grootte", "lines": [418]},
+      {"caller": "tests/test_f1_frans.py::TestScherm.test_snelcode_op_de_laatste_plaats", "lines": [380]},
+      {"caller": "tests/test_f1_frans.py::TestScherm.test_typen_met_snelcode", "lines": [362]},
+      {"caller": "tests/test_f1_frans.py::TestScherm.test_vergeten_accent_is_een_tweede_kans", "lines": [373]},
       {
        "caller": "tests/test_f1_frans.py::TestScherm.test_woordenlijst_pas_na_de_tips",
-       "lines": [374, 378, 382, 384]
+       "lines": [392, 396, 400, 402]
       }
      ]
     },
@@ -904,7 +929,7 @@
      "name": "test_frans_in_het_hoofdmenu",
      "qualname": "TestScherm.test_frans_in_het_hoofdmenu",
      "kind": "method",
-     "lines": [337, 341],
+     "lines": [355, 359],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -912,7 +937,11 @@
      "decorators": [],
      "docstring": "",
      "explanation": "Frans is in the main menu.",
-     "calls": [],
+     "calls": [
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [358, 359]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [357]},
+      {"target": "tests/test_schermen.py::naar", "lines": [357]}
+     ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
@@ -933,7 +962,7 @@
      "name": "test_typen_met_snelcode",
      "qualname": "TestScherm.test_typen_met_snelcode",
      "kind": "method",
-     "lines": [343, 347],
+     "lines": [361, 365],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -942,7 +971,8 @@
      "docstring": "",
      "explanation": "Typing with a shortcode.",
      "calls": [
-      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [344]}
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [362]},
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [363, 364]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens"],
@@ -953,7 +983,7 @@
      "name": "test_klikken_op_een_accent",
      "qualname": "TestScherm.test_klikken_op_een_accent",
      "kind": "method",
-     "lines": [349, 352],
+     "lines": [367, 370],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -962,7 +992,8 @@
      "docstring": "",
      "explanation": "Clicking an accented letter.",
      "calls": [
-      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [350]}
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [368]},
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [369]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens"],
@@ -973,7 +1004,7 @@
      "name": "test_vergeten_accent_is_een_tweede_kans",
      "qualname": "TestScherm.test_vergeten_accent_is_een_tweede_kans",
      "kind": "method",
-     "lines": [354, 357],
+     "lines": [372, 375],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -982,7 +1013,8 @@
      "docstring": "",
      "explanation": "A forgotten accent gives a second chance.",
      "calls": [
-      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [355]}
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [373]},
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [374]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens"],
@@ -993,7 +1025,7 @@
      "name": "test_snelcode_op_de_laatste_plaats",
      "qualname": "TestScherm.test_snelcode_op_de_laatste_plaats",
      "kind": "method",
-     "lines": [359, 363],
+     "lines": [377, 381],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1002,7 +1034,8 @@
      "docstring": "",
      "explanation": "A shortcode at the last position.",
      "calls": [
-      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [362]}
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [380]},
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [381]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens"],
@@ -1013,7 +1046,7 @@
      "name": "test_kiezen",
      "qualname": "TestScherm.test_kiezen",
      "kind": "method",
-     "lines": [365, 369],
+     "lines": [383, 387],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1022,8 +1055,9 @@
      "docstring": "",
      "explanation": "Multiple choice.",
      "calls": [
-      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [367]},
-      {"target": "tests/test_f1_frans.py::vraag", "lines": [366]}
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [385]},
+      {"target": "tests/test_f1_frans.py::vraag", "lines": [384]},
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [386]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens"],
@@ -1034,7 +1068,7 @@
      "name": "test_woordenlijst_pas_na_de_tips",
      "qualname": "TestScherm.test_woordenlijst_pas_na_de_tips",
      "kind": "method",
-     "lines": [371, 387],
+     "lines": [389, 405],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1043,7 +1077,8 @@
      "docstring": "De Leerstof (de woordenlijst) verklapt het antwoord: niet open naast de vraag, wel na de tips (F1).",
      "explanation": "The word list (Leerstof) only after the tips, since it gives the answer away.",
      "calls": [
-      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [374, 378, 382, 384]}
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [392, 396, 400, 402]},
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [401, 403, 404, 405]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertTrue", ".ergens", "any"],
@@ -1054,7 +1089,7 @@
      "name": "test_ascii_zonder_accentenrij",
      "qualname": "TestScherm.test_ascii_zonder_accentenrij",
      "kind": "method",
-     "lines": [389, 393],
+     "lines": [407, 411],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1063,7 +1098,8 @@
      "docstring": "",
      "explanation": "ASCII mode has no accent bar.",
      "calls": [
-      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [391]}
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [409]},
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [410]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertTrue", ".ergens", "unittest.mock.patch.object"],
@@ -1074,7 +1110,7 @@
      "name": "test_past_op_elke_grootte",
      "qualname": "TestScherm.test_past_op_elke_grootte",
      "kind": "method",
-     "lines": [395, 404],
+     "lines": [413, 422],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1083,7 +1119,7 @@
      "docstring": "",
      "explanation": "Fits every window size.",
      "calls": [
-      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [400]}
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [418]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertLessEqual", ".subTest", "len"],
@@ -1094,7 +1130,7 @@
      "name": "test_in_gemengd",
      "qualname": "TestScherm.test_in_gemengd",
      "kind": "method",
-     "lines": [406, 408],
+     "lines": [424, 426],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1103,7 +1139,7 @@
      "docstring": "",
      "explanation": "Works in Gemengd oefenen.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [407]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [425]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn"],
@@ -1137,23 +1173,24 @@
    "external_calls": ["random.Random"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_f1_frans.py::TestHulp.test_tips", "lines": [309, 310, 311, 313]},
-    {"caller": "tests/test_f1_frans.py::TestNakijken.test_accent_is_bijna", "lines": [246]},
+    {"caller": "tests/test_f1_frans.py::TestHulp.test_tips", "lines": [327, 328, 329, 331]},
+    {"caller": "tests/test_f1_frans.py::TestNakijken.test_accent_is_bijna", "lines": [254]},
     {
      "caller": "tests/test_f1_frans.py::TestNakijken.test_ascii_modus_telt_de_accenten_niet",
-     "lines": [286, 287]
+     "lines": [294, 295]
     },
     {
      "caller": "tests/test_f1_frans.py::TestNakijken.test_de_vorm_uit_de_zin_is_ook_juist",
-     "lines": [232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243]
+     "lines": [240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251]
     },
-    {"caller": "tests/test_f1_frans.py::TestNakijken.test_het_lidwoord", "lines": [254, 258, 264]},
+    {"caller": "tests/test_f1_frans.py::TestNakijken.test_het_lidwoord", "lines": [262, 266, 272]},
     {"caller": "tests/test_f1_frans.py::TestNakijken.test_lezen_typen", "lines": [221]},
+    {"caller": "tests/test_f1_frans.py::TestNakijken.test_spelling_1990", "lines": [236]},
     {
      "caller": "tests/test_f1_frans.py::TestNakijken.test_valse_vriend_en_verwisseld",
-     "lines": [268, 269, 270, 273]
+     "lines": [276, 277, 278, 281]
     },
-    {"caller": "tests/test_f1_frans.py::TestScherm.test_kiezen", "lines": [366]},
+    {"caller": "tests/test_f1_frans.py::TestScherm.test_kiezen", "lines": [384]},
     {"caller": "tests/test_f1_frans.py::TestVragen.test_de_nadruk_staat_op_een_heel_woord", "lines": [156]}
    ]
   },
@@ -1180,7 +1217,7 @@
    "external_calls": ["random.Random", "type", "unittest.mock.patch.object"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [333]}
+    {"caller": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [351]}
    ]
   }
  ]
