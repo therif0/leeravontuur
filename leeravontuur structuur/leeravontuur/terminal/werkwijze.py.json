@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/werkwijze.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 44,
- "source_sha256": "e319ed26cd2f7a880f56deb289e584533ba14e02ce47095cd7c3b144fbb19a47",
+ "lines": 45,
+ "source_sha256": "040f84c231e929492c45f1717056b322517f77ea36208f274caaef0c94764cdc",
  "purpose": "The fixed way of working on the terminal side: the input kinds (INVOER) and their objects.",
  "details": "Since 0.43.2 the child-facing texts are in kern/werkwijze.py; this file keeps the INVOER table (merged with speurneus.INVOER and schatten.INVOER in 0.43.3) and the default field width.",
  "module_docstring": "De vaste werkwijze van elke oefening (docs/architectuur.md): de soorten invoer en hun hints, de tweede kans, het klad. De teksten voor het kind staan in kern/werkwijze.py. Eén plaats voor de Oefenaar en de vakken die hij tekent (oefenscher…",
@@ -91,9 +91,17 @@
   },
   {
    "module": "leeravontuur.terminal",
-   "names": ["tabel"],
+   "names": ["spin"],
    "alias": null,
    "line": 15,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/spin.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["tabel"],
+   "alias": null,
+   "line": 16,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/tabel.py"],
    "internal": true
   },
@@ -101,7 +109,7 @@
    "module": "leeravontuur.terminal",
    "names": ["vraagstuk"],
    "alias": null,
-   "line": 16,
+   "line": 17,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/vraagstuk.py"],
    "internal": true
   },
@@ -109,7 +117,7 @@
    "module": "leeravontuur.terminal",
    "names": ["werkwoord"],
    "alias": null,
-   "line": 17,
+   "line": 18,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/werkwoord.py"],
    "internal": true
   },
@@ -117,7 +125,7 @@
    "module": "leeravontuur.terminal",
    "names": ["woordsoorten"],
    "alias": null,
-   "line": 18,
+   "line": 19,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/woordsoorten.py"],
    "internal": true
   },
@@ -125,7 +133,7 @@
    "module": "leeravontuur.terminal",
    "names": ["zinsdelen"],
    "alias": null,
-   "line": 19,
+   "line": 20,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/zinsdelen.py"],
    "internal": true
   }
@@ -139,6 +147,7 @@
   "leeravontuur/terminal/vraagstukvakken.py",
   "tests/test_f1_frans.py",
   "tests/test_invoer_objecten.py",
+  "tests/test_spin.py",
   "tests/test_t1_alle_tijden.py",
   "tests/test_vakken.py",
   "tests/test_w6_meetkunde.py"
@@ -149,58 +158,58 @@
  "constants": [
   {
    "name": "REEKS",
-   "line": 21,
+   "line": 22,
    "value_type": "Constant",
    "value_preview": "10",
    "explanation": "Number of questions in a standard series."
   },
   {
    "name": "VAK",
-   "line": 22,
+   "line": 23,
    "value_type": "Dict",
    "value_preview": "{'klokwoord': 22, 'getalwoord': 44, 'tekst': 24, 'spelling': 20, 'fra…",
    "explanation": "Width of the answer box per answer type (default 12)."
   },
   {
    "name": "EXTRA_TEKENS",
-   "line": 23,
+   "line": 24,
    "value_type": "Dict",
    "value_preview": "{'spelling': \"'’\", 'frans': FA.SNEL_TEKENS}",
    "explanation": ""
   },
-  {"name": "VAK_STANDAARD", "line": 24, "value_type": "Constant", "value_preview": "12", "explanation": ""},
-  {"name": "VAK_ZIN", "line": 25, "value_type": "Constant", "value_preview": "44", "explanation": ""},
+  {"name": "VAK_STANDAARD", "line": 25, "value_type": "Constant", "value_preview": "12", "explanation": ""},
+  {"name": "VAK_ZIN", "line": 26, "value_type": "Constant", "value_preview": "44", "explanation": ""},
   {
    "name": "INVOER",
-   "line": 28,
+   "line": 29,
    "value_type": "Dict",
-   "value_preview": "{**R.INVOER, **B.INVOER, **K.INVOER, **IT.INVOER, **RV.INVOER, **VI.I…",
+   "value_preview": "{**R.INVOER, **B.INVOER, **K.INVOER, **IT.INVOER, **SN.INVOER, **RV.INVOER, **VI.INVOER, **SP.INVOE…",
    "explanation": "See registries."
   },
   {
    "name": "GEEN_TWEEDE_KANS",
-   "line": 34,
+   "line": 35,
    "value_type": "BinOp",
    "value_preview": "{'janee', 'vergelijk'} | {k for k, c in INVOER.items() if getattr(c, …",
    "explanation": "Answer types without a second chance: yes/no and comparison (too easy to guess) plus every input object that sets geen_tweede_kans."
   },
   {
    "name": "KLAD",
-   "line": 35,
+   "line": 36,
    "value_type": "Tuple",
    "value_preview": "('klad', 'antwoord')",
    "explanation": "Focus name for the scratch pad."
   },
   {
    "name": "ANTWOORD",
-   "line": 35,
+   "line": 36,
    "value_type": "Tuple",
    "value_preview": "('klad', 'antwoord')",
    "explanation": "Focus name for the answer box."
   },
   {
    "name": "KLAD_BREED",
-   "line": 36,
+   "line": 37,
    "value_type": "Constant",
    "value_preview": "54",
    "explanation": "Width of the klad."
@@ -213,7 +222,7 @@
    "name": "vak_lengte",
    "qualname": "vak_lengte",
    "kind": "function",
-   "lines": [39, 44],
+   "lines": [40, 45],
    "params": [
     {"name": "v", "kind": "positional", "default": null, "annotation": null}
    ],

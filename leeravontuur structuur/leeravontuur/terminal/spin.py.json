@@ -1,0 +1,595 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/spin.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 150,
+ "source_sha256": "82d97bfda0d0886389b04108df496557596afc4563d898de85174994c0150f90",
+ "purpose": "The spider question (Getallenkennis, Plaatswaarde): the number in the body, each leg a sentence with a box in it.",
+ "details": "An InvultabelInvoer that only draws differently: same boxes, answer and checking. The eyes look at the box being typed in and blink every 12 seconds (only during the question, not in a test, not with animations off) through wacht_ms of the question loop. In a box that is too narrow (the teacher checking a test) it stays the table.",
+ "module_docstring": "De spin (#295, 1.37.0): het getal in het midden als een spinnetje, elke poot is een zin met een vakje erin. Hij kijkt naar het vakje waar het kind typt en knippert af en toe. De vraag, het antwoord en het nakijken zijn die van de invultabel.",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "time", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.getal",
+   "names": ["fmt_groot"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/getal.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["thema"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/thema.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.avatar",
+   "names": ["kan_pixels"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/terminal/avatar.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.invultabel",
+   "names": ["InvultabelInvoer"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/terminal/invultabel.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/terminal/werkwijze.py", "tests/test_spin.py"],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": [], "dynamic": []}
+ ],
+ "constants": [
+  {"name": "VAK_B", "line": 12, "value_type": "Constant", "value_preview": "9", "explanation": "Width of a box."},
+  {"name": "LIJF_B", "line": 13, "value_type": "Tuple", "value_preview": "(11, 7)", "explanation": "Width of the body and height of the spider."},
+  {"name": "HOOGTE", "line": 13, "value_type": "Tuple", "value_preview": "(11, 7)", "explanation": ""},
+  {"name": "POOT_B", "line": 14, "value_type": "Constant", "value_preview": "6", "explanation": "Columns between body and sentence."},
+  {"name": "BREED", "line": 15, "value_type": "Constant", "value_preview": "94", "explanation": "Width of the Vraag box beside the avatar."},
+  {
+   "name": "KNIPPER_ELKE",
+   "line": 16,
+   "value_type": "Tuple",
+   "value_preview": "(12.0, 0.2)",
+   "explanation": "Seconds between blinks and how long a blink lasts."
+  },
+  {
+   "name": "KNIPPER_DUUR",
+   "line": 16,
+   "value_type": "Tuple",
+   "value_preview": "(12.0, 0.2)",
+   "explanation": ""
+  },
+  {
+   "name": "WIT",
+   "line": 17,
+   "value_type": "Tuple",
+   "value_preview": "('#ffffff', '#1f5fd0')",
+   "explanation": "The colours of the eye."
+  },
+  {
+   "name": "PUPIL",
+   "line": 17,
+   "value_type": "Tuple",
+   "value_preview": "('#ffffff', '#1f5fd0')",
+   "explanation": ""
+  },
+  {
+   "name": "LINKS",
+   "line": 19,
+   "value_type": "Tuple",
+   "value_preview": "((0, 2), (1, 3), (0, 1))",
+   "explanation": "Legs on the left, on the right and at the top."
+  },
+  {
+   "name": "RECHTS",
+   "line": 19,
+   "value_type": "Tuple",
+   "value_preview": "((0, 2), (1, 3), (0, 1))",
+   "explanation": ""
+  },
+  {
+   "name": "BOVEN",
+   "line": 19,
+   "value_type": "Tuple",
+   "value_preview": "((0, 2), (1, 3), (0, 1))",
+   "explanation": ""
+  },
+  {
+   "name": "INVOER",
+   "line": 150,
+   "value_type": "Dict",
+   "value_preview": "{'invultabel': SpinInvoer}",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "SpinInvoer",
+   "qualname": "SpinInvoer",
+   "lines": [22, 147],
+   "bases": ["InvultabelInvoer"],
+   "decorators": [],
+   "docstring": "Dezelfde vakjes, hetzelfde antwoord en hetzelfde nakijken als de invultabel; alleen anders getekend.",
+   "explanation": "The spider as an input object in the Vraag box.",
+   "attributes": [
+    {"name": "begin", "line": 31, "scope": "instance", "value_preview": null},
+    {"name": "beweegt", "line": 32, "scope": "instance", "value_preview": null},
+    {"name": "cursor_pos", "line": 128, "scope": "instance", "value_preview": null},
+    {"name": "cursor", "line": 145, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "__new__",
+     "qualname": "SpinInvoer.__new__",
+     "kind": "method",
+     "lines": [25, 27],
+     "params": [
+      {"name": "cls", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een spin; elke andere invultabel blijft een gewone InvultabelInvoer.",
+     "explanation": "A spider for data vorm 'spin'; any other fill-in table stays a plain InvultabelInvoer.",
+     "calls": [
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.__init__", "lines": [27]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "super().__new__",
+       "lines": [27],
+       "candidates": [
+        "leeravontuur/kern/frans/taalniveau.py::Tweetalig.__new__",
+        "leeravontuur/terminal/spin.py::SpinInvoer.__new__"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "__init__",
+     "qualname": "SpinInvoer.__init__",
+     "kind": "method",
+     "lines": [29, 32],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Also remembers when it started (for blinking).",
+     "calls": [
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.__init__", "lines": [30]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super", "time.monotonic"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "zin_b",
+     "qualname": "SpinInvoer.zin_b",
+     "kind": "method",
+     "lines": [35, 37],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "poten", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De langste zin van deze poten, met het vakje in plaats van de …",
+     "explanation": "The widest sentence of these legs, box included.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len", "max"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.lijf_x", "lines": [50]},
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.nodig", "lines": [40]}
+     ]
+    },
+    {
+     "name": "nodig",
+     "qualname": "SpinInvoer.nodig",
+     "kind": "method",
+     "lines": [39, 40],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The columns the whole spider needs.",
+     "calls": [
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.zin_b", "lines": [40]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.lijf_x", "lines": [48]},
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.past", "lines": [44]}
+     ]
+    },
+    {
+     "name": "past",
+     "qualname": "SpinInvoer.past",
+     "kind": "method",
+     "lines": [42, 44],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "In een smal vak (de leraar kijkt een toets na, met de uitwerking ernaast) blijft het de gewone tabel.",
+     "explanation": "Does it fit in the box? If not, the table is drawn.",
+     "calls": [
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.nodig", "lines": [44]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.cel_b", "lines": [139]},
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.hoogte", "lines": [53]},
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.teken", "lines": [124]}
+     ]
+    },
+    {
+     "name": "lijf_x",
+     "qualname": "SpinInvoer.lijf_x",
+     "kind": "method",
+     "lines": [46, 50],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het lijf staat in het midden van het vak; bij een heel lange zin schuift het net genoeg op.",
+     "explanation": "The left side of the body: centred, or moved just enough for a very long sentence.",
+     "calls": [
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.nodig", "lines": [48]},
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.zin_b", "lines": [50]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["max", "min"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.teken", "lines": [129]}
+     ]
+    },
+    {
+     "name": "hoogte",
+     "qualname": "SpinInvoer.hoogte",
+     "kind": "method",
+     "lines": [52, 53],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nagekeken", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "7 rows, or the height of the table.",
+     "calls": [
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.hoogte", "lines": [53]},
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.past", "lines": [53]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "fase",
+     "qualname": "SpinInvoer.fase",
+     "kind": "method",
+     "lines": [56, 57],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Seconds since the last blink cycle began.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["time.monotonic"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.ogen_dicht", "lines": [60]},
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.wacht_ms", "lines": [66]}
+     ]
+    },
+    {
+     "name": "ogen_dicht",
+     "qualname": "SpinInvoer.ogen_dicht",
+     "kind": "method",
+     "lines": [59, 60],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Are the eyes closed now?",
+     "calls": [
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.fase", "lines": [60]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.teken_oog", "lines": [71]},
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.wacht_ms", "lines": [66]}
+     ]
+    },
+    {
+     "name": "wacht_ms",
+     "qualname": "SpinInvoer.wacht_ms",
+     "kind": "method",
+     "lines": [62, 67],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Zo lang hoogstens wachten op een toets: tot de ogen dicht of weer open moeten. Zonder beweging: None.",
+     "explanation": "How long to wait for a key at most: until the eyes change; None without movement.",
+     "calls": [
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.fase", "lines": [66]},
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.ogen_dicht", "lines": [66]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["int", "max"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "teken_oog",
+     "qualname": "SpinInvoer.teken_oog",
+     "kind": "method",
+     "lines": [69, 80],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "s", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "x", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een oog = 2 tekens breed, 2 × 2 pixels: de pupil staat in de hoek van het vakje waar het kind typt.",
+     "explanation": "One eye: 2 characters, 2 × 2 pixels, the pupil in the corner of the active box; ● without pixels.",
+     "calls": [
+      {"target": "leeravontuur/terminal/avatar.py::kan_pixels", "lines": [73]},
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.ogen_dicht", "lines": [71]},
+      {"target": "leeravontuur/terminal/thema.py::pixel", "lines": [80]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "s.put",
+       "lines": [72, 74, 80],
+       "candidates": [
+        "leeravontuur/terminal/invoer.py::_Meetvlak.put",
+        "leeravontuur/terminal/scherm.py::Scherm.put"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["getattr", "range"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.teken_lijf", "lines": [92]}
+     ]
+    },
+    {
+     "name": "teken_lijf",
+     "qualname": "SpinInvoer.teken_lijf",
+     "kind": "method",
+     "lines": [83, 93],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "s", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "x", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The body: border, eyebrows, eyes, number.",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [93]},
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.teken_oog", "lines": [92]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "s.put",
+       "lines": [85, 87, 88, 89, 91, 93],
+       "candidates": [
+        "leeravontuur/terminal/invoer.py::_Meetvlak.put",
+        "leeravontuur/terminal/scherm.py::Scherm.put"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["decimal.Decimal", "enumerate"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.teken", "lines": [131]}
+     ]
+    },
+    {
+     "name": "teken_poten",
+     "qualname": "SpinInvoer.teken_poten",
+     "kind": "method",
+     "lines": [95, 103],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "s", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "x", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De 4 poten, links en rechts gespiegeld. x = de linkerkant van het lijf.",
+     "explanation": "The four legs with a knee.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "s.put",
+       "lines": [99, 103],
+       "candidates": [
+        "leeravontuur/terminal/invoer.py::_Meetvlak.put",
+        "leeravontuur/terminal/scherm.py::Scherm.put"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.teken", "lines": [130]}
+     ]
+    },
+    {
+     "name": "teken_zin",
+     "qualname": "SpinInvoer.teken_zin",
+     "kind": "method",
+     "lines": [105, 119],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "s", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "x", "kind": "positional", "default": null, "annotation": null},
+      {"name": "i", "kind": "positional", "default": null, "annotation": null},
+      {"name": "bezig", "kind": "positional", "default": null, "annotation": null},
+      {"name": "goed", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De omschrijving, met het vakje op de plaats van de …",
+     "explanation": "One leg's sentence with the box in place of the …, with ✔ or ✘ after checking.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "s.put",
+       "lines": [108, 112, 117, 118, 119],
+       "candidates": [
+        "leeravontuur/terminal/invoer.py::_Meetvlak.put",
+        "leeravontuur/terminal/scherm.py::Scherm.put"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "s.zones.voeg",
+       "lines": [113],
+       "candidates": [
+        "leeravontuur/kern/lopend.py::Lopend.voeg",
+        "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
+        "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
+        "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
+       ],
+       "candidates_count": 4
+      }
+     ],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spin.py::SpinInvoer.teken", "lines": [135]}
+     ]
+    },
+    {
+     "name": "teken",
+     "qualname": "SpinInvoer.teken",
+     "kind": "method",
+     "lines": [121, 135],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "s", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "hulp", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Draws the spider (or the table when it does not fit).",
+     "calls": [
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.oordeel", "lines": [132]},
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.teken", "lines": [125]},
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.lijf_x", "lines": [129]},
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.past", "lines": [124]},
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.teken_lijf", "lines": [131]},
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.teken_poten", "lines": [130]},
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.teken_zin", "lines": [135]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["enumerate", "getattr", "len", "super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "cel_b",
+     "qualname": "SpinInvoer.cel_b",
+     "kind": "method",
+     "lines": [138, 139],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Typing width: 8 digits.",
+     "calls": [
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.cel_b", "lines": [139]},
+      {"target": "leeravontuur/terminal/spin.py::SpinInvoer.past", "lines": [139]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "toets",
+     "qualname": "SpinInvoer.toets",
+     "kind": "method",
+     "lines": [141, 147],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Arrows go to the box in that direction; the rest as in the table.",
+     "calls": [
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.toets", "lines": [147]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}
