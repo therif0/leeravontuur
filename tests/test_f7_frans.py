@@ -4,6 +4,7 @@ het menu en de schermen."""
 
 import curses
 import random
+import re
 import unittest
 from unittest import mock
 
@@ -22,7 +23,7 @@ except ImportError:
     from test_schermen import ESC, OK, Basis, naar
 
 O = FL.KORTE_TEKSTEN
-KAARTJES = (FL.NAAR_NL, FL.NAAR_FR, FL.RADEN)
+KAARTJES = FL.ONDERWERPEN[1:]
 JAREN = ("4", "5", "6", "m1")
 
 
@@ -95,6 +96,38 @@ class TestTeksten(unittest.TestCase):
         self.assertIn("LEZEN IN HET FRANS", [r for r, _ in O.SPIEKBRIEF])
         self.assertNotIn("bl_", "".join(O.DENKFOUT_TEKST))   # Taal blijft van Taal
         self.assertEqual(LZ.TEKSTEN_LEZEN.ZIN_FOUT, ("bl_zelfde_woord", "bl_terugzoeken"))
+
+
+class TestAanvullenEnGeheugen(unittest.TestCase):
+    """1.17 (#168)."""
+
+    def test_genoeg_vragen_per_leerjaar(self):
+        for o in (FL.GEHEUGEN, FL.AANVULLEN):
+            for jaar in ("5", "6"):
+                self.assertGreaterEqual(len(o.kaartjes(o.parameters(jaar))), 60, (o.id, jaar))
+
+    def test_zinnen_zo_lang_als_het_leerplan_zegt(self):
+        for k in FL.GEHEUGEN.alle():
+            n = len(k["juist"][0].replace("?", " ").split())
+            self.assertTrue(2 <= n <= 5 if k["leerjaar"] == 5 else 4 <= n <= 7, k)
+
+    def test_denkfouten_uit_het_geheugen(self):
+        v = kaartje(FL.GEHEUGEN, "g5_15")   # Mes parents travaillent beaucoup.
+        for antwoord, code in (("mes parents travaillent", "fl_geheugen_weg"),
+                               ("mes parents travaille beaucoup", "fl_geheugen_woord"),
+                               ("mes parents beaucoup travaillent", "fl_volgorde")):
+            self.assertEqual(check(FL.GEHEUGEN, v, antwoord), (False, code))
+        self.assertTrue(check(FL.GEHEUGEN, v, "mes parents travaillent beaucoup.")[0])
+
+    def test_vier_gaten_per_bericht(self):
+        """Elk gat is een vraag; de keuzes zijn de vier woorden, en geen enkel gat verklapt zijn woord."""
+        for k in FL.AANVULLEN.alle():
+            with self.subTest(k["id"]):
+                tekst = "\n".join(k["tekst"])
+                self.assertEqual([f"({i})___" in tekst for i in range(1, 6)], [True] * 4 + [False])
+                self.assertEqual(len(k["fout"]), 3)
+                self.assertNotRegex(tekst, rf"(?i)(?<!\w){re.escape(k['juist'])}(?!\w)")
+                self.assertTrue(all(len(r) <= 60 for r in k["tekst"]))
 
 
 class TestKaartjes(unittest.TestCase):
@@ -320,6 +353,19 @@ class TestScherm(Basis):
         self.assertTrue(self.ergens(scherm, "Un vélo bleu"))
         self.assertTrue(a and a[0]["juist"], a)
 
+    def test_uit_het_geheugen_verdwijnt_de_zin(self):
+        """De zin staat er tot de eerste letter, en bij de tweede kans opnieuw; na het nakijken staat hij er ook."""
+        def maak():
+            return kaartje(FL.GEHEUGEN, "g5_01")   # Le chat dort.
+        for toetsen, zichtbaar in (([], True), (["l"], False), (["l", curses.KEY_BACKSPACE], False), ([*"le chat", OK], True),
+                                   ([*"le chat", OK, "l"], False), ([*"le chat dort", OK], True)):
+            with self.subTest(toetsen):
+                scherm, _ = self.speel_vast(FL.GEHEUGEN, maak, toetsen)
+                beeld = [b for b in scherm.beelden if "╭─┤ Vraag 1 " in b][-1]
+                self.assertEqual("Le chat dort." in beeld, zichtbaar, beeld)
+        _, a = self.speel_vast(FL.GEHEUGEN, maak, [*"le chat dort", OK])
+        self.assertTrue(a and a[0]["juist"], a)
+
     def test_een_lange_zin_past_in_het_vak(self):
         zin = "Je suis contente parce qu'il fait beau."
         scherm, a = self.speel_vast(FL.NAAR_FR, lambda: kaartje(FL.NAAR_FR, "t_parce"), [*zin, OK])
@@ -358,7 +404,7 @@ class TestScherm(Basis):
         dom = next(d for d in frans.domeinen if d.id == "frans.lezen")
         self.assertEqual([o.id for o in dom.onderwerpen],
                          ["frans.lezen.teksten", "frans.lezen.naar_nl", "frans.lezen.naar_fr", "frans.lezen.raden",
-                      "frans.lezen.gemengd"])
+                          "frans.lezen.geheugen", "frans.lezen.aanvullen", "frans.lezen.gemengd"])
         self.assertNotIn(O.id, [i for _, _, ids in CU.gemengd_themas() for i in ids])
         scherm, _ = self.speel([*naar(O.id, "Enter", niveau=None), ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "Korte teksten"))

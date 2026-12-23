@@ -75,6 +75,12 @@ def hint_voor(v):
     return HINTS.get(soort, HINTS["getal"])
 
 
+def zonder_verdwenen(v):
+    """De vraag zonder de zin die het kind uit het geheugen typt (`v.data["verdwijnt"]`; Frans, 1.17)."""
+    zin = (v.data or {}).get("verdwijnt")
+    return v.tekst.replace(zin, "· · ·") if zin else v.tekst
+
+
 def soort_hint(v):
     """De sleutel in HINTS en ONLEESBAAR voor deze vraag: de soort invoer, of "vergelijk_gelijk" als ≤ en ≥ mogen."""
     if v.invoer == "vergelijk" and isinstance(v.data, dict) and v.data.get("met_gelijk"):

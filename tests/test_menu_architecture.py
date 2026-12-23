@@ -45,6 +45,7 @@ BEWAARD = {
     "frans.zinnen.bouwen", "frans.zinnen.ontkennen", "frans.zinnen.vragen", "frans.zinnen.antwoorden",
     "frans.zinnen.verbinden",
     "frans.lezen.teksten", "frans.lezen.naar_nl", "frans.lezen.naar_fr", "frans.lezen.raden",
+    "frans.lezen.geheugen", "frans.lezen.aanvullen",
     "frans.cultuur.waar", "frans.cultuur.belgie", "frans.cultuur.weetjes",
     "frans.uit_het_hoofd.presenter", "frans.uit_het_hoofd.semaine", "frans.uit_het_hoofd.jacques", "frans.uit_het_hoofd.magasin", "frans.uit_het_hoofd.famille", "frans.uit_het_hoofd.weekend", "frans.uit_het_hoofd.eigen",
     "wiskunde.eenheden.omzetten",

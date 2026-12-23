@@ -1,6 +1,6 @@
 """Frans › Lezen en vertalen (F7, 0.72; werk/afgewerkt/frans/lezen-vertalen-schrijven.md). Zonder curses.
 
-Vier onderwerpen:
+Zes onderwerpen:
 - Korte teksten (`fl`, inhoud/frans/teksten.json): een Franse tekst met vragen in het Nederlands, op het scherm van
   Taal › Begrijpend lezen (TB5, kern/taal/lezen.py): het kind kiest een tekst (1.11, 15 per leerjaar), een reeks = één tekst, na een letterlijke vraag "Waar staat het?";
   Frans in het Frans (#180, 0.99.12): elke vraag heeft ook `vraag_fr`, `keuzes_fr` en `uitleg_fr`; op Normaal de
@@ -10,15 +10,22 @@ Vier onderwerpen:
   lijst van alle juiste vormen; een vergeten accent is "Bijna!");
 - Raad het woord (`rw`, raden.json): een doorzichtig woord (la girafe) of een woord dat je uit de zin raadt; op Heel
   moeilijk valse vrienden (le pain is geen pijn).
+- Uit het geheugen (`gh`, geheugen.json, 1.17, #168): de Franse zin staat er, en verdwijnt zodra het kind begint te typen
+  (`v.data["verdwijnt"]`; geen klok: elk kind leest op zijn tempo). Bij de tweede kans staat hij er weer even;
+- Vul de tekst aan (`va`, aanvullen.json, 1.17): een bericht met vier genummerde gaten; elk gat is een kaartje, en de
+  keuzes zijn de vier woorden van het bericht.
 De denkfouten van Frans die al bestaan (de plaats van het bijvoeglijk naamwoord, pas de …) worden hergebruikt.
 """
 
+import re
+from functools import lru_cache
 from pathlib import Path
 
-from ..kaartjes import _woorden, juiste
+from ..kaartjes import _woorden, juiste, laad_lijst
 from ..taal import spelling as SP
 from ..taal.lezen import TekstenLezen
 from . import lidwoorden as L, tijden as T, voornaamwoorden as V, werkwoorden as W, zinnen as Z
+from . import accenten as A
 from . import consignes as C
 from . import taalniveau as FT
 from .kaartjes import FransKaartjes
@@ -45,6 +52,10 @@ DENKFOUTEN = {
     "fl_volgorde": "de juiste woorden, maar in een andere volgorde",
     "fr_jouer_a": "jouer le foot in plaats van jouer au foot",
     "fr_ans_weg": "bij de leeftijd ans vergeten (j'ai onze)",
+    # uit het geheugen en aanvullen
+    "fl_geheugen_weg": "bij het schrijven uit het geheugen een woord vergeten",
+    "fl_geheugen_woord": "bij het schrijven uit het geheugen één woord anders geschreven",
+    "fl_gat": "kiest bij een tekst met gaten een woord dat op een andere plaats hoort",
     # raden
     "fl_klank": "kiest een woord dat er alleen een beetje op lijkt",
     "fl_context": "kiest een woord dat niet in de zin past",
@@ -69,6 +80,9 @@ TEKST = {
     "fl_volgorde": "De woorden kloppen, de volgorde niet. Denk aan: un vélo rouge (de kleur na het woord).",
     "fr_jouer_a": "Een sport spelen is jouer à. Denk eraan: à + le wordt au.",
     "fr_ans_weg": "Bij je leeftijd zeg je ook het woord ans (jaar) erbij.",
+    "fl_geheugen_weg": "Er ontbreekt een woord. Lees de zin nog eens en tel de woorden.",
+    "fl_geheugen_woord": "Eén woord is anders geschreven. Kijk goed naar elke letter.",
+    "fl_gat": "Dat woord hoort op een andere plaats. Lees de zin met jouw woord erin.",
     "fl_klank": "Het lijkt er een beetje op, maar lees de hele zin: past dat woord daar?",
     "fl_context": "Lees de hele zin nog eens. Welke betekenis past daar echt?",
     "fl_valse_vriend": "Opgelet, een valse vriend: het lijkt op een Nederlands woord, maar betekent iets anders.",
@@ -344,5 +358,99 @@ class Raden(_Lezen):
         return uit
 
 
+class UitHetGeheugen(NaarFrans):
+    """Een Franse zin lezen, onthouden en typen. Nakijken en de volgorde: zoals bij Naar het Frans."""
+    id = "frans.lezen.geheugen"
+    naam = "Uit het geheugen"
+    omschrijving = "lees een Franse zin, onthoud hem en typ hem"
+    lijst_pad = "frans/geheugen.json"
+    prefix = "gh"
+    _TIPS = ["Lees de zin twee keer, zeg hem zacht en tel de woorden. Begin dan pas te typen.",
+             "Onthoud wat de zin betekent. Kijk ook naar de accenten en de letters die je niet hoort."]
+    TIPS = dict.fromkeys(("kort", "lang"), _TIPS)
+    KOP = dict.fromkeys(("kort", "lang"), "ONTHOUDEN")
+    SPIEKBRIEF = [
+        ("Frans: een zin uit het geheugen", "accent"), ("", ""),
+        ("ONTHOUDEN", "accent"),
+        ("  1. Lees de zin en denk aan wat hij betekent.", ""),
+        ("  2. Zeg hem zacht en tel de woorden.", ""),
+        ("  3. Zoek wat je niet hoort: ils jouent, petits.", ""),
+        ("  4. Typ. De zin verdwijnt bij de eerste letter.", ""),
+        *NaarFrans.SPIEKBRIEF[NaarFrans.SPIEKBRIEF.index(("TYPEN", "accent")) - 1:],
+    ]
+
+    def tekst(self, k):
+        return f"Lees, onthoud en typ:   {juiste(k)[0]}"
+
+    def frans(self, k, v, taal):
+        return f"{C.fr('onthoud')}   {juiste(k)[0]}"
+
+    def vraag(self, k, rng):
+        v = super().vraag(k, rng)
+        v.data["verdwijnt"] = juiste(k)[0]
+        return v
+
+    def diagnose_extra(self, k, getal):
+        code = super().diagnose_extra(k, getal)
+        if code:
+            return code
+        w, j = (_woorden(A.normaal(x)) for x in (getal, juiste(k)[0]))
+        if len(w) == len(j) - 1 and any(j[:i] + j[i + 1:] == w for i in range(len(j))):
+            return "fl_geheugen_weg"
+        if len(w) == len(j) and sum(a != b for a, b in zip(w, j)) == 1:
+            return "fl_geheugen_woord"
+        return None
+
+
+@lru_cache(maxsize=None)
+def berichten():
+    """De kaartjes van Vul de tekst aan: één per gat. In het bericht staan de vier woorden tussen [ ]."""
+    uit = []
+    for b in laad_lijst("frans/aanvullen.json", "berichten"):
+        woorden = re.findall(r"\[(.+?)\]", "\n".join(b["regels"]))
+        nrs = iter(range(1, len(woorden) + 1))
+        regels = [re.sub(r"\[.+?\]", lambda _: f"({next(nrs)})___", r) for r in b["regels"]]
+        zinnen = [r for r in b["regels"] for _ in re.findall(r"\[", r)]
+        for i, w in enumerate(woorden):
+            uit.append({"id": f"{b['id']}_{i + 1}", "soort": "bericht", "leerjaar": b["leerjaar"], "nr": i + 1,
+                        "tekst": regels, "zin": zinnen[i].replace("[", "").replace("]", ""), "juist": w,
+                        "fout": {x: "fl_gat" for x in woorden if x != w}})
+    return tuple(uit)
+
+
+class VulAan(_Lezen):
+    id = "frans.lezen.aanvullen"
+    naam = "Vul de tekst aan"
+    omschrijving = "een Frans bericht met gaten: welk woord hoort waar?"
+    lijst_pad = "frans/aanvullen.json"
+    prefix = "va"
+    TIPS = {"bericht": ["Lees eerst het hele bericht. Waarover gaat het?",
+                        "Welk soort woord past op het gat: iets dat je doet, een ding, of hoe iets is?"]}
+    KOP = {"bericht": "EEN TEKST AANVULLEN"}
+    SPIEKBRIEF = [
+        ("Frans: een tekst aanvullen", "accent"), ("", ""),
+        ("EEN TEKST AANVULLEN", "accent"),
+        ("  1. Lees het hele bericht.", ""),
+        ("  2. Kijk naar het woord vóór het gat:", ""),
+        ("     na un, une, le, la, mon: een ding of een dier", ""),
+        ("     na je, tu, il, elle, nous: een werkwoord", ""),
+        ("     na est of sont: hoe iets of iemand is", ""),
+        ("  3. Lees de zin met jouw woord erin.", ""),
+    ]
+
+    def alle(self):
+        return berichten()
+
+    def tekst(self, k):
+        return f"Welk woord hoort op plaats {k['nr']}?"
+
+    def frans(self, k, v, taal):
+        return C.fr("plaats", k["nr"])
+
+    def uitleg_auto(self, k):
+        return [k["zin"]]
+
+
 KORTE_TEKSTEN, NAAR_NL, NAAR_FR, RADEN = KorteTeksten(), NaarNederlands(), NaarFrans(), Raden()
-ONDERWERPEN = (KORTE_TEKSTEN, NAAR_NL, NAAR_FR, RADEN)
+GEHEUGEN, AANVULLEN = UitHetGeheugen(), VulAan()
+ONDERWERPEN = (KORTE_TEKSTEN, NAAR_NL, NAAR_FR, RADEN, GEHEUGEN, AANVULLEN)

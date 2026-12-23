@@ -12,6 +12,8 @@ Hoe je Frans typt (accenten, het lidwoord) staat bij [Frans typen](woordenschat.
 | **Naar het Nederlands** | De juiste Nederlandse vertaling kiezen (4–6 woorden in het 5de, 6–8 in het 6de). |
 | **Naar het Frans** | De juiste Franse zin kiezen; vanaf het 6de ook zelf typen. |
 | **Raad het woord** | Een woord dat op het Nederlands of Engels lijkt (*la girafe*), of een woord dat je uit de zin raadt; op Heel moeilijk valse vrienden (*le pain* is geen pijn). |
+| **Uit het geheugen** | Een Franse zin lezen, onthouden en typen (3–5 woorden in het 5de, 5–7 in het 6de). |
+| **Vul de tekst aan** | Een Frans bericht met vier gaten; de vier woorden staan eronder. |
 | **Gemengd** | Alles van Lezen en vertalen door elkaar, uit wat het kind al geoefend heeft (eerst een onderwerp hierboven oefenen). |
 
 Kies een onderwerp met `↑` `↓` en dan de manier van oefenen, zoals bij [elk onderwerp](../README.md#een-onderwerp-kiezen):
@@ -54,6 +56,9 @@ Bij **Korte teksten** start `Enter` meteen een reeks: één tekst met al zijn vr
 - de juiste woorden, maar in een andere volgorde
 - jouer le foot in plaats van jouer au foot
 - bij de leeftijd ans vergeten (j'ai onze)
+- bij het schrijven uit het geheugen een woord vergeten
+- bij het schrijven uit het geheugen één woord anders geschreven
+- kiest bij een tekst met gaten een woord dat op een andere plaats hoort
 - kiest een woord dat er alleen een beetje op lijkt
 - kiest een woord dat niet in de zin past
 - een valse vriend: het lijkt op een Nederlands woord, maar betekent iets anders
@@ -129,6 +134,44 @@ Zelf typen gebeurt in het Franse antwoordvak (zie [Frans typen](woordenschat.md#
 **Herkende denkfouten**
 
 <!-- auto:denkfouten frans.lezen.raden -->
+*(dezelfde als bij Korte teksten hierboven)*
+<!-- /auto -->
+
+## Uit het geheugen
+
+De Franse zin staat op het scherm tot het kind de eerste letter typt. Er loopt geen klok: elk kind leest zo lang het wil. Is
+het antwoord fout, dan staat de zin er bij de tweede kans opnieuw.
+
+**Per leerjaar**
+
+<!-- auto:leerlijn frans.lezen.geheugen -->
+|  | begin Frans, 5de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
+|---|---|---|---|---|
+| **woorden en zinnen tot** | 5de leerjaar | idem | 6de leerjaar | idem |
+| **soorten vragen** | 3 tot 5 woorden | idem | + 5 tot 7 woorden | 5 tot 7 woorden |
+<!-- /auto -->
+
+**Herkende denkfouten**
+
+<!-- auto:denkfouten frans.lezen.geheugen -->
+*(dezelfde als bij Korte teksten hierboven)*
+<!-- /auto -->
+
+## Vul de tekst aan
+
+De gaten zijn genummerd: *Welk woord hoort op plaats 3?* Elk gat is een aparte vraag.
+
+**Per leerjaar**
+
+<!-- auto:leerlijn frans.lezen.aanvullen -->
+|  | begin Frans, 5de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
+|---|---|---|---|---|
+| **woorden en zinnen tot** | 5de leerjaar | idem | 6de leerjaar | idem |
+<!-- /auto -->
+
+**Herkende denkfouten**
+
+<!-- auto:denkfouten frans.lezen.aanvullen -->
 *(dezelfde als bij Korte teksten hierboven)*
 <!-- /auto -->
 
@@ -217,5 +260,40 @@ VALSE VRIENDEN
   le crayon = het potlood (geen krijtje)
   large = breed (niet lang)
   la journée = de dag (geen reis)
+```
+<!-- /auto -->
+
+**Uit het geheugen**
+
+<!-- auto:spiekbrief frans.lezen.geheugen -->
+```text
+Frans: een zin uit het geheugen
+
+ONTHOUDEN
+  1. Lees de zin en denk aan wat hij betekent.
+  2. Zeg hem zacht en tel de woorden.
+  3. Zoek wat je niet hoort: ils jouent, petits.
+  4. Typ. De zin verdwijnt bij de eerste letter.
+
+TYPEN
+  e' → é, e` → è, c, → ç (of klik op de letter)
+  œ: typ oe (soeur wordt vanzelf sœur)
+  hoofdletter en punt op het einde tellen niet
+```
+<!-- /auto -->
+
+**Vul de tekst aan**
+
+<!-- auto:spiekbrief frans.lezen.aanvullen -->
+```text
+Frans: een tekst aanvullen
+
+EEN TEKST AANVULLEN
+  1. Lees het hele bericht.
+  2. Kijk naar het woord vóór het gat:
+     na un, une, le, la, mon: een ding of een dier
+     na je, tu, il, elle, nous: een werkwoord
+     na est of sont: hoe iets of iemand is
+  3. Lees de zin met jouw woord erin.
 ```
 <!-- /auto -->
