@@ -1,44 +1,44 @@
-"""Demogegevens (werk/afgewerkt/verkoopklaar.md, deel C4): alleen met `--demo`.
+"""De demo (1.7.0, werk/licentie.md): alles is open, zonder licentie, maar er wordt niets bewaard. Met `--demo`, of vanzelf als de
+licenties aan staan en er geen geldige is.
 
-Een **demokind** (voor een ouder die het programma probeert) of een **democlas** (voor een demonstratie op school),
-met een paar weken oefengeschiedenis: antwoorden, sessies en punten, zodat de rapporten, de kalender, Voor jou en
-zeggen tegenover meten meteen iets tonen. Alles gaat via de opslag zoals bij een echt kind; de ids van de demokinderen
-staan in `algemeen` (`demo_kinderen`), zodat ze met één keuze weer weg zijn. Geen migratie.
+De databank zit in het geheugen (`Opslag(":memory:")`), en wat verder op schijf zou komen, gaat naar een tijdelijke map
+(`zonder_sporen`). De echte gegevens op deze computer blijven waar ze zijn. Zo heeft het geen zin om de licentie te omzeilen: zonder
+bewaarde vooruitgang zijn er geen herhaalvragen, rapporten of punten van gisteren.
 
-De kern kent het leerplan niet: wie dit aanroept, geeft de thema's mee als [(thema-id, label, vaardigheden)].
+Om iets te tonen kan een **demokind** (voor een ouder) of een **democlas** (voor een school) geladen worden, met een paar weken
+oefengeschiedenis: antwoorden, sessies en punten. De kern kent het leerplan niet: wie dit aanroept, geeft de thema's mee als
+[(thema-id, label, vaardigheden)].
 """
 
-import json
+import os
 import random
+import tempfile
+from contextlib import contextmanager
 from datetime import timedelta
 
 from . import klok, reeks
 from .instellingen import Instellingen
 
-_SLEUTEL = "demo_kinderen"
 DAGEN = 21
 DOMEINEN = 8      # zoveel domeinen krijgen geschiedenis (de eerste van het leerplan)
 KIND = [("Mila (demo)", "5")]
 KLAS = [("Mila (demo)", "5"), ("Noah (demo)", "5"), ("Lina (demo)", "5"), ("Sem (demo)", "5"), ("Yara (demo)", "5")]
 
 
-def geladen(opslag):
-    """De ids van de demokinderen die er nog zijn."""
-    try:
-        ids = json.loads(opslag.algemeen(_SLEUTEL) or "[]")
-    except (TypeError, ValueError):
-        ids = []
-    bestaand = {k.id for k in opslag.kinderen()}
-    return [i for i in ids if i in bestaand]
-
-
-def weg(opslag):
-    """Alle demokinderen wissen (met hun antwoorden). Geeft hoeveel."""
-    ids = geladen(opslag)
-    for i in ids:
-        opslag.verwijder_kind(i)
-    opslag.zet_algemeen(_SLEUTEL, "[]")
-    return len(ids)
+@contextmanager
+def zonder_sporen():
+    """Zolang de demo draait: wat het programma op schijf zou zetten (logboeken, opmerkingen), gaat naar een tijdelijke map die daarna
+    verdwijnt. De databank van de demo zit in het geheugen."""
+    oud = os.environ.get("LEERAVONTUUR_DATA")
+    with tempfile.TemporaryDirectory(prefix="leeravontuur-demo-", ignore_cleanup_errors=True) as map_:
+        os.environ["LEERAVONTUUR_DATA"] = map_
+        try:
+            yield
+        finally:
+            if oud is None:
+                os.environ.pop("LEERAVONTUUR_DATA", None)
+            else:
+                os.environ["LEERAVONTUUR_DATA"] = oud
 
 
 def laad(opslag, themas, klas=False, rng=None, dagen=DAGEN):
@@ -46,13 +46,10 @@ def laad(opslag, themas, klas=False, rng=None, dagen=DAGEN):
     rng = rng or random.Random(2026)
     themas = [(tid, label, [v for v in ids if reeks.bestaat(v)]) for tid, label, ids in themas]
     themas = [t for t in themas if t[2]][:DOMEINEN]  # genoeg antwoorden per domein om iets te meten
-    bestaand = {k.naam.lower() for k in opslag.kinderen()}
     nieuw = []
     nu = klok.nu()
     try:
         for naam, jaar in (KLAS if klas else KIND):
-            if naam.lower() in bestaand:
-                continue
             kans = {tid: rng.uniform(0.45, 0.97) for tid, _, _ in themas}     # sterk en zwak per domein
             # het zwakste en het sterkste domein "zegt" het kind moeilijk: zo toont het rapport elke duiding
             # (klopt, kan meer dan het denkt, en een blinde vlek bij het tweede zwakste)
@@ -61,8 +58,6 @@ def laad(opslag, themas, klas=False, rng=None, dagen=DAGEN):
             kind = opslag.nieuw_kind(naam, jaar, Instellingen(moeilijk=moeilijk, moeilijk_klaar=True,
                                                               instap_klaar=True))
             nieuw.append(kind)
-            # meteen onthouden: sluit het programma tijdens het laden, dan is ook een half demokind nog weg te halen
-            opslag.zet_algemeen(_SLEUTEL, json.dumps([*geladen(opslag), kind.id]))
             for d in range(dagen, 0, -1):
                 if rng.random() > 0.7:  # niet elke dag
                     continue

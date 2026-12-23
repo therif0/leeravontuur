@@ -4,7 +4,7 @@
  "kind": "test",
  "layer": "tests",
  "lines": 76,
- "source_sha256": "91c0138a33e65cb891e8cda1ce1274043cd30b8699d48b72f60f795c098b8ad5",
+ "source_sha256": "d540d5353e243831ecb40457ece01f72d2bae10dece3492558e4aa9514d87199",
  "purpose": "Checks that the handbook follows the program: every topic and start argument is described, links work, automatic parts are up to date.",
  "details": "Loads docs/tools/handleiding.py as a module and uses it to compare generated blocks with the files. NOG_TE_BESCHRIJVEN (a list in this file) holds topic ids still to be documented in the future handbook project; it is the to-do of that project. Red means: run `python3 docs/tools/handleiding.py` and add the missing text.",
  "module_docstring": "De handleiding (docs/handleiding) volgt het programma: elk onderwerp en elk startargument staat erin, elke verwijzing klopt en de automatische stukken (tabellen per leerjaar, denkfouten, spiekbrieven) zijn bijgewerkt. Rood? Draai `python3 …",
@@ -96,9 +96,11 @@
      "decorators": ["classmethod"],
      "docstring": "",
      "explanation": "Reads all handbook pages once.",
-     "calls": [],
+     "calls": [
+      {"target": "tests/test_handleiding.py::laad_script", "lines": [34]}
+     ],
      "unresolved_calls": [],
-     "external_calls": [".read_text", ".rglob"],
+     "external_calls": [".pagina_s", ".read_text"],
      "dynamic": [],
      "called_by": []
     },
@@ -215,6 +217,7 @@
    "external_calls": [".exec_module", "importlib.util.module_from_spec", "importlib.util.spec_from_file_location"],
    "dynamic": [],
    "called_by": [
+    {"caller": "tests/test_handleiding.py::TestHandleiding.setUpClass", "lines": [34]},
     {
      "caller": "tests/test_handleiding.py::TestHandleiding.test_automatische_stukken_zijn_bijgewerkt",
      "lines": [68]

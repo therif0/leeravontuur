@@ -5,6 +5,12 @@ Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer e
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
 de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.6.0.
 
+## 0i. Nieuw in 1.7.0 (± 10 minuten)
+- [ ] **De demo:** start met `--demo` en kies *Een democlas*. Oefen als een van de kinderen, bekijk een rapport bij Ouder/leraar en sluit af. Start
+  gewoon: alleen je eigen kinderen staan er, met hun punten. Start weer met `--demo`: wat je in de demo deed, is weg.
+- [ ] **De demo naast een oefening:** laat Leeravontuur openstaan en start in een tweede venster met `--demo`. Er komt geen melding dat het al open is.
+- [ ] **De snelgids:** open `docs/handleiding/snelgids.html` in je browser en op je telefoon. Klopt elke zin?
+
 ## 0h. Nieuw in 1.6.0 (± 5 minuten, op een kopie van je gegevens)
 - [ ] **De eerste start:** het hoofdmenu zegt hoeveel badges het kind al verdiende met wat het vroeger deed. Klopt dat ongeveer?
 - [ ] **De balk:** onder de avatar staan de laatste badges en de volgende. Druk op `B`, of klik erop: alle badges.
@@ -74,7 +80,6 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
   het antwoord niet. Doe het opnieuw na het nakijken: nu zie je hoe het programma rekent. Bij Ouder/leraar › Opmerkingen staat
   het met de vraag erbij; **V** › Als bestand bewaren maakt een bestand in Documenten/Leeravontuur.
 - [ ] **Leerjaar en niveau** (Kinderen › je kind): zet Wiskunde een jaar hoger; bij *Hoe moeilijk?* schuiven de leerjaren mee.
-- [ ] **`--demo`:** laad de democlas, bekijk een rapport, en haal ze met `--demo` weer weg.
 
 ## 1. Starten en kind
 - [ ] Dubbelklik op **leeravontuur-win.bat** (Windows) of **leeravontuur-linux.sh** (Linux): het programma start.

@@ -5,7 +5,6 @@
 - "Alle gegevens gewist" klopt: ook de opmerkingen van dat kind zijn weg.
 - Een voorstel voor het leerjaar kijkt alleen naar het eigen leerjaar: Heel moeilijk oefenen en fouten maken is geen
   reden om een jaar lager te gaan, en Makkelijk vlot kunnen geen reden om een jaar hoger te gaan.
-- Sluit het programma terwijl de democlas laadt, dan zijn de halve demokinderen nog weg te halen.
 - De regels in het rapport passen op 80 breed.
 - F12 in het deel ouder/leraar komt van ouder/leraar, niet van het kind dat eerder oefende.
 - Een ander leerjaar voor het kind zet de klaargezette niveaus terug, zoals bij een eigen leerjaar per vak.
@@ -14,9 +13,7 @@
 import curses
 import sqlite3
 import unittest
-from unittest import mock
 
-from leeravontuur.kern import demo as DM
 from leeravontuur.kern import feedback as F
 from leeravontuur.kern import rapporten
 from leeravontuur.kern import voor_jou as VJ
@@ -106,23 +103,6 @@ class Test(OuderBasis):
         inst = o.instellingen_van(o.kinderen()[0].id)
         self.assertEqual((inst.leerjaar, inst.niveaus), ("6", {"taal.spelling": 0}))   # Taal heeft een eigen leerjaar
         self.assertTrue(self.ergens(scherm, "staan weer op Normaal"))
-
-    def test_demo_half_geladen_is_nog_weg_te_halen(self):
-        """Het programma sluit terwijl de democlas geladen wordt: wat er al is, blijft een demokind."""
-        o = self.opslag(("Lien", "5"))
-        echt = DM._sessie
-        teller = []
-
-        def sluit_halverwege(*a):
-            teller.append(1)
-            if len(teller) > 40:
-                raise KeyboardInterrupt
-            return echt(*a)
-        with mock.patch.object(DM, "_sessie", sluit_halverwege), self.assertRaises(KeyboardInterrupt):
-            DM.laad(o, [(d.id, d.label, list(ids)) for _, d, ids in CU.gemengd_themas()], klas=True)
-        self.assertGreater(len(o.kinderen()), 1)
-        DM.weg(o)
-        self.assertEqual([k.naam for k in o.kinderen()], ["Lien"])
 
     def test_het_rapport_past_op_een_regel(self):
         """De lezer toont 72 tekens per regel; langer breekt af midden in "(100 % van 11)"."""

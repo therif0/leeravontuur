@@ -74,7 +74,7 @@ def vraag_moeilijk(app, kruimel=("Leeravontuur",), zelf=False):
     if not zelf and not OB.moeilijk_vragen(app.inst):
         return
     from .gemengd import themas
-    items, koppen, _, _ = themas(alleen_demo=getattr(app, "demo", False))
+    items, koppen, _, _ = themas()
     alle = [t for t, _ in items]
     lijst = [(t, label, "") for t, label in items]
     k = app.s.afvink([*kruimel, "Wat vind je moeilijk?"],

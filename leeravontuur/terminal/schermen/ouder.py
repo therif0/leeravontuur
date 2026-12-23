@@ -14,6 +14,7 @@ from ...kern.instellingen import MAX_TITEL, STRAFFEN
 from ...kern.paden import documenten_map
 from .. import curriculum
 from ..scherm import ENTER, ENTER_TOETS, ESC, TerugNaar, Vergrendeld
+from .demo import NIETS_BEWAARD
 from .datumkeuze import kies_datum
 from .gemengd import namen_tekst
 
@@ -63,6 +64,8 @@ class Ouderdeel:
 
     def toegang(self):
         opgeslagen = self.o.ouder_wachtwoord()
+        if not opgeslagen and self.app.demo:   # niets te beschermen: meteen tonen wat de volwassene ziet
+            return True
         if not opgeslagen:
             return self.nieuw_wachtwoord(eerste=True)
         for poging in range(3):
@@ -207,6 +210,12 @@ class Ouderdeel:
 
     # ---- menu --------------------------------------------------------------------
 
+    def mag_bewaren(self, titel):
+        """Rapporten, kopieën en opmerkingen als bestand: in de demo niet, daar wordt niets bewaard."""
+        if self.app.demo:
+            self.melding(titel, [NIETS_BEWAARD, "", "Met een licentie komt dit bestand in Documenten › Leeravontuur."])
+        return not self.app.demo
+
     @staticmethod
     def fouten_info():
         n = foutlog.aantal()
@@ -216,7 +225,7 @@ class Ouderdeel:
         while True:
             self.app.ververs_licentie()
             lic = self.app.lic
-            keuzes = [] if self.app.demo else [
+            keuzes = [
                 ("Rapporten", "per dag, week, maand · kalender · export", self.rapporten),
                 ("Antwoorden", "elke vraag en wat je kind antwoordde", self.antwoorden),
                 ("Kinderen", "naam, leerjaar, timer, pincode, slot, wissen", self.kinderen),
@@ -226,13 +235,12 @@ class Ouderdeel:
                  self.opmerkingen),
                 # achteraan (F8): de vertrouwde nummers 1–6 blijven dezelfde
                 ("Eigen inhoud", "Frans: een tekst om van buiten te leren", self.eigen_inhoud)]
-            if licentie.actief():  # de licenties staan aan (kern/licentie.py)
-                keuzes.append(("Licentie", "Demo: een licentiesleutel invoeren" if self.app.demo else
-                               f"tot {licentie._datum(lic.tot)}", self.licentie))
+            if licentie.actief() and not self.app.demo:  # de licenties staan aan (kern/licentie.py)
+                keuzes.append(("Licentie", f"tot {licentie._datum(lic.tot)}", self.licentie))
             keuzes.append(("Sluiten", "", None))
             info = ["Het deel ouder/leraar sluit vanzelf na 10 minuten zonder toets."] + self.fouten_info()
             if self.app.demo:
-                info = ["Dit is de demo. Met een licentie gaat het hele deel ouder/leraar open."]
+                info.append(NIETS_BEWAARD)
             elif lic.bijna_op:
                 info.append(f"! De licentie loopt af op {licentie._datum(lic.tot)} (nog {lic.dagen_over} dagen).")
             k = self.s.menu(KR, "Ouder/leraar", [(label, uitleg) for label, uitleg, _ in keuzes], info=info)
@@ -316,6 +324,8 @@ class Ouderdeel:
         if k == 2:
             feedback.markeer(self.o, nieuw, "niet")
             return "Opzijgezet: ze worden niet verstuurd."
+        if not self.mag_bewaren("Versturen"):
+            return ""
         pad = feedback.bewaar_bestand(documenten_map(), onderwerp, tekst)
         if k == 0:
             import webbrowser
@@ -394,6 +404,8 @@ class Ouderdeel:
         knoppen = [("B", "bewaren om te mailen", ("bewaar",)), ("Esc", "terug", ("terug",))]
         toetsen = {ord("b"): True, ord("B"): True, ("bewaar",): True, ESC: None, ("terug",): None}
         while self.s.lijst_lezer(kr + ["Gebruik"], GL.regels(kind.id, kind.naam, curriculum.log_naam), knoppen, toetsen):
+            if not self.mag_bewaren("Gebruik"):
+                continue
             pad = GL.bewaar_kopie(documenten_map())
             if pad is None:
                 self.melding("Gebruik", ["✘ Bewaren lukte niet, of er is nog niets gelogd."])
@@ -411,6 +423,8 @@ class Ouderdeel:
             return []
 
     def exporteer(self, r):
+        if not self.mag_bewaren("Exporteren"):
+            return
         try:
             csv_pad, txt_pad = rapporten.exporteer(r, documenten_map(), curriculum.indeling())
         except OSError as e:
@@ -940,6 +954,8 @@ class Ouderdeel:
         return f"Bij de volgende start opent Leeravontuur meteen bij {kind.naam}. Stoppen kan alleen met de pin van ouder/leraar."
 
     def exporteer_alles(self, kind):
+        if not self.mag_bewaren("Exporteren"):
+            return ""
         try:
             r = rapporten.maak_rapport(self.o, kind, rapporten.Periode(date(2000, 1, 1), klok.nu().date(), "alles"))
             csv_pad, _ = rapporten.exporteer(r, documenten_map(), curriculum.indeling())

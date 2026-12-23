@@ -16,10 +16,9 @@ from ..scherm import ENTER, ESC
 TITEL = "Gemengd oefenen"
 
 
-def themas(alleen_demo=False):
-    """(items voor de afvinklijst zonder uitleg, kopjes, {thema: label}, {thema: ids}) uit het leerplan. alleen_demo:
-    alleen de domeinen die in de demo open zijn."""
-    lijst = [t for t in CU.gemengd_themas() if t[1].demo or not alleen_demo]
+def themas():
+    """(items voor de afvinklijst zonder uitleg, kopjes, {thema: label}, {thema: ids}) uit het leerplan."""
+    lijst = CU.gemengd_themas()
     koppen, items, vorige = {}, [], None
     for i, (v, d, _) in enumerate(lijst):
         if v is not vorige and len(CU.VAKKEN) > 1:  # één vak: geen kopje nodig
@@ -81,7 +80,7 @@ class Gemengd:
                             toetsen)
 
     def open(self):
-        items, koppen, namen, ids = themas(alleen_demo=self.app.demo)
+        items, koppen, namen, ids = themas()
         alle = [t for t, _ in items]
         zelfde = None  # na "nog een reeks": dezelfde thema's, zonder opnieuw te kiezen
         while True:
@@ -137,8 +136,7 @@ class Gemengd:
     def vak(self, vak_id):
         """Door elkaar › Heel Frans (F8): alle domeinen van een vak door elkaar, zonder thema's te kiezen. Alleen
         wat al geoefend werd, zoals bij Gemengd oefenen."""
-        lijst = [(d, ids) for v, d, ids in CU.gemengd_themas()
-                 if v.id == vak_id and (d.demo or not self.app.demo)]   # in de demo: alleen de open domeinen
+        lijst = [(d, ids) for v, d, ids in CU.gemengd_themas() if v.id == vak_id]
         vak_ = next(v for v in CU.VAKKEN if v.id == vak_id)
         titel = f"Heel {vak_.label} door elkaar"
         while True:

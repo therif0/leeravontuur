@@ -274,7 +274,7 @@ class TestAapjes(Basis):
                     scherm.h, scherm.w = 30, 120  # opnieuw starten, zoals een kind dat het programma weer opent
 
     def test_aapjes_vanaf_de_eerste_start(self):
-        """Een nieuwe installatie, een bestaande zonder eerste start, en --demo (PDCA 1.2)."""
+        """Een nieuwe installatie, een bestaande zonder eerste start, en de demo (PDCA 1.2)."""
         from leeravontuur.kern import wachtwoord
         with mock.patch.dict(os.environ, {"LEERAVONTUUR_DEBUG": "1"}):
             for seed in self.SEEDS:
@@ -287,7 +287,7 @@ class TestAapjes(Basis):
                 scherm = NepScherm(self.gebeurtenissen(rng, self.STAPPEN))
                 while True:
                     try:
-                        App(scherm, opslag, kleuren=False).start(demo_laden=seed % 2 == 0)
+                        App(scherm, opslag, kleuren=False, demo=seed % 2 == 0).start()
                     except (ToetsenOp, SystemExit):
                         pass
                     except Exception as e:  # noqa: BLE001

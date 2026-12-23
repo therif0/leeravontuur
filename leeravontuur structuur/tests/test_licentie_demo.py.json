@@ -3,54 +3,48 @@
  "path": "tests/test_licentie_demo.py",
  "kind": "test",
  "layer": "tests",
- "lines": 142,
- "source_sha256": "aa1ffcafc266bb124ef866aeb08e8fb7980e19425bd2c7cd44d541231a321082",
- "purpose": "Tests for the demo: without a valid licence (and with licences on) only open domains can be chosen, one child can practise and the parent can enter a key.",
+ "lines": 118,
+ "source_sha256": "ec5981f7298f606afede4f6c55ed7f49082c12a4d3e65a654d70730251a982d6",
+ "purpose": "Tests of starting without a valid licence.",
  "details": "Switches licences on with a test public key; also checks that with licences off nothing about licences shows.",
- "module_docstring": "De demo (0.29.1, werk/licentie.md): zonder geldige licentie en met de licenties aan zijn alleen de open domeinen te kiezen, kan één kind oefenen en toont het ouderdeel alleen Licentie. Met een geldige sleutel gaat alles open. Uitgeschakeld…",
+ "module_docstring": "Starten zonder geldige licentie, met de licenties aan (1.7.0, werk/licentie.md): eerst de keuze demo, sleutel of ouder/leraar. De rapporten blijven altijd te bekijken. Uitgeschakeld (de standaard) verandert er niets.",
  "imports": [
-  {"module": "contextlib", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
-  {"module": "io", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
-  {"module": "os", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
-  {"module": "random", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
-  {"module": "tempfile", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false},
-  {
-   "module": "datetime",
-   "names": ["datetime", "timedelta"],
-   "alias": null,
-   "line": 10,
-   "resolves_to": [],
-   "internal": false
-  },
-  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 11, "resolves_to": [], "internal": false},
-  {"module": "unittest", "names": ["mock"], "alias": null, "line": 12, "resolves_to": [], "internal": false},
+  {"module": "contextlib", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "io", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "os", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {"module": "tempfile", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 10, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur",
    "names": ["__main__"],
    "alias": null,
-   "line": 14,
+   "line": 12,
    "resolves_to": ["leeravontuur/__init__.py", "leeravontuur/__main__.py"],
    "internal": true
   },
   {
    "module": "leeravontuur.kern",
-   "names": ["ed25519", "herhaling", "klok", "licentie"],
+   "names": ["ed25519", "licentie"],
    "alias": null,
-   "line": 15,
-   "resolves_to": [
-    "leeravontuur/kern/__init__.py",
-    "leeravontuur/kern/ed25519.py",
-    "leeravontuur/kern/herhaling.py",
-    "leeravontuur/kern/klok.py",
-    "leeravontuur/kern/licentie.py"
-   ],
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/ed25519.py", "leeravontuur/kern/licentie.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.opslag",
+   "names": ["Opslag"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/opslag.py"],
    "internal": true
   },
   {
    "module": "leeravontuur.terminal.app",
    "names": ["App"],
    "alias": null,
-   "line": 16,
+   "line": 15,
    "resolves_to": ["leeravontuur/terminal/app.py"],
    "internal": true
   },
@@ -58,7 +52,7 @@
    "module": "leeravontuur.terminal.nepscherm",
    "names": ["HangtFout", "NepScherm", "ToetsenOp"],
    "alias": null,
-   "line": 17,
+   "line": 16,
    "resolves_to": ["leeravontuur/terminal/nepscherm.py"],
    "internal": true
   },
@@ -66,7 +60,7 @@
    "module": "tests.test_ouder",
    "names": ["WW", "OuderBasis"],
    "alias": null,
-   "line": 20,
+   "line": 19,
    "resolves_to": ["tests/test_ouder.py"],
    "internal": true
   },
@@ -74,23 +68,23 @@
    "module": "tests.test_schermen",
    "names": ["ESC", "OK", "hm"],
    "alias": null,
-   "line": 21,
+   "line": 20,
    "resolves_to": ["tests/test_schermen.py"],
    "internal": true
   },
   {
-   "module": "tests.test_stabiliteit",
-   "names": ["TestAapjes"],
+   "module": "tests",
+   "names": ["test_stabiliteit"],
    "alias": null,
-   "line": 22,
-   "resolves_to": ["tests/test_stabiliteit.py"],
+   "line": 21,
+   "resolves_to": ["tests/__init__.py", "tests/test_stabiliteit.py"],
    "internal": true
   },
   {
    "module": "test_ouder",
    "names": ["WW", "OuderBasis"],
    "alias": null,
-   "line": 24,
+   "line": 23,
    "resolves_to": [],
    "internal": false
   },
@@ -98,25 +92,18 @@
    "module": "test_schermen",
    "names": ["ESC", "OK", "hm"],
    "alias": null,
-   "line": 25,
+   "line": 24,
    "resolves_to": [],
    "internal": false
   },
-  {
-   "module": "test_stabiliteit",
-   "names": ["TestAapjes"],
-   "alias": null,
-   "line": 26,
-   "resolves_to": [],
-   "internal": false
-  }
+  {"module": "test_stabiliteit", "names": [], "alias": null, "line": 25, "resolves_to": [], "internal": false}
  ],
  "imported_by": [],
  "module_calls": [
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/ed25519.py::publieke_sleutel", "lines": [29]}
+    {"target": "leeravontuur/kern/ed25519.py::publieke_sleutel", "lines": [28]}
    ],
    "unresolved_calls": [],
    "external_calls": ["bytes", "range"],
@@ -124,10 +111,10 @@
   }
  ],
  "constants": [
-  {"name": "GEHEIM", "line": 28, "value_type": "Call", "value_preview": "bytes(range(32))", "explanation": ""},
+  {"name": "GEHEIM", "line": 27, "value_type": "Call", "value_preview": "bytes(range(32))", "explanation": ""},
   {
    "name": "PUBLIEK",
-   "line": 29,
+   "line": 28,
    "value_type": "Call",
    "value_preview": "ed25519.publieke_sleutel(GEHEIM).hex()",
    "explanation": ""
@@ -138,7 +125,7 @@
   {
    "name": "DemoBasis",
    "qualname": "DemoBasis",
-   "lines": [37, 43],
+   "lines": [36, 42],
    "bases": ["OuderBasis"],
    "decorators": [],
    "docstring": "",
@@ -150,7 +137,7 @@
      "name": "setUp",
      "qualname": "DemoBasis.setUp",
      "kind": "method",
-     "lines": [38, 43],
+     "lines": [37, 42],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -162,7 +149,7 @@
      "unresolved_calls": [
       {
        "expr": "patch.start",
-       "lines": [42],
+       "lines": [41],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       }
@@ -174,131 +161,35 @@
    ]
   },
   {
-   "name": "TestDemo",
-   "qualname": "TestDemo",
-   "lines": [46, 131],
+   "name": "TestZonderLicentie",
+   "qualname": "TestZonderLicentie",
+   "lines": [45, 107],
    "bases": ["DemoBasis"],
    "decorators": [],
    "docstring": "",
-   "explanation": "The demo on screen.",
+   "explanation": "Licences switched on, no valid key.",
    "attributes": [],
    "instantiated_by": [],
    "methods": [
     {
-     "name": "test_titelscherm",
-     "qualname": "TestDemo.test_titelscherm",
+     "name": "test_de_keuze_bij_het_starten",
+     "qualname": "TestZonderLicentie.test_de_keuze_bij_het_starten",
      "kind": "method",
-     "lines": [47, 50],
+     "lines": [46, 50],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "The title screen says it is a demo.",
-     "calls": [],
-     "unresolved_calls": [
-      {
-       "expr": "self.speel",
-       "lines": [48],
-       "candidates": [
-        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
-        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
-        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
-       ],
-       "candidates_count": 3
-      }
-     ],
-     "external_calls": [".assertTrue", ".ergens"],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
-     "name": "test_dichte_domeinen_staan_grijs",
-     "qualname": "TestDemo.test_dichte_domeinen_staan_grijs",
-     "kind": "method",
-     "lines": [52, 57],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "Closed domains are grey and cannot be chosen.",
-     "calls": [],
-     "unresolved_calls": [
-      {
-       "expr": "self.speel",
-       "lines": [53, 56],
-       "candidates": [
-        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
-        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
-        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
-       ],
-       "candidates_count": 3
-      }
-     ],
-     "external_calls": [".assertTrue", ".ergens", "test_schermen.hm"],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
-     "name": "test_een_kind_in_de_demo",
-     "qualname": "TestDemo.test_een_kind_in_de_demo",
-     "kind": "method",
-     "lines": [59, 64],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "Only one child can practise in the demo.",
-     "calls": [],
-     "unresolved_calls": [
-      {
-       "expr": "o.kinderen",
-       "lines": [64],
-       "candidates": [
-        "leeravontuur/kern/opslag.py::Opslag.kinderen",
-        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
-       ],
-       "candidates_count": 2
-      },
-      {
-       "expr": "self.speel",
-       "lines": [61],
-       "candidates": [
-        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
-        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
-        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
-       ],
-       "candidates_count": 3
-      }
-     ],
-     "external_calls": [".assertEqual", ".assertTrue", ".ergens", ".met_wachtwoord", "len"],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
-     "name": "test_ouderdeel_in_de_demo_en_een_sleutel_invoeren",
-     "qualname": "TestDemo.test_ouderdeel_in_de_demo_en_een_sleutel_invoeren",
-     "kind": "method",
-     "lines": [66, 75],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "The parent enters a key and everything opens.",
+     "explanation": "The start screen without a licence.",
      "calls": [
-      {"target": "tests/test_licentie_demo.py::sleutel", "lines": [68]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [47]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [69, 74],
+       "lines": [47],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -307,24 +198,145 @@
        "candidates_count": 3
       }
      ],
-     "external_calls": [".assertFalse", ".assertTrue", ".ergens", ".met_wachtwoord", "test_schermen.hm"],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_kiezen_voor_de_demo",
+     "qualname": "TestZonderLicentie.test_kiezen_voor_de_demo",
+     "kind": "method",
+     "lines": [52, 54],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "start() returns True.",
+     "calls": [
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [53]},
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [53]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [53]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.start",
+       "lines": [54],
+       "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertIs"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_sleutel_invoeren",
+     "qualname": "TestZonderLicentie.test_een_sleutel_invoeren",
+     "kind": "method",
+     "lines": [56, 60],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A valid key opens everything at once.",
+     "calls": [
+      {"target": "tests/test_licentie_demo.py::sleutel", "lines": [58]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [58],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertTrue", ".ergens", ".met_wachtwoord", "test_schermen.hm"],
      "dynamic": [],
      "called_by": []
     },
     {
      "name": "test_verlopen_en_valse_sleutel",
-     "qualname": "TestDemo.test_verlopen_en_valse_sleutel",
+     "qualname": "TestZonderLicentie.test_verlopen_en_valse_sleutel",
      "kind": "method",
-     "lines": [77, 83],
+     "lines": [62, 68],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Expired and forged keys are refused with a message.",
+     "explanation": "Both are refused with a reason.",
      "calls": [
-      {"target": "tests/test_licentie_demo.py::sleutel", "lines": [79]}
+      {"target": "tests/test_licentie_demo.py::sleutel", "lines": [64]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [64],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens", ".met_wachtwoord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_rapporten_blijven_open_na_de_licentie",
+     "qualname": "TestZonderLicentie.test_de_rapporten_blijven_open_na_de_licentie",
+     "kind": "method",
+     "lines": [70, 74],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The adult still sees the reports; no child can practise.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [72],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertIsNone", ".assertTrue", ".ergens", ".met_wachtwoord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_licentie_voor_twee_kinderen",
+     "qualname": "TestZonderLicentie.test_licentie_voor_twee_kinderen",
+     "kind": "method",
+     "lines": [76, 80],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "No third child.",
+     "calls": [
+      {"target": "leeravontuur/kern/licentie.py::bewaar", "lines": [78]},
+      {"target": "tests/test_licentie_demo.py::sleutel", "lines": [78]}
      ],
      "unresolved_calls": [
       {
@@ -343,113 +355,20 @@
      "called_by": []
     },
     {
-     "name": "test_licentie_voor_twee_kinderen",
-     "qualname": "TestDemo.test_licentie_voor_twee_kinderen",
-     "kind": "method",
-     "lines": [85, 90],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "A licence for two children opens two.",
-     "calls": [
-      {"target": "leeravontuur/kern/licentie.py::bewaar", "lines": [87]},
-      {"target": "tests/test_licentie_demo.py::sleutel", "lines": [87]}
-     ],
-     "unresolved_calls": [
-      {
-       "expr": "self.speel",
-       "lines": [88],
-       "candidates": [
-        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
-        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
-        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
-       ],
-       "candidates_count": 3
-      }
-     ],
-     "external_calls": [".assertFalse", ".assertTrue", ".ergens", ".met_wachtwoord"],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
-     "name": "test_verder_en_herhalen_alleen_wat_open_is",
-     "qualname": "TestDemo.test_verder_en_herhalen_alleen_wat_open_is",
-     "kind": "method",
-     "lines": [92, 104],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "Continue and review only offer open topics.",
-     "calls": [
-      {"target": "leeravontuur/kern/herhaling.py::fout", "lines": [96, 97]},
-      {"target": "leeravontuur/kern/klok.py::zet", "lines": [95, 98]}
-     ],
-     "unresolved_calls": [
-      {
-       "expr": "app._open_in_demo",
-       "lines": [101, 102, 103, 104],
-       "candidates": ["leeravontuur/terminal/app.py::App._open_in_demo"],
-       "candidates_count": 1
-      },
-      {
-       "expr": "app.aan_de_beurt",
-       "lines": [100],
-       "candidates": ["leeravontuur/terminal/app.py::App.aan_de_beurt"],
-       "candidates_count": 1
-      },
-      {
-       "expr": "o.kinderen",
-       "lines": [94],
-       "candidates": [
-        "leeravontuur/kern/opslag.py::Opslag.kinderen",
-        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
-       ],
-       "candidates_count": 2
-      },
-      {
-       "expr": "self.speel",
-       "lines": [99],
-       "candidates": [
-        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
-        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
-        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
-       ],
-       "candidates_count": 3
-      }
-     ],
-     "external_calls": [
-      ".assertEqual",
-      ".assertFalse",
-      ".assertTrue",
-      ".astimezone",
-      ".opslag",
-      "datetime.datetime.now",
-      "datetime.timedelta"
-     ],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
      "name": "test_licentie_uit_een_bestand",
-     "qualname": "TestDemo.test_licentie_uit_een_bestand",
+     "qualname": "TestZonderLicentie.test_licentie_uit_een_bestand",
      "kind": "method",
-     "lines": [106, 114],
+     "lines": [82, 90],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "The --licentie start argument installs a key from a file.",
+     "explanation": "--licentie BESTAND.",
      "calls": [
-      {"target": "leeravontuur/__main__.py::licentie_invoeren", "lines": [112, 113]},
-      {"target": "tests/test_licentie_demo.py::sleutel", "lines": [109]}
+      {"target": "leeravontuur/__main__.py::licentie_invoeren", "lines": [88, 89]},
+      {"target": "tests/test_licentie_demo.py::sleutel", "lines": [85]}
      ],
      "unresolved_calls": [],
      "external_calls": [
@@ -467,29 +386,29 @@
      "called_by": []
     },
     {
-     "name": "test_aapjes_in_de_demo",
-     "qualname": "TestDemo.test_aapjes_in_de_demo",
+     "name": "test_aapjes_zonder_licentie",
+     "qualname": "TestZonderLicentie.test_aapjes_zonder_licentie",
      "kind": "method",
-     "lines": [116, 131],
+     "lines": [92, 107],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Random keys in the demo never crash.",
+     "explanation": "The monkey test on these screens.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [125]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [123]}
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [101]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [99]}
      ],
      "unresolved_calls": [
       {
        "expr": "App(scherm, o, kleuren=False).start",
-       "lines": [125],
+       "lines": [101],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       },
-      {"expr": "scherm.tekst", "lines": [129, 131], "candidates": [], "candidates_count": 40}
+      {"expr": "scherm.tekst", "lines": [105, 107], "candidates": [], "candidates_count": 40}
      ],
      "external_calls": [
       ".fail",
@@ -511,7 +430,7 @@
   {
    "name": "TestUitgeschakeld",
    "qualname": "TestUitgeschakeld",
-   "lines": [134, 142],
+   "lines": [110, 118],
    "bases": ["OuderBasis"],
    "decorators": [],
    "docstring": "",
@@ -523,7 +442,7 @@
      "name": "test_geen_licentie_in_het_ouderdeel_en_alles_open",
      "qualname": "TestUitgeschakeld.test_geen_licentie_in_het_ouderdeel_en_alles_open",
      "kind": "method",
-     "lines": [135, 142],
+     "lines": [111, 118],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -535,7 +454,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [138],
+       "lines": [114],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -556,7 +475,7 @@
    "name": "sleutel",
    "qualname": "sleutel",
    "kind": "function",
-   "lines": [32, 34],
+   "lines": [31, 33],
    "params": [
     {"name": "van", "kind": "positional", "default": "'2026-01-01'", "annotation": null},
     {"name": "tot", "kind": "positional", "default": "'2099-12-31'", "annotation": null},
@@ -567,19 +486,22 @@
    "docstring": "",
    "explanation": "Makes a test key for a period and number of children.",
    "calls": [
-    {"target": "leeravontuur/kern/licentie.py::maak_sleutel", "lines": [33]}
+    {"target": "leeravontuur/kern/licentie.py::maak_sleutel", "lines": [32]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_licentie_demo.py::TestDemo.test_licentie_uit_een_bestand", "lines": [109]},
-    {"caller": "tests/test_licentie_demo.py::TestDemo.test_licentie_voor_twee_kinderen", "lines": [87]},
+    {"caller": "tests/test_licentie_demo.py::TestZonderLicentie.test_een_sleutel_invoeren", "lines": [58]},
+    {"caller": "tests/test_licentie_demo.py::TestZonderLicentie.test_licentie_uit_een_bestand", "lines": [85]},
     {
-     "caller": "tests/test_licentie_demo.py::TestDemo.test_ouderdeel_in_de_demo_en_een_sleutel_invoeren",
-     "lines": [68]
+     "caller": "tests/test_licentie_demo.py::TestZonderLicentie.test_licentie_voor_twee_kinderen",
+     "lines": [78]
     },
-    {"caller": "tests/test_licentie_demo.py::TestDemo.test_verlopen_en_valse_sleutel", "lines": [79]}
+    {
+     "caller": "tests/test_licentie_demo.py::TestZonderLicentie.test_verlopen_en_valse_sleutel",
+     "lines": [64]
+    }
    ]
   }
  ]

@@ -37,7 +37,7 @@ TAAL = Vak("taal", "Taal", (
         oefenaar("zinsontleding.bouwen", "Zin bouwen", ZB.ZIN_BOUWEN, ZINSONTLEDING, "Zin bouwen"),
         oefenaar("zinsontleding.verbinden", "Zinnen verbinden", SC.ZINNEN_VERBINDEN, ZINSONTLEDING, "Zinnen verbinden"),
         gemengd_onderwerp("taal.zinsontleding", "Zinsontleding"),
-    ), "zinsdelen, soorten zinnen, zin bouwen, verbinden", demo=True),
+    ), "zinsdelen, soorten zinnen, zin bouwen, verbinden"),
     Domein("taal.werkwoordspelling", WERKWOORDSPELLING, (
         oefenaar("werkwoordspelling.tt", "Tegenwoordige tijd", WW.TEGENWOORDIGE_TIJD, WERKWOORDSPELLING,
                  "Tegenwoordige tijd"),

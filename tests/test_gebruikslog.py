@@ -16,7 +16,6 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
-from leeravontuur.kern import demo as DM
 from leeravontuur.kern import gebruikslog as GL
 from leeravontuur.kern import klok, paden
 from leeravontuur.terminal import curriculum as CU
@@ -240,12 +239,6 @@ class TestScherm(OuderBasis):
             fout, _ = self.speel(list(toetsen), opslag=o)
         self.assertEqual(goed.beelden, fout.beelden)
         self.assertIsNone(o.probleem)
-
-    def test_een_demokind_wordt_niet_gelogd(self):
-        o = self.opslag(("Lien", "5"))
-        o.zet_algemeen(DM._SLEUTEL, json.dumps([o.kinderen()[0].id]))
-        self.speel([OK, OK, hm("Wiskunde"), "2", "3", ESC, ESC, ESC, ESC], opslag=o)
-        self.assertEqual(GL.lees(), [])
 
     def test_ouder_leraar_ziet_en_bewaart_het(self):
         o = self.met_wachtwoord(("Lien", "5"))

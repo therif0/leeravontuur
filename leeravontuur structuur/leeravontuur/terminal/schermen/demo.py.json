@@ -3,11 +3,11 @@
  "path": "leeravontuur/terminal/schermen/demo.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 34,
- "source_sha256": "d80cbb66ea515401ed36908df9c541d381e9268a988a6ea5cb47c60034f96f17",
- "purpose": "The --demo question: load a demo child or class, remove the demo, or skip.",
+ "lines": 49,
+ "source_sha256": "8eeb4f4d008a8350e46b0697a79ddc8271cfbbfef68b19f5e3eaaab74d029016",
+ "purpose": "Starting without a licence, and the start of the demo.",
  "details": "Called from App.start(demo_laden=True) after the title screen.",
- "module_docstring": "Demogegevens laden of weghalen (kern/demo.py): alleen bij het starten met `--demo`.",
+ "module_docstring": "Starten zonder licentie, en het begin van de demo (kern/demo.py, werk/licentie.md).",
  "imports": [
   {
    "module": "leeravontuur.kern",
@@ -18,10 +18,18 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.kern",
+   "names": ["licentie", "onboarding"],
+   "alias": null,
+   "line": 4,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/licentie.py", "leeravontuur/kern/onboarding.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.terminal",
    "names": ["curriculum"],
    "alias": null,
-   "line": 4,
+   "line": 5,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
    "internal": true
   },
@@ -29,53 +37,102 @@
    "module": "leeravontuur.terminal.scherm",
    "names": ["ENTER", "ESC"],
    "alias": null,
-   "line": 5,
+   "line": 6,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen.ouder",
+   "names": ["Ouderdeel"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/terminal/schermen/ouder.py"],
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/app.py"],
+ "imported_by": ["leeravontuur/terminal/app.py", "leeravontuur/terminal/schermen/ouder.py"],
  "module_calls": [],
  "constants": [
   {
-   "name": "KR",
-   "line": 7,
-   "value_type": "List",
-   "value_preview": "['Leeravontuur', 'Demo']",
-   "explanation": ""
+   "name": "NIETS_BEWAARD",
+   "line": 8,
+   "value_type": "Constant",
+   "value_preview": "'Dit is de demo: alles is open, maar er wordt niets bewaard.'",
+   "explanation": "The sentence that says the demo stores nothing."
   }
  ],
  "registries": [],
  "classes": [],
  "functions": [
   {
-   "name": "vraag",
-   "qualname": "vraag",
+   "name": "zonder_licentie",
+   "qualname": "zonder_licentie",
    "kind": "function",
-   "lines": [10, 34],
+   "lines": [11, 29],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "Start met --demo: demogegevens laden (een demokind of een democlas), weghalen, of overslaan.",
-   "explanation": "Asks to load or remove demo data and shows the result.",
+   "docstring": "De licenties staan aan en er is geen geldige: de demo, een sleutel invoeren, of als ouder/leraar bij wat al bewaard was (rapporten en export blijven van het gezin, ook na de licentie). Geeft True voor de demo, False zodra er een geldige li…",
+   "explanation": "Licences on and none valid: demo, enter a key, or (with stored children) Ouder/leraar. True = demo.",
    "calls": [
-    {"target": "leeravontuur/kern/demo.py::geladen", "lines": [12]},
-    {"target": "leeravontuur/kern/demo.py::laad", "lines": [30]},
-    {"target": "leeravontuur/kern/demo.py::weg", "lines": [23]},
-    {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [26]}
+    {"target": "leeravontuur/kern/licentie.py::uitleg", "lines": [18]},
+    {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.__init__", "lines": [27]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "app.opslag.kinderen",
+     "lines": [19],
+     "candidates": [
+      "leeravontuur/kern/opslag.py::Opslag.kinderen",
+      "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+     ],
+     "candidates_count": 2
+    },
+    {
+     "expr": "app.s.menu",
+     "lines": [22],
+     "candidates": [
+      "leeravontuur/terminal/scherm.py::Scherm.menu",
+      "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
+     ],
+     "candidates_count": 2
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [186]}
+   ]
+  },
+  {
+   "name": "begin",
+   "qualname": "begin",
+   "kind": "function",
+   "lines": [32, 49],
+   "params": [
+    {"name": "app", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het begin van de demo: een demokind, een democlas of leeg beginnen.",
+   "explanation": "Start of the demo: a demo child, a demo class, or empty.",
+   "calls": [
+    {"target": "leeravontuur/kern/demo.py::laad", "lines": [46]},
+    {"target": "leeravontuur/kern/onboarding.py::klaar", "lines": [41]},
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [42]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.lezer",
-     "lines": [34],
+     "lines": [47],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
      "candidates_count": 1
     },
     {
      "expr": "app.s.menu",
-     "lines": [18],
+     "lines": [35],
      "candidates": [
       "leeravontuur/terminal/scherm.py::Scherm.menu",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -84,24 +141,24 @@
     },
     {
      "expr": "app.s.nieuw",
-     "lines": [27],
+     "lines": [43],
      "candidates": ["leeravontuur/kern/lopend.py::Lopend.nieuw", "leeravontuur/terminal/scherm.py::Scherm.nieuw"],
      "candidates_count": 2
     },
     {
      "expr": "app.s.put",
-     "lines": [28],
+     "lines": [44],
      "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
      "candidates_count": 2
     },
     {
      "expr": "app.s.win.refresh",
-     "lines": [29],
+     "lines": [45],
      "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.refresh"],
      "candidates_count": 1
     }
    ],
-   "external_calls": ["len", "list"],
+   "external_calls": ["list"],
    "dynamic": [],
    "called_by": []
   }

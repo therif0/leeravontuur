@@ -18,8 +18,8 @@ ontwikkelaar mag de licentie vrij veranderen.
   heeft: een bewaarde sleutel).
 - **Tijdslicenties:** elke klant krijgt een eigen licentiesleutel met een einddatum. Zonder geldige sleutel start een
   **demo**.
-- **De demo:** één kind en een paar onderwerpen (het eerste domein van Wiskunde en Zinsontleding in Taal); het
-  ouderdeel en de export op slot, behalve het scherm om een licentie in te voeren. Bewaarde antwoorden gaan nooit weg.
+- **De demo** (22/12, vervangt de keuze van 4/12): het hele programma, zonder licentie, maar er wordt niets bewaard. Zo heeft het geen zin om de licentie te
+  omzeilen. Bewaarde antwoorden gaan nooit weg, en de rapporten blijven open voor de ouder als een licentie afloopt.
 - **De geheime sleutel staat alleen op de computer van de ontwikkelaar.** Het programma bevat alleen de publieke sleutel.
 - **Alles uitgeschakeld** tot de ontwikkelaar het aanzet. De repo privé zetten doet de ontwikkelaar in de instellingen van GitHub.
 
@@ -32,7 +32,7 @@ ontwikkelaar mag de licentie vrij veranderen.
 | De schakelaar | `kern/licentie.ACTIEF = False`: uit = alles open zoals nu. `LEERAVONTUUR_LICENTIE=1` zet hem aan om te testen |
 | Bewaren | via `kern/opslag.py` (`algemeen`): geen migratie |
 | Sleutels maken | `tools/licentie_maken.py`, alleen voor de ontwikkelaar: leest de geheime sleutel uit een bestand buiten de repo (bv. `~/.leeravontuur/geheim.key`); `--nieuw` maakt één keer een sleutelpaar en toont de publieke sleutel voor de code |
-| De demo | uit het leerplan (`demo=True` op een domein), de rest grijs met "In de volledige versie"; de controle alleen in de menu's en bij het starten, nooit midden in een oefening |
+| De demo | `kern/demo.py` en `schermen/demo.py` (1.7.0): een databank in het geheugen en een tijdelijke map; geen enkel onderwerp is dicht |
 | Ouders › Licentie | een sleutel plakken, van wie en tot wanneer; 30 dagen voor het einde een melding voor de ouder |
 
 ## Veiligheid
@@ -44,6 +44,7 @@ ontwikkelaar mag de licentie vrij veranderen.
 - ✔ **A · 0.28.1** de teksten (`LICENSE`, `LICENTIE`, titelscherm, `--versie`, README, CLAUDE.md, koers, handleiding).
 - ✔ **B · 0.29.0** `kern/ed25519.py`, `kern/licentie.py`, `tools/licentie_maken.py`, tests. Uitgeschakeld.
 - ✔ **C · 0.29.1** de demo en Ouders › Licentie, `--licentie BESTAND`. Uitgeschakeld.
+- ✔ **D · 1.7.0** de demo zonder licentie, die niets bewaart (vervangt de demo van C).
 - **Later:** gebouwde versies per systeem (Nuitka); de schakelaar aanzetten (de ontwikkelaar).
 
 **Niet aangepast:** de schermafdrukken van de handleiding (ze tonen nog 0.19 met "gratis" en de oude licentie); ze

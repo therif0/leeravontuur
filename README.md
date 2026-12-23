@@ -7,7 +7,7 @@ Leeravontuur is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot
 **Wiskunde**, **Taal** en **Frans** volgens de Vlaamse leerplannen, in rust: geen reclame, geen filmpjes, geen
 internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenster dat je ook met de muis bedient.
 
-**Versie 1.6.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
+**Versie 1.7.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
 
 ## In het kort
 | | |
@@ -161,12 +161,17 @@ Daar staat `leeravontuur.db`: de kinderen, hun instellingen en elk antwoord. **E
   onderwerpen het opent. Zonder namen, antwoorden of scores (alleen een willekeurig nummer per kind), en ook dit blijft
   op de computer. Ouder/leraar ziet het bij Rapporten (**G**) en beslist zelf of het bestand gedeeld wordt.
 
+## Eerst proberen
+Start met `--demo` (bv. `python3 leeravontuur.py --demo`): het hele programma, met een voorbeeldkind of een voorbeeldklas. De demo bewaart niets.
+
 ## Handleiding
+Begin met de [snelgids](docs/handleiding/snelgids.html) of de [veelgestelde vragen](docs/veelgestelde-vragen.md).
 De volledige handleiding staat in [docs/handleiding](docs/handleiding/README.md): elk onderdeel, wat er per leerjaar
 aan bod komt, de herkende denkfouten, het deel ouder/leraar en alle startargumenten. Na een nieuwe versie is er een
 korte [testlijst](docs/testlijst.md).
 
 ## Voor ontwikkelaars
+- Eerst lezen: [de Bijbel](docs/bijbel.md): waarom het programma zo is, en hoe je iets toevoegt.
 - Python 3.10+, alleen de standaardbibliotheek (op Windows `windows-curses`).
 - Structuur en afspraken: [CLAUDE.md](CLAUDE.md) en [docs/architectuur.md](docs/architectuur.md); de kaart van de
   code: [leeravontuur structuur](<leeravontuur structuur/README.md>). Het plan: [docs/koers.md](docs/koers.md).

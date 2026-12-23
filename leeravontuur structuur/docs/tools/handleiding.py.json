@@ -3,8 +3,8 @@
  "path": "docs/tools/handleiding.py",
  "kind": "python",
  "layer": "docs",
- "lines": 549,
- "source_sha256": "f408e7c67c4fb3e74e1e57a9dec449d98c6f61dc6f528352cfd7dde9dfd037d1",
+ "lines": 554,
+ "source_sha256": "ba58df121576bf61b3be00244748ff7407354870deea056a1c085f1423bda6bd",
  "purpose": "Fills in the automatic parts of the handbook (docs/handleiding/**/*.md): learning-line tables, thinking errors, cheat sheets and start arguments, between <!-- auto:... --> markers.",
  "details": "Reads each handbook page, replaces the text between `<!-- auto:<soort> <arg> -->` and `<!-- /auto -->` with freshly generated lines and writes the file back (or, with --controleer, only reports and exits 1 when something is out of date; tests/test_handleiding.py uses this). The generators read the program itself: leerlijn_tabel loads the learning-line JSON (kern/leerlijnen) and shows one column per school year with readable parameter names (the PARAMETERS and SOORTEN tables) and 'idem' or '+ ...' for unchanged or added values; denkfouten and spiekbrief read the ONDERWERPEN registry (the unit conversion topic is special-cased); argumenten lists the argparse options of leeravontuur/__main__.maak_parser. Run it after any change to a learning line, a cheat sheet or a start argument.",
  "module_docstring": "Vult de automatische stukken van de handleiding in (docs/handleiding/**/*.md).",
@@ -63,8 +63,8 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "docs/tools/handleiding.py::argumenten", "lines": [513]},
-    {"target": "docs/tools/handleiding.py::main", "lines": [549]}
+    {"target": "docs/tools/handleiding.py::argumenten", "lines": [518]},
+    {"target": "docs/tools/handleiding.py::main", "lines": [554]}
    ],
    "unresolved_calls": [],
    "external_calls": [".resolve", "pathlib.Path", "re.compile", "str", "sys.exit", "sys.path.insert"],
@@ -137,16 +137,16 @@
   },
   {
    "name": "MAKERS",
-   "line": 512,
+   "line": 517,
    "value_type": "Dict",
-   "value_preview": "{'leerlijn': leerlijn_tabel, 'denkfouten': denkfouten, 'spiekbrief': …",
+   "value_preview": "{'beeld': beeld, 'leerlijn': leerlijn_tabel, 'denkfouten': denkfouten…",
    "explanation": "Block kind -> generator function."
   },
   {
    "name": "BLOK",
-   "line": 514,
+   "line": 519,
    "value_type": "Call",
-   "value_preview": "re.compile('(<!-- auto:(\\\\w+)\\\\s*([\\\\w.]*) -->\\\\n)(.*?)(<!-- /auto --…",
+   "value_preview": "re.compile('(<!-- auto:(\\\\w+)\\\\s*([\\\\w.-]*) -->\\\\n)(.*?)(<!-- /auto -…",
    "explanation": "Regex that finds an automatic block."
   }
  ],
@@ -321,7 +321,7 @@
    "external_calls": ["tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/handleiding.py::vul_in.maak", "lines": [524]}
+    {"caller": "docs/tools/handleiding.py::vul_in.maak", "lines": [529]}
    ]
   },
   {
@@ -363,14 +363,32 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/handleiding.py::<module>", "lines": [513]}
+    {"caller": "docs/tools/handleiding.py::<module>", "lines": [518]}
    ]
+  },
+  {
+   "name": "beeld",
+   "qualname": "beeld",
+   "kind": "function",
+   "lines": [512, 514],
+   "params": [
+    {"name": "naam", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een schermafdruk in de pagina zelf (de snelgids is één bestand, zonder andere bestanden of internet).",
+   "explanation": "The lines of a screenshot, to put it inside the page itself (snelgids.html).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".read_text"],
+   "dynamic": [],
+   "called_by": []
   },
   {
    "name": "vul_in",
    "qualname": "vul_in",
    "kind": "function",
-   "lines": [517, 526],
+   "lines": [522, 531],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -383,14 +401,14 @@
    "external_calls": [".sub"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/handleiding.py::main", "lines": [538]}
+    {"caller": "docs/tools/handleiding.py::main", "lines": [543]}
    ]
   },
   {
    "name": "maak",
    "qualname": "vul_in.maak",
    "kind": "nested",
-   "lines": [520, 525],
+   "lines": [525, 530],
    "params": [
     {"name": "m", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -399,12 +417,12 @@
    "docstring": "",
    "explanation": "Regex callback for one block: calls the generator for its kind and argument.",
    "calls": [
-    {"target": "docs/tools/handleiding.py::denkfouten", "lines": [524]}
+    {"target": "docs/tools/handleiding.py::denkfouten", "lines": [529]}
    ],
    "unresolved_calls": [],
    "external_calls": [".group", "ValueError"],
    "dynamic": [
-    {"kind": "subscript-call", "line": 524, "expr": "MAKERS[soort]"}
+    {"kind": "subscript-call", "line": 529, "expr": "MAKERS[soort]"}
    ],
    "called_by": []
   },
@@ -412,7 +430,7 @@
    "name": "pagina_s",
    "qualname": "pagina_s",
    "kind": "function",
-   "lines": [529, 530],
+   "lines": [534, 535],
    "params": [],
    "returns": null,
    "decorators": [],
@@ -423,14 +441,14 @@
    "external_calls": [".rglob", "sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/handleiding.py::main", "lines": [536]}
+    {"caller": "docs/tools/handleiding.py::main", "lines": [541]}
    ]
   },
   {
    "name": "main",
    "qualname": "main",
    "kind": "function",
-   "lines": [533, 545],
+   "lines": [538, 550],
    "params": [
     {"name": "argv", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -439,14 +457,14 @@
    "docstring": "",
    "explanation": "Updates (or with --controleer only checks) every page; prints which ones changed; returns 1 in check mode when something was outdated.",
    "calls": [
-    {"target": "docs/tools/handleiding.py::pagina_s", "lines": [536]},
-    {"target": "docs/tools/handleiding.py::vul_in", "lines": [538]}
+    {"target": "docs/tools/handleiding.py::pagina_s", "lines": [541]},
+    {"target": "docs/tools/handleiding.py::vul_in", "lines": [543]}
    ],
    "unresolved_calls": [],
    "external_calls": [".read_text", ".relative_to", ".write_text", "print", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/handleiding.py::<module>", "lines": [549]}
+    {"caller": "docs/tools/handleiding.py::<module>", "lines": [554]}
    ]
   }
  ]

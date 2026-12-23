@@ -115,13 +115,13 @@ class TestSchakelaar(unittest.TestCase):
         self.assertFalse(licentie.ACTIEF)  # de ontwikkelaar zet hem aan
         self.assertFalse(licentie.actief())
         self.assertEqual(licentie.status(self.o, PUBLIEK).reden, "uitgeschakeld")
-        self.assertFalse(licentie.is_demo(self.o, PUBLIEK))
+        self.assertTrue(licentie.status(self.o, PUBLIEK).geldig)
 
-    def test_aan_zonder_sleutel_is_demo(self):
+    def test_aan_zonder_sleutel_is_ongeldig(self):
         with mock.patch.dict(os.environ, {"LEERAVONTUUR_LICENTIE": "1"}):
             self.assertTrue(licentie.actief())
             self.assertEqual(licentie.status(self.o, PUBLIEK).reden, "geen")
-            self.assertTrue(licentie.is_demo(self.o, PUBLIEK))
+            self.assertFalse(licentie.status(self.o, PUBLIEK).geldig)
 
     def test_bewaren_alleen_als_ze_geldig_is(self):
         with mock.patch.object(licentie, "ACTIEF", True):
@@ -129,7 +129,7 @@ class TestSchakelaar(unittest.TestCase):
             self.assertIsNone(self.o.algemeen(licentie.SLEUTEL_OPSLAG))
             self.assertTrue(licentie.bewaar(self.o, sleutel(), PUBLIEK).geldig)
             self.assertTrue(licentie.status(self.o, PUBLIEK).geldig)
-            self.assertFalse(licentie.is_demo(self.o, PUBLIEK))
+            self.assertTrue(licentie.status(self.o, PUBLIEK).geldig)
 
     def test_de_klok_terugzetten_helpt_niet(self):
         with mock.patch.object(licentie, "ACTIEF", True):
