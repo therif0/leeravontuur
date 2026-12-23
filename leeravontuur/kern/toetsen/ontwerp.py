@@ -131,6 +131,14 @@ class Ontwerp:
         gezien = {s for k in kinderen for s in k.gezien}
         self.toets = recept.maak(self.matrijs, self.zaad, gezien | set(self.weg), self.toets)
 
+    def aantal(self):
+        """(vragen, punten) volgens de matrijs; bij een tekst ongeveer, tot de vragen er zijn."""
+        vragen = punten = 0
+        for r in self.matrijs.regels:
+            n = round(sum(k * M.vragen_per_tekst(r, self.leerjaar, niveau)[2] for niveau, k in r.aantal)) if M.is_tekst(r) else r.totaal
+            vragen, punten = vragen + n, punten + n * r.punten
+        return vragen, punten
+
     @property
     def plaatsen(self):
         """Bij elke vraag, in volgorde: de plaats van haar stuk."""

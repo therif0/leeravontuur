@@ -241,18 +241,9 @@ class Bouwer:
             return hoeveel(r.totaal, "tekst", "teksten") if M.is_tekst(r) else str(r.totaal)
         return str(dict(r.aantal).get(wat, 0)) if wat in M.niveaus(r, self.o.leerjaar) else "·"
 
-    def aantal(self):
-        """Hoeveel vragen en punten de toets heeft (bij een tekst ongeveer, tot de vragen er zijn)."""
-        o = self.o
-        vragen = punten = 0
-        for r in o.matrijs.regels:
-            n = round(sum(k * M.vragen_per_tekst(r, o.leerjaar, niveau)[2] for niveau, k in r.aantal)) if M.is_tekst(r) else r.totaal
-            vragen, punten = vragen + n, punten + n * r.punten
-        return vragen, punten
-
     def samen(self):
         o = self.o
-        vragen, punten = self.aantal()
+        vragen, punten = o.aantal()
         limiet = f"tijdslimiet {o.limiet} min" if o.limiet else "zonder tijdslimiet"
         return (f"Samen: {hoeveel(vragen, 'vraag', 'vragen')} · {hoeveel(punten, 'punt', 'punten')} · raming "
                 f"{R.minuten(o.raming(self.weet))} min · {limiet}")
