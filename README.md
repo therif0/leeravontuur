@@ -100,6 +100,7 @@ Het deel **Ouder/leraar** staat achter een wachtwoord (bij "Wie ben jij?" → Ou
   lager niveau (of leerjaar) voor uit de antwoorden, en jij beslist.
 - **Stoppen op slot:** het programma start meteen bij dat kind, en stoppen kan alleen met de pin van ouder/leraar.
 - **Eigen inhoud:** een eigen tekst klaarzetten om in het Frans van buiten te leren.
+- **Teksten:** lezen wat het kind zelf schreef (een verhaal, een brief, een mening) en er iets bij schrijven.
 - Het deel sluit vanzelf na 10 minuten zonder toets. Een kind kan het wachtwoord niet zelf wissen (zie hieronder).
 
 ## Installeren en starten

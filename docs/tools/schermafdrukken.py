@@ -24,6 +24,13 @@ sys.path.insert(0, str(WORTEL))
 BEELDEN = WORTEL / "docs" / "handleiding" / "beelden"
 BREED, HOOG = 120, 30
 SESSIE = "handleiding"
+UITSTAP = """Een dag aan zee
+
+Vorige week gingen we met de klas naar Oostende. We vertrokken om acht uur met de trein.
+
+Eerst bezochten we een oud zeilschip. De gids vertelde dat de matrozen in hangmatten sliepen. Daarna aten we onze boterhammen op het strand. Er kwam een meeuw die zomaar een boterham uit de hand van de juf pikte!
+
+Ik vond het de leukste uitstap van het jaar."""   # een ingeleverde tekst van Mila (Zelf schrijven)
 
 # ---- ANSI → SVG ------------------------------------------------------------------------------------------
 
@@ -166,6 +173,7 @@ def maak_voorbeeld(map_):
     from leeravontuur.kern.onderwerp import ONDERWERPEN
     from leeravontuur.kern.opslag import Opslag
     from leeravontuur.kern.sessie import Sessie
+    from leeravontuur.kern.taal import zelf_schrijven as ZS
 
     rng = random.Random(5)
 
@@ -182,6 +190,7 @@ def maak_voorbeeld(map_):
     onboarding.klaar(opslag)
     kind = opslag.nieuw_kind("Mila", "5", Instellingen(moeilijk=["wiskunde.breuken"], moeilijk_klaar=True,
                                                        instap_klaar=True))
+    ZS.lever_in(opslag, kind.id, ZS.Tekst("uitstap", UITSTAP), ZS.vinkjes(next(o for o in ZS.opdrachten() if o["id"] == "uitstap"))[:4])
     vandaag = datetime.now().astimezone().replace(hour=16, minute=0, second=0, microsecond=0)
     onderwerpen = [o for o in ONDERWERPEN.values() if o.aangeboden("5")]
     for dagen in range(21, 0, -1):

@@ -1088,6 +1088,31 @@ def _(d):
     d.foto("ouder-kind", "De instellingen van een kind")
 
 
+@scenario("schrijven")
+def _(d):
+    d.toets("5")
+    d.wacht("Welk onderwerp")
+    d.toets("6", "4")
+    d.wacht("Wat ga je schrijven")
+    d.toets("1")
+    d.wacht("Jouw tekst")
+    d.toets(("tekst", "Het was al donker toen de poort dichtviel. Ik riep nog, maar niemand hoorde mij."), "Enter", "Enter",
+            ("tekst", "\"Is daar iemand?\" vroeg ik. Mijn stem klonk raar in de lege gang."))
+    time.sleep(0.4)
+    d.foto("schrijven-blad", "Zelf schrijven: het blad")
+
+
+@scenario("ouder-tekst", kind=False)
+def _(d):
+    ouderdeel(d, 8)
+    d.wacht("Van welk kind")
+    d.toets("1")
+    d.wacht("Welke tekst")
+    d.toets("1")
+    d.wacht("ZELF NAGEKEKEN")
+    d.foto("ouder-tekst", "Een tekst van het kind lezen")
+
+
 @scenario("opties", kind=False)
 def _(d):
     ouderdeel(d, 3)

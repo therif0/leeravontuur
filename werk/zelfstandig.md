@@ -3,7 +3,7 @@
 **Status:** in aanbouw ("actie" voor alles wat gepland of geparkeerd is, de ontwikkelaar, 22/12/2026).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** nakijkronde 5 (na 1.20 tot 1.22), daarna het verslag voor de ontwikkelaar. Windows voor scholen wacht op de test en de keuzes van de ontwikkelaar.
+- **Nu:** alles tot 1.23 is gebouwd; samenvoegen als de CI groen is, dan het verslag voor de ontwikkelaar. Windows voor scholen wacht op de test en de keuzes van de ontwikkelaar.
 - **Wat klaar is**, staat afgevinkt in de rij, met het nummer van de pull request.
 
 ## Waarvoor we het doen
@@ -57,6 +57,8 @@ Na elke 3 versies komt een ronde die alleen nakijkt en opruimt.
 | [x] | 🧒 | **1.20** Breuken zien: de breukenmuur, balken snijden en waarom? (deel C) | [breuken](afgewerkt/wiskunde/breuken.md) |
 | [x] | 🧒 | **1.21** Rekentaal: vóór en na bij getallen, drievoud tot tienvoud, "750 is de helft van …" | [rekentaal](afgewerkt/wiskunde/rekentaal.md) |
 | [x] | 🌍 | **1.22** vaardigheidspunten, fase 1: meten uit de bewaarde antwoorden, alleen te zien met een hulpje voor de ontwikkelaar | [vaardigheidspunten](vaardigheidspunten.md) |
+| [x] | | **nakijkronde 5** (tot 1.22.0): een databank van 1.4.1 speelt verder in 1.22, een test die soms door toeval faalde, en Snelrekenen blijft kaal | |
+| [x] | 🧒 | **1.23** Zelf schrijven, gelezen door ouder/leraar (#144) | [zelf-schrijven](afgewerkt/taal/zelf-schrijven.md) |
 
 Een fout die het kind merkt, gaat altijd voor.
 

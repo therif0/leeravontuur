@@ -9,11 +9,12 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 # modus -> wat er op de knop in de voetregel staat
-MODI = {"reeks": "reeks", "vrij": "vrij", "60s": "60 s", "20sommen": "20 sommen", "tabel": "tabel-oefening"}
+MODI = {"reeks": "reeks", "vrij": "vrij", "60s": "60 s", "20sommen": "20 sommen", "tabel": "tabel-oefening",
+        "schrijf": "schrijven"}
 # de toets van elke modus op het gemarkeerde onderwerp; Enter start de eerste van ENTER die het onderwerp heeft
 TOETS = {"vrij": "v", "60s": "t", "20sommen": "z", "tabel": "h"}
 SPIEK_TOETS = "s"
-ENTER = ("reeks", "60s", "20sommen")
+ENTER = ("reeks", "60s", "20sommen", "schrijf")
 MAX_PER_MENU = 10  # de cijfertoetsen 1–9 en 0 kiezen hoogstens 10 keuzes
 GEMENGD = "Gemengd"  # het label van Gemengd onderaan een domein (gemengd_onderwerp)
 

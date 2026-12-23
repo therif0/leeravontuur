@@ -64,6 +64,16 @@ def _spiek_oefenaar(vid, app, kr):
     Oefenaar(app, kr, [o], "").spiekbrief(kr, o)
 
 
+def zelf_schrijven(app, kr):
+    from ..schermen.schrijven import Schrijven
+    Schrijven(app, kr).kies()
+
+
+def spiek_schrijven(app, kr):
+    from ..schermen.schrijven import Schrijven
+    Schrijven(app, kr).stappen(kr)
+
+
 def _spiek_eenheden(app, kr):
     EH.spiekbrief(app, kr)
 

@@ -150,6 +150,12 @@ class TestScherm(Basis):
         self.assertTrue(all(f"{x}) " in beeld for x in "abcd"))
         self.assertEqual(rij["juist"], 1)
 
+    def test_het_niveau_zegt_dat_het_onderwerp_stopt(self):
+        """Voor een kind van het 6de bestaat Moeilijk hier niet: het niveau zegt "tot en met", niet "pas vanaf"."""
+        scherm, _ = self.speel(naar_onderwerp(ZIEN, "Enter", niveau=None), opslag=self.opslag(("Test", "6")))
+        self.assertTrue(self.ergens(scherm, "tot en met het 6de leerjaar"))
+        self.assertFalse(self.ergens(scherm, "pas vanaf"))
+
 
 if __name__ == "__main__":
     unittest.main()

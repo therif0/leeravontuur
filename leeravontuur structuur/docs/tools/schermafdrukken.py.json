@@ -3,8 +3,8 @@
  "path": "docs/tools/schermafdrukken.py",
  "kind": "python",
  "layer": "docs",
- "lines": 353,
- "source_sha256": "062a5b2a26068e62eb7292ca61dbf731923faf7c92455677457be41a8f7eb40f",
+ "lines": 362,
+ "source_sha256": "cb4311c42736e67efb0fefae150fa9a84af1d20c701ded2c87e4309c648565f4",
  "purpose": "Makes the handbook screenshots: runs the real program in tmux (80×24) with a sample child and a fixed random seed, captures the screen with colours, and writes it as an SVG.",
  "details": "main() builds a sample database (maak_voorbeeld: a child, parent password 'ouder', three weeks of history with a faked stopwatch, some purchases, a saved outfit, a remark), then for each scenario of scenarios.SCENARIOS (optionally filtered by name prefix) starts a Draai (a tmux session running leeravontuur.py on a copy of the data, with LEERAVONTUUR_ZAAD set to the scenario name so questions repeat), runs the scenario and removes the session. lees_ansi parses tmux's ANSI colour output into a cell grid and naar_svg turns that into text and rectangles in an SVG (so git stays small and GitHub shows it). Needs tmux. Writes to docs/handleiding/beelden/. Not part of the program; only a documentation tool.",
  "module_docstring": "Maakt de schermafdrukken voor de handleiding (docs/handleiding/beelden/*.svg).",
@@ -18,12 +18,12 @@
   {"module": "tempfile", "names": [], "alias": null, "line": 18, "resolves_to": [], "internal": false},
   {"module": "time", "names": [], "alias": null, "line": 19, "resolves_to": [], "internal": false},
   {"module": "pathlib", "names": ["Path"], "alias": null, "line": 20, "resolves_to": [], "internal": false},
-  {"module": "random", "names": [], "alias": null, "line": 159, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 166, "resolves_to": [], "internal": false},
   {
    "module": "datetime",
    "names": ["datetime", "timedelta"],
    "alias": null,
-   "line": 160,
+   "line": 167,
    "resolves_to": [],
    "internal": false
   },
@@ -31,7 +31,7 @@
    "module": "leeravontuur.kern",
    "names": ["avatar", "catalogus", "feedback", "gebruikslog", "herhaling", "klok", "sessie"],
    "alias": null,
-   "line": 163,
+   "line": 170,
    "resolves_to": [
     "leeravontuur/kern/__init__.py",
     "leeravontuur/kern/avatar.py",
@@ -48,7 +48,7 @@
    "module": "leeravontuur.kern",
    "names": ["onboarding", "wachtwoord"],
    "alias": null,
-   "line": 164,
+   "line": 171,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/onboarding.py", "leeravontuur/kern/wachtwoord.py"],
    "internal": true
   },
@@ -56,7 +56,7 @@
    "module": "leeravontuur.kern.instellingen",
    "names": ["Instellingen"],
    "alias": null,
-   "line": 165,
+   "line": 172,
    "resolves_to": ["leeravontuur/kern/instellingen.py"],
    "internal": true
   },
@@ -64,7 +64,7 @@
    "module": "leeravontuur.kern.onderwerp",
    "names": ["ONDERWERPEN"],
    "alias": null,
-   "line": 166,
+   "line": 173,
    "resolves_to": ["leeravontuur/kern/onderwerp.py"],
    "internal": true
   },
@@ -72,7 +72,7 @@
    "module": "leeravontuur.kern.opslag",
    "names": ["Opslag"],
    "alias": null,
-   "line": 167,
+   "line": 174,
    "resolves_to": ["leeravontuur/kern/opslag.py"],
    "internal": true
   },
@@ -80,15 +80,23 @@
    "module": "leeravontuur.kern.sessie",
    "names": ["Sessie"],
    "alias": null,
-   "line": 168,
+   "line": 175,
    "resolves_to": ["leeravontuur/kern/sessie.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["zelf_schrijven"],
+   "alias": null,
+   "line": 176,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/zelf_schrijven.py"],
    "internal": true
   },
   {
    "module": "scenarios",
    "names": ["SCENARIOS"],
    "alias": null,
-   "line": 328,
+   "line": 337,
    "resolves_to": [],
    "internal": false
   }
@@ -98,7 +106,7 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "docs/tools/schermafdrukken.py::main", "lines": [353]}
+    {"target": "docs/tools/schermafdrukken.py::main", "lines": [362]}
    ],
    "unresolved_calls": [],
    "external_calls": [".resolve", "pathlib.Path", "str", "sys.exit", "sys.path.insert"],
@@ -142,57 +150,64 @@
    "explanation": "Name of the tmux session."
   },
   {
+   "name": "UITSTAP",
+   "line": 27,
+   "value_type": "Constant",
+   "value_preview": "'Een dag aan zee\\n\\nVorige week gingen we met de klas naar Oostende. …",
+   "explanation": "The sample text of the sample child."
+  },
+  {
    "name": "BASIS",
-   "line": 30,
+   "line": 37,
    "value_type": "List",
    "value_preview": "['#000000', '#cd3131', '#0dbc79', '#e5e510', '#2472c8', '#bc3fbc', '#…",
    "explanation": "The 16 base ANSI colours."
   },
   {
    "name": "VOOR",
-   "line": 32,
+   "line": 39,
    "value_type": "Tuple",
    "value_preview": "('#d4d4d4', '#1e1e1e')",
    "explanation": "Default foreground colour."
   },
   {
    "name": "ACHTER",
-   "line": 32,
+   "line": 39,
    "value_type": "Tuple",
    "value_preview": "('#d4d4d4', '#1e1e1e')",
    "explanation": "Default background colour."
   },
   {
    "name": "CW",
-   "line": 33,
+   "line": 40,
    "value_type": "Tuple",
    "value_preview": "(9, 18, 15)",
    "explanation": "Pixel width of a character cell."
   },
   {
    "name": "CH",
-   "line": 33,
+   "line": 40,
    "value_type": "Tuple",
    "value_preview": "(9, 18, 15)",
    "explanation": "Pixel height of a character cell."
   },
   {
    "name": "LETTER",
-   "line": 33,
+   "line": 40,
    "value_type": "Tuple",
    "value_preview": "(9, 18, 15)",
    "explanation": "Font size."
   },
   {
    "name": "RAND",
-   "line": 34,
+   "line": 41,
    "value_type": "Constant",
    "value_preview": "8",
    "explanation": "Margin around the image."
   },
   {
    "name": "BLOKKEN",
-   "line": 107,
+   "line": 114,
    "value_type": "Dict",
    "value_preview": "{'█': (0, 1), '▀': (0, 0.5), '▄': (0.5, 1)}",
    "explanation": "Block characters with the part of the cell height they fill."
@@ -203,13 +218,13 @@
   {
    "name": "Stopwatch",
    "qualname": "maak_voorbeeld.Stopwatch",
-   "lines": [172, 178],
+   "lines": [180, 186],
    "bases": [],
    "decorators": [],
    "docstring": "",
    "explanation": "Stand-in for the time module used by Sessie so that the sample answers get realistic durations.",
    "attributes": [
-    {"name": "t", "line": 173, "scope": "class", "value_preview": "0.0"}
+    {"name": "t", "line": 181, "scope": "class", "value_preview": "0.0"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -217,7 +232,7 @@
      "name": "monotonic",
      "qualname": "maak_voorbeeld.maak_voorbeeld.Stopwatch.monotonic",
      "kind": "classmethod",
-     "lines": [176, 178],
+     "lines": [184, 186],
      "params": [
       {"name": "cls", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -236,23 +251,23 @@
   {
    "name": "Draai",
    "qualname": "Draai",
-   "lines": [252, 324],
+   "lines": [261, 333],
    "bases": [],
    "decorators": [],
    "docstring": "Eén keer het programma starten en er toetsen naar sturen.",
    "explanation": "One run of the program in tmux that scenarios send keys to and photograph.",
    "attributes": [
-    {"name": "map", "line": 256, "scope": "instance", "value_preview": null}
+    {"name": "map", "line": 265, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "docs/tools/schermafdrukken.py::main", "lines": [339]}
+    {"caller": "docs/tools/schermafdrukken.py::main", "lines": [348]}
    ],
    "methods": [
     {
      "name": "__init__",
      "qualname": "Draai.__init__",
      "kind": "method",
-     "lines": [255, 275],
+     "lines": [264, 284],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "voorbeeld", "kind": "positional", "default": null, "annotation": null},
@@ -266,23 +281,23 @@
      "docstring": "",
      "explanation": "Copies the sample data to /tmp/leeravontuur, starts the program in a new tmux session of 80×24 with the data, seed, no clock window, a short Esc delay and a documents folder, and (unless kind=False) presses through to the main menu as the sample child.",
      "calls": [
-      {"target": "docs/tools/schermafdrukken.py::Draai.toets", "lines": [269, 272, 274]},
-      {"target": "docs/tools/schermafdrukken.py::Draai.wacht", "lines": [267, 270, 273, 275]},
-      {"target": "docs/tools/schermafdrukken.py::scherm", "lines": [268]},
-      {"target": "docs/tools/schermafdrukken.py::tmux", "lines": [262, 266]}
+      {"target": "docs/tools/schermafdrukken.py::Draai.toets", "lines": [278, 281, 283]},
+      {"target": "docs/tools/schermafdrukken.py::Draai.wacht", "lines": [276, 279, 282, 284]},
+      {"target": "docs/tools/schermafdrukken.py::scherm", "lines": [277]},
+      {"target": "docs/tools/schermafdrukken.py::tmux", "lines": [271, 275]}
      ],
      "unresolved_calls": [],
      "external_calls": [".mkdir", "pathlib.Path", "re.search", "shutil.copytree", "shutil.rmtree", "str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "docs/tools/schermafdrukken.py::main", "lines": [339]}
+      {"caller": "docs/tools/schermafdrukken.py::main", "lines": [348]}
      ]
     },
     {
      "name": "toets",
      "qualname": "Draai.toets",
      "kind": "method",
-     "lines": [277, 289],
+     "lines": [286, 298],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "toetsen", "kind": "vararg", "default": null, "annotation": null}
@@ -292,24 +307,24 @@
      "docstring": "",
      "explanation": "Sends keys: ('klik', row, col) as an SGR mouse click, ('tekst', text) as literal text, otherwise a tmux key name; waits until the screen is quiet after each.",
      "calls": [
-      {"target": "docs/tools/schermafdrukken.py::rustig", "lines": [289]},
-      {"target": "docs/tools/schermafdrukken.py::tmux", "lines": [283, 285, 287]}
+      {"target": "docs/tools/schermafdrukken.py::rustig", "lines": [298]},
+      {"target": "docs/tools/schermafdrukken.py::tmux", "lines": [292, 294, 296]}
      ],
      "unresolved_calls": [
-      {"expr": "t", "lines": [280], "candidates": [], "candidates_count": 0}
+      {"expr": "t", "lines": [289], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["callable", "isinstance", "time.sleep"],
      "dynamic": [],
      "called_by": [
-      {"caller": "docs/tools/schermafdrukken.py::Draai.__init__", "lines": [269, 272, 274]},
-      {"caller": "docs/tools/schermafdrukken.py::Draai.zoek", "lines": [305]}
+      {"caller": "docs/tools/schermafdrukken.py::Draai.__init__", "lines": [278, 281, 283]},
+      {"caller": "docs/tools/schermafdrukken.py::Draai.zoek", "lines": [314]}
      ]
     },
     {
      "name": "wacht",
      "qualname": "Draai.wacht",
      "kind": "method",
-     "lines": [291, 298],
+     "lines": [300, 307],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "patroon", "kind": "positional", "default": null, "annotation": null},
@@ -320,21 +335,21 @@
      "docstring": "",
      "explanation": "Waits until a regex appears on the screen (raises RuntimeError with the screen when it does not).",
      "calls": [
-      {"target": "docs/tools/schermafdrukken.py::rustig", "lines": [295]},
-      {"target": "docs/tools/schermafdrukken.py::scherm", "lines": [294, 298]}
+      {"target": "docs/tools/schermafdrukken.py::rustig", "lines": [304]},
+      {"target": "docs/tools/schermafdrukken.py::scherm", "lines": [303, 307]}
      ],
      "unresolved_calls": [],
      "external_calls": ["RuntimeError", "re.search", "time.sleep", "time.time"],
      "dynamic": [],
      "called_by": [
-      {"caller": "docs/tools/schermafdrukken.py::Draai.__init__", "lines": [267, 270, 273, 275]}
+      {"caller": "docs/tools/schermafdrukken.py::Draai.__init__", "lines": [276, 279, 282, 284]}
      ]
     },
     {
      "name": "zoek",
      "qualname": "Draai.zoek",
      "kind": "method",
-     "lines": [300, 306],
+     "lines": [309, 315],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "patroon", "kind": "positional", "default": null, "annotation": null},
@@ -346,8 +361,8 @@
      "docstring": "Herhaal de toetsen `opnieuw` tot het patroon op het scherm staat (een bepaald soort vraag).",
      "explanation": "Repeats keys until a pattern is on screen (to get a certain kind of question); raises RuntimeError after `keer` tries.",
      "calls": [
-      {"target": "docs/tools/schermafdrukken.py::Draai.toets", "lines": [305]},
-      {"target": "docs/tools/schermafdrukken.py::scherm", "lines": [303, 306]}
+      {"target": "docs/tools/schermafdrukken.py::Draai.toets", "lines": [314]},
+      {"target": "docs/tools/schermafdrukken.py::scherm", "lines": [312, 315]}
      ],
      "unresolved_calls": [],
      "external_calls": ["RuntimeError", "range", "re.search"],
@@ -358,7 +373,7 @@
      "name": "plek",
      "qualname": "Draai.plek",
      "kind": "method",
-     "lines": [308, 314],
+     "lines": [317, 323],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "woord", "kind": "positional", "default": null, "annotation": null}
@@ -368,7 +383,7 @@
      "docstring": "(rij, kolom) van een woord op het scherm.",
      "explanation": "Row and column of a word on the screen.",
      "calls": [
-      {"target": "docs/tools/schermafdrukken.py::scherm", "lines": [310]}
+      {"target": "docs/tools/schermafdrukken.py::scherm", "lines": [319]}
      ],
      "unresolved_calls": [],
      "external_calls": ["RuntimeError", "enumerate"],
@@ -379,7 +394,7 @@
      "name": "foto",
      "qualname": "Draai.foto",
      "kind": "method",
-     "lines": [316, 320],
+     "lines": [325, 329],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "naam", "kind": "positional", "default": null, "annotation": null},
@@ -390,10 +405,10 @@
      "docstring": "",
      "explanation": "Writes the current screen as docs/handleiding/beelden/<name>.svg and prints the name.",
      "calls": [
-      {"target": "docs/tools/schermafdrukken.py::lees_ansi", "lines": [319]},
-      {"target": "docs/tools/schermafdrukken.py::naar_svg", "lines": [319]},
-      {"target": "docs/tools/schermafdrukken.py::rustig", "lines": [317]},
-      {"target": "docs/tools/schermafdrukken.py::scherm", "lines": [319]}
+      {"target": "docs/tools/schermafdrukken.py::lees_ansi", "lines": [328]},
+      {"target": "docs/tools/schermafdrukken.py::naar_svg", "lines": [328]},
+      {"target": "docs/tools/schermafdrukken.py::rustig", "lines": [326]},
+      {"target": "docs/tools/schermafdrukken.py::scherm", "lines": [328]}
      ],
      "unresolved_calls": [],
      "external_calls": [".mkdir", ".write_text", "print"],
@@ -404,7 +419,7 @@
      "name": "stop",
      "qualname": "Draai.stop",
      "kind": "method",
-     "lines": [322, 324],
+     "lines": [331, 333],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -413,7 +428,7 @@
      "docstring": "",
      "explanation": "Kills the tmux session and removes the temporary data copy.",
      "calls": [
-      {"target": "docs/tools/schermafdrukken.py::tmux", "lines": [323]}
+      {"target": "docs/tools/schermafdrukken.py::tmux", "lines": [332]}
      ],
      "unresolved_calls": [],
      "external_calls": ["shutil.rmtree"],
@@ -428,7 +443,7 @@
    "name": "kleur256",
    "qualname": "kleur256",
    "kind": "function",
-   "lines": [37, 46],
+   "lines": [44, 53],
    "params": [
     {"name": "n", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -438,19 +453,19 @@
    "explanation": "Converts an xterm 256-colour index to a hex colour (16 base colours, a 6×6×6 cube and a grey ramp).",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "f", "lines": [44], "candidates": [], "candidates_count": 0}
+    {"expr": "f", "lines": [51], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/schermafdrukken.py::lees_ansi", "lines": [90]}
+    {"caller": "docs/tools/schermafdrukken.py::lees_ansi", "lines": [97]}
    ]
   },
   {
    "name": "lees_ansi",
    "qualname": "lees_ansi",
    "kind": "function",
-   "lines": [49, 104],
+   "lines": [56, 111],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
     {"name": "breed", "kind": "positional", "default": "BREED", "annotation": null},
@@ -461,20 +476,20 @@
    "docstring": "Het scherm als raster van cellen (teken, voorgrond, achtergrond, vet, dim, onderlijnd).",
    "explanation": "Parses text with ANSI colour escape codes into a grid of cells (character, foreground, background, bold, dim, underline), handling 16, 256 and true colours and reverse video.",
    "calls": [
-    {"target": "docs/tools/schermafdrukken.py::kleur256", "lines": [90]}
+    {"target": "docs/tools/schermafdrukken.py::kleur256", "lines": [97]}
    ],
    "unresolved_calls": [],
    "external_calls": [".group", "dict", "enumerate", "int", "len", "range", "re.fullmatch", "re.split", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/schermafdrukken.py::Draai.foto", "lines": [319]}
+    {"caller": "docs/tools/schermafdrukken.py::Draai.foto", "lines": [328]}
    ]
   },
   {
    "name": "naar_svg",
    "qualname": "naar_svg",
    "kind": "function",
-   "lines": [110, 152],
+   "lines": [117, 159],
    "params": [
     {"name": "raster", "kind": "positional", "default": null, "annotation": null},
     {"name": "titel", "kind": "positional", "default": "''", "annotation": null}
@@ -488,14 +503,14 @@
    "external_calls": ["enumerate", "html.escape", "len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/schermafdrukken.py::Draai.foto", "lines": [319]}
+    {"caller": "docs/tools/schermafdrukken.py::Draai.foto", "lines": [328]}
    ]
   },
   {
    "name": "maak_voorbeeld",
    "qualname": "maak_voorbeeld",
    "kind": "function",
-   "lines": [157, 227],
+   "lines": [164, 236],
    "params": [
     {"name": "map_", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -504,38 +519,42 @@
    "docstring": "Een databank met Mila (5de leerjaar), een ouderwachtwoord ('ouder') en drie weken oefengeschiedenis.",
    "explanation": "Creates the sample database in a folder: child 'Mila' (5th year), parent password 'ouder', 21 days of practice history from random topics with 80 % correct answers (using a faked clock and stopwatch), 250 bonus points, some bought items, a package on its way, a saved outfit and one remark.",
    "calls": [
-    {"target": "leeravontuur/kern/feedback.py::bewaar", "lines": [226]},
-    {"target": "leeravontuur/kern/gebruikslog.py::Log.__init__", "lines": [202]},
-    {"target": "leeravontuur/kern/herhaling.py::fout", "lines": [200]},
-    {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [183]},
-    {"target": "leeravontuur/kern/klok.py::zet", "lines": [190, 204, 207, 213]},
-    {"target": "leeravontuur/kern/onboarding.py::klaar", "lines": [182]},
-    {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [180]},
-    {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [192]},
-    {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [181]}
+    {"target": "leeravontuur/kern/feedback.py::bewaar", "lines": [235]},
+    {"target": "leeravontuur/kern/gebruikslog.py::Log.__init__", "lines": [211]},
+    {"target": "leeravontuur/kern/herhaling.py::fout", "lines": [209]},
+    {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [191]},
+    {"target": "leeravontuur/kern/klok.py::zet", "lines": [199, 213, 216, 222]},
+    {"target": "leeravontuur/kern/onboarding.py::klaar", "lines": [190]},
+    {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [188]},
+    {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [201]},
+    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::Tekst", "lines": [193]},
+    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::lever_in", "lines": [193]},
+    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::opdrachten", "lines": [193]},
+    {"target": "leeravontuur/kern/taal/zelf_schrijven.py::vinkjes", "lines": [193]},
+    {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [189]}
    ],
    "unresolved_calls": [
     {
      "expr": "log.begin",
-     "lines": [205],
+     "lines": [214],
      "candidates": ["leeravontuur/kern/gebruikslog.py::Log.begin"],
      "candidates_count": 1
     },
     {
      "expr": "log.bezig",
-     "lines": [211],
+     "lines": [220],
      "candidates": ["leeravontuur/kern/gebruikslog.py::Log.bezig", "leeravontuur/kern/sessie.py::Sessie.bezig"],
      "candidates_count": 2
     },
     {
      "expr": "log.einde",
-     "lines": [212],
+     "lines": [221],
      "candidates": ["leeravontuur/kern/gebruikslog.py::Log.einde"],
      "candidates_count": 1
     },
     {
      "expr": "log.onderwerp",
-     "lines": [209],
+     "lines": [218],
      "candidates": [
       "leeravontuur/kern/gebruikslog.py::Log.onderwerp",
       "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
@@ -546,13 +565,13 @@
     },
     {
      "expr": "o.aangeboden",
-     "lines": [186],
+     "lines": [195],
      "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
      "candidates_count": 1
     },
     {
      "expr": "o.herhaal_data",
-     "lines": [200],
+     "lines": [209],
      "candidates": [
       "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
       "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.herhaal_data",
@@ -562,7 +581,7 @@
     },
     {
      "expr": "o.maak",
-     "lines": [194],
+     "lines": [203],
      "candidates": [
       "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
       "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -572,7 +591,7 @@
     },
     {
      "expr": "o.onderwerp",
-     "lines": [200],
+     "lines": [209],
      "candidates": [
       "leeravontuur/kern/gebruikslog.py::Log.onderwerp",
       "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
@@ -583,49 +602,49 @@
     },
     {
      "expr": "opslag.bewaar_avatar",
-     "lines": [224],
+     "lines": [233],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_avatar"],
      "candidates_count": 1
     },
     {
      "expr": "opslag.bewaar_outfit",
-     "lines": [225],
+     "lines": [234],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_outfit"],
      "candidates_count": 1
     },
     {
      "expr": "opslag.nieuw_kind",
-     "lines": [183],
+     "lines": [191],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
      "candidates_count": 1
     },
     {
      "expr": "opslag.punten_bij",
-     "lines": [215, 220, 222],
+     "lines": [224, 229, 231],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_bij"],
      "candidates_count": 1
     },
     {
      "expr": "opslag.sluit",
-     "lines": [227],
+     "lines": [236],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
      "candidates_count": 2
     },
     {
      "expr": "opslag.zet_bezit",
-     "lines": [219, 221],
+     "lines": [228, 230],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_bezit"],
      "candidates_count": 1
     },
     {
      "expr": "opslag.zet_ouder_wachtwoord",
-     "lines": [181],
+     "lines": [189],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
      "candidates_count": 1
     },
     {
      "expr": "ses.antwoord",
-     "lines": [198],
+     "lines": [207],
      "candidates": [
       "leeravontuur/kern/frans/tijden.py::TijdZin.antwoord",
       "leeravontuur/kern/frans/werkwoorden.py::FrZin.antwoord",
@@ -638,13 +657,13 @@
     },
     {
      "expr": "ses.sluit",
-     "lines": [201],
+     "lines": [210],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
      "candidates_count": 2
     },
     {
      "expr": "ses.vraag_getoond",
-     "lines": [196],
+     "lines": [205],
      "candidates": ["leeravontuur/kern/sessie.py::Sessie.vraag_getoond"],
      "candidates_count": 1
     }
@@ -658,20 +677,21 @@
     "datetime.datetime.now",
     "datetime.timedelta",
     "leeravontuur.kern.onderwerp.ONDERWERPEN.values",
+    "next",
     "random.Random",
     "range",
     "str"
    ],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/schermafdrukken.py::main", "lines": [334]}
+    {"caller": "docs/tools/schermafdrukken.py::main", "lines": [343]}
    ]
   },
   {
    "name": "tmux",
    "qualname": "tmux",
    "kind": "function",
-   "lines": [232, 234],
+   "lines": [241, 243],
    "params": [
     {"name": "args", "kind": "vararg", "default": null, "annotation": null},
     {"name": "uitvoer", "kind": "keyword-only", "default": "False", "annotation": null}
@@ -685,17 +705,17 @@
    "external_calls": ["subprocess.run"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/schermafdrukken.py::Draai.__init__", "lines": [262, 266]},
-    {"caller": "docs/tools/schermafdrukken.py::Draai.stop", "lines": [323]},
-    {"caller": "docs/tools/schermafdrukken.py::Draai.toets", "lines": [283, 285, 287]},
-    {"caller": "docs/tools/schermafdrukken.py::scherm", "lines": [238]}
+    {"caller": "docs/tools/schermafdrukken.py::Draai.__init__", "lines": [271, 275]},
+    {"caller": "docs/tools/schermafdrukken.py::Draai.stop", "lines": [332]},
+    {"caller": "docs/tools/schermafdrukken.py::Draai.toets", "lines": [292, 294, 296]},
+    {"caller": "docs/tools/schermafdrukken.py::scherm", "lines": [247]}
    ]
   },
   {
    "name": "scherm",
    "qualname": "scherm",
    "kind": "function",
-   "lines": [237, 238],
+   "lines": [246, 247],
    "params": [
     {"name": "kleur", "kind": "positional", "default": "False", "annotation": null}
    ],
@@ -704,25 +724,25 @@
    "docstring": "",
    "explanation": "The current text of the tmux pane (with colour codes when asked).",
    "calls": [
-    {"target": "docs/tools/schermafdrukken.py::tmux", "lines": [238]}
+    {"target": "docs/tools/schermafdrukken.py::tmux", "lines": [247]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/schermafdrukken.py::Draai.__init__", "lines": [268]},
-    {"caller": "docs/tools/schermafdrukken.py::Draai.foto", "lines": [319]},
-    {"caller": "docs/tools/schermafdrukken.py::Draai.plek", "lines": [310]},
-    {"caller": "docs/tools/schermafdrukken.py::Draai.wacht", "lines": [294, 298]},
-    {"caller": "docs/tools/schermafdrukken.py::Draai.zoek", "lines": [303, 306]},
-    {"caller": "docs/tools/schermafdrukken.py::rustig", "lines": [245]}
+    {"caller": "docs/tools/schermafdrukken.py::Draai.__init__", "lines": [277]},
+    {"caller": "docs/tools/schermafdrukken.py::Draai.foto", "lines": [328]},
+    {"caller": "docs/tools/schermafdrukken.py::Draai.plek", "lines": [319]},
+    {"caller": "docs/tools/schermafdrukken.py::Draai.wacht", "lines": [303, 307]},
+    {"caller": "docs/tools/schermafdrukken.py::Draai.zoek", "lines": [312, 315]},
+    {"caller": "docs/tools/schermafdrukken.py::rustig", "lines": [254]}
    ]
   },
   {
    "name": "rustig",
    "qualname": "rustig",
    "kind": "function",
-   "lines": [241, 249],
+   "lines": [250, 258],
    "params": [
     {"name": "max_s", "kind": "positional", "default": "3.0", "annotation": null}
    ],
@@ -731,22 +751,22 @@
    "docstring": "Wacht tot het scherm niet meer verandert.",
    "explanation": "Waits until the screen stops changing (at most max_s seconds).",
    "calls": [
-    {"target": "docs/tools/schermafdrukken.py::scherm", "lines": [245]}
+    {"target": "docs/tools/schermafdrukken.py::scherm", "lines": [254]}
    ],
    "unresolved_calls": [],
    "external_calls": ["time.sleep", "time.time"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/schermafdrukken.py::Draai.foto", "lines": [317]},
-    {"caller": "docs/tools/schermafdrukken.py::Draai.toets", "lines": [289]},
-    {"caller": "docs/tools/schermafdrukken.py::Draai.wacht", "lines": [295]}
+    {"caller": "docs/tools/schermafdrukken.py::Draai.foto", "lines": [326]},
+    {"caller": "docs/tools/schermafdrukken.py::Draai.toets", "lines": [298]},
+    {"caller": "docs/tools/schermafdrukken.py::Draai.wacht", "lines": [304]}
    ]
   },
   {
    "name": "main",
    "qualname": "main",
    "kind": "function",
-   "lines": [327, 349],
+   "lines": [336, 358],
    "params": [
     {"name": "filters", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -755,13 +775,13 @@
    "docstring": "",
    "explanation": "Entry point: checks tmux, builds the sample data, runs the (filtered) scenarios each in a fresh Draai, reports failures and returns 1 when any scenario failed.",
    "calls": [
-    {"target": "docs/tools/schermafdrukken.py::Draai.__init__", "lines": [339]},
-    {"target": "docs/tools/schermafdrukken.py::maak_voorbeeld", "lines": [334]}
+    {"target": "docs/tools/schermafdrukken.py::Draai.__init__", "lines": [348]},
+    {"target": "docs/tools/schermafdrukken.py::maak_voorbeeld", "lines": [343]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.stop",
-     "lines": [347],
+     "lines": [356],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.stop",
       "leeravontuur/terminal/nepscherm.py::NepKlokvenster.stop",
@@ -769,7 +789,7 @@
      ],
      "candidates_count": 3
     },
-    {"expr": "f", "lines": [342], "candidates": [], "candidates_count": 0}
+    {"expr": "f", "lines": [351], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [
     "any",
@@ -783,7 +803,7 @@
    ],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/schermafdrukken.py::<module>", "lines": [353]}
+    {"caller": "docs/tools/schermafdrukken.py::<module>", "lines": [362]}
    ]
   }
  ]

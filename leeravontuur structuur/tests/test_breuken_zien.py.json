@@ -3,8 +3,8 @@
  "path": "tests/test_breuken_zien.py",
  "kind": "test",
  "layer": "tests",
- "lines": 155,
- "source_sha256": "260955a378c0f116788e16d99ad5210636a7c6febc666eac6611bd9aee32b65d",
+ "lines": 161,
+ "source_sha256": "f7d8bb6b6102fe30f13b108509c1130e121a5721d8e7bd92c6ca98c086d95407",
  "purpose": "Tests of Breuken zien (1.20).",
  "details": "The questions, the cutting input and the screen.",
  "module_docstring": "Breuken zien (1.20): de breukenmuur, balken snijden, snijden tot je kan rekenen, en waarom?",
@@ -454,7 +454,7 @@
   {
    "name": "TestScherm",
    "qualname": "TestScherm",
-   "lines": [121, 151],
+   "lines": [121, 157],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -597,6 +597,35 @@
       "next",
       "random.Random"
      ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_niveau_zegt_dat_het_onderwerp_stopt",
+     "qualname": "TestScherm.test_het_niveau_zegt_dat_het_onderwerp_stopt",
+     "kind": "method",
+     "lines": [153, 157],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Voor een kind van het 6de bestaat Moeilijk hier niet: het niveau zegt \"tot en met\", niet \"pas vanaf\".",
+     "explanation": "Test: the level menu says up to which school year the topic exists.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [155],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens", ".opslag", "test_schermen.naar"],
      "dynamic": [],
      "called_by": []
     }
