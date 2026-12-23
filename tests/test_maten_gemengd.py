@@ -6,13 +6,15 @@ import os
 import random
 import tempfile
 import unittest
+from dataclasses import replace
 from unittest import mock
 
 from leeravontuur.kern import foutlog
 from leeravontuur.kern.getal import fmt
 from leeravontuur.kern.leerjaren import LEERJAREN
+from leeravontuur.kern.onderwerp import Onderwerp
 from leeravontuur.kern.wiskunde import eenheden as E
-from leeravontuur.kern.wiskunde.echt import ECHT, MET_VRAAG, MatenMetEcht
+from leeravontuur.kern.wiskunde.echt import ECHT, MatenMetEcht
 from leeravontuur.terminal.nepscherm import ToetsenOp
 
 try:
@@ -90,8 +92,12 @@ class TestMatenGemengd(Basis):
         self.elk_geval(proef)
 
     def test_nog_niet_geleerd(self):
-        """F5 › Leg het me uit: eerst de leerstof, dan een reeks op Makkelijk over alle maten."""
+        """F5 › Leg het me uit: eerst de leerstof over deze vraag (#302), dan een reeks op Makkelijk over alle maten."""
         def proef(o, kind, v, _goed, _fout):
+            scherm = self.doe(o, v, *naar(ECHT, "Enter"), F5, ("klik_op", ("kies", 0)))
+            self.assertIn(ECHT.kop_op_spiekbrief(v), scherm.laatste)
+            self.assertNotIn("terug naar je vraag", scherm.laatste)
+            o.bewaar_instellingen(kind, replace(o.instellingen_van(kind), niet_geleerd={}))
             scherm = self.doe(o, v, *naar(ECHT, "Enter"), F5, ("klik_op", ("kies", 0)), OK)
             self.assertIn("Vraag 1 van 10", scherm.laatste)
             self.assertIn("Makkelijk", scherm.laatste)
@@ -140,10 +146,13 @@ class TestMatenGemengd(Basis):
         self.assertEqual({a["vaardigheid"] for a in o.antwoorden(kind)}, {E.OMZETTEN.id})
 
     def test_geen_methode_vergeten(self):
-        """Elke methode van een Onderwerp die een vraag krijgt, bestaat ook in Maten gemengd."""
-        self.assertLess({"nakijken", "tips", "waarom_na", "bij_juist", "oplossing", "kolom_hulp"}, set(MET_VRAAG))
+        """Elke methode van een Onderwerp bestaat ook in Maten gemengd, behalve deze: die krijgen geen vraag. Komt er een bij, dan
+        is deze test rood tot iemand kiest."""
+        zonder_vraag = {"maak_met", "soort", "reeks_klaar", "parameters", "jaar_naam", "aangeboden", "jaar_voor", "kies_onderwerp",
+                        "lees", "groep_van_sleutel"}
         m = MatenMetEcht()
-        self.assertEqual([n for n in MET_VRAAG if not callable(getattr(m, n, None))], [])
+        ontbreekt = {n for n, f in vars(Onderwerp).items() if callable(f) and not n.startswith("__") and not hasattr(m, n)}
+        self.assertEqual(ontbreekt, zonder_vraag)
 
 
 if __name__ == "__main__":

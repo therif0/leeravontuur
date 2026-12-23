@@ -112,6 +112,7 @@ ging iets mis". Alleen nodig om een fout te zoeken.
 | `LEERAVONTUUR_DOCUMENTEN` | Een andere map voor geëxporteerde rapporten. |
 | `LEERAVONTUUR_TOETSMAP` | De toetsmap van de klas, ingesteld door ICT. Gaat voor op wat de leraar koos. |
 | `LEERAVONTUUR_DEBUG=1` | Hetzelfde als `--debug`. |
+| `LEERAVONTUUR_BIJWERKEN=nee` | Het startbestand haalt geen nieuwe versie op (alleen van belang in een kopie van git). |
 | `LEERAVONTUUR_ZAAD` | Altijd dezelfde vragen (gebruikt voor de schermafdrukken van deze handleiding). |
 | `LEERAVONTUUR_AAP`, `LEERAVONTUUR_AAP_SEEDS`, `LEERAVONTUUR_AAP_RONDES` | Voor de automatische "aapjestest": hoe lang die willekeurig op toetsen drukt. |
 

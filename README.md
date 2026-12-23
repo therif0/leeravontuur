@@ -136,7 +136,8 @@ gebruikt tkinter; installeer het zo nodig met `sudo apt install python3-tk` (Ubu
 ### Goed om te weten
 - Het venster moet minstens **120×30** tekens groot zijn; het best is **120×40**. Is het te klein, dan vraagt het programma zelf een groter
   venster. Lukt dat niet, maak dan de letters kleiner (`Ctrl` en `-`) of zet het venster op volledig scherm.
-- Bijwerken: `git pull` (of de nieuwe zip op Windows). De gegevens van de kinderen blijven bewaard.
+- Bijwerken: met een kopie van git haalt het startbestand (`leeravontuur-win.bat` of `leeravontuur-linux.sh`) bij elke start zelf de nieuwste versie op.
+  Met de zip: pak de nieuwe zip uit. De gegevens van de kinderen blijven bewaard.
 - Opties bij het starten (kleurenblindheid, hoog contrast, zonder muis …): `python3 leeravontuur.py --help` of de
   [startargumenten](docs/handleiding/startargumenten.md).
 
