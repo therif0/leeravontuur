@@ -5,6 +5,7 @@ Geen eigen menu-item: de vragen komen tussen de vragen van Meten › Maten gemen
 antwoorden staan onder de eigen vaardigheid `wiskunde.meten.echt`, zodat herhalen en Gemengd ze gewoon kennen.
 """
 
+import inspect
 from decimal import Decimal
 
 from ..getal import fmt
@@ -256,18 +257,19 @@ class MatenMetEcht(E.Maten):
         return E.spiekbrief() + [("", "")] + SPIEKBRIEF
 
 
-def _naar_vraag(naam, alleen_echt=False):
-    """Een methode met een vraag als eerste argument: naar Meten in het echt of naar Maten (die zijn statisch).
-    alleen_echt: Maten heeft de methode niet (een omzetting gaat langs het eigen invoer-object)."""
+def _naar_vraag(naam):
+    """Een methode met een vraag als eerste argument: naar Meten in het echt of naar Maten (die zijn statisch). Heeft Maten ze
+    niet (een omzetting gaat langs het eigen invoer-object), dan altijd naar Meten in het echt."""
     def methode(self, v, *args):
-        if self.is_echt(v) or alleen_echt:
+        if self.is_echt(v) or not hasattr(E.Maten, naam):
             return getattr(ECHT, naam)(v, *args)
         return getattr(E.Maten, naam)(v, *args)
     methode.__name__ = naam
     return methode
 
 
-for _naam in ("nakijken", "lees_vraag", "diagnose", "diagnose_rijen", "uitleg", "kop_op_spiekbrief", "klad_voor"):
-    setattr(MatenMetEcht, _naam, _naar_vraag(_naam))
-for _naam in ("tip", "tips", "oplossing_of_niets", "klad_klaar"):
-    setattr(MatenMetEcht, _naam, _naar_vraag(_naam, alleen_echt=True))
+# elke methode van een Onderwerp die een vraag krijgt, uit de klasse zelf gelezen: een lijst met de hand vergat er (1.37.1)
+MET_VRAAG = [naam for naam, f in vars(Onderwerp).items() if inspect.isfunction(f) and [*inspect.signature(f).parameters][1:2] == ["v"]]
+for _naam in MET_VRAAG:
+    if _naam not in vars(MatenMetEcht):
+        setattr(MatenMetEcht, _naam, _naar_vraag(_naam))
