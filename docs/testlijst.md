@@ -3,13 +3,15 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.23.1.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.23.2.
 
 ## 0y. Nieuw in 1.23.0 (± 15 minuten, met het kind)
 - [ ] **Taal › Begrijpend lezen › Zelf schrijven:** kies een opdracht en schrijf een paar zinnen. Sluit het venster met het kruisje, start opnieuw:
   staat alles er nog?
 - [ ] Lever in met `F2`. Open **Ouder/leraar › Teksten**, lees de tekst en schrijf er iets bij met `G`. Ziet het kind het, en kwamen de 50 punten?
 - [ ] **Ouder/leraar › Teksten › kind › Zelf schrijven** (1.23.1): zet het uit. Is het weg bij het kind, en komt het terug als je het aanzet?
+- [ ] **Winkel** (1.23.2): laat het kind winkelen tot de tijd op is. Is 5 minuten goed, en is het sluiten niet vervelend? De tijd staat bij Kinderen ›
+  Dagdoel en winkel.
 - [ ] Plak een lange tekst op het blad (rechtermuisknop, of Ctrl+Shift+V).
 
 ## 0x. Nieuw in 1.22.0 (± 5 minuten, op de computer met de echte gegevens)

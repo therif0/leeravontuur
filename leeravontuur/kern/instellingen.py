@@ -5,6 +5,8 @@ from dataclasses import dataclass, field, fields
 
 from .leerjaren import LEERJAREN
 from .paden import data_map
+from .winkeltijd import KEUZES as WINKELTIJDEN
+from .winkeltijd import STANDAARD as WINKELTIJD
 
 THEMAS = {
     "standaard": "standaard",
@@ -89,6 +91,7 @@ class Instellingen:
     winkel: str = ""
     winkel_na_doel: bool = False  # 1.4.0–1.18.0; sinds 1.19.0 alleen nog gelezen om `winkel` in te vullen (regel 4)
 
+    winkeltijd: int = WINKELTIJD   # minuten per dag in de winkel en de kast samen (0 = geen grens; kern/winkeltijd.py)
     # onderwerpen (menu-ids) die ouder/leraar uitzette: ze staan niet in het menu en niet in Leerstof (nu enkel Zelf schrijven)
     verborgen: list = field(default_factory=list)
 
@@ -120,6 +123,8 @@ class Instellingen:
             self.winkel_straf = std.winkel_straf
         if self.winkel not in WINKEL:
             self.winkel = WINKEL_NA_DOEL if self.winkel_na_doel is True else WINKEL_OPEN
+        if isinstance(self.winkeltijd, bool) or self.winkeltijd not in WINKELTIJDEN:
+            self.winkeltijd = std.winkeltijd
         if self.gemengd_themas is not None and not (isinstance(self.gemengd_themas, list) and
                                                      all(isinstance(t, str) for t in self.gemengd_themas)):
             self.gemengd_themas = None

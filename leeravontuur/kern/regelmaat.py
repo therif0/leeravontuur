@@ -10,7 +10,7 @@
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 
-from . import klok
+from . import klok, winkeltijd
 from .instellingen import WINKEL_DICHT, WINKEL_NA_DOEL
 
 KEUZES = (0, 10, 20, 30, 40)   # minuten per dag (0 = uit)
@@ -135,9 +135,11 @@ BLIJVEN = "Je punten blijven staan."
 
 def winkel_dicht(opslag, kind_id, inst):
     """Waarom de winkel nu dicht is: (kort voor het hoofdmenu, [regels in de winkel]), of None als ze open is. Ouder/
-    leraar kiest: altijd open, pas na het dagdoel, of dicht."""
+    leraar kiest: altijd open, pas na het dagdoel, of dicht; en hoelang per dag (winkeltijd.py)."""
     if inst.winkel == WINKEL_DICHT:
         return "nu dicht, je punten blijven staan", ["Je ouder of leraar deed de winkel dicht.", BLIJVEN]
+    if winkeltijd.is_op(opslag, kind_id, inst):
+        return "morgen weer open", winkeltijd.GESLOTEN
     if inst.winkel != WINKEL_NA_DOEL or not inst.dagdoel:
         return None
     w = week(opslag, kind_id, inst)

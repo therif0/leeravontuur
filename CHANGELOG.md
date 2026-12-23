@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.23.2 — Niet te lang in de winkel
+- **De winkel en de kast zijn samen 5 minuten per dag open** (een idee van het testkind: "dan blijf je er niet te lang op"). De titelbalk toont
+  hoeveel tijd er nog is. Is de tijd op, dan sluiten ze tot morgen en gaat het kind naar het hoofdmenu.
+- Een aankoop mag altijd af en telt niet mee in de tijd. De punten en wat je kocht, blijven staan.
+- **Ouder/leraar kiest de tijd:** 3, 5, 10 of 15 minuten, of geen grens (*Kinderen › Dagdoel en winkel*).
+
 ## 1.23.1 — Zelf schrijven aan of uit
 - **Ouder/leraar kan Zelf schrijven uitzetten**, per kind of voor alle kinderen samen (*Teksten*). Het kind ziet het dan niet meer in het menu en
   in de Leerstof. Wat het al schreef, blijft bewaard.

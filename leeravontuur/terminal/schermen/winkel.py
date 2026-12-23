@@ -5,9 +5,9 @@ import textwrap
 
 from ...kern import avatar as A
 from ...kern import winkel as W
-from ...kern import instellingen, regelmaat
+from ...kern import instellingen, regelmaat, winkeltijd
 from .. import avatar as AV
-from ..scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC
+from ..scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, TerugNaar, TijdOp
 
 HOOFD = "Leeravontuur"
 
@@ -122,14 +122,34 @@ class AvatarSchermen:
             s.pas_toe()
             app.bewaar()
 
+    # ---- de tijd in de winkel en de kast (kern/winkeltijd.py) --------------------------
+
+    def met_tijd(self, kr, scherm):
+        """De winkel of de kast, met de tijdslimiet van ouder/leraar. Is de tijd op, dan zegt het scherm dat en gaat het
+        kind naar het hoofdmenu, waar Verder wacht."""
+        if not self.app.inst.winkeltijd:
+            return scherm(kr)
+        try:
+            with self.s.met_wekker(winkeltijd.Winkeltijd(self.o, self.kind.id, self.app.inst.winkeltijd)):
+                return scherm(kr)
+        except TijdOp:
+            self.dicht(kr, "De winkel en de kast sluiten voor vandaag.", winkeltijd.GESLOTEN)
+            raise TerugNaar(0) from None
+
+    def dicht(self, kr, titel, regels):
+        self.s.menu(kr, titel, [("Terug", "")], info=regels)
+
     # ---- de winkel --------------------------------------------------------------------
 
     def winkel(self, kr=None):
         """De winkel; ook rechtstreeks vanuit het hoofdmenu (dan met kr = [Leeravontuur, Winkel])."""
         kr = kr or [HOOFD, "Mijn avatar", "Winkel"]
         if dicht := regelmaat.winkel_dicht(self.app.opslag, self.app.kind.id, self.app.inst):
-            self.s.menu(kr, "De winkel is nu dicht.", [("Terug", "")], info=dicht[1])
+            self.dicht(kr, "De winkel is nu dicht.", dicht[1])
             return
+        self.met_tijd(kr, self.toonzaal)
+
+    def toonzaal(self, kr):
         while True:
             categorieen = list(W.CATEGORIEEN.items())
             k = self.s.menu(kr, f"Wat wil je bekijken? (je hebt {self.saldo()} punten)",
@@ -230,6 +250,11 @@ class AvatarSchermen:
                     buf += chr(k)
 
     def koop(self, kr, item):
+        """Kopen, sparen of aantrekken. Een aankoop mag altijd af, en telt niet mee in de tijd."""
+        with self.s.wekker_stil():
+            self._koop(kr, item)
+
+    def _koop(self, kr, item):
         kast, bezit = W.in_kast(self.o, self.kind.id), W.gekocht(self.o, self.kind.id)
         if (item.laag, item.sleutel) in kast:
             W.draag(self.o, self.kind.id, item.laag, item.sleutel)
@@ -289,12 +314,18 @@ class AvatarSchermen:
     # ---- de kast (paskamer) -----------------------------------------------------------
 
     def kast(self):
-        s = self.s
         kr = [HOOFD, "Mijn avatar", "Kast"]
         if self.app.inst.winkel == instellingen.WINKEL_DICHT:
-            s.menu(kr, "De kast is nu dicht.", [("Terug", "")],
-                   info=["Je ouder of leraar deed de winkel en de kast dicht.", "Je avatar blijft zoals hij is."])
+            self.dicht(kr, "De kast is nu dicht.", ["Je ouder of leraar deed de winkel en de kast dicht.",
+                                                    "Je avatar blijft zoals hij is."])
             return
+        if winkeltijd.is_op(self.o, self.kind.id, self.app.inst):
+            self.dicht(kr, "De kast is nu dicht.", winkeltijd.GESLOTEN)
+            return
+        self.met_tijd(kr, self.paskamer)
+
+    def paskamer(self, kr):
+        s = self.s
         lagen = list(W.LAGEN)
         sel = 0
         knoppen = [("↑↓", "laag", None), ("←→", "wisselen", None), ("B", "bewaren", ord("b")),
@@ -336,7 +367,8 @@ class AvatarSchermen:
             elif k in (curses.KEY_RIGHT, *ENTER, ord(" ")):
                 richting = 1
             elif k in (ord("b"), ord("B")):
-                naam = s.invoer(kr + ["Bewaren"], "Hoe noem je deze combinatie?", max_lengte=16)
+                with s.wekker_stil():
+                    naam = s.invoer(kr + ["Bewaren"], "Hoe noem je deze combinatie?", max_lengte=16)
                 if naam:
                     self.o.bewaar_outfit(self.kind.id, naam, config)
             elif k in (ord("c"), ord("C")):

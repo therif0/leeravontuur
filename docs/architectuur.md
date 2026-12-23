@@ -197,6 +197,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   minuten uit `tijd_ms`, hoogstens 3 per vraag) of het weekdoel gehaald is. De regel in het puntenlogboek (`dagdoel:JJJJ-MM-DD`,
   `weekdoel:<maandag>`) is ook het bewijs dat een dag gehaald is: geen migratie, geen tweede keer punten, en een hoger doel neemt geen
   dag af. `dagdoel_sinds` = vanaf wanneer een lege dag als gemist telt. Deze punten gaan nooit in de pot van een reeks.
+- **Tijd in de winkel en de kast** (1.23.2, `kern/winkeltijd.py`): `Instellingen.winkeltijd` minuten per dag samen (0 = geen grens), bijgehouden in
+  `algemeen` (`winkeltijd:<kind>:dag`). De terminal speelt een deel met een limiet binnen `Scherm.met_wekker`: de titelbalk toont wat er nog is en
+  `toets()` geeft `TijdOp`, ook zonder toets. Wat niet telt en niet afgebroken mag worden (een aankoop, F12), staat in `Scherm.wekker_stil`.
 - **Badges** (1.6.0, `kern/badges.py`, de lijst in `inhoud/badges.json`): bijna alles wordt geteld uit wat al bewaard is; enkel afgemaakte reeksen
   en uitdagingen hebben een teller (`teller:<kind>:…` in `algemeen`). Verdiend = `badge:<kind>:<id>`. `App.nieuwe_badges` kijkt in het
   hoofdmenu en in het resultaat van een reeks. Een item bij een badge gaat gratis naar `bezit` en staat niet in `winkel.json`.
