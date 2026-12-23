@@ -203,7 +203,7 @@ class TestAapjesMetSlot(SlotBasis):
                         raise AssertionError(f"seed {seed}: {type(e).__name__}: {e}\n{scherm.tekst()}") from e
                     if not scherm.toetsen:
                         break
-                    scherm.h, scherm.w = 24, 80
+                    scherm.h, scherm.w = 30, 120
 
 
 if __name__ == "__main__":

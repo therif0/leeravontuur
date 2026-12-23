@@ -115,8 +115,8 @@ class TestScherm(Basis):
         beeld = next(b for b in scherm.beelden if "Vraag 1 van 10" in b)
         self.assertIn("╭─┤ Vraag 1 van 10 ├", beeld)
         self.assertIn("┤ Tip ├", beeld)
-        self.assertTrue(beeld.splitlines()[1].startswith(" Reeks "))  # 24 rijen: de reeks is één regel bovenaan
-        self.assertTrue(all(len(r) <= 80 for r in beeld.splitlines()))
+        self.assertTrue(beeld.splitlines()[1].startswith("╭─┤ Reeks ├"))
+        self.assertTrue(all(len(r) <= 120 for r in beeld.splitlines()))
         self.assertTrue(self.ergens(scherm, "┤ Wat ging er mis? ├") or self.ergens(scherm, "┤ Uitleg ├")
                         or self.ergens(scherm, "┤ Goed! ├"))
         rij = app.opslag.antwoorden(app.kind.id)[0]
@@ -135,7 +135,7 @@ class TestScherm(Basis):
         """#127: met een klad-kolom staat de Leerstof onder de vraag én het klad; het klad eindigt bij de Tip."""
         o = ONDERWERPEN["wiskunde.meetkunde.formules"]
         v = o.maak("5", rng=random.Random(0), data={"soort": "rechthoek_omtrek"})
-        for h, w in ((24, 80), (40, 120)):
+        for h, w in ((30, 120), (40, 120)):
             with mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, jaar: [(o, v)]):
                 scherm, _ = self.speel([*naar(o, "Enter")], hoogte=h, breedte=w)
             rijen = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├").splitlines()
@@ -159,14 +159,25 @@ class TestScherm(Basis):
 
     def test_bladeren_in_de_leerstof(self):
         """Past de spiekbrief niet: PgDn en het wieltje bladeren."""
-        import curses
         o = ONDERWERPEN["wiskunde.cijferen.vermenigvuldigen"]
-        scherm, _ = self.speel([*naar(o, "Enter"), curses.KEY_NPAGE, ("wiel", 1)], hoogte=34, breedte=110)
+        with mock.patch.object(OS.I, "SPIEK_BLADEN", 99):   # de hele Leerstof, hoeveel pagina's het ook zijn
+            scherm, _ = self.speel([*naar(o, "Enter"), curses.KEY_NPAGE, ("wiel", 1)], hoogte=34, breedte=120)
         beelden = [b for b in scherm.beelden if "┤ Leerstof ├" in b]
         self.assertRegex(beelden[0], r"pagina \d van \d+")
         self.assertIn("▸ VERMENIGVULDIGEN", beelden[0])
         self.assertNotIn("▸ VERMENIGVULDIGEN", beelden[-1])
         self.assertTrue(all("[Esc] stoppen" in b for b in beelden))
+
+    def test_te_veel_paginas_dan_alleen_het_stuk_van_de_vraag(self):
+        """1.4.3: past de hele Leerstof niet in SPIEK_BLADEN pagina's, dan staat alleen het stuk van de vraag er, en dat
+        blijft zo als het kind bladert; past ze wel, dan staat ze er helemaal."""
+        o = "wiskunde.hoofdrekenen.tafels"
+        for bladen, heel in ((1, False), (99, True)):
+            with mock.patch.object(OS.I, "SPIEK_BLADEN", bladen), zonder_nieuwe_soorten():
+                scherm, _ = self.speel([*naar(o, "Enter"), *[curses.KEY_PPAGE] * 20, *[curses.KEY_NPAGE] * 20])
+            beelden = [b for b in scherm.beelden if "┤ Leerstof ├" in b]
+            self.assertTrue(any("▸ TAFELS" in b for b in beelden))
+            self.assertEqual(any("COMPENSEREN" in b for b in beelden), heel)
 
     def test_vrij_oefenen_cijferen(self):
         """Vrij oefenen heeft geen lijst met resultaten: de regel Reeks mag daar niet op vastlopen."""
@@ -177,8 +188,9 @@ class TestScherm(Basis):
     def test_spiekbrief_verliest_geen_letters(self):
         """Een lange regel in de spiekbrief wordt gebroken, nooit afgeknipt (ook met "▸ " ervoor)."""
         o = ONDERWERPEN["wiskunde.hoofdrekenen.plusmin"]
-        scherm, _ = self.speel([*naar(o, "Enter"), *[curses.KEY_PPAGE] * 5, *[curses.KEY_NPAGE] * 9],
-                               hoogte=40, breedte=120)
+        with mock.patch.object(OS.I, "SPIEK_BLADEN", 99):
+            scherm, _ = self.speel([*naar(o, "Enter"), *[curses.KEY_PPAGE] * 5, *[curses.KEY_NPAGE] * 9],
+                                   hoogte=40, breedte=120)
         rijen = [r.split("│")[1] for beeld in scherm.beelden if "┤ Leerstof ├" in beeld
                  for r in beeld.splitlines() if "│" in r and "┤ Leerstof" not in r]
         brief = " ".join(w for r in rijen for w in r.split())
@@ -273,8 +285,8 @@ class TestGewoneVraag(Basis):
         self.assertIn("┤ Tip ├", beeld)
         self.assertIn("F1 = tip 1 van", beeld)  # vóór F1 alleen welke tip er komt
         self.assertIn("┤ F3 rustig ├", beeld)
-        self.assertTrue(beeld.splitlines()[1].startswith(" Reeks "))
-        self.assertTrue(all(len(r) <= 80 for r in beeld.splitlines()))
+        self.assertTrue(beeld.splitlines()[1].startswith("╭─┤ Reeks ├"))
+        self.assertTrue(all(len(r) <= 120 for r in beeld.splitlines()))
         self.assertTrue(self.ergens(scherm, "┤ Wat ging er mis? ├"))
         rijen = app.opslag.antwoorden(app.kind.id)
         self.assertEqual(len(rijen), 10)
@@ -380,7 +392,7 @@ class TestGewoneVraag(Basis):
         for oid in sorted(ids):
             if not any(VG.gewoon(ONDERWERPEN[oid].maak("5")) for _ in range(30)):
                 continue
-            for h, w in ((24, 80), (40, 120), (67, 240)):
+            for h, w in ((30, 120), (40, 120), (67, 240)):
                 with self.subTest(oid=oid, maat=(h, w)):
                     niet = []  # elke indeling die niet paste (een model, het klokje … te groot voor de vakken)
                     echt = Oefenaar.kies_indeling
@@ -474,8 +486,7 @@ class TestModellen(Basis):
         v = klokvraag("later")
         scherm, _ = self.speel_vast("wiskunde.eenheden.klok", [v], [])
         beeld = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├")
-        rij_12 = next(r for r in beeld.splitlines() if " 12 " in r)
-        self.assertIn("░", beeld.splitlines()[beeld.splitlines().index(rij_12)])  # compact, naast de klok
+        self.assertTrue(any(" 12 " in r and "░" in r for r in beeld.splitlines()))  # compact, naast de klok
         kv = NepKlokvenster()
         scherm, _ = self.speel_vast("wiskunde.eenheden.klok", [v], [], klokvenster=kv)
         beeld = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├")
@@ -532,17 +543,16 @@ class TestModellen(Basis):
         scherm, _ = self.speel_vast("wiskunde.eenheden.klok", [klokvraag("zetten")], [])
         beeld = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├").splitlines()
         rij_6 = next(i for i, r in enumerate(beeld) if r.strip("│ ").startswith("6"))  # de klok heel (ook de 6)
-        self.assertLess(rij_6, next(i for i, r in enumerate(beeld) if r.startswith("╰")))
+        self.assertLess(rij_6, next(i for i, r in enumerate(beeld) if i > 4 and r.startswith("╰")))
 
-    def test_een_breed_model_het_maatje_wijkt_en_het_klad_onder_de_vraag(self):
+    def test_een_breed_model_naast_het_klad(self):
         v = eerste("wiskunde.procenten.van", lambda v: v.model is not None and len(v.tekst) < 25)
         scherm, _ = self.speel_vast("wiskunde.procenten.van", [v], [])
         beeld = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├").splitlines()
-        self.assertTrue(all(len(r) <= 80 for r in beeld))
-        klad = next(i for i, r in enumerate(beeld) if "┤ Klad ├" in r)
-        vraag_onder = next(i for i, r in enumerate(beeld) if "┤ F3 rustig ├" in r)
-        self.assertGreater(klad, vraag_onder)  # het klad staat onder de vraag
-        self.assertIn("┤ Tip ├", beeld[klad])  # met Tip ernaast
+        self.assertTrue(all(len(r) <= 120 for r in beeld))
+        rij = next(r for r in beeld if "┤ Klad ├" in r)
+        self.assertIn("┤ Vraag 1 van 1 ├", rij)
+        self.assertTrue(any("┤ Maatje ├" in r for r in beeld))
 
 
 class TestEenheden(Basis):
@@ -571,7 +581,7 @@ class TestEenheden(Basis):
                 self.assertTrue(uit)
                 zoals_vroeger(self, f"TestEenheden.test_in_vakken_en_bewaard_zoals_op_het_gewone_scherm:{menu}", uit)
 
-    def test_de_tabel_past_op_80x24(self):
+    def test_de_tabel_past_op_het_minimum(self):
         """Elke tabel (ook die van oppervlakte met de kopregel ha a ca) en de hele uitleg na een fout: binnen 80×24,
         niets afgekapt (…); een smalle tabel laat het maatje staan."""
         for menu in ("lengte", "massa", "inhoud", "oppervlakte", "volume"):
@@ -579,7 +589,7 @@ class TestEenheden(Basis):
                 scherm, _ = self.speel_maat(f"wiskunde.meten.{menu}", "h", ["2", ",", curses.KEY_DOWN, "7", "7", OK])
                 beeld = next(b for b in reversed(scherm.beelden) if "Het juiste antwoord is" in b)
                 rijen = beeld.splitlines()
-                self.assertTrue(all(len(r) <= 80 for r in rijen))
+                self.assertTrue(all(len(r) <= 120 for r in rijen))
                 self.assertIn("De komma springt van", beeld)
                 self.assertFalse(any(r.strip("│ ") == "…" for r in rijen))
                 if menu in ("lengte", "inhoud"):
@@ -669,12 +679,12 @@ class TestVraagstuk(Basis):
         v = vraagstukken("5")[0]
         scherm, app = self.speel_vs([v], [("klik_op", ("fase", 1)), "+", ("klik_op", ("fase", 2)), *"3x4=12", OK])
         beeld = next(b for b in reversed(scherm.beelden) if "╭─┤ Stappen ├" in b)
-        self.assertIn("╭─┤ Klad ├", beeld)        # 80×24: het klad onder het verhaal
-        self.assertIn("╭─┤ Tip ├", beeld)         # met Tip ernaast
+        self.assertIn("╭─┤ Klad ├", beeld)
+        self.assertIn("╭─┤ Tip ├", beeld)
         self.assertIn("▸ 3 Reken", beeld)
         self.assertIn("✔ 2 Plan", beeld)
         self.assertIn("1 regel", beeld)           # kort wat er al is
-        self.assertIn("Plan: eerst +", beeld)     # Lees en Plan in één regel
+        self.assertIn("Plan:     eerst +", beeld)
         self.assertIn("[Tab] uit het klad", beeld)
         self.assertIn("┤ Maatje ├", beeld)
 
@@ -723,7 +733,7 @@ class TestVraagstuk(Basis):
         from leeravontuur.terminal.tekst import hint_regels
         from leeravontuur.terminal.vraagstukvakken import VRAAG_B
         breed = min(I.oefenscherm(h, w, maatje=True, klad=True, vraag_b=VRAAG_B).links.binnen.w
-                    for h, w in ((24, 80), (30, 100), (40, 120)))
+                    for h, w in ((30, 120), (40, 120)))
         for sleutel, hint in W.VRAAGSTUK_HINTS.items():
             for erbij in ("", W.VRAAGSTUK_ANDERE_STAP, W.VRAAGSTUK_NAAR_REKEN):
                 with self.subTest(sleutel=sleutel, erbij=erbij):
@@ -744,7 +754,7 @@ class TestVraagstuk(Basis):
                 fout = fout_getal(v)
                 toetsen += [R, " ", R, " ", D, R, R, " ", D, "+", ":", D, *"12+3=15", OK, F1, F1, F1, F1, D,
                             *fout, OK, TAB, *fout, OK, OK]
-            for h, w in ((24, 80), (40, 120), (67, 240)):
+            for h, w in ((30, 120), (40, 120), (67, 240)):
                 with self.subTest(jaar=jaar, maat=(h, w)):
                     self.tearDown()
                     self.setUp()
@@ -759,7 +769,7 @@ class TestVraagstuk(Basis):
                     self.assertGreater(len(beelden), 10 * len(vragen) // 2)
                     for b in beelden:
                         rijen = b.splitlines()
-                        for y in range(ind.blok.y + (3 if ind.groot else 1), ind.blok.onder):
+                        for y in range(ind.blok.y + 3, ind.blok.onder):
                             for x in kolommen:
                                 self.assertIn(rijen[y][x], rand, f"rij {y}, kolom {x}:\n{b}")
                         self.assertIn("?", b)
@@ -822,7 +832,7 @@ class TestSpeurneusSchatten(Basis):
             with self.subTest(oid=oid), mock.patch.object(reeks.Hulp, "ALLES", reeks.Hulp.EXAMEN):
                 scherm, app, _ = self.speel_vast(oid, "5", toetsen)
                 beeld = next(b for b in scherm.beelden if "Je antwoord is bewaard." in b)
-                beeld = "\n".join(beeld.splitlines()[2:])  # de kop (de reeks) hoort niet bij het vraagstuk
+                beeld = "\n".join(beeld.splitlines()[4:])  # de kop (de reeks) hoort niet bij het vraagstuk
                 for tekst in ("✔", "✘", "Wat ging er mis?", "[F1]", "┤ Leerstof ├"):
                     self.assertNotIn(tekst, beeld)
                 self.assertIn("•", beeld)
@@ -836,7 +846,7 @@ class TestSpeurneusSchatten(Basis):
                     ("wiskunde.vraagstukken.schatten", [F1, "b", OK], ("3", "4", "5", "6", "m1"))]
         for oid, per_vraag, jaren in gevallen:
             for jaar in jaren:
-                for h, w in ((24, 80), (40, 120), (67, 240)):
+                for h, w in ((30, 120), (40, 120), (67, 240)):
                     with self.subTest(oid=oid, jaar=jaar, maat=(h, w)):
                         self.tearDown()
                         self.setUp()
@@ -848,7 +858,7 @@ class TestSpeurneusSchatten(Basis):
                         self.assertGreater(len(beelden), 24)
                         for b in beelden:
                             rijen = b.splitlines()
-                            for y in range(ind.blok.y + (3 if ind.groot else 1), ind.blok.onder):
+                            for y in range(ind.blok.y + 3, ind.blok.onder):
                                 for x in kolommen:
                                     self.assertIn(rijen[y][x], rand, f"rij {y}, kolom {x}:\n{b}")
                             self.assertIn("?", b)

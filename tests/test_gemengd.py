@@ -77,7 +77,7 @@ class TestDeReeks(Basis):
         self.assertTrue(self.ergens(scherm, "Leeravontuur › Herhalen › Gemengd oefenen"))
         for b in scherm.beelden:
             for regel in b.splitlines():
-                self.assertLessEqual(len(regel), 80)
+                self.assertLessEqual(len(regel), 120)
 
     def speel_vast(self, o, keuze, toetsen):
         plan = self.vast_plan(o, keuze)
@@ -122,7 +122,7 @@ class TestDeReeks(Basis):
         self.assertTrue(self.ergens(scherm, "Kies minstens één thema."))
 
 
-    def test_lange_lijst_scrolt_op_80x24(self):
+    def test_lange_lijst_scrolt_op_het_minimum(self):
         """PDCA 5: met drie vakken is de lijst langer dan 80×24; de laatste thema's (Frans) moeten te zien en te
         kiezen zijn, en de lijst mag niet over de voetregel schrijven."""
         items = G.themas()[0]
@@ -132,7 +132,7 @@ class TestDeReeks(Basis):
         scherm, _ = self.speel([*NAAR_GEMENGD, "k", " ", ESC, ESC, ESC, ESC], opslag=o)
         lijsten = [b for b in scherm.beelden if "Welke thema's oefen je door elkaar?" in b]
         eerste, onderaan = lijsten[0].split("\n"), next(b for b in lijsten if laatste in b).split("\n")
-        self.assertEqual(len(eerste), 24)
+        self.assertEqual(len(eerste), 30)
         self.assertNotIn(laatste, lijsten[0])     # niet alles past: het einde staat er eerst niet
         self.assertIn("▼ meer ▼", lijsten[0])
         self.assertTrue(eerste[-1].lstrip().startswith("[Spatie]"))  # de voetregel blijft heel

@@ -49,7 +49,7 @@ Eén functie in de kern verdeelt stukken over pagina's, één stuk tekent de aan
 - De tekst is op elk scherm 74 tekens breed. Het maatje staat er alleen als daar plaats voor is.
 - Staan er twee vakken met meer pagina's, dan bladeren PgUp en PgDn in de uitleg; de tekst heeft klikbare pijlen.
 
-## Open vraag (22/12)
+## De leerstof in een klein vak (22/12)
 Tijdens een oefening op 80×24 krijgt het vak Leerstof vaak maar 2 à 4 rijen. Een lang blad telt daar dan 10 tot 39 kleine pagina's, en een stuk
 past er niet altijd heel op. Op 120×40 zijn het er 1 tot 5. **Voorstel:** in een klein vak alleen het stuk dat bij de vraag hoort (1 à 3
-pagina's); het hele blad blijft op F1 na de laatste tip en in het menu Leerstof. Wacht op de ontwikkelaar.
+pagina's); het hele blad blijft op F1 na de laatste tip en in het menu Leerstof. **Akkoord, gebouwd in 1.4.3** ([venstergrootte.md](venstergrootte.md)).

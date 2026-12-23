@@ -174,10 +174,11 @@ class TestStart(Basis):
 
 
 class TestVenster(Basis):
-    """Het scherm Venster (0.44.0, werk/afgewerkt/schermgrootte.md): bij het opstarten, alleen onder 120×40."""
+    """Het scherm Venster (0.44.0, werk/afgewerkt/schermgrootte.md): bij het opstarten, alleen onder 120×40. Onder 120×30 kan je
+    niet verder (1.4.3, werk/afgewerkt/venstergrootte.md)."""
     TITEL = "Druk op een toets om te beginnen"
 
-    def speel_maat(self, toetsen, h=24, w=80, **opties):
+    def speel_maat(self, toetsen, h=30, w=120, **opties):
         return self.speel(toetsen, hoogte=h, breedte=w, schermmaat=True, **opties)
 
     def eerste(self, scherm, tekst):
@@ -186,20 +187,20 @@ class TestVenster(Basis):
     def test_onder_de_beste_maat_eerst_venster_dan_titelscherm(self):
         scherm, _ = self.speel_maat([OK])
         self.assertIn("Leeravontuur › Venster", scherm.beelden[0])
-        self.assertIn("Je venster is nu 80 × 24.  Het best is 120 × 40.", scherm.beelden[0])
+        self.assertIn("Je venster is nu 120 × 30.  Het best is 120 × 40.", scherm.beelden[0])
         self.assertIn("[Enter] toch verder", scherm.beelden[0].splitlines()[-1])
         self.assertNotIn(self.TITEL, scherm.beelden[0])
         self.assertIsNotNone(self.eerste(scherm, self.TITEL))
 
     def test_per_maat_een_vinkje_of_een_kruisje(self):
-        scherm, _ = self.speel_maat([OK], h=30, w=100)
-        b = scherm.beelden[0]
-        for regel in ("✔ 80 × 24", "✔ 100 × 30", "✘ 120 × 30", "✘ 120 × 40   Optimale grootte. Beste ervaring."):
-            self.assertIn(regel, b)
+        for h, w, tekens in ((24, 80, "✘✘"), (30, 120, "✔✘"), (40, 119, "✘✘")):
+            b = self.speel_maat([ESC], h=h, w=w)[0].beelden[0]
+            self.assertIn(f"{tekens[0]} 120 × 30   Het minimum.", b)
+            self.assertIn(f"{tekens[1]} 120 × 40   Optimale grootte. Beste ervaring.", b)
 
     def test_groter_slepen_tot_120x40_dan_zo_is_het_goed_en_enter(self):
-        scherm, _ = self.speel_maat([("grootte", 30, 100), ("grootte", 40, 120), OK])
-        self.assertTrue(any("Je venster is nu 100 × 30." in b for b in scherm.beelden))  # live
+        scherm, _ = self.speel_maat([("grootte", 32, 120), ("grootte", 40, 120), OK])
+        self.assertTrue(any("Je venster is nu 120 × 32." in b for b in scherm.beelden))  # live
         goed = self.eerste(scherm, "✔ Zo is het goed!")
         self.assertIsNotNone(goed)
         self.assertIn("[Enter] verder", scherm.beelden[goed].splitlines()[-1])
@@ -221,10 +222,26 @@ class TestVenster(Basis):
             self.assertFalse(self.ergens(scherm, "› Venster"))
             self.assertIn(self.TITEL, scherm.beelden[0])
 
-    def test_kleiner_dan_80x24_te_klein_en_terug(self):
-        scherm, _ = self.speel_maat([("grootte", 20, 70), OK, ("grootte", 24, 80), OK])
-        self.assertTrue(self.ergens(scherm, "Het venster is te klein."))
-        self.assertIsNotNone(self.eerste(scherm, self.TITEL))
+    def test_onder_het_minimum_kan_je_niet_verder_en_dan_vanzelf(self):
+        """80×24: geen knop "toch verder", Enter doet niets; op 120×30 gaat het vanzelf verder."""
+        scherm, _ = self.speel_maat([OK, OK, ("grootte", 30, 110), OK, ("grootte", 30, 120)], h=24, w=80)
+        b = scherm.beelden[0]
+        self.assertIn("Je venster is nu 80 × 24.  Het moet minstens 120 × 30 zijn.", b)
+        self.assertIn("Ctrl en -", b)
+        self.assertNotIn("[Enter]", b)
+        self.assertIn("[Esc] stoppen", b)
+        titel = self.eerste(scherm, self.TITEL)
+        self.assertGreater(titel, self.eerste(scherm, "Je venster is nu 110 × 30."))
+        self.assertEqual(titel, len(scherm.beelden) - 1)
+
+    def test_te_klein_tijdens_het_werken_en_terug(self):
+        """Het venster wordt kleiner tijdens een oefening: een duidelijke melding, en daarna staat het antwoord er nog."""
+        scherm, _ = self.speel([*naar("wiskunde.meten.lengte", "Enter"), "4", "2", ("grootte", 24, 80), OK, "7",
+                                ("grootte", 30, 120)])
+        klein = self.eerste(scherm, "Het venster is te klein.")
+        self.assertIn("Maak het minstens 120 × 30 (nu 80 × 24).", scherm.beelden[klein])
+        self.assertIn("Alles is bewaard.", scherm.beelden[klein])
+        self.assertRegex(scherm.beelden[klein + 1], r"= +42 ")   # de 7 in het te kleine venster telt niet
 
     def test_alleen_bij_het_opstarten(self):
         """Stoppen → het titelscherm: daar komt het scherm Venster niet meer."""
@@ -234,21 +251,21 @@ class TestVenster(Basis):
         titel = self.eerste(scherm, self.TITEL)
         self.assertFalse(any("› Venster" in b for b in scherm.beelden[titel:]))
 
-    def test_past_in_80x24_en_ascii(self):
-        scherm, _ = self.speel_maat([OK], voorrang={"ascii": True})
+    def test_past_in_een_klein_venster_en_ascii(self):
+        scherm, _ = self.speel_maat([ESC], h=24, w=80, voorrang={"ascii": True})
         b = scherm.beelden[0]
         self.assertTrue(all(ord(c) < 128 for c in b), b)
-        self.assertIn("80 x 24", b)
+        self.assertIn("120 x 30", b)
         from leeravontuur.kern import schermmaat
-        for w, h in ((80, 24), (100, 30), (119, 39), (120, 39), (120, 40)):
-            for tekst, _ in schermmaat.regels(w, h):
+        for w, h in ((80, 24), (119, 39), (120, 30), (120, 39), (120, 40)):
+            for tekst, _ in schermmaat.regels(w, h) + schermmaat.te_klein(w, h):
                 self.assertLessEqual(len(tekst) + 4, 80, tekst)
 
     def test_willekeurige_toetsen_nooit_een_crash(self):
         import random
         rnd = random.Random(7)
         keuze = [OK, ESC, "a", " ", 9, curses.KEY_DOWN, curses.KEY_UP, ("grootte", 20, 70), ("grootte", 24, 80),
-                 ("grootte", 30, 100), ("grootte", 40, 120), ("klik", 5, 5), ("wiel", 1)]
+                 ("grootte", 30, 120), ("grootte", 40, 120), ("klik", 5, 5), ("wiel", 1)]
         for _ in range(20):
             self.speel_maat([rnd.choice(keuze) for _ in range(40)])  # ToetsenOp of SystemExit: netjes
 
@@ -300,12 +317,12 @@ class TestReeks(Basis):
         o = self.opslag(("Test", "5"))
         scherm, app = self.speel([*naar(snel, toets="Enter", niveau=None), OK,
                                   ESC, ESC, ESC, ESC, ESC, ESC], opslag=o)
-        self.assertTrue(self.ergens(scherm, "┤ Moeilijk ├"))  # het niveau in de rand van Vraag
+        self.assertTrue(self.ergens(scherm, "┤ Moeilijk (6de leerjaar) ├"))  # het niveau in de rand van Vraag
         self.assertTrue(self.ergens(scherm, "pas vanaf het 6de leerjaar"))
         scherm, app = self.speel([*naar(snel, toets="Enter", niveau=None), "1", OK,
                                   ESC, ESC, ESC, ESC, ESC, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Dit oefen je pas vanaf het 6de leerjaar. Kies Moeilijk."))
-        self.assertTrue(self.ergens(scherm, "┤ Moeilijk ├"))
+        self.assertTrue(self.ergens(scherm, "┤ Moeilijk (6de leerjaar) ├"))
 
     def test_esc_bij_maten_vraagt_eerst(self):
         """#33: ook bij Maten (vrij en de tabel-oefening)."""
@@ -353,7 +370,7 @@ class TestMuis(Basis):
     def test_voetbalk_van_mijn_avatar(self):
         scherm, _ = self.speel([OK, OK, hm("Mijn avatar")])
         y, x = plek(scherm, "[L] schermkleuren  ")
-        self.assertEqual(y, 23)  # in de voetregel
+        self.assertEqual(y, 29)  # in de voetregel
         scherm, _ = self.speel([OK, OK, hm("Mijn avatar"), ("klik", y, x + 1), ESC, ESC])
         self.assertTrue(self.ergens(scherm, "Welke kleuren wil je op het scherm?"))
 
@@ -427,9 +444,9 @@ class TestMuis(Basis):
         menu = next(b for b in scherm.beelden if "Wat wil je doen?" in b).split("\n")
         for kop, rij in (("OEFENEN", 5), ("VAKKEN", 10), ("JIJ", 16)):
             self.assertEqual(menu[rij][:40].strip(), kop)  # (rechts staan de avatar en de punten)
-        self.assertEqual(len(menu), 24)
+        self.assertEqual(len(menu), 30)
         self.assertTrue(menu[20].strip().startswith("0. Stoppen"))
-        self.assertTrue(menu[21].strip().startswith("F12 (of Fn + F12) = zeg het ons, overal"))
+        self.assertTrue(menu[27].strip().startswith("F12 (of Fn + F12) = zeg het ons, overal"))
         groot, _ = self.speel([OK, OK], hoogte=40, breedte=120)   # veel plaats: om de andere rij
         rijen = next(b for b in groot.beelden if "Wat wil je doen?" in b).split("\n")
         nrs = [i for i, r in enumerate(rijen) if any(f" {n}. " in r[:14] for n in range(10))]
@@ -506,7 +523,7 @@ class TestVraagstuk(Basis):
         Vraag; ook op 80×24 en ook in stap 1 (na een fout antwoord zonder klad)."""
         fout = self.v.model.stappen[0].uitkomst
         toetsen = [*self.start(), "a", *self.antwoord(fout), OK, ESC, ESC, ESC, ESC, ESC]
-        for h, w in ((24, 80), (30, 100), (40, 120)):
+        for h, w in ((30, 120), (40, 120)):
             scherm, _ = self.speel(toetsen, hoogte=h, breedte=w)
             beeld = next(b for b in scherm.beelden if "! Dat is" in b).split("\n")
             kop = next(i for i, r in enumerate(beeld) if "┤ Klad ├" in r)
@@ -671,8 +688,8 @@ class TestKlokvenster(TestKlok):
         scherm, _ = self.speel([*self.START, *"1.00", OK, *"1.00", OK, ESC, ESC, ESC, ESC], klokvenster=kv)
         nagekeken = next(b for b in scherm.beelden if "Niet juist" in b)
         beeld = nagekeken.split("\n")
-        for regel in beeld[11:23]:  # onder het oefenmaatje: de feedback en de uitleg
-            self.assertLessEqual(len(regel.rstrip()), 60, regel)
+        for regel in beeld[4:29]:  # onder het oefenmaatje: de feedback en de uitleg
+            self.assertLessEqual(len(regel.rstrip()), 100, regel)
 
     def test_versleepte_plek_onthouden(self):
         o = self.opslag(("Test", "5"))
@@ -916,7 +933,7 @@ class TestWerkwijze(Basis):
                     if beeld is None:  # bv. "verplicht" klad dat dit klad niet aanvaardt: geen nakijken
                         continue
                     rijen = beeld.split("\n")
-                    self.assertEqual(len(rijen), 24)
+                    self.assertEqual(len(rijen), 30)
                     self.assertTrue(rijen[-1].startswith(" [Enter]"), rijen[-1])
                     boven = [i for i, r in enumerate(rijen) if "┌ Jouw klad" in r]
                     if not boven:
@@ -933,7 +950,7 @@ class TestWerkwijze(Basis):
         o = self.opslag(("Test", "5"))
         scherm, app = self.speel([*self.plusmin(), *"146", OK, ESC, ESC, ESC, ESC], opslag=o)
         menu = next(b for b in reversed(scherm.beelden) if "▶ Verder" in b).split("\n")
-        tot = 80 - AV.BREEDTE - 3
+        tot = 120 - AV.BREEDTE - 3
         for regel in menu[6:14]:   # de avatar begint op rij 5, onder de week (1.4.0)
             self.assertEqual(regel[tot:tot + 2].strip(), "", regel)
         self.assertTrue(any("rekenen, meten en meetkunde" in r for r in menu))
@@ -1054,10 +1071,10 @@ class TestWerkwijze(Basis):
                         toetsen = [*naar(o)] + ([] if o.klad_voor(v) == "verplicht" else [TAB])
                         scherm, _ = self.speel([*toetsen, *regels, F1, F1, F1])
                     beeld = next(b for b in reversed(scherm.beelden) if "Klad" in b).split("\n")
-                    self.assertEqual(len(beeld), 24)
+                    self.assertEqual(len(beeld), 30)
                     self.assertTrue(beeld[-1].startswith(" [Tab]"), beeld[-1])
                     tip = next(i for i, r in enumerate(beeld) if "Tip 3" in r)
-                    self.assertLess(tip, 23)
+                    self.assertLess(tip, 29)
 
 
 TAB = 9

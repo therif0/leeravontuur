@@ -108,6 +108,9 @@ class Plaatswaarde(_Getallen):
                   **relaties.DENKFOUTEN}
     vast = ("soort",)
 
+    def kop_op_spiekbrief(self, v):
+        return relaties.kop(v) or self.spiek_kop
+
     def maak_met(self, p, rng, data=None):
         soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
         if soort in LEES_SOORTEN:

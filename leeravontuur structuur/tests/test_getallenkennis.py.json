@@ -3,8 +3,8 @@
  "path": "tests/test_getallenkennis.py",
  "kind": "test",
  "layer": "tests",
- "lines": 105,
- "source_sha256": "9588aada4b0ee000cad138cf39429721d743d9396729d45355dd8a32b9e28edd",
+ "lines": 121,
+ "source_sha256": "8a18c5b8f36ebb3902fae5f9da364ab539d9ac8ae8594ab60f2198f1c9562c35",
  "purpose": "Tests Getallenkennis: its own topic in Wiskunde › Getallen with only the number relations.",
  "details": "Checks the id, that every year makes only relatie and spin questions, that Plaatswaarde is unchanged, the 5th-year question with 100 000, grading and the mistake, the own spiekbrief section with an example for every relation form, that a number like 10 000 never breaks over two lines in the Leerstof, the menu position right after Plaatswaarde and a reeks on the fake screen.",
  "module_docstring": "Getallenkennis (0.99.12, de ontwikkelaar 16/12): een eigen onderwerp in Wiskunde › Getallen, net na Plaatswaarde, met alleen de getallenrelaties (\"75 000 is … keer 25 000\", \"… minder dan 100 000\") en de spin. Plaatswaarde blijft zoals het …",
@@ -69,10 +69,18 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.kern",
+   "names": ["bladeren"],
+   "alias": null,
+   "line": 81,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/bladeren.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.terminal.tekst",
    "names": ["regels"],
    "alias": null,
-   "line": 81,
+   "line": 97,
    "resolves_to": ["leeravontuur/terminal/tekst.py"],
    "internal": true
   },
@@ -103,7 +111,7 @@
   {
    "name": "TestKern",
    "qualname": "TestKern",
-   "lines": [21, 87],
+   "lines": [21, 103],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -298,22 +306,55 @@
      "called_by": []
     },
     {
-     "name": "test_leerstof_breekt_een_getal_nooit",
-     "qualname": "TestKern.test_leerstof_breekt_een_getal_nooit",
+     "name": "test_elke_soort_vraag_heeft_haar_eigen_stuk",
+     "qualname": "TestKern.test_elke_soort_vraag_heeft_haar_eigen_stuk",
      "kind": "method",
-     "lines": [79, 87],
+     "lines": [79, 93],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
-     "docstring": "In het smalle vak Leerstof (80×24) blijft 10 000 heel: niet \"10\" op de ene regel en \"000\" op de volgende.",
-     "explanation": "10 000 stays whole when the Leerstof wraps.",
+     "docstring": "Het vak Leerstof toont het stuk dat bij de vraag hoort (1.4.3): het kopje bestaat, en het stuk is kort.",
+     "explanation": "Every kind of question opens its own short piece of the lesson text.",
      "calls": [
-      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [84]}
+      {"target": "leeravontuur/kern/bladeren.py::stuk_van", "lines": [87]}
      ],
      "unresolved_calls": [
-      {"expr": "GK.spiekbrief", "lines": [82], "candidates": [], "candidates_count": 43}
+      {"expr": "GK.spiekbrief", "lines": [82], "candidates": [], "candidates_count": 43},
+      {"expr": "onderwerp.kop_op_spiekbrief", "lines": [86], "candidates": [], "candidates_count": 27},
+      {
+       "expr": "onderwerp.maak",
+       "lines": [85],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertLess", "len", "range", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_leerstof_breekt_een_getal_nooit",
+     "qualname": "TestKern.test_leerstof_breekt_een_getal_nooit",
+     "kind": "method",
+     "lines": [95, 103],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "In het smalle vak Leerstof blijft 10 000 heel: niet \"10\" op de ene regel en \"000\" op de volgende.",
+     "explanation": "10 000 stays whole when the Leerstof wraps.",
+     "calls": [
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [100]}
+     ],
+     "unresolved_calls": [
+      {"expr": "GK.spiekbrief", "lines": [98], "candidates": [], "candidates_count": 43}
      ],
      "external_calls": [".assertFalse", "re.match", "re.search", "zip"],
      "dynamic": [],
@@ -324,7 +365,7 @@
   {
    "name": "TestMenu",
    "qualname": "TestMenu",
-   "lines": [90, 101],
+   "lines": [106, 117],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -336,7 +377,7 @@
      "name": "test_net_na_plaatswaarde",
      "qualname": "TestMenu.test_net_na_plaatswaarde",
      "kind": "method",
-     "lines": [91, 95],
+     "lines": [107, 111],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -354,7 +395,7 @@
      "name": "test_een_reeks_start",
      "qualname": "TestMenu.test_een_reeks_start",
      "kind": "method",
-     "lines": [97, 101],
+     "lines": [113, 117],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -366,7 +407,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [98],
+       "lines": [114],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",

@@ -170,7 +170,7 @@ class TestGemengdNazicht(OuderBasis):
 
     def test_het_onderwerp_valt_nooit_weg(self):
         scherm = self.gemengd(["wiskunde.hoofdrekenen.splitsen"] * 2, lambda a: [], midden=True)
-        self.assertTrue(self.ergens(scherm, "┤ 1/2 · Slim × en : (splitsen) ├"))  # naast het klad: links in de rand
+        self.assertTrue(self.ergens(scherm, "┤ Hoofdrekenen · Slim × en : (splitsen) ├"))  # ook naast het klad
 
     def test_schatkaart_het_oordeel_en_de_uitleg(self):
         with zonder_nieuwe_soorten():  # de schatkaart van vroeger (het assenstelsel komt vanaf 0.51 al in L5)
@@ -182,7 +182,7 @@ class TestGemengdNazicht(OuderBasis):
     def test_klok_de_uitleg_naast_de_klok(self):
         with zonder_nieuwe_soorten():  # de vragen van vroeger (zonder dagdeel en ankerstap van 0.50)
             scherm = self.gemengd(["wiskunde.eenheden.klok"] * 2, lambda a: ["1", OK, "1", OK])
-        self.assertTrue(self.ergens(scherm, "Zo kan het:"))
+        self.assertTrue(self.ergens(scherm, "┤ Zo kan het ├"))
         self.assertTrue(self.ergens(scherm, "Is het 's avonds? Dan"))
         self.assertFalse(self.ergens(scherm, "│  …"))
 

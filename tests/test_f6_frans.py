@@ -210,7 +210,7 @@ class TestScherm(Basis):
     def test_past_op_elke_grootte(self):
         for o in Z.ONDERWERPEN:
             k = max(o.alle(), key=lambda k: len(o.tekst(k)) + len(k.get("tekst", [])) * 40)
-            for h, b in ((24, 80), (40, 120)):
+            for h, b in ((30, 120), (40, 120)):
                 with self.subTest(o=o.id, grootte=(h, b)):
                     scherm, _ = self.speel_vast(o, lambda: o.vraag(k, random.Random(0)), [OK], hoogte=h, breedte=b)
                     for beeld in scherm.beelden:

@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "docs",
  "lines": 353,
- "source_sha256": "6c46098def4f590fe920bcd4fc1443829001d5fed463c2a8bc43b5913df52fce",
+ "source_sha256": "feca5e450f36bd246dfc106fb700deb396afc5f87f2c439bc7586a7f8686cb67",
  "purpose": "Makes the handbook screenshots: runs the real program in tmux (80×24) with a sample child and a fixed random seed, captures the screen with colours, and writes it as an SVG.",
  "details": "main() builds a sample database (maak_voorbeeld: a child, parent password 'ouder', three weeks of history with a faked stopwatch, some purchases, a saved outfit, a remark), then for each scenario of scenarios.SCENARIOS (optionally filtered by name prefix) starts a Draai (a tmux session running leeravontuur.py on a copy of the data, with LEERAVONTUUR_ZAAD set to the scenario name so questions repeat), runs the scenario and removes the session. lees_ansi parses tmux's ANSI colour output into a cell grid and naar_svg turns that into text and rectangles in an SVG (so git stays small and GitHub shows it). Needs tmux. Writes to docs/handleiding/beelden/. Not part of the program; only a documentation tool.",
  "module_docstring": "Maakt de schermafdrukken voor de handleiding (docs/handleiding/beelden/*.svg).",
@@ -124,14 +124,14 @@
    "name": "BREED",
    "line": 25,
    "value_type": "Tuple",
-   "value_preview": "(80, 24)",
+   "value_preview": "(120, 30)",
    "explanation": "Terminal width (80)."
   },
   {
    "name": "HOOG",
    "line": 25,
    "value_type": "Tuple",
-   "value_preview": "(80, 24)",
+   "value_preview": "(120, 30)",
    "explanation": "Terminal height (24)."
   },
   {
@@ -778,7 +778,8 @@
     "scenarios.SCENARIOS.items",
     "shutil.rmtree",
     "shutil.which",
-    "tempfile.mkdtemp"
+    "tempfile.mkdtemp",
+    "type"
    ],
    "dynamic": [],
    "called_by": [

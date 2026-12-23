@@ -27,7 +27,7 @@ Gouden regels:
 ## Altijd (details in `docs/architectuur.md`)
 - De kern importeert nooit curses; teksten uit de kern hebben een *rol*, geen kleur. Kleuren alleen via de rollen van
   `terminal/thema.py`; juist/fout altijd ook met een symbool (✔ ✘ !).
-- Elk klikbaar element krijgt een klikzone met dezelfde actie als de toets. Alles past in 80×24 en groeit mee tot
+- Elk klikbaar element krijgt een klikzone met dezelfde actie als de toets. Alles past in 120×30 (het minimum) en groeit mee tot
   120×40 (`terminal/indeling.py`). Nieuwe speciale tekens in `terminal/tekens.py`. Een getypt teken via
   `scherm.teken_van(k)`, nooit `chr(k)`.
 - Exact rekenen met `Decimal`/`Fraction`. Tijd via `kern/klok.py`. Opslag alleen via `kern/opslag.py`; elke oefening
@@ -57,7 +57,7 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
 - `python3 -m unittest discover -s tests` (of `python3 leeravontuur.py --test`). Draait ook in CI op Linux en Windows.
 - Schermen testen zonder terminal met `terminal/nepscherm.py` (toetsen, ("klik_op", actie), ("wiel", ±1)). Klik via
   de zone van een actie, niet via ("klik", y, x), zodat een test juist blijft als een vak verschuift.
-- Echte terminaltest: tmux 80×24, gestart met `TERM=xterm-256color` (anders leest ncurses muiscodes als Esc + tekens).
+- Echte terminaltest: tmux 120×30, gestart met `TERM=xterm-256color` (anders leest ncurses muiscodes als Esc + tekens).
   Muisklik met SGR-codes: `tmux send-keys -t <sessie> -l $'\e[<0;X;YM'` (X en Y vanaf 1), daarna altijd de
   loslaatcode `$'\e[<0;X;Ym'`, anders telt de volgende klik niet. X10-codes (`\e[M` + 3 bytes) werken niet.
 
@@ -77,7 +77,7 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
   iets dat ingaat tegen een eerdere keuze van de ontwikkelaar, of een test die niet netjes op te lossen is. Op het
   afgesproken stoppunt volgt een volledig verslag.
 - **Bewijs vóór "klaar":** de volledige suite (bij grote wijzigingen ook de lange aapjestest), schermen echt bekeken
-  in tmux 80×24, en bij een verbouwing een vergelijking met de vorige versie op een kopie van echte gegevens. Wat niet
+  in tmux 120×30, en bij een verbouwing een vergelijking met de vorige versie op een kopie van echte gegevens. Wat niet
   nagekeken is, heet niet "klaar".
 - **Geen suite voor alleen documenten** (de ontwikkelaar, 7/12): md-bestanden verplaatsen of hernoemen (en de links
   aanpassen) vraagt geen testsuite. Wel als het Python raakt: een py-bestand verplaatsen, een import of code.
@@ -98,11 +98,11 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
   `main` wordt nooit herschreven.
 - Elke fase of verbetering op een eigen branch vanaf `main` (bv. `fase-13-werkwoorden`), met een pull request.
 - Claude doet het releasebeheer: samenvoegen in `main` zodra de CI groen is en de ontwikkelaar akkoord geeft (merge-commit,
-  geen squash), daarna de samengevoegde branch verwijderen.
+  geen squash).
 - Elke versie: `VERSIE` in `leeravontuur/__init__.py`, een stukje in `CHANGELOG.md` in gewone taal, README bijwerken.
-- Een release alleen bij een hoofd- of tussenversie (`X.0.0`, `0.Y.0`), niet bij een herstelversie (`0.34.1`). Na het
-  samenvoegen maakt Claude de tag `vX.Y.Z` op `main` en de GitHub-release met de tekst uit de changelog, inclusief de
-  herstelversies sinds de vorige release.
+- Een release alleen bij een hoofd- of tussenversie (`X.0.0`, `X.Y.0`), niet bij een herstelversie (`1.3.1`). De ontwikkelaar start daarvoor
+  `tools/uitgave.sh` (Linux) of `tools/uitgave.ps1` (Windows): dat zet de ontbrekende tags op `main` en ruimt met `--takken` de samengevoegde
+  branches op. GitHub bouwt dan zelf de zip en de release, met de herstelversies sinds de vorige tussenversie erbij.
 - De handleiding (`docs/handleiding/`) wordt niet per versie herschreven, maar in één handleidingproject (een
   volledige test van alle functies + de handleiding voor kind, ouder en coach), als de ontwikkelaar dat vraagt. Tot dan:
   - een nieuw onderwerp komt in `NOG_TE_BESCHRIJVEN` in `tests/test_handleiding.py`;

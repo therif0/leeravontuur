@@ -96,12 +96,12 @@ def _(d):
     d.foto("basis-niveau", "Hoe moeilijk?")
 
 
-TAFEL = r"\A(?:.*\n){3}│\s+\d+\s+[×:]\s+\d+\s+=\s"  # de vraag (4de regel) is een gewone tafel, zonder rest
+TAFEL = r"\A(?:.*\n){6}│\s+\d+\s+[×:]\s+\d+\s+=\s"  # de vraag (7de regel) is een gewone tafel, zonder rest
 
 
 def vraagregel(d):
-    """De eerste regel van het vak Vraag (de 4de regel van het scherm), zonder de randen."""
-    return scherm_tekst(d).split("\n")[3].split("│")[1]
+    """De eerste regel van het vak Vraag (de 7de regel van het scherm), zonder de randen."""
+    return scherm_tekst(d).split("\n")[6].split("│")[1]
 
 
 def tafel(d):
@@ -138,7 +138,7 @@ def _(d):
 def _(d):
     oefen(d, 2, 1)  # optellen en aftrekken: met een klad
     d.wacht("Vrij oefenen")
-    d.zoek(r"\A(?:.*\n){3}│\s+\d+ \+ \d+ \+ \d+ =\s", OPNIEUW)
+    d.zoek(r"\A(?:.*\n){6}│\s+\d+\s+\+\s+\d+\s+\+\s+\d+\s+=\s", OPNIEUW)
     d.toets("F3")
     d.foto("basis-rustig", "Rustig (F3): alleen de vraag en het klad")
 
@@ -269,7 +269,7 @@ def _(d):
 def _(d):
     oefen(d, 2, 5)
     d.wacht("Vrij oefenen")
-    vraag = r"\A(?:.*\n){3}│\s+(\d+)\s+:\s+(\d+)\s+="  # de vraagregel, niet het voorbeeld in de leerstof
+    vraag = r"\A(?:.*\n){6}│\s+(\d+)\s+:\s+(\d+)\s+="  # de vraagregel, niet het voorbeeld in de leerstof
     for _ in range(40):
         d.zoek(vraag, OPNIEUW)
         m = re.search(vraag, scherm_tekst(d))
@@ -290,7 +290,7 @@ def _(d):
     from itertools import permutations
     oefen(d, 2, 1)  # optellen en aftrekken
     d.wacht("Vrij oefenen")
-    vraag = r"\A(?:.*\n){3}│\s+(\d+) \+ (\d+) \+ (\d+) =\s"
+    vraag = r"\A(?:.*\n){6}│\s+(\d+)\s+\+\s+(\d+)\s+\+\s+(\d+)\s+=\s"
     d.zoek(vraag, OPNIEUW)
     getallen = [int(x) for x in re.search(vraag, scherm_tekst(d)).groups()]
     x, y, z = next((p for p in permutations(getallen) if (p[0] + p[1]) % 10 == 0), getallen)
@@ -427,7 +427,7 @@ def _(d):
     d.foto("cijferen-staart", "De staartdeling: stap 1")
     from decimal import Decimal
     from leeravontuur.kern.wiskunde.cijferen import staart_stappen
-    m = re.search(r"\A(?:.*\n){3}│\s+([\d,]+)\s+:\s+(\d+)\s+=", scherm_tekst(d))
+    m = re.search(r"\A(?:.*\n){6}│\s+([\d,]+)\s+:\s+(\d+)\s+=", scherm_tekst(d))
     _, stappen, _, _ = staart_stappen(Decimal(m.group(1).replace(",", ".")), int(m.group(2)), 0)
     for stap in stappen[:3]:  # deel, maal, min: op de plaats van de cursor, telkens met Enter
         d.toets(("tekst", str(stap.antwoord)), "Enter")
@@ -454,7 +454,7 @@ def _(d):
 def breuken_vraag(d):
     """De gestapelde breuken van de vraag (teller boven, noemer onder de breukstreep) en het teken ertussen."""
     regels = scherm_tekst(d).split("\n")
-    boven, streep, onder = (r.split("│")[1] if r.count("│") >= 2 else "" for r in regels[3:6])
+    boven, streep, onder = (r.split("│")[1] if r.count("│") >= 2 else "" for r in regels[6:9])
     breuken = list(zip(map(int, re.findall(r"\d+", boven)), map(int, re.findall(r"\d+", onder))))
     tekens = re.findall(r"[+−×:]", streep)
     return breuken, tekens
@@ -565,9 +565,9 @@ def _(d):
 def _(d):
     oefen(d, 7, 2)
     d.wacht("Vrij oefenen")
-    d.zoek(r"\b1[0-5]\d min = \? u \? min", OPNIEUW, keer=250)  # 100 … 159 min: met 100 rekenen geeft een denkfout
+    d.zoek(r"\b[12][0-5]\d min\s+=\s+\? u \? min", OPNIEUW, keer=250)  # 105 … 255: met 100 rekenen geeft een denkfout
     d.foto("tijd-gemengd", "Minuten omzetten in uren en minuten")
-    minuten = int(re.search(r"(\d+) min = \? u", scherm_tekst(d)).group(1))
+    minuten = int(re.search(r"(\d+) min\s+=\s+\? u", scherm_tekst(d)).group(1))
     u, m = divmod(minuten, 100)  # de klassieke fout: rekenen met 100
     antwoord(d, f"{u} u {m} min" if m < 60 else "1 u")
     d.foto("tijd-gemengd-fout", "Gerekend met 100 in plaats van 60")
@@ -756,7 +756,7 @@ def _(d):
 
 def verhaal(d):
     """De tekst in het kader 'Het verhaal' als één regel."""
-    regels = scherm_tekst(d).split("\n")
+    regels = scherm_tekst(d).split("\n")[4:]  # zonder de titel en het vak Reeks
     binnen = [r.strip()[1:].split("│")[0].strip() for r in regels if r.strip().startswith("│")]  # zonder het Maatje
     if any(r.startswith("Gegeven:") for r in binnen):  # alleen het verhaal, niet de stappen eronder
         binnen = binnen[:next(i for i, r in enumerate(binnen) if r.startswith("Gegeven:"))]
@@ -1428,7 +1428,7 @@ def _(d):
 def _(d):
     frans(d, 1, 9)
     d.wacht("Vrij oefenen")
-    d.zoek(r"Welk getal is ‘(septante|nonante)", OPNIEUW)
+    d.zoek(r"‘(septante|nonante)[^’]*’", OPNIEUW)
     d.foto("frans-getallen", "De getallen: septante en nonante, zoals in België")
 
 
@@ -1442,7 +1442,7 @@ def _(d):
 @scenario("frans-werkwoorden")
 def _(d):
     frans(d, 3, 2)
-    d.wacht("Wie doet het")
+    d.wacht("Qui fait|Wie doet het")   # de opdracht staat in het Frans
     d.foto("frans-werkwoorden", "Werkwoorden op -er: stap voor stap, eerst wie doet het?")
     terug_naar_hoofdmenu(d)
     frans(d, 3, 5)
@@ -1483,5 +1483,5 @@ def _(d):
 @scenario("frans-van-buiten")
 def _(d):
     frans(d, 8, 1, vorm="Enter")  # Van buiten leren heeft alleen een reeks
-    d.wacht("Typ het woord")
+    d.wacht("Écris le mot|Typ het woord")
     d.foto("frans-van-buiten", "Je me présente: de tekst met gaten, één gat is aan de beurt")

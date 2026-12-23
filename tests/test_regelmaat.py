@@ -167,7 +167,7 @@ class TestKern(Dagen):
 class TestSchermen(Dagen):
     def test_de_week_staat_onder_hallo(self):
         self.oefen(12)
-        for h, b in ((24, 80), (30, 100), (40, 120)):
+        for h, b in ((30, 120), (40, 120)):
             scherm, _ = self.speel([OK, OK, ESC], opslag=self.o, hoogte=h, breedte=b)
             beeld = next(x for x in scherm.beelden if "Wat wil je doen?" in x).splitlines()
             i = next(i for i, r in enumerate(beeld) if "Wat wil je doen?" in r)

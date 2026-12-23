@@ -22,7 +22,7 @@ from pathlib import Path
 WORTEL = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(WORTEL))
 BEELDEN = WORTEL / "docs" / "handleiding" / "beelden"
-BREED, HOOG = 80, 24
+BREED, HOOG = 120, 30
 SESSIE = "handleiding"
 
 # ---- ANSI → SVG ------------------------------------------------------------------------------------------
@@ -340,9 +340,9 @@ def main(filters):
                   opties.get("leeg", False))
         try:
             f(d)
-        except RuntimeError as e:
+        except Exception as e:  # één beeld dat niet lukt, houdt de andere niet tegen
             fouten += 1
-            print(f"!! {naam}: {e}")
+            print(f"!! {naam}: {type(e).__name__}: {e}")
         finally:
             d.stop()
     shutil.rmtree(voorbeeld, ignore_errors=True)

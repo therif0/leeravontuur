@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.4.3 — Een groter venster
+- **Het venster is voortaan minstens 120×30 tekens** (vroeger 80×24). Het best blijft 120×40.
+- **Het programma vraagt zelf een groter venster** als het te klein is. Lukt dat niet, dan zegt het scherm *Venster* wat je kan doen, bv. de letters
+  kleiner maken met `Ctrl` en `-`. Zodra het past, gaat het vanzelf verder. Wie het venster kleiner maakt tijdens een oefening, verliest niets.
+- **De leerstof naast een vraag is korter:** een lang blad toont enkel het stuk dat bij de vraag hoort. De hele leerstof staat nog altijd op `F1`.
+- **Getallenkennis:** elke soort vraag (meer en minder, hoeveel verschil, keer en deel, de spin) heeft haar eigen stuk in de leerstof.
+- De handleiding toont de schermen op de nieuwe grootte.
+- **Voor de ontwikkelaar:** `tools/uitgave.sh` en `tools/uitgave.ps1` zetten de ontbrekende tags; GitHub maakt daarna zelf de release.
+
 ## 1.4.2 — Bladeren in plaats van scrollen
 - **Wat het kind leest, staat overal op pagina's**, zoals in een boek: leesteksten (Nederlands en Frans), de leerstof, *Wat ging er mis?*,
   het resultaat van een reeks en de uitlegschermen.

@@ -1,9 +1,9 @@
 """De indeling van de schermen met vakken (werk/afgewerkt/schermen.md): welk vak waar staat, volgens de grootte van het scherm.
 
 Eén plaats voor alle maten, zodat geen enkel scherm zelf kolommen telt:
-- van 80×24 (de ondergrens) groeien de vakken mee tot GRENS_B × GRENS_H; op een groter scherm (bv. de tty, 240×67)
+- van 120×30 (de ondergrens) groeien de vakken mee tot GRENS_B × GRENS_H; op een groter scherm (bv. de tty, 240×67)
   blijft het blok zo groot en staat het in het midden (de ontwikkelaar 22/11);
-- bovenaan de reeks (een vak vanaf GROOT_H rijen, anders één regel), links Vraag, Tip en Spiekbrief, ernaast het klad
+- bovenaan de reeks, links Vraag, Tip en Spiekbrief, ernaast het klad
   (alleen waar er een klad is), rechts het maatje;
 - met het klokvenster open blijft de kolom van het maatje leeg: daar staat het venster (vraag 21).
 De rijen 0 (de broodkruimel) en h - 1 (de toetsen) horen bij het hele scherm.
@@ -15,15 +15,14 @@ from ..kern.schermmaat import BESTE, MINIMUM
 
 MIN_B, MIN_H = MINIMUM      # de kleinste maat (kern/schermmaat.py: één plaats)
 GRENS_B, GRENS_H = BESTE    # de beste maat: tot hier groeien de vakken mee
-GROOT_H = 30                 # vanaf zoveel rijen: de reeks in een vak en een band van 3 rijen rond de vraag
+REEKS_H = 3                  # het vak Reeks
 MAATJE_B, MAATJE_H = 20, 11  # de kolom van het maatje; zijn vak: 8 rijen pixels, het tekstje en de rand
 KLAD_MIN, KLAD_MAX = 24, 34  # de kolom van het klad: zoveel kolommen moeten over zijn, en hoogstens zo breed
 TIP_H, UITLEG_H = 6, 14      # het vak Tip (tijdens de vraag) en de uitleg (na het nakijken): hoogstens zo hoog
-SPIEK_MIN = 4                # de spiekbrief komt onderaan als er zoveel rijen over zijn
+SPIEK_MIN = 6                # de spiekbrief komt onderaan als er zoveel rijen over zijn (met de rand: 4 regels tekst)
+SPIEK_BLADEN = 3             # past de hele Leerstof niet in zoveel pagina's: alleen het stuk van de vraag
 BINNEN_X = 3                 # tekst in een vak: de rand, dan twee spaties
 HOOG = 7                     # een model met meer rijen is hoog: het antwoord en de melding komen ernaast
-KLAD_ONDER = 5               # het klad onder de vraag (geen plaats voor een klad-kolom): minstens zoveel rijen
-KLAD_ONDER_B = 34            # het klad onder het verhaal van een vraagstuk (80×24); Tip krijgt de rest
 UITLEG_MIN = 5               # na het nakijken: zoveel rijen blijven minstens over voor de uitleg
 # Hoeveel regels een tekst in een vak hoogstens krijgt (de rest valt weg):
 KOP_MAX = 3                  # de kop boven de vraag
@@ -60,8 +59,7 @@ class Rechthoek:
 @dataclass(frozen=True)
 class Oefenscherm:
     blok: Rechthoek             # alles tussen de broodkruimel en de toetsen (in het midden op een groot scherm)
-    groot: bool                 # genoeg rijen voor een vak Reeks en een band van 3 rijen
-    reeks: Rechthoek            # het vak (of de ene regel) Reeks
+    reeks: Rechthoek            # het vak Reeks
     links: Rechthoek            # de kolom voor Vraag, Tip en Spiekbrief
     klad: Rechthoek | None      # de kolom van het klad (None: geen klad)
     maatje: Rechthoek | None    # de kolom van het maatje (None: geen maatje, of het klokvenster staat daar)
@@ -78,9 +76,8 @@ def oefenscherm(h, w, maatje=True, klokvenster=False, klad=False, vraag_b=36):
     (dan blijft de kolom van het maatje leeg); klad = deze vraag heeft een klad; vraag_b = zo breed moet het vak Vraag
     minstens zijn (het klad krijgt wat overblijft, KLAD_MIN tot KLAD_MAX)."""
     b = blok(h, w)
-    groot = h >= GROOT_H
     rechts = MAATJE_B if maatje or klokvenster else 0
-    reeks = Rechthoek(b.y, b.x, 3 if groot else 1, b.w - rechts)
+    reeks = Rechthoek(b.y, b.x, REEKS_H, b.w - rechts)
     onder = reeks.onder
     hoog = b.onder - onder
     links_b = b.w - rechts
@@ -90,7 +87,7 @@ def oefenscherm(h, w, maatje=True, klokvenster=False, klad=False, vraag_b=36):
         klad_r = Rechthoek(onder, b.x + links_b - kb, hoog, kb)
         links_b -= kb
     m = Rechthoek(b.y, b.x + b.w - MAATJE_B, b.h, MAATJE_B) if maatje and not klokvenster else None
-    return Oefenscherm(b, groot, reeks, Rechthoek(onder, b.x, hoog, links_b), klad_r, m)
+    return Oefenscherm(b, reeks, Rechthoek(onder, b.x, hoog, links_b), klad_r, m)
 
 
 def verdeel(links, vraag_h, bezig=True, spiek=True):

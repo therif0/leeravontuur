@@ -235,7 +235,7 @@ class TestScherm(Basis):
         self.assertTrue(a[0]["juist"])
         for b in scherm.beelden:
             for regel in b.splitlines():
-                self.assertLessEqual(len(regel), 80, regel)
+                self.assertLessEqual(len(regel), 120, regel)
 
     def test_fout_dan_tweede_kans(self):
         # zn: eerst Morgen erbij (fout), dan Morgen weg en de drie zn

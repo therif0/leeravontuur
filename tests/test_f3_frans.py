@@ -259,7 +259,7 @@ class TestScherm(Basis):
                      ["2"], "6"),
                     (F.TABEL, lambda: tabel, [], "6")]
         for o, maak, toetsen, _ in gevallen:
-            for h, b in ((24, 80), (40, 120)):
+            for h, b in ((30, 120), (40, 120)):
                 with self.subTest(o=o.id, grootte=(h, b)):
                     scherm, _ = self.speel_vast(o, maak, toetsen, hoogte=h, breedte=b)
                     for beeld in scherm.beelden:

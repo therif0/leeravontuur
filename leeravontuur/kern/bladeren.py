@@ -85,6 +85,14 @@ def paginas(leeg, plaats, knip=None):
     return uit
 
 
+def stuk_van(regels, begin):
+    """Het stuk dat met dit kopje begint: (van, tot), tot de volgende lege regel."""
+    tot = begin + 1
+    while tot < len(regels) and not is_leeg(regels[tot]):
+        tot += 1
+    return begin, tot
+
+
 def pagina_van(paginas_, regel):
     """Het nummer van de pagina waar deze regel op staat (een lege regel ertussen: de pagina erna)."""
     return next((i for i, (_, tot) in enumerate(paginas_) if regel < tot), len(paginas_) - 1)

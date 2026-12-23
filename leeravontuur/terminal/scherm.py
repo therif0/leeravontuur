@@ -8,9 +8,9 @@ import time
 from dataclasses import dataclass
 
 from ..kern import bladeren as BL
+from ..kern import schermmaat
 from ..kern.taal import spelling as SP
 from . import tekens, thema, vak
-from .indeling import MIN_B, MIN_H
 from .klikzones import Klikzones
 from .tekst import leesbaar
 from .tekst import regels as breek
@@ -444,13 +444,13 @@ class Scherm:
 
     def te_klein(self):
         h, w = self.win.getmaxyx()
-        if h >= MIN_H and w >= MIN_B:
+        if schermmaat.is_genoeg(w, h):
             return False
         self.cursor(False)
         self.win.erase()
         self.zones.wis()
-        self.put(0, 0, "Het venster is te klein.")
-        self.put(1, 0, f"Maak het minstens {MIN_B}x{MIN_H} (nu {w}x{h}).")
+        for y, (tekst, rol) in enumerate(schermmaat.te_klein(w, h)):
+            self.put(y, 0, tekst, rol)
         self.toets()
         return True
 

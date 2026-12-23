@@ -46,6 +46,7 @@ bouwen, op hun gewone plaats.
 | [wiskunde/](wiskunde/README.md) | afgewerkt (W1–W9, 0.46.0–0.54.0): de kaart van Wiskunde L3–L6; hier blijven alleen de bestanden met een open stuk (L1–L2, rekentaal, breuken leren zien) |
 | [taal/](taal/README.md) | afgewerkt (T1–T11, 0.55.0–0.65.0): de kaart van Taal; hier blijven alleen de ideeën "Niet nu" (technisch lezen, klanken en alfabet L1–L2, klankzuivere woorden, luisteren en spreken: #142, #143) |
 | [windows-scholen.md](windows-scholen.md) | in overleg (15/12): Windows voor scholen: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen; eerst de test van de ontwikkelaar |
+| [zelfstandig.md](zelfstandig.md) | in aanbouw (22/12): de volgorde van alles wat gepland en geparkeerd is, tot hoogstens 1.99; **begin hier na een pauze** |
 | [taal/leesteksten.md](taal/leesteksten.md) | in aanbouw: 20 nieuwe leesteksten per leerjaar waar je iets van leert (de eerste 10 in 1.3.1); voorstel: andere vragen bij dezelfde tekst en lange teksten |
 | [frans/aanvullen.md](frans/aanvullen.md) | in overleg (22/12): Frans naar minstens 60 verschillende vragen per onderwerp (#226) |
 | [motivatie.md](motivatie.md) | regelmaat (dagdoel en week) is gebouwd in 1.4.0; daarna, na "actie", badges met een trofeeënbalk en nieuwe spaardoelen in de winkel |
@@ -70,6 +71,7 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 | [autonoom.md](afgewerkt/autonoom.md) | 12–16/12: het zelfstandige plan (heel Taal, heel Frans, de PDCA) terwijl de ontwikkelaar weg was |
 | [verkoopklaar.md](afgewerkt/verkoopklaar.md) | 1.2.0 (1.0.1–1.0.11): de eerste start, F12, Voor jou, de instaptoets, voorstellen, opmerkingen versturen, `--demo` |
 | [bladeren.md](afgewerkt/bladeren.md) | 1.4.2: overal per pagina lezen in plaats van scrollen |
+| [venstergrootte.md](afgewerkt/venstergrootte.md) | 1.4.3: het venster minstens 120×30, de leerstof naast een vraag korter |
 | [hervatten.md](afgewerkt/hervatten.md) | 1.3.0: verder in dezelfde vraag, hoogstens 5 open reeksen, punten in een pot, de bonus in één keer |
 | [pdca-1.2.md](afgewerkt/pdca-1.2.md) | 1.0.12 en 1.2.0: alles sinds 1.0.0 samen nagekeken |
 | [gebruikslog.md](afgewerkt/gebruikslog.md) | 1.0.10: een lokaal gebruikslog zonder namen of scores, en het scherm Gebruik in Rapporten |

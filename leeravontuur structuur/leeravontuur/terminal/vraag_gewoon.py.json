@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/vraag_gewoon.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 577,
- "source_sha256": "53946a2c15a58e5f80a4ec0e1328b877d8cfcd9b962b31ca333731a89896d376",
+ "lines": 557,
+ "source_sha256": "6a2ac036c5fe10f2109a804d683a194e025a7d4628f4a8ffb8a0e51a5c3f8d7d",
  "purpose": "A question with a plain answer field in panels: Vraag (the band, a model, the number line with marking and zoom, or the digital clock), Tip, scratch column, spiekbrief and buddy.",
  "details": "Split from oefenscherm.py in 0.43.3. GewoneVraag is a mixin of the Oefenaar (via OefenScherm). _stel_gewoon runs the question on Oefenaar.vraag_lus with nested key handlers; kies_indeling measures candidate layouts by drawing on a _Meetvlak so measuring and drawing share one code path. Layout numbers from terminal/indeling.py, texts from kern/werkwijze.py.",
  "module_docstring": "Een vraag met een gewoon antwoordvak in vakken (fase 3 en 4a): Vraag (de band, een model, de getallenlijn met aanduiden en zoomen, of het digitale klokje), Klad (waar er klad is), Tip, Spiekbrief, Maatje en Reeks. Rustig (F3) toont alleen …",
@@ -201,7 +201,7 @@
   {
    "name": "GewoneVraag",
    "qualname": "GewoneVraag",
-   "lines": [51, 577],
+   "lines": [51, 557],
    "bases": [],
    "decorators": [],
    "docstring": "Het deel van de Oefenaar dat een vraag met een gewoon antwoordvak stelt en tekent (mengklasse).",
@@ -209,8 +209,8 @@
    "attributes": [
     {"name": "herkansing", "line": 75, "scope": "instance", "value_preview": null},
     {"name": "uitleg_naast", "line": 376, "scope": "instance", "value_preview": null},
-    {"name": "reserve", "line": 434, "scope": "instance", "value_preview": null},
-    {"name": "spiek_open", "line": 504, "scope": "instance", "value_preview": null}
+    {"name": "reserve", "line": 430, "scope": "instance", "value_preview": null},
+    {"name": "spiek_open", "line": 484, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -539,8 +539,8 @@
      "external_calls": ["all", "bool", "len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [492]},
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [562]},
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [472]},
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [542]},
       {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.uitleg_gewoon", "lines": [240]}
      ]
     },
@@ -572,8 +572,8 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [430]},
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [459, 473, 480]}
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [426]},
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [455, 460]}
      ]
     },
     {
@@ -595,7 +595,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [449]},
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [445]},
       {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [302]}
      ]
     },
@@ -608,7 +608,6 @@
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
       {"name": "links", "kind": "positional", "default": null, "annotation": null},
-      {"name": "groot", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
       {"name": "t", "kind": "positional", "default": null, "annotation": null},
       {"name": "bezig", "kind": "positional", "default": null, "annotation": null},
@@ -679,8 +678,8 @@
      "external_calls": ["bool", "enumerate", "getattr", "isinstance", "len", "max", "min", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling.tekort", "lines": [413]},
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [460]}
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling.tekort", "lines": [411]},
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [456]}
      ]
     },
     {
@@ -702,15 +701,15 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [408]},
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [484]}
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [406]},
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [464]}
      ]
     },
     {
      "name": "kies_indeling",
      "qualname": "GewoneVraag.kies_indeling",
      "kind": "method",
-     "lines": [385, 440],
+     "lines": [385, 436],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -719,30 +718,30 @@
      ],
      "returns": null,
      "decorators": [],
-     "docstring": "De indeling voor deze vraag: de eerste die past (gemeten op een _Meetvlak). Eerst met het maatje, dan zonder; met een klad eerst een klad-kolom (het vak Vraag 36 breed, dan zo breed als kan), dan het klad onder de vraag (als een breed mode…",
+     "docstring": "De indeling voor deze vraag: de eerste die past (gemeten op een _Meetvlak). Eerst met het maatje, dan zonder; met een klad een klad-kolom (het vak Vraag 36 breed, dan zo breed als kan); als het moet zonder lege rij onder de band (krap). Pa…",
      "explanation": "Picks the first layout that fits, measured on a _Meetvlak: with the buddy first, then without.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [430]},
-      {"target": "leeravontuur/terminal/indeling.py::blok", "lines": [402]},
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [398, 404, 405]},
-      {"target": "leeravontuur/terminal/tekst.py::uitleg_regels", "lines": [430]},
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [426]},
+      {"target": "leeravontuur/terminal/indeling.py::blok", "lines": [401]},
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [397, 403]},
+      {"target": "leeravontuur/terminal/tekst.py::uitleg_regels", "lines": [426]},
       {
        "target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling.tekort",
-       "lines": [423, 433]
+       "lines": [419, 429]
       },
-      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.open_tip", "lines": [408]},
-      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.uitleg_gewoon", "lines": [430]}
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.open_tip", "lines": [406]},
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.uitleg_gewoon", "lines": [426]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.klokvenster.toont",
-       "lines": [395],
+       "lines": [394],
        "candidates": ["leeravontuur/terminal/venster.py::Klokvenster.toont"],
        "candidates_count": 1
       },
       {
        "expr": "s.maat",
-       "lines": [393],
+       "lines": [392],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
         "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -752,13 +751,13 @@
       },
       {
        "expr": "self.taal",
-       "lines": [408],
+       "lines": [406],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.taal"],
        "candidates_count": 1
       },
       {
        "expr": "self.tip_rijen",
-       "lines": [428],
+       "lines": [424],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.tip_rijen"],
        "candidates_count": 1
       }
@@ -766,14 +765,14 @@
      "external_calls": ["len", "max"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [452]}
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [448]}
      ]
     },
     {
      "name": "tekort",
      "qualname": "GewoneVraag.kies_indeling.tekort",
      "kind": "nested",
-     "lines": [410, 416],
+     "lines": [408, 414],
      "params": [
       {"name": "ind", "kind": "positional", "default": null, "annotation": null},
       {"name": "reserve", "kind": "positional", "default": null, "annotation": null},
@@ -784,21 +783,21 @@
      "docstring": "",
      "explanation": "Measures whether a layout is too short for the question.",
      "calls": [
-      {"target": "leeravontuur/terminal/invoer.py::_Meetvlak.__init__", "lines": [411]},
-      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [413]}
+      {"target": "leeravontuur/terminal/invoer.py::_Meetvlak.__init__", "lines": [409]},
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [411]}
      ],
      "unresolved_calls": [],
      "external_calls": ["max"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [423, 433]}
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [419, 429]}
      ]
     },
     {
      "name": "teken_gewoon",
      "qualname": "GewoneVraag.teken_gewoon",
      "kind": "method",
-     "lines": [442, 517],
+     "lines": [438, 497],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -815,30 +814,26 @@
      ],
      "returns": null,
      "decorators": [],
-     "docstring": "Bovenaan de reeks; links Vraag (de band, het model, het antwoordvak, de melding en de hint), Tip (na het nakijken de uitleg) en de Spiekbrief; het klad in een kolom ernaast (of onder de vraag); rechts het maatje. Rustig: alleen Vraag en Kl…",
+     "docstring": "Bovenaan de reeks; links Vraag (de band, het model, het antwoordvak, de melding en de hint), Tip (na het nakijken de uitleg) en de Spiekbrief; het klad in een kolom ernaast; rechts het maatje. Rustig: alleen Vraag en Klad.",
      "explanation": "Draws the whole plain-question screen: progress, Vraag, Tip, scratch column, spiekbrief and buddy.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [465, 478, 490, 493]},
-      {"target": "leeravontuur/terminal/invoer.py::_Meetvlak.__init__", "lines": [451]},
-      {"target": "leeravontuur/terminal/modellen.py::teken_model", "lines": [451]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [496]},
-      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.huidig_model", "lines": [449]},
-      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [452]},
-      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.open_tip", "lines": [484]},
-      {
-       "target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon.klad_r",
-       "lines": [472, 476]
-      },
-      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [507]},
-      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_tip_gewoon", "lines": [499]},
-      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.uitleg_gewoon", "lines": [459, 473, 480]},
-      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [460]},
-      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.zo_in_kolom", "lines": [492]}
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [470, 473]},
+      {"target": "leeravontuur/terminal/invoer.py::_Meetvlak.__init__", "lines": [447]},
+      {"target": "leeravontuur/terminal/modellen.py::teken_model", "lines": [447]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [476]},
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.huidig_model", "lines": [445]},
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [448]},
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.open_tip", "lines": [464]},
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [487]},
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_tip_gewoon", "lines": [479]},
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.uitleg_gewoon", "lines": [455, 460]},
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [456]},
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.zo_in_kolom", "lines": [472]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.cursor",
-       "lines": [511, 513, 515, 517],
+       "lines": [491, 493, 495, 497],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -848,49 +843,49 @@
       },
       {
        "expr": "self.taal",
-       "lines": [484],
+       "lines": [464],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.taal"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_maatje",
-       "lines": [509],
+       "lines": [489],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_reeks",
-       "lines": [455],
+       "lines": [451],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_reeks"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_spiek",
-       "lines": [503],
+       "lines": [483],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_uitleg",
-       "lines": [501],
+       "lines": [481],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg"],
        "candidates_count": 1
       },
       {
        "expr": "self.verdeel_tip",
-       "lines": [482],
+       "lines": [462],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_tip"],
        "candidates_count": 1
       },
       {
        "expr": "self.verdeel_uitleg",
-       "lines": [486],
+       "lines": [466],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_uitleg"],
        "candidates_count": 1
       },
       {
        "expr": "self.vraag_titel",
-       "lines": [495],
+       "lines": [475],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.vraag_titel"],
        "candidates_count": 1
       }
@@ -902,32 +897,10 @@
      ]
     },
     {
-     "name": "klad_r",
-     "qualname": "GewoneVraag.teken_gewoon.klad_r",
-     "kind": "nested",
-     "lines": [469, 471],
-     "params": [
-      {"name": "zij", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "The rectangle of the scratch column on the given side.",
-     "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [471]}
-     ],
-     "unresolved_calls": [],
-     "external_calls": ["max", "min"],
-     "dynamic": [],
-     "called_by": [
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [472, 476]}
-     ]
-    },
-    {
      "name": "teken_tip_gewoon",
      "qualname": "GewoneVraag.teken_tip_gewoon",
      "kind": "method",
-     "lines": [519, 538],
+     "lines": [499, 518],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "t", "kind": "positional", "default": null, "annotation": null},
@@ -941,19 +914,19 @@
      "docstring": "Het vak Tip: vóór F1 alleen welke tip er komt; daarna \"Tip 2 van 3 ●●○\" in de rand en de tip.",
      "explanation": "The Tip panel: before F1 which tip comes; after it 'Tip 2 van 3 ●●○' and the tip.",
      "calls": [
-      {"target": "leeravontuur/kern/werkwijze.py::tip_titel", "lines": [525]},
-      {"target": "leeravontuur/kern/werkwijze.py::tip_zonder_nummer", "lines": [526]}
+      {"target": "leeravontuur/kern/werkwijze.py::tip_titel", "lines": [505]},
+      {"target": "leeravontuur/kern/werkwijze.py::tip_zonder_nummer", "lines": [506]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.taal",
-       "lines": [537],
+       "lines": [517],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.taal"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_tipvak",
-       "lines": [538],
+       "lines": [518],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak"],
        "candidates_count": 1
       }
@@ -961,14 +934,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [499]}
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [479]}
      ]
     },
     {
      "name": "teken_klad",
      "qualname": "GewoneVraag.teken_klad",
      "kind": "method",
-     "lines": [540, 577],
+     "lines": [520, 557],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "ind", "kind": "positional", "default": null, "annotation": null},
@@ -980,28 +953,28 @@
      "docstring": "De klad-kolom: tijdens de vraag het klad (Tab in de rand); na het nakijken \"Jouw klad\" (✔ ✘ !) en, waar de kern een voorbeeld heeft, \"Zo kan het\" eronder. In een examen blijft het klad gewoon staan.",
      "explanation": "The scratch column: the scratch pad during the question, 'Jouw klad' with ✔ ✘ ! after checking.",
      "calls": [
-      {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [567, 572, 577]},
-      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [552, 553]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [547, 564, 575]},
-      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.zo_in_kolom", "lines": [562]}
+      {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [547, 552, 557]},
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [532, 533]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [527, 544, 555]},
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.zo_in_kolom", "lines": [542]}
      ],
      "unresolved_calls": [
       {
        "expr": "kb.merk",
-       "lines": [570],
+       "lines": [550],
        "candidates": ["leeravontuur/terminal/kladblad.py::Kladblad.merk"],
        "candidates_count": 1
       },
-      {"expr": "kb.teken", "lines": [558], "candidates": [], "candidates_count": 16},
+      {"expr": "kb.teken", "lines": [538], "candidates": [], "candidates_count": 16},
       {
        "expr": "s.put",
-       "lines": [560, 567, 571, 572, 573, 577],
+       "lines": [540, 547, 551, 552, 553, 557],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.zones.voeg",
-       "lines": [556],
+       "lines": [536],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -1014,7 +987,7 @@
      "external_calls": ["enumerate", "leeravontuur.kern.werkwijze.KLAD_HINT.split", "len", "list", "max", "range", "str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [507]}
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [487]}
      ]
     }
    ]
@@ -1040,7 +1013,7 @@
    "called_by": [
     {
      "caller": "tests/test_oefenscherm.py::TestGewoneVraag.test_past_op_elke_grootte_in_elk_domein",
-     "lines": [381]
+     "lines": [393]
     },
     {"caller": "tests/test_oefenscherm.py::TestKeuze.test_gewone_vraag", "lines": [99, 100, 101, 102]}
    ]

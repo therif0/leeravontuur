@@ -15,6 +15,14 @@ class TestReleaseNotities(unittest.TestCase):
         self.assertEqual(titel, "0.75.0 — Windows-uitgave")
         self.assertEqual(tekst, "Eerste regel.\nTweede regel.")
 
+    def test_een_tussenversie_neemt_de_herstelversies_mee(self):
+        log = "## 1.4.1 — d\nVier.\n\n## 1.4.0 — c\nDrie.\n\n## 1.3.2 — b\nTwee.\n\n## 1.3.1\nEen.\n\n## 1.3.0 — a\nNul.\n"
+        titel, tekst = release_notities(log, "1.4.0")
+        self.assertEqual(titel, "1.4.0 — c")
+        self.assertEqual(tekst, "Drie.\n\n## 1.3.2 — b\nTwee.\n\n## 1.3.1\nEen.")
+        self.assertEqual(release_notities(log, "1.4.1")[1], "Vier.")
+        self.assertEqual(release_notities(log, "1.3.0")[1], "Nul.")
+
     def test_ontbrekende_versie_is_een_fout(self):
         with self.assertRaisesRegex(ValueError, "Geen changelog-sectie"):
             release_notities("## 0.74.0 — Avatar\nTekst.\n", "0.75.0")

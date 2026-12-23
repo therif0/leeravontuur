@@ -3,8 +3,8 @@
  "path": "tests/test_taalvakken.py",
  "kind": "test",
  "layer": "tests",
- "lines": 294,
- "source_sha256": "03cd0924aad1366ff113da25184a104299d1d5ce40cb3998a6c19e7ff2698a87",
+ "lines": 296,
+ "source_sha256": "2a1a6e486551c793cb4f4906779350a888472e841052da6d29548c33eb475987",
  "purpose": "Tests for Taal in panels: Zinsdelen (6a) and Werkwoordspelling (6b).",
  "details": "Formerly test_beta_taal.py. Plays keys on a NepScherm, checks panels, steps, tips and the spiekbrief per step, and that stored answers match those of the old screens.",
  "module_docstring": "Schermen 1.0, fase 6: Taal in vakken (terminal/taalvakken.py; sinds 0.39.0 altijd). 6a = Zinsdelen, 6b = Werkwoordspelling. Vraag (de opdracht, het werk, de melding, de hint; Tab in de rand), Tip, de leerstof, het maatje en Stappen. Zie oo…",
@@ -105,7 +105,15 @@
    "module": "leeravontuur.terminal",
    "names": ["indeling"],
    "alias": null,
-   "line": 267,
+   "line": 253,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["indeling"],
+   "alias": null,
+   "line": 269,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
    "internal": true
   }
@@ -510,7 +518,7 @@
   {
    "name": "TestWerkwoordInVakken",
    "qualname": "TestWerkwoordInVakken",
-   "lines": [157, 294],
+   "lines": [157, 296],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "6b: Werkwoordspelling in vakken (werk/afgewerkt/werkwoord-scherm.md, de 7 aanbevelingen, de ontwikkelaar 5/12).",
@@ -543,10 +551,7 @@
        "caller": "tests/test_taalvakken.py::TestWerkwoordInVakken.test_bewaard_zoals_op_het_gewone_scherm",
        "lines": [186]
       },
-      {
-       "caller": "tests/test_taalvakken.py::TestWerkwoordInVakken.test_een_lange_zin_breekt_af",
-       "lines": [255]
-      },
+      {"caller": "tests/test_taalvakken.py::TestWerkwoordInVakken.test_een_lange_zin_past", "lines": [256]},
       {
        "caller": "tests/test_taalvakken.py::TestWerkwoordInVakken.test_examen_niets_verklappen",
        "lines": [244]
@@ -738,20 +743,21 @@
      "called_by": []
     },
     {
-     "name": "test_een_lange_zin_breekt_af",
-     "qualname": "TestWerkwoordInVakken.test_een_lange_zin_breekt_af",
+     "name": "test_een_lange_zin_past",
+     "qualname": "TestWerkwoordInVakken.test_een_lange_zin_past",
      "kind": "method",
-     "lines": [252, 262],
+     "lines": [252, 264],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "A long sentence wraps.",
+     "explanation": "A long sentence stays inside the Vraag panel.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::WwZin", "lines": [253]},
-      {"target": "tests/test_taalvakken.py::TestWerkwoordInVakken.speel_zin", "lines": [255]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::WwZin", "lines": [254]},
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [257]},
+      {"target": "tests/test_taalvakken.py::TestWerkwoordInVakken.speel_zin", "lines": [256]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertTrue", "all", "hulp.laatste", "len"],
@@ -762,7 +768,7 @@
      "name": "test_past_op_elke_grootte_op_elk_niveau",
      "qualname": "TestWerkwoordInVakken.test_past_op_elke_grootte_op_elk_niveau",
      "kind": "method",
-     "lines": [264, 294],
+     "lines": [266, 296],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -771,12 +777,12 @@
      "docstring": "Willekeurige vragen in elk onderwerp, op elk niveau, met tips, keuzes, typen, Tab en na het nakijken: geen tekst over de randen van links en de rechterkolom, en Tip heeft minstens één rij.",
      "explanation": "Random questions at every level fit at every size.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [281]}
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [283]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [279],
+       "lines": [281],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",

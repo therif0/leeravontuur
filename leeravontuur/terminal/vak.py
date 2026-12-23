@@ -61,7 +61,7 @@ def melding_hint(s, y, x, mel, rol, hint, tussen=None):
 
 def blad_tekst(nr, aantal, toetsen=True):
     """(links, midden, rechts) van de aanduiding "◀ PgUp  pagina 2 van 3  PgDn ▶"; op de eerste pagina geen ◀, op de
-    laatste geen ▶ (de plaats blijft leeg, zodat er niets verspringt). toetsen = False: alleen de pijlen, voor een
+    laatste geen ▶ (de plaats blijft vrij, zodat er niets verspringt). toetsen = False: alleen de pijlen, voor een
     tweede vak op hetzelfde scherm (PgUp en PgDn bladeren maar in één vak)."""
     links, rechts = ("◀ PgUp", "PgDn ▶") if toetsen else ("◀", "▶")
     return (links if nr else " " * len(links), f"pagina {nr + 1} van {aantal}",
@@ -71,22 +71,24 @@ def blad_tekst(nr, aantal, toetsen=True):
 def blad_teken(s, y, x, naam, nr, aantal, toetsen=True):
     """De aanduiding vanaf (y, x), overal dezelfde: ◀ en ▶ zijn klikbaar (("blad", naam, -1 of 1))."""
     links, midden, rechts = blad_tekst(nr, aantal, toetsen)
-    s.put(y, x, links, "knop")
     s.put(y, x + len(links) + 1, midden, "bold")
     rx = x + len(links) + len(midden) + 2
-    s.put(y, rx, rechts, "knop")
     if nr:
+        s.put(y, x, links, "knop")
         s.zones.voeg(y, x, 1, len(links), ("blad", naam, -1))
     if nr < aantal - 1:
+        s.put(y, rx, rechts, "knop")
         s.zones.voeg(y, rx, 1, len(rechts), ("blad", naam, 1))
 
 
 def blad_rand(s, r, naam, nr, aantal, toetsen=True):
     """De aanduiding rechts in de onderrand van het vak r."""
-    breed = sum(map(len, blad_tekst(nr, aantal, toetsen))) + 2
-    x = r.x + r.w - 6 - breed
-    label(s, r.onder - 1, x, " " * breed, "knop")
-    blad_teken(s, r.onder - 1, x + 2, naam, nr, aantal, toetsen)
+    links, midden, rechts = blad_tekst(nr, aantal, toetsen)
+    x = r.x + r.w - 6 - len(links + midden + rechts)   # hier begint ◀, ook als hij er niet staat
+    van = 0 if nr else len(links) + 1                  # zonder pijl loopt de rand gewoon door
+    tot = len(links + midden) + (len(rechts) + 2 if nr < aantal - 1 else 1)
+    label(s, r.onder - 1, x + van - 2, " " * (tot - van), "")
+    blad_teken(s, r.onder - 1, x, naam, nr, aantal, toetsen)
 
 
 def blad_stap(k):

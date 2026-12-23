@@ -1,0 +1,297 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_uitgave.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 83,
+ "source_sha256": "cc601129be402f02759a7cc595b6223124150870655ef510321b35b9b1d9f972",
+ "purpose": "Tests of tools/uitgave.py on a small rebuilt repository with its own remote.",
+ "details": "Nothing touches GitHub: a bare repository in a temporary folder plays the remote.",
+ "module_docstring": "tools/uitgave.py: de ontbrekende tags en de samengevoegde branches, op een nagebouwde repo.",
+ "imports": [
+  {"module": "contextlib", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "io", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "shutil", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "subprocess", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "tempfile", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {
+   "module": "tools",
+   "names": ["uitgave"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["tools/uitgave.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["shutil.which", "unittest.main", "unittest.skipUnless"],
+   "dynamic": []
+  }
+ ],
+ "constants": [],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestUitgave",
+   "qualname": "TestUitgave",
+   "lines": [15, 79],
+   "bases": ["unittest.TestCase"],
+   "decorators": ["unittest.skipUnless(shutil.which('git')…"],
+   "docstring": "",
+   "explanation": "The release tool on a rebuilt repository.",
+   "attributes": [
+    {"name": "tmp", "line": 17, "scope": "instance", "value_preview": null},
+    {"name": "commits", "line": 25, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "setUp",
+     "qualname": "TestUitgave.setUp",
+     "kind": "method",
+     "lines": [16, 32],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Builds the repository: versions 1.2.5 to 1.4.1, a merged and an unmerged branch.",
+     "calls": [
+      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [22, 23, 28, 29, 30, 32]},
+      {"target": "tests/test_uitgave.py::TestUitgave.versie", "lines": [25, 26, 27, 31]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".mkdir", "pathlib.Path", "str", "subprocess.run", "tempfile.TemporaryDirectory"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tearDown",
+     "qualname": "TestUitgave.tearDown",
+     "kind": "method",
+     "lines": [34, 35],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Removes the temporary folder.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".cleanup"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "git",
+     "qualname": "TestUitgave.git",
+     "kind": "method",
+     "lines": [37, 38],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "args", "kind": "vararg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "git in the rebuilt repository.",
+     "calls": [
+      {"target": "tools/uitgave.py::git", "lines": [38]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_uitgave.py::TestUitgave.setUp", "lines": [22, 23, 28, 29, 30, 32]},
+      {"caller": "tests/test_uitgave.py::TestUitgave.tags", "lines": [53]},
+      {
+       "caller": "tests/test_uitgave.py::TestUitgave.test_geen_verbinding_geeft_een_gewone_melding",
+       "lines": [76]
+      },
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_proef_en_nee_veranderen_niets", "lines": [66]},
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_takken_alleen_wat_in_main_zit", "lines": [70]},
+      {"caller": "tests/test_uitgave.py::TestUitgave.versie", "lines": [42, 43, 44]}
+     ]
+    },
+    {
+     "name": "versie",
+     "qualname": "TestUitgave.versie",
+     "kind": "method",
+     "lines": [40, 44],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "extra", "kind": "positional", "default": "''", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Commits a version.",
+     "calls": [
+      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [42, 43, 44]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".write_text"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_uitgave.py::TestUitgave.setUp", "lines": [25, 26, 27, 31]}
+     ]
+    },
+    {
+     "name": "draai",
+     "qualname": "TestUitgave.draai",
+     "kind": "method",
+     "lines": [46, 50],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "args", "kind": "vararg", "default": null, "annotation": null},
+      {"name": "mag", "kind": "keyword-only", "default": "True", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Runs the tool and returns (exit code, output).",
+     "calls": [
+      {"target": "tools/uitgave.py::main", "lines": [49]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".getvalue", "contextlib.redirect_stderr", "contextlib.redirect_stdout", "io.StringIO"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_uitgave.py::TestUitgave.test_alleen_tussenversies_op_de_juiste_commit",
+       "lines": [56, 59]
+      },
+      {
+       "caller": "tests/test_uitgave.py::TestUitgave.test_geen_verbinding_geeft_een_gewone_melding",
+       "lines": [77]
+      },
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_proef_en_nee_veranderen_niets", "lines": [63]},
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_takken_alleen_wat_in_main_zit", "lines": [69]}
+     ]
+    },
+    {
+     "name": "tags",
+     "qualname": "TestUitgave.tags",
+     "kind": "method",
+     "lines": [52, 53],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The tags on the remote.",
+     "calls": [
+      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [53]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["dict", "reversed"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_uitgave.py::TestUitgave.test_alleen_tussenversies_op_de_juiste_commit",
+       "lines": [58]
+      },
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_proef_en_nee_veranderen_niets", "lines": [64]}
+     ]
+    },
+    {
+     "name": "test_alleen_tussenversies_op_de_juiste_commit",
+     "qualname": "TestUitgave.test_alleen_tussenversies_op_de_juiste_commit",
+     "kind": "method",
+     "lines": [55, 59],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Only X.Y.0, on the last commit of that version; a second run does nothing.",
+     "calls": [
+      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [56, 59]},
+      {"target": "tests/test_uitgave.py::TestUitgave.tags", "lines": [58]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_proef_en_nee_veranderen_niets",
+     "qualname": "TestUitgave.test_proef_en_nee_veranderen_niets",
+     "kind": "method",
+     "lines": [61, 66],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "--proef or answering no changes nothing.",
+     "calls": [
+      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [63]},
+      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [66]},
+      {"target": "tests/test_uitgave.py::TestUitgave.tags", "lines": [64]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_takken_alleen_wat_in_main_zit",
+     "qualname": "TestUitgave.test_takken_alleen_wat_in_main_zit",
+     "kind": "method",
+     "lines": [68, 73],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Unmerged branches and main stay.",
+     "calls": [
+      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [69]},
+      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [70]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_geen_verbinding_geeft_een_gewone_melding",
+     "qualname": "TestUitgave.test_geen_verbinding_geeft_een_gewone_melding",
+     "kind": "method",
+     "lines": [75, 79],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "No connection: a plain message, no traceback.",
+     "calls": [
+      {"target": "tests/test_uitgave.py::TestUitgave.draai", "lines": [77]},
+      {"target": "tests/test_uitgave.py::TestUitgave.git", "lines": [76]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", "str"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

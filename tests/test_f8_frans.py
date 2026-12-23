@@ -242,7 +242,7 @@ class TestScherm(Basis, Schoon):
             scherm, app = self.speel([*naar(o.id, "Enter", niveau=OK), *toetsen, ESC, ESC, ESC], **opties)
         for b in scherm.beelden:
             for regel in b.splitlines():
-                self.assertLessEqual(len(regel), opties.get("breedte", 80), regel)
+                self.assertLessEqual(len(regel), opties.get("breedte", 120), regel)
         return scherm, app.opslag.recente_antwoorden(app.kind.id, o.id, 5)
 
     def test_cultuur_juist_met_weetje(self):
@@ -277,7 +277,7 @@ class TestScherm(Basis, Schoon):
 
     def test_van_buiten_past_op_elke_maat(self):
         maak = lambda: gat(FAMILLE, "chien", stap=4)  # noqa: E731
-        for h, w in ((24, 80), (40, 120)):
+        for h, w in ((30, 120), (40, 120)):
             with self.subTest(maat=(w, h)):
                 scherm, a = self.speel_vast(FAMILLE, maak, [*"chien", OK], hoogte=h, breedte=w)
                 self.assertTrue(self.ergens(scherm, "I_ e__ p____ e_ t___ g_____."))

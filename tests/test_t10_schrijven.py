@@ -162,9 +162,10 @@ class TestScherm(Basis):
         self.assertTrue(self.ergens(scherm, "Probeer nog"))
         code = TO.diagnose(v, " / ".join(v.model.items))
         self.assertTrue(code and self.ergens(scherm, code[1][:40]), code)
-        laatste = next(b for b in reversed(scherm.beelden) if "┤ Wat ging er mis? ├" in b)
+        laatste = next(b for b in reversed(scherm.beelden) if "┤ Wat ging er mis? ├" in b
+                       and "Wil je stoppen?" not in b)
         rijen = [r for r in laatste.splitlines() if "  [ " in r]
-        self.assertEqual(len(rijen), len(k["juist"]))
+        self.assertEqual(len(rijen), len(k["juist"]), laatste)
         for rij, zin in zip(rijen, k["juist"]):
             self.assertIn(zin, rij)
             self.assertTrue("✔" in rij or "✘" in rij, rij)
@@ -209,7 +210,7 @@ class TestScherm(Basis):
         self.assertTrue(self.ergens(scherm, "de pv schuift naar het einde."))
 
     def test_elk_kaartje_past_op_elke_grootte(self):
-        """Elk kaartje, fout beantwoord (denkfout en uitleg), op 80×24 en 120×40: niets te breed of te hoog, het
+        """Elk kaartje, fout beantwoord (denkfout en uitleg), op 120×30 en 120×40: niets te breed of te hoog, het
         stukje en de keuzes helemaal in beeld."""
         for o in (ZV, TO):
             for k in o.alle():
@@ -218,7 +219,7 @@ class TestScherm(Basis):
                     fout = [OK, OK]
                 else:
                     fout = [LETTERS[(v.model.juist + 1) % len(v.model.opties)]]
-                for h, b in ((24, 80), (40, 120)):
+                for h, b in ((30, 120), (40, 120)):
                     with self.subTest(k=k["id"], grootte=(h, b)):
                         scherm, _ = self.speel_kaartje(o, k["id"], fout, hoogte=h, breedte=b)
                         for beeld in scherm.beelden:

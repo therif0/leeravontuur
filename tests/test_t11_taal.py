@@ -270,7 +270,7 @@ class TestScherm(Basis):
         vragen += [WB.vraag(k, random.Random(0)) for k in WB.alle()]
         for v in vragen:
             fout = [OK, OK] if v.invoer == "orden" else [LETTERS[(v.model.juist + 1) % len(v.model.opties)]]
-            for h, b in ((24, 80), (40, 120)):
+            for h, b in ((30, 120), (40, 120)):
                 with self.subTest(v=v.sleutel, grootte=(h, b)):
                     scherm, _ = self.speel_vraag(WB, v, fout, hoogte=h, breedte=b)
                     for beeld in scherm.beelden:

@@ -67,7 +67,7 @@ class TestZinsdelenInVakken(Basis):
         self.assertIn("Maak er een vraag van", laatste(scherm, "┤ Tip 1 van 2 ├"))
         tip2 = laatste(scherm, "┤ Tip 2 van 2 ├")
         self.assertIn("┤ F1 leerstof ├", tip2)
-        self.assertIn("Nog eens F1: de", " ".join(tip2.split()))
+        self.assertIn("eens F1: de leerstof.", tip2)
         self.assertTrue(self.ergens(scherm, "› Leerstof"))  # F1 na de laatste tip: de hele spiekbrief
 
     def test_na_het_nakijken_de_ontleding_en_de_uitleg(self):
@@ -105,7 +105,7 @@ class TestZinsdelenInVakken(Basis):
         with mock.patch.object(reeks.Hulp, "ALLES", reeks.Hulp.EXAMEN):
             scherm, app = self.speel_zin(OMA, [OK, *OMA_JUIST[2:]])
         beeld = laatste(scherm, "Je antwoord is bewaard.")
-        beeld = "\n".join(beeld.splitlines()[2:])  # de kop (de reeks) hoort niet bij de zin
+        beeld = "\n".join(beeld.splitlines()[4:])  # de kop (de reeks) hoort niet bij de zin
         for tekst in ("✔", "✘", "Zo ontleed", "Wat ging er mis?", "[F1]", "┤ Leerstof ├"):
             self.assertNotIn(tekst, beeld)
         self.assertIn("· 1  pv", beeld)
@@ -117,7 +117,7 @@ class TestZinsdelenInVakken(Basis):
         scherm, _ = self.speel_zin(lang + ".", [*[R] * 7, OK])
         beeld = laatste(scherm, "Stap 2 van")
         rijen = beeld.splitlines()
-        self.assertTrue(all(len(r) <= 80 for r in rijen))
+        self.assertTrue(all(len(r) <= 120 for r in rijen))
         tekst = " ".join(" ".join(r.strip("│ ").split()) for r in rijen)
         self.assertIn("schelpen.", tekst)
 
@@ -127,7 +127,7 @@ class TestZinsdelenInVakken(Basis):
         from leeravontuur.terminal import indeling as I
         rand = set("│╭╮╰╯├┤─ ")
         for niveau in ("1", OK, "3", "4"):
-            for h, w in ((24, 80), (40, 120), (67, 240)):
+            for h, w in ((30, 120), (40, 120), (67, 240)):
                 with self.subTest(niveau=niveau, maat=(h, w)):
                     self.tearDown()
                     self.setUp()
@@ -142,7 +142,7 @@ class TestZinsdelenInVakken(Basis):
                     for b in beelden:
                         rijen = b.splitlines()
                         self.assertTrue(all(len(r) <= w for r in rijen))
-                        for y in range(ind.blok.y + (3 if ind.groot else 1), ind.blok.onder):
+                        for y in range(ind.blok.y + 3, ind.blok.onder):
                             for x in kolommen:
                                 self.assertIn(rijen[y][x], rand, f"rij {y}, kolom {x}:\n{b}")
                         if "[F1]" in b:
@@ -243,21 +243,23 @@ class TestWerkwoordInVakken(Basis):
         with mock.patch.object(reeks.Hulp, "ALLES", reeks.Hulp.EXAMEN):
             scherm, app = self.speel_zin(FIETS, ["1", *"fiets", OK, "j", *"fietsde", OK])
         beeld = laatste(scherm, "Je antwoord is bewaard.")
-        beeld = "\n".join(beeld.splitlines()[2:])  # de kop (de reeks) hoort niet bij de vraag
+        beeld = "\n".join(beeld.splitlines()[4:])  # de kop (de reeks) hoort niet bij de vraag
         for tekst in ("✔", "✘", "fietste", "De zin met", "Wat ging er mis?", "[F1]", "┤ Leerstof ├"):
             self.assertNotIn(tekst, beeld)
         self.assertIn("Jij schreef: ‘fietsde’", beeld)
         self.assertEqual(len(app.opslag.antwoorden(app.kind.id)), 1)
 
-    def test_een_lange_zin_breekt_af(self):
+    def test_een_lange_zin_past(self):
+        from leeravontuur.terminal import indeling as I
         lang = W.WwZin("Gisteren na school", "Noor met haar fiets in het park.", "fietsen", "vt", "hij", "Noor",
-                       "fietste", "inversie")  # 65 tekens (W.BREED = 66): breder dan Vraag op 80×24
+                       "fietste", "inversie")  # 65 tekens (W.BREED = 66): past op één regel vanaf 1.4.3
         scherm, _ = self.speel_zin(lang, ["1", *"fiets", OK, "j", *"fiets"])
+        rand = I.oefenscherm(30, 120).links.rechts - 1
         beeld = laatste(scherm, "Stap 4 van 4")
         rijen = beeld.splitlines()
-        self.assertTrue(all(len(r) <= 80 for r in rijen))
-        self.assertTrue(all(r[59] in "│╮╯" for r in rijen[2:12]), beeld)  # niets over de rand van Vraag
-        links = [r[:60] for r in rijen]
+        self.assertTrue(all(len(r) <= 120 for r in rijen))
+        self.assertTrue(all(r[rand] in "│╮╯" for r in rijen[4:14]), beeld)  # niets over de rand van Vraag
+        links = [r[:rand + 1] for r in rijen]
         tekst = " ".join(" ".join(r.strip("│ ").split()) for r in links)
         self.assertIn("park. (fietsen)", tekst)
 
@@ -269,7 +271,7 @@ class TestWerkwoordInVakken(Basis):
         pool = [F1, "1", "2", "j", "n", OK, OK, TAB, curses.KEY_RIGHT, curses.KEY_DOWN, *"kookte", BS]
         for o in ONDERWERPEN:
             for niveau in ("1", OK, "3"):
-                for h, w in ((24, 80), (40, 120), (67, 240)):
+                for h, w in ((30, 120), (40, 120), (67, 240)):
                     with self.subTest(o=o.id, niveau=niveau, maat=(h, w)):
                         self.tearDown()
                         self.setUp()
@@ -286,7 +288,7 @@ class TestWerkwoordInVakken(Basis):
                         for b in beelden:
                             rijen = b.splitlines()
                             self.assertTrue(all(len(r) <= w for r in rijen))
-                            for y in range(ind.blok.y + (3 if ind.groot else 1), ind.blok.onder):
+                            for y in range(ind.blok.y + 3, ind.blok.onder):
                                 for x in kolommen:
                                     self.assertIn(rijen[y][x], rand, f"rij {y}, kolom {x}:\n{b}")
                             if "[F1]" in b:

@@ -184,7 +184,7 @@ class TestScherm(Basis):
             scherm, app = self.speel([*naar(O.id, "Enter", niveau=OK), *toetsen, ESC, ESC], **opties)
         for b in scherm.beelden:
             for regel in b.splitlines():
-                self.assertLessEqual(len(regel), opties.get("breedte", 80), regel)
+                self.assertLessEqual(len(regel), opties.get("breedte", 120), regel)
         return scherm, app.opslag.recente_antwoorden(app.kind.id, O.id, 20)
 
     def eerste(self, t_id):
@@ -222,12 +222,12 @@ class TestScherm(Basis):
         self.assertFalse(a[0]["juist"], a)
 
     def test_naast_het_einde_van_een_zin_klikken_kiest_die_zin(self):
-        """De klikzone van het laatste stuk van een regel loopt tot aan de rand van het vak (80 breed: kolom 76, de binnenkant van het vak)."""
+        """De klikzone van het laatste stuk van een regel loopt tot aan de rand van het vak (120 breed: kolom 96, de binnenkant van het vak)."""
         v, w = self.eerste("l5_tent")
         with vaste_reeks("l5_tent"):
             scherm, app = self.speel([*naar(O.id, "Enter", niveau=OK), LETTERS[v.model.juist], OK,
                                       ("klik_rand", ("zin", w.antwoord)), ESC, ESC])
-        self.assertEqual(scherm.laatste_klik[1], 76)
+        self.assertEqual(scherm.laatste_klik[1], 96)
         a = app.opslag.recente_antwoorden(app.kind.id, O.id, 2)
         self.assertTrue(a[0]["juist"], a)
 
@@ -245,7 +245,7 @@ class TestScherm(Basis):
     def test_dezelfde_paginas_op_elk_scherm(self):
         """"Het stond op pagina 2" klopt altijd: elke pagina begint op elke grootte met dezelfde regel."""
         begin = {}
-        for h, b in ((24, 80), (26, 90), (30, 100), (40, 120)):
+        for h, b in ((30, 120), (40, 120)):
             scherm, _ = self.speel_tekst("l5_bever", [curses.KEY_NPAGE, curses.KEY_NPAGE], hoogte=h, breedte=b)
             for beeld in scherm.beelden:
                 m = re.search(r"pagina (\d) van (\d)", beeld)
@@ -296,7 +296,7 @@ class TestScherm(Basis):
         self.assertEqual(kort, [])
 
     def test_elke_tekst_past_op_elke_grootte(self):
-        """De hele tekst juist en fout doorlopen (vraag, waar staat het, uitleg) op 80×24, 100×30 en 120×40: geen regel
+        """De hele tekst juist en fout doorlopen (vraag, waar staat het, uitleg) op 120×30 en 120×40: geen regel
         te breed of te hoog (speel_tekst kijkt de breedte na)."""
         for t in LZ.teksten():
             toetsen, n = [], 0
@@ -308,7 +308,7 @@ class TestScherm(Basis):
                     w = O.vraag(t, q, random.Random(0), waar=True)
                     toetsen += [*[curses.KEY_DOWN] * w.antwoord, OK, OK]   # juist, dan Enter = volgende vraag
                     n += 1
-            for h, b in ((24, 80), (30, 100), (40, 120)):
+            for h, b in ((30, 120), (40, 120)):
                 with self.subTest(tekst=t["id"], grootte=(h, b)):
                     scherm, a = self.speel_tekst(t["id"], toetsen, hoogte=h, breedte=b)
                     for beeld in scherm.beelden:

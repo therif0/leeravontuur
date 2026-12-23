@@ -299,7 +299,7 @@ class TestScherm(Basis):
                     (G.GETALLEN, lambda: G.GETALLEN.vraag(97, "schrijf_kies", random.Random(0),
                                                           G.GETALLEN.parameters("6")))]
         for o, maak in gevallen:
-            for h, b in ((24, 80), (40, 120)):
+            for h, b in ((30, 120), (40, 120)):
                 with self.subTest(o=o.id, grootte=(h, b)):
                     scherm, _ = self.speel_vast(o, maak, ["a"], hoogte=h, breedte=b)
                     for beeld in scherm.beelden:

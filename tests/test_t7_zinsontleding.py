@@ -215,7 +215,7 @@ class TestScherm(Basis):
             scherm, app = self.speel([*naar(o.id, "Enter", niveau=OK), *toetsen, ESC, ESC])
         for b in scherm.beelden:
             for regel in b.splitlines():
-                self.assertLessEqual(len(regel), 80, regel)
+                self.assertLessEqual(len(regel), 120, regel)
         return scherm, app.opslag.recente_antwoorden(app.kind.id, o.id, 5)
 
     def bouwvraag(self, seed=3):

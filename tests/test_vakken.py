@@ -1,18 +1,22 @@
 """De bouwstenen van de schermen 1.0 (werk/afgewerkt/schermen.md, fase 2): de indeling, en elk invoer-object en elk model past in
-zijn vak, op elke grootte (80×24, 120×40 en 240×67: de tty van het testkind)."""
+zijn vak, op elke grootte (120×30, 120×40 en 240×67: de tty van het testkind)."""
 
 import random
 import unittest
 
 from leeravontuur.kern import catalogus  # laadt alle onderwerpen
 from leeravontuur.kern import overzicht as OZ
+from leeravontuur.kern.instellingen import Instellingen
 from leeravontuur.kern.leerjaren import LEERJAREN
 from leeravontuur.kern.wiskunde import eenheden as E
 from leeravontuur.terminal import indeling as I
 from leeravontuur.terminal import modellen as M
+from leeravontuur.terminal import vak
+from leeravontuur.terminal.nepscherm import NepScherm
+from leeravontuur.terminal.scherm import Scherm
 from leeravontuur.terminal.werkwijze import INVOER
 
-GROOTTES = [(24, 80), (30, 100), (40, 120), (67, 240)]
+GROOTTES = [(30, 120), (36, 120), (40, 120), (67, 240)]
 ZADEN = range(6)
 
 
@@ -57,10 +61,28 @@ class Opnemer:
         return buf
 
     def maat(self):
-        return (24, 80)
+        return (30, 120)
 
     def __getattr__(self, naam):
         raise AttributeError(naam)
+
+
+class TestBladrand(unittest.TestCase):
+    def test_zonder_pijl_loopt_de_rand_door(self):
+        """De aanduiding van de pagina's (1.4.3): waar geen pijl staat, staat de rand en geen leeg zwart blokje; het
+        woord "pagina" staat op elke pagina op dezelfde plaats."""
+        plaatsen = set()
+        for nr, links, rechts in ((0, False, True), (1, True, True), (2, True, False)):
+            nep = NepScherm()
+            s = Scherm(nep, Instellingen(), kleuren=False)
+            r = I.Rechthoek(5, 0, 6, 100)
+            vak.teken(s, r.y, r.x, r.h, r.w, "Leerstof")
+            vak.blad_rand(s, r, "leerstof", nr, 3)
+            rij = nep.tekst().splitlines()[r.onder - 1]
+            self.assertEqual(("◀" in rij, "▶" in rij), (links, rechts), rij)
+            self.assertNotIn("   ", rij.rstrip())
+            plaatsen.add(rij.index("pagina"))
+        self.assertEqual(len(plaatsen), 1)
 
 
 class TestIndeling(unittest.TestCase):
@@ -82,25 +104,23 @@ class TestIndeling(unittest.TestCase):
                                                  (a, b))
 
     def test_groeit_tot_120_bij_40_en_staat_dan_in_het_midden(self):
-        self.assertEqual(I.blok(24, 80), I.Rechthoek(1, 0, 22, 80))
+        self.assertEqual(I.blok(30, 120), I.Rechthoek(1, 0, 28, 120))
         self.assertEqual(I.blok(40, 120), I.Rechthoek(1, 0, 38, 120))
         b = I.blok(67, 240)
         self.assertEqual((b.h, b.w), (38, 120))
         self.assertEqual((b.x, b.y), (60, 1 + (65 - 38) // 2))
 
-    def test_reeks_een_vak_vanaf_30_rijen(self):
-        self.assertFalse(I.oefenscherm(24, 80).groot)
-        self.assertEqual(I.oefenscherm(24, 80).reeks.h, 1)
-        self.assertTrue(I.oefenscherm(30, 100).groot)
-        self.assertEqual(I.oefenscherm(30, 100).reeks.h, 3)
+    def test_reeks_is_overal_een_vak(self):
+        for h, w in GROOTTES:
+            self.assertEqual(I.oefenscherm(h, w).reeks.h, 3)
 
     def test_klokvenster_open_geen_maatje_maar_de_kolom_blijft_vrij(self):
-        met, open_ = I.oefenscherm(24, 80), I.oefenscherm(24, 80, klokvenster=True)
+        met, open_ = I.oefenscherm(30, 120), I.oefenscherm(30, 120, klokvenster=True)
         self.assertIsNone(open_.maatje)
         self.assertEqual(open_.links.w, met.links.w)  # daar staat het venster
 
     def test_klad_alleen_als_er_plaats_is(self):
-        self.assertIsNone(I.oefenscherm(24, 80, klad=True, vraag_b=50).klad)
+        self.assertIsNone(I.oefenscherm(30, 120, klad=True, vraag_b=80).klad)
         ind = I.oefenscherm(40, 120, klad=True)
         self.assertEqual(ind.klad.w, I.KLAD_MAX)
         self.assertEqual(ind.links.rechts, ind.klad.x)
@@ -111,8 +131,8 @@ class TestIndeling(unittest.TestCase):
         self.assertEqual((vraag.onder, tip.h, tip.onder), (tip.y, I.TIP_H, spiek.y))
         self.assertEqual(spiek.onder, links.onder)
         self.assertIsNone(I.verdeel(links, 12, spiek=False)[2])  # een examen: geen spiekbrief
-        klein = I.oefenscherm(24, 80).links
-        self.assertIsNone(I.verdeel(klein, 15)[2])  # 80×24: geen plaats, F1 opent hem over het hele scherm
+        klein = I.oefenscherm(30, 120).links
+        self.assertIsNone(I.verdeel(klein, 20)[2])  # een hoge vraag: geen plaats, F1 opent hem over het hele scherm
 
 
 class TestPast(unittest.TestCase):
@@ -173,7 +193,7 @@ class TestPast(unittest.TestCase):
                     obj.plaatswaarden = pw
                 for h, w in GROOTTES:
                     ind, b = self.plaats(obj, h, w)
-                    vraag_h = 1 + (1 + 2 * ind.groot) + 1 + obj.hoogte() + 1 + 1 + 1  # band, lege rij, melding, rand
+                    vraag_h = 1 + 3 + 1 + obj.hoogte() + 1 + 1 + 1  # band, lege rij, melding, rand
                     with self.subTest(o=o.id, sleutel=v.sleutel, pw=pw, h=h, w=w):
                         self.assertLessEqual(vraag_h + 3, ind.links.h)  # + het vak Tip (3 rijen)
 

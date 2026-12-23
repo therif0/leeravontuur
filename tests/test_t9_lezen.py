@@ -207,13 +207,13 @@ class TestScherm(Basis):
         self.assertTrue(v.tekst)
 
     def test_elk_stukje_past_op_elke_grootte(self):
-        """Elk stukje, elke vraag fout beantwoord (denkfout en uitleg) op 80×24 en 120×40: niets te breed of te hoog."""
+        """Elk stukje, elke vraag fout beantwoord (denkfout en uitleg) op 120×30 en 120×40: niets te breed of te hoog."""
         for t in stukjes():
             toetsen = []
             for q in t["vragen"]:
                 v = TS.vraag(t, q, random.Random(0))
                 toetsen += [curses.KEY_NPAGE, LETTERS[(v.model.juist + 1) % len(v.model.opties)], OK]
-            for h, b in ((24, 80), (40, 120)):
+            for h, b in ((30, 120), (40, 120)):
                 with self.subTest(stukje=t["id"], grootte=(h, b)), vaste_stukjes([t["id"]]):
                     scherm, _ = self.speel([*naar(TS.id, "Enter", niveau=OK), *toetsen, ESC, ESC, ESC],
                                            hoogte=h, breedte=b)

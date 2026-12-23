@@ -249,7 +249,7 @@ class GewoneVraag:
             return None
         return v.model if t.goed is None else (v.model_na or v.model)
 
-    def vraag_inhoud(self, s, links, groot, v, t, bezig, max_y, krap=False, meten=False, naast_uitleg=None):
+    def vraag_inhoud(self, s, links, v, t, bezig, max_y, krap=False, meten=False, naast_uitleg=None):
         """Wat er in het vak Vraag staat, van boven naar onder: de vraag op de band (het antwoordvak erachter als het
         past), het model of de getallenlijn, dan het antwoordvak of het digitale klokje, de melding en de hint (na het
         nakijken de kop). Naast een hoog model (I.HOOG) komt dat laatste ernaast, zoals op het gewone scherm.
@@ -279,11 +279,11 @@ class GewoneVraag:
         top = links.y + 1
         hoog = 3 if breukvak and op_band else len(lijnen)  # het breukvak naast de vraag is 3 rijen hoog
         boven = (hoog - len(lijnen)) // 2 if op_band else 0
-        band_h = max(hoog, len(lijnen)) + 2 * groot
+        band_h = max(hoog, len(lijnen)) + 2  # een rij erboven en eronder
         for r in range(top, top + band_h):
             s.put(r, links.x + 2, " " * (links.w - 4), "band")
         for i, regel in enumerate(lijnen):
-            s.put(top + groot + boven + i, links.x + 4, regel, "vraag")
+            s.put(top + 1 + boven + i, links.x + 4, regel, "vraag")
         y = top + band_h + (0 if krap or lijn is not None else 1)  # aanduiden: de rij "Ingezoomd" is de lege rij
         rol = ("veld" if t.focus == ANTWOORD else "dim") if bezig else ("goedvak" if t.goed else "foutvak")
         actie = ("focus", ANTWOORD) if t.kb and bezig else None
@@ -291,9 +291,9 @@ class GewoneVraag:
         if vakje and op_band:
             ax = links.x + 4 + max(len(r) for r in lijnen) + 2
             if breukvak:
-                cursor = BR.teken_breukvak(s, top + groot, ax, t.buf, rol, actie, geheel)
+                cursor = BR.teken_breukvak(s, top + 1, ax, t.buf, rol, actie, geheel)
             else:
-                ay = top + groot + (len(lijnen) - 1) // 2  # naast een gestapelde vraag: op de rij van de strepen
+                ay = top + 1 + (len(lijnen) - 1) // 2  # naast een gestapelde vraag: op de rij van de strepen
                 s.tekstvak(ay, ax, t.buf, vak_b, rol, actie)
                 if v.eenheid:
                     s.put(ay, ax + vak_b + 3, v.eenheid, "vraag")
@@ -384,9 +384,8 @@ class GewoneVraag:
 
     def kies_indeling(self, v, t, bezig):
         """De indeling voor deze vraag: de eerste die past (gemeten op een _Meetvlak). Eerst met het maatje, dan
-        zonder; met een klad eerst een klad-kolom (het vak Vraag 36 breed, dan zo breed als kan), dan het klad onder
-        de vraag (als een breed model geen kolom toelaat); als het moet zonder lege rij onder de band (krap).
-        Past niets, dan de indeling die het minst tekortkomt. Geeft (indeling, klad onder?, krap?); de rijen onder Vraag
+        zonder; met een klad een klad-kolom (het vak Vraag 36 breed, dan zo breed als kan); als het moet zonder lege
+        rij onder de band (krap). Past niets, dan de indeling die het minst tekortkomt. Geeft (indeling, krap?); de rijen onder Vraag
         komen in self.reserve: bij een open tip (of na het nakijken de uitleg) zoveel als die helemaal nodig heeft,
         als de vraag dan nog past (PDCA 2)."""
         s = self.s
@@ -395,14 +394,13 @@ class GewoneVraag:
         klok = s.klokvenster is not None and s.klokvenster.toont()
         met_maatje = [True, False] if self.app.inst.avatar and not rustig else [False]
         if t.kb is None:
-            kandidaten = [(I.oefenscherm(h, w, maatje=m, klokvenster=klok), False) for m in met_maatje]
+            kandidaten = [I.oefenscherm(h, w, maatje=m, klokvenster=klok) for m in met_maatje]
         else:
             kandidaten = []
             for m in met_maatje:
                 breedst = I.blok(h, w).w - (I.MAATJE_B if m or klok else 0) - I.KLAD_MIN
                 for vb in dict.fromkeys((36, max(36, breedst))):
-                    kandidaten.append((I.oefenscherm(h, w, maatje=m, klokvenster=klok, klad=True, vraag_b=vb), False))
-            kandidaten += [(I.oefenscherm(h, w, maatje=m, klokvenster=klok), True) for m in met_maatje]
+                    kandidaten.append(I.oefenscherm(h, w, maatje=m, klokvenster=klok, klad=True, vraag_b=vb))
         uitleg = not bezig and self.hulp.uitleg_na
         tip = bezig and self.hulp.tips and (not rustig or t.tip)
         open_tip = self.taal(self.open_tip(t)) if tip else ""
@@ -410,38 +408,36 @@ class GewoneVraag:
         def tekort(ind, reserve, krap):
             meet = _Meetvlak(s)
             meet.klokvenster = None  # meten opent geen klokvenster (vraag_inhoud kent het al)
-            eind, _, nodig = self.vraag_inhoud(meet, ind.links, ind.groot, v, t, bezig, 0, krap, meten=True)
+            eind, _, nodig = self.vraag_inhoud(meet, ind.links, v, t, bezig, 0, krap, meten=True)
             b = ind.links.binnen
             return (max(0, eind - (ind.links.onder - 1 - reserve)) +
                     100 * max(0, nodig - b.w, meet.rechts - (b.x + b.w)))
         beste = None
-        for ind, onder in kandidaten:
-            if t.kb is not None and not onder and ind.klad is None:
-                continue  # geen plaats voor een klad-kolom
-            reserve = I.KLAD_ONDER if onder else (3 if tip or uitleg else 0)
+        for ind in kandidaten:
+            reserve = 3 if tip or uitleg else 0
             for krap in (False, True):
                 te_weinig = tekort(ind, reserve, krap)
                 if te_weinig == 0:
                     self.past, self.reserve = True, reserve
                     ruim = reserve
-                    if open_tip and not onder:
+                    if open_tip:
                         ruim = self.tip_rijen(ind.links, open_tip)
-                    elif uitleg and not onder and reserve:  # na het nakijken: plaats voor de hele uitleg
+                    elif uitleg and reserve:  # na het nakijken: plaats voor de hele uitleg
                         rijen = uitleg_regels(self.uitleg_gewoon(ind, t), I.Rechthoek(0, 0, 3, ind.links.w).binnen.w)
                         ruim = 2 + len(rijen) if rijen else reserve
                     for krap_tip in dict.fromkeys((krap, True)):  # dezelfde indeling, met plaats voor alles
                         if ruim > reserve and tekort(ind, ruim, krap_tip) == 0:
                             self.reserve = ruim
-                            return ind, onder, krap_tip
-                    return ind, onder, krap
+                            return ind, krap_tip
+                    return ind, krap
                 if beste is None or te_weinig < beste[0]:
-                    beste = (te_weinig, ind, onder, krap, reserve)
-        self.past, self.reserve = False, beste[4]  # voor de tests: niets paste (de indeling die het minst tekortkomt)
-        return beste[1:4]
+                    beste = (te_weinig, ind, krap, reserve)
+        self.past, self.reserve = False, beste[3]  # voor de tests: niets paste (de indeling die het minst tekortkomt)
+        return beste[1:3]
 
     def teken_gewoon(self, o, v, t, soort, ses, nr, resultaten, vrij, spiek, aantal, periode):
         """Bovenaan de reeks; links Vraag (de band, het model, het antwoordvak, de melding en de hint), Tip (na het
-        nakijken de uitleg) en de Spiekbrief; het klad in een kolom ernaast (of onder de vraag); rechts het maatje.
+        nakijken de uitleg) en de Spiekbrief; het klad in een kolom ernaast; rechts het maatje.
         Rustig: alleen Vraag en Klad."""
         s = self.s
         rustig = self.app.inst.rustig
@@ -449,49 +445,33 @@ class GewoneVraag:
         model = self.huidig_model(v, t)
         if isinstance(model, Wijzerklok) and s.klokvenster is not None:  # eerst de klok in het venster zetten (of
             M.teken_model(_Meetvlak(s), 0, model, uitslag=t.goed, tekst=v.tekst)  # niet): dan weet toont() het
-        ind, onder, krap = self.kies_indeling(v, t, bezig)
-        links, groot = ind.links, ind.groot
+        ind, krap = self.kies_indeling(v, t, bezig)
+        links = ind.links
         if not rustig:
             self.teken_reeks(ind, ses, nr, resultaten, vrij, t.goed)
         tip = bezig and self.hulp.tips and (not rustig or t.tip)
-        reserve = self.reserve  # de rijen onder Vraag: het klad, of Tip (de hele open tip als dat kan) of de uitleg
+        reserve = self.reserve  # de rijen onder Vraag: Tip (de hele open tip als dat kan) of de uitleg
         self.uitleg_naast = False
-        naast_uitleg = self.uitleg_gewoon(ind, t) if not bezig and not onder and self.hulp.uitleg_na else None
-        y, cursor, _ = self.vraag_inhoud(s, links, groot, v, t, bezig, links.onder - 1 - reserve, krap,
+        naast_uitleg = self.uitleg_gewoon(ind, t) if not bezig and self.hulp.uitleg_na else None
+        y, cursor, _ = self.vraag_inhoud(s, links, v, t, bezig, links.onder - 1 - reserve, krap,
                                          naast_uitleg=naast_uitleg)
         vraag_h = min(y - links.y + 1, links.h - reserve)
         tip_r = spiek_r = None
-        if onder:  # het klad onder de vraag, met Tip (of de uitleg) ernaast; geen spiekbrief
-            vraag_r = I.Rechthoek(links.y, links.x, vraag_h, links.w)
-            ry, rh = vraag_r.onder, links.onder - vraag_r.onder
-            zij = tip or (not bezig and self.hulp.uitleg_na)
-
-            def klad_r(zij):
-                kw = max(I.KLAD_MIN, min(I.KLAD_MAX, links.w // 2)) if zij else links.w
-                return I.Rechthoek(ry, links.rechts - kw, rh, kw)
-            ind = dataclasses.replace(ind, klad=klad_r(zij))
-            uitleg = [] if bezig else self.uitleg_gewoon(ind, t)
-            if not bezig and not uitleg:
-                zij = False
-                ind = dataclasses.replace(ind, klad=klad_r(False))
-            if zij:
-                tip_r = I.Rechthoek(ry, links.x, rh, links.w - ind.klad.w)
-        else:
-            uitleg = [] if bezig or self.uitleg_naast else self.uitleg_gewoon(ind, t)
-            if tip:
-                vraag_r, tip_r, spiek_r = self.verdeel_tip(
-                    links, vraag_h, spiek and not rustig and getattr(o, "leerstof_tijdens_vraag", True),
-                    self.taal(self.open_tip(t)))
-            elif uitleg:
-                vraag_r, tip_r, spiek_r = self.verdeel_uitleg(links, vraag_h, spiek and not rustig, uitleg)
-            else:  # een examen, Rustig zonder tip, of niets uit te leggen: de vraag krijgt de vrije plaats
-                vraag_r = links
-            if spiek_r and ind.klad:  # de Leerstof over de hele breedte; het klad stopt erboven (#127)
-                smal = dataclasses.replace(ind, klad=I.Rechthoek(ind.klad.y, ind.klad.x, spiek_r.y - ind.klad.y,
-                                                                 ind.klad.w))
-                if self.zo_in_kolom(smal, t) == self.zo_in_kolom(ind, t):  # "Zo kan het" verhuist niet
-                    spiek_r = I.Rechthoek(spiek_r.y, links.x, spiek_r.h, ind.klad.rechts - links.x)
-                    ind = smal
+        uitleg = [] if bezig or self.uitleg_naast else self.uitleg_gewoon(ind, t)
+        if tip:
+            vraag_r, tip_r, spiek_r = self.verdeel_tip(
+                links, vraag_h, spiek and not rustig and getattr(o, "leerstof_tijdens_vraag", True),
+                self.taal(self.open_tip(t)))
+        elif uitleg:
+            vraag_r, tip_r, spiek_r = self.verdeel_uitleg(links, vraag_h, spiek and not rustig, uitleg)
+        else:  # een examen, Rustig zonder tip, of niets uit te leggen: de vraag krijgt de vrije plaats
+            vraag_r = links
+        if spiek_r and ind.klad:  # de Leerstof over de hele breedte; het klad stopt erboven (#127)
+            smal = dataclasses.replace(ind, klad=I.Rechthoek(ind.klad.y, ind.klad.x, spiek_r.y - ind.klad.y,
+                                                             ind.klad.w))
+            if self.zo_in_kolom(smal, t) == self.zo_in_kolom(ind, t):  # "Zo kan het" verhuist niet
+                spiek_r = I.Rechthoek(spiek_r.y, links.x, spiek_r.h, ind.klad.rechts - links.x)
+                ind = smal
         titel, niveau = self.vraag_titel(links, soort, nr, vrij, t.goed)
         vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau,
                   "F3 alles" if rustig else "F3 rustig", RUSTIG)

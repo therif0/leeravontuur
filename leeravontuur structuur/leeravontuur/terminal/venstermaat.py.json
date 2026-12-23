@@ -1,0 +1,125 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/venstermaat.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 59,
+ "source_sha256": "6c018aa8cc2f062611893a4175365a653e0ac3b5ea5f00e2d5c8613d69c9d167",
+ "purpose": "Asks the terminal itself for a big enough window, before curses starts.",
+ "details": "Sends the standard resize code (CSI 8;rows;columns t) and waits at most half a second. Many terminals refuse; then nothing changes and the Venster screen explains what to do. It never raises.",
+ "module_docstring": "Het venster zelf de goede maat laten nemen, vóór curses start (werk/afgewerkt/venstergrootte.md).",
+ "imports": [
+  {"module": "os", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "sys", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {"module": "time", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["schermmaat"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/schermmaat.py"],
+   "internal": true
+  },
+  {"module": "ctypes", "names": [], "alias": null, "line": 28, "resolves_to": [], "internal": false}
+ ],
+ "imported_by": ["leeravontuur/__main__.py", "tests/test_venstermaat.py"],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "WACHT",
+   "line": 12,
+   "value_type": "Constant",
+   "value_preview": "0.5",
+   "explanation": "The longest wait for the window to grow, in seconds."
+  },
+  {
+   "name": "STAP",
+   "line": 13,
+   "value_type": "Constant",
+   "value_preview": "0.05",
+   "explanation": "The time between two measurements."
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "maat",
+   "qualname": "maat",
+   "kind": "function",
+   "lines": [16, 21],
+   "params": [
+    {"name": "uit", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De maat van de terminal nu: (breedte, hoogte), of None als het geen terminal is.",
+   "explanation": "The size of the terminal as (width, height), or None when the output is not a terminal.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".fileno", ".isatty", "os.get_terminal_size", "tuple"],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "codes_aan",
+   "qualname": "codes_aan",
+   "kind": "function",
+   "lines": [24, 34],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Windows: het gewone consolevenster begrijpt de code pas als dat aangezet is. Geeft False als het niet lukt.",
+   "explanation": "Windows: switches on terminal codes in the console; False when that fails.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [
+    ".GetConsoleMode",
+    ".GetStdHandle",
+    ".SetConsoleMode",
+    "bool",
+    "ctypes.byref",
+    "ctypes.c_uint32",
+    "ctypes.c_void_p"
+   ],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/venstermaat.py::vraag", "lines": [47]}
+   ]
+  },
+  {
+   "name": "vraag",
+   "qualname": "vraag",
+   "kind": "function",
+   "lines": [37, 59],
+   "params": [
+    {"name": "uit", "kind": "positional", "default": "None", "annotation": null},
+    {"name": "meet", "kind": "positional", "default": "maat", "annotation": null},
+    {"name": "wacht", "kind": "positional", "default": "time.sleep", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Is het venster te klein: vraag de kleinste goede maat (nooit kleiner dan nu). Geeft True als het nu past.",
+   "explanation": "Asks for the minimum when the window is too small; True when it fits (already or after asking).",
+   "calls": [
+    {"target": "leeravontuur/kern/schermmaat.py::is_genoeg", "lines": [57]},
+    {"target": "leeravontuur/kern/schermmaat.py::te_vragen", "lines": [43]},
+    {"target": "leeravontuur/terminal/venstermaat.py::codes_aan", "lines": [47]}
+   ],
+   "unresolved_calls": [
+    {"expr": "meet", "lines": [40, 56], "candidates": [], "candidates_count": 0},
+    {"expr": "wacht", "lines": [55], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": [".flush", ".write", "range", "round"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/__main__.py::main", "lines": [216]},
+    {
+     "caller": "tests/test_venstermaat.py::TestVragen.test_geen_terminal_geen_vraag_en_nooit_een_fout",
+     "lines": [35, 38]
+    },
+    {"caller": "tests/test_venstermaat.py::TestVragen.vraag", "lines": [16]}
+   ]
+  }
+ ]
+}

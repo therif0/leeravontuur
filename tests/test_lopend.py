@@ -470,7 +470,7 @@ class TestAlles(Scherm):
         st, = self.standen()
         self.assertEqual((st.modus, st.totaal), ("fouten_opnieuw", 10))
         scherm, _ = self.speel([*VERDER], opslag=self.o)
-        self.assertTrue(self.ergens(scherm, "… · vraag 1 van 10"))   # een lange naam: de plaats blijft leesbaar
+        self.assertTrue(self.ergens(scherm, " · vraag 1 van 10"))   # ook met een lange naam
 
     def test_herhaalvragen(self):
         for t in (6, 7, 8):

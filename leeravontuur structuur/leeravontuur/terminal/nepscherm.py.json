@@ -3,18 +3,26 @@
  "path": "leeravontuur/terminal/nepscherm.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 160,
- "source_sha256": "0a77368f7f75c090d065ddf0ff428dd78481f4a7a4de5fbc20d842263cdf1060",
+ "lines": 161,
+ "source_sha256": "fbd89a2f227cfec73bef6d173d9c845250fc1ee22895a3e5011ebd096c1b2d23",
  "purpose": "A fake curses window to test screens without a real terminal (also in CI on Windows and macOS), plus a fake clock window.",
  "details": "Keys are given as characters, curses codes or mouse actions: ('klik', y, x), ('klik_op', action) (click the zone with that action, so a test stays right when a panel moves; GeenZone if none), ('wiel', 1/-1), ('wacht',) and ('grootte', h, w) to resize. The screen text is recorded at every refresh; drawing very often without waiting for a key raises HangtFout (an endless loop). NepKlokvenster is a clock window without a process that records what it was sent and hands out prepared messages.",
  "module_docstring": "Een nagemaakt curses-venster om schermen te testen zonder echte terminal (ook in CI op Windows/macOS).",
  "imports": [
   {"module": "curses", "names": [], "alias": null, "line": 13, "resolves_to": [], "internal": false},
   {
+   "module": "leeravontuur.kern.schermmaat",
+   "names": ["MINIMUM"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/kern/schermmaat.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.terminal.venster",
    "names": ["Klokvenster"],
    "alias": null,
-   "line": 15,
+   "line": 16,
    "resolves_to": ["leeravontuur/terminal/venster.py"],
    "internal": true
   }
@@ -35,6 +43,7 @@
   "tests/test_stopslot.py",
   "tests/test_taal_scherm.py",
   "tests/test_taal_werkwoorden.py",
+  "tests/test_vakken.py",
   "tests/test_vraagstukken.py",
   "tests/test_w5_meten.py",
   "tests/test_w6_data.py",
@@ -47,7 +56,7 @@
  "constants": [
   {
    "name": "MAX_ZONDER_TOETS",
-   "line": 30,
+   "line": 31,
    "value_type": "Constant",
    "value_preview": "200",
    "explanation": "How many refreshes without a key count as hanging."
@@ -58,64 +67,64 @@
   {
    "name": "ToetsenOp",
    "qualname": "ToetsenOp",
-   "lines": [18, 19],
+   "lines": [19, 20],
    "bases": ["Exception"],
    "decorators": [],
    "docstring": "Alle opgegeven toetsen zijn gebruikt.",
    "explanation": "All given keys were used.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/nepscherm.py::NepScherm.get_wch", "lines": [87]}
+    {"caller": "leeravontuur/terminal/nepscherm.py::NepScherm.get_wch", "lines": [88]}
    ],
    "methods": []
   },
   {
    "name": "GeenZone",
    "qualname": "GeenZone",
-   "lines": [22, 23],
+   "lines": [23, 24],
    "bases": ["AssertionError"],
    "decorators": [],
    "docstring": "(\"klik_op\", actie): er staat geen klikzone met die actie op het scherm.",
    "explanation": "A click on an action that has no click zone on screen.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/nepscherm.py::NepScherm.plek_van", "lines": [123]}
+    {"caller": "leeravontuur/terminal/nepscherm.py::NepScherm.plek_van", "lines": [124]}
    ],
    "methods": []
   },
   {
    "name": "HangtFout",
    "qualname": "HangtFout",
-   "lines": [26, 27],
+   "lines": [27, 28],
    "bases": ["Exception"],
    "decorators": [],
    "docstring": "Het scherm wordt steeds opnieuw getekend zonder dat het op een toets wacht (een eindeloze lus).",
    "explanation": "A screen redraws endlessly without waiting for a key.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/nepscherm.py::NepScherm.refresh", "lines": [79]}
+    {"caller": "leeravontuur/terminal/nepscherm.py::NepScherm.refresh", "lines": [80]}
    ],
    "methods": []
   },
   {
    "name": "NepScherm",
    "qualname": "NepScherm",
-   "lines": [33, 134],
+   "lines": [34, 135],
    "bases": [],
    "decorators": [],
    "docstring": "",
    "explanation": "The fake window.",
    "attributes": [
-    {"name": "nep", "line": 34, "scope": "class", "value_preview": "True"},
-    {"name": "schermmaat", "line": 35, "scope": "class", "value_preview": "False"},
-    {"name": "schermmaat", "line": 39, "scope": "instance", "value_preview": null},
-    {"name": "toetsen", "line": 40, "scope": "instance", "value_preview": null},
-    {"name": "raster", "line": 41, "scope": "instance", "value_preview": null},
-    {"name": "beelden", "line": 42, "scope": "instance", "value_preview": null},
-    {"name": "_muis", "line": 43, "scope": "instance", "value_preview": null},
-    {"name": "_zonder_toets", "line": 44, "scope": "instance", "value_preview": null},
-    {"name": "zones", "line": 45, "scope": "instance", "value_preview": null},
-    {"name": "laatste_klik", "line": 100, "scope": "instance", "value_preview": null}
+    {"name": "nep", "line": 35, "scope": "class", "value_preview": "True"},
+    {"name": "schermmaat", "line": 36, "scope": "class", "value_preview": "False"},
+    {"name": "schermmaat", "line": 40, "scope": "instance", "value_preview": null},
+    {"name": "toetsen", "line": 41, "scope": "instance", "value_preview": null},
+    {"name": "raster", "line": 42, "scope": "instance", "value_preview": null},
+    {"name": "beelden", "line": 43, "scope": "instance", "value_preview": null},
+    {"name": "_muis", "line": 44, "scope": "instance", "value_preview": null},
+    {"name": "_zonder_toets", "line": 45, "scope": "instance", "value_preview": null},
+    {"name": "zones", "line": 46, "scope": "instance", "value_preview": null},
+    {"name": "laatste_klik", "line": 101, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "tests/test_cijferen.py::TestPlaatswaarden.teken", "lines": [165]},
@@ -139,8 +148,8 @@
     {"caller": "tests/test_ouder.py::TestStoppenOpSlot.als_ouder", "lines": [293]},
     {"caller": "tests/test_ouder.py::TestToegang.test_meteen_ouderdeel_met_argument", "lines": [75]},
     {"caller": "tests/test_schermen.py::Basis.speel", "lines": [116]},
-    {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1153]},
-    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1101]},
+    {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1170]},
+    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1118]},
     {"caller": "tests/test_stabiliteit.py::TestAapjes.gericht", "lines": [321]},
     {"caller": "tests/test_stabiliteit.py::TestAapjes.test_aapjes", "lines": [261]},
     {"caller": "tests/test_stabiliteit.py::TestAapjes.test_aapjes_vanaf_de_eerste_start", "lines": [287]},
@@ -150,6 +159,7 @@
      "caller": "tests/test_stopslot.py::TestOuderOpentHetSlot.test_met_ouder_slot_af_dan_een_gewone_start",
      "lines": [129]
     },
+    {"caller": "tests/test_vakken.py::TestBladrand.test_zonder_pijl_loopt_de_rand_door", "lines": [76]},
     {
      "caller": "tests/test_vraagstukken.py::TestInvoer.test_tijdstip_als_op_een_digitaal_klokje",
      "lines": [408, 412]
@@ -179,12 +189,12 @@
      "name": "__init__",
      "qualname": "NepScherm.__init__",
      "kind": "method",
-     "lines": [37, 45],
+     "lines": [38, 46],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "toetsen", "kind": "positional", "default": "()", "annotation": null},
-      {"name": "hoogte", "kind": "positional", "default": "24", "annotation": null},
-      {"name": "breedte", "kind": "positional", "default": "80", "annotation": null},
+      {"name": "hoogte", "kind": "positional", "default": "MINIMUM[1]", "annotation": null},
+      {"name": "breedte", "kind": "positional", "default": "MINIMUM[0]", "annotation": null},
       {"name": "schermmaat", "kind": "positional", "default": "False", "annotation": null}
      ],
      "returns": null,
@@ -217,8 +227,8 @@
       {"caller": "tests/test_ouder.py::TestStoppenOpSlot.als_ouder", "lines": [293]},
       {"caller": "tests/test_ouder.py::TestToegang.test_meteen_ouderdeel_met_argument", "lines": [75]},
       {"caller": "tests/test_schermen.py::Basis.speel", "lines": [116]},
-      {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1153]},
-      {"caller": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1101]},
+      {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1170]},
+      {"caller": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1118]},
       {"caller": "tests/test_stabiliteit.py::TestAapjes.gericht", "lines": [321]},
       {"caller": "tests/test_stabiliteit.py::TestAapjes.test_aapjes", "lines": [261]},
       {"caller": "tests/test_stabiliteit.py::TestAapjes.test_aapjes_vanaf_de_eerste_start", "lines": [287]},
@@ -231,6 +241,7 @@
        "caller": "tests/test_stopslot.py::TestOuderOpentHetSlot.test_met_ouder_slot_af_dan_een_gewone_start",
        "lines": [129]
       },
+      {"caller": "tests/test_vakken.py::TestBladrand.test_zonder_pijl_loopt_de_rand_door", "lines": [76]},
       {
        "caller": "tests/test_vraagstukken.py::TestInvoer.test_tijdstip_als_op_een_digitaal_klokje",
        "lines": [408, 412]
@@ -260,7 +271,7 @@
      "name": "getmaxyx",
      "qualname": "NepScherm.getmaxyx",
      "kind": "method",
-     "lines": [48, 49],
+     "lines": [49, 50],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -278,7 +289,7 @@
      "name": "keypad",
      "qualname": "NepScherm.keypad",
      "kind": "method",
-     "lines": [51, 52],
+     "lines": [52, 53],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "aan", "kind": "positional", "default": null, "annotation": null}
@@ -297,7 +308,7 @@
      "name": "timeout",
      "qualname": "NepScherm.timeout",
      "kind": "method",
-     "lines": [54, 55],
+     "lines": [55, 56],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "ms", "kind": "positional", "default": null, "annotation": null}
@@ -316,7 +327,7 @@
      "name": "erase",
      "qualname": "NepScherm.erase",
      "kind": "method",
-     "lines": [57, 58],
+     "lines": [58, 59],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -329,14 +340,14 @@
      "external_calls": ["range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/nepscherm.py::NepScherm.get_wch", "lines": [94]}
+      {"caller": "leeravontuur/terminal/nepscherm.py::NepScherm.get_wch", "lines": [95]}
      ]
     },
     {
      "name": "addstr",
      "qualname": "NepScherm.addstr",
      "kind": "method",
-     "lines": [60, 66],
+     "lines": [61, 67],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -358,7 +369,7 @@
      "name": "move",
      "qualname": "NepScherm.move",
      "kind": "method",
-     "lines": [68, 69],
+     "lines": [69, 70],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -378,7 +389,7 @@
      "name": "instr",
      "qualname": "NepScherm.instr",
      "kind": "method",
-     "lines": [71, 74],
+     "lines": [72, 75],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -399,7 +410,7 @@
      "name": "refresh",
      "qualname": "NepScherm.refresh",
      "kind": "method",
-     "lines": [76, 82],
+     "lines": [77, 83],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -408,8 +419,8 @@
      "docstring": "",
      "explanation": "Records the screen text as a picture when it changed; raises HangtFout after 200 refreshes without a key.",
      "calls": [
-      {"target": "leeravontuur/terminal/nepscherm.py::HangtFout", "lines": [79]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.tekst", "lines": [80]}
+      {"target": "leeravontuur/terminal/nepscherm.py::HangtFout", "lines": [80]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.tekst", "lines": [81]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -420,7 +431,7 @@
      "name": "get_wch",
      "qualname": "NepScherm.get_wch",
      "kind": "method",
-     "lines": [84, 108],
+     "lines": [85, 109],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -429,9 +440,9 @@
      "docstring": "",
      "explanation": "Gives the next prepared key; turns clicks, wheel and resize into the matching curses events; raises ToetsenOp when keys run out.",
      "calls": [
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.erase", "lines": [94]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.plek_van", "lines": [97, 99]},
-      {"target": "leeravontuur/terminal/nepscherm.py::ToetsenOp", "lines": [87]}
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.erase", "lines": [95]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.plek_van", "lines": [98, 100]},
+      {"target": "leeravontuur/terminal/nepscherm.py::ToetsenOp", "lines": [88]}
      ],
      "unresolved_calls": [],
      "external_calls": ["curses.error", "getattr", "isinstance"],
@@ -442,7 +453,7 @@
      "name": "getmouse",
      "qualname": "NepScherm.getmouse",
      "kind": "method",
-     "lines": [110, 111],
+     "lines": [111, 112],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -460,7 +471,7 @@
      "name": "plek_van",
      "qualname": "NepScherm.plek_van",
      "kind": "method",
-     "lines": [114, 123],
+     "lines": [115, 124],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "actie", "kind": "positional", "default": null, "annotation": null},
@@ -471,20 +482,20 @@
      "docstring": "(y, x) van de laatst getekende zone met deze actie; met rand: het meest rechtse vakje van de zones met deze actie ((\"klik_rand\", actie): naast de tekst klikken).",
      "explanation": "(y, x) of the last drawn click zone with an action; GeenZone if none.",
      "calls": [
-      {"target": "leeravontuur/terminal/nepscherm.py::GeenZone", "lines": [123]}
+      {"target": "leeravontuur/terminal/nepscherm.py::GeenZone", "lines": [124]}
      ],
      "unresolved_calls": [],
      "external_calls": ["max"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/nepscherm.py::NepScherm.get_wch", "lines": [97, 99]}
+      {"caller": "leeravontuur/terminal/nepscherm.py::NepScherm.get_wch", "lines": [98, 100]}
      ]
     },
     {
      "name": "tekst",
      "qualname": "NepScherm.tekst",
      "kind": "method",
-     "lines": [125, 126],
+     "lines": [126, 127],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -497,14 +508,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/nepscherm.py::NepScherm.refresh", "lines": [80]}
+      {"caller": "leeravontuur/terminal/nepscherm.py::NepScherm.refresh", "lines": [81]}
      ]
     },
     {
      "name": "zoek",
      "qualname": "NepScherm.zoek",
      "kind": "method",
-     "lines": [128, 134],
+     "lines": [129, 135],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "woord", "kind": "positional", "default": null, "annotation": null}
@@ -524,42 +535,42 @@
   {
    "name": "NepKlokvenster",
    "qualname": "NepKlokvenster",
-   "lines": [137, 160],
+   "lines": [138, 161],
    "bases": ["Klokvenster"],
    "decorators": [],
    "docstring": "Een klokvenster zonder proces, voor schermtests: bewaart wat het venster kreeg, en geeft `berichten` (bv. {\"klik\": [0, -50]} of {\"toets\": \"Enter\"}) door zodra het venster te zien is, zoals een echt kind.",
    "explanation": "The fake clock window.",
    "attributes": [
-    {"name": "wacht", "line": 143, "scope": "instance", "value_preview": null},
-    {"name": "gekregen", "line": 144, "scope": "instance", "value_preview": null},
-    {"name": "proc", "line": 147, "scope": "instance", "value_preview": null}
+    {"name": "wacht", "line": 144, "scope": "instance", "value_preview": null},
+    {"name": "gekregen", "line": 145, "scope": "instance", "value_preview": null},
+    {"name": "proc", "line": 148, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {
      "caller": "tests/test_oefenscherm.py::TestModellen.test_invoer_objecten_in_het_vak_vraag",
-     "lines": [527]
+     "lines": [538]
     },
     {
      "caller": "tests/test_oefenscherm.py::TestModellen.test_klokje_naast_de_wijzerklok_en_het_klokvenster",
-     "lines": [479]
+     "lines": [490]
     },
     {
      "caller": "tests/test_schermen.py::TestKlokvenster.test_f2_klok_in_de_terminal_en_terug",
-     "lines": [657, 664]
+     "lines": [674, 681]
     },
-    {"caller": "tests/test_schermen.py::TestKlokvenster.test_lezen_in_het_venster", "lines": [621]},
+    {"caller": "tests/test_schermen.py::TestKlokvenster.test_lezen_in_het_venster", "lines": [638]},
     {
      "caller": "tests/test_schermen.py::TestKlokvenster.test_tekst_blijft_links_van_het_venster",
-     "lines": [670]
+     "lines": [687]
     },
     {
      "caller": "tests/test_schermen.py::TestKlokvenster.test_venster_gesloten_dan_klok_in_de_terminal",
-     "lines": [649]
+     "lines": [666]
     },
-    {"caller": "tests/test_schermen.py::TestKlokvenster.test_versleepte_plek_onthouden", "lines": [680]},
+    {"caller": "tests/test_schermen.py::TestKlokvenster.test_versleepte_plek_onthouden", "lines": [697]},
     {
      "caller": "tests/test_schermen.py::TestKlokvenster.test_wijzers_zetten_met_een_klik_in_het_venster",
-     "lines": [637]
+     "lines": [654]
     }
    ],
    "methods": [
@@ -567,7 +578,7 @@
      "name": "__init__",
      "qualname": "NepKlokvenster.__init__",
      "kind": "method",
-     "lines": [141, 144],
+     "lines": [142, 145],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "berichten", "kind": "positional", "default": "()", "annotation": null}
@@ -577,7 +588,7 @@
      "docstring": "",
      "explanation": "A clock window with prepared messages and a record of what it received.",
      "calls": [
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster.__init__", "lines": [142]}
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster.__init__", "lines": [143]}
      ],
      "unresolved_calls": [],
      "external_calls": ["list", "super"],
@@ -585,29 +596,29 @@
      "called_by": [
       {
        "caller": "tests/test_oefenscherm.py::TestModellen.test_invoer_objecten_in_het_vak_vraag",
-       "lines": [527]
+       "lines": [538]
       },
       {
        "caller": "tests/test_oefenscherm.py::TestModellen.test_klokje_naast_de_wijzerklok_en_het_klokvenster",
-       "lines": [479]
+       "lines": [490]
       },
       {
        "caller": "tests/test_schermen.py::TestKlokvenster.test_f2_klok_in_de_terminal_en_terug",
-       "lines": [657, 664]
+       "lines": [674, 681]
       },
-      {"caller": "tests/test_schermen.py::TestKlokvenster.test_lezen_in_het_venster", "lines": [621]},
+      {"caller": "tests/test_schermen.py::TestKlokvenster.test_lezen_in_het_venster", "lines": [638]},
       {
        "caller": "tests/test_schermen.py::TestKlokvenster.test_tekst_blijft_links_van_het_venster",
-       "lines": [670]
+       "lines": [687]
       },
       {
        "caller": "tests/test_schermen.py::TestKlokvenster.test_venster_gesloten_dan_klok_in_de_terminal",
-       "lines": [649]
+       "lines": [666]
       },
-      {"caller": "tests/test_schermen.py::TestKlokvenster.test_versleepte_plek_onthouden", "lines": [680]},
+      {"caller": "tests/test_schermen.py::TestKlokvenster.test_versleepte_plek_onthouden", "lines": [697]},
       {
        "caller": "tests/test_schermen.py::TestKlokvenster.test_wijzers_zetten_met_een_klik_in_het_venster",
-       "lines": [637]
+       "lines": [654]
       }
      ]
     },
@@ -615,7 +626,7 @@
      "name": "_start",
      "qualname": "NepKlokvenster._start",
      "kind": "method",
-     "lines": [146, 148],
+     "lines": [147, 149],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -633,7 +644,7 @@
      "name": "_stuur",
      "qualname": "NepKlokvenster._stuur",
      "kind": "method",
-     "lines": [150, 152],
+     "lines": [151, 153],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "bericht", "kind": "kwarg", "default": null, "annotation": null}
@@ -652,7 +663,7 @@
      "name": "stop",
      "qualname": "NepKlokvenster.stop",
      "kind": "method",
-     "lines": [154, 155],
+     "lines": [155, 156],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -670,7 +681,7 @@
      "name": "volgende",
      "qualname": "NepKlokvenster.volgende",
      "kind": "method",
-     "lines": [157, 160],
+     "lines": [158, 161],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -679,12 +690,12 @@
      "docstring": "",
      "explanation": "When visible, hands out the next prepared message as if the child did it.",
      "calls": [
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster.volgende", "lines": [160]}
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster.volgende", "lines": [161]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.uit.put",
-       "lines": [159],
+       "lines": [160],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       }
