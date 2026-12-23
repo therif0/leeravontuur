@@ -118,9 +118,15 @@ Een nieuwe installatie, en één keer ook een bestaande: een **volwassene** stel
 
 `Esc` = later: het kind kan dan gewoon oefenen, en bij de volgende start komt het welkom terug, tot het gedaan is.
 
-**Elk kind** (ook een bestaand) krijgt daarna één keer twee vragen:
+**Elk kind** (ook een bestaand) krijgt daarna één keer drie vragen:
 
-- **Wat vind je nog moeilijk?** Het vinkt aan wat het moeilijk vindt (`Esc` = niets). Die thema's staan dan klaar in
+- **Wat heb je nog niet geleerd in de klas?** Elke klas volgt haar eigen volgorde. Wat het kind aanvinkt, vraagt het
+  programma nog niet: niet bij Voor jou, Herhalen of de instaptoets. In het menu blijft het open, met *nog niet geleerd*
+  erbij. Opent het kind het later, dan vraagt het programma of het dit intussen leerde.
+
+  ![Nog niet geleerd](beelden/welkom-geleerd.svg)
+
+- **Wat vind je nog moeilijk?** Het vinkt van de rest aan wat het moeilijk vindt (`Esc` = niets). Die thema's staan dan klaar in
   [Gemengd oefenen](herhalen.md#gemengd-oefenen), en ouder/leraar ziet ze bij Kinderen › het kind.
 
   ![Wat vind je moeilijk?](beelden/welkom-moeilijk.svg)
@@ -169,7 +175,7 @@ dagen). Daaruit komen voorstellen, bij **★ Voor jou** in het hoofdmenu. Het ki
   krijgt geen check: er is niets om mee te vergelijken.
 - **Een uitdaging**, voor wie een domein op *Heel moeilijk* beheerst (minstens 20 antwoorden, 85 % juist): na Breuken een
   vraagstuk, na Getallen een Speurneus, na Hoofdrekenen de tafels in 60 seconden, na een domein van Frans Heel Frans.
-- **Instaptoets** (zolang die niet gedaan is) en **Wat vind je moeilijk?**: ook voor wie deze vragen bij de start
+- **Instaptoets** (zolang die niet gedaan is), **Wat vind je moeilijk?** en **Wat heb je nog niet geleerd?**: ook voor wie deze vragen bij de start
   oversloeg, of van gedacht verandert.
 
 Ouder/leraar krijgt ook voorstellen, voor het [leerjaar en het niveau](ouderdeel.md#leerjaar-en-niveau).

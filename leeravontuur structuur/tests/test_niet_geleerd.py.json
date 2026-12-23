@@ -1,0 +1,689 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_niet_geleerd.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 156,
+ "source_sha256": "1e33b30210a341ea0639f81d309acf407992fbfda6acd8fbb898bdf6405c577a",
+ "purpose": "Tests of 'not taught in class yet'.",
+ "details": "The core rules, the child's screens and the parent's screen.",
+ "module_docstring": "Nog niet geleerd in de klas (1.24.0, kern/niet_geleerd.py): iets anders dan moeilijk. Het programma vraagt het niet uit zichzelf, maar het menu blijft open.",
+ "imports": [
+  {"module": "unittest", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {
+   "module": "dataclasses",
+   "names": ["replace"],
+   "alias": null,
+   "line": 5,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["herhaling", "klok", "wachtwoord"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/herhaling.py",
+    "leeravontuur/kern/klok.py",
+    "leeravontuur/kern/wachtwoord.py"
+   ],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["niet_geleerd"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/niet_geleerd.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["onboarding"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/onboarding.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.instellingen",
+   "names": ["Instellingen"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/instellingen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.opslag",
+   "names": ["Opslag"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/opslag.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_ouder",
+   "names": ["WW", "OuderBasis"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["tests/test_ouder.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "Basis", "hm"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "test_ouder",
+   "names": ["WW", "OuderBasis"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "OK", "Basis", "hm"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.terminal.schermen",
+   "names": ["instaptoets"],
+   "alias": null,
+   "line": 105,
+   "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/instaptoets.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::te_leren", "lines": [23, 24]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["dict", "unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "DOMEINEN",
+   "line": 21,
+   "value_type": "List",
+   "value_preview": "[('a', ['a.1', 'a.2']), ('b', ['b.1'])]",
+   "explanation": "A small invented curriculum."
+  },
+  {
+   "name": "BREUKEN",
+   "line": 22,
+   "value_type": "Constant",
+   "value_preview": "'wiskunde.breuken'",
+   "explanation": "The domain Breuken."
+  },
+  {
+   "name": "VAN_BREUKEN",
+   "line": 23,
+   "value_type": "Subscript",
+   "value_preview": "dict(CU.te_leren())[BREUKEN]",
+   "explanation": "Its topics."
+  },
+  {
+   "name": "ALLES",
+   "line": 24,
+   "value_type": "DictComp",
+   "value_preview": "{o: '2026-12-23' for _, onderwerpen in CU.te_leren() for o in onderwe…",
+   "explanation": "Every topic as not taught."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestKern",
+   "qualname": "TestKern",
+   "lines": [27, 74],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The core.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_een_heel_domein_zijn_al_zijn_onderwerpen",
+     "qualname": "TestKern.test_een_heel_domein_zijn_al_zijn_onderwerpen",
+     "kind": "method",
+     "lines": [28, 32],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: a domain is all its topics.",
+     "calls": [
+      {"target": "leeravontuur/kern/niet_geleerd.py::hele_domeinen", "lines": [31]},
+      {"target": "leeravontuur/kern/niet_geleerd.py::zet_domeinen", "lines": [29, 32]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_deel_van_een_domein_blijft_zoals_het_is",
+     "qualname": "TestKern.test_een_deel_van_een_domein_blijft_zoals_het_is",
+     "kind": "method",
+     "lines": [34, 39],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De klas zag een stuk van Breuken: dat staat niet aangevinkt, en opnieuw antwoorden wist het niet.",
+     "explanation": "Test: a partly taught domain keeps its topics.",
+     "calls": [
+      {"target": "leeravontuur/kern/niet_geleerd.py::hele_domeinen", "lines": [37]},
+      {"target": "leeravontuur/kern/niet_geleerd.py::zet_domeinen", "lines": [38, 39]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_id_van_twee_onderwerpen",
+     "qualname": "TestKern.test_een_id_van_twee_onderwerpen",
+     "kind": "method",
+     "lines": [41, 45],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De maten delen één bewaarde id: ze doet mee zolang het kind één ervan leerde.",
+     "explanation": "Test: a shared id counts while one topic is taught.",
+     "calls": [
+      {"target": "leeravontuur/kern/niet_geleerd.py::bewaarde_ids", "lines": [44, 45]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_themas_zonder",
+     "qualname": "TestKern.test_themas_zonder",
+     "kind": "method",
+     "lines": [47, 49],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: empty themes disappear.",
+     "calls": [
+      {"target": "leeravontuur/kern/niet_geleerd.py::zonder", "lines": [49]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_antwoord_van_het_kind",
+     "qualname": "TestKern.test_het_antwoord_van_het_kind",
+     "kind": "method",
+     "lines": [51, 59],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Wat nog niet geleerd is, is niet moeilijk en niet de inhoud van Gemengd oefenen.",
+     "explanation": "Test: not taught is not difficult and not in mixed practice.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [53, 59]},
+      {"target": "leeravontuur/kern/onboarding.py::geleerd_vragen", "lines": [54, 57, 59]},
+      {"target": "leeravontuur/kern/onboarding.py::zet_niet_geleerd", "lines": [55, 58]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertIsNone", ".assertTrue", "dataclasses.replace", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vreemde_gegevens",
+     "qualname": "TestKern.test_vreemde_gegevens",
+     "kind": "method",
+     "lines": [61, 64],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: broken values fall back.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [62, 64]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "Instellingen(niet_geleerd='kapot', niet_geleerd_klaar='ja')…",
+       "lines": [62],
+       "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "Instellingen(niet_geleerd={'a': 'd', 3: 'd', 'b': 4}).gecon…",
+       "lines": [64],
+       "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_herhaalvragen_wachten",
+     "qualname": "TestKern.test_de_herhaalvragen_wachten",
+     "kind": "method",
+     "lines": [66, 74],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: repeat questions wait and are not deleted.",
+     "calls": [
+      {"target": "leeravontuur/kern/herhaling.py::aan_de_beurt", "lines": [71, 72, 74]},
+      {"target": "leeravontuur/kern/klok.py::dag", "lines": [70]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [67]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.herhaal_zet",
+       "lines": [70],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaal_zet"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.nieuw_kind",
+       "lines": [68],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestKind",
+   "qualname": "TestKind",
+   "lines": [77, 137],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The child's screens.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "inst",
+     "qualname": "TestKind.inst",
+     "kind": "method",
+     "lines": [78, 79],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The stored settings of the child.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.instellingen_van",
+       "lines": [79],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.kinderen",
+       "lines": [79],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_niet_geleerd.py::TestKind.test_alles_aanvinken_bij_de_eerste_vraag",
+       "lines": [137]
+      },
+      {"caller": "tests/test_niet_geleerd.py::TestKind.test_een_nieuw_kind_twee_vragen", "lines": [88]},
+      {"caller": "tests/test_niet_geleerd.py::TestKind.test_het_menu_blijft_open", "lines": [121, 123, 125]},
+      {
+       "caller": "tests/test_niet_geleerd.py::TestKind.test_wie_al_iets_moeilijk_noemde_krijgt_een_vraag",
+       "lines": [97]
+      }
+     ]
+    },
+    {
+     "name": "test_een_nieuw_kind_twee_vragen",
+     "qualname": "TestKind.test_een_nieuw_kind_twee_vragen",
+     "kind": "method",
+     "lines": [81, 91],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het kind uit de feedback: Getallen leerde het nog niet, Hoofdrekenen vindt het moeilijk.",
+     "explanation": "Test: a new child gets both questions.",
+     "calls": [
+      {"target": "leeravontuur/kern/niet_geleerd.py::hele_domeinen", "lines": [89]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::te_leren", "lines": [89]},
+      {"target": "tests/test_niet_geleerd.py::TestKind.inst", "lines": [88]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [84],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertNotIn", ".assertTrue", ".ergens", ".opslag", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_wie_al_iets_moeilijk_noemde_krijgt_een_vraag",
+     "qualname": "TestKind.test_wie_al_iets_moeilijk_noemde_krijgt_een_vraag",
+     "kind": "method",
+     "lines": [93, 101],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: an existing child gets one question, once.",
+     "calls": [
+      {"target": "tests/test_niet_geleerd.py::TestKind.inst", "lines": [97]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [95, 100],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", ".ergens", ".opslag", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_programma_vraagt_het_niet",
+     "qualname": "TestKind.test_het_programma_vraagt_het_niet",
+     "kind": "method",
+     "lines": [103, 114],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Voor jou, Gemengd oefenen, de instaptoets, de korte check en de uitdaging slaan het over.",
+     "explanation": "Test: proposals and the entry test leave it out.",
+     "calls": [
+      {"target": "leeravontuur/terminal/schermen/instaptoets.py::domeinen", "lines": [112]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.activeer",
+       "lines": [109],
+       "candidates": ["leeravontuur/terminal/app.py::App.activeer"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "app.bewaar_velden",
+       "lines": [113],
+       "candidates": ["leeravontuur/terminal/app.py::App.bewaar_velden"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "app.geleerd",
+       "lines": [110],
+       "candidates": ["leeravontuur/terminal/app.py::App.geleerd"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "app.voor_jou_tips",
+       "lines": [111, 114],
+       "candidates": ["leeravontuur/terminal/app.py::App.voor_jou_tips"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.kinderen",
+       "lines": [109],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [108],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertIn", ".assertNotIn", ".opslag"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_menu_blijft_open",
+     "qualname": "TestKind.test_het_menu_blijft_open",
+     "kind": "method",
+     "lines": [116, 125],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: the menu stays open and asks.",
+     "calls": [
+      {"target": "tests/test_niet_geleerd.py::TestKind.inst", "lines": [121, 123, 125]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [118, 122, 124],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", ".opslag", "len", "test_schermen.hm"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_alles_nog_niet_geleerd",
+     "qualname": "TestKind.test_alles_nog_niet_geleerd",
+     "kind": "method",
+     "lines": [127, 131],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Ook dan werkt elk scherm; Gemengd oefenen zegt wat er aan de hand is.",
+     "explanation": "Test: nothing breaks when nothing was taught.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [130],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertTrue", ".ergens", ".opslag", "test_schermen.hm"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_alles_aanvinken_bij_de_eerste_vraag",
+     "qualname": "TestKind.test_alles_aanvinken_bij_de_eerste_vraag",
+     "kind": "method",
+     "lines": [133, 137],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: no second question when nothing is left.",
+     "calls": [
+      {"target": "tests/test_niet_geleerd.py::TestKind.inst", "lines": [137]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [135],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".ergens", ".opslag", "len"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestOuder",
+   "qualname": "TestOuder",
+   "lines": [140, 152],
+   "bases": ["OuderBasis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The parent's screen.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_ouder_vinkt_aan_per_onderwerp",
+     "qualname": "TestOuder.test_ouder_vinkt_aan_per_onderwerp",
+     "kind": "method",
+     "lines": [141, 152],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: the parent ticks per topic and the child is not asked again.",
+     "calls": [
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [143]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.instellingen_van",
+       "lines": [147],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.kinderen",
+       "lines": [147],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "o.zet_ouder_wachtwoord",
+       "lines": [143],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [144, 150],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", ".ergens", ".opslag", "list"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

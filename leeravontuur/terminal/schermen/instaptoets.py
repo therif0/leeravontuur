@@ -5,7 +5,6 @@ per domein *sterk*, *bijna* of *hier gaan we oefenen*, zonder score. Later = bij
 """
 
 import random
-from dataclasses import replace
 
 from ...kern import instaptoets as IT
 from ...kern import reeks
@@ -14,12 +13,6 @@ from ..scherm import ENTER, ESC, TerugNaar
 
 KR = ["Leeravontuur", "Instaptoets"]
 WOORD = {"beheerst": "✔ sterk", "bijna": "bijna", "oefenen": "! hier gaan we samen oefenen"}
-
-
-def _bewaar(app, **velden):
-    app.inst = replace(app.inst, **velden)
-    app.basis = replace(app.basis, **velden)
-    app.bewaar()
 
 
 def aanbieden(app):
@@ -32,7 +25,7 @@ def aanbieden(app):
                     ("Nee, dank je", "je kan meteen oefenen")],
                    info=["Geen punten en geen score: zo weten we waar je kan beginnen."])
     if k == 2:
-        _bewaar(app, instap_klaar=True)
+        app.bewaar_velden(instap_klaar=True)
     if k != 0:
         return
     kies_vak(app)
@@ -42,12 +35,12 @@ def kies_vak(app):
     """"Welk vak?" tot Klaar (ook langs Voor jou, voor wie eerst Nee zei)."""
     app.gebruik.onderwerp("instaptoets")
     while True:
-        vakken = [v for v in CU.VAKKEN if domeinen(v)]
-        kv = app.s.menu(KR, "Welk vak?", [(v.label, f"{len(domeinen(v))} onderwerp" + ("en" if len(domeinen(v)) != 1 else ""))
+        vakken = [v for v in CU.VAKKEN if domeinen(app, v)]
+        kv = app.s.menu(KR, "Welk vak?", [(v.label, f"{len(domeinen(app, v))} onderwerp" + ("en" if len(domeinen(app, v)) != 1 else ""))
                                        for v in vakken]
                         + [("Klaar", "naar het hoofdmenu")])
         if kv is None or kv >= len(vakken):
-            _bewaar(app, instap_klaar=True)
+            app.bewaar_velden(instap_klaar=True)
             return
         try:
             doe(app, vakken[kv])
@@ -65,11 +58,12 @@ def check(app, vak_id, themas):
 
 
 def check_later(app):
-    _bewaar(app, check_later=IT.check_later())
+    app.bewaar_velden(check_later=IT.check_later())
 
 
-def domeinen(vak):
-    return [(d.id, d.label, [i for i in ids if reeks.bestaat(i)]) for v, d, ids in CU.gemengd_themas()
+def domeinen(app, vak):
+    """De domeinen van een vak met vragen die het kind al leerde: [(thema-id, label, vaardigheden)]."""
+    return [(d.id, d.label, [i for i in ids if reeks.bestaat(i)]) for v, d, ids in app.geleerd()
             if v is vak and any(reeks.bestaat(i) for i in ids)]
 
 
@@ -99,7 +93,7 @@ def doe(app, vak, alleen=None):
     from ..oefenaar import Oefenaar
     naam = "Instaptoets" if alleen is None else "Korte check"
     oud = app.inst.instap
-    toets = IT.Toets([d for d in domeinen(vak) if alleen is None or d[0] in alleen], app.inst.leerjaar_voor(vak.id), random)
+    toets = IT.Toets([d for d in domeinen(app, vak) if alleen is None or d[0] in alleen], app.inst.leerjaar_voor(vak.id), random)
     if not len(toets):
         return
     kr = [KR[0], naam, vak.label]
@@ -121,7 +115,7 @@ def doe(app, vak, alleen=None):
         weg = t
     uitslag = toets.uitslag()
     if uitslag:
-        _bewaar(app, instap=IT.bewaar(app.inst.instap, uitslag))
+        app.bewaar_velden(instap=IT.bewaar(app.inst.instap, uitslag))
     if weg:
         raise weg
     if not uitslag:

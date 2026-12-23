@@ -16,9 +16,10 @@ from ..scherm import ENTER, ESC
 TITEL = "Gemengd oefenen"
 
 
-def themas():
-    """(items voor de afvinklijst zonder uitleg, kopjes, {thema: label}, {thema: ids}) uit het leerplan."""
-    lijst = CU.gemengd_themas()
+def themas(lijst=None):
+    """(items voor de afvinklijst zonder uitleg, kopjes, {thema: label}, {thema: ids}) uit het leerplan, of uit deze lijst
+    (zoals curriculum.gemengd_themas)."""
+    lijst = CU.gemengd_themas() if lijst is None else lijst
     koppen, items, vorige = {}, [], None
     for i, (v, d, _) in enumerate(lijst):
         if v is not vorige and len(CU.VAKKEN) > 1:  # één vak: geen kopje nodig
@@ -80,7 +81,10 @@ class Gemengd:
                             toetsen)
 
     def open(self):
-        items, koppen, namen, ids = themas()
+        items, koppen, namen, ids = themas(self.app.geleerd())
+        if not items:
+            self.niets("Je vinkte alles aan als nog niet geleerd.", "Kijk bij Voor jou › Wat heb je nog niet geleerd?")
+            return
         alle = [t for t, _ in items]
         zelfde = None  # na "nog een reeks": dezelfde thema's, zonder opnieuw te kiezen
         while True:
@@ -112,18 +116,22 @@ class Gemengd:
         plan = reeks.gemengd_plan(self.app.opslag, self.app.kind.id, themas_, self.app.inst.leerjaar, titel, aantal,
                                   jaar_van=self.app.leerjaar_voor)
         if plan is None:
-            self.s.lezer(self.kruimel, [(leeg, "bold"), ("", ""), (f"{eerst}; daarna komt het hier terug.", "")],
-                         [("Enter", "ok", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
+            self.niets(leeg, f"{eerst}; daarna komt het hier terug.")
             return None
         self.app.onthoud_oefening(onthoud)
         self.app.oefening_af(False)
         af, nog = Oefenaar(self.app, self.kruimel, [], titel).speel_plan(self.kruimel, plan, namen, labels())
         return af, nog
 
+    def niets(self, waarom, wat_nu):
+        self.s.lezer(self.kruimel, [(waarom, "bold"), ("", ""), (wat_nu, "")],
+                     [("Enter", "ok", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
+
     def domein(self, domein_id, menu=None):
         """Gemengd in het menu van een domein (Taal › Spelling › Gemengd): de onderwerpen van dat domein door elkaar,
         zonder thema's te kiezen. Alleen wat al geoefend werd, zoals bij Gemengd oefenen."""
-        d, ids = next((d, ids) for _, d, ids in CU.gemengd_themas() if d.id == domein_id)
+        d = next(d for _, d, _ in CU.gemengd_themas() if d.id == domein_id)
+        ids = next((ids for _, dd, ids in self.app.geleerd() if dd is d), ())   # () = nog niets van geleerd
         titel = f"{d.label} gemengd"
         while True:
             onthoud = {"onderwerp": "gemengd", "domein": d.id, **({"menu": menu} if menu else {})}
@@ -136,7 +144,7 @@ class Gemengd:
     def vak(self, vak_id):
         """Door elkaar › Heel Frans (F8): alle domeinen van een vak door elkaar, zonder thema's te kiezen. Alleen
         wat al geoefend werd, zoals bij Gemengd oefenen."""
-        lijst = [(d, ids) for v, d, ids in CU.gemengd_themas() if v.id == vak_id]
+        lijst = [(d, ids) for v, d, ids in self.app.geleerd() if v.id == vak_id]
         vak_ = next(v for v in CU.VAKKEN if v.id == vak_id)
         titel = f"Heel {vak_.label} door elkaar"
         while True:

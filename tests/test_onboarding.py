@@ -39,6 +39,8 @@ class TestKern(unittest.TestCase):
         alle = ["a", "b", "c"]
         self.assertEqual(OB.zet_moeilijk(Instellingen(), ["c", "a"], alle),
                          {"moeilijk": ["a", "c"], "moeilijk_klaar": True, "gemengd_themas": ["a", "c"]})
+        uit = OB.zet_moeilijk(Instellingen(moeilijk=["a"], gemengd_themas=["a"]), [], alle)
+        self.assertEqual((uit["moeilijk"], uit["gemengd_themas"]), ([], None))   # alles uitvinken kan
         self.assertEqual(OB.zet_moeilijk(Instellingen(), [], alle), {"moeilijk": [], "moeilijk_klaar": True})
         self.assertIsNone(OB.zet_moeilijk(Instellingen(), alle, alle)["gemengd_themas"])
 
@@ -117,8 +119,8 @@ class TestScherm(OuderBasis):
 
     def test_het_kind_kiest_wat_moeilijk_is(self):
         o = self.opslag(("Lien", "5", {"moeilijk_klaar": False}))
-        scherm, app = self.speel([OK, OK, " ", OK, OK, ESC], opslag=o)
-        self.assertTrue(self.ergens(scherm, "Wat vind je nog moeilijk?"))
+        scherm, app = self.speel([OK, OK, OK, " ", OK, OK, ESC], opslag=o)   # niets nog niet geleerd, één moeilijk
+        self.assertTrue(self.ergens(scherm, "wat vind je nog moeilijk?"))
         inst = o.instellingen_van(o.kinderen()[0].id)
         self.assertEqual(len(inst.moeilijk), 1)
         self.assertTrue(inst.moeilijk_klaar)
@@ -129,18 +131,18 @@ class TestScherm(OuderBasis):
         self.assertTrue(self.ergens(scherm2, "Lien vindt moeilijk: "))
         # de volgende keer vraagt het niets meer
         scherm, _ = self.speel([OK, OK, ESC], opslag=o)
-        self.assertFalse(self.ergens(scherm, "Wat vind je nog moeilijk?"))
+        self.assertFalse(self.ergens(scherm, "vind je nog moeilijk?"))
 
     def test_esc_slaat_de_vraag_over(self):
         o = self.opslag(("Lien", "5", {"moeilijk_klaar": False}))
-        self.speel([OK, OK, ESC, ESC], opslag=o)
+        self.speel([OK, OK, ESC, ESC, ESC], opslag=o)   # twee vragen overslaan, dan stoppen
         inst = o.instellingen_van(o.kinderen()[0].id)
         self.assertEqual((inst.moeilijk, inst.moeilijk_klaar), ([], True))
 
     def test_een_kind_dat_al_antwoordde_krijgt_de_vraag_niet(self):
         o = self.opslag(("Lien", "5"))
         scherm, _ = self.speel([OK, OK, ESC], opslag=o)
-        self.assertFalse(self.ergens(scherm, "Wat vind je nog moeilijk?"))
+        self.assertFalse(self.ergens(scherm, "vind je nog moeilijk?"))
         self.assertTrue(any(staat_in(b, "Hallo Lien!") for b in scherm.beelden))
 
 

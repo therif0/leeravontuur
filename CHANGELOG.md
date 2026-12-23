@@ -2,6 +2,18 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.24.0 — Nog niet geleerd
+Een nieuw kind vinkte bij *Wat vind je moeilijk?* aan wat het in de klas nog niet geleerd had, en kreeg net dat om te oefenen. Dat zijn nu twee
+vragen.
+- **Bij de eerste keer** vraagt het programma eerst: *Wat heb je nog niet geleerd in de klas?* Daarna pas: *Wat vind je nog moeilijk?*, met alleen
+  wat overblijft. Niets aanvinken mag.
+- **Wat nog niet geleerd is, vraagt het programma niet:** niet in ★ Voor jou, Gemengd oefenen, de herhaalvragen of de instaptoets. In het menu staat
+  er *nog niet geleerd* bij. Wie nieuwsgierig is, mag het openen.
+- **Intussen geleerd?** Open het in het menu en kies *Ja*, of pas het aan bij ★ Voor jou › *Wat heb je nog niet geleerd?*
+- **Een kind dat al iets moeilijk noemde,** krijgt één keer de vraag wat het daarvan nog niet geleerd heeft.
+- **Ouder/leraar** ziet en verandert het per onderwerp: *Kinderen › Leerjaar en niveau › Nog niet geleerd in de klas*.
+- Alles weer uitvinken bij *Wat vind je moeilijk?* kan nu ook.
+
 ## 1.23.3 — De avatar houdt zijn kleuren
 - **Op Windows werd de avatar een wit vlak** na het kiezen van andere schermkleuren (*Mijn avatar › Schermkleuren*). Nu houdt hij zijn kleuren.
   Hetzelfde geldt voor de gekleurde roosters in de oefeningen.

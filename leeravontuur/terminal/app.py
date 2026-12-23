@@ -13,6 +13,7 @@ from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE
 from ..kern import badges, feedback, foutlog, herhaling, klok, leerjaren, licentie, regelmaat, schermmaat, stopslot
 from ..kern import gebruikslog as GL
 from ..kern import instaptoets as IT
+from ..kern import niet_geleerd as NG
 from ..kern import voor_jou as VJ
 from ..kern import voorstel as VS
 from ..kern.instellingen import Instellingen
@@ -29,7 +30,7 @@ from .schermen.demo import begin as demo_begin
 from .schermen.kinderen import kies_kind
 from .schermen import instaptoets as IS
 from .schermen.instaptoets import aanbieden as instap_aanbieden
-from .schermen.onboarding import vraag_moeilijk
+from .schermen.onboarding import eerste_vragen, vraag_geleerd, vraag_moeilijk
 from .schermen import reeksen as RS
 from .tekst import klein
 from .venster import Klokvenster
@@ -85,7 +86,21 @@ class App:
 
     def aan_de_beurt(self):
         """De herhaalvragen van vandaag."""
-        return herhaling.aan_de_beurt(self.opslag, self.kind.id)
+        return herhaling.aan_de_beurt(self.opslag, self.kind.id, self.niet_geleerd())
+
+    def niet_geleerd(self):
+        """De bewaarde ids die het kind nog niet leerde in de klas: het programma vraagt ze niet (kern/niet_geleerd.py)."""
+        niet = self.inst.niet_geleerd
+        return NG.bewaarde_ids(niet, [(o.id, o.opslag) for o in CU.onderwerpen()]) if niet else set()
+
+    def geleerd(self):
+        """De thema's van het leerplan (curriculum.gemengd_themas) zonder wat het kind nog niet leerde."""
+        return NG.zonder(CU.gemengd_themas(), self.niet_geleerd())
+
+    def bewaar_velden(self, **velden):
+        """Deze instellingen van het kind veranderen en bewaren."""
+        self.inst = self.s.inst = replace(self.inst, **velden)
+        self.bewaar()
 
     # ---- het actieve kind ------------------------------------------------------
 
@@ -206,7 +221,7 @@ class App:
                 self.activeer(kind)
                 try:
                     self.log_kind()
-                    self.voor_het_menu(vraag_moeilijk)  # een nieuw kind: één keer "Wat vind je moeilijk?"
+                    self.voor_het_menu(eerste_vragen)  # één keer: "Wat heb je nog niet geleerd?" en "Wat vind je moeilijk?"
                     self.voor_het_menu(instap_aanbieden)  # daarna één keer de instaptoets (vrijwillig)
                     with zonder_onderbreken(stopslot.heeft_slot(self.opslag, kind.id)):
                         self.hoofdmenu()
@@ -526,7 +541,7 @@ class App:
         uit = []
         if ch := self.check():
             uit.append(("Korte check", "hoe ver sta je nu?", lambda: IS.check(self, *ch)))
-        for d in VJ.voorstellen(self.voor_jou()):
+        for d in VJ.voorstellen(self.voor_jou(themas=self.geleerd())):
             vak, dom = next((v, dd) for v, dd, _ in CU.gemengd_themas() if dd.id == d.id)
             uit.append((d.label, "dit vond je moeilijk" if d.zegt_moeilijk else "even oefenen",
                         lambda vak=vak, dom=dom: navigatie.domein(self, dom, [HOOFD, vak.label, dom.label])))
@@ -541,7 +556,9 @@ class App:
         if not self.inst.instap:
             uit.append(("Instaptoets", "zo weten we waar je kan beginnen", lambda: IS.kies_vak(self)))
         uit.append(("Wat vind je moeilijk?", "vink aan, dan helpen we", lambda: vraag_moeilijk(
-            self, (HOOFD, "Voor jou"), zelf=True)))
+            self, (HOOFD, "Voor jou"))))
+        uit.append(("Wat heb je nog niet geleerd?", "dan vragen we dat nog niet", lambda: vraag_geleerd(
+            self, (HOOFD, "Voor jou"))))
         return uit
 
     def voor_jou_uitleg(self):
@@ -571,7 +588,7 @@ class App:
         """(vak-id, [thema-ids]) als het tijd is voor een korte check (kern/instaptoets.py), anders None. Nooit een
         fout."""
         try:
-            vakken = [(v.id, [(d.id, ids) for vv, d, ids in CU.gemengd_themas()
+            vakken = [(v.id, [(d.id, ids) for vv, d, ids in self.geleerd()
                               if vv is v]) for v in CU.VAKKEN]
 
             def telling(dag):
@@ -597,7 +614,7 @@ class App:
                     id_, modus = CU.UITDAGING[d.id]
                     o = CU.zoek(id_)
                     # snelrekenen blijft een uitdaging; een reeks niet meer als het kind dat domein ook al beheerst
-                    if (modus != "reeks" or CU.domein_van(o).id not in sterk):
+                    if (modus != "reeks" or CU.domein_van(o).id not in sterk) and id_ not in self.inst.niet_geleerd:
                         return d, o, "Enter" if modus == "reeks" else CU.TOETS[modus]
         except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
             pass
@@ -628,15 +645,15 @@ class App:
             return "begin met wat bij jou past", self.voor_jou_menu
         return "kies iets om te leren", lambda: navigatie.vak(self, CU.VAKKEN[0], [HOOFD])
 
-    def voor_jou(self, kind=None, inst=None):
-        """Per domein wat het kind zegt en wat het programma meet (kern/voor_jou.py). Nooit een fout: [] bij een
-        probleem."""
+    def voor_jou(self, kind=None, inst=None, themas=None):
+        """Per domein wat het kind zegt en wat het programma meet (kern/voor_jou.py). themas = alleen deze (zoals
+        curriculum.gemengd_themas). Nooit een fout: [] bij een probleem."""
         kind, inst = kind or self.kind, inst or self.inst
         if kind is None:
             return []
         try:
             sinds = klok.dag(klok.nu() - timedelta(days=VJ.DAGEN))
-            themas = [(d.id, CU.domein_naam(d), list(ids)) for _, d, ids in CU.gemengd_themas()]
+            themas = [(d.id, CU.domein_naam(d), list(ids)) for _, d, ids in (CU.gemengd_themas() if themas is None else themas)]
             return VJ.domeinen(themas, self.opslag.telling_per_vaardigheid(kind.id, sinds), inst.moeilijk,
                                inst.instap)
         except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)

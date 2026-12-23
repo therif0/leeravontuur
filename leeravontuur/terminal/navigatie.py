@@ -5,6 +5,7 @@ toets op het gemarkeerde onderwerp, nooit een menu: na de toets komt hoogstens d
 
 from dataclasses import dataclass
 
+from ..kern import niet_geleerd as NG
 from . import curriculum as CU
 from .scherm import TerugNaar
 
@@ -32,6 +33,8 @@ def toetsen_voor(app, onderwerp):
 
 def start(app, onderwerp, toets, kr):
     """Wat er gebeurt na een toets op een onderwerp (kr eindigt op het onderwerp)."""
+    if toets != CU.SPIEK_TOETS and onderwerp.id in app.inst.niet_geleerd and not intussen_geleerd(app, onderwerp, kr):
+        return
     app.gebruik.onderwerp(onderwerp.id)
     if toets == CU.SPIEK_TOETS:
         onderwerp.spiek.toon(app, kr + ["Leerstof"])
@@ -39,6 +42,17 @@ def start(app, onderwerp, toets, kr):
     modi = modi_voor(app, onderwerp)
     modus = enter_modus(modi) if toets == "Enter" else next(m for m, t in CU.TOETS.items() if t == toets)
     modi[modus](app, kr)
+
+
+def intussen_geleerd(app, onderwerp, kr):
+    """Het kind opent zelf iets dat het nog niet leerde. Ja = het doet weer mee. Nee = gewoon eens proberen. Geeft False
+    bij Esc (terug naar het menu)."""
+    k = app.s.menu(kr, f"Heb je dit intussen geleerd in de klas? {' › '.join(kr[-2:])}",
+                   [("Ja", "dan komt het ook weer in Voor jou en Herhalen"),
+                    ("Nee, ik probeer het eens", "kijk eerst in de leerstof als je wil")])
+    if k == 0:
+        app.bewaar_velden(niet_geleerd=NG.zet(app.inst.niet_geleerd, weg=[onderwerp.id]))
+    return k is not None
 
 
 def kort(tekst, breedte):
@@ -52,7 +66,10 @@ def opties_met_uitleg(app, items):
     """[(label, uitleg)] met de uitleg ingekort tot wat naast de labels past (zoals Scherm.menu ze zet)."""
     breed = max(len(x.label) for x in items)
     plaats = app.s.maat()[1] - (13 + breed) - 1  # " n. " + label + " " vanaf kolom 6, uitleg 2 verder
-    return [(x.label, kort(x.uitleg, plaats)) for x in items]
+    niet = app.inst.niet_geleerd
+    geen = {*niet, *NG.hele_domeinen(niet, CU.te_leren())}   # onderwerpen en hele domeinen
+    return [(x.label, kort(f"nog niet geleerd · {x.uitleg}" if getattr(x, "id", None) in geen else x.uitleg, plaats))
+            for x in items]
 
 
 def _menu(app, kr, vraag, items, open_item, grijs=None):

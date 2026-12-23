@@ -188,7 +188,7 @@ def maak_voorbeeld(map_):
     opslag = Opslag.open()
     opslag.zet_ouder_wachtwoord(wachtwoord.maak("ouder"))
     onboarding.klaar(opslag)
-    kind = opslag.nieuw_kind("Mila", "5", Instellingen(moeilijk=["wiskunde.breuken"], moeilijk_klaar=True,
+    kind = opslag.nieuw_kind("Mila", "5", Instellingen(moeilijk=["wiskunde.breuken"], moeilijk_klaar=True, niet_geleerd_klaar=True,
                                                        instap_klaar=True))
     ZS.lever_in(opslag, kind.id, ZS.Tekst("uitstap", UITSTAP), ZS.vinkjes(next(o for o in ZS.opdrachten() if o["id"] == "uitstap"))[:4])
     vandaag = datetime.now().astimezone().replace(hour=16, minute=0, second=0, microsecond=0)

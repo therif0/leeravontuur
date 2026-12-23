@@ -1,0 +1,175 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/niet_geleerd.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 57,
+ "source_sha256": "2199fdd3da5bcd01508e0e4c93d4b7905b8d4e6c3133a0a6ee76b66ffd481d57",
+ "purpose": "Not taught in class yet: something other than difficult (1.24.0).",
+ "details": "Kept per child as {topic id: day} in the settings. What was not taught is left out of everything the program proposes; the menu stays open and nothing stored changes.",
+ "module_docstring": "Nog niet geleerd in de klas: iets anders dan moeilijk (1.24.0, werk/nog-niet-geleerd.md).",
+ "imports": [
+  {
+   "module": "leeravontuur.kern",
+   "names": ["klok"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/onboarding.py",
+  "leeravontuur/terminal/app.py",
+  "leeravontuur/terminal/navigatie.py",
+  "leeravontuur/terminal/schermen/onboarding.py",
+  "leeravontuur/terminal/schermen/ouder.py",
+  "tests/test_niet_geleerd.py"
+ ],
+ "module_calls": [],
+ "constants": [],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "zet",
+   "qualname": "zet",
+   "kind": "function",
+   "lines": [18, 24],
+   "params": [
+    {"name": "niet", "kind": "positional", "default": null, "annotation": null},
+    {"name": "erbij", "kind": "positional", "default": "()", "annotation": null},
+    {"name": "weg", "kind": "positional", "default": "()", "annotation": null},
+    {"name": "dag", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De nieuwe waarde van Instellingen.niet_geleerd. Wat er al stond, houdt zijn dag.",
+   "explanation": "The new value after adding and removing topics; what was there keeps its day.",
+   "calls": [
+    {"target": "leeravontuur/kern/klok.py::dag", "lines": [20]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["set"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/niet_geleerd.py::zet_domeinen", "lines": [41]},
+    {"caller": "leeravontuur/terminal/navigatie.py::intussen_geleerd", "lines": [54]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.niet_geleerd", "lines": [913]}
+   ]
+  },
+  {
+   "name": "hele_domeinen",
+   "qualname": "hele_domeinen",
+   "kind": "function",
+   "lines": [27, 29],
+   "params": [
+    {"name": "niet", "kind": "positional", "default": null, "annotation": null},
+    {"name": "domeinen", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De domeinen waarvan het kind nog geen enkel onderwerp leerde.",
+   "explanation": "The domains of which every topic is not taught yet.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["all"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/niet_geleerd.py::zet_domeinen", "lines": [35]},
+    {"caller": "leeravontuur/kern/onboarding.py::zet_niet_geleerd", "lines": [78]},
+    {"caller": "leeravontuur/terminal/navigatie.py::opties_met_uitleg", "lines": [70]},
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::eerste_vragen", "lines": [109]},
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_geleerd", "lines": [129]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.gemengd_oefenen", "lines": [1020]},
+    {
+     "caller": "tests/test_niet_geleerd.py::TestKern.test_een_deel_van_een_domein_blijft_zoals_het_is",
+     "lines": [37]
+    },
+    {
+     "caller": "tests/test_niet_geleerd.py::TestKern.test_een_heel_domein_zijn_al_zijn_onderwerpen",
+     "lines": [31]
+    },
+    {"caller": "tests/test_niet_geleerd.py::TestKind.test_een_nieuw_kind_twee_vragen", "lines": [89]}
+   ]
+  },
+  {
+   "name": "zet_domeinen",
+   "qualname": "zet_domeinen",
+   "kind": "function",
+   "lines": [32, 41],
+   "params": [
+    {"name": "niet", "kind": "positional", "default": null, "annotation": null},
+    {"name": "gekozen", "kind": "positional", "default": null, "annotation": null},
+    {"name": "domeinen", "kind": "positional", "default": null, "annotation": null},
+    {"name": "dag", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het kind vinkte hele domeinen aan. Alleen wat veranderde, telt: een domein waarvan maar een deel nog niet geleerd is, staat niet aangevinkt en blijft zoals het is.",
+   "explanation": "The child ticked whole domains; a domain that is only partly not taught stays as it was.",
+   "calls": [
+    {"target": "leeravontuur/kern/niet_geleerd.py::hele_domeinen", "lines": [35]},
+    {"target": "leeravontuur/kern/niet_geleerd.py::zet", "lines": [41]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["set"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/onboarding.py::zet_niet_geleerd", "lines": [77]},
+    {
+     "caller": "tests/test_niet_geleerd.py::TestKern.test_een_deel_van_een_domein_blijft_zoals_het_is",
+     "lines": [38, 39]
+    },
+    {
+     "caller": "tests/test_niet_geleerd.py::TestKern.test_een_heel_domein_zijn_al_zijn_onderwerpen",
+     "lines": [29, 32]
+    }
+   ]
+  },
+  {
+   "name": "bewaarde_ids",
+   "qualname": "bewaarde_ids",
+   "kind": "function",
+   "lines": [44, 48],
+   "params": [
+    {"name": "niet", "kind": "positional", "default": null, "annotation": null},
+    {"name": "onderwerpen", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De bewaarde ids (vaardigheden) die het programma niet vraagt. Een id die ook bij een geleerd onderwerp hoort (de maten delen er één), blijft meedoen.",
+   "explanation": "The stored skill ids to leave out; an id shared with a taught topic stays.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.niet_geleerd", "lines": [94]},
+    {"caller": "tests/test_niet_geleerd.py::TestKern.test_een_id_van_twee_onderwerpen", "lines": [44, 45]}
+   ]
+  },
+  {
+   "name": "zonder",
+   "qualname": "zonder",
+   "kind": "function",
+   "lines": [51, 57],
+   "params": [
+    {"name": "themas", "kind": "positional", "default": null, "annotation": null},
+    {"name": "weg", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De thema's [(…, bewaarde ids)] zonder die ids; een thema waar niets van overblijft, valt weg.",
+   "explanation": "The themes without those ids; an empty theme disappears.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.geleerd", "lines": [98]},
+    {"caller": "tests/test_niet_geleerd.py::TestKern.test_themas_zonder", "lines": [49]}
+   ]
+  }
+ ]
+}

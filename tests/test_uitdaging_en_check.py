@@ -109,7 +109,7 @@ class TestScherm(OuderBasis):
         # de tafels als vragen, zodat elk antwoord een getal is; de uitslag ligt vast
         een = [("wiskunde.breuken", "Breuken", ["wiskunde.hoofdrekenen.tafels"])]
         with mock.patch.object(IT, "staat", lambda goed: VJ.STAAT_BEHEERST), \
-                mock.patch.object(S, "domeinen", lambda vak: een):
+                mock.patch.object(S, "domeinen", lambda app, vak: een):
             scherm, _ = self.speel([OK, OK, hm("★ Voor jou"), "1", *["0", OK, OK] * 3, OK, ESC, ESC, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "★ Voor jou    korte check"))
         self.assertTrue(self.ergens(scherm, "hoe ver sta je nu?"))
