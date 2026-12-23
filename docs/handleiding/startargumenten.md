@@ -7,7 +7,7 @@ een of meer **argumenten** zetten, bv.:
 
 ```text
 python3 leeravontuur.py --kleurenblind
-python3 leeravontuur.py --kleurenblind blauw-geel --geen-muis
+python3 leeravontuur.py --kleurenblind blauw-geel --geen-muizen
 python3 leeravontuur.py --ouder
 python3 leeravontuur.py --help
 ```
@@ -23,7 +23,7 @@ python3 leeravontuur.py --help
 | `--contrast` | hoog contrast (zwart-wit) |
 | `--geen-kleur` | geen kleuren gebruiken |
 | `--ascii` | alleen eenvoudige tekens (voor oude terminals) |
-| `--geen-muis` | muis uitzetten (tekst selecteren werkt dan gewoon) |
+| `--geen-muizen` | muis uitzetten (tekst selecteren werkt dan gewoon) |
 | `--zonder-klokvenster` | de wijzerklok in de terminal tekenen, niet in een eigen venster |
 | `--ouder` | meteen naar het deel ouder/leraar (rapporten, kinderen, Stoppen op slot openen) |
 | `--demo` | de demo: alles is open en er wordt niets bewaard (met een demokind of een democlas om te tonen) |
@@ -38,7 +38,7 @@ python3 leeravontuur.py --help
 
 ## Weergave: voor één keer
 
-`--kleurenblind`, `--contrast`, `--geen-kleur`, `--ascii`, `--geen-muis` en `--zonder-klokvenster` gelden **alleen
+`--kleurenblind`, `--contrast`, `--geen-kleur`, `--ascii`, `--geen-muizen` en `--zonder-klokvenster` gelden **alleen
 voor die keer** en worden niet bewaard. Wil je het altijd zo, laat de ouder het dan per kind instellen bij
 [Weergave](opties.md) (de kleuren kiest het kind bij Mijn avatar). Zo kan een ouder bv. even in hoog contrast kijken
 zonder de instellingen van het kind te veranderen. Hoe elk thema eruitziet: [Weergave → De thema's naast
@@ -46,7 +46,7 @@ elkaar](opties.md#de-themas-naast-elkaar).
 
 - `--kleurenblind` zonder meer = rood-groen; `--kleurenblind blauw-geel` voor blauw-geel.
 - `--ascii` is voor oude terminals (bv. een oud Windows-venster) die lijnen of symbolen als vreemde tekens tonen.
-- `--geen-muis`: als klikken problemen geeft, of als je tekst wil selecteren en kopiëren.
+- `--geen-muizen`: als klikken problemen geeft, of als je tekst wil selecteren en kopiëren.
 - `--zonder-klokvenster`: de wijzerklok gewoon in de terminal, zonder het [klokvenster](wiskunde/tijd-geld-snelheid.md#het-klokvenster)
   (bv. via ssh, of als het venster op jouw computer niet goed werkt).
 
