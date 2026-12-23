@@ -75,6 +75,7 @@ Na: Wiskunde → domein → onderwerp + toets → Hoe moeilijk?
 
 ### Breuken en Procenten → Breuken en procenten
 - [x] Breuken herkennen → Herkennen (Enter V S)
+- [x] Breuken zien (nieuw in 1.20.0, Enter V S)
 - [x] Breuken vergelijken → Vergelijken (Enter V S)
 - [x] Gelijkwaardig en vereenvoudigen → Vereenvoudigen (Enter V S)
 - [x] Breuk van een getal (Enter V S)

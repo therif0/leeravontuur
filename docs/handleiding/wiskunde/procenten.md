@@ -38,7 +38,7 @@ Rechts telt het mee: "15 van de 100 = 15 %".
 | **soorten vragen** | — | — | aflezen, kleuren | + breuk kleuren | aflezen, breuk kleuren |
 | **alleen vijfvouden** | — | — | ja | nee | idem |
 
-— = komt nog niet aan bod in het 3de leerjaar en 4de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar en 4de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -62,7 +62,7 @@ tegen de klok: `T` = 60 seconden, `Z` = 20 sommen (zoals bij [Snelrekenen](../sn
 |---|---|---|---|---|
 | **soorten vragen** | — | — | % → breuk, breuk → %, kommagetal → % | + % → kommagetal |
 
-— = komt nog niet aan bod in het 3de leerjaar en 4de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar en 4de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -91,7 +91,7 @@ na het nakijken staat het deel onder de pijl. De uitleg kiest een handige strate
 | **procenten** | — | — | 10, 20, 25, 50, 75 | + 5, 15, 30, 40, 60, 80 | 1, 2, 4, 5, 8, 12, 15, 35, 45, 65, 85 |
 | **getallen tot** | — | — | 200 | 400 | 600 |
 
-— = komt nog niet aan bod in het 3de leerjaar en 4de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar en 4de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -117,7 +117,7 @@ procent duurder?"). Dit onderwerp begint in het 6de leerjaar; een kind van het 5
 |---|---|---|---|---|---|
 | **soorten vragen** | — | — | — | korting, btw, stijging, daling | idem |
 
-— = komt nog niet aan bod in het 3de leerjaar, 4de leerjaar en 5de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar, 4de leerjaar en 5de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**

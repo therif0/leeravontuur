@@ -5,7 +5,7 @@ Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Breuken en procenten (Herkennen, Vergelijken, Vereenvoudigen bestaan) · **Leerjaren:**
 L2–L6 · **Op.stap:** Getallenkennis › Positieve rationale getallen (breuk als operator/deel van een geheel; breuk als
 rationaal getal; begrippen) · **Minimumdoelen:** 4-2.1.x (noemer tot 20), 6-2.1.x (noemer tot 100, breuk als deling)
-· **Zie ook:** [breuken.md](../../wiskunde/breuken.md) (breuken gestapeld, breuken leren zien; geparkeerd)
+· **Zie ook:** [breuken.md](breuken.md) (breuken gestapeld, breuken leren zien: gebouwd in 1.20.0)
 
 ## Waarom
 ✔ Herkennen (breukbalk, arceren), Vergelijken en Vereenvoudigen bestaan vanaf L3–L4. Wat Op.stap meer vraagt:

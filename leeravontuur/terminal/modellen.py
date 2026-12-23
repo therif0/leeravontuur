@@ -103,6 +103,11 @@ def teken_balk(s, y, noemer, gearceerd, x0=8, label="", actie=None, hoogte=2):
     return rechts
 
 
+def balken_hoogte(model):
+    """Zoveel rijen nemen balken onder elkaar."""
+    return len(model.balken) if model.dicht else 2 * len(model.balken) - 1
+
+
 def teken_groepjes(s, y, g, x0=8, breedte=68):
     """Bolletjes in groepjes: (●●●●) (●●●●) (○○○○). Geeft (hoogte, breedte)."""
     per = g.totaal // g.groepen
@@ -159,10 +164,11 @@ def teken_model(s, y, model, x0=8, uitslag=None, tekst="", breedte=None, goed_bi
         return 2, rechts - x0 + 2 + len(model.label)
     if isinstance(model, Breukbalken):
         rechts = x0
+        stap = 1 if model.dicht else 2
         for i, balk in enumerate(model.balken):
-            rechts = max(rechts, teken_balk(s, y + 2 * i, balk.noemer, balk.gearceerd, x0, balk.label, hoogte=1)
+            rechts = max(rechts, teken_balk(s, y + stap * i, balk.noemer, balk.gearceerd, x0, balk.label, hoogte=1)
                          + 2 + len(balk.label))
-        return 2 * len(model.balken) - 1, rechts - x0
+        return balken_hoogte(model), rechts - x0
     if isinstance(model, Groepjes):
         return teken_groepjes(s, y, model, x0) if breedte is None else teken_groepjes(s, y, model, x0, min(68, breedte))
     if isinstance(model, Getallenlijn):

@@ -3,7 +3,11 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.19.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.20.0.
+
+## 0v. Nieuw in 1.20.0 (± 5 minuten, met het kind)
+- [ ] **Wiskunde › Breuken › Breuken zien:** doe een reeks. Snijd een balk met `↑` en ook met een klik.
+- [ ] Vraag na een "waarom?" eens: leg het zelf uit, zonder te kijken. Lukt dat?
 
 ## 0u. Nieuw in 1.19.0 (± 3 minuten)
 - [ ] **Ouder/leraar › Kinderen › Voor een klas › Klasstand aan:** bij elk kind is de winkel dicht en beweegt er niets meer. Zet ze daarna weer uit.

@@ -50,7 +50,7 @@ Typ bv. `(3, -2)` of `3 -2`.
 | **schatkaart: rijen** | — | 6 | 8 | 10 | idem |
 | **assenstelsel van −n tot n** | — | nee (schatkaart) | −3 … 3 | −4 … 4 | −5 … 5 |
 
-— = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -107,7 +107,7 @@ Vanaf het 5de leerjaar: van de kaart naar het echt ("1 : 1000, 3 cm op de kaart 
 | **soorten vragen** | — | — | kaart → echt, echt → kaart | + de schaal zoeken | idem |
 | **schalen** | — | — | 1 : 100, 1 : 200, 1 : 500, 1 : 1000 | + 1 : 2000, 1 : 5000 | 1 : 500, 1 : 1000, 1 : 5000, 1 : 10 000, 1 : 25 000, 1 : 50 000, 1 : 100 000 |
 
-— = komt nog niet aan bod in het 3de leerjaar en 4de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar en 4de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**

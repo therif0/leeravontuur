@@ -11,6 +11,7 @@ from ..kern.getal import GetypteBreuk
 from dataclasses import replace
 
 from ..kern.modellen import Breukbalk, Wijzerklok
+from ..kern.werkwijze import HINTS
 from ..kern.wiskunde.grootheden import klok_tekst
 from . import modellen as M
 from .invoer import Plaats
@@ -94,6 +95,79 @@ class BalkInvoer(Plaats):
 
     def wissel(self):
         self.gearceerd ^= {self.cursor}
+
+    def hulp(self, o):
+        return o.tip(self.v)
+
+    def rijen(self):
+        return []
+
+
+class SnijInvoer(Plaats):
+    """Balken snijden (Breuken zien, 1.20): elk stuk van een balk wordt in 2, 3, 4 … stukken gesneden; het gearceerde
+    deel blijft even lang. Bij twee balken die allebei los zijn, kiest ←→ (of een klik) de balk."""
+    x0 = 8
+
+    def __init__(self, v, o):
+        self.v, self.o, self.m = v, o, v.model
+        self.keer = [1] * len(self.m.balken)  # in hoeveel elk stuk van elke balk gesneden is
+        self.nu = self.m.los[0]
+        self.melding, self.melding_rol = "", "fout"
+        self.fouten, self.diagnose, self.cursor_pos = 0, None, None
+        self.hint = HINTS["snij_twee" if len(self.m.los) > 1 else "snij"]
+
+    def hoogte(self, nagekeken=False):
+        n = 3 * len(self.m.balken)
+        return n + 2 if nagekeken and self.m.uitkomst else n
+
+    def knoppen(self):
+        andere = [("←→", "andere balk", curses.KEY_RIGHT)] if len(self.m.los) > 1 else []
+        return [("↑", "", curses.KEY_UP), ("↓", "snijden", curses.KEY_DOWN), *andere, ("Enter", "klaar", ENTER_TOETS),
+                ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
+
+    def breuken(self):
+        return tuple(GetypteBreuk(0, b.teller * k, b.noemer * k) for b, k in zip(self.m.balken, self.keer))
+
+    def teken(self, s, y, uitslag=None, hulp=False):
+        bezig = uitslag is None
+        for i, (balk, b) in enumerate(zip(self.m.balken, self.breuken())):
+            los = bezig and i in self.m.los
+            rechts = M.teken_balk(s, y, b.noemer, set(range(b.teller)), self.x0,
+                                  actie=(lambda _, i=i: ("snij", i)) if los else None)
+            teken = self.m.op + " " if i and self.m.op else ""
+            s.put(y, rechts + 2, f"{teken}{b.teller}/{b.noemer}", "bold" if bezig else ("goed" if uitslag else "fout"))
+            if los and self.keer[i] > 1:
+                s.put(y + 1, rechts + 2, f"elk stuk in {self.keer[i]}", "dim")
+            if los and len(self.m.los) > 1 and i == self.nu:
+                s.put(y + 2, self.x0, "▲ deze balk", "accent")
+            y += 3
+        if uitslag and self.m.uitkomst:
+            u = self.m.uitkomst
+            M.teken_balk(s, y, u.noemer, u.gearceerd, self.x0, u.label, hoogte=1)
+
+    def snijd(self, i, richting):
+        """Elk stuk van balk i in een stukje meer (of minder); na het fijnste komt weer de hele balk."""
+        hoogstens = NOEMER_MAX // self.m.balken[i].noemer
+        self.keer[i] = (self.keer[i] - 1 + richting) % hoogstens + 1
+
+    def toets(self, k):
+        if isinstance(k, tuple):
+            if k[0] == "snij":
+                self.melding, self.nu = "", k[1]
+                self.snijd(k[1], 1)
+            return None
+        if k in ENTER:
+            if all(x == 1 for x in self.keer):
+                self.melding, self.melding_rol = "Snijd eerst met ↑ (of klik op de balk).", "fout"
+                return None
+            b = self.breuken()
+            return " en ".join(str(x) for x in b), b
+        self.melding = ""
+        if k in (curses.KEY_UP, curses.KEY_DOWN):
+            self.snijd(self.nu, 1 if k == curses.KEY_UP else -1)
+        elif k in (curses.KEY_LEFT, curses.KEY_RIGHT) and len(self.m.los) > 1:
+            self.nu = next(i for i in self.m.los if i != self.nu)
+        return None
 
     def hulp(self, o):
         return o.tip(self.v)
@@ -288,4 +362,4 @@ class KlokInvoer(Plaats):
         return []
 
 
-INVOER = {"balk": BalkInvoer, "veld": VeldInvoer, "coord": CoordInvoer, "wijzers": KlokInvoer}
+INVOER = {"balk": BalkInvoer, "snij": SnijInvoer, "veld": VeldInvoer, "coord": CoordInvoer, "wijzers": KlokInvoer}

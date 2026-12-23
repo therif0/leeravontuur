@@ -8,6 +8,7 @@ import textwrap
 from ..kern import klok
 from ..kern.modellen import LETTERS, juiste_opties, orden_tekst
 from ..kern.werkwijze import HINTS
+from . import modellen as M
 from .invoer import Plaats
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, teken_van
 from .tekst import leesbaar
@@ -88,8 +89,18 @@ class MeerkeuzeInvoer(_Object):
         """Zolang de stippen nog te zien zijn: zo lang hoogstens op een toets wachten, dan opnieuw tekenen."""
         return 250 if getattr(self.m, "verdwijn_na", 0) and not self.verborgen() else None
 
+    def balken(self, uitslag=None):
+        """De balken boven de opties (Breuken zien, 1.20), of None."""
+        na = getattr(self.m, "balken_na", None) if uitslag is not None else None
+        return na or getattr(self.m, "balken", None)
+
+    def boven_hoogte(self, uitslag=None):
+        balken = self.balken(uitslag)
+        return M.balken_hoogte(balken) + 1 if balken else 0
+
     def hoogte(self, nagekeken=False):
-        return len(self.regels(nagekeken or None))  # meteen onder de lege rij na de vraag (0.48: plaats voor de uitleg)
+        uitslag = nagekeken or None
+        return self.boven_hoogte(uitslag) + len(self.regels(uitslag))  # meteen onder de lege rij na de vraag (0.48: plaats voor de uitleg)
 
     def knoppen(self):
         return [("↑↓", "kiezen", None), ("Enter", "ok", ENTER_TOETS), ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
@@ -97,6 +108,9 @@ class MeerkeuzeInvoer(_Object):
     def teken(self, s, y, uitslag=None, hulp=False):
         if self.begin is None:
             self.begin = klok.nu()
+        if self.balken(uitslag):
+            M.teken_model(s, y, self.balken(uitslag), self.x0)
+            y += self.boven_hoogte(uitslag)
         for i, (tekst, rol, actie) in enumerate(self.regels(uitslag)):
             s.put(y + i, self.x0, tekst, rol)
             if actie:

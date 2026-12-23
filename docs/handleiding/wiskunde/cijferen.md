@@ -137,7 +137,7 @@ in het quotiënt, en een deling met een rest.
 | **ook met een rest** | — | ja | idem | idem | nee |
 | **deel Foutenjager-vragen** | — | 0,15 | idem | idem | idem |
 
-— = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**

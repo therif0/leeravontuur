@@ -77,8 +77,14 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         eigen = self.app.leerjaar_voor(o.id)
         jaren = [leerjaren.leerjaar_voor_niveau(eigen, i) for i in range(len(leerjaren.NIVEAUS))]
         kan = [o.aangeboden(j) for j in jaren]
-        vanaf = next((j for j in leerjaren.LEERJAREN if o.aangeboden(j)), None)
-        opties = [(naam, o.jaar_naam(j) + ("" if kan[i] else f"  (pas vanaf het {leerjaren.NAMEN[vanaf]})"))
+        wel = [j for j in leerjaren.LEERJAREN if o.aangeboden(j)]
+
+        def wanneer(j):
+            """Waarom dit leerjaar niet kan: het onderwerp begint later, of het stopt vroeger."""
+            later = leerjaren.LEERJAREN.index(j) < leerjaren.LEERJAREN.index(wel[0])
+            return f"pas vanaf het {leerjaren.NAMEN[wel[0]]}" if later else f"tot en met het {leerjaren.NAMEN[wel[-1]]}"
+
+        opties = [(naam, o.jaar_naam(j) + ("" if kan[i] or not wel else f"  ({wanneer(j)})"))
                   for i, ((naam, _), j) in enumerate(zip(leerjaren.NIVEAUS, jaren))]
         gekozen = self.app.niveau_voor(o.id)   # wat ouder/leraar koos voor dit domein (stap 3), of None
         doel = gekozen if gekozen is not None else 1
@@ -90,7 +96,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             k = self.s.menu(kr, "Hoe moeilijk?", opties, start=start, info=info)
             if k is None or kan[k] or not any(kan):
                 return k
-            info = info[:1] + ["", f"Dit oefen je pas vanaf het {leerjaren.NAMEN[vanaf]}. "
+            info = info[:1] + ["", f"Dit oefen je {wanneer(jaren[k])}. "
                                    f"Kies {leerjaren.NIVEAUS[start][0]}."]
 
     def start(self, o, vorm, niveau):

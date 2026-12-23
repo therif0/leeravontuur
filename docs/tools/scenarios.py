@@ -460,9 +460,20 @@ def breuken_vraag(d):
     return breuken, tekens
 
 
+@scenario("breuken-zien")
+def _(d):
+    oefen(d, 4, 2)
+    d.wacht("Vrij oefenen")
+    d.zoek("Kijk naar de muur", OPNIEUW)
+    d.foto("breuken-muur", "De breukenmuur: welke breuk is even lang?")
+    d.zoek("tot alle stukken even groot", OPNIEUW)
+    d.toets("Up")
+    d.foto("breuken-snijden", "Balken snijden tot alle stukken even groot zijn")
+
+
 @scenario("breuken-vereenvoudigen")
 def _(d):
-    oefen(d, 4, 3)
+    oefen(d, 4, 4)
     d.wacht("Vrij oefenen")
     d.zoek(r"Vereenvoudig ─", OPNIEUW)
     (t, n), = breuken_vraag(d)[0]
@@ -474,7 +485,7 @@ def _(d):
 
 @scenario("breuken-vergelijken")
 def _(d):
-    oefen(d, 4, 2)
+    oefen(d, 4, 3)
     d.wacht("Vrij oefenen")
     d.foto("breuken-vergelijken", "Breuken vergelijken")
     antwoord(d, ">")
@@ -483,7 +494,7 @@ def _(d):
 
 @scenario("breuken-optellen")
 def _(d):
-    oefen(d, 4, 5)
+    oefen(d, 4, 6)
     d.wacht("Vrij oefenen")
     for _ in range(40):
         breuken, tekens = breuken_vraag(d)
@@ -498,7 +509,7 @@ def _(d):
 
 @scenario("breuken-van")
 def _(d):
-    oefen(d, 4, 4)
+    oefen(d, 4, 5)
     d.wacht("Vrij oefenen")
     d.zoek(r"\d+/\d+ van \d+", OPNIEUW)
     d.foto("breuken-van", "Een breuk van een getal")
@@ -508,7 +519,7 @@ def _(d):
 
 @scenario("breuken-kommagetal")
 def _(d):
-    oefen(d, 4, 6)
+    oefen(d, 4, 7)
     d.wacht("Vrij oefenen")
     antwoord(d, "1")
     d.foto("breuken-kommagetal", "Breuk en kommagetal")

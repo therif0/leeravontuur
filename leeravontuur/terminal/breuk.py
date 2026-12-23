@@ -1,4 +1,4 @@
-"""Breuken zoals op papier (werk/wiskunde/breuken.md, gekozen 12/11): de teller boven een streep, de noemer eronder.
+"""Breuken zoals op papier (werk/afgewerkt/wiskunde/breuken.md, gekozen 12/11): de teller boven een streep, de noemer eronder.
 
 - `stapel(tekst)`: een regel met breuken wordt 3 rijen (tellers, strepen met de rest van de tekst, noemers); een regel
   zonder breuk blijft 1 rij. Gestapeld is een regel nooit breder dan zoals hij getypt staat.

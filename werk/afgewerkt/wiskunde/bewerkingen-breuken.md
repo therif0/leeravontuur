@@ -5,7 +5,7 @@
 **Leerjaren:** L4–L6 · **Op.stap:** Bewerkingen › Bewerkingen met breuken en procenten (basisregels, schematische
 voorstellingen, breuk van een getal, bewerkingen met omzetten) · **Minimumdoelen:** 4-2.2.x (gelijknamig ±; breuk van
 een getal, noemer tot 20), 6-2.2.x (ongelijknamig ±; × en : breuken, noemer tot 100) · **Zie ook:**
-[breuken.md](../../wiskunde/breuken.md) (gestapelde breuken, denkfouten bij aftrekken)
+[breuken.md](breuken.md) (gestapelde breuken, denkfouten bij aftrekken)
 
 ## Waarom
 ✔ Optellen en aftrekken (gelijknamig vanaf L4, ongelijknamig L5, gemengd L6) en Breuk van een getal (× natuurlijk

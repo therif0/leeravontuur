@@ -60,6 +60,44 @@ deling ("5 liter over 7 flessen").
 - bij een breuk als deling teller en noemer omgewisseld
 <!-- /auto -->
 
+## Breuken zien
+
+Eerst zien, dan rekenen: een breuk als een deel van een balk.
+
+![De breukenmuur](../beelden/breuken-muur.svg)
+
+- **De breukenmuur:** balken onder elkaar, elk in een ander aantal stukken. Welke breuk is even lang als 2/3?
+- **Snijden:** "Snijd 1/3 in twaalfden." Met `↑` en `↓` (of een klik op de balk) wordt elk stuk in meer of minder stukken gesneden. Het gearceerde
+  deel blijft even lang.
+- **Snijden om te rekenen** (vanaf het 5de): bij 1/3 + 2/9 of 2/3 − 1/9 snijd je tot alle stukken even groot zijn; dan verschijnt de uitkomst. In het
+  6de moeten soms beide balken gesneden worden: met `←` en `→` kies je de balk.
+- **Waarom?** (vanaf het 4de): "1/3 is even lang als 3/9. Waarom?" De foute keuzes zijn misverstanden die vaak voorkomen.
+
+![Snijden tot je kan optellen](../beelden/breuken-snijden.svg)
+
+**Per leerjaar**
+
+<!-- auto:leerlijn wiskunde.breuken.zien -->
+|  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
+|---|---|---|---|---|---|
+| **soorten vragen** | de breukenmuur, een balk snijden | + waarom? | + snijden om op te tellen of af te trekken | idem | — |
+| **stukken op de breukenmuur** | 2, 3, 4, 6, 8 | + 5, 10 | + 12 | + 9 | — |
+| **noemers** | 2, 3, 4, 5 | + 6 | + 7, 8, 9, 10 | + 12 | — |
+| **vermenigvuldigen met hoogstens** | 3 | 4 | 5 | 6 | — |
+| **soms beide balken snijden** | nee | idem | idem | ja | — |
+
+— = komt niet aan bod in het 1ste middelbaar: dat niveau kun je dan niet kiezen.
+<!-- /auto -->
+
+**Herkende denkfouten**
+
+<!-- auto:denkfouten wiskunde.breuken.zien -->
+- in een ander aantal stukken gesneden dan gevraagd
+- opgeteld of afgetrokken met stukken die niet even groot zijn
+- gedacht dat er boven en onder evenveel bij mag komen
+- gedacht dat grotere getallen een grotere breuk geven
+<!-- /auto -->
+
 ## Gelijkwaardig en vereenvoudigen
 
 `2/3 = ?/12` aanvullen, een breuk tonen met meer stukken op de balk, en vereenvoudigen "zo ver mogelijk". Na een
@@ -76,7 +114,7 @@ fout tonen twee balken onder elkaar dat de breuken even groot zijn.
 | **noemers tot** | — | 10 | 12 | 24 | 60 |
 | **vermenigvuldigen met hoogstens** | — | 3 | 4 | 6 | 12 |
 
-— = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -104,7 +142,7 @@ breuk het grootst is.
 | **soorten vragen** | — | gelijknamig, gelijke teller | + ongelijknamig | gelijke teller, ongelijknamig | ongelijknamig |
 | **noemers tot** | — | 10 | 12 | 15 | 20 |
 
-— = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -135,7 +173,7 @@ De klassieke fout "tellers én noemers opgeteld" wordt herkend en uitgelegd:
 | **gelijknamig maken met het kgv** | — | nee | idem | ja | idem |
 | **uitkomst vereenvoudigen** | — | nee | ja | idem | idem |
 
-— = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -168,7 +206,7 @@ ene breuk, en daarvan kleur je de andere (`1/3 × 1/4`). Vanaf het 6de: delen me
 | **alleen stambreuken (1/n)** | — | ja | nee | idem | idem |
 | **getallen tot** | — | 50 | 100 | 200 | idem |
 
-— = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -196,7 +234,7 @@ ene breuk, en daarvan kleur je de andere (`1/3 × 1/4`). Vanaf het 6de: delen me
 | **soorten vragen** | — | breuk → kommagetal | + kommagetal → breuk | idem |
 | **noemers** | — | 2, 10 | + 4, 5, 100 | + 8, 20, 25, 50 |
 
-— = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -215,6 +253,11 @@ ene breuk, en daarvan kleur je de andere (`1/3 × 1/4`). Vanaf het 6de: delen me
 DE BREUKBALK
   3/4: de noemer (4) zegt in hoeveel gelijke stukken je verdeelt,
   de teller (3) hoeveel stukken je neemt.   ███│███│███│░░░
+
+BREUKEN ZIEN
+  1/3  ███████████│░░░░░░░░░░░│░░░░░░░░░░░   Snijd elk stuk in 3: 3 keer zoveel stukken,
+  3/9  ███│███│███│░░░│░░░│░░░│░░░│░░░│░░░   maar 3 keer zo klein. Even lang!
+  Optellen of aftrekken kan pas als alle stukken even groot zijn.
 
 GELIJKWAARDIG EN VEREENVOUDIGEN
   Teller en noemer × of : hetzelfde getal: 1/2 = 2/4 = 4/8.

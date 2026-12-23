@@ -889,7 +889,7 @@ class TestMaatjeBallon(unittest.TestCase):
 
 
 class TestGestapeld(unittest.TestCase):
-    """0.49: breuken zoals op papier (terminal/breuk.py, werk/wiskunde/breuken.md)."""
+    """0.49: breuken zoals op papier (terminal/breuk.py, werk/afgewerkt/wiskunde/breuken.md)."""
 
     def test_stapel(self):
         from leeravontuur.terminal import breuk as BR

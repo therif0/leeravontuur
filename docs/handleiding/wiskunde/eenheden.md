@@ -193,7 +193,7 @@ rekent ze eerst de straal uit.
 | **afmetingen tot (cm)** | — | 10 | 12 | 15 | 20 |
 | **ook afmetingen met ,5** | — | nee | idem | idem | ja |
 
-— = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**

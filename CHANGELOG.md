@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.20.0 — Breuken zien
+- **Nieuw bij Breuken: Breuken zien** (vanaf het 3de). Kijk naar de breukenmuur: welke breuk is even lang? Snijd zelf elk stuk van een balk in
+  kleinere stukken, tot je 1/3 en 2/9 kan optellen. En zeg waarom: *1/3 is even lang als 3/9. Waarom?*
+- *Hoe moeilijk?* zegt nu juist tot welk leerjaar een onderwerp gaat (er stond soms *pas vanaf het 3de* bij het 1ste middelbaar).
+
 ## 1.19.0 — De winkel dicht, voor de klas
 - **Ouder/leraar kiest wanneer de winkel open is:** altijd, na het dagdoel, of dicht (*Kinderen › kind › Dagdoel en winkel*). Is ze dicht, dan
   is de kast dat ook: de avatar blijft zoals hij is, en de punten tellen gewoon verder. De schermkleuren kan het kind altijd kiezen.
