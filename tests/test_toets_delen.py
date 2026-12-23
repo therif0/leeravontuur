@@ -38,7 +38,7 @@ class Delen(unittest.TestCase):
         for terug in (DL.van_code(DL.code(p)), DL.van_bestand(DL.bestand(p))):
             self.assertEqual((terug.id, terug.toets.vingerafdruk(), terug.variant_van), (p.id, p.toets.vingerafdruk(), "K7M4P"))
             self.assertEqual((terug.van, terug.tot, terug.wachtwoord), ("", "", ""))
-        self.assertNotIn("hash", str(DL._open(DL.bestand(p)[len(DL.BESTAND):].strip(), "")))
+        self.assertNotIn("hash", str(DL.open_(DL.bestand(p)[len(DL.BESTAND):].strip(), "")))
 
     def test_elke_soort_vraag_in_een_bestand(self):
         for sleutel, (stuk, regel, jaar) in SOORTEN.items():
@@ -71,8 +71,8 @@ class Delen(unittest.TestCase):
         code, bestand = DL.code(p), DL.bestand(p)
         vreemd = [[], {}, 5, "x", None, [1, 2], [{}, ""], {"id": p.id}, {"id": p.id, "toets": {"#": "c", "k": "opslag:Kind", "v": {}}, "versie": "1"},
                   {"id": p.id, "versie": "1.0.0", "variant_van": "", "toets": {"#": "t", "v": []}}]
-        gevallen = [(DL.van_code, t) for t in ("", "LT1-", "LT1-!!!", "LA1-ABC", code[:-9], *(DL.CODE + DL._dicht(x) for x in vreemd))]
-        gevallen += [(DL.van_bestand, t) for t in ("", DL.BESTAND, bestand[:-20], *(DL.BESTAND + DL._dicht(x) for x in vreemd))]
+        gevallen = [(DL.van_code, t) for t in ("", "LT1-", "LT1-!!!", "LA1-ABC", code[:-9], *(DL.CODE + DL.dicht(x) for x in vreemd))]
+        gevallen += [(DL.van_bestand, t) for t in ("", DL.BESTAND, bestand[:-20], *(DL.BESTAND + DL.dicht(x) for x in vreemd))]
         for lees, tekst in gevallen:
             with self.subTest(tekst=tekst[:40]):
                 self.assertRaises(RC.ReceptFout, lees, tekst)
@@ -85,16 +85,16 @@ class Delen(unittest.TestCase):
                 pass
 
     def test_een_ander_id_is_beschadigd(self):
-        d = DL._open(DL.bestand(publicatie())[len(DL.BESTAND):].strip(), "")
+        d = DL.open_(DL.bestand(publicatie())[len(DL.BESTAND):].strip(), "")
         for anders in ({"id": "K7M4P"}, {"toets": json.loads(json.dumps(d["toets"]).replace("Proef", "Pr\\u001bf"))}):
-            self.assertRaises(RC.ReceptFout, DL.van_bestand, DL.BESTAND + DL._dicht({**d, **anders}))
+            self.assertRaises(RC.ReceptFout, DL.van_bestand, DL.BESTAND + DL.dicht({**d, **anders}))
 
     def test_een_nieuwere_versie(self):
         """Een bestand met iets dat deze versie niet kent: zeg dat hij moet bijwerken."""
-        d = DL._open(DL.bestand(publicatie())[len(DL.BESTAND):].strip(), "")
+        d = DL.open_(DL.bestand(publicatie())[len(DL.BESTAND):].strip(), "")
         nieuw = {**d, "versie": "99.0.0", "toets": json.loads(json.dumps(d["toets"]).replace(TAFELS, "wiskunde.nieuw.onderwerp"))}
         with self.assertRaisesRegex(RC.ReceptFout, "gemaakt met 99.0.0. .*Werk eerst bij"):
-            DL.van_bestand(DL.BESTAND + DL._dicht(nieuw))
+            DL.van_bestand(DL.BESTAND + DL.dicht(nieuw))
 
     def test_een_reusachtig_bestand(self):
         """Een kleine code die uitpakt tot gigabytes, maakt de computer niet vast."""
@@ -145,7 +145,7 @@ class DeSchermen(Schermen):
     def test_kopieren(self):
         p = publicatie()
         PB.bewaar(self.opslag, p)
-        naar = [ord("2"), ord("1"), ord("5"), ord("1")]
+        naar = [ord("2"), ord("1"), ord("7"), ord("1")]
         self.assertIn("staat op het klembord", self.deel(*naar)[-1])
         self.assertEqual(DL.van_code(self.gekopieerd[0]).id, p.id)
         self.assertIn("Maak een toetsbestand", self.deel(*naar, kan=False)[-1])
@@ -171,7 +171,7 @@ class DeSchermen(Schermen):
         PB.bewaar(self.opslag, p)
         with tempfile.TemporaryDirectory() as map_, mock.patch.dict("os.environ", LEERAVONTUUR_DOCUMENTEN=map_):
             self.assertIn("Geen toetsbestand gevonden", self.deel(ord("3"), ord("2"))[-1])
-            self.assertIn("Het toetsbestand is opgeslagen", self.deel(ord("2"), ord("1"), ord("5"), ord("2"))[-1])
+            self.assertIn("Het toetsbestand is opgeslagen", self.deel(ord("2"), ord("1"), ord("7"), ord("2"))[-1])
             PB.wis(self.opslag, p.id)
             self.deel(ord("3"), ord("2"), ord("1"), 260, ENTER)
             self.assertIsNotNone(PB.laad(self.opslag, p.id))

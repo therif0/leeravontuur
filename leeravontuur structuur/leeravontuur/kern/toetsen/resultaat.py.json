@@ -90,9 +90,11 @@
   }
  ],
  "imported_by": [
+  "leeravontuur/kern/toetsen/toetsmap.py",
   "leeravontuur/kern/toetsen/verslag.py",
   "leeravontuur/terminal/schermen/toetsstart.py",
   "leeravontuur/terminal/schermen/toetsverslag.py",
+  "tests/test_toets_klas.py",
   "tests/test_toets_verslag.py"
  ],
  "module_calls": [
@@ -231,10 +233,13 @@
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [184]},
-    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.klaar", "lines": [156]},
-    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [33]},
-    {"caller": "tests/test_toets_verslag.py::Basis.maak", "lines": [70]},
-    {"caller": "tests/test_toets_verslag.py::HetVerslag.test_elke_pauze_en_reden", "lines": [196]}
+    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.klaar", "lines": [171]},
+    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [38]},
+    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.verstuur", "lines": [65]},
+    {"caller": "tests/test_toets_klas.py::Aanpassingen.test_in_het_verslag_de_maatregel", "lines": [326]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.werkt_verder", "lines": [111]},
+    {"caller": "tests/test_toets_verslag.py::Basis.maak", "lines": [75]},
+    {"caller": "tests/test_toets_verslag.py::HetVerslag.test_elke_pauze_en_reden", "lines": [201]}
    ],
    "methods": [
     {
@@ -269,10 +274,13 @@
      "dynamic": [],
      "called_by": [
       {"caller": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [184]},
-      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.klaar", "lines": [156]},
-      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [33]},
-      {"caller": "tests/test_toets_verslag.py::Basis.maak", "lines": [70]},
-      {"caller": "tests/test_toets_verslag.py::HetVerslag.test_elke_pauze_en_reden", "lines": [196]}
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.klaar", "lines": [171]},
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [38]},
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.verstuur", "lines": [65]},
+      {"caller": "tests/test_toets_klas.py::Aanpassingen.test_in_het_verslag_de_maatregel", "lines": [326]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.werkt_verder", "lines": [111]},
+      {"caller": "tests/test_toets_verslag.py::Basis.maak", "lines": [75]},
+      {"caller": "tests/test_toets_verslag.py::HetVerslag.test_elke_pauze_en_reden", "lines": [201]}
      ]
     },
     {
@@ -620,7 +628,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.groepen", "lines": [94]},
-    {"caller": "tests/test_toets_verslag.py::HetResultaat.test_de_score_en_het_woord", "lines": [81]}
+    {"caller": "tests/test_toets_verslag.py::HetResultaat.test_de_score_en_het_woord", "lines": [86]}
    ]
   },
   {
@@ -665,8 +673,8 @@
    "external_calls": ["isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/verslag.py::_gegevens", "lines": [257]},
-    {"caller": "leeravontuur/kern/toetsen/verslag.py::bij_antwoord", "lines": [163]}
+    {"caller": "leeravontuur/kern/toetsen/verslag.py::_gegevens", "lines": [260]},
+    {"caller": "leeravontuur/kern/toetsen/verslag.py::bij_antwoord", "lines": [166]}
    ]
   },
   {
@@ -695,13 +703,17 @@
    "called_by": [
     {"caller": "leeravontuur/kern/toetsen/resultaat.py::nieuw_voor", "lines": [210]},
     {"caller": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [192]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [101]},
-    {"caller": "tests/test_toets_verslag.py::HetResultaat.test_alles_of_niets", "lines": [144]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::_neem_werk", "lines": [292]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [114]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_een_nieuwe_poging", "lines": [146]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemd_antwoord_van_de_leraar", "lines": [256]},
+    {"caller": "tests/test_toets_klas.py::Schermen.test_aap", "lines": [424]},
+    {"caller": "tests/test_toets_verslag.py::HetResultaat.test_alles_of_niets", "lines": [149]},
     {
      "caller": "tests/test_toets_verslag.py::HetResultaat.test_verbeteren_blijft_ernaast_staan",
-     "lines": [88, 94]
+     "lines": [93, 99]
     },
-    {"caller": "tests/test_toets_verslag.py::HetResultaat.test_vrijgeven_kan_maar_een_keer", "lines": [133]}
+    {"caller": "tests/test_toets_verslag.py::HetResultaat.test_vrijgeven_kan_maar_een_keer", "lines": [138]}
    ]
   },
   {
@@ -725,14 +737,18 @@
    "external_calls": ["sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [61]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::kinderen", "lines": [88]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toets_info", "lines": [52]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::verbeter", "lines": [143]},
-    {"caller": "tests/test_toets_verslag.py::HetVerslag.test_de_klas", "lines": [244]},
-    {"caller": "tests/test_toets_verslag.py::Schermen.test_een_nieuwe_poging", "lines": [358]},
-    {"caller": "tests/test_toets_verslag.py::Schermen.test_terug_zoals_het_was", "lines": [316]},
-    {"caller": "tests/test_toets_verslag.py::Schermen.test_verbeteren_en_vrijgeven", "lines": [307]}
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::haal_op", "lines": [265]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::werk_bij", "lines": [232]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [74]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::kinderen", "lines": [101]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toets_info", "lines": [64]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::verbeter", "lines": [156]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemde_bestanden", "lines": [237, 241]},
+    {"caller": "tests/test_toets_klas.py::Klas.lijst", "lines": [79]},
+    {"caller": "tests/test_toets_verslag.py::HetVerslag.test_de_klas", "lines": [249]},
+    {"caller": "tests/test_toets_verslag.py::Schermen.test_een_nieuwe_poging", "lines": [363]},
+    {"caller": "tests/test_toets_verslag.py::Schermen.test_terug_zoals_het_was", "lines": [321]},
+    {"caller": "tests/test_toets_verslag.py::Schermen.test_verbeteren_en_vrijgeven", "lines": [312]}
    ]
   },
   {
@@ -752,9 +768,9 @@
    "external_calls": ["list"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/verslag.py::_tekst", "lines": [243]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [62]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toets_info", "lines": [53]}
+    {"caller": "leeravontuur/kern/toetsen/verslag.py::_tekst", "lines": [246]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [75]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toets_info", "lines": [65]}
    ]
   },
   {
@@ -785,12 +801,13 @@
    "external_calls": ["int"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::nieuwe_resultaten", "lines": [216]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::nieuwe_resultaten", "lines": [230]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_3_computers_een_map_een_lijst", "lines": [103, 106]},
     {
      "caller": "tests/test_toets_verslag.py::HetResultaat.test_tot_het_vrijgeven_weet_niemand_iets",
-     "lines": [100]
+     "lines": [105]
     },
-    {"caller": "tests/test_toets_verslag.py::Schermen.test_het_kind_na_het_vrijgeven", "lines": [341]}
+    {"caller": "tests/test_toets_verslag.py::Schermen.test_het_kind_na_het_vrijgeven", "lines": [346]}
    ]
   },
   {
@@ -812,8 +829,8 @@
    "external_calls": [".most_common", "collections.Counter", "len", "sorted", "zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/verslag.py::klas", "lines": [199]},
-    {"caller": "tests/test_toets_verslag.py::HetVerslag.test_de_klas", "lines": [246]}
+    {"caller": "leeravontuur/kern/toetsen/verslag.py::klas", "lines": [202]},
+    {"caller": "tests/test_toets_verslag.py::HetVerslag.test_de_klas", "lines": [251]}
    ]
   },
   {
@@ -835,8 +852,8 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::verbeter", "lines": [143]},
-    {"caller": "tests/test_toets_verslag.py::HetVerslag.test_de_klas", "lines": [252]}
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::verbeter", "lines": [156]},
+    {"caller": "tests/test_toets_verslag.py::HetVerslag.test_de_klas", "lines": [257]}
    ]
   }
  ]

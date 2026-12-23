@@ -14,12 +14,14 @@ from ...kern.frans import uit_het_hoofd as UH
 from ...kern.instellingen import MAX_TITEL, STRAFFEN
 from ...kern.paden import documenten_map
 from ...kern.taal import zelf_schrijven as ZS
+from ...kern.toetsen import aanpassing as AP
 from .. import curriculum
 from ..scherm import ENTER, ENTER_TOETS, ESC, TerugNaar, Vergrendeld
 from .demo import NIETS_BEWAARD
 from .datumkeuze import kies_datum
 from .gemengd import namen_tekst
 from .schrijven import tekst_regels
+from .toetsklas import kies_aanpassing
 from .toetsverslag import toetsen
 
 HOOFD = "Leeravontuur"
@@ -792,8 +794,8 @@ class Ouderdeel:
             heeft_pin = bool(self.o.pincode(kind.id))
             items = [("Naam", kind.naam),
                      ("Leerjaar en niveau", self.leerjaar_waarde(kind, inst)),
-                     ("Weergave", "tekens, muis, avatar, klokvenster …"),
-                     ("Timer zichtbaar voor het kind", "ja" if inst.timer_zichtbaar else "nee (alleen in rapport)"),
+                     ("Weergave", "tekens, muis, avatar, klokvenster, timer …"),
+                     ("Aanpassingen bij een toets", AP.lees(inst.aanpassing).tekst),
                      ("Pincode bij het starten", "ja" if heeft_pin else "nee"),
                      ("Stoppen op slot", "ja: start meteen bij dit kind" if stopslot.heeft_slot(self.o, kind.id)
                       else "nee"),
@@ -821,8 +823,10 @@ class Ouderdeel:
             elif sel == 2:
                 self.weergave(kr + [kind.naam], kind)
             elif sel == 3:
-                inst.timer_zichtbaar = not inst.timer_zichtbaar
-                self.o.bewaar_instellingen(kind.id, inst)
+                nieuw = kies_aanpassing(self.app, kr + [kind.naam, "Aanpassingen"], kind.naam, AP.lees(inst.aanpassing))
+                if nieuw is not None:
+                    inst.aanpassing = nieuw.data()
+                    self.o.bewaar_instellingen(kind.id, inst)
             elif sel == 4:
                 melding = self.pincode(kr + [kind.naam], kind, heeft_pin)
             elif sel == 5:
@@ -1092,7 +1096,8 @@ class Ouderdeel:
                      ("Animaties", "aan" if inst.animaties else "uit"),
                      ("Klok in een eigen venster", "aan" if inst.klokvenster else "uit (de klok in de terminal)"),
                      ("Plaatswaarden bij cijferen", "aan (E T H … boven de kolommen)" if inst.plaatswaarden else
-                      "uit (het kind zet ze aan met p)")]
+                      "uit (het kind zet ze aan met p)"),
+                     ("Timer zichtbaar voor het kind", "ja" if inst.timer_zichtbaar else "nee (alleen in rapport)")]
             sel = self.lijst(kr, f"Weergave voor {kind.naam}", items, sel, melding)
             if sel is None:
                 return
@@ -1110,6 +1115,8 @@ class Ouderdeel:
                 inst.klokvenster = not inst.klokvenster
             elif sel == 6:
                 inst.plaatswaarden = not inst.plaatswaarden
+            elif sel == 7:
+                inst.timer_zichtbaar = not inst.timer_zichtbaar
             self.o.bewaar_instellingen(kind.id, inst)
             self.app.herlaad_kind()
 

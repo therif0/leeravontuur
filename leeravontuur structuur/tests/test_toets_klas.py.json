@@ -1,0 +1,1560 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_toets_klas.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 428,
+ "source_sha256": "d969af2bd0257c62aadc3bcde6b91779603a1b88e80bd1e0f5354b8859f8bd8e",
+ "purpose": "Tests of a class: 3 computers, one folder, one list.",
+ "details": "Every computer is its own database; damaged files, a missing folder and a monkey.",
+ "module_docstring": "Een toets in een klas (E7, werk/toetsen.md): kern/toetsen/toetsmap.py en aanpassing.py, en de schermen.",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "os", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "tempfile", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {"module": "time", "names": [], "alias": null, "line": 10, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 11, "resolves_to": [], "internal": false},
+  {
+   "module": "datetime",
+   "names": ["timedelta"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 13, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 14, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["klok", "onboarding", "wachtwoord"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/klok.py",
+    "leeravontuur/kern/onboarding.py",
+    "leeravontuur/kern/wachtwoord.py"
+   ],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.opslag",
+   "names": ["Opslag"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["leeravontuur/kern/opslag.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["aanpassing"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/aanpassing.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["afname"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/afname.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["deel"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/deel.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["matrijs"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/matrijs.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["publicatie"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/publicatie.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["recept"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/recept.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["resultaat"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/resultaat.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["toetsmap"],
+   "alias": null,
+   "line": 25,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/toetsmap.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["verslag"],
+   "alias": null,
+   "line": 26,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/verslag.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.app",
+   "names": ["App"],
+   "alias": null,
+   "line": 27,
+   "resolves_to": ["leeravontuur/terminal/app.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.nepscherm",
+   "names": ["NepScherm", "ToetsenOp"],
+   "alias": null,
+   "line": 28,
+   "resolves_to": ["leeravontuur/terminal/nepscherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["ESC"],
+   "alias": null,
+   "line": 29,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "tests",
+   "names": ["test_toets_verslag"],
+   "alias": null,
+   "line": 30,
+   "resolves_to": ["tests/__init__.py", "tests/test_toets_verslag.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_toets_afname",
+   "names": ["TAFELS"],
+   "alias": null,
+   "line": 31,
+   "resolves_to": ["tests/test_toets_afname.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_toets_bouwer",
+   "names": ["ENTER", "typ"],
+   "alias": null,
+   "line": 32,
+   "resolves_to": ["tests/test_toets_bouwer.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [35]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["unittest.main"],
+   "dynamic": []
+  },
+  {
+   "scope": "<class Schermen>",
+   "calls": [
+    {"target": "tests/test_toets_bouwer.py::typ", "lines": [345]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["ord"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "WW",
+   "line": 34,
+   "value_type": "Constant",
+   "value_preview": "'drie blauwe fietsen'",
+   "explanation": ""
+  },
+  {
+   "name": "GEHASHT",
+   "line": 35,
+   "value_type": "Call",
+   "value_preview": "wachtwoord.maak(WW, 1000)",
+   "explanation": ""
+  },
+  {
+   "name": "LINKS",
+   "line": 36,
+   "value_type": "Attribute",
+   "value_preview": "curses.KEY_LEFT",
+   "explanation": ""
+  },
+  {"name": "DAG", "line": 282, "value_type": "Attribute", "value_preview": "V.DAG", "explanation": ""}
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Klas",
+   "qualname": "Klas",
+   "lines": [39, 82],
+   "bases": ["V.Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Tests: Klas.",
+   "attributes": [
+    {"name": "map", "line": 44, "scope": "instance", "value_preview": null},
+    {"name": "leraar", "line": 46, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "setUp",
+     "qualname": "Klas.setUp",
+     "kind": "method",
+     "lines": [40, 47],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::zet_map", "lines": [47]},
+      {"target": "tests/test_toets_verslag.py::Basis.setUp", "lines": [41]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".addCleanup", ".mkdir", "pathlib.Path", "super", "tempfile.TemporaryDirectory"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "computer",
+     "qualname": "Klas.computer",
+     "kind": "method",
+     "lines": [49, 55],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kinderen", "kind": "vararg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Nog een computer in de klas, met deze kinderen. Geeft (opslag, *kinderen).",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/kern/onboarding.py::klaar", "lines": [53]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [51]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::zet_map", "lines": [54]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.nieuw_kind",
+       "lines": [55],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".addCleanup"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_3_computers_een_map_een_lijst", "lines": [90, 91]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_de_map_is_weg", "lines": [177]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_een_ander_uur_of_wachtwoord", "lines": [164, 172]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_een_nieuwe_poging", "lines": [138]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_een_volle_klas", "lines": [270]},
+      {
+       "caller": "tests/test_toets_klas.py::DeKlas.test_kinderen_van_elders_staan_nergens_anders",
+       "lines": [115]
+      },
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_meteen_het_resultaat", "lines": [153]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_niemand_leest_het_zomaar", "lines": [198]},
+      {
+       "caller": "tests/test_toets_klas.py::DeKlas.test_niets_verandert_als_er_niets_nieuws_is",
+       "lines": [261]
+      },
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemd_antwoord_van_de_leraar", "lines": [246]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemde_bestanden", "lines": [218]},
+      {"caller": "tests/test_toets_klas.py::Gast.test_dezelfde_gast", "lines": [288]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_aanpassingen_bij_de_toets", "lines": [400]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_aap", "lines": [412]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_de_map_is_er_niet", "lines": [384]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_de_toetsmap_kiezen", "lines": [372]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_van_begin_tot_einde", "lines": [354]}
+     ]
+    },
+    {
+     "name": "publiceer",
+     "qualname": "Klas.publiceer",
+     "kind": "method",
+     "lines": [57, 63],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "regels", "kind": "vararg", "default": null, "annotation": null},
+      {"name": "limiet", "kind": "keyword-only", "default": "None", "annotation": null},
+      {"name": "velden", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::bewaar", "lines": [62]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::wis", "lines": [60]},
+      {"target": "leeravontuur/kern/toetsen/recept.py::Toets", "lines": [61]},
+      {"target": "tests/test_toets_verslag.py::Basis.publiceer", "lines": [58]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_klas.py::Aanpassingen.test_in_het_verslag_de_maatregel", "lines": [325]},
+      {"caller": "tests/test_toets_klas.py::Aanpassingen.test_wat_voorgaat", "lines": [317]},
+      {"caller": "tests/test_toets_klas.py::Klas.klastoets", "lines": [66]},
+      {
+       "caller": "tests/test_toets_klas.py::Schermen.test_het_wachtwoord_van_ouder_leraar_niet",
+       "lines": [366]
+      },
+      {"caller": "tests/test_toets_klas.py::Schermen.test_van_begin_tot_einde", "lines": [350]}
+     ]
+    },
+    {
+     "name": "klastoets",
+     "qualname": "Klas.klastoets",
+     "kind": "method",
+     "lines": [65, 67],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "regels", "kind": "vararg", "default": null, "annotation": null},
+      {"name": "velden", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::zet_klaar", "lines": [67]},
+      {"target": "tests/test_toets_klas.py::Klas.publiceer", "lines": [66]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_3_computers_een_map_een_lijst", "lines": [89]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_de_map_is_weg", "lines": [176]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_een_ander_uur_of_wachtwoord", "lines": [163]},
+      {
+       "caller": "tests/test_toets_klas.py::DeKlas.test_een_kind_op_de_computer_van_de_leraar",
+       "lines": [126]
+      },
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_een_nieuwe_poging", "lines": [137]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_een_volle_klas", "lines": [269]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_geen_reden_voor_een_aanpassing", "lines": [211]},
+      {
+       "caller": "tests/test_toets_klas.py::DeKlas.test_kinderen_van_elders_staan_nergens_anders",
+       "lines": [114]
+      },
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_meteen_het_resultaat", "lines": [152]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_niemand_leest_het_zomaar", "lines": [197]},
+      {
+       "caller": "tests/test_toets_klas.py::DeKlas.test_niets_verandert_als_er_niets_nieuws_is",
+       "lines": [260]
+      },
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemd_antwoord_van_de_leraar", "lines": [245]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemde_bestanden", "lines": [217]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_aanpassingen_bij_de_toets", "lines": [397]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_aap", "lines": [411]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_de_map_is_er_niet", "lines": [383]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_wissen_haalt_ze_uit_de_map", "lines": [405]}
+     ]
+    },
+    {
+     "name": "werkt",
+     "qualname": "Klas.werkt",
+     "kind": "method",
+     "lines": [69, 75],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kind", "kind": "positional", "default": null, "annotation": null},
+      {"name": "hoe", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een kind opent de toets op zijn computer, maakt ze en het werk vertrekt.",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::verstuur", "lines": [74]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::zoek", "lines": [71]},
+      {"target": "tests/test_toets_verslag.py::Basis.maak", "lines": [73]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_3_computers_een_map_een_lijst", "lines": [92, 93]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_de_map_is_weg", "lines": [180]},
+      {
+       "caller": "tests/test_toets_klas.py::DeKlas.test_een_kind_op_de_computer_van_de_leraar",
+       "lines": [127]
+      },
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_een_nieuwe_poging", "lines": [139, 147]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_een_volle_klas", "lines": [272]},
+      {
+       "caller": "tests/test_toets_klas.py::DeKlas.test_kinderen_van_elders_staan_nergens_anders",
+       "lines": [116]
+      },
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_meteen_het_resultaat", "lines": [154]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_niemand_leest_het_zomaar", "lines": [199]},
+      {
+       "caller": "tests/test_toets_klas.py::DeKlas.test_niets_verandert_als_er_niets_nieuws_is",
+       "lines": [262]
+      },
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemd_antwoord_van_de_leraar", "lines": [247]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemde_bestanden", "lines": [219, 220]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_aap", "lines": [413]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_de_map_is_er_niet", "lines": [385]}
+     ]
+    },
+    {
+     "name": "lijst",
+     "qualname": "Klas.lijst",
+     "kind": "method",
+     "lines": [77, 79],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [79]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::haal_op", "lines": [78]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_toets_klas.py::DeKlas.test_3_computers_een_map_een_lijst",
+       "lines": [94, 96, 101]
+      },
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_de_map_is_weg", "lines": [187]},
+      {
+       "caller": "tests/test_toets_klas.py::DeKlas.test_een_kind_op_de_computer_van_de_leraar",
+       "lines": [128, 130]
+      },
+      {
+       "caller": "tests/test_toets_klas.py::DeKlas.test_een_nieuwe_poging",
+       "lines": [140, 141, 143, 144, 148]
+      },
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_een_volle_klas", "lines": [274]},
+      {
+       "caller": "tests/test_toets_klas.py::DeKlas.test_kinderen_van_elders_staan_nergens_anders",
+       "lines": [117]
+      },
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_meteen_het_resultaat", "lines": [158]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemd_antwoord_van_de_leraar", "lines": [248, 249]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_de_map_is_er_niet", "lines": [386, 394]}
+     ]
+    },
+    {
+     "name": "bestanden",
+     "qualname": "Klas.bestanden",
+     "kind": "method",
+     "lines": [81, 82],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "einde", "kind": "positional", "default": "'*'", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".glob", "sorted"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_geen_reden_voor_een_aanpassing", "lines": [213]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_meteen_het_resultaat", "lines": [159]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_niemand_leest_het_zomaar", "lines": [200, 204]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemd_antwoord_van_de_leraar", "lines": [250]},
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemde_bestanden", "lines": [221]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_de_toetsmap_kiezen", "lines": [377]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_wissen_haalt_ze_uit_de_map", "lines": [407]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "DeKlas",
+   "qualname": "DeKlas",
+   "lines": [85, 279],
+   "bases": ["Klas"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Tests: DeKlas.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_3_computers_een_map_een_lijst",
+     "qualname": "DeKlas.test_3_computers_een_map_een_lijst",
+     "kind": "method",
+     "lines": [86, 106],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De leraar zet een toets klaar, 2 kinderen maken ze elk op een andere computer, en hij ziet ze samen. Hij verbetert en geeft vrij; pas bij de volgende start telt de toets mee op de computer van het kind.",
+     "explanation": "Test: 3 computers een map een lijst.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::nieuw_voor", "lines": [103, 106]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::werk_bij", "lines": [102]},
+      {"target": "tests/test_toets_klas.py::DeKlas.werkt_verder", "lines": [95]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [90, 91]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [89]},
+      {"target": "tests/test_toets_klas.py::Klas.lijst", "lines": [94, 96, 101]},
+      {"target": "tests/test_toets_klas.py::Klas.werkt", "lines": [92, 93]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "a.antwoorden",
+       "lines": [100, 105],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "b.antwoorden",
+       "lines": [106],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "van_aya.geef_vrij",
+       "lines": [99],
+       "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "van_aya.verbeter",
+       "lines": [98],
+       "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.verbeter"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "werkt_verder",
+     "qualname": "DeKlas.werkt_verder",
+     "kind": "method",
+     "lines": [108, 111],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kind", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.laad", "lines": [109]},
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.__init__", "lines": [111]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::verstuur", "lines": [111]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "af.lever_in",
+       "lines": [110],
+       "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.lever_in"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_klas.py::DeKlas.test_3_computers_een_map_een_lijst", "lines": [95]}
+     ]
+    },
+    {
+     "name": "test_kinderen_van_elders_staan_nergens_anders",
+     "qualname": "DeKlas.test_kinderen_van_elders_staan_nergens_anders",
+     "kind": "method",
+     "lines": [113, 122],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: kinderen van elders staan nergens anders.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/afname.py::van_toets", "lines": [122]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [115]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [114]},
+      {"target": "tests/test_toets_klas.py::Klas.lijst", "lines": [117]},
+      {"target": "tests/test_toets_klas.py::Klas.werkt", "lines": [116]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "r.geef_vrij",
+       "lines": [118],
+       "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.leraar.algemeen_met",
+       "lines": [122],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen_met"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.leraar.kinderen",
+       "lines": [119],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.leraar.van_elders",
+       "lines": [120],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.van_elders"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.leraar.verwijder_kind",
+       "lines": [121],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.verwijder_kind"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_kind_op_de_computer_van_de_leraar",
+     "qualname": "DeKlas.test_een_kind_op_de_computer_van_de_leraar",
+     "kind": "method",
+     "lines": [124, 133],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Dan staat het echte werk hier: de map verandert er niets aan.",
+     "explanation": "Test: een kind op de computer van de leraar.",
+     "calls": [
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [126]},
+      {"target": "tests/test_toets_klas.py::Klas.lijst", "lines": [128, 130]},
+      {"target": "tests/test_toets_klas.py::Klas.werkt", "lines": [127]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "r.geef_vrij",
+       "lines": [132],
+       "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "r.verbeter",
+       "lines": [129],
+       "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.verbeter"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.leraar.antwoorden",
+       "lines": [133],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_nieuwe_poging",
+     "qualname": "DeKlas.test_een_nieuwe_poging",
+     "kind": "method",
+     "lines": [135, 148],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Ook na het vrijgeven kan de leraar er nog een geven; het kind krijgt ze op zijn computer.",
+     "explanation": "Test: een nieuwe poging.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [146]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::werk_bij", "lines": [142, 145]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [138]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [137]},
+      {"target": "tests/test_toets_klas.py::Klas.lijst", "lines": [140, 141, 143, 144, 148]},
+      {"target": "tests/test_toets_klas.py::Klas.werkt", "lines": [139, 147]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.lijst(p)[0].geef_vrij",
+       "lines": [140],
+       "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.lijst(p)[0].mag_opnieuw",
+       "lines": [143],
+       "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.mag_opnieuw"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_meteen_het_resultaat",
+     "qualname": "DeKlas.test_meteen_het_resultaat",
+     "kind": "method",
+     "lines": [150, 159],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het kind zag zijn resultaat al: bij de leraar staat de toets ook als vrijgegeven.",
+     "explanation": "Test: meteen het resultaat.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::verstuur", "lines": [157]},
+      {"target": "tests/test_toets_klas.py::Klas.bestanden", "lines": [159]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [153]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [152]},
+      {"target": "tests/test_toets_klas.py::Klas.lijst", "lines": [158]},
+      {"target": "tests/test_toets_klas.py::Klas.werkt", "lines": [154]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "r.afname.lever_in",
+       "lines": [155],
+       "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.lever_in"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "r.geef_vrij",
+       "lines": [156],
+       "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_ander_uur_of_wachtwoord",
+     "qualname": "DeKlas.test_een_ander_uur_of_wachtwoord",
+     "kind": "method",
+     "lines": [161, 172],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De computer van een kind neemt altijd wat er nu in de map staat, ook als het de toets al eens opende.",
+     "explanation": "Test: een ander uur of wachtwoord.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::verander", "lines": [167]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::haal_weg", "lines": [170]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::zet_klaar", "lines": [167]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::zoek", "lines": [165, 168, 171, 172]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [164, 172]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [163]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIsNone", ".isoformat", "datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_map_is_weg",
+     "qualname": "DeKlas.test_de_map_is_weg",
+     "kind": "method",
+     "lines": [174, 187],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Niets gaat verloren: het werk vertrekt als de map er weer is.",
+     "explanation": "Test: de map is weg.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::verstuur", "lines": [181]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::werk_bij", "lines": [182, 186]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::zoek", "lines": [178]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [177]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [176]},
+      {"target": "tests/test_toets_klas.py::Klas.lijst", "lines": [187]},
+      {"target": "tests/test_toets_klas.py::Klas.werkt", "lines": [180]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertRaises", ".assertTrue", ".rename", ".with_name", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_trage_map_houdt_niets_tegen",
+     "qualname": "DeKlas.test_een_trage_map_houdt_niets_tegen",
+     "kind": "method",
+     "lines": [189, 193],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: een trage map houdt niets tegen.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertLess", ".assertRaises", "time.monotonic", "time.sleep", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_niemand_leest_het_zomaar",
+     "qualname": "DeKlas.test_niemand_leest_het_zomaar",
+     "kind": "method",
+     "lines": [195, 207],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Geen antwoord, vraag, naam of wachtwoord in gewone tekst; het wachtwoord staat er alleen gehasht in.",
+     "explanation": "Test: niemand leest het zomaar.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/deel.py::bestand", "lines": [207]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::code", "lines": [207]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [207]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [207]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::_ontcijfer", "lines": [204]},
+      {"target": "leeravontuur/kern/wachtwoord.py::controleer", "lines": [206]},
+      {"target": "tests/test_toets_klas.py::Klas.bestanden", "lines": [200, 204]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [198]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [197]},
+      {"target": "tests/test_toets_klas.py::Klas.werkt", "lines": [199]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertNotIn", ".assertTrue", ".read_bytes", ".read_text", "json.dumps", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_geen_reden_voor_een_aanpassing",
+     "qualname": "DeKlas.test_geen_reden_voor_een_aanpassing",
+     "kind": "method",
+     "lines": [209, 213],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De map kent alleen de maatregel.",
+     "explanation": "Test: geen reden voor een aanpassing.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::_ontcijfer", "lines": [213]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::zet_klaar", "lines": [212]},
+      {"target": "tests/test_toets_klas.py::Klas.bestanden", "lines": [213]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [211]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".read_bytes"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vreemde_bestanden",
+     "qualname": "DeKlas.test_vreemde_bestanden",
+     "kind": "method",
+     "lines": [215, 241],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een beschadigd of vervalst bestand telt niet mee en maakt niets stuk; de andere kinderen staan er gewoon.",
+     "explanation": "Test: vreemde bestanden.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [231]},
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [237, 241]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::_ontcijfer", "lines": [223]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::haal_op", "lines": [236, 240]},
+      {
+       "target": "tests/test_toets_klas.py::DeKlas.test_vreemde_bestanden.met",
+       "lines": [228, 229, 230, 231, 232]
+      },
+      {"target": "tests/test_toets_klas.py::Klas.bestanden", "lines": [221]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [218]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [217]},
+      {"target": "tests/test_toets_klas.py::Klas.werkt", "lines": [219, 220]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertEqual",
+      ".read_bytes",
+      ".subTest",
+      ".write_bytes",
+      ".write_text",
+      "enumerate",
+      "json.dumps",
+      "json.loads",
+      "len",
+      "next"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "met",
+     "qualname": "DeKlas.test_vreemde_bestanden.met",
+     "kind": "nested",
+     "lines": [226, 227],
+     "params": [
+      {"name": "anders", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/deel.py::dicht", "lines": [227]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_toets_klas.py::DeKlas.test_vreemde_bestanden",
+       "lines": [228, 229, 230, 231, 232]
+      }
+     ]
+    },
+    {
+     "name": "test_vreemd_antwoord_van_de_leraar",
+     "qualname": "DeKlas.test_vreemd_antwoord_van_de_leraar",
+     "kind": "method",
+     "lines": [243, 256],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een beschadigd .terug-bestand verandert niets bij het kind.",
+     "explanation": "Test: vreemd antwoord van de leraar.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/deel.py::dicht", "lines": [254]},
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [256]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::_ontcijfer", "lines": [251]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::werk_bij", "lines": [255]},
+      {"target": "tests/test_toets_klas.py::Klas.bestanden", "lines": [250]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [246]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [245]},
+      {"target": "tests/test_toets_klas.py::Klas.lijst", "lines": [248, 249]},
+      {"target": "tests/test_toets_klas.py::Klas.werkt", "lines": [247]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.lijst(p)[0].geef_vrij",
+       "lines": [248],
+       "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertTrue", ".read_bytes", ".write_text"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_niets_verandert_als_er_niets_nieuws_is",
+     "qualname": "DeKlas.test_niets_verandert_als_er_niets_nieuws_is",
+     "kind": "method",
+     "lines": [258, 265],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een tweede keer versturen schrijft niets: 20 computers belasten de map niet.",
+     "explanation": "Test: niets verandert als er niets nieuws is.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::verstuur", "lines": [264]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::werk_bij", "lines": [265]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [261]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [260]},
+      {"target": "tests/test_toets_klas.py::Klas.werkt", "lines": [262]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_volle_klas",
+     "qualname": "DeKlas.test_een_volle_klas",
+     "kind": "method",
+     "lines": [267, 275],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "25 kinderen: ophalen gaat vlot, ook de eerste keer.",
+     "explanation": "Test: een volle klas.",
+     "calls": [
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [270]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [269]},
+      {"target": "tests/test_toets_klas.py::Klas.lijst", "lines": [274]},
+      {"target": "tests/test_toets_klas.py::Klas.werkt", "lines": [272]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertLess", "len", "range", "time.monotonic"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_map_van_ict",
+     "qualname": "DeKlas.test_de_map_van_ict",
+     "kind": "method",
+     "lines": [277, 279],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: de map van ict.",
+     "calls": [
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [279]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::map_van", "lines": [279]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "str", "unittest.mock.patch.dict"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Gast",
+   "qualname": "Gast",
+   "lines": [285, 296],
+   "bases": ["Klas"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Tests: Gast.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_dezelfde_gast",
+     "qualname": "Gast.test_dezelfde_gast",
+     "kind": "method",
+     "lines": [286, 296],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Voornaam en klasnummer: wie terugkomt, is dezelfde. Nooit in een keuzelijst of als laatste kind.",
+     "explanation": "Test: dezelfde gast.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/aanpassing.py::klasnummer", "lines": [290]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::gast", "lines": [289, 290, 291, 292]},
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [293]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [293]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [288]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.activeer",
+       "lines": [294, 295],
+       "candidates": ["leeravontuur/terminal/app.py::App.activeer"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.algemeen",
+       "lines": [296],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.kinderen",
+       "lines": [296],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertNotEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Aanpassingen",
+   "qualname": "Aanpassingen",
+   "lines": [299, 329],
+   "bases": ["Klas"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Tests: Aanpassingen.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_de_limiet",
+     "qualname": "Aanpassingen.test_de_limiet",
+     "kind": "method",
+     "lines": [300, 303],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: de limiet.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/aanpassing.py::Aanpassing", "lines": [302, 303]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "AP.Aanpassing(25).limiet",
+       "lines": [303],
+       "candidates": [
+        "leeravontuur/kern/toetsen/aanpassing.py::Aanpassing.limiet",
+        "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.limiet"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "AP.Aanpassing(tijd).limiet",
+       "lines": [302],
+       "candidates": [
+        "leeravontuur/kern/toetsen/aanpassing.py::Aanpassing.limiet",
+        "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.limiet"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIsNone"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_wat_niet_klopt_geldt_niet",
+     "qualname": "Aanpassingen.test_wat_niet_klopt_geldt_niet",
+     "kind": "method",
+     "lines": [305, 311],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: wat niet klopt geldt niet.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/aanpassing.py::lees", "lines": [307]},
+      {"target": "leeravontuur/kern/toetsen/aanpassing.py::schoon", "lines": [308]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "inst.gecontroleerd",
+       "lines": [311],
+       "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.opslag.instellingen_van",
+       "lines": [309],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_wat_voorgaat",
+     "qualname": "Aanpassingen.test_wat_voorgaat",
+     "kind": "method",
+     "lines": [313, 322],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De toets gaat voor op het kind; een gast heeft alleen zijn klasnummer.",
+     "explanation": "Test: wat voorgaat.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/aanpassing.py::voor", "lines": [318, 319, 322]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [322]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::verander", "lines": [320]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::gast", "lines": [321]},
+      {"target": "tests/test_toets_klas.py::Klas.publiceer", "lines": [317]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.opslag.instellingen_van",
+       "lines": [315, 322],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_in_het_verslag_de_maatregel",
+     "qualname": "Aanpassingen.test_in_het_verslag_de_maatregel",
+     "kind": "method",
+     "lines": [324, 329],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: in het verslag de maatregel.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/aanpassing.py::Aanpassing", "lines": [325]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.laad", "lines": [326]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.nieuw", "lines": [325]},
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.__init__", "lines": [326]},
+      {"target": "leeravontuur/kern/toetsen/verslag.py::kind_regels", "lines": [329]},
+      {"target": "leeravontuur/kern/toetsen/verslag.py::regels", "lines": [327]},
+      {"target": "leeravontuur/kern/toetsen/verslag.py::stand", "lines": [328]},
+      {"target": "tests/test_toets_klas.py::Klas.publiceer", "lines": [325]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Schermen",
+   "qualname": "Schermen",
+   "lines": [332, 424],
+   "bases": ["Klas"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Tests: Schermen.",
+   "attributes": [
+    {"name": "speel_op", "line": 333, "scope": "class", "value_preview": "None"},
+    {"name": "LERAAR", "line": 345, "scope": "class", "value_preview": "[ord('2'), *typ('geheim'), ENTER]"},
+    {"name": "scherm", "line": 336, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "speel",
+     "qualname": "Schermen.speel",
+     "kind": "method",
+     "lines": [335, 343],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "id_", "kind": "positional", "default": "''", "annotation": null},
+      {"name": "opslag", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [337]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [336]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.start",
+       "lines": [340],
+       "candidates": [
+        "leeravontuur/kern/toetsen/publicatie.py::Publicatie.start",
+        "leeravontuur/terminal/app.py::App.start",
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.start"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".__get__"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_klas.py::Schermen.test_aanpassingen_bij_de_toets", "lines": [398, 402]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_aap", "lines": [421]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_de_map_is_er_niet", "lines": [389, 391, 393]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_de_toetsmap_kiezen", "lines": [375, 378]},
+      {
+       "caller": "tests/test_toets_klas.py::Schermen.test_het_wachtwoord_van_ouder_leraar_niet",
+       "lines": [368, 369]
+      },
+      {"caller": "tests/test_toets_klas.py::Schermen.test_van_begin_tot_einde", "lines": [351, 356, 359, 361]},
+      {"caller": "tests/test_toets_klas.py::Schermen.test_wissen_haalt_ze_uit_de_map", "lines": [406]}
+     ]
+    },
+    {
+     "name": "test_van_begin_tot_einde",
+     "qualname": "Schermen.test_van_begin_tot_einde",
+     "kind": "method",
+     "lines": [347, 362],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De leraar zet een toets klaar met een toetswachtwoord. Een kind zonder account maakt ze op een andere computer. De leraar geeft vrij, en het kind ziet zijn resultaat.",
+     "explanation": "Test: van begin tot einde.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::Regel", "lines": [350]},
+      {"target": "tests/test_toets_bouwer.py::typ", "lines": [351, 355, 356]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [354]},
+      {"target": "tests/test_toets_klas.py::Klas.publiceer", "lines": [350]},
+      {"target": "tests/test_toets_klas.py::Schermen.speel", "lines": [351, 356, 359, 361]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotIn", ".assertTrue", "any", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_wachtwoord_van_ouder_leraar_niet",
+     "qualname": "Schermen.test_het_wachtwoord_van_ouder_leraar_niet",
+     "kind": "method",
+     "lines": [364, 369],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: het wachtwoord van ouder leraar niet.",
+     "calls": [
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [365]},
+      {"target": "tests/test_toets_bouwer.py::typ", "lines": [367, 368, 369]},
+      {"target": "tests/test_toets_klas.py::Klas.publiceer", "lines": [366]},
+      {"target": "tests/test_toets_klas.py::Schermen.speel", "lines": [368, 369]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.leraar.zet_ouder_wachtwoord",
+       "lines": [365],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertIn", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_toetsmap_kiezen",
+     "qualname": "Schermen.test_de_toetsmap_kiezen",
+     "kind": "method",
+     "lines": [371, 379],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: de toetsmap kiezen.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::map_van", "lines": [377, 379]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::zet_map", "lines": [373]},
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [374]},
+      {"target": "tests/test_toets_bouwer.py::typ", "lines": [375]},
+      {"target": "tests/test_toets_klas.py::Klas.bestanden", "lines": [377]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [372]},
+      {"target": "tests/test_toets_klas.py::Schermen.speel", "lines": [375, 378]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.zet_ouder_wachtwoord",
+       "lines": [374],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIsNone", ".assertTrue", "any", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_map_is_er_niet",
+     "qualname": "Schermen.test_de_map_is_er_niet",
+     "kind": "method",
+     "lines": [381, 394],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het kind krijgt te horen dat er niets kwijt is, en de leraar dat zijn lijst oud is.",
+     "explanation": "Test: de map is er niet.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::Regel", "lines": [383]},
+      {"target": "tests/test_toets_bouwer.py::typ", "lines": [389]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [384]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [383]},
+      {"target": "tests/test_toets_klas.py::Klas.lijst", "lines": [386, 394]},
+      {"target": "tests/test_toets_klas.py::Klas.werkt", "lines": [385]},
+      {"target": "tests/test_toets_klas.py::Schermen.speel", "lines": [389, 391, 393]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "a.nieuw_kind",
+       "lines": [385],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".rename", ".with_name", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_aanpassingen_bij_de_toets",
+     "qualname": "Schermen.test_aanpassingen_bij_de_toets",
+     "kind": "method",
+     "lines": [396, 402],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: aanpassingen bij de toets.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [399]},
+      {"target": "leeravontuur/kern/toetsen/toetsmap.py::zoek", "lines": [401]},
+      {"target": "tests/test_toets_bouwer.py::typ", "lines": [398, 402]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [400]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [397]},
+      {"target": "tests/test_toets_klas.py::Schermen.speel", "lines": [398, 402]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_wissen_haalt_ze_uit_de_map",
+     "qualname": "Schermen.test_wissen_haalt_ze_uit_de_map",
+     "kind": "method",
+     "lines": [404, 407],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: wissen haalt ze uit de map.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::alle", "lines": [407]},
+      {"target": "tests/test_toets_klas.py::Klas.bestanden", "lines": [407]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [405]},
+      {"target": "tests/test_toets_klas.py::Schermen.speel", "lines": [406]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_aap",
+     "qualname": "Schermen.test_aap",
+     "kind": "method",
+     "lines": [409, 424],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Willekeurige toetsen bij de leraar, terwijl de map komt en gaat: nooit een fout, en het werk van een kind blijft.",
+     "explanation": "Test: aap.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [424]},
+      {"target": "tests/test_toets_klas.py::Klas.computer", "lines": [412]},
+      {"target": "tests/test_toets_klas.py::Klas.klastoets", "lines": [411]},
+      {"target": "tests/test_toets_klas.py::Klas.werkt", "lines": [413]},
+      {"target": "tests/test_toets_klas.py::Schermen.speel", "lines": [421]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertEqual",
+      ".choice",
+      ".is_dir",
+      ".rename",
+      ".subTest",
+      ".with_name",
+      "map",
+      "random.Random",
+      "range"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

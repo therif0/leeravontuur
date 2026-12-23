@@ -54,10 +54,11 @@ def uur(iso, dag=""):
 def stand(resultaat):
     """Waar dit kind is, in één zin."""
     af = resultaat.afname
+    anders = " · aanpassing" if af.aanpassing else ""
     if not resultaat.ingeleverd:
-        return "bezig" if af.loopt else "onderbroken"
+        return ("bezig" if af.loopt else "onderbroken") + anders
     return f"{score(resultaat)} · " + ("vrijgegeven" if resultaat.vrijgegeven else "nog niet vrijgegeven") + (
-        " · mag opnieuw" if resultaat.opnieuw else "")
+        " · mag opnieuw" if resultaat.opnieuw else "") + anders
 
 
 # ---- één kind ------------------------------------------------------------------------------------------------------------
@@ -68,6 +69,8 @@ def regels(resultaat):
     tijd = f"{duur(af.gebruikt)} gewerkt" if not limiet else f"{duur(af.gebruikt)} van {limiet} min gewerkt"
     uit = [(f"{score(r)}  ·  {tijd}" if r.ingeleverd else f"Nog niet ingeleverd  ·  {tijd}", "bold")]
     uit += [(t, "accent") for t in _let_op(r)]
+    if af.aanpassing:
+        uit.append((f"Aanpassingen: {af.aanpassing.tekst}", "accent"))
     if limiet != gewoon:
         uit.append((f"Tijd voor dit kind: {limiet or 'zonder limiet'}{' min' if limiet else ''}, in plaats van "
                     f"{f'{gewoon} min' if gewoon else 'zonder limiet'}", "accent"))
@@ -249,7 +252,7 @@ def _tekst(resultaten, titel):
 def _gegevens(r):
     af = r.afname
     return {"toets": r.toets.id, "titel": r.toets.matrijs.titel, "kind": r.kind.naam, "poging": af.poging, "versie": af.versie,
-            "stand": af.staat, "begin": af.begin, "einde": af.einde, "limiet": af.limiet, "gewerkt": round(af.gebruikt),
+            "stand": af.staat, "begin": af.begin, "einde": af.einde, "limiet": af.limiet, "aanpassing": af.aanpassing.teksten, "gewerkt": round(af.gebruikt),
             "vrijgegeven": r.vrijgegeven, "gebeurd": af.gebeurd,
             "vragen": [{"nummer": x.nummer, "vraag": reeks.vraagtekst(x.vraag), "juist": x.vraag.verwacht, "resultaat": x.hoe, "eerst": x.eerst,
                         "reden": x.reden, "punten": float(x.punten), "op": x.meest, "tijd": round(x.staat.tijd),

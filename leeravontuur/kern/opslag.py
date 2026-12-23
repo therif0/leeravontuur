@@ -425,8 +425,38 @@ class Opslag:
     # ---- kinderen en instellingen ---------------------------------------------
 
     def kinderen(self):
+        """De kinderen met een account op deze computer."""
+        gasten = self._gasten()
+        return [k for k in self._alle_kinderen() if k.id not in gasten]
+
+    def _alle_kinderen(self):
         rijen = self._lees("SELECT id, naam, leerjaar FROM kinderen ORDER BY naam COLLATE NOCASE, aangemaakt")
         return [Kind(r["id"], r["naam"], r["leerjaar"]) for r in rijen]
+
+    # Een gast maakt hier alleen een toets (kern/toetsen/toetsmap.py): `gast:<kind>` = "hier", of "elders" = het werk
+    # komt van een andere computer. Hij staat niet bij de kinderen, in geen rapport en in geen keuzelijst.
+
+    def _gasten(self):
+        return {sleutel.split(":", 1)[1]: waar for sleutel, waar in self.algemeen_met("gast:")}
+
+    def gasten(self):
+        gasten = self._gasten()
+        return [k for k in self._alle_kinderen() if gasten.get(k.id) == "hier"]
+
+    def is_gast(self, kind_id):
+        return self.algemeen(f"gast:{kind_id}") is not None
+
+    def van_elders(self, kind_id):
+        return self.algemeen(f"gast:{kind_id}") == "elders"
+
+    def gast(self, naam, leerjaar, kind_id=None):
+        """Een nieuwe gast. kind_id = zijn id op de andere computer waar hij werkt."""
+        kind, nu = Kind(kind_id or _nieuw_id(), naam, leerjaar), klok.iso()
+        with self.samen():
+            self._schrijf("INSERT INTO kinderen (id, naam, leerjaar, aangemaakt, gewijzigd) VALUES (?, ?, ?, ?, ?)",
+                          (kind.id, naam, leerjaar, nu, nu))
+            self.zet_algemeen(f"gast:{kind.id}", "elders" if kind_id else "hier")
+        return kind
 
     def kind(self, kind_id):
         r = self._een("SELECT id, naam, leerjaar FROM kinderen WHERE id = ?", (kind_id,))
@@ -791,8 +821,9 @@ class Opslag:
         """Wist een kind met al zijn gegevens (instellingen, sessies, antwoorden, opmerkingen)."""
         self._schrijf("DELETE FROM opmerkingen WHERE kind_id = ?", (kind_id,))
         self.verwijder_algemeen(f"laatste_oefening:{kind_id}")
+        self.verwijder_algemeen(f"gast:{kind_id}")
         for stuk in ("reeks", "stand", "vervallen", "badge", "teller", "schrijven", "winkeltijd",
-                     "afname", "toetsvraag", "toetsresultaat"):   # lopend.py, badges.py, taal/zelf_schrijven.py, winkeltijd.py, toetsen/
+                     "afname", "toetsvraag", "toetsresultaat", "toetspost"):   # lopend.py, badges.py, taal/zelf_schrijven.py, winkeltijd.py, toetsen/
             for sleutel, _ in self.algemeen_met(f"{stuk}:{kind_id}:"):
                 self.verwijder_algemeen(sleutel)
         self._schrijf("DELETE FROM kinderen WHERE id = ?", (kind_id,))

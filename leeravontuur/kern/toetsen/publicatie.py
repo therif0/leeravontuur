@@ -4,12 +4,13 @@ Bewaard in `algemeen` als `toets:<ID>`, met de vragen zelf: een update van het p
 dag hoort (het venster en het wachtwoord), hoort niet bij het ID: een collega neemt dezelfde toets op een andere dag af."""
 
 import json
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 
 from ... import VERSIE
 from .. import klok
 from ..bewaarvorm import Onleesbaar, pak, pak_uit
+from . import aanpassing
 from .recept import Toets
 
 TOETS = "toets"          # het begin van de sleutel in `algemeen`
@@ -26,6 +27,9 @@ class Publicatie:
     versie: str = VERSIE
     variant_van: str = ""     # een variant B: het ID van de eerste toets
     meteen: bool = False      # ziet het kind zijn resultaat meteen na het inleveren? Anders pas als de leraar vrijgeeft
+    klas: bool = False        # staat ze in de toetsmap (toetsmap.py)?
+    eigen: bool = True        # is dit de computer van de leraar? False = opgehaald uit de toetsmap
+    aanpassingen: dict = field(default_factory=dict)   # voor één keer anders: {kind-id of klasnummer: aanpassing.Aanpassing.data()}
 
     @property
     def id(self):
@@ -61,6 +65,7 @@ def lees(tekst):
     try:
         d = json.loads(tekst or "null")
         p = Publicatie(**{**{v: str(d[v]) for v in ("van", "tot", "wachtwoord", "gemaakt", "versie", "variant_van")}, "meteen": bool(d.get("meteen")),
+                          "klas": bool(d.get("klas")), "eigen": bool(d.get("eigen", True)), "aanpassingen": aanpassing.schoon(d.get("aanpassingen")),
                           "toets": pak_uit(d["toets"])})
         goed = isinstance(p.toets, Toets) and (not p.van or moment(p.van) <= moment(p.tot))
         return p if goed else None
@@ -84,9 +89,9 @@ def naam(publicatie):
     return publicatie.toets.matrijs.titel + (" · B" if publicatie.variant_van else "")
 
 
-def met_venster(opslag, publicatie, van, tot):
-    """Dezelfde toets op een ander uur: het ID blijft."""
-    p = replace(publicatie, van=van, tot=tot)
+def verander(opslag, publicatie, **velden):
+    """Dezelfde toets met een ander uur, wachtwoord of andere aanpassingen: het ID blijft."""
+    p = replace(publicatie, **velden)
     bewaar(opslag, p)
     return p
 

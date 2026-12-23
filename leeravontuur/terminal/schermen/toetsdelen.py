@@ -1,8 +1,7 @@
 """Een toets delen met een collega, en een toets van een collega openen (kern/toetsen/deel.py)."""
 
-from pathlib import Path
-
 from ...kern import klok, leerjaren
+from ...kern.paden import van_tekst
 from ...kern.toetsen import deel as DL
 from ...kern.toetsen import matrijs as M
 from ...kern.toetsen import publicatie as PB
@@ -84,7 +83,7 @@ def van_bestand(app, kr):
         tekst = app.s.invoer(kr, "Waar staat het bestand? (sleep het in dit venster, of typ het pad)", max_lengte=300, breedte=100, vrij=True)
         if not tekst:
             return None
-        pad = Path(tekst.strip("\"' ")).expanduser()
+        pad = van_tekst(tekst)
     return probeer(app, kr, DL.lees_bestand, pad)
 
 

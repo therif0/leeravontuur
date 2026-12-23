@@ -314,6 +314,15 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   - Alles komt van buiten: onzin is altijd een `ReceptFout`, met een grens aan de grootte en zonder stuurtekens in de teksten.
   - `tests/oude_deelcodes.json` bewaart oude codes en bestanden; de CI opent ze op Linux en Windows. Een oude code mag ooit weigeren (`anders_vanaf`, en in de
     CHANGELOG), een oud bestand nooit.
+- **De klas** (1.32.0): `kern/toetsen/toetsmap.py` en `terminal/schermen/toetsklas.py`.
+  - In de map heeft elk bestand één schrijver: `<ID>.klas` (de leraar), `<ID>-<kind>-<poging>.werk` (de computer van het kind) en `.terug` (de leraar). Elk
+    bestand komt in één keer op zijn plaats. Er is geen slot nodig.
+  - Het werk van een kind van elders komt als *gast* in de databank van de leraar (`gast:<kind>` in `algemeen`): `Opslag.kinderen()` geeft geen gasten, dus
+    ze staan in geen keuzelijst of rapport. Een kind zonder account is op zijn eigen computer ook een gast.
+  - Elke toegang tot de map duurt hoogstens `WACHT` seconden en geeft anders `MapWeg`. `toetspost:…` onthoudt wat al verstuurd is.
+  - Wat uit de map komt, is vreemd: pas als er een verslag van te maken is, blijft het staan.
+- **Aanpassingen** (1.32.0): `kern/toetsen/aanpassing.py`. Bewaar de maatregel, nooit waarom. De toets (`Publicatie.aanpassingen`, per kind of klasnummer) gaat
+  voor op het kind (`Instellingen.aanpassing`); de afname onthoudt wat er gold.
 - **Het grote bewijs** (1000 toetsen per leerjaar): `LEERAVONTUUR_TOETSEN=1000 python3 -m unittest tests.test_toets_kern`.
 
 ## Taal

@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/schermen/toetsverslag.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 221,
- "source_sha256": "5d59ad9f3bff909d483943904ebf62deba7c2a07c4bb1d05c878fa5cf2cb641f",
+ "lines": 235,
+ "source_sha256": "510bebd09c4d81aa87faa0103a2a9686c635f648fb7870a200ed5382e7586eb8",
  "purpose": "The results of tests: for the teacher, and for the child after release.",
  "details": "Text comes from kern/toetsen/verslag.py.",
  "module_docstring": "De resultaten van de toetsen (werk/toetsen.md, \"Het verslag\"): voor ouder/leraar in Rapporten › Toetsen en in Leeravontuur Toetsen, en voor het kind na het vrijgeven. De tekst komt uit kern/toetsen/verslag.py.",
@@ -51,9 +51,17 @@
   },
   {
    "module": "leeravontuur.kern.toetsen",
-   "names": ["verslag"],
+   "names": ["toetsmap"],
    "alias": null,
    "line": 9,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/toetsmap.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["verslag"],
+   "alias": null,
+   "line": 10,
    "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/verslag.py"],
    "internal": true
   },
@@ -61,7 +69,7 @@
    "module": "leeravontuur.terminal.resultaatoefenaar",
    "names": ["GOED", "HALF", "TERUG_NAAR_FOUT", "ResultaatOefenaar"],
    "alias": null,
-   "line": 10,
+   "line": 11,
    "resolves_to": ["leeravontuur/terminal/resultaatoefenaar.py"],
    "internal": true
   },
@@ -69,7 +77,7 @@
    "module": "leeravontuur.terminal.scherm",
    "names": ["ENTER", "ENTER_TOETS", "ESC"],
    "alias": null,
-   "line": 11,
+   "line": 12,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   },
@@ -77,7 +85,7 @@
    "module": "leeravontuur.terminal.toezicht",
    "names": ["MAX_REDEN"],
    "alias": null,
-   "line": 12,
+   "line": 13,
    "resolves_to": ["leeravontuur/terminal/toezicht.py"],
    "internal": true
   },
@@ -85,7 +93,7 @@
    "module": "leeravontuur.terminal.schermen",
    "names": ["toetsbouwer"],
    "alias": null,
-   "line": 13,
+   "line": 14,
    "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/toetsbouwer.py"],
    "internal": true
   }
@@ -95,22 +103,23 @@
   "leeravontuur/terminal/schermen/ouder.py",
   "leeravontuur/terminal/schermen/toetsdelen.py",
   "leeravontuur/terminal/schermen/toetsdeur.py",
+  "leeravontuur/terminal/schermen/toetsklas.py",
   "leeravontuur/terminal/schermen/toetsstart.py",
   "tests/test_toets_verslag.py"
  ],
  "module_calls": [],
  "constants": [
-  {"name": "PER_KEER", "line": 15, "value_type": "Constant", "value_preview": "8", "explanation": ""},
+  {"name": "PER_KEER", "line": 16, "value_type": "Constant", "value_preview": "8", "explanation": ""},
   {
    "name": "REDENEN",
-   "line": 16,
+   "line": 17,
    "value_type": "Dict",
    "value_preview": "{GOED: ('het antwoord is ook juist', 'een schrijffout', 'mondeling ui…",
    "explanation": ""
   },
   {
    "name": "REDENEN_OPNIEUW",
-   "line": 18,
+   "line": 19,
    "value_type": "Tuple",
    "value_preview": "('ziek geweest', 'technisch probleem', 'om het nog eens te proberen')",
    "explanation": ""
@@ -123,7 +132,7 @@
    "name": "uit_lijst",
    "qualname": "uit_lijst",
    "kind": "function",
-   "lines": [21, 33],
+   "lines": [22, 34],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -143,29 +152,57 @@
    "unresolved_calls": [
     {
      "expr": "app.s.menu",
-     "lines": [28],
+     "lines": [29],
      "candidates": [
       "leeravontuur/terminal/scherm.py::Scherm.menu",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
      ],
      "candidates_count": 2
     },
-    {"expr": "keuze", "lines": [27], "candidates": [], "candidates_count": 0}
+    {"expr": "keuze", "lines": [28], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": ["len", "max", "min"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::van_bestand", "lines": [77]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::mijn_toetsen", "lines": [117]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::kinderen", "lines": [91]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toetsen", "lines": [45]}
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::van_bestand", "lines": [76]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::mijn_toetsen", "lines": [123]},
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::aanpassingen", "lines": [146]},
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::wie_ben_jij", "lines": [174]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::kinderen", "lines": [104]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toetsen", "lines": [56]}
+   ]
+  },
+  {
+   "name": "ververs",
+   "qualname": "ververs",
+   "kind": "function",
+   "lines": [39, 45],
+   "params": [
+    {"name": "app", "kind": "positional", "default": null, "annotation": null},
+    {"name": "toetsen", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het werk uit de toetsmap ophalen. Geeft de regels die de leraar daarover moet weten.",
+   "explanation": "Fetches the work from the test folder.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::haal_op", "lines": [42]},
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [45]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::een_toets", "lines": [153]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [73]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toetsen", "lines": [52]}
    ]
   },
   {
    "name": "toetsen",
    "qualname": "toetsen",
    "kind": "function",
-   "lines": [38, 48],
+   "lines": [48, 60],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null}
@@ -175,27 +212,28 @@
    "docstring": "Elke toets waar een kind aan begon, de nieuwste eerst.",
    "explanation": "Every test a child began.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/afname.py::van_toets", "lines": [42]},
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::alle", "lines": [42]},
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::naam", "lines": [45, 48]},
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [44]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [48]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::toets_info", "lines": [45]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::uit_lijst", "lines": [45]}
+    {"target": "leeravontuur/kern/toetsen/afname.py::van_toets", "lines": [53]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::alle", "lines": [53]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::naam", "lines": [56, 60]},
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [55]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [60]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::toets_info", "lines": [56]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::uit_lijst", "lines": [56]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::ververs", "lines": [52]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.rapporten", "lines": [371]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::leraar", "lines": [92]}
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.rapporten", "lines": [373]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::leraar", "lines": [96]}
    ]
   },
   {
    "name": "toets_info",
    "qualname": "toets_info",
    "kind": "function",
-   "lines": [51, 55],
+   "lines": [63, 67],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "p", "kind": "positional", "default": null, "annotation": null}
@@ -205,24 +243,24 @@
    "docstring": "",
    "explanation": "ID, date and how many are done.",
    "calls": [
-    {"target": "leeravontuur/kern/klok.py::datum", "lines": [55]},
-    {"target": "leeravontuur/kern/toetsen/resultaat.py::laatste", "lines": [53]},
-    {"target": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [52]},
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [55]}
+    {"target": "leeravontuur/kern/klok.py::datum", "lines": [67]},
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::laatste", "lines": [65]},
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [64]},
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [67]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::een_toets", "lines": [149]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toetsen", "lines": [45]}
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::een_toets", "lines": [156]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toetsen", "lines": [56]}
    ]
   },
   {
    "name": "een_toets",
    "qualname": "een_toets",
    "kind": "function",
-   "lines": [58, 82],
+   "lines": [70, 95],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -233,25 +271,26 @@
    "docstring": "",
    "explanation": "Children, class, release, export.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::naam", "lines": [67, 82]},
-    {"target": "leeravontuur/kern/toetsen/resultaat.py::laatste", "lines": [62]},
-    {"target": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [61]},
-    {"target": "leeravontuur/kern/toetsen/verslag.py::klas", "lines": [78]},
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [65, 69]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::exporteer", "lines": [82]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::geef_vrij", "lines": [80]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::kinderen", "lines": [76]}
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::naam", "lines": [80, 95]},
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::laatste", "lines": [75]},
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [74]},
+    {"target": "leeravontuur/kern/toetsen/verslag.py::klas", "lines": [91]},
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [78, 82]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::exporteer", "lines": [95]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::geef_vrij", "lines": [93]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::kinderen", "lines": [89]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::ververs", "lines": [73]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.lijst_lezer",
-     "lines": [78],
+     "lines": [91],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lijst_lezer"],
      "candidates_count": 1
     },
     {
      "expr": "app.s.menu",
-     "lines": [67],
+     "lines": [80],
      "candidates": [
       "leeravontuur/terminal/scherm.py::Scherm.menu",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -262,15 +301,15 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::resultaten", "lines": [181]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toetsen", "lines": [48]}
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::resultaten", "lines": [190]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toetsen", "lines": [60]}
    ]
   },
   {
    "name": "kinderen",
    "qualname": "kinderen",
    "kind": "function",
-   "lines": [85, 95],
+   "lines": [98, 108],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -281,23 +320,23 @@
    "docstring": "",
    "explanation": "Every attempt.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [88]},
-    {"target": "leeravontuur/kern/toetsen/verslag.py::stand", "lines": [92]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [95]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::uit_lijst", "lines": [91]}
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [101]},
+    {"target": "leeravontuur/kern/toetsen/verslag.py::stand", "lines": [105]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [108]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::uit_lijst", "lines": [104]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [76]}
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [89]}
    ]
   },
   {
    "name": "een_kind",
    "qualname": "een_kind",
    "kind": "function",
-   "lines": [98, 120],
+   "lines": [111, 133],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -309,19 +348,19 @@
    "docstring": "Het verslag van één kind, met wat de leraar ermee kan doen.",
    "explanation": "The report of one child.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/afname.py::laatste_poging", "lines": [102]},
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::naam", "lines": [120]},
-    {"target": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [101]},
-    {"target": "leeravontuur/kern/toetsen/verslag.py::regels", "lines": [110]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::exporteer", "lines": [120]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::geef_vrij", "lines": [116]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::opnieuw", "lines": [118]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::vragen", "lines": [114]}
+    {"target": "leeravontuur/kern/toetsen/afname.py::laatste_poging", "lines": [115]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::naam", "lines": [133]},
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [114]},
+    {"target": "leeravontuur/kern/toetsen/verslag.py::regels", "lines": [123]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::exporteer", "lines": [133]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::geef_vrij", "lines": [129]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::opnieuw", "lines": [131]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::vragen", "lines": [127]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.lijst_lezer",
-     "lines": [110],
+     "lines": [123],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lijst_lezer"],
      "candidates_count": 1
     }
@@ -329,14 +368,14 @@
    "external_calls": ["chr", "map", "ord"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::kinderen", "lines": [95]}
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::kinderen", "lines": [108]}
    ]
   },
   {
    "name": "vragen",
    "qualname": "vragen",
    "kind": "function",
-   "lines": [123, 134],
+   "lines": [136, 147],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -348,19 +387,19 @@
    "docstring": "Elke vraag van dit kind; de leraar rekent een antwoord alsnog goed of half goed.",
    "explanation": "Question by question, with corrections.",
    "calls": [
-    {"target": "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.__init__", "lines": [125]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::verbeter", "lines": [130]}
+    {"target": "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.__init__", "lines": [138]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::verbeter", "lines": [143]}
    ],
    "unresolved_calls": [
     {
      "expr": "r.verbeter",
-     "lines": [132],
+     "lines": [145],
      "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.verbeter"],
      "candidates_count": 1
     },
     {
      "expr": "scherm.toon",
-     "lines": [127],
+     "lines": [140],
      "candidates": [
       "leeravontuur/kern/taal/taaldossier.py::Taaldossier.toon",
       "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.toon",
@@ -373,14 +412,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [114]}
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [127]}
    ]
   },
   {
    "name": "verbeter",
    "qualname": "verbeter",
    "kind": "function",
-   "lines": [137, 152],
+   "lines": [150, 165],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -394,16 +433,16 @@
    "docstring": "Met een reden, en voor iedereen die hetzelfde typte. Geeft de melding.",
    "explanation": "With a reason, also for the same answer elsewhere.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/resultaat.py::met_hetzelfde", "lines": [143]},
-    {"target": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [143]},
-    {"target": "leeravontuur/kern/toetsen/verslag.py::namen", "lines": [146]},
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [145]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::kies_reden", "lines": [139]}
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::met_hetzelfde", "lines": [156]},
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [156]},
+    {"target": "leeravontuur/kern/toetsen/verslag.py::namen", "lines": [159]},
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [158]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::kies_reden", "lines": [152]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.menu",
-     "lines": [145],
+     "lines": [158],
      "candidates": [
       "leeravontuur/terminal/scherm.py::Scherm.menu",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -412,7 +451,7 @@
     },
     {
      "expr": "x.verbeter",
-     "lines": [151],
+     "lines": [164],
      "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.verbeter"],
      "candidates_count": 1
     }
@@ -420,14 +459,14 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::vragen", "lines": [130]}
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::vragen", "lines": [143]}
    ]
   },
   {
    "name": "kies_reden",
    "qualname": "kies_reden",
    "kind": "function",
-   "lines": [155, 162],
+   "lines": [168, 175],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -442,13 +481,13 @@
    "unresolved_calls": [
     {
      "expr": "app.s.invoer",
-     "lines": [161],
+     "lines": [174],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.invoer"],
      "candidates_count": 1
     },
     {
      "expr": "app.s.menu",
-     "lines": [158],
+     "lines": [171],
      "candidates": [
       "leeravontuur/terminal/scherm.py::Scherm.menu",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -459,15 +498,15 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::opnieuw", "lines": [175]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::verbeter", "lines": [139]}
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::opnieuw", "lines": [188]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::verbeter", "lines": [152]}
    ]
   },
   {
    "name": "geef_vrij",
    "qualname": "geef_vrij",
    "kind": "function",
-   "lines": [165, 171],
+   "lines": [178, 184],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "resultaten", "kind": "positional", "default": null, "annotation": null}
@@ -477,24 +516,24 @@
    "docstring": "",
    "explanation": "Asks, then releases.",
    "calls": [
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [166]}
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [179]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.herlaad_kind",
-     "lines": [171],
+     "lines": [184],
      "candidates": ["leeravontuur/terminal/app.py::App.herlaad_kind"],
      "candidates_count": 1
     },
     {
      "expr": "app.s.bevestig",
-     "lines": [167],
+     "lines": [180],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.bevestig"],
      "candidates_count": 1
     },
     {
      "expr": "r.geef_vrij",
-     "lines": [170],
+     "lines": [183],
      "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij"],
      "candidates_count": 1
     }
@@ -502,15 +541,15 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [116]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [80]}
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [129]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [93]}
    ]
   },
   {
    "name": "opnieuw",
    "qualname": "opnieuw",
    "kind": "function",
-   "lines": [174, 179],
+   "lines": [187, 192],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -521,13 +560,13 @@
    "docstring": "",
    "explanation": "Allows a new attempt.",
    "calls": [
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [178]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::kies_reden", "lines": [175]}
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [191]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::kies_reden", "lines": [188]}
    ],
    "unresolved_calls": [
     {
      "expr": "r.mag_opnieuw",
-     "lines": [177],
+     "lines": [190],
      "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.mag_opnieuw"],
      "candidates_count": 1
     }
@@ -535,14 +574,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [118]}
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [131]}
    ]
   },
   {
    "name": "mag_bewaren",
    "qualname": "mag_bewaren",
    "kind": "function",
-   "lines": [182, 186],
+   "lines": [195, 199],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null}
@@ -552,21 +591,22 @@
    "docstring": "Een bestand maken: in de demo niet.",
    "explanation": "No files in the demo.",
    "calls": [
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [185]}
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [198]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::maak_bestand", "lines": [40]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::exporteer", "lines": [190]}
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::maak_bestand", "lines": [39]},
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::toetsmap", "lines": [35]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::exporteer", "lines": [203]}
    ]
   },
   {
    "name": "exporteer",
    "qualname": "exporteer",
    "kind": "function",
-   "lines": [189, 197],
+   "lines": [202, 210],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -578,24 +618,24 @@
    "docstring": "",
    "explanation": "Writes the files.",
    "calls": [
-    {"target": "leeravontuur/kern/paden.py::documenten_map", "lines": [193]},
-    {"target": "leeravontuur/kern/toetsen/verslag.py::exporteer", "lines": [193]},
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [195, 196]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::mag_bewaren", "lines": [190]}
+    {"target": "leeravontuur/kern/paden.py::documenten_map", "lines": [206]},
+    {"target": "leeravontuur/kern/toetsen/verslag.py::exporteer", "lines": [206]},
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [208, 209]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::mag_bewaren", "lines": [203]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [120]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [82]}
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [133]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [95]}
    ]
   },
   {
    "name": "voor_het_kind",
    "qualname": "voor_het_kind",
    "kind": "function",
-   "lines": [202, 211],
+   "lines": [215, 224],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -606,19 +646,19 @@
    "docstring": "Je resultaat, en dan de vragen die nog niet juist waren.",
    "explanation": "The result, then the wrong questions.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/verslag.py::kind_regels", "lines": [207]},
-    {"target": "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.__init__", "lines": [209]}
+    {"target": "leeravontuur/kern/toetsen/verslag.py::kind_regels", "lines": [220]},
+    {"target": "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.__init__", "lines": [222]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.lezer",
-     "lines": [207],
+     "lines": [220],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
      "candidates_count": 1
     },
     {
      "expr": "r.zag",
-     "lines": [204],
+     "lines": [217],
      "candidates": [
       "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zag",
       "leeravontuur/kern/toetsen/resultaat.py::Resultaat.zag",
@@ -628,7 +668,7 @@
     },
     {
      "expr": "scherm.toon",
-     "lines": [211],
+     "lines": [224],
      "candidates": [
       "leeravontuur/kern/taal/taaldossier.py::Taaldossier.toon",
       "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.toon",
@@ -641,16 +681,16 @@
    "external_calls": ["sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.ingeleverd", "lines": [168]},
-    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.klaar", "lines": [159]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::nieuwe_resultaten", "lines": [217]}
+    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.ingeleverd", "lines": [188]},
+    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.klaar", "lines": [179]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::nieuwe_resultaten", "lines": [231]}
    ]
   },
   {
    "name": "nieuwe_resultaten",
    "qualname": "nieuwe_resultaten",
    "kind": "function",
-   "lines": [214, 217],
+   "lines": [227, 231],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -659,22 +699,23 @@
    "docstring": "Bij de start van het gewone programma: een toets die de leraar vrijgaf en die het kind nog niet zag.",
    "explanation": "At the start of the normal program.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/resultaat.py::nieuw_voor", "lines": [216]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::app_naam", "lines": [217]},
-    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::voor_het_kind", "lines": [217]}
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::nieuw_voor", "lines": [230]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::werk_bij", "lines": [229]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::app_naam", "lines": [231]},
+    {"target": "leeravontuur/terminal/schermen/toetsverslag.py::voor_het_kind", "lines": [231]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_toets_verslag.py::Schermen.test_het_kind_na_het_vrijgeven", "lines": [335]}
+    {"caller": "tests/test_toets_verslag.py::Schermen.test_het_kind_na_het_vrijgeven", "lines": [340]}
    ]
   },
   {
    "name": "app_naam",
    "qualname": "app_naam",
    "kind": "function",
-   "lines": [220, 221],
+   "lines": [234, 235],
    "params": [
     {"name": "p", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -683,13 +724,13 @@
    "docstring": "",
    "explanation": "The breadcrumb.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::naam", "lines": [221]}
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::naam", "lines": [235]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::nieuwe_resultaten", "lines": [217]}
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::nieuwe_resultaten", "lines": [231]}
    ]
   }
  ]

@@ -8,11 +8,13 @@ from ...kern.toetsen import matrijs as M
 from ...kern.toetsen import ontwerp as OW
 from ...kern.toetsen import publicatie as PB
 from ...kern.toetsen import raming as R
+from ...kern.toetsen import toetsmap as TM
 from ...kern.toetsen.recept import ID_LENGTE
 from .. import nakijkoefenaar as NO
 from ..scherm import TerugNaar
 from . import toetsbouwer as TB
 from . import toetsdelen as TD
+from . import toetsklas as TK
 from . import toetsverslag as TV
 from .kinderen import kies_kind
 from .toetsstart import ToetsStart
@@ -22,6 +24,7 @@ KR = [TB.HOOFD]
 
 def open_deur(app, id_=""):
     """Tot het kind of de leraar klaar is. id_ = meteen naar deze toets."""
+    TM.werk_bij(app.opslag)      # werk van de vorige keer dat nog niet in de toetsmap staat
     if id_:
         return kind_toets(app, id_)
     while True:
@@ -44,7 +47,7 @@ def kind_toets(app, id_=""):
     p = zoek(app, id_)
     if p is None:
         return
-    kind = kies_kind(app)
+    kind = TK.wie_ben_jij(app, p) if p.klas else kies_kind(app)
     if kind is not None:
         app.activeer(kind)
         ToetsStart(app, p).open()
@@ -55,10 +58,10 @@ def zoek(app, id_=""):
     uitleg = ["Je krijgt het ID van je leraar. Het heeft 5 letters en cijfers, bijvoorbeeld K7M4P."]
     while True:
         id_ = "".join(id_.split()).upper()
-        if id_ and (p := PB.laad(app.opslag, id_)):
+        if id_ and (p := TM.zoek(app.opslag, id_)):
             return p
         if id_:
-            uitleg = [f"! De toets {id_} staat niet op deze computer.", "Kijk of je het ID juist typte, of vraag het aan je leraar."]
+            uitleg = [f"! De toets {id_} staat niet op deze computer{' of in de toetsmap' if TM.map_van(app.opslag) else ''}.", "Kijk of je het ID juist typte, of vraag het aan je leraar."]
         id_ = app.s.invoer([*KR, "Een toets maken"], "Welk ID heeft je toets?", "", ID_LENGTE, uitleg=uitleg)
         if id_ is None:
             return None
@@ -77,7 +80,8 @@ def leraar(app):
                        [("Nieuwe toets", "in 6 stappen, je kan altijd terug"),
                         ("Mijn toetsen", TB.hoeveel(n, "toets", "toetsen") if n else ""),
                         ("Toets openen", "van een collega: een deelcode of een toetsbestand"),
-                        ("Resultaten", "wat de kinderen maakten: verbeteren en vrijgeven")], start=1 if ontwerpen else 0,
+                        ("Resultaten", "wat de kinderen maakten: verbeteren en vrijgeven"),
+                        (TK.TITEL, TK.map_info(app))], start=1 if ontwerpen else 0,
                        grijs=None if n else {1: "Je hebt nog geen toetsen."})
         if k is None:
             return
@@ -88,8 +92,10 @@ def leraar(app):
         elif k == 2:
             if p := TD.openen(app, KR):
                 een_toets(app, p)
-        else:
+        elif k == 3:
             TV.toetsen(app, [*KR, "Resultaten"])
+        else:
+            TK.toetsmap(app, KR)
 
 
 def nieuw_ontwerp(app):
@@ -103,7 +109,7 @@ def bouw(app, ontwerp):
         TB.zeg(app, [*KR, PB.naam(p)], [
             f"✔ De toets staat klaar. Haar ID is  {p.id}", "", "Zo opent een kind ze op deze computer:",
             "  1. Start Leeravontuur Toetsen.", "  2. Kies Een toets maken.", f"  3. Typ {p.id} en kies je naam.", "",
-            f"Starten: {TB.venster(p.van, p.tot)}.", "", "Delen met een collega kan bij Mijn toetsen › Delen."])
+            f"Starten: {TB.venster(p.van, p.tot)}.", "", "Voor een klas met meer computers, of delen met een collega: kies ze bij Mijn toetsen."])
     return p
 
 
@@ -144,11 +150,14 @@ def een_ontwerp(app, o):
 
 def een_toets(app, p):
     kr = [*KR, "Mijn toetsen", PB.naam(p)]
+    TV.ververs(app, [p])
     while True:
         begonnen = len(AF.van_toets(app.opslag, p.id))
         keuzes = [("Resultaten", TV.toets_info(app, p).split(" · ")[-1], resultaten)] * bool(begonnen) + [
                   ("Vragen en oplossingen", "wat de kinderen krijgen", bekijk),
                   ("Wanneer", TB.venster(p.van, p.tot), wanneer),
+                  ("Voor een klas", TK.klas_info(p), TK.voor_de_klas),
+                  ("Aanpassingen", TK.aanpassingen_info(p), TK.aanpassingen),
                   ("Proefrit", "maak ze zelf; er wordt niets bewaard", proefrit),
                   ("Variant B", "zelfde onderwerpen, andere vragen: voor wie ziek was of ernaast zit", variant_b),
                   ("Delen", "met een collega: een deelcode of een bestand", TD.delen),
@@ -185,7 +194,7 @@ def resultaten(app, kr, p):
 def wanneer(app, kr, p):
     nieuw = TB.kies_venster(app, kr, p.van, p.tot)
     if nieuw is not None:
-        p = PB.met_venster(app.opslag, p, *nieuw)
+        p = TK.verander(app, kr, p, van=nieuw[0], tot=nieuw[1])
     return p
 
 
@@ -209,4 +218,10 @@ def kopie(app, kr, p):
 def wis(app, kr, p):
     if not app.s.bevestig(f"{PB.naam(p)} wissen?", "Dan kan niemand deze toets nog openen.", "Wissen", "Houden"):
         return p
+    if p.klas:
+        try:
+            TM.haal_weg(app.opslag, p)
+        except TM.MapWeg as e:
+            TB.zeg(app, kr, [f"✘ {e}", "", "Er is niets gewist."])
+            return p
     PB.wis(app.opslag, p.id)

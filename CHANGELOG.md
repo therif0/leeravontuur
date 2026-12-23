@@ -2,6 +2,19 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.32.0 — Een toets in de klas
+De zevende stap van overhoring, toets en examen: 20 computers, één lijst van resultaten.
+- **De toetsmap:** een gedeelde map van de school of een USB-stick, die je op elke computer één keer instelt. Je zet de toets erin, elk kind opent ze met
+  het ID, en jij ziet iedereen in één lijst.
+- **Een toetswachtwoord** van minstens 10 tekens, voor die ene toets. Zo hoeft je eigen wachtwoord nooit op de computers van de klas.
+- **Geen account nodig:** een kind dat niet op die computer staat, typt zijn voornaam en klasnummer.
+- **Vrijgeven** gaat vanzelf terug: de computer van het kind haalt het resultaat bij de volgende start op.
+- **Netwerk weg, stick vergeten?** Er gaat niets verloren. Het programma probeert het later opnieuw en zegt dat ook.
+- **Meer tijd voor een kind:** bij *Kinderen* › kind › *Aanpassingen bij een toets*, of voor één toets (ook per klasnummer). We bewaren de maatregel, nooit de
+  reden.
+- In een klas en bij de klasstand zijn er geen 50 punten voor het inleveren.
+- *Timer zichtbaar voor het kind* staat nu bij *Weergave*.
+
 ## 1.31.0 — Een toets delen
 De zesde stap van overhoring, toets en examen: jouw toets op de computer van een collega.
 - **Een deelcode,** met één klik op het klembord, om in een mail te plakken. De andere computer maakt er precies dezelfde vragen mee, met dezelfde titel en

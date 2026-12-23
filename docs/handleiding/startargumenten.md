@@ -48,6 +48,14 @@ python3 leeravontuur.py --help
   het vrijgeeft, tenzij je bij het maken van de toets iets anders koos.
 - **Delen met een collega:** *Mijn toetsen* › je toets › *Delen* geeft een deelcode of een toetsbestand. Je collega opent ze met *Toets openen*. Wie de code
   heeft, heeft de antwoorden: kinderen krijgen alleen het ID.
+- **In een klas met meer computers:** gebruik een *toetsmap*, een gedeelde map van de school of een USB-stick.
+  1. Stel ze op elke computer één keer in: *Voor de leraar* › *De toetsmap*. ICT kan dat ook met `LEERAVONTUUR_TOETSMAP`.
+  2. *Mijn toetsen* › je toets › *Voor een klas*: kies een toetswachtwoord. Daarmee start, pauzeer en hervat je de toets op elke computer.
+  3. Een kind zonder account op zijn computer typt zijn voornaam en klasnummer.
+  4. *Resultaten* toont iedereen in één lijst. Wat je vrijgeeft, haalt de computer van het kind bij de volgende start op.
+  - Valt het netwerk weg, dan gaat er niets verloren: het programma probeert het later opnieuw.
+  - De bestanden zijn onleesbaar voor wie ze gewoon opent, maar het is geen kluis. Laat ICT de rechten van de map instellen, en ruim ze na de toets op:
+    alles wat bij het ID hoort, mag weg als de resultaten opgehaald en teruggestuurd zijn.
 - **Pauze tijdens een toets:** `F9`, en dan het wachtwoord van de leraar. Die toets staat niet op het scherm.
 - **Wat het programma niet kan:** een ander venster of de browser blokkeren. Tijdens een toets houdt de leraar dat zelf in het oog.
 
@@ -100,6 +108,7 @@ ging iets mis". Alleen nodig om een fout te zoeken.
 |---|---|
 | `LEERAVONTUUR_DATA` | Een andere map voor de gegevens (de databank, reservekopieën, het foutenlogboek, `feedback.txt`). Bv. om op een USB-stick te werken of om iets uit te proberen zonder de echte gegevens. |
 | `LEERAVONTUUR_DOCUMENTEN` | Een andere map voor geëxporteerde rapporten. |
+| `LEERAVONTUUR_TOETSMAP` | De toetsmap van de klas, ingesteld door ICT. Gaat voor op wat de leraar koos. |
 | `LEERAVONTUUR_DEBUG=1` | Hetzelfde als `--debug`. |
 | `LEERAVONTUUR_ZAAD` | Altijd dezelfde vragen (gebruikt voor de schermafdrukken van deze handleiding). |
 | `LEERAVONTUUR_AAP`, `LEERAVONTUUR_AAP_SEEDS`, `LEERAVONTUUR_AAP_RONDES` | Voor de automatische "aapjestest": hoe lang die willekeurig op toetsen drukt. |

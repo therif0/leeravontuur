@@ -19,7 +19,8 @@ Toetsen in de nieuwe onderwerpenlijst: **Enter** reeks van 10 · **V** vrij oefe
       Wordt gegroepeerd per Vak › Domein › Onderwerp; de maten samen onder "Maten".
 - [x] Kinderen › kind › Naam
 - [x] Kinderen › kind › Leerjaar
-- [x] Kinderen › kind › Timer zichtbaar voor het kind
+- [x] Kinderen › kind › Weergave › Timer zichtbaar voor het kind (sinds 1.32.0 daar)
+- [x] Kinderen › kind › Aanpassingen bij een toets (1.32.0)
 - [x] Kinderen › kind › Pincode bij het starten (nieuw / weghalen)
 - [x] Kinderen › kind › Dagdoel en winkel (dagdoel, de winkel: open, na het dagdoel of dicht, 2x een foute som)
 - [x] Kinderen › Voor een klas (de klasstand voor alle kinderen)
