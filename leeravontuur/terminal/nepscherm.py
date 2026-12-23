@@ -7,6 +7,7 @@ even niets getypt wordt.
 test juist als een vak verschuift. Is er geen zone met die actie, dan faalt de test (GeenZone).
 ("grootte", h, w) maakt het venster h × w (zoals een gebruiker die het venster versleept).
 
+Schrijft een scherm door de rand van zijn kader (Scherm.nieuw), dan is dat een fout (DoorDeRand).
 Tekent een scherm heel vaak zonder op een toets te wachten, dan hangt het: dat geeft een fout (HangtFout).
 """
 
@@ -28,6 +29,10 @@ class HangtFout(Exception):
     """Het scherm wordt steeds opnieuw getekend zonder dat het op een toets wacht (een eindeloze lus)."""
 
 
+class DoorDeRand(AssertionError):
+    """Een tekst loopt door de rand van het kader, of plakt eraan."""
+
+
 MAX_ZONDER_TOETS = 200
 
 
@@ -43,6 +48,7 @@ class NepScherm:
         self.beelden = []  # tekst van elk getoond scherm (bij elke refresh)
         self._muis = (0, 0, 0, 0, 0)
         self._zonder_toets = 0
+        self.kader = None  # de rand rond het werk (dat zet het Scherm zelf)
         self.zones = None  # de klikzones van het Scherm (dat zet het zelf)
 
     # --- wat curses ook heeft ---
@@ -57,6 +63,7 @@ class NepScherm:
 
     def erase(self):
         self.raster = [[" "] * self.w for _ in range(self.h)]
+        self.kader = None
 
     def addstr(self, y, x, s, attr=0):
         if not (0 <= y < self.h and 0 <= x < self.w):
@@ -78,9 +85,17 @@ class NepScherm:
         self._zonder_toets += 1
         if self._zonder_toets > MAX_ZONDER_TOETS:
             raise HangtFout(f"{MAX_ZONDER_TOETS} keer getekend zonder op een toets te wachten")
+        self._kijk_rand_na()
         tekst = self.tekst()
         if not self.beelden or self.beelden[-1] != tekst:
             self.beelden.append(tekst)
+
+    def _kijk_rand_na(self):
+        r = self.kader
+        for y in range(r.y + 1, r.onder - 1) if r else ():
+            links, rechts = self.raster[y][r.x:r.x + 2], self.raster[y][r.rechts - 2:r.rechts]
+            if links[0] not in "│|" or rechts[1] not in "│|" or (links[1], rechts[0]) != (" ", " "):
+                raise DoorDeRand("".join(self.raster[y]))
 
     def get_wch(self):
         self._zonder_toets = 0

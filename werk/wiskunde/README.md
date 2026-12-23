@@ -18,7 +18,7 @@ de ideeën die nog open zijn (vooral L1–L2). De demo schoof op naar rond half 
 - **Wacht op de ontwikkelaar:** niets.
 - **Bewijs per versie:** `python3 -m unittest discover -s tests` (alles groen); de lange aapjestest
   `LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=20 LEERAVONTUUR_AAP_RONDES=3 python3 -m unittest discover -s tests -p test_stabiliteit.py`;
-  `-p test_gemengd.py -k aapjes`; elk nieuw scherm echt bekeken in tmux 80×24 (`TERM=xterm-256color`, op een kopie
+  `-p test_gemengd.py -k aapjes`; elk nieuw scherm echt bekeken in tmux 120×30 (`TERM=xterm-256color`, op een kopie
   van de gegevens via `LEERAVONTUUR_DATA`); de afkap-meting (geen afgekapte tekst bij de nieuwe onderwerpen).
 - **Per nieuw onderwerp altijd:** `Onderwerp`-subklasse in `kern/wiskunde/…` + leerlijn-JSON in
   `inhoud/leerlijnen/` + (nieuwe module) import in `kern/catalogus.py` + een regel in
@@ -29,7 +29,7 @@ de ideeën die nog open zijn (vooral L1–L2). De demo schoof op naar rond half 
   houdt zijn kern-id; zie Afwijkingen voor de menu-ids); `keuze` (`terminal/schatten.py`) hangt aan een
   vraagstukverhaal (`Keuze` in `kern/modellen.py`), B1 maakt een algemene; `terminal/rooster.py` is het
   cijferrooster, het rasterveld bouwt op `VeldInvoer` (`terminal/balk.py`); teksten voor het kind in de kern
-  (`kern/werkwijze.py`), nooit in een scherm; een getypt teken via `scherm.teken_van(k)`; alles past in 80×24;
+  (`kern/werkwijze.py`), nooit in een scherm; een getypt teken via `scherm.teken_van(k)`; alles past in 120×30;
   `test_oefenscherm` alleen via discover (`from hulp import`); na een sed-bewerking van gelijke lengte
   `__pycache__` wissen.
 - **Hulpmiddelen** (in de scratchpad, niet in de repo; kunnen verdwijnen): `beelden.py`/`vergelijk_alle.py`
@@ -119,7 +119,7 @@ de ideeën die nog open zijn (vooral L1–L2). De demo schoof op naar rond half 
   **Af:** suite, aapjestests, tmux 80×24 en 120×40; PR geopend. Zie Afwijkingen.
 - [x] **W9 · 0.54.0 · `w9-rasterveld-extra`** (#128; de ontwikkelaar koos 10/12 om het toch vóór de demo te doen): breuk ×
   breuk op het rasterveld, zelf een staafdiagram maken, figuurpatronen, verschuiven bij Spiegelen, de kans-simulatie
-  als beeld zonder punten. Wat niet netjes in 80×24 past, valt af (melden).
+  als beeld zonder punten. Wat niet netjes in 120×30 past, valt af (melden).
   **Af:** alle vijf gebouwd (niets viel af); suite, aapjestests, tmux 80×24 en 120×40; PR geopend. Zie Afwijkingen.
 - [x] **Taal (naast W8–W9; klaar in 0.65.0):** eerst de kaart `werk/taal/README.md` (een documenten-PR); na de antwoorden van de ontwikkelaar
   T1 · 0.55.0, T2 · 0.56.0 … tot 31/1; wat niet af is, gaat na de demo.

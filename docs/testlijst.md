@@ -3,7 +3,11 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.14.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.15.0.
+
+## 0q. Nieuw in 1.15.0 (± 3 minuten)
+- [ ] Loop door het hoofdmenu, de winkel, de kast, *Leerstof* en *Ouder/leraar*: overal een kader, en geen tekst die tegen of door de rand loopt.
+- [ ] Zet bij *Schermkleuren* een ander thema: is de rand goed te zien, maar niet te druk?
 
 ## 0p. Nieuw in 1.14.0 (± 10 minuten, met het kind)
 - [ ] **Frans › Lidwoorden en naamwoorden › De -e en de -s:** doe een reeks. Klikken en `←` `→` met `Spatie` doen hetzelfde. Is de opdracht duidelijk?

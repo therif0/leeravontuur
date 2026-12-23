@@ -222,7 +222,7 @@ class TestNavigatie(TestModiStarten):
 
     def test_hoofdmenu_vaste_volgorde(self):
         beeld = next(b for b in self.speel([OK, OK]) if "Wat wil je doen?" in b)
-        keuzes = [m.group(1) for r in beeld.splitlines() if (m := re.match(r"^\s+\d\. (.+?)(?: \(\d+\))?(?:  |$)", r))]
+        keuzes = [m.group(1) for r in beeld.splitlines() if (m := re.match(r"^[\s│]+\d\. (.+?)(?: \(\d+\))?(?:  |$)", r))]
         self.assertEqual(keuzes, HOOFDMENU)
 
     def test_elk_onderwerp_in_drie_keuzes(self):

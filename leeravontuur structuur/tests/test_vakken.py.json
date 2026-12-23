@@ -3,8 +3,8 @@
  "path": "tests/test_vakken.py",
  "kind": "test",
  "layer": "tests",
- "lines": 240,
- "source_sha256": "f3802a7f89d3ed32223851e6528d3f67d910153437522bad48f29c0d559f00fb",
+ "lines": 273,
+ "source_sha256": "90c0e6ce70788db45beed036f9b82f0e6c2678e8393a413fe7f73ab58ef38465",
  "purpose": "Tests the building blocks of the new screen layout: the layout rectangles, and that every input object and model fits its panel at every screen size.",
  "details": "TestIndeling tests terminal/indeling.py; TestPast draws every topic's question with an Opnemer (a recording fake screen) at 80×24, 120×40 and 240×67 and checks the drawing stays inside the panel; TestOverzicht tests kern/overzicht lines.",
  "module_docstring": "De bouwstenen van de schermen 1.0 (werk/afgewerkt/schermen.md, fase 2): de indeling, en elk invoer-object en elk model past in zijn vak, op elke grootte (120×30, 120×40 en 240×67: de tty van het testkind).",
@@ -77,7 +77,7 @@
   },
   {
    "module": "leeravontuur.terminal.nepscherm",
-   "names": ["NepScherm"],
+   "names": ["DoorDeRand", "NepScherm"],
    "alias": null,
    "line": 15,
    "resolves_to": ["leeravontuur/terminal/nepscherm.py"],
@@ -138,8 +138,8 @@
     {"name": "zones", "line": 45, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "tests/test_vakken.py::TestPast.test_elk_invoer_object_past_in_zijn_vak", "lines": [170]},
-    {"caller": "tests/test_vakken.py::TestPast.test_elk_model_past_in_het_vak", "lines": [206]}
+    {"caller": "tests/test_vakken.py::TestPast.test_elk_invoer_object_past_in_zijn_vak", "lines": [203]},
+    {"caller": "tests/test_vakken.py::TestPast.test_elk_model_past_in_het_vak", "lines": [239]}
    ],
    "methods": [
     {
@@ -159,8 +159,8 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_vakken.py::TestPast.test_elk_invoer_object_past_in_zijn_vak", "lines": [170]},
-      {"caller": "tests/test_vakken.py::TestPast.test_elk_model_past_in_het_vak", "lines": [206]}
+      {"caller": "tests/test_vakken.py::TestPast.test_elk_invoer_object_past_in_zijn_vak", "lines": [203]},
+      {"caller": "tests/test_vakken.py::TestPast.test_elk_model_past_in_het_vak", "lines": [239]}
      ]
     },
     {
@@ -348,9 +348,125 @@
    ]
   },
   {
+   "name": "TestKader",
+   "qualname": "TestKader",
+   "lines": [88, 118],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "#95: het kader rond elk scherm zonder eigen vakken.",
+   "explanation": "The shared frame around screens without their own panels.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "scherm",
+     "qualname": "TestKader.scherm",
+     "kind": "method",
+     "lines": [91, 93],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "h", "kind": "positional", "default": "30", "annotation": null},
+      {"name": "b", "kind": "positional", "default": "120", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A fake window with a Scherm on it.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [93]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [92]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [93]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_vakken.py::TestKader.test_een_tekst_door_de_rand_is_een_fout",
+       "lines": [109, 114]
+      },
+      {"caller": "tests/test_vakken.py::TestKader.test_naam_in_de_rand", "lines": [97]}
+     ]
+    },
+    {
+     "name": "test_naam_in_de_rand",
+     "qualname": "TestKader.test_naam_in_de_rand",
+     "kind": "method",
+     "lines": [95, 105],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The frame shows the screen's name, except in the main menu or with kader=False.",
+     "calls": [
+      {"target": "tests/test_vakken.py::TestKader.scherm", "lines": [97]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "s.nieuw",
+       "lines": [98, 102, 104],
+       "candidates": ["leeravontuur/kern/lopend.py::Lopend.nieuw", "leeravontuur/terminal/scherm.py::Scherm.nieuw"],
+       "candidates_count": 2
+      },
+      {"expr": "win.tekst", "lines": [99, 103, 105], "candidates": [], "candidates_count": 41}
+     ],
+     "external_calls": [".assertNotIn", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_tekst_door_de_rand_is_een_fout",
+     "qualname": "TestKader.test_een_tekst_door_de_rand_is_een_fout",
+     "kind": "method",
+     "lines": [107, 118],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The fake window notices a text that runs through or touches the edge.",
+     "calls": [
+      {"target": "tests/test_vakken.py::TestKader.scherm", "lines": [109, 114]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "s.in_de_rand",
+       "lines": [117],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.in_de_rand"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "s.nieuw",
+       "lines": [110, 115],
+       "candidates": ["leeravontuur/kern/lopend.py::Lopend.nieuw", "leeravontuur/terminal/scherm.py::Scherm.nieuw"],
+       "candidates_count": 2
+      },
+      {
+       "expr": "s.put",
+       "lines": [111, 116],
+       "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+       "candidates_count": 2
+      },
+      {
+       "expr": "win.refresh",
+       "lines": [113, 118],
+       "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.refresh"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertRaises"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
    "name": "TestIndeling",
    "qualname": "TestIndeling",
-   "lines": [88, 135],
+   "lines": [121, 168],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -362,7 +478,7 @@
      "name": "test_elk_vak_binnen_het_scherm_en_niets_overlapt",
      "qualname": "TestIndeling.test_elk_vak_binnen_het_scherm_en_niets_overlapt",
      "kind": "method",
-     "lines": [89, 104],
+     "lines": [122, 137],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -371,7 +487,7 @@
      "docstring": "",
      "explanation": "For all sizes, with and without buddy, all panels lie inside the screen and none overlap.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [93]}
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [126]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertGreaterEqual", ".assertLessEqual", ".subTest"],
@@ -382,7 +498,7 @@
      "name": "test_groeit_tot_120_bij_40_en_staat_dan_in_het_midden",
      "qualname": "TestIndeling.test_groeit_tot_120_bij_40_en_staat_dan_in_het_midden",
      "kind": "method",
-     "lines": [106, 111],
+     "lines": [139, 144],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -391,8 +507,8 @@
      "docstring": "",
      "explanation": "The block grows up to 120×40 and then stays centred on bigger screens.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [107, 108]},
-      {"target": "leeravontuur/terminal/indeling.py::blok", "lines": [107, 108, 109]}
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [140, 141]},
+      {"target": "leeravontuur/terminal/indeling.py::blok", "lines": [140, 141, 142]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -403,7 +519,7 @@
      "name": "test_reeks_is_overal_een_vak",
      "qualname": "TestIndeling.test_reeks_is_overal_een_vak",
      "kind": "method",
-     "lines": [113, 115],
+     "lines": [146, 148],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -412,7 +528,7 @@
      "docstring": "",
      "explanation": "The series is a panel at every size.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [115]}
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [148]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -423,7 +539,7 @@
      "name": "test_klokvenster_open_geen_maatje_maar_de_kolom_blijft_vrij",
      "qualname": "TestIndeling.test_klokvenster_open_geen_maatje_maar_de_kolom_blijft_vrij",
      "kind": "method",
-     "lines": [117, 120],
+     "lines": [150, 153],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -432,7 +548,7 @@
      "docstring": "",
      "explanation": "With the clock window open there is no buddy but the column stays free.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [118]}
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [151]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIsNone"],
@@ -443,7 +559,7 @@
      "name": "test_klad_alleen_als_er_plaats_is",
      "qualname": "TestIndeling.test_klad_alleen_als_er_plaats_is",
      "kind": "method",
-     "lines": [122, 126],
+     "lines": [155, 159],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -452,7 +568,7 @@
      "docstring": "",
      "explanation": "The klad panel appears only when there is room.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [123, 124]}
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [156, 157]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIsNone"],
@@ -463,7 +579,7 @@
      "name": "test_verdeel_tip_en_spiekbrief",
      "qualname": "TestIndeling.test_verdeel_tip_en_spiekbrief",
      "kind": "method",
-     "lines": [128, 135],
+     "lines": [161, 168],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -472,8 +588,8 @@
      "docstring": "",
      "explanation": "The left column is split between question, tip and cheat sheet.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [129, 134]},
-      {"target": "leeravontuur/terminal/indeling.py::verdeel", "lines": [130, 133, 135]}
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [162, 167]},
+      {"target": "leeravontuur/terminal/indeling.py::verdeel", "lines": [163, 166, 168]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIsNone"],
@@ -485,7 +601,7 @@
   {
    "name": "TestPast",
    "qualname": "TestPast",
-   "lines": [138, 212],
+   "lines": [171, 245],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -497,7 +613,7 @@
      "name": "plaats",
      "qualname": "TestPast.plaats",
      "kind": "method",
-     "lines": [139, 148],
+     "lines": [172, 181],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "obj", "kind": "positional", "default": null, "annotation": null},
@@ -509,18 +625,18 @@
      "docstring": "Zoals op het scherm met vakken: links in het vak Vraag, en de volle breedte (zonder maatje) als het te breed is.",
      "explanation": "Places an object in the left panel, or full width without the buddy when it is too wide.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [141, 145]}
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [174, 178]}
      ],
      "unresolved_calls": [
       {
        "expr": "obj.breedte",
-       "lines": [144],
+       "lines": [177],
        "candidates": ["leeravontuur/terminal/invoer.py::Plaats.breedte"],
        "candidates_count": 1
       },
       {
        "expr": "obj.plaats",
-       "lines": [143, 147],
+       "lines": [176, 180],
        "candidates": [
         "leeravontuur/kern/modellen.py::Rooster.plaats",
         "leeravontuur/terminal/invoer.py::Plaats.plaats",
@@ -535,16 +651,16 @@
      "called_by": [
       {
        "caller": "tests/test_vakken.py::TestPast.test_cijferen_past_met_de_vraag_de_tip_en_de_rand",
-       "lines": [195]
+       "lines": [228]
       },
-      {"caller": "tests/test_vakken.py::TestPast.test_elk_invoer_object_past_in_zijn_vak", "lines": [166]}
+      {"caller": "tests/test_vakken.py::TestPast.test_elk_invoer_object_past_in_zijn_vak", "lines": [199]}
      ]
     },
     {
      "name": "test_elk_invoer_object_past_in_zijn_vak",
      "qualname": "TestPast.test_elk_invoer_object_past_in_zijn_vak",
      "kind": "method",
-     "lines": [150, 183],
+     "lines": [183, 216],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -553,20 +669,20 @@
      "docstring": "Wat het object echt tekent, blijft binnen de breedte van het vak, tijdens de vraag en na het nakijken; en het past in de hoogte van de kolom (de objecten met een eigen scherm, Maten: tijdens de vraag; de uitleg na het nakijken komt in fase…",
      "explanation": "Every input object draws within the panel width and height, before and after checking, at every size.",
      "calls": [
-      {"target": "tests/test_vakken.py::Opnemer.__init__", "lines": [170]},
-      {"target": "tests/test_vakken.py::TestPast.plaats", "lines": [166]}
+      {"target": "tests/test_vakken.py::Opnemer.__init__", "lines": [203]},
+      {"target": "tests/test_vakken.py::TestPast.plaats", "lines": [199]}
      ],
      "unresolved_calls": [
-      {"expr": "obj.hoogte", "lines": [180], "candidates": [], "candidates_count": 12},
+      {"expr": "obj.hoogte", "lines": [213], "candidates": [], "candidates_count": 12},
       {
        "expr": "obj.meet",
-       "lines": [172],
+       "lines": [205],
        "candidates": ["leeravontuur/terminal/invoer.py::Plaats.meet"],
        "candidates_count": 1
       },
       {
        "expr": "obj.teken_voor_maat",
-       "lines": [174],
+       "lines": [207],
        "candidates": [
         "leeravontuur/terminal/invoer.py::Plaats.teken_voor_maat",
         "leeravontuur/terminal/tabel.py::_Maat.teken_voor_maat",
@@ -588,7 +704,7 @@
       "set"
      ],
      "dynamic": [
-      {"kind": "subscript-call", "line": 162, "expr": "INVOER[v.invoer]"}
+      {"kind": "subscript-call", "line": 195, "expr": "INVOER[v.invoer]"}
      ],
      "called_by": []
     },
@@ -596,7 +712,7 @@
      "name": "test_cijferen_past_met_de_vraag_de_tip_en_de_rand",
      "qualname": "TestPast.test_cijferen_past_met_de_vraag_de_tip_en_de_rand",
      "kind": "method",
-     "lines": [185, 198],
+     "lines": [218, 231],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -605,14 +721,14 @@
      "docstring": "Het rooster en de staartdeling: de band, het object, de melding en het vak Tip passen ook in de hoogte.",
      "explanation": "The beta Cijferen layout (band, object, message, Tip panel) fits the height.",
      "calls": [
-      {"target": "tests/test_vakken.py::TestPast.plaats", "lines": [195]}
+      {"target": "tests/test_vakken.py::TestPast.plaats", "lines": [228]}
      ],
      "unresolved_calls": [
-      {"expr": "obj.hoogte", "lines": [196], "candidates": [], "candidates_count": 12}
+      {"expr": "obj.hoogte", "lines": [229], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertLessEqual", ".subTest", "hasattr"],
      "dynamic": [
-      {"kind": "subscript-call", "line": 191, "expr": "INVOER[v.invoer]"}
+      {"kind": "subscript-call", "line": 224, "expr": "INVOER[v.invoer]"}
      ],
      "called_by": []
     },
@@ -620,7 +736,7 @@
      "name": "test_elk_model_past_in_het_vak",
      "qualname": "TestPast.test_elk_model_past_in_het_vak",
      "kind": "method",
-     "lines": [200, 212],
+     "lines": [233, 245],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -629,9 +745,9 @@
      "docstring": "",
      "explanation": "Every visual model fits in the panel at every size.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [204]},
-      {"target": "leeravontuur/terminal/modellen.py::teken_model", "lines": [207]},
-      {"target": "tests/test_vakken.py::Opnemer.__init__", "lines": [206]}
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [237]},
+      {"target": "leeravontuur/terminal/modellen.py::teken_model", "lines": [240]},
+      {"target": "tests/test_vakken.py::Opnemer.__init__", "lines": [239]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertGreaterEqual", ".assertLessEqual", ".subTest", "getattr", "id", "max", "min", "type"],
@@ -643,7 +759,7 @@
   {
    "name": "TestOverzicht",
    "qualname": "TestOverzicht",
-   "lines": [215, 236],
+   "lines": [248, 269],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -655,7 +771,7 @@
      "name": "test_reeks_regel",
      "qualname": "TestOverzicht.test_reeks_regel",
      "kind": "method",
-     "lines": [216, 222],
+     "lines": [249, 255],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -664,8 +780,8 @@
      "docstring": "",
      "explanation": "The series line shows ✔✘◉○ symbols, the question number, the score and points.",
      "calls": [
-      {"target": "leeravontuur/kern/overzicht.py::reeks_regel", "lines": [217, 221, 222]},
-      {"target": "leeravontuur/kern/overzicht.py::tekst", "lines": [218, 221, 222]}
+      {"target": "leeravontuur/kern/overzicht.py::reeks_regel", "lines": [250, 254, 255]},
+      {"target": "leeravontuur/kern/overzicht.py::tekst", "lines": [251, 254, 255]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn"],
@@ -676,7 +792,7 @@
      "name": "test_reeks_regel_past_in_de_breedte",
      "qualname": "TestOverzicht.test_reeks_regel_past_in_de_breedte",
      "kind": "method",
-     "lines": [224, 232],
+     "lines": [257, 265],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -685,8 +801,8 @@
      "docstring": "0.37.1: past het niet, dan valt eerst \"vraag\", dan \"juist\", dan \"op rij\" weg; de punten blijven.",
      "explanation": "0.37.1: words drop out in order; the points stay.",
      "calls": [
-      {"target": "leeravontuur/kern/overzicht.py::reeks_regel", "lines": [226, 230, 232]},
-      {"target": "leeravontuur/kern/overzicht.py::tekst", "lines": [227, 230, 232]}
+      {"target": "leeravontuur/kern/overzicht.py::reeks_regel", "lines": [259, 263, 265]},
+      {"target": "leeravontuur/kern/overzicht.py::tekst", "lines": [260, 263, 265]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -697,7 +813,7 @@
      "name": "test_elk_teken_met_een_symbool",
      "qualname": "TestOverzicht.test_elk_teken_met_een_symbool",
      "kind": "method",
-     "lines": [234, 236],
+     "lines": [267, 269],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -706,7 +822,7 @@
      "docstring": "Juist en fout hebben ook een symbool (er is een kleurenblind thema).",
      "explanation": "Right and wrong have symbols too (for the colour-blind theme).",
      "calls": [
-      {"target": "leeravontuur/kern/overzicht.py::bolletjes", "lines": [236]}
+      {"target": "leeravontuur/kern/overzicht.py::bolletjes", "lines": [269]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],

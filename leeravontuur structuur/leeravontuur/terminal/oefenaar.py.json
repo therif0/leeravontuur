@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 757,
- "source_sha256": "854775d223fe906e03a9c042d74bfd63136c0a920b1f49748b67e460148a918c",
+ "source_sha256": "29d6dc9c5ebf986ba3416ce52754eed6ed3fc2af8c223423d4df261af83673d3",
  "purpose": "The one screen that plays every exercise of every topic: read the question, work in the scratch pad (klad), answer, get checked, with series, results, repeat bin and hints.",
  "details": "Oefenaar is built per topic menu (app, kruimel, list of Onderwerp objects, domein) and is the single code path for free practice, a series of 10, 'fouten opnieuw', 'gelijkaardige vragen', the repeat bin and Gemengd oefenen (via speel_plan). _stel_vraag draws and handles one ordinary question; _stel_vraag_scherm handles input objects that draw the whole screen themselves (tabel.py); other input objects (rooster, balk, vraagstuk, zinsdelen, werkwoord ...) plug into _stel_vraag through the INVOER table, so calls to their methods are dynamic and show up as unresolved. All logic about correctness, diagnosis, points and storage is delegated to kern (Onderwerp, Sessie, herhaling, selectie, punten, klad.analyseer); this file only decides what to show and which key does what. Very long method: _stel_vraag is ~350 lines of drawing plus a key loop, so read it in the order: set-up, draw (model / obj / lijn / digi / klad), feedback after checking, key handling, checking and second chance, storing the answer. Since 1.3.0 every series is a running series (kern/lopend.py): stored from its first question, its typed keys are replayed when it opens again.",
  "module_docstring": "De Oefenaar: het oefenscherm voor elk onderwerp uit kern/onderwerp.py (vraag → antwoord), in vakken.",
@@ -248,8 +248,8 @@
     {"name": "tekst_open", "line": 490, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [702]},
-    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [787]},
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [699]},
+    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [784]},
     {"caller": "leeravontuur/terminal/curriculum/modi.py::_oefenaar", "lines": [19]},
     {"caller": "leeravontuur/terminal/curriculum/modi.py::_spiek_oefenaar", "lines": [64]},
     {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [25]},
@@ -277,8 +277,8 @@
      "external_calls": ["list"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [702]},
-      {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [787]},
+      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [699]},
+      {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [784]},
       {"caller": "leeravontuur/terminal/curriculum/modi.py::_oefenaar", "lines": [19]},
       {"caller": "leeravontuur/terminal/curriculum/modi.py::_spiek_oefenaar", "lines": [64]},
       {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [25]},
@@ -2007,7 +2007,7 @@
    "external_calls": ["getattr"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [699]},
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [696]},
     {"caller": "leeravontuur/terminal/curriculum/modi.py::_oefenaar", "lines": [20]},
     {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.reeks", "lines": [545]}
    ]

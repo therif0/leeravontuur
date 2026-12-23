@@ -201,7 +201,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                 kn = [("Enter", "naar je resultaat" if laatste else volgende, ENTER_TOETS), ("Esc", "stoppen", ESC)]
             else:
                 kn = knoppen()
-            s.nieuw(kr, self.met_taalknop(kn))
+            s.nieuw(kr, self.met_taalknop(kn), kader=False)
             self.blad_zicht = {}  # wat er nu te bladeren valt: het tekenen vult het in (OefenScherm.pagina)
             if self._af_te_spelen:
                 self._speel_af(teken, toets)

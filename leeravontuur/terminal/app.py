@@ -21,7 +21,7 @@ from ..kern.sessie import Sessie
 from .scherm import ENTER, ENTER_TOETS, ESC, Scherm, TerugNaar, Vergrendeld
 from ..kern.wiskunde.eenheden import OMZETTEN
 from . import curriculum as CU
-from . import navigatie
+from . import navigatie, vak
 from .oefenaar import Oefenaar, vorm_naam
 from .schermen import eenheden as EH
 from .schermen.demo import NIETS_BEWAARD, zonder_licentie
@@ -257,7 +257,7 @@ class App:
             goed = schermmaat.is_beste(w, h)
             s.nieuw([HOOFD, schermmaat.TITEL],
                     [*([("Enter", schermmaat.VERDER if goed else schermmaat.TOCH_VERDER, ENTER_TOETS)] if genoeg else []),
-                     ("Esc", schermmaat.STOPPEN, ESC)])
+                     ("Esc", schermmaat.STOPPEN, ESC)], kader=False)
             regels = schermmaat.regels(w, h)
             breedte = max(len(tekst) for tekst, _ in regels)
             x, y = max(0, (w - breedte) // 2), max(1, (h - len(regels)) // 2 - 1)
@@ -276,7 +276,7 @@ class App:
             if s.te_klein():
                 continue
             s.cursor(False)
-            s.nieuw([HOOFD], [("Enter", "starten", ENTER_TOETS), ("Esc", "stoppen", ESC)])
+            s.nieuw([HOOFD], [("Enter", "starten", ENTER_TOETS), ("Esc", "stoppen", ESC)], kader=False)
             h, w = s.maat()
             breedte = 68  # de ondertitel past op één regel (en het geheel in 80 breed)
             x = (w - breedte) // 2
@@ -295,12 +295,9 @@ class App:
                 ("Druk op een toets om te beginnen", "goed"),
                 ("", ""),
             ]
-            s.put(y, x, "┌" + "─" * (breedte - 2) + "┐", "accent2")
+            vak.teken(s, y, x, len(regels) + 2, breedte, rand="accent2")
             for i, (tekst, rol) in enumerate(regels, 1):
-                s.put(y + i, x, "│", "accent2")
                 s.put(y + i, x + 1 + (breedte - 2 - len(tekst)) // 2, tekst, rol)
-                s.put(y + i, x + breedte - 1, "│", "accent2")
-            s.put(y + len(regels) + 1, x, "└" + "─" * (breedte - 2) + "┘", "accent2")
             s.put(y + len(regels) + 3, x, f"versie {VERSIE} · {MAKER} · {LICENTIE}", "dim")
             s.zones.voeg(1, 0, h - 2, w, ENTER_TOETS)
             k = s.toets()
@@ -450,7 +447,7 @@ class App:
     def avatar_links(self):
         """De kolom waar de avatar en de badges in het hoofdmenu beginnen: de uitleg stopt ervoor."""
         from . import avatar as AV
-        return self.s.maat()[1] - AV.BREEDTE - 3
+        return self.s.maat()[1] - AV.BREEDTE - 5
 
     def teken_hoofdmenu(self):
         """Onder "Hallo" de week (kern/regelmaat.py), rechts de avatar en de punten."""

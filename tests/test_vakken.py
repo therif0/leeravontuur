@@ -12,7 +12,7 @@ from leeravontuur.kern.wiskunde import eenheden as E
 from leeravontuur.terminal import indeling as I
 from leeravontuur.terminal import modellen as M
 from leeravontuur.terminal import vak
-from leeravontuur.terminal.nepscherm import NepScherm
+from leeravontuur.terminal.nepscherm import DoorDeRand, NepScherm
 from leeravontuur.terminal.scherm import Scherm
 from leeravontuur.terminal.werkwijze import INVOER
 
@@ -83,6 +83,39 @@ class TestBladrand(unittest.TestCase):
             self.assertNotIn("   ", rij.rstrip())
             plaatsen.add(rij.index("pagina"))
         self.assertEqual(len(plaatsen), 1)
+
+
+class TestKader(unittest.TestCase):
+    """#95: het kader rond elk scherm zonder eigen vakken."""
+
+    def scherm(self, h=30, b=120):
+        win = NepScherm(hoogte=h, breedte=b)
+        return win, Scherm(win, Instellingen(), kleuren=False)
+
+    def test_naam_in_de_rand(self):
+        for h, b in GROOTTES:
+            win, s = self.scherm(h, b)
+            s.nieuw(["Leeravontuur", "Winkel"], [("Esc", "terug", 27)])
+            rijen = win.tekst().split("\n")
+            self.assertTrue(rijen[1].startswith("╭─┤ Winkel ├─"))
+            self.assertTrue(rijen[h - 2].startswith("╰"))
+            s.nieuw(["Leeravontuur"])                       # het hoofdmenu: de naam staat al in de titelbalk
+            self.assertNotIn("┤", win.tekst())
+            s.nieuw(["Leeravontuur", "Winkel"], kader=False)
+            self.assertNotIn("╭", win.tekst())
+
+    def test_een_tekst_door_de_rand_is_een_fout(self):
+        for x, tekst in ((100, "x" * 19), (1, "plakt"), (0, "x"), (4, "x" * 115)):
+            win, s = self.scherm()
+            s.nieuw(["Leeravontuur", "Winkel"])
+            s.put(5, x, tekst)
+            with self.assertRaises(DoorDeRand):
+                win.refresh()
+        win, s = self.scherm()
+        s.nieuw(["Leeravontuur", "Winkel"])
+        s.put(5, 4, "x" * 112)
+        s.in_de_rand("▼ meer")
+        win.refresh()
 
 
 class TestIndeling(unittest.TestCase):

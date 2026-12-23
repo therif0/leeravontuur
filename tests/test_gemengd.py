@@ -134,10 +134,10 @@ class TestDeReeks(Basis):
         eerste, onderaan = lijsten[0].split("\n"), next(b for b in lijsten if laatste in b).split("\n")
         self.assertEqual(len(eerste), 30)
         self.assertNotIn(laatste, lijsten[0])     # niet alles past: het einde staat er eerst niet
-        self.assertIn("▼ meer ▼", lijsten[0])
+        self.assertIn("▼ meer", lijsten[0])
         self.assertTrue(eerste[-1].lstrip().startswith("[Spatie]"))  # de voetregel blijft heel
         self.assertTrue(onderaan[-1].lstrip().startswith("[Spatie]"))
-        self.assertIn("▲ meer ▲", "\n".join(onderaan))
+        self.assertIn("▲ meer", "\n".join(onderaan))
         self.assertTrue(any(f"[ ] {laatste}" in b for b in lijsten))  # spatie op het laatste thema: uit
 
     def test_lange_lijst_klik_op_een_thema_onderaan(self):

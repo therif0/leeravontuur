@@ -283,7 +283,7 @@ class TestWerkwoordInVakken(Basis):
                         ind = I.oefenscherm(h, w, maatje=True)
                         kolommen = {ind.links.x, ind.links.rechts - 1, ind.maatje.x, ind.maatje.rechts - 1}
                         beelden = [b for b in scherm.beelden   # het kader "Wil je stoppen?" ligt over de randen
-                                   if "╭─┤ Vraag" in b and "Wil je stoppen?" not in b]
+                                   if "╭─┤ Vraag " in b and "Wil je stoppen?" not in b]
                         self.assertGreater(len(beelden), 20)
                         for b in beelden:
                             rijen = b.splitlines()
