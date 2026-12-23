@@ -73,6 +73,7 @@ class Afname:
         self.gebeurd = list(data["gebeurd"])
         self.leven = str(data["leven"])                 # het laatste teken van leven
         self.loopt = bool(data["loopt"])                # viel het programma stil, dan staat dit nog aan
+        self.rust = [int(n) for n in data.get("rust") or ()]        # plaatsen waar nog een pauze komt (recept.rustpunten)
         self.onderwerpen = [list(o) for o in data["onderwerpen"]]   # [vaardigheid, menu-id]: dicht zolang de toets niet af is
         self._vragen = dict(toets.vragen)
         if sorted(self.nummers) != sorted(self._vragen) or not 0 <= self.nu <= len(self.nummers):
@@ -88,6 +89,7 @@ class Afname:
                                          "keuzes": keuzes or {}, "begin": klok.iso(), "limiet": limiet, "gebruikt": 0,
                                          "gebeurd": [], "leven": klok.iso(), "loopt": True,
                                          "aanpassing": anders and anders.data(),
+                                         "rust": recept.rustpunten(toets, delen) if anders and anders.delen else [],
                                          "onderwerpen": [(r.vaardigheid, r.menu) for r in toets.matrijs.regels]})
         a.meld(GESTART, reden)
         return a
@@ -116,7 +118,7 @@ class Afname:
 
     def bewaar(self):
         velden = ("poging", "delen", "nu", "staat", "keuzes", "begin", "einde", "versie", "limiet", "gebruikt", "gebeurd", "leven",
-                  "loopt", "onderwerpen")
+                  "loopt", "onderwerpen", "rust")
         self.opslag.zet_algemeen(self._sleutel(AFNAME), json.dumps({**{v: getattr(self, v) for v in velden}, "aanpassing": self.aanpassing.data()}))
 
     def bewaar_vraag(self):
@@ -158,6 +160,12 @@ class Afname:
         """Naar een andere vraag (of, met plaats = aantal, naar het overzicht)."""
         self.nu = max(0, min(self.aantal, plaats))
         self.bewaar()
+
+    def is_rust(self):
+        """Komt het kind net aan het einde van een deel? Elke pauze komt één keer."""
+        klaar = [n for n in self.rust if n <= self.nu]
+        self.rust = self.rust[len(klaar):]
+        return bool(klaar)
 
     # ---- de tijd per vraag ----
 

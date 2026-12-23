@@ -4,7 +4,7 @@
  "kind": "test",
  "layer": "tests",
  "lines": 414,
- "source_sha256": "8076c8621a077d5cc7163972ff028ff4c183dadfa0eeee9b4fc0b6dbaf5aa209",
+ "source_sha256": "fd5d25c511204e747e4d90f5cd8aab2baf85e90eb016e0060bf2a1228938b63b",
  "purpose": "Screen tests for the parent area, the PIN, the timer, remarks and the stop lock setup.",
  "details": "OuderBasis (also used by test_gemengd and test_stopslot) lowers password hash iterations and creates a database with a parent password. Covers access (first password, mismatch, three wrong, inactivity lock, --ouder), reports/export/calendar, managing a child (school year, timer, PIN, wipe, export all), display settings, the timer, remarks (F12), the answers log and the stop-lock setup.",
  "module_docstring": "Schermtests voor het ouderdeel, de pincode en de timer.",
@@ -220,9 +220,9 @@
       {"caller": "tests/test_melden.py::TestF12.test_een_soort_zonder_tekst", "lines": [120]},
       {"caller": "tests/test_ouder.py::TestAntwoorden.met_antwoorden", "lines": [236]},
       {"caller": "tests/test_ouder.py::TestAntwoorden.test_zonder_antwoorden", "lines": [264]},
+      {"caller": "tests/test_ouder.py::TestKinderenBeheren.test_aanpassingen_bij_een_toets", "lines": [114]},
       {"caller": "tests/test_ouder.py::TestKinderenBeheren.test_export_alles", "lines": [135]},
       {"caller": "tests/test_ouder.py::TestKinderenBeheren.test_leerjaar_wijzigen", "lines": [103]},
-      {"caller": "tests/test_ouder.py::TestKinderenBeheren.test_meer_tijd_bij_een_toets", "lines": [114]},
       {
        "caller": "tests/test_ouder.py::TestKinderenBeheren.test_pincode_instellen_en_gebruiken",
        "lines": [119]
@@ -544,9 +544,9 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
+      {"caller": "tests/test_ouder.py::TestKinderenBeheren.test_aanpassingen_bij_een_toets", "lines": [115]},
       {"caller": "tests/test_ouder.py::TestKinderenBeheren.test_export_alles", "lines": [136]},
       {"caller": "tests/test_ouder.py::TestKinderenBeheren.test_leerjaar_wijzigen", "lines": [105]},
-      {"caller": "tests/test_ouder.py::TestKinderenBeheren.test_meer_tijd_bij_een_toets", "lines": [115]},
       {
        "caller": "tests/test_ouder.py::TestKinderenBeheren.test_pincode_instellen_en_gebruiken",
        "lines": [120]
@@ -623,8 +623,8 @@
      "called_by": []
     },
     {
-     "name": "test_meer_tijd_bij_een_toets",
-     "qualname": "TestKinderenBeheren.test_meer_tijd_bij_een_toets",
+     "name": "test_aanpassingen_bij_een_toets",
+     "qualname": "TestKinderenBeheren.test_aanpassingen_bij_een_toets",
      "kind": "method",
      "lines": [113, 116],
      "params": [
@@ -633,7 +633,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Test: more time for a child in a test.",
+     "explanation": "Test: the measures for a child in a test.",
      "calls": [
       {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [114]},
       {"target": "tests/test_ouder.py::TestKinderenBeheren.beheer", "lines": [115]}

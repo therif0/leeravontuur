@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 1185,
- "source_sha256": "6d8a97c9eaefac7aa641150d672a0e764fcde67aeb2ed65d78920101ec67c6c1",
+ "source_sha256": "c341f015f282d7e8ec7a158ae3734208737cac8ac3ce9f85e74d4656bb66034c",
  "purpose": "The parent area behind a password: reports, calendar, export, answers log, points, managing children, display settings, password and parent PIN.",
  "details": "Ouderdeel is opened from the 'Wie ben jij?' screen (kinderen.py). open() asks the parent password (or creates it on first use, upgrading an outdated hash), sets a 10-minute inactivity lock (Scherm.slot; Vergrendeld is caught and shown as a message), and shows the menu. Everything it reads or writes goes through storage (app.opslag) or kern modules (rapporten, stopslot, wachtwoord, reeks, feedback, foutlog); this file only asks and shows. The per-child settings list (kind_beheren) uses `lijst()`, a generic 'name: value' list screen. Passwords and PINs are stored hashed (kern/wachtwoord); the child PIN uses fewer iterations (PIN_ITERATIES) for speed. Dangerous actions (wipe a child) require typing the child's name.",
  "module_docstring": "Het ouderdeel (achter een wachtwoord): rapporten, kalender, export, kinderen beheren.",
@@ -1876,7 +1876,7 @@
      "explanation": "The settings list of one child: name (unique), school year, display settings, timer visibility, PIN, stop lock, mixed-practice mode, shop penalty, export everything, wipe everything. Each choice stores its change right away and reloads the active child.",
      "calls": [
       {"target": "leeravontuur/kern/stopslot.py::heeft_slot", "lines": [800]},
-      {"target": "leeravontuur/kern/toetsen/aanpassing.py::lees", "lines": [798, 826]},
+      {"target": "leeravontuur/kern/toetsen/aanpassing.py::lees", "lines": [798, 829]},
       {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [807]},
       {"target": "leeravontuur/terminal/curriculum/__init__.py::domeinen", "lines": [807]},
       {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.dagdoel_en_winkel", "lines": [837]},
@@ -1891,15 +1891,9 @@
       {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.weergave", "lines": [824]},
       {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.wissen", "lines": [841]},
       {"target": "leeravontuur/terminal/schermen/ouder.py::gemengd_waarde", "lines": [802]},
-      {"target": "leeravontuur/terminal/schermen/toetsklas.py::kies_aanpassing", "lines": [826]}
+      {"target": "leeravontuur/terminal/schermen/toetsklas.py::kies_aanpassing", "lines": [829]}
      ],
      "unresolved_calls": [
-      {
-       "expr": "nieuw.data",
-       "lines": [828],
-       "candidates": ["leeravontuur/kern/toetsen/aanpassing.py::Aanpassing.data"],
-       "candidates_count": 1
-      },
       {
        "expr": "self.app.herlaad_kind",
        "lines": [843],
@@ -1908,7 +1902,7 @@
       },
       {
        "expr": "self.o.bewaar_instellingen",
-       "lines": [820, 829],
+       "lines": [820],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
        "candidates_count": 1
       },
@@ -1957,6 +1951,39 @@
      "called_by": [
       {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen", "lines": [722]}
      ]
+    },
+    {
+     "name": "bewaar",
+     "qualname": "Ouderdeel.kind_beheren.bewaar",
+     "kind": "nested",
+     "lines": [826, 828],
+     "params": [
+      {"name": "nieuw", "kind": "positional", "default": null, "annotation": null},
+      {"name": "inst", "kind": "positional", "default": "inst", "annotation": null},
+      {"name": "kind", "kind": "positional", "default": "kind", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Stores the measures of this child.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "nieuw.data",
+       "lines": [827],
+       "candidates": ["leeravontuur/kern/toetsen/aanpassing.py::Aanpassing.data"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.bewaar_instellingen",
+       "lines": [828],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
     },
     {
      "name": "dagdoel_waarde",

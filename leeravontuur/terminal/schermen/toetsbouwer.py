@@ -416,7 +416,7 @@ def titel_vragen(app, kr, titel=""):
 def venster(van, tot):
     """Wanneer het kind mag starten, voor de leraar."""
     if not van:
-        return "geen vast uur: de toets start met je wachtwoord"
+        return "geen vast uur: de toets start met het wachtwoord"
     begin = PB.moment(van)
     return f"{klok.datum(begin)}, starten tussen {uur(begin)} en {uur(PB.moment(tot))}"
 

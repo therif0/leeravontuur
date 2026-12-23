@@ -169,12 +169,13 @@ class ToetsStart:
         if af.kreeg_punten:
             eerst.append(f"+{P.BONUS_TOETS} punten voor het inleveren")
         r = RS.Resultaat(self.app.opslag, af)
-        if self.p.meteen:
+        meteen = self.p.meteen and not r.na_te_kijken     # bijna juist: eerst kijkt de leraar
+        if meteen:
             r.geef_vrij()
         if not self.verstuur(af):
             eerst += ["", "! Je toets staat nog niet in de toetsmap van je leraar. Er is niets kwijt:",
                       "het programma probeert het opnieuw als het nog eens start."]
-        if self.p.meteen:
+        if meteen:
             self.melding(eerst)
             voor_het_kind(self.app, self.kr, r)
         else:

@@ -110,10 +110,10 @@ class TestKinderenBeheren(OuderBasis):
         self.beheer(o, ("klik_op", ("kies", 2)), ("klik_op", ("kies", 7)), ESC)
         self.assertFalse(o.instellingen_van(o.kinderen()[0].id).timer_zichtbaar)
 
-    def test_meer_tijd_bij_een_toets(self):
+    def test_aanpassingen_bij_een_toets(self):
         o = self.met_wachtwoord(("Test", "5"))
-        self.beheer(o, ("klik_op", ("kies", 3)), ("klik_op", ("kies", 1)))
-        self.assertEqual(o.instellingen_van(o.kinderen()[0].id).aanpassing, {"tijd": 25})
+        self.beheer(o, ("klik_op", ("kies", 3)), "1", "2", "3", ESC)
+        self.assertEqual(o.instellingen_van(o.kinderen()[0].id).aanpassing, {"tijd": 25, "spelfout": True})
 
     def test_pincode_instellen_en_gebruiken(self):
         o = self.met_wachtwoord(("Test", "5"))

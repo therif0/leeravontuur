@@ -167,6 +167,8 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
 - [ ] **Een toets in de klas** (1.32.0): 2 of 3 computers met dezelfde toetsmap (een gedeelde map, daarna een USB-stick). Zet een toets klaar, laat een kind met
   account en een zonder ze maken, geef vrij en start het programma van het kind opnieuw. Trek ook eens de stick of het netwerk uit. Later: op echte
   schoolcomputers.
+- [ ] **De andere aanpassingen** (1.33.0): zet bij een kind alles aan. Komt er een pauze na een deel, staat er lucht in een leestekst, en krijgt een kleine
+  spelfout bij Frans een **?** in het verslag?
 - [ ] **Meer tijd** (1.32.0): zet bij een kind 25 % meer tijd. Krijgt het in een toets de juiste minuten, en staat het in het verslag?
 - [ ] **Een toets delen** (1.31.0): kopieer de deelcode op de ene computer, mail ze, en open ze op de andere (Linux en Windows). Is het ID hetzelfde? Doe het ook
   met een toetsbestand.

@@ -1,6 +1,8 @@
 """Een toets in een klas (kern/toetsen/toetsmap.py): de toetsmap, het toetswachtwoord, de aanpassingen van elk kind, en een kind dat
 geen account heeft op deze computer."""
 
+from dataclasses import replace
+
 from ...kern import wachtwoord
 from ...kern.paden import van_tekst
 from ...kern.toetsen import aanpassing as AP
@@ -64,7 +66,7 @@ def voor_de_klas(app, kr, p):
         return p
     if not p.klas:
         gehasht = p.wachtwoord or toetswachtwoord(app, kr)
-        return zet_klaar(app, kr, PB.replace(p, wachtwoord=gehasht)) if gehasht else p
+        return zet_klaar(app, kr, replace(p, wachtwoord=gehasht)) if gehasht else p
     while True:
         k = app.s.menu(kr, f"{PB.naam(p)}  ·  ID {p.id}", [
             ("Een ander toetswachtwoord", "dan geldt het oude niet meer"),
@@ -74,7 +76,7 @@ def voor_de_klas(app, kr, p):
         if k == 1:
             p = zet_klaar(app, kr, p)
         elif gehasht := toetswachtwoord(app, kr):
-            p = zet_klaar(app, kr, PB.replace(p, wachtwoord=gehasht))
+            p = zet_klaar(app, kr, replace(p, wachtwoord=gehasht))
 
 
 def toetswachtwoord(app, kr):
@@ -112,27 +114,49 @@ def zet_klaar(app, kr, p):
 
 def verander(app, kr, p, **velden):
     """Een ander uur of andere aanpassingen; bij een klastoets ook in de map."""
-    p2 = PB.replace(p, **velden)
+    p2 = replace(p, **velden)
     return zet_klaar(app, kr, p2) if p.klas else PB.verander(app.opslag, p, **velden)
 
 
 # ---- aanpassingen ----------------------------------------------------------------------------------------------------------------
 
-def kies_aanpassing(app, kr, wie, nu):
-    """De Aanpassing van dit kind, of None bij Esc."""
+def kies_aanpassing(app, kr, wie, nu, bewaar=lambda _: None):
+    """Alle maatregelen van dit kind; bewaar(Aanpassing) na elke keuze. Geeft de laatste stand."""
+    n = 0
+    while True:
+        keuzes = [("Tijd", AP.tijd_tekst(nu.tijd))] + [(label, ("ja" if getattr(nu, veld) else "nee") + f" · {uitleg}") for veld, label, uitleg in MAATREGELEN]
+        n = app.s.menu(kr, f"Wat krijgt {wie} bij een toets?", keuzes, start=n, koppen={4: "ALLEEN VOOR HET VERSLAG"}, info=[
+            "We bewaren de maatregel, nooit waarom.",
+            "De hulp mag niet meten wat de toets meet: geen rekenmachine bij tafels, niet voorlezen bij begrijpend lezen."])
+        if n is None:
+            return nu
+        if n:
+            veld = MAATREGELEN[n - 1][0]
+            nu = replace(nu, **{veld: not getattr(nu, veld)})
+        elif (tijd := kies_tijd(app, kr, wie, nu.tijd)) is not None:
+            nu = replace(nu, tijd=tijd)
+        bewaar(nu)
+
+
+MAATREGELEN = (("delen", "In delen", "na elk deel vanzelf een pauze"),
+               ("spelfout", "Een spelfout telt niet", "bijna juist: jij beslist. Niet bij Spelling en werkwoorden"),
+               ("lucht", "Meer lucht in teksten", "een lege regel tussen de zinnen"),
+               ("voorgelezen", "Voorgelezen", "iemand leest de vragen voor"),
+               ("rekenmachine", "Rekenmachine mag", "een echte, naast de computer"))
+
+
+def kies_tijd(app, kr, wie, nu):
+    """Hoeveel % meer tijd, of AP.ZONDER; None bij Esc."""
     keuzes = list(AP.TIJDEN)
-    start = keuzes.index(nu.tijd) if nu.tijd in keuzes else 3
-    k = app.s.menu(kr, f"Hoeveel tijd krijgt {wie} bij een toets?", [
-        ("Zoals iedereen", ""), ("25 % meer", "35 minuten worden er 44"), ("50 % meer", "35 minuten worden er 53"),
-        ("Een eigen getal", f"nu {nu.tijd} %" if start == 3 and nu.tijd not in keuzes else ""), ("Geen tijdslimiet", "")],
-        start=4 if nu.tijd == AP.ZONDER else start,
-        info=["We bewaren de maatregel, nooit waarom. Het kind ziet alleen zijn eigen minuten."])
-    if k is None:
-        return None
-    if k == 3:
-        t = app.s.invoer(kr, "Hoeveel % meer tijd?", str(max(nu.tijd, 0) or ""), 3, cijfers=True, uitleg=[f"Van 1 tot {AP.MEEST}."])
-        return AP.Aanpassing(min(AP.MEEST, int(t))) if t else None
-    return AP.Aanpassing({0: 0, 1: 25, 2: 50, 4: AP.ZONDER}[k])
+    eigen = nu not in keuzes
+    k = app.s.menu([*kr, "Tijd"], f"Hoeveel tijd krijgt {wie}?", [
+        ("Zoals iedereen", ""), ("25 % meer", "35 minuten worden er 44"), ("50 % meer", "35 minuten worden er 53"), ("Geen tijdslimiet", ""),
+        ("Een eigen getal", f"nu {nu} %" if eigen else "")], start=4 if eigen else keuzes.index(nu),
+        info=["Het kind ziet alleen zijn eigen minuten."])
+    if k is None or k < len(keuzes):
+        return None if k is None else keuzes[k]
+    t = app.s.invoer([*kr, "Tijd"], "Hoeveel % meer tijd?", str(nu) if eigen else "", 3, cijfers=True, uitleg=[f"Van 1 tot {AP.MEEST}."])
+    return min(AP.MEEST, int(t)) if t else None
 
 
 def aanpassingen(app, kr, p):
@@ -156,13 +180,13 @@ def aanpassingen(app, kr, p):
             wie = str(int(wie))
             naam, nu = f"klasnummer {wie}", AP.lees(p.aanpassingen.get(wie))
         nieuw = kies_aanpassing(app, [*kr, naam], naam, nu)
-        if nieuw is not None and nieuw != nu:
+        if nieuw != nu:
             p = verander(app, kr, p, aanpassingen={**p.aanpassingen, wie: nieuw.data()})
 
 
 def aanpassingen_info(p):
     n = len(p.aanpassingen)
-    return f"{TB.hoeveel(n, 'kind', 'kinderen')} enkel bij deze toets" if n else "meer tijd voor een kind"
+    return f"{TB.hoeveel(n, 'kind', 'kinderen')} enkel bij deze toets" if n else "meer tijd, in delen … voor een kind"
 
 
 # ---- het kind ---------------------------------------------------------------------------------------------------------------------

@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.33.0 — Een toets op maat van een kind
+De achtste stap van overhoring, toets en examen: wat een kind nodig heeft, stel je één keer in bij *Kinderen* › kind › *Aanpassingen bij een toets*. Voor één
+toets anders? *Mijn toetsen* › je toets › *Aanpassingen*.
+- **In delen:** na elk deel vanzelf een pauze. De vragen zijn dan weg en de tijd staat stil.
+- **Een spelfout telt niet:** is een antwoord bijna juist, dan krijgt het een **?** en beslis jij. Niet bij Spelling en werkwoorden: daar gaat het net om de
+  letters.
+- **Meer lucht in teksten:** een lege regel tussen de zinnen.
+- **Voorgelezen** en **rekenmachine mag:** 2 vinkjes voor het verslag.
+- Elke maatregel staat in het verslag. Nergens staat waarom.
+
 ## 1.32.0 — Een toets in de klas
 De zevende stap van overhoring, toets en examen: 20 computers, één lijst van resultaten.
 - **De toetsmap:** een gedeelde map van de school of een USB-stick, die je op elke computer één keer instelt. Je zet de toets erin, elk kind opent ze met

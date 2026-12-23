@@ -15,6 +15,11 @@ MEEST = 200
 @dataclass(frozen=True)
 class Aanpassing:
     tijd: int = 0                # zoveel % meer tijd, of ZONDER
+    delen: bool = False          # vanzelf een pauze na elk deel (recept.rustpunten)
+    spelfout: bool = False       # bijna juist gaat naar de leraar in plaats van naar fout (spelfout.py)
+    lucht: bool = False          # een leestekst met een lege regel tussen de zinnen
+    voorgelezen: bool = False    # dit en het volgende alleen voor het verslag: het programma doet er niets mee
+    rekenmachine: bool = False
 
     def __bool__(self):
         return self != Aanpassing()
@@ -26,7 +31,7 @@ class Aanpassing:
     @property
     def teksten(self):
         """Elke maatregel in gewone taal, voor het verslag en de menu's."""
-        return [tijd_tekst(self.tijd)] if self.tijd else []
+        return [tijd_tekst(self.tijd)] * bool(self.tijd) + [tekst for veld, tekst in TEKSTEN.items() if getattr(self, veld)]
 
     @property
     def tekst(self):
@@ -37,6 +42,10 @@ class Aanpassing:
         return {f.name: getattr(self, f.name) for f in fields(self) if getattr(self, f.name) != f.default}
 
 
+TEKSTEN = {"delen": "in delen", "spelfout": "een spelfout telt niet", "lucht": "meer lucht in teksten", "voorgelezen": "voorgelezen",
+           "rekenmachine": "rekenmachine mag"}
+
+
 def tijd_tekst(tijd):
     return "geen tijdslimiet" if tijd == ZONDER else f"{tijd} % meer tijd" if tijd else "gewoon"
 
@@ -45,7 +54,7 @@ def lees(data):
     """De Aanpassing uit bewaarde gegevens; wat niet klopt, geldt niet."""
     d = data if isinstance(data, dict) else {}
     tijd = d.get("tijd", 0)
-    return Aanpassing(tijd if type(tijd) is int and (tijd == ZONDER or 0 <= tijd <= MEEST) else 0)
+    return Aanpassing(tijd if type(tijd) is int and (tijd == ZONDER or 0 <= tijd <= MEEST) else 0, **{v: d.get(v) is True for v in TEKSTEN})
 
 
 def schoon(data):

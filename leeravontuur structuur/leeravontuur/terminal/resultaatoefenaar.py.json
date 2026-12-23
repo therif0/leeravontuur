@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/resultaatoefenaar.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 58,
- "source_sha256": "5e6a6d6eff0544e607fc798728aabcc197cffa7b5775cdbf934cfb626119cbe0",
+ "lines": 63,
+ "source_sha256": "4a5380547d9c08e4a30df38ee04553eb5bc006ded3b554e6b3c4cf22dd6d59b2",
  "purpose": "A handed-in test question by question.",
  "details": "Built on NakijkOefenaar; the teacher can correct, the child only sees what was not right.",
  "module_docstring": "Een ingeleverde toets vraag per vraag: links de vraag, rechts wat het kind antwoordde en de uitwerking.",
@@ -18,10 +18,18 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.kern.toetsen.resultaat",
+   "names": ["FOUT", "GOED", "HALF", "SPELFOUT"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/toetsen/resultaat.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.terminal.nakijkoefenaar",
    "names": ["NakijkOefenaar"],
    "alias": null,
-   "line": 7,
+   "line": 8,
    "resolves_to": ["leeravontuur/terminal/nakijkoefenaar.py"],
    "internal": true
   }
@@ -30,24 +38,10 @@
  "module_calls": [],
  "constants": [
   {
-   "name": "GOED",
-   "line": 9,
-   "value_type": "Tuple",
-   "value_preview": "('goed', 'half', 'zoals het was')",
-   "explanation": ""
-  },
-  {
-   "name": "HALF",
-   "line": 9,
-   "value_type": "Tuple",
-   "value_preview": "('goed', 'half', 'zoals het was')",
-   "explanation": ""
-  },
-  {
    "name": "TERUG_NAAR_FOUT",
-   "line": 9,
-   "value_type": "Tuple",
-   "value_preview": "('goed', 'half', 'zoals het was')",
+   "line": 10,
+   "value_type": "Constant",
+   "value_preview": "'zoals het was'",
    "explanation": ""
   }
  ],
@@ -56,17 +50,17 @@
   {
    "name": "ResultaatOefenaar",
    "qualname": "ResultaatOefenaar",
-   "lines": [12, 58],
+   "lines": [13, 63],
    "bases": ["NakijkOefenaar"],
    "decorators": [],
    "docstring": "",
    "explanation": "Looking back at a test.",
    "attributes": [
-    {"name": "regels", "line": 16, "scope": "instance", "value_preview": null},
-    {"name": "vragen", "line": 17, "scope": "instance", "value_preview": null}
+    {"name": "regels", "line": 17, "scope": "instance", "value_preview": null},
+    {"name": "vragen", "line": 18, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::voor_het_kind", "lines": [222]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::voor_het_kind", "lines": [227]},
     {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::vragen", "lines": [138]},
     {"caller": "tests/test_toets_verslag.py::Schermen.test_elke_soort_vraag", "lines": [388]}
    ],
@@ -75,7 +69,7 @@
      "name": "__init__",
      "qualname": "ResultaatOefenaar.__init__",
      "kind": "method",
-     "lines": [13, 17],
+     "lines": [14, 18],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "app", "kind": "positional", "default": null, "annotation": null},
@@ -88,13 +82,13 @@
      "docstring": "",
      "explanation": "For one result.",
      "calls": [
-      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.__init__", "lines": [14]}
+      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.__init__", "lines": [15]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::voor_het_kind", "lines": [222]},
+      {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::voor_het_kind", "lines": [227]},
       {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::vragen", "lines": [138]},
       {"caller": "tests/test_toets_verslag.py::Schermen.test_elke_soort_vraag", "lines": [388]}
      ]
@@ -103,7 +97,7 @@
      "name": "toon",
      "qualname": "ResultaatOefenaar.toon",
      "kind": "method",
-     "lines": [19, 22],
+     "lines": [20, 23],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nr", "kind": "positional", "default": null, "annotation": null},
@@ -114,7 +108,7 @@
      "docstring": "",
      "explanation": "Shows question nr with the newest corrections.",
      "calls": [
-      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.toon", "lines": [22]}
+      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.toon", "lines": [23]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
@@ -125,7 +119,7 @@
      "name": "regel_nu",
      "qualname": "ResultaatOefenaar.regel_nu",
      "kind": "property",
-     "lines": [25, 26],
+     "lines": [26, 27],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -143,7 +137,7 @@
      "name": "tekens",
      "qualname": "ResultaatOefenaar.tekens",
      "kind": "method",
-     "lines": [28, 29],
+     "lines": [29, 30],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -161,7 +155,7 @@
      "name": "uitwerking_leraar",
      "qualname": "ResultaatOefenaar.uitwerking_leraar",
      "kind": "method",
-     "lines": [31, 35],
+     "lines": [32, 36],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -170,10 +164,10 @@
      "docstring": "",
      "explanation": "Answer, right answer and solution.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/verslag.py::antwoord", "lines": [33]},
-      {"target": "leeravontuur/kern/toetsen/verslag.py::bij_antwoord", "lines": [34]},
-      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.uitwerking", "lines": [35]},
-      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.taal", "lines": [34]}
+      {"target": "leeravontuur/kern/toetsen/verslag.py::antwoord", "lines": [34]},
+      {"target": "leeravontuur/kern/toetsen/verslag.py::bij_antwoord", "lines": [35]},
+      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.uitwerking", "lines": [36]},
+      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.taal", "lines": [35]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -184,7 +178,7 @@
      "name": "mag",
      "qualname": "ResultaatOefenaar.mag",
      "kind": "property",
-     "lines": [40, 41],
+     "lines": [41, 42],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -199,10 +193,28 @@
      "called_by": []
     },
     {
+     "name": "verbeterd",
+     "qualname": "ResultaatOefenaar.verbeterd",
+     "kind": "property",
+     "lines": [45, 46],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "Did the teacher decide on this question?",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "letters",
      "qualname": "ResultaatOefenaar.letters",
      "kind": "method",
-     "lines": [43, 44],
+     "lines": [48, 49],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -211,7 +223,7 @@
      "docstring": "",
      "explanation": "The keys.",
      "calls": [
-      {"target": "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.keuzes", "lines": [44]}
+      {"target": "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.keuzes", "lines": [49]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -222,7 +234,7 @@
      "name": "keuzes",
      "qualname": "ResultaatOefenaar.keuzes",
      "kind": "method",
-     "lines": [46, 50],
+     "lines": [51, 55],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -232,21 +244,21 @@
      "explanation": "What can be done.",
      "calls": [],
      "unresolved_calls": [],
-     "external_calls": [],
+     "external_calls": ["bool"],
      "dynamic": [],
      "called_by": [
       {
        "caller": "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.letter_knoppen",
-       "lines": [54]
+       "lines": [59]
       },
-      {"caller": "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.letters", "lines": [44]}
+      {"caller": "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.letters", "lines": [49]}
      ]
     },
     {
      "name": "letter_knoppen",
      "qualname": "ResultaatOefenaar.letter_knoppen",
      "kind": "method",
-     "lines": [52, 54],
+     "lines": [57, 59],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "_", "kind": "positional", "default": null, "annotation": null}
@@ -256,7 +268,7 @@
      "docstring": "",
      "explanation": "The buttons.",
      "calls": [
-      {"target": "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.keuzes", "lines": [54]}
+      {"target": "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.keuzes", "lines": [59]}
      ],
      "unresolved_calls": [],
      "external_calls": ["ord"],
@@ -267,7 +279,7 @@
      "name": "vraag_titel",
      "qualname": "ResultaatOefenaar.vraag_titel",
      "kind": "method",
-     "lines": [56, 58],
+     "lines": [61, 63],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "links", "kind": "positional", "default": null, "annotation": null},
@@ -281,7 +293,7 @@
      "docstring": "",
      "explanation": "With the fixed number for the teacher.",
      "calls": [
-      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_titel", "lines": [57]}
+      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_titel", "lines": [62]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],

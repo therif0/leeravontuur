@@ -4,9 +4,10 @@ De leraar ziet elke vraag, met het klad en de tijd, en kan een fout antwoord als
 het vrijgeven alleen wat nog niet juist was."""
 
 from ..kern.toetsen import verslag as VS
+from ..kern.toetsen.resultaat import FOUT, GOED, HALF, SPELFOUT
 from .nakijkoefenaar import NakijkOefenaar
 
-GOED, HALF, TERUG_NAAR_FOUT = "goed", "half", "zoals het was"
+TERUG_NAAR_FOUT = "zoals het was"
 
 
 class ResultaatOefenaar(NakijkOefenaar):
@@ -40,17 +41,21 @@ class ResultaatOefenaar(NakijkOefenaar):
     def mag(self):
         return self.leraar and not self.resultaat.vrijgegeven and self.regel_nu.eerst != GOED
 
+    @property
+    def verbeterd(self):
+        return self.regel_nu.nummer in self.resultaat.verbeterd
+
     def letters(self):
-        return {{GOED: "g", HALF: "h", TERUG_NAAR_FOUT: "t"}[wat]: wat for wat in self.keuzes()}
+        return {{GOED: "g", HALF: "h", FOUT: "f", TERUG_NAAR_FOUT: "t"}[wat]: wat for wat in self.keuzes()}
 
     def keuzes(self):
         if not self.mag:
             return []
         hoe = self.regel_nu.hoe
-        return [w for w in (GOED, HALF) if w != hoe] + [TERUG_NAAR_FOUT] * (hoe in (GOED, HALF))
+        return [w for w in (GOED, HALF) if w != hoe] + [FOUT] * (hoe == SPELFOUT) + [TERUG_NAAR_FOUT] * bool(self.verbeterd)
 
     def letter_knoppen(self, _):
-        tekst = {GOED: ("G", "alsnog goed"), HALF: ("H", "half goed"), TERUG_NAAR_FOUT: ("T", "terug zoals het was")}
+        tekst = {GOED: ("G", "alsnog goed"), HALF: ("H", "half goed"), FOUT: ("F", "toch fout"), TERUG_NAAR_FOUT: ("T", "terug zoals het was")}
         return [(*tekst[w], ord(tekst[w][0].lower())) for w in self.keuzes()]
 
     def vraag_titel(self, links, soort, nr, vrij, goed):

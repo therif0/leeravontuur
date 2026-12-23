@@ -84,6 +84,22 @@ class Toezicht:
         afname.meld(afname.VERDER, duur=round(time.monotonic() - sinds))
         afname.pauze(time.monotonic() - begin)
 
+    def rust(self, afname):
+        """Het einde van een deel, voor een kind dat in delen werkt: de vragen zijn weg, de toetstijd staat stil, en het kind gaat zelf
+        verder."""
+        afname.meld(afname.PAUZE, "einde van een deel")
+        sinds = time.monotonic()
+
+        def regels():
+            afname.leeft(0)
+            return [("Enter", "verder", ENTER_TOETS)], [
+                ("", ""), ("Dit deel is klaar.", "bold"), ("Rust even. Je tijd staat stil.", ""), ("", ""),
+                (minuten(time.monotonic() - sinds), "accent"), ("", "")]
+        with self.s.wekker_stil():
+            while self._wacht(regels, lambda: None) == ESC:
+                pass
+        afname.meld(afname.VERDER, duur=round(time.monotonic() - sinds))
+
     def aftellen(self, titel, begin):
         """Klaargezet: aftellen tot het begin (een datetime); dan start de toets vanzelf. False bij Esc."""
         def regels():
