@@ -269,7 +269,7 @@ def speel(opslag, voorrang, args, demo=False):
     opslag.sluit()
     print(groet)
     if mislukt is not None:
-        print("Oei, er ging iets mis en het programma moest stoppen." + ("" if demo else " Je antwoorden zijn bewaard."))
+        print("Oei, er ging iets mis en het programma moest stoppen." + ("" if demo or opslag.iets_kwijt else " Je antwoorden zijn bewaard."))
         if not demo:
             print(f"De fout staat in {foutlog.pad()} (bekijk ze met --fouten).")
     if opslag.probleem:

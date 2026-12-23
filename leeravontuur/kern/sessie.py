@@ -51,6 +51,10 @@ class Sessie:
         leerjaar = leerjaar or self.leerjaar
         tijd_ms = int((time.monotonic() - self._start) * 1000) if self._start is not None else 0
         self._start = None
+        if not self.opslag.heeft_sessie(self.id):   # het begin raakte niet bewaard (volle schijf): nu misschien wel
+            self.id = self.opslag.start_sessie(self.kind_id, self.modus, self.vaardigheid, self.leerjaar)
+            if self.pot:
+                self.pot.sessies.append(self.id)
         al_juist = self.opslag.al_juist(self.kind_id, sleutel)
         self.opslag.bewaar_antwoord(self.id, self.kind_id, vaardigheid, leerjaar, self.modus, sleutel,
                                     vraag, gegeven, juist, diagnose, tijd_ms, hulp, extra, verwacht)

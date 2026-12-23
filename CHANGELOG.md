@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.37.5 — Eerlijk als bewaren niet lukt
+- Is de schijf vol, of kan het programma om een andere reden niets bewaren, dan staat dat nu rechts bovenaan elk scherm: *! Er wordt nu niets bewaard*.
+- Het programma zegt dan ook nergens meer *+10 punten*, *Je verdiende …* of *✔ … is bewaard*. Zodra bewaren weer lukt, verdwijnt de waarschuwing.
+- Lukte bewaren net niet toen een oefening begon, dan kwam er daarna bij elk antwoord *Oei, er ging iets mis*. Nu gaat de oefening gewoon verder, en
+  worden de antwoorden bewaard zodra het weer kan.
+
 ## 1.37.4 — Reservekopieën waar je op kunt rekenen
 - Is het bestand met alle gegevens leeg of weg, dan zet het programma de nieuwste goede reservekopie terug en zegt het dat. Vroeger begon het zonder
   melding opnieuw, en werd bij het sluiten ook de reservekopie van die dag leeg.

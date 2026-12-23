@@ -86,8 +86,9 @@ class NogNiet:
                 x.leerstof(self.app, kr + ["Leerstof"])
             else:       # het blad van de vraag zelf, bij haar kopje (Maten gemengd: ook Meten in het echt, #302)
                 self.spiekbrief(kr + ["Leerstof"], self.onderwerp_nu, self.vraag_nu, weg=True)
-            self.app.onthoud_oefening(self.makkelijk(x, domein))
-            self.app._vorige_voorstel()[1]()
+            oefening = self.makkelijk(x, domein)
+            self.app.onthoud_oefening(oefening)
+            self.app._vorige_voorstel(oefening)[1]()
         raise TerugNaar(kr.index(domein) if domein in kr else 0)
 
     def makkelijk(self, x, domein):

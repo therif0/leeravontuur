@@ -17,7 +17,7 @@ from ..kern import punten as P
 from ..kern.frans import taalniveau as FT
 from ..kern.klad import analyseer
 from ..kern.rapporten import seconden
-from ..kern.werkwijze import BEWAARD, LOF, MEER_HULP, tip_titel
+from ..kern.werkwijze import LOF, MEER_HULP, bewaard_tekst, tip_titel
 from .nog_niet import NogNiet
 from .oefenscherm import OefenScherm
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, NIET_GELEERD, NIETS, TAAL, TerugNaar, Vergrendeld, teken_van
@@ -279,13 +279,15 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
         t.gezicht, t.ballon = A.reactie(goed, ses.op_rij, d[0] if d else None)
         t.spring = goed and springt and self.app.inst.animaties and self.met_maatje
         n = ses.laatste_punten
+        if not self.app.opslag.bewaart:
+            return self.tijd_tekst(ses), "  · niet bewaard"
         return self.tijd_tekst(ses), ("" if not n else f"  +{n} · in de pot: {pot}" if self.lopend else
                                       f"  +{n} punten")
 
     def zonder_uitslag(self, t):
         """Zonder hulp (een examen): niet zeggen of het juist was; het maatje blijft gewoon."""
         t.gezicht, t.ballon, t.spring = "normaal", "", False
-        t.kop, t.rol = BEWAARD, "info"
+        t.kop, t.rol = bewaard_tekst(self.app.opslag)
 
     @property
     def object_app(self):

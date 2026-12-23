@@ -13,7 +13,7 @@ import curses
 import textwrap
 
 from ..kern.getal import fmt, lees_getal
-from ..kern.werkwijze import BEWAARD, GEEN_GETAL, LEEG
+from ..kern.werkwijze import GEEN_GETAL, LEEG, bewaard_tekst
 from ..kern.wiskunde import eenheden as E
 from .invoer import Plaats
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP
@@ -112,7 +112,7 @@ class EenheidInvoer(_Maat):
             s.cursor(True, y, vx + 1 + len(self.buf))
         elif not self.uitleg_na:  # zonder hulp (later een examen): niet zeggen of het juist was
             s.cursor(False)
-            s.put(y + 3, x, BEWAARD, "info")
+            s.put(y + 3, x, *bewaard_tekst(self.app.opslag))
         else:
             s.cursor(False)
             if goed:

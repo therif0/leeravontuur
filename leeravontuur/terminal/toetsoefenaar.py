@@ -67,7 +67,7 @@ class ToetsOefenaar(Oefenaar):
     @property
     def object_app(self):
         richting = self.afname.keuzes.get("typrichting") or 1
-        return SimpleNamespace(inst=replace(self.app.inst, typrichting=richting), bewaar=lambda: None)
+        return SimpleNamespace(inst=replace(self.app.inst, typrichting=richting), bewaar=lambda: None, opslag=self.app.opslag)
 
     @property
     def zet_alleen(self):

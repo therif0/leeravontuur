@@ -76,6 +76,7 @@ class App:
         self.inst = replace(self.basis, **self.voorrang)
         self.s = Scherm(win, self.inst, kleuren)
         self.s.melder = self.melden  # F12 overal
+        self.s.opslag = opslag
         self.gebruik = GL.Log()  # het gebruikslog (kern/gebruikslog.py): lokaal, zonder namen of scores
         self.s.bij_toets = self.gebruik.bezig
         self.zet_klokvenster()
@@ -436,7 +437,7 @@ class App:
             self.s.cursor(False)
             self.s.lezer([HOOFD, "Oeps"], [
                 ("! Oei, er ging iets mis.", "accent"), ("", ""),
-                (("" if self.demo else "Je punten en antwoorden zijn bewaard. ") + "Je gaat terug naar het menu.", ""), ("", ""),
+                (("" if self.demo or self.opslag.iets_kwijt else "Je punten en antwoorden zijn bewaard. ") + "Je gaat terug naar het menu.", ""), ("", ""),
                 ("Voor ouder/leraar: de fout staat in het foutenlogboek", "dim"),
                 (f"  {foutlog.pad()}", "dim"),
                 ("  (of start met --fouten om ze te bekijken).", "dim")],
@@ -741,9 +742,9 @@ class App:
             kandidaten = sorted((x for x in kandidaten if x.id in ids), key=lambda x: x.id != open_id)
         return kandidaten[0] if kandidaten else None
 
-    def _vorige_voorstel(self):
-        """De vorige oefening (ook een die nog door een oudere versie bewaard is: het leerplan vindt ze via opslag)."""
-        vorige = self.laatste_oefening()
+    def _vorige_voorstel(self, vorige=None):
+        """De vorige oefening (ook een die nog door een oudere versie bewaard is: het leerplan vindt ze via opslag), of deze."""
+        vorige = vorige or self.laatste_oefening()
         if not isinstance(vorige, dict) or self.log_id(vorige) in self.toets_dicht():
             return None
         if vorige.get("onderwerp") == "oefenaar" and not 0 <= vorige["niveau"] < len(leerjaren.NIVEAUS):

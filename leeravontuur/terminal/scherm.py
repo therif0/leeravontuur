@@ -9,6 +9,7 @@ from dataclasses import dataclass
 
 from ..kern import bladeren as BL
 from ..kern import schermmaat
+from ..kern import werkwijze as W
 from ..kern.taal import spelling as SP
 from . import tekens, thema, vak
 from .indeling import Rechthoek
@@ -131,6 +132,7 @@ class Scherm:
         self.kader = None      # het vak rond het werk (nieuw), of None: het scherm heeft eigen vakken
         self.status = ""       # rechts in de titelbalk
         self.status_kort = ""  # als er weinig plaats is
+        self.opslag = None     # App: de databank, om eerlijk te zijn als bewaren niet lukt (eerlijk, en rechts in de titelbalk)
         self.slot = None       # seconden zonder toets waarna Vergrendeld volgt (None = nooit)
         self.wekker = None     # een deel met een tijdslimiet (met_wekker): kern/winkeltijd.Winkeltijd, of None
         self.klokvenster = None  # terminal/venster.Klokvenster, of None (dan tekent de terminal de klok)
@@ -229,7 +231,9 @@ class Scherm:
                 self.zones.voeg(0, x, 1, len(deel), ("kruimel", i))
             x += len(deel)
         self._wekkertekst = self.wekker.tekst() if self.wekker else ""
-        for status in (self._wekkertekst,) if self.wekker else (self.status, self.status_kort):
+        kwijt = W.NIET_BEWAARD_KORT if self.opslag and not self.opslag.bewaart else ""
+        for status in (f"{kwijt} · {self._wekkertekst}" if kwijt else self._wekkertekst, self._wekkertekst) if self.wekker else \
+                (kwijt,) if kwijt else (self.status, self.status_kort):
             if status and x + 3 + len(status) < w:
                 self.put(0, w - len(status) - 1, status, "titel")
                 break
@@ -372,8 +376,11 @@ class Scherm:
         vragen de broodkruimel en Esc eerst of het kind echt wil stoppen.
         """
         k = self._toets(wacht_ms)
-        if self.bij_toets and k not in (NIETS, curses.KEY_RESIZE):
-            self.bij_toets()
+        if k not in (NIETS, curses.KEY_RESIZE):
+            if self.bij_toets:
+                self.bij_toets()
+            if self.opslag:
+                self.opslag.net_mislukt = False
         if isinstance(k, tuple) and k and k[0] == "kruimel":
             if not self._wil_weg(esc=False):
                 return curses.KEY_RESIZE
@@ -713,10 +720,24 @@ class Scherm:
                 return None
 
     @deelscherm
+    def eerlijk(self, regels):
+        """Lukte het bewaren net niet, dan geen "✔ … is bewaard" (de eerste regel), en geen beloning ("★ Je verdiende …")."""
+        if not self.opslag or self.opslag.bewaart and not self.opslag.net_mislukt:
+            return regels
+        if self.opslag.net_mislukt and next((t for t, _ in regels if t.strip()), "").startswith("✔"):
+            return [(t, "" if i else "fout") for i, t in enumerate(W.NIET_BEWAARD)]
+        over = [r for r in regels if not r[0].startswith("★")]
+        return over if len(over) == len(regels) else [(W.PUNTEN_KWIJT, "fout"), ("", ""), *over]
+
+    def niet_bewaard(self, kruimel):
+        self.lezer(kruimel, [(t, "" if i else "fout") for i, t in enumerate(W.NIET_BEWAARD)], [("Enter", "ok", ("ok",))],
+                   {k: None for k in (*ENTER, ESC, ("ok",))})
+
     def lezer(self, kruimel, regels, knoppen, toetsen, begin=None):
         """Lezen op pagina's (kern/bladeren.py): PgDn, PgUp, ↑↓, spatie, het wieltje of een klik op ◀ ▶.
         regels = [(tekst, rol)]; toetsen = {toets of actie: terugwaarde}; begin = de tekst van een regel (bv. een
         kopje): de pagina met die regel gaat eerst open, met ▸ ernaast. Een lijst om iets in op te zoeken: `lijst_lezer`."""
+        regels = self.eerlijk(regels)
         van = None  # de regel waar de pagina begint
         x = 6 if begin else 4   # met een begin: plaats voor ▸, zoals in het vak Leerstof
         stappen = {curses.KEY_UP: -1, curses.KEY_DOWN: 1, ord(" "): 1}
@@ -762,7 +783,7 @@ class Scherm:
     def lijst_lezer(self, kruimel, regels, knoppen, toetsen):
         """Een lange lijst om iets in op te zoeken (ouder/leraar: rapport, gebruik, een antwoord): scrollen, regel per
         regel. regels en toetsen zoals bij `lezer`."""
-        top = 0
+        regels, top = self.eerlijk(regels), 0
         while True:
             if self.te_klein():
                 continue
