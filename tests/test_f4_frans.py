@@ -189,9 +189,22 @@ class TestNakijken(unittest.TestCase):
         self.assertNotIn("-é", T.diagnose_vorm(z, "as faire")[1])   # bij faire geen regel van -er
 
     def test_spelling_1990(self):
-        z = tz("il", 2, "il", "dîner", "à midi.", "c")
-        self.assertTrue(T.nakijken(z, "a diné"))
-        self.assertTrue(F.nakijken(F.FrZin("il", 2, "il", "dîner", "à midi."), "dine"))
+        z = tz("il", 2, "il", "diner", "à midi.", "c")
+        nu = F.FrZin("il", 2, "il", "diner", "à midi.")
+        for d in ("din", "dîn"):
+            self.assertTrue(T.nakijken(z, f"a {d}é"))
+            self.assertTrue(F.nakijken(nu, f"{d}e"))
+
+    def test_wat_bewaard_is_heet_nog_diner_met_een_dakje(self):
+        """De groep in de herhaalbak en de antwoorden: fw/dîner/2 (een id verandert nooit), het kind ziet diner."""
+        for o, groep in ((F.ER, "fw/dîner/2"), (F.TABEL, "fwt/dîner"), (T.PASSE_COMPOSE, "fpc/dîner/2")):
+            groep = f"{o.prefix}/" + groep.split("/", 1)[1]
+            for seed in range(5):
+                v = o.maak("6", rng=random.Random(seed), data={"onderwerp": groep})
+                self.assertEqual(v.data["onderwerp"], groep)
+                self.assertEqual(v.data["inf"], "diner")
+        oud = F.FrZin("il", 2, "il", "dîner", "à midi.")   # een lopende reeks van vóór 1.36.0
+        self.assertTrue(F.nakijken(oud, "dine"))
 
     def test_hoofdletter_na_het_tijdwoord(self):
         self.assertEqual(tz("Mes parents", 5, "ils", "jouer", "aux cartes.", "f").zin,

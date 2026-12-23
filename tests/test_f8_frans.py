@@ -119,9 +119,9 @@ class TestVanBuiten(Schoon):
                 self.assertTrue(leerlijnen.laad(o.id))
 
     def test_woorden(self):
-        ws = [w[3] for w in UH.woorden(("- Bonjour, madame!", "Je voudrais un pain, s'il vous plaît.",
+        ws = [w[3] for w in UH.woorden(("- Bonjour, madame!", "Je voudrais un pain, s'il vous plait.",
                                         "dormez-vous? Dormez-vous?"))]
-        self.assertEqual(ws, ["Bonjour", "madame", "Je", "voudrais", "un", "pain", "s'il", "vous", "plaît",
+        self.assertEqual(ws, ["Bonjour", "madame", "Je", "voudrais", "un", "pain", "s'il", "vous", "plait",
                               "dormez-vous", "Dormez-vous"])
 
     def test_stappen(self):
@@ -331,13 +331,13 @@ class TestOuder(OuderBasis, Schoon):
         kind = o.kinderen()[0]
         # Ouders › Eigen inhoud (7) › Lotte › titel › de tekst (geplakt: Enter = een nieuwe regel; een te lange regel
         # loopt door) › F2
-        lang = "Ma maîtresse s'appelle madame Dubois et elle est gentille."
+        lang = "Ma maitresse s'appelle madame Dubois et elle est gentille."
         toetsen = [OK, "3", *WW, OK, "7", "1", *"Mon école", OK, *"Mon école est grande.", OK, *lang, OK,
                    curses.KEY_F2, OK, ESC, ESC]
         scherm, _ = self.speel(toetsen, opslag=o)
         inst = o.instellingen_van(kind.id)
         self.assertEqual(inst.eigen_titel, "Mon école")
-        self.assertEqual(inst.eigen_tekst, ["Mon école est grande.", "Ma maîtresse s'appelle madame Dubois et",
+        self.assertEqual(inst.eigen_tekst, ["Mon école est grande.", "Ma maitresse s'appelle madame Dubois et",
                                             "elle est gentille."])
         self.assertTrue(self.ergens(scherm, "✔ Bewaard. Lotte vindt de tekst in"))
         # het kind oefent ze

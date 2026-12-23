@@ -216,7 +216,7 @@ VRAAG EN ANTWOORD
   Pourquoi? Parce que j'ai faim.
 
 EEN GESPREKJE
-  Bonjour! Je voudrais …, s'il vous plaît.
+  Bonjour! Je voudrais …, s'il vous plait.
   Ça fait combien? Merci, au revoir!
 ```
 <!-- /auto -->

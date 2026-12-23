@@ -12,6 +12,8 @@ De leerjaren: 4 = het begin van het 5de (Makkelijk voor een kind van het 5de), 5
 Juist is: het woord uit de lijst, de vorm uit de zin (fz/nz: "mange" = "eet", "les oreilles" = "de oren") en de
 andere vormen uit de lijst ("ook": verte, le bic, la salle de bain). Woorden met dezelfde betekenis of die in elkaars
 "apart" staan, komen nooit samen als keuze (la veste en le manteau zijn allebei "de jas").
+De woorden van de officiële lijst (Bijlage 1, een minimumdoel) komen eerst. Onze eigen woorden ("extra") komen pas als die goed
+gaan (extra_open, 1.36.0).
 """
 
 import functools
@@ -69,6 +71,9 @@ TIPS = {
     "schrijf": ["Lees de zin: waar gaat hij over? Welk Frans woord past daarbij?",
                 "é typ je met e', è met e`, ç met c, (of klik op de letter onder het vak)."],
 }
+# Onze eigen woorden gaan open als zoveel woorden van de lijst onlangs goed gingen (of de helft, bij een korte lijst), en bijna
+# alles wat aan de beurt kwam. Een gewicht (kern/selectie.py) tot 1.6 = hoogstens 1 op 5 fout.
+EXTRA_VANAF, EXTRA_DEEL, GOED_GEWICHT = 15, 0.8, 1.6
 DAGEN = {"lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"}
 SNEL_UITLEG = "é = e'   è = e`   ê = e^   ë = e\"   à = a`   ç = c,"
 
@@ -183,15 +188,25 @@ class Woorden(Onderwerp):
     jaar_namen = JAAR_NAAM
 
     # ---- kiezen ----------------------------------------------------------------------------------------------------
-    def woorden(self, p):
-        return [w for w in woorden(self.thema) if w["leerjaar"] <= p["max_leerjaar"]]
+    def woorden(self, p, gewichten=None):
+        """De woorden die aan de beurt kunnen komen: die van de lijst, en onze eigen woorden als de lijst goed gaat."""
+        ws = [w for w in woorden(self.thema) if w["leerjaar"] <= p["max_leerjaar"]]
+        lijst_ = [w for w in ws if not w.get("extra")]
+        return ws if self.extra_open(lijst_, gewichten or {}) else lijst_
+
+    @staticmethod
+    def extra_open(ws, gewichten):
+        """Gaan de woorden van de officiële lijst (ws) goed? Dan komen onze eigen woorden erbij."""
+        gezien = [gewichten[k] for w in ws if (k := f"{PREFIX}/{w['id']}") in gewichten]
+        goed = sum(g <= GOED_GEWICHT for g in gezien)
+        return goed >= min(EXTRA_VANAF, len(ws) / 2) and goed >= EXTRA_DEEL * len(gezien)
 
     @staticmethod
     def gewicht(w, p):
         return 2.0 if w["leerjaar"] >= p["max_leerjaar"] else 1.0   # wat nieuw is, vaker
 
     def kies_onderwerp(self, gewichten, p, rng):
-        ws = self.woorden(p)
+        ws = self.woorden(p, gewichten)
         groepen = [f"{PREFIX}/{w['id']}" for w in ws]
         g = [gewichten.get(x, 1.0) * self.gewicht(w, p) for x, w in zip(groepen, ws)]
         return {"onderwerp": rng.choices(groepen, weights=g, k=1)[0]}
@@ -374,7 +389,7 @@ class Woorden(Onderwerp):
     def ander_woord(self, w, getal, lees):
         """Het kind koos (of typte) een ander woord uit het thema: zeg wat dat betekent."""
         eerst = sorted(woorden(self.thema), key=lambda x: nl_kaal(getal) not in (nl_kaal(x["nl"][0]), nl_kaal(x["nz"])))
-        for x in eerst:   # eerst het woord met precies die vertaling: alstublieft = s'il vous plaît (#181)
+        for x in eerst:   # eerst het woord met precies die vertaling: alstublieft = s'il vous plait (#181)
             if x["id"] == w["id"]:
                 continue
             if lees and nl_kaal(getal) in juiste_nl(x):
@@ -418,7 +433,7 @@ class Woorden(Onderwerp):
         return ("fr_verwisseld", ander) if ander else None
 
     def bij_juist(self, v, getal):
-        """Een juist antwoord met een opmerking ("juist_noot" in de lijst, #181): bv. alstublieft bij s'il te plaît is
+        """Een juist antwoord met een opmerking ("juist_noot" in de lijst, #181): bv. alstublieft bij s'il te plait is
         juist (zo zeg je het in Vlaanderen), maar tegen jij is het alsjeblieft."""
         w = self.w(v)
         if w is None or not getal or v.invoer == "meerkeuze":
@@ -431,7 +446,7 @@ class Woorden(Onderwerp):
     # ---- uitleg en hulp ------------------------------------------------------------------------------------------
     def uitleg(self, v):
         w = self.w(v)
-        noot = [w["noot"]] if w.get("noot") else []   # België en Frankrijk (le dîner, le souper)
+        noot = [w["noot"]] if w.get("noot") else []   # België en Frankrijk (le diner, le souper)
         return [f"{met_geslacht(w)} = {w['nl'][0]}", f"{w['zin_fr']} = {w['zin_nl']}"] + noot
 
     def tips(self, v):
@@ -454,8 +469,10 @@ class Woorden(Onderwerp):
                ("le = mannelijk · la = vrouwelijk", "dim"),
                ("l' = voor een klinker of h · les = meervoud", "dim"),
                ("Leer een woord altijd met zijn lidwoord.", "dim"), ("", "")]
-        for lj, kop in ((4, "Begin"), (5, "5de leerjaar"), (6, "6de leerjaar")):
-            ws = [w for w in woorden(self.thema) if w["leerjaar"] == lj]
+        lijst_ = [w for w in woorden(self.thema) if not w.get("extra")]
+        extra = [w for w in woorden(self.thema) if w.get("extra")]
+        for ws, kop in (*(([w for w in lijst_ if w["leerjaar"] == lj], kop) for lj, kop in
+                          ((4, "Begin"), (5, "5de leerjaar"), (6, "6de leerjaar"))), (extra, "Extra: als de andere goed gaan")):
             if not ws:
                 continue
             uit.append((kop, "bold"))

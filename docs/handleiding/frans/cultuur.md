@@ -9,7 +9,7 @@ Hoe je Frans typt (accenten, het lidwoord) staat bij [Frans typen](woordenschat.
 | Onderwerp | Wat het is |
 |---|---|
 | **Waar spreekt men Frans?** | Frankrijk, Zwitserland, Québec, Monaco, landen in Afrika, la francophonie. |
-| **België** | De drie landstalen, Brussel tweetalig, Wallonië, de Duitstalige Gemeenschap, en Belgisch Frans: *septante*, *le dîner*, *un GSM*. Wat de Fransen anders zeggen, komt erbij als weetje. |
+| **België** | De drie landstalen, Brussel tweetalig, Wallonië, de Duitstalige Gemeenschap, en Belgisch Frans: *septante*, *le diner*, *un GSM*. Wat de Fransen anders zeggen, komt erbij als weetje. |
 | **Wist je dat?** | Personen, plaatsen, eten en tradities uit België, Frankrijk en de Franstalige wereld. |
 | **Gemengd** | Alles van Cultuur door elkaar, uit wat het kind al geoefend heeft (eerst een onderwerp hierboven oefenen). |
 

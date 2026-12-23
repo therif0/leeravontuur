@@ -13,7 +13,7 @@ Hoe je Frans typt (accenten, het lidwoord) staat bij [Frans typen](woordenschat.
 | **Frère Jacques** | Het liedje *Frère Jacques*. |
 | **Au magasin** | Een gesprekje in de winkel. |
 | **Ma famille** | Je familie voorstellen. |
-| **Mon week-end** | Vertellen wat je in het weekend doet. |
+| **Mon weekend** | Vertellen wat je in het weekend doet. |
 | **Mijn eigen tekst** | Een tekst die de ouder zelf klaarzet (zie hieronder). |
 
 Kies een onderwerp met `↑` `↓` en dan de manier van oefenen, zoals bij [elk onderwerp](../README.md#een-onderwerp-kiezen):
@@ -125,7 +125,7 @@ leegmaken en bewaren haalt de tekst weer weg. Staat er geen tekst klaar, dan zeg
 *(dezelfde als bij Je me présente hierboven)*
 <!-- /auto -->
 
-## Mon week-end
+## Mon weekend
 
 **Per leerjaar**
 

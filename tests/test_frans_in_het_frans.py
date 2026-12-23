@@ -141,7 +141,7 @@ class TestKern(unittest.TestCase):
             for v in vragen(ONDERWERPEN[oid], aantal=5):
                 for niveau in (1, 2):
                     teksten.append(T.pas_toe(v, niveau).tekst)
-        self.assertEqual([t for t in teksten if fout.search(re.sub(r"\([^)]*\)", "", t))], [])
+        self.assertEqual([t for t in teksten if fout.search(re.sub(r"\([^)]*\)|‘de [^’]*’", "", t))], [])
 
     def test_consignes(self):
         for i in C.OPDRACHTEN:
@@ -449,7 +449,7 @@ class TestWoordenschatGat(unittest.TestCase):
     def test_elk_woord_zonder_lidwoord_heeft_een_woordsoort(self):
         """`ws` in de woordenlijst: zonder woordsoort zou 'madame' een keuze zijn bij 'Le garçon est ___'."""
         soorten = {"bn", "ww", "groet", "aanspreking", "dag", "maand", "bw_tijd", "uur", "vz", "weer", "richting",
-                   "uitdrukking"}
+                   "uitdrukking", "getal", "hoeveel", "woordje", "ontkenning", "bw_plaats"}
         for x in self.W.lijst()["woorden"]:
             if self.W.is_zn(x):
                 self.assertNotIn("ws", x, x["id"])

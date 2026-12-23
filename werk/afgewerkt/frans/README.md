@@ -22,6 +22,7 @@ Frans is het derde vak (Wiskunde · Taal · Frans), voor L5–L6 (A1, Drempelniv
 | (alles) | [check](check.md) | F9 · 0.77.0 ✔ | Frans: check + act |
 | (alles) | [compleet](compleet.md) | 0.99.0 | Frans compleet: geen herhaling meer, jij en u, de open issues |
 | (alles) | [aanvullen](aanvullen.md) | 1.8.0–1.14.0 | minstens 60 verschillende vragen per onderwerp en per leerjaar (#226) |
+| Woordenschat | [woordenlijst](woordenlijst.md) | 1.36.0 | alle woorden van de officiële lijst (Bijlage 1), 620 in totaal, en haar spelling (#161) |
 | (alles) | [in-het-frans](in-het-frans.md) | #180 · 0.99.9–0.99.14 ✔ | minder Nederlands op Normaal, 100 % Frans op Moeilijk: de keuzes van de ontwikkelaar en de fasen |
 
 ## Wat overal geldt (F1)

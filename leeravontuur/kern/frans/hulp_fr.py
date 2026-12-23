@@ -298,8 +298,8 @@ HULP_FR = {
     "Voor il of elle wordt parce que: parce qu' (parce qu'il pleut).":
         "Devant il ou elle, parce que devient parce qu' (parce qu'il pleut).",
     "Voor il, elle, ils: est-ce qu' (est-ce qu'il pleut?).": "Devant il, elle, ils: est-ce qu' (est-ce qu'il pleut?).",
-    "Wat zou jij echt zeggen? Beleefd: s'il vous plaît, merci.":
-        "Qu'est-ce que tu dirais vraiment? Pour être poli: s'il vous plaît, merci.",
+    "Wat zou jij echt zeggen? Beleefd: s'il vous plait, merci.":
+        "Qu'est-ce que tu dirais vraiment? Pour être poli: s'il vous plait, merci.",
     "Zet est-ce que vóór de gewone zin, en een vraagteken achteraan.":
         "Mets est-ce que au début de la phrase, et un point d'interrogation à la fin.",
     "où = waar, quand = wanneer, qui = wie, comment = hoe, combien = hoeveel.":
@@ -551,12 +551,20 @@ HULP_FR.update({
         "Quels trois mots vont ensemble (les animaux, les vêtements …)? Le quatrième est l'intrus.",
     "In België zeg je ook le déjeuner. In Frankrijk is dat het middagmaal.":
         "En Belgique, le déjeuner, c'est le repas du matin. En France, c'est le repas de midi.",
-    "In België: le dîner = 's middags. In Frankrijk zeggen ze le déjeuner.":
-        "En Belgique: le dîner = à midi. En France, on dit le déjeuner.",
-    "In België: le souper = 's avonds. In Frankrijk zeggen ze le dîner.":
-        "En Belgique: le souper = le soir. En France, on dit le dîner.",
-    "Tegen jij: s'il te plaît (alsjeblieft). Tegen u: s'il vous plaît (alstublieft).":
-        "Avec tu: s'il te plaît. Avec vous: s'il vous plaît.",
+    "In België: le diner = 's middags. In Frankrijk zeggen ze le déjeuner.":
+        "En Belgique: le diner = à midi. En France, on dit le déjeuner.",
+    "In België: le souper = 's avonds. In Frankrijk zeggen ze le diner.":
+        "En Belgique: le souper = le soir. En France, on dit le diner.",
+    "Tegen jij: s'il te plait (alsjeblieft). Tegen u: s'il vous plait (alstublieft).":
+        "Avec tu: s'il te plait. Avec vous: s'il vous plait.",
+    "Allo zeg je alleen aan de telefoon. Iemand groeten: bonjour of salut.":
+        "On dit allo seulement au téléphone. Pour saluer: bonjour ou salut.",
+    "Un portable is een laptop, maar ook een gsm of een smartphone.":
+        "Un portable, c'est un ordinateur, mais aussi un GSM.",
+    "Voor het werkwoord staat ne of n', erna personne.":
+        "Devant le verbe: ne ou n'. Après le verbe: personne.",
+    "Voor het werkwoord staat ne of n', erna rien.":
+        "Devant le verbe: ne ou n'. Après le verbe: rien.",
 })
 
 # De groepen van Wat hoort er niet bij? (inhoud/frans/woordveld.json: naam en andere_naam)
@@ -585,8 +593,8 @@ HULP_FR.update({
         "Qui fait l'action? Prends le radical (le verbe sans -er) et ajoute la terminaison.",
     "Compter: de p hoor je niet.": "Compter: on n'entend pas le p.",
     "Eén werkwoord, vervoegd: de tegenwoordige tijd.": "Un seul verbe, conjugué: le présent.",
-    "In België is le souper het avondmaal. In Frankrijk zeggen ze le dîner.":
-        "En Belgique, le souper, c'est le repas du soir. En France, on dit le dîner.",
+    "In België is le souper het avondmaal. In Frankrijk zeggen ze le diner.":
+        "En Belgique, le souper, c'est le repas du soir. En France, on dit le diner.",
     "In het Frans héb je een leeftijd, honger, dorst of koud: avoir.":
         "En français, on a un âge, faim, soif ou froid: avoir.",
     "avoir zonder deelwoord: de tegenwoordige tijd (hebben).": "avoir sans participe: le présent.",
@@ -596,10 +604,10 @@ HULP_FR.update({
     "De passé composé = être + het deelwoord.": "Le passé composé = être + le participe passé.",
     "aller + infinitief = de nabije toekomst · avoir/être + deelwoord (-é) = de passé composé.":
         "aller + infinitif = le futur proche · avoir/être + participe (-é) = le passé composé.",
-    "In België is dîner 's middags eten. In Frankrijk is dîner 's avonds eten.":
-        "En Belgique, le dîner, c'est le repas de midi. En France, c'est le repas du soir.",
-    "In België is le dîner het middagmaal. In Frankrijk is dîner 's avonds eten.":
-        "En Belgique, le dîner, c'est le repas de midi. En France, c'est le repas du soir.",
+    "In België is diner 's middags eten. In Frankrijk is diner 's avonds eten.":
+        "En Belgique, le diner, c'est le repas de midi. En France, c'est le repas du soir.",
+    "In België is le diner het middagmaal. In Frankrijk is diner 's avonds eten.":
+        "En Belgique, le diner, c'est le repas de midi. En France, c'est le repas du soir.",
     "In België: en cinquième primaire. In Frankrijk zeggen ze: en CM2.":
         "En Belgique: en cinquième primaire. En France, on dit: en CM2.",
     "In België: en sixième primaire. In Frankrijk zit je dan al in het middelbaar: en sixième.":
@@ -624,7 +632,7 @@ HULP_FR.update({
         "Relis la phrase en néerlandais: zijn (être) ou hebben (avoir)?",
     "Begint het werkwoord met a, e, i, o, u of h?": "Le verbe commence par a, e, i, o, u ou h?",
     "Begint het woord met a, e, i, o, u of h?": "Le mot commence par a, e, i, o, u ou h?",
-    "Dan valt de e van je weg: j'.": "Alors le e de je disparaît: j'.",
+    "Dan valt de e van je weg: j'.": "Alors le e de je disparait: j'.",
     "Denk aan het Nederlands: ik ga eten, niet ik ga eet.":
         "Après aller, le verbe reste entier: je vais manger, pas je vais mange.",
     "Een naam: il of elle. Twee namen of meer: ils of elles. ‘Ma sœur et moi’ = nous.":

@@ -267,7 +267,7 @@ class Antwoorden(_Zinnen):
             "vraag_antwoord": ["Kijk naar het vraagwoord: waar, wanneer, wie, hoe, hoeveel, waarom?",
                                "Kies het antwoord dat daarop past."],
             "gesprek": ["Lees de laatste zin van het gesprek goed.",
-                        "Wat zou jij echt zeggen? Beleefd: s'il vous plaît, merci."]}
+                        "Wat zou jij echt zeggen? Beleefd: s'il vous plait, merci."]}
     KOP = {"ja_nee": "OUI OF NON", "vraag_antwoord": "VRAAG EN ANTWOORD", "gesprek": "EEN GESPREKJE"}
     SPIEKBRIEF = [
         ("Frans: antwoorden", "accent"), ("", ""),
@@ -282,7 +282,7 @@ class Antwoorden(_Zinnen):
         ("  Pourquoi? Parce que j'ai faim.", ""),
         ("", ""),
         ("EEN GESPREKJE", "accent"),
-        ("  Bonjour! Je voudrais …, s'il vous plaît.", ""),
+        ("  Bonjour! Je voudrais …, s'il vous plait.", ""),
         ("  Ça fait combien? Merci, au revoir!", ""),
     ]
 

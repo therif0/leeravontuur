@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.36.0 — Frans: alle woorden van de officiële lijst
+- *Woordenschat* heeft er 240 woorden bij, samen 620. Alle woorden die op het einde van het 6de gekend moeten zijn en nog ontbraken, kan je nu
+  oefenen: *le numéro de téléphone, s'habiller, à côté de, jusqu'à, il faut* … Elk woord staat in een zin.
+- Eerst komen de woorden van de officiële lijst. Onze eigen woorden (*le frigo, la tortue*) komen erbij als die goed gaan. Op het blad *Leerstof*
+  staan ze onderaan, bij *Extra*.
+- Wij schrijven nu zoals de lijst: *aout, diner, s'il te plait, la boite, le weekend*. Typ je *août* of *dîner*, dan is dat ook juist.
+
 ## 1.35.1 — Frans: aout en diner zijn ook juist
 - Typ je *diner*, *aout* of *s'il te plait* zonder dakje, dan is dat nu overal in Frans juist. Zo staat het ook in de officiële
   woordenlijst van het basisonderwijs. Bij Werkwoorden was dat al zo, bij Woordenschat nog niet.

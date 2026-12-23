@@ -55,7 +55,7 @@ UITLEG = {"frans.woordenschat.getallen": "0 tot 100, septante en nonante",
           "frans.lezen.aanvullen": "een bericht met vier gaten",
           "frans.lezen.raden": "le zèbre, le crayon (geen krijtje!)",
           "frans.cultuur.waar": "Frankrijk, Zwitserland, Québec, Afrika",
-          "frans.cultuur.belgie": "drie landstalen, septante, le dîner",
+          "frans.cultuur.belgie": "drie landstalen, septante, le diner",
           "frans.cultuur.weetjes": "Kuifje, de saxofoon, la galette des rois"}
 
 

@@ -164,6 +164,8 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
   ★ Voor jou toont een uitdaging. ▶ Verder gaat gewoon door met de vorige oefening.
 - [ ] **Een toets maken** (1.29.0): start *Leeravontuur Toetsen* › *Voor de leraar* › *Nieuwe toets*. Lukt het in 5 minuten, zonder uitleg? Kijk bij het
   nakijken of de uitwerking klopt, wissel een vraag, en doe de proefrit. Open de toets daarna als kind met het ID.
+- [ ] **Franse woorden** (1.36.0): Frans › Woordenschat › *Vrije tijd en op weg*, een reeks op Normaal. Kloppen de nieuwe woorden met wat het testkind op school
+  leert? Typ één keer *août* en één keer *aout*: allebei juist.
 - [ ] **Kijk en Probeer** (1.35.0): Leerstof › Wiskunde › Hoofdrekenen › Slim × en : (splitsen). Laat het testkind zelf kiezen. Begrijpt het wat het moet doen
   zonder uitleg? Wat doet het als het een getal niet weet?
 - [ ] **Automatisch een toets** (1.34.0): kies het testkind, *Automatisch*, Wiskunde, 30 minuten. Kloppen de onderwerpen met wat het nu nodig heeft?

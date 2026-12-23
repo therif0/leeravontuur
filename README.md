@@ -55,7 +55,7 @@ vier gelezen als 4.30"*, en legt uit hoe het wel moet.
   tekstsoorten, en een tekst ordenen en verbeteren.
 
 ### Frans
-- **Woordenschat** in 8 thema's (bijna 400 woorden, elk in een zin), lidwoorden en naamwoorden, de getallen tot
+- **Woordenschat** in 8 thema's (620 woorden, elk in een zin, eerst de woorden van de officiële lijst voor het basisonderwijs), lidwoorden en naamwoorden, de getallen tot
   100 **zoals in België** (septante, nonante; wat de Fransen zeggen, staat erbij).
 - **Werkwoorden:** être, avoir, -er, aller en faire, de nabije toekomst en de passé composé.
 - **Voornaamwoorden, zinnen en vragen** (ne … pas, est-ce que, een gesprekje in de frituur).

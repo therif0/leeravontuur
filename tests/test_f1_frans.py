@@ -3,6 +3,7 @@
 in het hoofdmenu, de rij letters met een accent onder het antwoordvak en de kleuren van le, la en l'."""
 
 import random
+import re
 import unittest
 from unittest import mock
 
@@ -228,12 +229,10 @@ class TestNakijken(unittest.TestCase):
         self.assertIn("le chat", d[1])
 
     def test_spelling_1990(self):
-        """Bijlage 1 schrijft aout, diner, s'il te plait: elk woord met î of û is ook zonder dakje juist."""
-        met = [w for w in W.lijst()["woorden"] if set(w["fr"]) & set("îû")]
-        self.assertGreater(len(met), 3)
-        for w in met:
-            for getypt in (w["fr"], w["fr"].replace("î", "i").replace("û", "u")):
-                self.assertEqual(self.check(vraag(w["id"], "schrijf_typ"), getypt), (True, None), getypt)
+        """Een kind dat op school août of dîner leerde: ook juist."""
+        for id_, oud in (("aout", "août"), ("diner", "le dîner"), ("s_il_te_plait", "s'il te plaît"), ("ile", "l'île")):
+            for getypt in (oud, W.woord(id_)["fr"]):
+                self.assertEqual(self.check(vraag(id_, "schrijf_typ"), getypt), (True, None), getypt)
 
     def test_de_vorm_uit_de_zin_is_ook_juist(self):
         """mange = eet, oreilles = oren (en les oreilles), verte = groen: zo staat het in de zin."""
@@ -296,13 +295,72 @@ class TestNakijken(unittest.TestCase):
 
 
 class TestSpelling1990(unittest.TestCase):
-    """De officiële woordenlijst (Bijlage 1) schrijft aout, diner, s'il te plait: overal in Frans juist (1.35.1)."""
+    """De officiële woordenlijst (Bijlage 1) schrijft aout, diner, s'il te plait. Zo tonen wij het ook (1.36.0), en overal in Frans zijn
+    de oude en de nieuwe spelling allebei juist (1.35.1)."""
 
     def test_gelijk(self):
-        for getypt, juist in (("aout", "août"), ("le diner", "le dîner"), ("s'il te plait", "s'il te plaît"), ("L'ile", "l'île")):
-            self.assertTrue(A.gelijk(getypt, juist), getypt)
-        for getypt, juist in (("août", "août"), ("ecole", "école"), ("vîlle", "ville"), ("sur", "sûr"), ("fete", "fête"), ("fenetre", "fenêtre")):
-            self.assertEqual(A.gelijk(getypt, juist), getypt == juist, getypt)
+        for een, ander in (("aout", "août"), ("le diner", "le dîner"), ("s'il te plait", "s'il te plaît"), ("L'ile", "l'île"),
+                           ("le weekend", "le week-end"), ("le petit déjeuner", "le petit-déjeuner"), ("connaitre", "connaître")):
+            self.assertTrue(A.gelijk(een, ander), een)
+            self.assertTrue(A.gelijk(ander, een), ander)
+        for getypt, juist in (("ecole", "école"), ("vîlle", "ville"), ("sur", "sûr"), ("fete", "fête"), ("fenetre", "fenêtre")):
+            self.assertFalse(A.gelijk(getypt, juist), getypt)
+
+    def test_wij_tonen_de_nieuwe_spelling(self):
+        """Een nieuw woord met î of û? Zet het in accenten._OUD_NAAR_NIEUW en schrijf het in de lijst zonder dakje."""
+        for bestand in sorted((W.PAD / "frans").glob("*.json")):
+            tekst = bestand.read_text(encoding="utf-8").replace('"bewaard": "dîner"', "")
+            for woord in re.findall(r"[\w'’-]*[îû]\w*", tekst):
+                self.assertIn(woord.lower(), ("sûr", "sûre"), bestand.name)
+            self.assertNotIn("week-end", tekst.lower(), bestand.name)
+
+
+class TestOfficieleLijst(unittest.TestCase):
+    """De woorden van de officiële lijst komen eerst, onze eigen woorden ("extra") pas als die goed gaan (1.36.0)."""
+    P = {"max_leerjaar": 5, "vormen": ["lees_kies"]}
+
+    def setUp(self):
+        self.o = W.WOORDEN["thuis"]
+        self.lijst = [f"fr/{w['id']}" for w in W.woorden("thuis") if w["leerjaar"] <= 5 and not w.get("extra")]
+
+    def kan(self, gewichten):
+        return {w["id"] for w in self.o.woorden(self.P, gewichten) if w.get("extra")}
+
+    def test_in_het_begin_alleen_de_lijst(self):
+        self.assertFalse(self.kan(None))
+        self.assertFalse(self.kan({k: 1.0 for k in self.lijst[:W.EXTRA_VANAF - 1]}))   # nog te weinig
+        for seed in range(60):
+            v = self.o.maak("5", rng=random.Random(seed))
+            self.assertFalse(W.woord(v.data["id"]).get("extra"), v.data["id"])
+
+    def test_als_de_lijst_goed_gaat_komen_onze_woorden(self):
+        goed = {k: 1.0 for k in self.lijst[:W.EXTRA_VANAF]}
+        self.assertIn("frigo", self.kan(goed))
+        self.assertFalse(self.kan({**goed, **{k: 4.0 for k in self.lijst[W.EXTRA_VANAF:W.EXTRA_VANAF + 5]}}))   # te veel fout
+        self.assertNotIn("tortue", self.kan(goed))   # 6de leerjaar
+
+    def test_een_eigen_woord_in_de_herhaalbak_komt_terug(self):
+        v = self.o.maak("5", rng=random.Random(1), data={"onderwerp": "fr/frigo"})
+        self.assertEqual(v.data["id"], "frigo")
+
+    def test_genoeg_om_te_kiezen(self):
+        for t in W.THEMAS:
+            for jaar in (4, 5, 6):
+                self.assertGreaterEqual(len(W.WOORDEN[t].woorden({"max_leerjaar": jaar})), 11, (t, jaar))
+
+    def test_de_ontbrekende_woorden_zijn_er(self):
+        """Een steekproef uit elk deel van werk/afgewerkt/frans/woordenlijst.md (A en B)."""
+        er = {A.kaal(w["fr"]) for w in ALLE if not w.get("extra")}
+        for woord in ("fils", "copine", "numéro de téléphone", "avoir envie de", "étage", "s'habiller", "enfin", "assez", "deux-cents",
+                      "vouloir", "attendre", "connaitre", "ballon de foot", "carrefour", "caisse", "charcuterie", "bonne chance",
+                      "ne ... personne", "minute", "portable", "hôpital", "court", "il faut", "à côté de", "jusqu'à", "peut-être"):
+            self.assertIn(A.normaal(woord), er)
+
+    def test_op_het_leerstofblad_staan_ze_apart(self):
+        regels = [t for t, _ in self.o.spiekbrief()]
+        extra = regels.index("Extra: als de andere goed gaan")
+        self.assertGreater(next(i for i, t in enumerate(regels) if "le frigo" in t), extra)
+        self.assertLess(next(i for i, t in enumerate(regels) if "le fauteuil" in t), extra)
 
 
 class TestHulp(unittest.TestCase):
