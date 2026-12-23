@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.12.0 — Leesteksten voor het 6de leerjaar
+- **20 nieuwe teksten voor het 6de**: de Berlijnse Muur, Kerstmis in de loopgraven, Marie Curie, hoe je gsm weet waar je bent, de eerste foto van
+  een zwart gat, waarom de zee wegloopt, trekvogels, hoe een vaccin werkt, de reis van een T-shirt … Elke tekst heeft een *Wist je dat?*.
+- **Elke tekst van het 6de heeft nu een tweede reeks vragen.** Lees je een tekst opnieuw, dan krijg je andere vragen, zoals in het 5de.
+
 ## 1.11.0 — Franse teksten waar je iets van leert
 - **27 nieuwe korte teksten bij Frans**: nu 15 per leerjaar in plaats van 6. Over de brandweer, de piramides, vulkanen, de Tour de France, de papa van
   Kuifje, braille, hoe bijen dansen … Elke nieuwe tekst eindigt met een *Wist je dat?*.
