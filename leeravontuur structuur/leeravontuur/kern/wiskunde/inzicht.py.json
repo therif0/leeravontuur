@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "kern",
  "lines": 481,
- "source_sha256": "9e8f30dc85cbcf1591b395f9d559d6bfaa5d80ec157ce58c5183e5a33f325c5a",
+ "source_sha256": "00793bd076d398ef6cef69ed014d637d05309f60912e242886ecaa375a8585a2",
  "purpose": "Rekenen met inzicht (W3, 0.48): smart calculating, understanding operations and division with remainder.",
  "details": "No topics of its own: these are kinds of question within the Hoofdrekenen topics, mixed with the others (the developer's rule 'fit in, don't spread out'). This module has the makers, explanations, tips and diagnoses; hoofdrekenen.py picks the kind and forwards. Times tables: division with remainder (rest), the names product and quotient (namen), order of operations (volgorde, brackets from L5) and which operation fits a short story (verhaal). Adding and subtracting: regrouping (25 + 38 + 75), the difference stays the same (83 − 29 = 84 − 30), the names sum and difference, the story, and 'which calculation gives the same?' (welke_manier). Smart × and ::  × 5 = × 10 : 2, × 25, × 0,5 … (maal_handig), regrouping (4 × 17 × 25) and welke_manier.",
  "module_docstring": "Rekenen met inzicht (werk/wiskunde, W3 · 0.48): handig rekenen, bewerkingen begrijpen en delen met rest.",
@@ -20,12 +20,11 @@
    "resolves_to": [],
    "internal": false
   },
-  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 18, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern.getal",
    "names": ["fmt", "fmt_groot"],
    "alias": null,
-   "line": 20,
+   "line": 19,
    "resolves_to": ["leeravontuur/kern/getal.py"],
    "internal": true
   },
@@ -33,7 +32,7 @@
    "module": "leeravontuur.kern.klad",
    "names": ["oplossing_van"],
    "alias": null,
-   "line": 21,
+   "line": 20,
    "resolves_to": ["leeravontuur/kern/klad.py"],
    "internal": true
   },
@@ -41,7 +40,7 @@
    "module": "leeravontuur.kern.modellen",
    "names": ["meerkeuze"],
    "alias": null,
-   "line": 22,
+   "line": 21,
    "resolves_to": ["leeravontuur/kern/modellen.py"],
    "internal": true
   },
@@ -49,8 +48,24 @@
    "module": "leeravontuur.kern.onderwerp",
    "names": ["Vraag"],
    "alias": null,
-   "line": 23,
+   "line": 22,
    "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.werkwijze",
+   "names": ["hoofdletter"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": ["leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde.vraagstukken",
+   "names": ["MAP"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": ["leeravontuur/kern/wiskunde/vraagstukken.py"],
    "internal": true
   }
  ],
@@ -67,31 +82,24 @@
    "scope": "module",
    "calls": [],
    "unresolved_calls": [],
-   "external_calls": [".read_text", ".resolve", "json.loads", "pathlib.Path", "re.compile"],
+   "external_calls": [".read_text", "json.loads", "re.compile"],
    "dynamic": []
   }
  ],
  "constants": [
-  {"name": "D", "line": 25, "value_type": "Name", "value_preview": "Decimal", "explanation": "Decimal."},
-  {
-   "name": "_MAP",
-   "line": 26,
-   "value_type": "BinOp",
-   "value_preview": "Path(__file__).resolve().parent.parent.parent / 'inhoud' / 'vraagstuk…",
-   "explanation": "Folder of the word-problem content."
-  },
+  {"name": "D", "line": 26, "value_type": "Name", "value_preview": "Decimal", "explanation": "Decimal."},
   {
    "name": "VERHALEN",
    "line": 27,
    "value_type": "Call",
-   "value_preview": "json.loads((_MAP / 'bewerkingsverhalen.json').read_text(encoding='utf…",
+   "value_preview": "json.loads((MAP / 'bewerkingsverhalen.json').read_text(encoding='utf-…",
    "explanation": "The operation stories (bewerkingsverhalen.json)."
   },
   {
    "name": "NAMEN",
    "line": 28,
    "value_type": "Subscript",
-   "value_preview": "json.loads((_MAP / 'werelden.json').read_text(encoding='utf-8'))['nam…",
+   "value_preview": "json.loads((MAP / 'werelden.json').read_text(encoding='utf-8'))['name…",
    "explanation": "Names from werelden.json."
   },
   {
@@ -330,7 +338,7 @@
    "external_calls": [".group", ".match", "int"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [304]},
+    {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [306]},
     {"caller": "tests/test_inzicht.py::TestDelenMetRest.test_diagnose", "lines": [85]},
     {"caller": "tests/test_inzicht.py::TestDelenMetRest.test_lezen", "lines": [78]}
    ]
@@ -472,6 +480,7 @@
    "explanation": "The explanation.",
    "calls": [
     {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [169, 170, 171]},
+    {"target": "leeravontuur/kern/werkwijze.py::hoofdletter", "lines": [170]},
     {"target": "leeravontuur/kern/wiskunde/inzicht.py::_getal", "lines": [171]},
     {"target": "leeravontuur/kern/wiskunde/inzicht.py::reken", "lines": [171]}
    ],

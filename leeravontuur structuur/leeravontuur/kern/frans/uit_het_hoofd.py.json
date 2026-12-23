@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/frans/uit_het_hoofd.py",
  "kind": "python",
  "layer": "kern",
- "lines": 295,
- "source_sha256": "f6ac6db07da95cc16ec699358b0751da95ead28463b96a8e4b54c06f86960e07",
+ "lines": 293,
+ "source_sha256": "608c79813858d606b45a7c4b628f3f00189eff4521a1b43a2cc53710f60e5a12",
  "purpose": "Frans › Van buiten leren: learning a short French text by heart as more and more words disappear.",
  "details": "Every question shows the whole text with gaps; one gap is marked [?] and its word is typed in the French answer box. The level sets the step: 1 = every 5th word gone, 2 = every 3rd, 3 = every 2nd, 4 = only the first letter of each word, 5 = nothing. Which words go depends on the asked gap, so there is no fixed pattern to remember. One topic per text of inhoud/frans/van_buiten.json, plus 'Mijn eigen tekst' that a parent sets (the screen passes it in with zet_eigen). The repeat box stores 'uh/<text>/<word>'; the child's own text adds a fingerprint so a changed text never gives a wrong gap.",
  "module_docstring": "Frans › Van buiten leren (F8, 0.73; werk/afgewerkt/frans/cultuur.md, docs/plan.md D2.4). Zonder curses.",
@@ -83,9 +83,9 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::VanBuiten.__init__", "lines": [293]},
-    {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::teksten", "lines": [293]},
-    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [294]}
+    {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::VanBuiten.__init__", "lines": [291]},
+    {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::teksten", "lines": [291]},
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [292]}
    ],
    "unresolved_calls": [],
    "external_calls": [".resolve", "functools.lru_cache", "pathlib.Path", "tuple"],
@@ -193,21 +193,21 @@
   },
   {
    "name": "TEKSTEN",
-   "line": 293,
+   "line": 291,
    "value_type": "Call",
    "value_preview": "tuple((VanBuiten(t) for t in teksten()))",
    "explanation": "The topics of the list."
   },
   {
    "name": "EIGEN_TEKST",
-   "line": 294,
+   "line": 292,
    "value_type": "Call",
    "value_preview": "EigenTekst()",
    "explanation": "The own-text topic."
   },
   {
    "name": "ONDERWERPEN",
-   "line": 295,
+   "line": 293,
    "value_type": "BinOp",
    "value_preview": "TEKSTEN + (EIGEN_TEKST,)",
    "explanation": "All by-heart topics."
@@ -218,14 +218,15 @@
   {
    "name": "_VanBuiten",
    "qualname": "_VanBuiten",
-   "lines": [157, 246],
+   "lines": [157, 244],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "De basis: een subklasse geeft tekst_id(), titel() en regels().",
    "explanation": "Base of the by-heart topics.",
    "attributes": [
     {"name": "denkfouten", "line": 159, "scope": "class", "value_preview": "DENKFOUTEN"},
-    {"name": "leerstof_tijdens_vraag", "line": 160, "scope": "class", "value_preview": "False"}
+    {"name": "leerstof_tijdens_vraag", "line": 160, "scope": "class", "value_preview": "False"},
+    {"name": "jaar_namen", "line": 171, "scope": "class", "value_preview": "JAAR_NAAM"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -246,8 +247,8 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.groep", "lines": [176]},
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.maak_met", "lines": [191, 195]}
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.groep", "lines": [175]},
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.maak_met", "lines": [189, 193]}
      ]
     },
     {
@@ -267,8 +268,8 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.maak_met", "lines": [198, 199]},
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.spiekbrief", "lines": [245]}
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.maak_met", "lines": [196, 197]},
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.spiekbrief", "lines": [243]}
      ]
     },
     {
@@ -288,40 +289,19 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.diagnose", "lines": [221]},
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.kies_onderwerp", "lines": [179]},
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.maak_met", "lines": [187]},
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regel", "lines": [207]},
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.spiekbrief", "lines": [245]},
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.woord", "lines": [203]}
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.diagnose", "lines": [219]},
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.kies_onderwerp", "lines": [178]},
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.maak_met", "lines": [185]},
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regel", "lines": [205]},
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.spiekbrief", "lines": [243]},
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.woord", "lines": [201]}
      ]
-    },
-    {
-     "name": "jaar_naam",
-     "qualname": "_VanBuiten.jaar_naam",
-     "kind": "method",
-     "lines": [171, 172],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null},
-      {"name": "jaar", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "The French level name.",
-     "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.jaar_naam", "lines": [172]}
-     ],
-     "unresolved_calls": [],
-     "external_calls": ["leeravontuur.kern.frans.woordenschat.JAAR_NAAM.get", "super"],
-     "dynamic": [],
-     "called_by": []
     },
     {
      "name": "groep",
      "qualname": "_VanBuiten.groep",
      "kind": "method",
-     "lines": [175, 176],
+     "lines": [174, 175],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "i", "kind": "positional", "default": null, "annotation": null}
@@ -331,21 +311,21 @@
      "docstring": "",
      "explanation": "The repeat group of word i ('uh/<text>/<i>').",
      "calls": [
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.tekst_id", "lines": [176]}
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.tekst_id", "lines": [175]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.kies_onderwerp", "lines": [179]},
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.maak_met", "lines": [195]}
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.kies_onderwerp", "lines": [178]},
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.maak_met", "lines": [193]}
      ]
     },
     {
      "name": "kies_onderwerp",
      "qualname": "_VanBuiten.kies_onderwerp",
      "kind": "method",
-     "lines": [178, 180],
+     "lines": [177, 179],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
@@ -357,9 +337,9 @@
      "docstring": "",
      "explanation": "Picks a word group weighted by the child's results.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.groep", "lines": [179]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regels", "lines": [179]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::woorden", "lines": [179]}
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.groep", "lines": [178]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regels", "lines": [178]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::woorden", "lines": [178]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choices", "len", "range", "tuple"],
@@ -370,7 +350,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "_VanBuiten.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [182, 184],
+     "lines": [181, 182],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -379,9 +359,11 @@
      "decorators": [],
      "docstring": "",
      "explanation": "The word group in a stored question key, or None.",
-     "calls": [],
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.groep_van_sleutel", "lines": [182]}
+     ],
      "unresolved_calls": [],
-     "external_calls": ["len"],
+     "external_calls": [],
      "dynamic": [],
      "called_by": []
     },
@@ -389,7 +371,7 @@
      "name": "maak_met",
      "qualname": "_VanBuiten.maak_met",
      "kind": "method",
-     "lines": [186, 200],
+     "lines": [184, 198],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -401,17 +383,17 @@
      "docstring": "",
      "explanation": "Makes the question for the stored word or a random one at the level's step, with the text before and after checking as models.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/consignes.py::fr", "lines": [200]},
-      {"target": "leeravontuur/kern/frans/consignes.py::nl", "lines": [196]},
-      {"target": "leeravontuur/kern/frans/taalniveau.py::zet_talen", "lines": [200]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.groep", "lines": [195]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regels", "lines": [187]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.tekst_id", "lines": [191, 195]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.titel", "lines": [198, 199]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::met_gaten", "lines": [198, 199]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::woorden", "lines": [188]},
-      {"target": "leeravontuur/kern/modellen.py::Tekstje", "lines": [198, 199]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [197]}
+      {"target": "leeravontuur/kern/frans/consignes.py::fr", "lines": [198]},
+      {"target": "leeravontuur/kern/frans/consignes.py::nl", "lines": [194]},
+      {"target": "leeravontuur/kern/frans/taalniveau.py::zet_talen", "lines": [198]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.groep", "lines": [193]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regels", "lines": [185]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.tekst_id", "lines": [189, 193]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.titel", "lines": [196, 197]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::met_gaten", "lines": [196, 197]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::woorden", "lines": [186]},
+      {"target": "leeravontuur/kern/modellen.py::Tekstje", "lines": [196, 197]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [195]}
      ],
      "unresolved_calls": [],
      "external_calls": [".randrange", "int", "len", "tuple"],
@@ -422,7 +404,7 @@
      "name": "woord",
      "qualname": "_VanBuiten.woord",
      "kind": "method",
-     "lines": [202, 203],
+     "lines": [200, 201],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -432,21 +414,21 @@
      "docstring": "",
      "explanation": "The (line, start, end, word) of the question.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regels", "lines": [203]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::woorden", "lines": [203]}
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regels", "lines": [201]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::woorden", "lines": [201]}
      ],
      "unresolved_calls": [],
      "external_calls": ["tuple"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regel", "lines": [207]}
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regel", "lines": [205]}
      ]
     },
     {
      "name": "regel",
      "qualname": "_VanBuiten.regel",
      "kind": "method",
-     "lines": [205, 207],
+     "lines": [203, 205],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -456,22 +438,22 @@
      "docstring": "De regel met het gat, zonder komma of dubbelpunt op het einde (die staan raar tussen aanhalingstekens).",
      "explanation": "The line with the gap, without a trailing comma or a dialogue dash.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regels", "lines": [207]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.woord", "lines": [207]}
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regels", "lines": [205]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.woord", "lines": [205]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.bij_juist", "lines": [236]},
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.uitleg", "lines": [233]}
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.bij_juist", "lines": [234]},
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.uitleg", "lines": [231]}
      ]
     },
     {
      "name": "lees_vraag",
      "qualname": "_VanBuiten.lees_vraag",
      "kind": "method",
-     "lines": [210, 211],
+     "lines": [208, 209],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -482,7 +464,7 @@
      "docstring": "",
      "explanation": "Reads the typed word (normalised, without punctuation).",
      "calls": [
-      {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [211]}
+      {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [209]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -493,7 +475,7 @@
      "name": "nakijken",
      "qualname": "_VanBuiten.nakijken",
      "kind": "method",
-     "lines": [213, 214],
+     "lines": [211, 212],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -504,21 +486,21 @@
      "docstring": "",
      "explanation": "Checks the word (accents per setting).",
      "calls": [
-      {"target": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [214]},
-      {"target": "leeravontuur/kern/frans/woordenschat.py::accenten_tellen", "lines": [214]}
+      {"target": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [212]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::accenten_tellen", "lines": [212]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.diagnose", "lines": [217]}
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.diagnose", "lines": [215]}
      ]
     },
     {
      "name": "diagnose",
      "qualname": "_VanBuiten.diagnose",
      "kind": "method",
-     "lines": [216, 230],
+     "lines": [214, 228],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -529,13 +511,13 @@
      "docstring": "",
      "explanation": "Accent only; the neighbouring word; a word from elsewhere in the text; one letter wrong.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [219]},
-      {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [222, 223, 228]},
-      {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [222, 223, 228]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.nakijken", "lines": [217]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regels", "lines": [221]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::een_letter_anders", "lines": [228]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::woorden", "lines": [221]}
+      {"target": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [217]},
+      {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [220, 221, 226]},
+      {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [220, 221, 226]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.nakijken", "lines": [215]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regels", "lines": [219]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::een_letter_anders", "lines": [226]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::woorden", "lines": [219]}
      ],
      "unresolved_calls": [],
      "external_calls": ["abs", "any", "enumerate", "tuple"],
@@ -546,7 +528,7 @@
      "name": "uitleg",
      "qualname": "_VanBuiten.uitleg",
      "kind": "method",
-     "lines": [232, 233],
+     "lines": [230, 231],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -556,7 +538,7 @@
      "docstring": "",
      "explanation": "'Zo staat het in de tekst: ‘<line>’'.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regel", "lines": [233]}
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regel", "lines": [231]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -567,7 +549,7 @@
      "name": "bij_juist",
      "qualname": "_VanBuiten.bij_juist",
      "kind": "method",
-     "lines": [235, 236],
+     "lines": [233, 234],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -578,7 +560,7 @@
      "docstring": "",
      "explanation": "The line, after a right answer.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regel", "lines": [236]}
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regel", "lines": [234]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -589,7 +571,7 @@
      "name": "tips",
      "qualname": "_VanBuiten.tips",
      "kind": "method",
-     "lines": [238, 239],
+     "lines": [236, 237],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -608,7 +590,7 @@
      "name": "tip",
      "qualname": "_VanBuiten.tip",
      "kind": "method",
-     "lines": [241, 242],
+     "lines": [239, 240],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -627,7 +609,7 @@
      "name": "spiekbrief",
      "qualname": "_VanBuiten.spiekbrief",
      "kind": "method",
-     "lines": [244, 246],
+     "lines": [242, 244],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -636,8 +618,8 @@
      "docstring": "",
      "explanation": "The cheat sheet: the whole text, then how to learn a text by heart.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regels", "lines": [245]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.titel", "lines": [245]}
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regels", "lines": [243]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.titel", "lines": [243]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -649,26 +631,26 @@
   {
    "name": "VanBuiten",
    "qualname": "VanBuiten",
-   "lines": [249, 266],
+   "lines": [247, 264],
    "bases": ["_VanBuiten"],
    "decorators": [],
    "docstring": "Een tekst uit de lijst (een onderwerp per tekst).",
    "explanation": "A by-heart topic for a text of the list.",
    "attributes": [
-    {"name": "t", "line": 253, "scope": "instance", "value_preview": null},
-    {"name": "id", "line": 254, "scope": "instance", "value_preview": null},
-    {"name": "naam", "line": 255, "scope": "instance", "value_preview": null},
-    {"name": "omschrijving", "line": 256, "scope": "instance", "value_preview": null}
+    {"name": "t", "line": 251, "scope": "instance", "value_preview": null},
+    {"name": "id", "line": 252, "scope": "instance", "value_preview": null},
+    {"name": "naam", "line": 253, "scope": "instance", "value_preview": null},
+    {"name": "omschrijving", "line": 254, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::<module>", "lines": [293]}
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::<module>", "lines": [291]}
    ],
    "methods": [
     {
      "name": "__init__",
      "qualname": "VanBuiten.__init__",
      "kind": "method",
-     "lines": [252, 257],
+     "lines": [250, 255],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "t", "kind": "positional", "default": null, "annotation": null}
@@ -678,20 +660,20 @@
      "docstring": "",
      "explanation": "A topic for one text of the list.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [257]}
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [255]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::<module>", "lines": [293]}
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::<module>", "lines": [291]}
      ]
     },
     {
      "name": "tekst_id",
      "qualname": "VanBuiten.tekst_id",
      "kind": "method",
-     "lines": [259, 260],
+     "lines": [257, 258],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -709,7 +691,7 @@
      "name": "titel",
      "qualname": "VanBuiten.titel",
      "kind": "method",
-     "lines": [262, 263],
+     "lines": [260, 261],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -727,7 +709,7 @@
      "name": "regels",
      "qualname": "VanBuiten.regels",
      "kind": "method",
-     "lines": [265, 266],
+     "lines": [263, 264],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -746,17 +728,17 @@
   {
    "name": "EigenTekst",
    "qualname": "EigenTekst",
-   "lines": [269, 290],
+   "lines": [267, 288],
    "bases": ["_VanBuiten"],
    "decorators": [],
    "docstring": "De tekst die de ouder klaarzette. Zonder tekst (of zonder één woord) oefent het kind niets: het menu zegt dat de ouder er een kan klaarzetten (terminal/curriculum/modi.py); gebeurt het toch (Herhalen, een test), dan komt de eerste tekst ui…",
    "explanation": "Topic 'Mijn eigen tekst' (frans.uit_het_hoofd.eigen).",
    "attributes": [
-    {"name": "id", "line": 273, "scope": "class", "value_preview": "'frans.uit_het_hoofd.eigen'"},
-    {"name": "naam", "line": 274, "scope": "class", "value_preview": "'Mijn eigen tekst'"},
+    {"name": "id", "line": 271, "scope": "class", "value_preview": "'frans.uit_het_hoofd.eigen'"},
+    {"name": "naam", "line": 272, "scope": "class", "value_preview": "'Mijn eigen tekst'"},
     {
      "name": "omschrijving",
-     "line": 275,
+     "line": 273,
      "scope": "class",
      "value_preview": "'een tekst die je ouder of leraar klaarzette, stap voor sta…"
     }
@@ -767,7 +749,7 @@
      "name": "_tekst",
      "qualname": "EigenTekst._tekst",
      "kind": "method",
-     "lines": [277, 281],
+     "lines": [275, 279],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -776,23 +758,23 @@
      "docstring": "",
      "explanation": "(title, lines) of the parent's text, or the first text of the list when there is none (never a crash).",
      "calls": [
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::heeft_woorden", "lines": [278]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::teksten", "lines": [280]}
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::heeft_woorden", "lines": [276]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::teksten", "lines": [278]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst.regels", "lines": [290]},
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst.tekst_id", "lines": [284]},
-      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst.titel", "lines": [287]}
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst.regels", "lines": [288]},
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst.tekst_id", "lines": [282]},
+      {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst.titel", "lines": [285]}
      ]
     },
     {
      "name": "tekst_id",
      "qualname": "EigenTekst.tekst_id",
      "kind": "method",
-     "lines": [283, 284],
+     "lines": [281, 282],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -801,8 +783,8 @@
      "docstring": "",
      "explanation": "'eigen-' plus the fingerprint of the lines.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst._tekst", "lines": [284]},
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::vingerafdruk", "lines": [284]}
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst._tekst", "lines": [282]},
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::vingerafdruk", "lines": [282]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -813,7 +795,7 @@
      "name": "titel",
      "qualname": "EigenTekst.titel",
      "kind": "method",
-     "lines": [286, 287],
+     "lines": [284, 285],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -822,7 +804,7 @@
      "docstring": "",
      "explanation": "The title.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst._tekst", "lines": [287]}
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst._tekst", "lines": [285]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -833,7 +815,7 @@
      "name": "regels",
      "qualname": "EigenTekst.regels",
      "kind": "method",
-     "lines": [289, 290],
+     "lines": [287, 288],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -842,7 +824,7 @@
      "docstring": "",
      "explanation": "The lines.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst._tekst", "lines": [290]}
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst._tekst", "lines": [288]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -924,7 +906,7 @@
    "external_calls": ["bool", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst._tekst", "lines": [278]},
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst._tekst", "lines": [276]},
     {"caller": "leeravontuur/terminal/curriculum/modi.py::_met_eigen_tekst", "lines": [55]},
     {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.eigen_inhoud", "lines": [619]}
    ]
@@ -946,7 +928,7 @@
    "external_calls": [".hexdigest", "hashlib.sha1"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst.tekst_id", "lines": [284]}
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst.tekst_id", "lines": [282]}
    ]
   },
   {
@@ -964,8 +946,8 @@
    "external_calls": [".read_text", "json.loads", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::<module>", "lines": [293]},
-    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst._tekst", "lines": [280]}
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::<module>", "lines": [291]},
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::EigenTekst._tekst", "lines": [278]}
    ]
   },
   {
@@ -992,10 +974,10 @@
    "external_calls": [".group", "any", "enumerate", "len", "re.finditer", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.diagnose", "lines": [221]},
-    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.kies_onderwerp", "lines": [179]},
-    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.maak_met", "lines": [188]},
-    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.woord", "lines": [203]},
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.diagnose", "lines": [219]},
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.kies_onderwerp", "lines": [178]},
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.maak_met", "lines": [186]},
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.woord", "lines": [201]},
     {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::heeft_woorden", "lines": [78]},
     {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::met_gaten", "lines": [124]},
     {"caller": "tests/test_f8_frans.py::TestVanBuiten.test_de_teksten", "lines": [118]},
@@ -1072,7 +1054,7 @@
    "external_calls": ["enumerate", "len", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.maak_met", "lines": [198, 199]}
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.maak_met", "lines": [196, 197]}
    ]
   },
   {
@@ -1093,7 +1075,7 @@
    "external_calls": ["abs", "any", "len", "min", "range", "sorted", "sum", "zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.diagnose", "lines": [228]}
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.diagnose", "lines": [226]}
    ]
   }
  ]

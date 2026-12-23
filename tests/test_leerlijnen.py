@@ -1,6 +1,8 @@
 import unittest
 
+from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import leerjaren, leerlijnen
+from leeravontuur.kern.onderwerp import ONDERWERPEN
 
 
 class TestLeerlijnen(unittest.TestCase):
@@ -11,8 +13,13 @@ class TestLeerlijnen(unittest.TestCase):
             with self.subTest(naam):
                 data = leerlijnen.laad(naam)
                 self.assertEqual(data["vaardigheid"], naam)
+                self.assertEqual(leerlijnen.valideer(data), [])
                 for jaar in leerjaren.LEERJAREN:
                     leerlijnen.parameters(naam, jaar)  # mag geen fout geven
+
+    def test_elke_leerlijn_hoort_bij_een_onderwerp(self):
+        eigen_scherm = {"wiskunde.eenheden.omzetten"}   # geen Onderwerp-subklasse
+        self.assertEqual(set(leerlijnen.alle()) - set(ONDERWERPEN), eigen_scherm)
 
     def test_valideer_vindt_fouten(self):
         goed = {"vaardigheid": "x", "omschrijving": "", "doelen": [], "parameters": {"a": "int"},

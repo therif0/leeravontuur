@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/schatten.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 85,
- "source_sha256": "3e1b82be659579eb19e79813bbfa6ccec4db1d25ce2364f47609ba6a377e0ce5",
+ "lines": 81,
+ "source_sha256": "0628683a4aa03b5c699df2a94c794d6ad9bc2ffd9292084ab73ca7943d009050",
  "purpose": "Schatten en controleren: a question about a story with 2 or 3 choices; an input object for the Oefenaar.",
  "details": "Split from terminal/vraagstuk.py in 0.43.3. KeuzeInvoer builds on _MetTip and is registered in INVOER as 'keuze' (merged into terminal/werkwijze.INVOER). Drawn by terminal/vraagstukvakken.py.",
  "module_docstring": "Schatten en controleren: een vraag bij een verhaal met 2 of 3 keuzes (ongeveer hoeveel? kan dat kloppen?). Een invoer-object voor de Oefenaar (vraagstukvakken.py tekent de vakken).",
@@ -29,7 +29,7 @@
   },
   {
    "module": "leeravontuur.terminal.scherm",
-   "names": ["ENTER", "ENTER_TOETS", "ESC", "HULP", "teken_van"],
+   "names": ["ENTER", "HULP", "teken_van"],
    "alias": null,
    "line": 9,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
@@ -56,7 +56,7 @@
   },
   {
    "name": "INVOER",
-   "line": 85,
+   "line": 81,
    "value_type": "Dict",
    "value_preview": "{'keuze': KeuzeInvoer}",
    "explanation": "See registries."
@@ -67,7 +67,7 @@
   {
    "name": "KeuzeInvoer",
    "qualname": "KeuzeInvoer",
-   "lines": [15, 82],
+   "lines": [15, 78],
    "bases": ["_MetTip"],
    "decorators": [],
    "docstring": "Een vraag bij een verhaal met 2 of 3 keuzes (a, b, c): typen, ↑↓ en Enter, of klikken.",
@@ -77,10 +77,10 @@
     {"name": "lijnen", "line": 21, "scope": "instance", "value_preview": null},
     {"name": "vraag", "line": 22, "scope": "instance", "value_preview": null},
     {"name": "hint", "line": 28, "scope": "instance", "value_preview": null},
-    {"name": "tip_aan", "line": 36, "scope": "instance", "value_preview": null},
-    {"name": "sel", "line": 45, "scope": "instance", "value_preview": null},
-    {"name": "gekozen", "line": 73, "scope": "instance", "value_preview": null},
-    {"name": "uitleg_na", "line": 74, "scope": "instance", "value_preview": null}
+    {"name": "tip_aan", "line": 32, "scope": "instance", "value_preview": null},
+    {"name": "sel", "line": 41, "scope": "instance", "value_preview": null},
+    {"name": "gekozen", "line": 69, "scope": "instance", "value_preview": null},
+    {"name": "uitleg_na", "line": 70, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "tests/test_vraagstukken.py::TestSchatten.test_invoer", "lines": [595]}
@@ -111,28 +111,10 @@
      ]
     },
     {
-     "name": "knoppen",
-     "qualname": "KeuzeInvoer.knoppen",
-     "kind": "method",
-     "lines": [30, 32],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "Bottom bar buttons: arrows, Enter, F1 (tip or cheat sheet), Esc.",
-     "calls": [],
-     "unresolved_calls": [],
-     "external_calls": [],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
      "name": "toets",
      "qualname": "KeuzeInvoer.toets",
      "kind": "method",
-     "lines": [34, 51],
+     "lines": [30, 47],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -142,8 +124,8 @@
      "docstring": "",
      "explanation": "Keys: F1 tip; a click on an option answers at once; ↑/↓ move; a, b, c answer at once; Enter answers the selected option.",
      "calls": [
-      {"target": "leeravontuur/terminal/schatten.py::KeuzeInvoer.klaar", "lines": [41, 48, 50]},
-      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [43]}
+      {"target": "leeravontuur/terminal/schatten.py::KeuzeInvoer.klaar", "lines": [37, 44, 46]},
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [39]}
      ],
      "unresolved_calls": [],
      "external_calls": ["isinstance", "len"],
@@ -154,7 +136,7 @@
      "name": "vak_regels",
      "qualname": "KeuzeInvoer.vak_regels",
      "kind": "method",
-     "lines": [53, 70],
+     "lines": [49, 66],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "breed", "kind": "positional", "default": null, "annotation": null},
@@ -175,7 +157,7 @@
      "name": "klaar",
      "qualname": "KeuzeInvoer.klaar",
      "kind": "method",
-     "lines": [72, 76],
+     "lines": [68, 72],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -184,20 +166,20 @@
      "docstring": "",
      "explanation": "Finishes: stores the chosen option, the explanation lines and `extra`, and returns (readable choice, letter).",
      "calls": [
-      {"target": "leeravontuur/terminal/vraagstuk.py::_MetTip.bewaar", "lines": [75]}
+      {"target": "leeravontuur/terminal/vraagstuk.py::_MetTip.bewaar", "lines": [71]}
      ],
      "unresolved_calls": [],
      "external_calls": ["list"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schatten.py::KeuzeInvoer.toets", "lines": [41, 48, 50]}
+      {"caller": "leeravontuur/terminal/schatten.py::KeuzeInvoer.toets", "lines": [37, 44, 46]}
      ]
     },
     {
      "name": "hulp",
      "qualname": "KeuzeInvoer.hulp",
      "kind": "method",
-     "lines": [78, 79],
+     "lines": [74, 75],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null}
@@ -208,7 +190,7 @@
      "explanation": "The topic's tip for this question.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "o.tip", "lines": [79], "candidates": [], "candidates_count": 56}
+      {"expr": "o.tip", "lines": [75], "candidates": [], "candidates_count": 55}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -218,7 +200,7 @@
      "name": "rijen",
      "qualname": "KeuzeInvoer.rijen",
      "kind": "method",
-     "lines": [81, 82],
+     "lines": [77, 78],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],

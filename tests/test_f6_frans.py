@@ -4,18 +4,16 @@ zinnen verbinden (parce qu'), de leerlijnen, het menu en de schermen."""
 
 import random
 import unittest
-from unittest import mock
 
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
-from leeravontuur.kern import leerlijnen
 from leeravontuur.kern.frans import zinnen as Z
 from leeravontuur.kern.kaartjes import opties, vorm
 from leeravontuur.terminal import curriculum as CU
 
 try:
-    from .test_schermen import ESC, OK, Basis, naar
+    from .test_schermen import OK, Basis
 except ImportError:
-    from test_schermen import ESC, OK, Basis, naar
+    from test_schermen import OK, Basis
 
 JAREN = ("3", "4", "5", "6", "m1")
 
@@ -101,8 +99,6 @@ class TestLijsten(unittest.TestCase):
                         self.assertIsNotNone(o.kop_op_spiekbrief(v))
 
     def test_leerlijnen(self):
-        for o in Z.ONDERWERPEN:
-            self.assertEqual(leerlijnen.valideer(leerlijnen.laad(o.id)), [], o.id)
         self.assertEqual(Z.ONTKENNEN.parameters("4")["soorten"], ["ne_pas"])
         self.assertIn("plus_jamais", Z.ONTKENNEN.parameters("m1")["soorten"])
         self.assertNotIn("plus_jamais", Z.ONTKENNEN.parameters("6")["soorten"])
@@ -174,11 +170,6 @@ class TestNakijken(unittest.TestCase):
 
 
 class TestScherm(Basis):
-    def speel_vast(self, o, maak, toetsen, **opties):
-        with mock.patch.object(type(o), "maak_met", side_effect=lambda p, rng, data=None: maak()):
-            scherm, app = self.speel([*naar(o.id, "Enter", niveau=OK), *toetsen, ESC, ESC, ESC], **opties)
-        return scherm, app.opslag.recente_antwoorden(app.kind.id, o.id, 5)
-
     def test_kiezen_en_de_melding(self):
         v = kaartje(Z.ONTKENNEN, "ai_chien")
         fout = "abcd"[v.model.opties.index("Je n'ai pas un chien.")]

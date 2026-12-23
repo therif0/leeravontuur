@@ -3,8 +3,8 @@
  "path": "tests/test_leerlijnen.py",
  "kind": "test",
  "layer": "tests",
- "lines": 48,
- "source_sha256": "17038f66ae1160544b9f34cd1dbcaf22922f942220cd897960945b007d5a3680",
+ "lines": 55,
+ "source_sha256": "0f9edef0ac785fe425afdd228c83cf5b98a9bb924a44be56bc265cd5d49ca429",
  "purpose": "Tests the learning-line JSON files and the school-year helpers.",
  "details": "Loads every learning line from inhoud/leerlijnen through kern/leerlijnen and checks validity, validation errors and inheritance; checks how the four levels shift with the child's school year (kern/leerjaren).",
  "module_docstring": "",
@@ -12,10 +12,26 @@
   {"module": "unittest", "names": [], "alias": null, "line": 1, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern",
-   "names": ["leerjaren", "leerlijnen"],
+   "names": ["catalogus"],
    "alias": null,
    "line": 3,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["leerjaren", "leerlijnen"],
+   "alias": null,
+   "line": 4,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerjaren.py", "leeravontuur/kern/leerlijnen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["ONDERWERPEN"],
+   "alias": null,
+   "line": 5,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
    "internal": true
   }
  ],
@@ -29,7 +45,7 @@
   {
    "name": "TestLeerlijnen",
    "qualname": "TestLeerlijnen",
-   "lines": [6, 31],
+   "lines": [8, 38],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -41,7 +57,7 @@
      "name": "test_alle_leerlijnen_geldig",
      "qualname": "TestLeerlijnen.test_alle_leerlijnen_geldig",
      "kind": "method",
-     "lines": [7, 15],
+     "lines": [9, 18],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -50,9 +66,10 @@
      "docstring": "",
      "explanation": "Every learning line loads and passes valideer (no errors), and the unit-conversion line is present.",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::alle", "lines": [8]},
-      {"target": "leeravontuur/kern/leerlijnen.py::laad", "lines": [12]},
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [15]}
+      {"target": "leeravontuur/kern/leerlijnen.py::alle", "lines": [10]},
+      {"target": "leeravontuur/kern/leerlijnen.py::laad", "lines": [14]},
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [18]},
+      {"target": "leeravontuur/kern/leerlijnen.py::valideer", "lines": [16]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".subTest"],
@@ -60,10 +77,30 @@
      "called_by": []
     },
     {
+     "name": "test_elke_leerlijn_hoort_bij_een_onderwerp",
+     "qualname": "TestLeerlijnen.test_elke_leerlijn_hoort_bij_een_onderwerp",
+     "kind": "method",
+     "lines": [20, 22],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every learning path file belongs to a registered topic (only Eenheden omzetten has its own screen).",
+     "calls": [
+      {"target": "leeravontuur/kern/leerlijnen.py::alle", "lines": [22]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_valideer_vindt_fouten",
      "qualname": "TestLeerlijnen.test_valideer_vindt_fouten",
      "kind": "method",
-     "lines": [17, 26],
+     "lines": [24, 33],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -72,7 +109,7 @@
      "docstring": "",
      "explanation": "valideer reports errors for a malformed learning line (wrong types, unknown years) and none for a good one.",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::valideer", "lines": [20, 22]}
+      {"target": "leeravontuur/kern/leerlijnen.py::valideer", "lines": [27, 29]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertTrue", "any", "dict"],
@@ -83,7 +120,7 @@
      "name": "test_overerving",
      "qualname": "TestLeerlijnen.test_overerving",
      "kind": "method",
-     "lines": [28, 31],
+     "lines": [35, 38],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -92,7 +129,7 @@
      "docstring": "",
      "explanation": "A year without its own parameters inherits those of the previous year (m2 equals m1 for unit conversion).",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [31]}
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [38]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -104,7 +141,7 @@
   {
    "name": "TestLeerjaren",
    "qualname": "TestLeerjaren",
-   "lines": [34, 44],
+   "lines": [41, 51],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -116,7 +153,7 @@
      "name": "test_niveaus_schuiven_mee",
      "qualname": "TestLeerjaren.test_niveaus_schuiven_mee",
      "kind": "method",
-     "lines": [35, 40],
+     "lines": [42, 47],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -126,7 +163,7 @@
      "explanation": "The four levels map to school years relative to the child's own year (5 -> 4,5,6,m1; 6 -> 5,6,m1,m2).",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "f", "lines": [37, 38, 39, 40], "candidates": [], "candidates_count": 0}
+      {"expr": "f", "lines": [44, 45, 46, 47], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".assertEqual", "range"],
      "dynamic": [],
@@ -136,7 +173,7 @@
      "name": "test_volgend",
      "qualname": "TestLeerjaren.test_volgend",
      "kind": "method",
-     "lines": [42, 44],
+     "lines": [49, 51],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -145,7 +182,7 @@
      "docstring": "",
      "explanation": "volgend gives the next school year and stays at m2.",
      "calls": [
-      {"target": "leeravontuur/kern/leerjaren.py::volgend", "lines": [43, 44]}
+      {"target": "leeravontuur/kern/leerjaren.py::volgend", "lines": [50, 51]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],

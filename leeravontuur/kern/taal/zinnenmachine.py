@@ -24,6 +24,7 @@ import random
 from functools import lru_cache
 from pathlib import Path
 
+from ..werkwijze import hoofdletter
 from .zinnen import BREEDTE, Deel, LT, Woord, Zin, breedte, controleer
 
 PAD = Path(__file__).resolve().parent.parent.parent / "inhoud" / "taal" / "woorden.json"
@@ -189,7 +190,7 @@ class Bouwer:
 def _hoofdletter(woorden):
     """Het eerste woord met een hoofdletter; namen houden hun hoofdletter."""
     w = woorden[0]
-    return [Woord(w.tekst[0].upper() + w.tekst[1:], w.soort), *woorden[1:]]
+    return [Woord(hoofdletter(w.tekst), w.soort), *woorden[1:]]
 
 
 def kies_ww(rng, nodig_lv=False, nodig_mv=False, zonder_lv=False, lv_weglaten=True):

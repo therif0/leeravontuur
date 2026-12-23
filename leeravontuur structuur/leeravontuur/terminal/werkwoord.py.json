@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/werkwoord.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 419,
- "source_sha256": "016eac41aa6b56fa01736bed136ec744432ecd4bbc4967ff7ed9314f9635ae08",
+ "lines": 381,
+ "source_sha256": "b84ca9213834966842b71eccd10d4b30b39448da9a7e8dc4102e04814fc0781c",
  "purpose": "The verb-spelling machine input object (Taal › Werkwoordspelling): a sentence with a gap and a step-by-step thinking scheme to find the right verb form.",
  "details": "WerkwoordInvoer plugs into terminal/oefenaar.py through INVOER['werkwoord'] and builds on StappenHulp. The steps (who does it, singular/plural, stem, 't kofschip rule, finite verb, weak/strong, finally the form) are data from kern/taal/werkwoorden.stappen: a choice (digit, arrows+Enter, click), a typed word, or pointing at a word of the sentence. Tab toggles between all steps and typing the form at once (always the latter on Moeilijk). A wrong step gives an explanation that fits the error and a second chance; afterwards the right answer. The final typed form is returned as the answer; a mistake in an earlier step counts as 'with a second chance' (repeat bin). Checking is done in kern (W.nakijken_stap, W.nakijken, W.diagnose_stap).",
  "module_docstring": "De werkwoordmachine: een zin met een gat, het denkschema in stappen (Taal › Werkwoordspelling, docs/taal.md). Een invoer-object voor terminal/oefenaar.py, zoals de zinsontleder (extra, uitleg_na).",
@@ -45,7 +45,7 @@
   },
   {
    "module": "leeravontuur.kern.werkwijze",
-   "names": ["HINTS"],
+   "names": ["HINTS", "hoofdletter"],
    "alias": null,
    "line": 20,
    "resolves_to": ["leeravontuur/kern/werkwijze.py"],
@@ -61,7 +61,7 @@
   },
   {
    "module": "leeravontuur.terminal.scherm",
-   "names": ["BACKSPACE", "ENTER", "ENTER_TOETS", "ESC", "HULP", "TAB", "teken_van"],
+   "names": ["BACKSPACE", "ENTER", "HULP", "TAB", "teken_van"],
    "alias": null,
    "line": 22,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
@@ -69,7 +69,7 @@
   },
   {
    "module": "leeravontuur.terminal.stappenhulp",
-   "names": ["StappenHulp"],
+   "names": ["StapVoorStap"],
    "alias": null,
    "line": 23,
    "resolves_to": ["leeravontuur/terminal/stappenhulp.py"],
@@ -101,28 +101,28 @@
   },
   {
    "name": "STAP_NAAM",
-   "line": 402,
+   "line": 364,
    "value_type": "Dict",
    "value_preview": "{'wie': 'wie', 'getal': 'één of meer', 'stam': 'stam', 'regel': 'rege…",
    "explanation": ""
   },
   {
    "name": "STAP_NAAM_FR",
-   "line": 407,
+   "line": 369,
    "value_type": "Dict",
    "value_preview": "{'wie': 'qui', 'stam': 'radical', 'uitgang': 'terminaison', 'vorm': '…",
    "explanation": ""
   },
   {
    "name": "NAAM_FR",
-   "line": 411,
+   "line": 373,
    "value_type": "Dict",
    "value_preview": "{'wie': \"qui fait l'action\", 'stam': 'le radical', 'uitgang': 'la ter…",
    "explanation": ""
   },
   {
    "name": "NAAM",
-   "line": 416,
+   "line": 378,
    "value_type": "Dict",
    "value_preview": "{'wie': 'wie het doet', 'getal': 'één of meer', 'stam': 'de stam', 'r…",
    "explanation": "Step name → how it is called in the text 'Juist, met een tweede kans bij: ...'."
@@ -133,14 +133,12 @@
   {
    "name": "WerkwoordInvoer",
    "qualname": "WerkwoordInvoer",
-   "lines": [29, 398],
-   "bases": ["StappenHulp"],
+   "lines": [29, 360],
+   "bases": ["StapVoorStap"],
    "decorators": [],
    "docstring": "",
    "explanation": "The input object for the verb-spelling steps, one instance per question. Built on StappenHulp.",
    "attributes": [
-    {"name": "stappen_breed", "line": 79, "scope": "class", "value_preview": "None"},
-    {"name": "stappen_hoog", "line": 80, "scope": "class", "value_preview": "None"},
     {"name": "W", "line": 33, "scope": "instance", "value_preview": null},
     {"name": "frans", "line": 34, "scope": "instance", "value_preview": null},
     {"name": "alle", "line": 35, "scope": "instance", "value_preview": null},
@@ -151,16 +149,16 @@
     {"name": "gedaan", "line": 41, "scope": "instance", "value_preview": null},
     {"name": "hint", "line": 47, "scope": "instance", "value_preview": null},
     {"name": "getypt", "line": 48, "scope": "instance", "value_preview": null},
-    {"name": "cursor_pos", "line": 173, "scope": "instance", "value_preview": null},
-    {"name": "melding", "line": 330, "scope": "instance", "value_preview": null},
-    {"name": "buf", "line": 323, "scope": "instance", "value_preview": null},
-    {"name": "keuze", "line": 272, "scope": "instance", "value_preview": null},
-    {"name": "stap", "line": 340, "scope": "instance", "value_preview": null},
-    {"name": "eerste_fout", "line": 358, "scope": "instance", "value_preview": null},
-    {"name": "diagnose", "line": 360, "scope": "instance", "value_preview": null},
-    {"name": "melding_rol", "line": 363, "scope": "instance", "value_preview": null},
-    {"name": "extra", "line": 387, "scope": "instance", "value_preview": null},
-    {"name": "uitleg_na", "line": 397, "scope": "instance", "value_preview": null}
+    {"name": "cursor_pos", "line": 135, "scope": "instance", "value_preview": null},
+    {"name": "melding", "line": 292, "scope": "instance", "value_preview": null},
+    {"name": "buf", "line": 285, "scope": "instance", "value_preview": null},
+    {"name": "keuze", "line": 234, "scope": "instance", "value_preview": null},
+    {"name": "stap", "line": 302, "scope": "instance", "value_preview": null},
+    {"name": "eerste_fout", "line": 320, "scope": "instance", "value_preview": null},
+    {"name": "diagnose", "line": 322, "scope": "instance", "value_preview": null},
+    {"name": "melding_rol", "line": 325, "scope": "instance", "value_preview": null},
+    {"name": "extra", "line": 349, "scope": "instance", "value_preview": null},
+    {"name": "uitleg_na", "line": 359, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "tests/test_taal_werkwoorden.py::TestZonderHulp.test_een_fout_is_fout", "lines": [642]}
@@ -191,46 +189,10 @@
      ]
     },
     {
-     "name": "nu",
-     "qualname": "WerkwoordInvoer.nu",
-     "kind": "property",
-     "lines": [52, 53],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": ["property"],
-     "docstring": "",
-     "explanation": "Property: the current step (clamped to the last one).",
-     "calls": [],
-     "unresolved_calls": [],
-     "external_calls": ["len", "min"],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
-     "name": "knoppen",
-     "qualname": "WerkwoordInvoer.knoppen",
-     "kind": "method",
-     "lines": [56, 66],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "Bottom-bar buttons by step kind (choice, word pick, type), plus F1, Tab (when switching is possible) and Esc.",
-     "calls": [],
-     "unresolved_calls": [],
-     "external_calls": [],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
      "name": "teken_kofschip",
      "qualname": "WerkwoordInvoer.teken_kofschip",
      "kind": "method",
-     "lines": [69, 76],
+     "lines": [51, 58],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -245,7 +207,7 @@
      "unresolved_calls": [
       {
        "expr": "s.put",
-       "lines": [75],
+       "lines": [57],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       }
@@ -253,50 +215,14 @@
      "external_calls": ["bool", "len", "next"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.teken_vak", "lines": [183]}
+      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.teken_vak", "lines": [145]}
      ]
-    },
-    {
-     "name": "toon_stappen",
-     "qualname": "WerkwoordInvoer.toon_stappen",
-     "kind": "property",
-     "lines": [83, 85],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": ["property"],
-     "docstring": "Meteen typen (Tab, of Moeilijk) is één stap: dan geen vak Stappen (het maatje krijgt de kolom).",
-     "explanation": "Whether the Stappen box shows (not when typing at once).",
-     "calls": [],
-     "unresolved_calls": [],
-     "external_calls": ["len"],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
-     "name": "tab_tekst",
-     "qualname": "WerkwoordInvoer.tab_tekst",
-     "kind": "method",
-     "lines": [87, 88],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "The Tab label in the border, if switching is possible.",
-     "calls": [],
-     "unresolved_calls": [],
-     "external_calls": [],
-     "dynamic": [],
-     "called_by": []
     },
     {
      "name": "opdracht_regels",
      "qualname": "WerkwoordInvoer.opdracht_regels",
      "kind": "method",
-     "lines": [90, 96],
+     "lines": [61, 67],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "breed", "kind": "positional", "default": null, "annotation": null}
@@ -306,7 +232,7 @@
      "docstring": "",
      "explanation": "The task lines at the top of Vraag ('Stap 1 van 3: …').",
      "calls": [
-      {"target": "leeravontuur/kern/frans/taalniveau.py::in_taal", "lines": [92, 93]}
+      {"target": "leeravontuur/kern/frans/taalniveau.py::in_taal", "lines": [63, 64]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len", "textwrap.wrap"],
@@ -317,7 +243,7 @@
      "name": "hint_tekst",
      "qualname": "WerkwoordInvoer.hint_tekst",
      "kind": "method",
-     "lines": [98, 101],
+     "lines": [69, 72],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -332,46 +258,10 @@
      "called_by": []
     },
     {
-     "name": "tip_aantal",
-     "qualname": "WerkwoordInvoer.tip_aantal",
-     "kind": "method",
-     "lines": [103, 104],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "How many tips the current step has.",
-     "calls": [],
-     "unresolved_calls": [],
-     "external_calls": ["len"],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
-     "name": "spiek_kop",
-     "qualname": "WerkwoordInvoer.spiek_kop",
-     "kind": "method",
-     "lines": [106, 107],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "The cheat-sheet heading for the current step.",
-     "calls": [],
-     "unresolved_calls": [],
-     "external_calls": [],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
      "name": "juist_getypt",
      "qualname": "WerkwoordInvoer.juist_getypt",
      "kind": "method",
-     "lines": [109, 110],
+     "lines": [74, 75],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -381,20 +271,20 @@
      "explanation": "Whether what was typed is right.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "self.W.nakijken", "lines": [110], "candidates": [], "candidates_count": 22}
+      {"expr": "self.W.nakijken", "lines": [75], "candidates": [], "candidates_count": 21}
      ],
      "external_calls": ["bool"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.na_regels", "lines": [115]},
-      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.stappen_regels", "lines": [250]}
+      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.na_regels", "lines": [80]},
+      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.stappen_regels", "lines": [212]}
      ]
     },
     {
      "name": "na_regels",
      "qualname": "WerkwoordInvoer.na_regels",
      "kind": "method",
-     "lines": [112, 119],
+     "lines": [77, 84],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "examen", "kind": "positional", "default": null, "annotation": null}
@@ -404,30 +294,7 @@
      "docstring": "Na het nakijken, onder juist/fout: wat het kind schreef (als het fout was, of in een examen), dan het kopje boven de zin met de juiste vorm (niet in een examen).",
      "explanation": "After marking: what the child wrote and the heading above the right form.",
      "calls": [
-      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.juist_getypt", "lines": [115]}
-     ],
-     "unresolved_calls": [],
-     "external_calls": [],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
-     "name": "vak_hoogte",
-     "qualname": "WerkwoordInvoer.vak_hoogte",
-     "kind": "method",
-     "lines": [121, 122],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null},
-      {"name": "breed", "kind": "positional", "default": null, "annotation": null},
-      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
-      {"name": "examen", "kind": "positional", "default": "False", "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "Measures the height of the work in Vraag.",
-     "calls": [
-      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.teken_vak", "lines": [122]}
+      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.juist_getypt", "lines": [80]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -438,7 +305,7 @@
      "name": "teken_vak",
      "qualname": "WerkwoordInvoer.teken_vak",
      "kind": "method",
-     "lines": [124, 185],
+     "lines": [86, 147],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -453,23 +320,23 @@
      "docstring": "Het werk in Vraag (onder de opdracht): de zin met het gat of het vak; bij Zet in de verleden tijd de bron (\"Nu:\") en de zin met het vak (\"Toen:\"); de keuzes of het vak voor de stam; 't kofschip. Nagekeken: de zin met de juiste vorm (niet i…",
      "explanation": "Draws the work in Vraag: the sentence with the gap or box, the source sentence, the options, 't kofschip, and after marking the right form.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/taalniveau.py::in_taal", "lines": [150, 169]},
-      {"target": "leeravontuur/terminal/accentbalk.py::accentbalk", "lines": [178]},
-      {"target": "leeravontuur/terminal/tekst.py::leesbaar", "lines": [153]},
-      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.leg", "lines": [144]},
-      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.leg_zin", "lines": [132, 148, 157]},
-      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.teken_kofschip", "lines": [183]}
+      {"target": "leeravontuur/kern/frans/taalniveau.py::in_taal", "lines": [112, 131]},
+      {"target": "leeravontuur/terminal/accentbalk.py::accentbalk", "lines": [140]},
+      {"target": "leeravontuur/terminal/tekst.py::leesbaar", "lines": [115]},
+      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.leg", "lines": [106]},
+      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.leg_zin", "lines": [94, 110, 119]},
+      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.teken_kofschip", "lines": [145]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.put",
-       "lines": [137, 147, 155, 163, 170],
+       "lines": [99, 109, 117, 125, 132],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.tekstvak",
-       "lines": [172],
+       "lines": [134],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.tekstvak",
         "leeravontuur/terminal/scherm.py::Scherm.tekstvak"
@@ -478,7 +345,7 @@
       },
       {
        "expr": "s.zones.voeg",
-       "lines": [164],
+       "lines": [126],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -490,15 +357,13 @@
      ],
      "external_calls": ["any", "dict", "enumerate", "getattr", "len", "min", "textwrap.wrap"],
      "dynamic": [],
-     "called_by": [
-      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.vak_hoogte", "lines": [122]}
-     ]
+     "called_by": []
     },
     {
      "name": "leg_zin",
      "qualname": "WerkwoordInvoer.leg_zin",
      "kind": "method",
-     "lines": [187, 211],
+     "lines": [149, 173],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -513,14 +378,15 @@
      "docstring": "De zin woord per woord binnen breed (een lange zin breekt af). Geeft het aantal rijen; met s = None wordt er alleen gemeten.",
      "explanation": "Lays out the sentence word by word within the width; returns the rows (measures when s is None).",
      "calls": [
-      {"target": "leeravontuur/kern/frans/taalniveau.py::in_taal", "lines": [202]},
-      {"target": "leeravontuur/kern/frans/taalniveau.py::met_vertaling", "lines": [207]},
-      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.leg", "lines": [205]}
+      {"target": "leeravontuur/kern/frans/taalniveau.py::in_taal", "lines": [164]},
+      {"target": "leeravontuur/kern/frans/taalniveau.py::met_vertaling", "lines": [169]},
+      {"target": "leeravontuur/kern/werkwijze.py::hoofdletter", "lines": [160]},
+      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.leg", "lines": [167]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.put",
-       "lines": [209],
+       "lines": [171],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       }
@@ -528,14 +394,14 @@
      "external_calls": ["dict", "enumerate", "getattr", "len", "max"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.teken_vak", "lines": [132, 148, 157]}
+      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.teken_vak", "lines": [94, 110, 119]}
      ]
     },
     {
      "name": "leg",
      "qualname": "WerkwoordInvoer.leg",
      "kind": "method",
-     "lines": [213, 237],
+     "lines": [175, 199],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -550,18 +416,18 @@
      "docstring": "Stukken (t, rol, spatie ervoor, veld = breedte van een tekstvak, zone, streep = ▀ eronder) na elkaar binnen breed; past een stuk niet meer, dan op een nieuwe rij (stap rijen lager). Geeft het aantal rijen.",
      "explanation": "Lays out pieces one after another, wrapping to a new row; returns the rows.",
      "calls": [
-      {"target": "leeravontuur/terminal/tekst.py::leesbaar", "lines": [219]}
+      {"target": "leeravontuur/terminal/tekst.py::leesbaar", "lines": [181]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.put",
-       "lines": [231, 233],
+       "lines": [193, 195],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.tekstvak",
-       "lines": [228],
+       "lines": [190],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.tekstvak",
         "leeravontuur/terminal/scherm.py::Scherm.tekstvak"
@@ -570,7 +436,7 @@
       },
       {
        "expr": "s.zones.voeg",
-       "lines": [235],
+       "lines": [197],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -583,8 +449,8 @@
      "external_calls": ["len", "min"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.leg_zin", "lines": [205]},
-      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.teken_vak", "lines": [144]},
+      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.leg_zin", "lines": [167]},
+      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.teken_vak", "lines": [106]},
       {"caller": "tests/test_f9_frans.py::TestAsciiOveral.test_werkwoordzin", "lines": [132]}
      ]
     },
@@ -592,7 +458,7 @@
      "name": "stappen_regels",
      "qualname": "WerkwoordInvoer.stappen_regels",
      "kind": "method",
-     "lines": [239, 265],
+     "lines": [201, 227],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
@@ -603,8 +469,8 @@
      "docstring": "Het vak Stappen: per stap (tekst, rol, klik): ✔ gedaan (met het juiste antwoord eronder), ✘ niet gevonden, ▸ nu. Na het nakijken ook de vorm: ✔ of ✘, met de juiste vorm.",
      "explanation": "The Stappen box: ✔ done, ✘ not found, ▸ now, and after marking the form.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/taalniveau.py::in_het_frans", "lines": [258]},
-      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.juist_getypt", "lines": [250]}
+      {"target": "leeravontuur/kern/frans/taalniveau.py::in_het_frans", "lines": [220]},
+      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.juist_getypt", "lines": [212]}
      ],
      "unresolved_calls": [],
      "external_calls": ["enumerate", "len", "sum", "textwrap.wrap", "zip"],
@@ -615,7 +481,7 @@
      "name": "toets",
      "qualname": "WerkwoordInvoer.toets",
      "kind": "method",
-     "lines": [268, 331],
+     "lines": [230, 293],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -625,14 +491,14 @@
      "docstring": "",
      "explanation": "Key entry: clicks on options or words answer at once; F1 tip; Tab switches mode; for a word step ←/→ and Enter; for a choice step arrows, digits (and j/n for 't kofschip) and Enter; otherwise typing letters (apostrophe and hyphen allowed, at most 16) with Backspace and Enter.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/accenten.py::snelcode", "lines": [329]},
-      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [306, 325]},
+      {"target": "leeravontuur/kern/frans/accenten.py::snelcode", "lines": [291]},
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [268, 287]},
       {
        "target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.kies",
-       "lines": [273, 276, 292, 304, 309, 312, 321]
+       "lines": [235, 238, 254, 266, 271, 274, 283]
       },
-      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.volgende_tip", "lines": [279]},
-      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.wissel", "lines": [283]}
+      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.volgende_tip", "lines": [241]},
+      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.wissel", "lines": [245]}
      ],
      "unresolved_calls": [],
      "external_calls": ["int", "isinstance", "len", "max", "min"],
@@ -643,7 +509,7 @@
      "name": "wissel",
      "qualname": "WerkwoordInvoer.wissel",
      "kind": "method",
-     "lines": [333, 344],
+     "lines": [295, 306],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -656,14 +522,14 @@
      "external_calls": [".stappen", "enumerate", "len", "next"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.toets", "lines": [283]}
+      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.toets", "lines": [245]}
      ]
     },
     {
      "name": "kies",
      "qualname": "WerkwoordInvoer.kies",
      "kind": "method",
-     "lines": [347, 370],
+     "lines": [309, 332],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "antwoord", "kind": "positional", "default": null, "annotation": null}
@@ -673,18 +539,18 @@
      "docstring": "",
      "explanation": "Checks an answer for the current step via kern. Correct: moves on (or finishes at the last 'vorm' step). Wrong: records the attempt and diagnosis; the first time gives a tailored hint and stays; the second time shows the step's explanation and moves on (or finishes for the form).",
      "calls": [
-      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.klaar", "lines": [351, 366]},
-      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.volgende", "lines": [354, 370]}
+      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.klaar", "lines": [313, 328]},
+      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.volgende", "lines": [316, 332]}
      ],
      "unresolved_calls": [
-      {"expr": "self.W.nakijken", "lines": [349], "candidates": [], "candidates_count": 22}
+      {"expr": "self.W.nakijken", "lines": [311], "candidates": [], "candidates_count": 21}
      ],
      "external_calls": [".diagnose_stap", ".kort", ".nakijken_stap"],
      "dynamic": [],
      "called_by": [
       {
        "caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.toets",
-       "lines": [273, 276, 292, 304, 309, 312, 321]
+       "lines": [235, 238, 254, 266, 271, 274, 283]
       }
      ]
     },
@@ -692,7 +558,7 @@
      "name": "volgende",
      "qualname": "WerkwoordInvoer.volgende",
      "kind": "method",
-     "lines": [372, 376],
+     "lines": [334, 338],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -705,14 +571,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.kies", "lines": [354, 370]}
+      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.kies", "lines": [316, 332]}
      ]
     },
     {
      "name": "volgende_tip",
      "qualname": "WerkwoordInvoer.volgende_tip",
      "kind": "method",
-     "lines": [379, 380],
+     "lines": [341, 342],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -721,20 +587,20 @@
      "docstring": "",
      "explanation": "Gives the next tip of the current step (via StappenHulp.geef_tip).",
      "calls": [
-      {"target": "leeravontuur/terminal/stappenhulp.py::StappenHulp.geef_tip", "lines": [380]}
+      {"target": "leeravontuur/terminal/stappenhulp.py::StappenHulp.geef_tip", "lines": [342]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.toets", "lines": [279]}
+      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.toets", "lines": [241]}
      ]
     },
     {
      "name": "klaar",
      "qualname": "WerkwoordInvoer.klaar",
      "kind": "method",
-     "lines": [383, 398],
+     "lines": [345, 360],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "getypt", "kind": "positional", "default": null, "annotation": null}
@@ -744,16 +610,16 @@
      "docstring": "",
      "explanation": "Ends the question: checks the typed form, builds `extra` (tips, first wrong step, failed steps, direct mode) and the after-check explanation (headline plus the kern explanation). Returns the typed form as typed answer and number.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/taalniveau.py::tweetalig", "lines": [393]}
+      {"target": "leeravontuur/kern/frans/taalniveau.py::tweetalig", "lines": [355]}
      ],
      "unresolved_calls": [
-      {"expr": "self.W.nakijken", "lines": [385], "candidates": [], "candidates_count": 22},
-      {"expr": "self.W.uitleg", "lines": [397], "candidates": [], "candidates_count": 66}
+      {"expr": "self.W.nakijken", "lines": [347], "candidates": [], "candidates_count": 21},
+      {"expr": "self.W.uitleg", "lines": [359], "candidates": [], "candidates_count": 65}
      ],
      "external_calls": ["list"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.kies", "lines": [351, 366]}
+      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.kies", "lines": [313, 328]}
      ]
     }
    ]

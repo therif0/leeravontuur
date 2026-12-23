@@ -2,15 +2,12 @@
 foutmakers en de denkfouten, de vragen per leerjaar, de herhaalbak per woord en de stappen (foutenjager, splitsen)."""
 
 import curses
-import json
 import random
 import textwrap
 import unittest
 from unittest import mock
 
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
-from leeravontuur.kern import leerlijnen
-from leeravontuur.kern.onderwerp import ONDERWERPEN
 from leeravontuur.kern.taal import spelling as S
 try:
     from .test_schermen import ESC, OK, Basis, naar
@@ -82,12 +79,6 @@ class TestLijsten(unittest.TestCase):
 
 
 class TestLeerlijnen(unittest.TestCase):
-    def test_geldig(self):
-        for o in ONDERWERP.values():
-            pad = leerlijnen.MAP / f"{o.id}.json"
-            self.assertEqual(leerlijnen.valideer(json.loads(pad.read_text(encoding="utf-8"))), [])
-            self.assertIn(o.id, ONDERWERPEN)
-
     def test_stap_voor_stap_tot_het_vijfde(self):
         """Lettergrepen splitsen als stap op Makkelijk en Normaal (de ontwikkelaar 9/12, vraag 6); Moeilijk typt meteen."""
         o = S.LETTERGREEP

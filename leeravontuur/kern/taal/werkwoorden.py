@@ -15,6 +15,8 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
+from ..werkwijze import hoofdletter
+
 PAD = Path(__file__).resolve().parent.parent.parent / "inhoud" / "taal" / "werkwoorden.json"
 KOFSCHIP = "'t kofschip"
 KOF_LETTERS = "tkfschpx"   # de medeklinkers van 't kofschip (en de x van faxen)
@@ -181,7 +183,7 @@ class WwZin:
     def vol(self, vorm=None):
         """De zin met de vorm ingevuld (met een hoofdletter als de zin ermee begint)."""
         vorm = self.antwoord if vorm is None else vorm
-        return _plak(self.voor, vorm if self.voor else vorm[:1].upper() + vorm[1:], self.na)
+        return _plak(self.voor, vorm if self.voor else hoofdletter(vorm), self.na)
 
     @property
     def ww(self):
@@ -195,10 +197,6 @@ class WwZin:
 def _plak(voor, midden, na):
     uit = f"{voor} {midden}".strip()
     return uit + na if na[:1] in ".?!," else f"{uit} {na}"
-
-
-def _hoofd(tekst):
-    return tekst[:1].upper() + tekst[1:]
 
 
 def vorm_van(w, vorm, persoon):
@@ -233,11 +231,11 @@ def maak_zin(w, vorm, rng=random, personen=PERSONEN, patronen=PATRONEN, omzetten
         hulp = vorm_van(ww(w["hulp"]), "tt", persoon)
         tijd = "vroeger" if w.get("vroeger") else rng.choice(VD_WOORDEN)
         if patroon == "inversie":
-            voor, na = f"{_hoofd(tijd)} {hulp} {o} {rest}", "."
+            voor, na = f"{hoofdletter(tijd)} {hulp} {o} {rest}", "."
         elif patroon == "vraag":
-            voor, na = f"{_hoofd(hulp)} {o} {tijd} {rest}", "?"
+            voor, na = f"{hoofdletter(hulp)} {o} {tijd} {rest}", "?"
         else:
-            voor, na = f"{_hoofd(o)} {hulp} {tijd} {rest}", "."
+            voor, na = f"{hoofdletter(o)} {hulp} {tijd} {rest}", "."
         return WwZin(voor, na, w["inf"], vorm, persoon, o, w["vd"], patroon)
     if omzetten:  # de zin moet in de twee tijden kloppen: geen "gisteren" of "nu"
         tijd = rng.choice(BEGIN) if patroon == "inversie" else ""
@@ -248,11 +246,11 @@ def maak_zin(w, vorm, rng=random, personen=PERSONEN, patronen=PATRONEN, omzetten
     else:
         tijd = rng.choice(TT_WOORDEN) if patroon == "inversie" or rng.random() < 0.3 else ""
     if patroon == "inversie":
-        voor, na = _hoofd(tijd), f"{o} {rest}."
+        voor, na = hoofdletter(tijd), f"{o} {rest}."
     elif patroon == "vraag":
         voor, na = "", f"{o} {tijd + ' ' if tijd else ''}{rest}?"
     else:
-        voor, na = _hoofd(o), f"{tijd + ' ' if tijd else ''}{rest}."
+        voor, na = hoofdletter(o), f"{tijd + ' ' if tijd else ''}{rest}."
     return WwZin(voor, na, w["inf"], vorm, persoon, o, vorm_van(w, vorm, persoon), patroon, omzetten)
 
 

@@ -6,7 +6,7 @@ import textwrap
 
 from ..kern import verhaal as V
 from ..kern.wiskunde import vraagstukken as VS
-from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, teken_van
+from .scherm import BACKSPACE, ENTER, HULP, teken_van
 from .vraagstuk import _MetTip
 
 
@@ -24,10 +24,6 @@ class SpeurInvoer(_MetTip):
         self.fouten, self.diagnose, self.cursor_pos = 0, None, None
         self.uitleg_na, self.extra = [], None
         self.hint = self.HINT_REGEL
-
-    def knoppen(self):
-        return [("↑↓", "kiezen", None), ("Enter", "ok", ENTER_TOETS), ("F1", "leerstof" if self.tip_aan else "tip", HULP),
-                ("Esc", "stoppen", ESC)]
 
     def toets(self, k):
         if k == HULP:

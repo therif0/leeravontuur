@@ -20,7 +20,7 @@ from functools import lru_cache
 
 from .. import kaartjesmaker as KM
 from ..kaartjes import Kaartjes, juiste, laad_lijst, normaal
-from ..werkwijze import met_punt
+from ..werkwijze import hoofdletter, met_punt
 
 DENKFOUTEN_WB = {
     "wd_omgekeerd": "bij een synoniem het tegenovergestelde gekozen (blij = verdrietig)",
@@ -307,7 +307,7 @@ TEKST_TM = {
 def _zin(tekst):
     """Een hoofdletter vooraan en een punt achteraan (voor de uitleg)."""
     t = tekst.strip()
-    return (t[:1].upper() + t[1:]).rstrip(".") + "."
+    return hoofdletter(t).rstrip(".") + "."
 
 
 class UitdrukkingenSpreekwoorden(Kaartjes):

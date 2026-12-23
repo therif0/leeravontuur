@@ -8,6 +8,7 @@ from ..getal import fmt, lees_getal
 from ..klad import oplossing_van
 from ..modellen import Invultabel, invul_tekst, invul_waarden, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
+from ..werkwijze import hoofdletter
 from .procenten import geld
 from .vraagstukken import _naam
 
@@ -180,7 +181,7 @@ class Verhoudingen(Onderwerp):
             if val >= 0.15 and p1 != p2 and (a1 > a2) == (p1 < p2):
                 break  # de valkuil: meer, maar verhoudingsgewijs minder
         juist = gelijk if p1 == p2 else g1 if p1 > p2 else g2
-        tekst = " ".join([_hoofd(zin.format(g=g1, a=int(a1), n=n1)), _hoofd(zin.format(g=g2, a=int(a2), n=n2)), vraag])
+        tekst = " ".join([hoofdletter(zin.format(g=g1, a=int(a1), n=n1)), hoofdletter(zin.format(g=g2, a=int(a2), n=n2)), vraag])
         d = {"soort": "relatief", "groepen": [g1, g2], "a": [int(a1), int(a2)], "n": [n1, n2], "pct": [p1, p2],
              "onderwerp": "relatief", "klad": "nee"}
         return Vraag(self.id, f"{self.id}:relatief:{int(a1)}/{n1}:{int(a2)}/{n2}:{g1}", tekst, invoer="meerkeuze",
@@ -267,7 +268,7 @@ class Verhoudingen(Onderwerp):
                       GEEN: "Het ene hangt niet op een vaste manier af van het andere: niet evenredig."}
             return [uitleg[d["juist"]]]
         g, a, n, pct = d["groepen"], d["a"], d["n"], d["pct"]
-        return [f"{_hoofd(g[0])}: {a[0]} van de {n[0]} = {pct[0]} %. {_hoofd(g[1])}: {a[1]} van de {n[1]} = {pct[1]} %.",
+        return [f"{hoofdletter(g[0])}: {a[0]} van de {n[0]} = {pct[0]} %. {hoofdletter(g[1])}: {a[1]} van de {n[1]} = {pct[1]} %.",
                 "Kijk niet naar het aantal, maar naar het deel van het geheel (de breuk of het procent)."]
 
     def oplossing(self, v):
@@ -303,11 +304,6 @@ class Verhoudingen(Onderwerp):
         return {"tabel": "VERHOUDINGSTABEL", "regel_van_drie": "REGEL VAN DRIE",
                 "soort_evenredig": "RECHT OF OMGEKEERD EVENREDIG", "gelijke_verhouding": "GELIJKE VERHOUDINGEN",
                 "relatief": "VERHOUDINGSGEWIJS VERGELIJKEN"}.get(v.data.get("soort"), self.spiek_kop)
-
-
-def _hoofd(tekst):
-    """Een hoofdletter vooraan (alleen de eerste letter: "zak A" → "Zak A")."""
-    return tekst[:1].upper() + tekst[1:]
 
 
 def _ggd(a, b):

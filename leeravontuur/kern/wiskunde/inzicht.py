@@ -15,17 +15,17 @@ import json
 import re
 from decimal import Decimal
 from fractions import Fraction
-from pathlib import Path
 
 from ..getal import fmt, fmt_groot
 from ..klad import oplossing_van
 from ..modellen import meerkeuze
 from ..onderwerp import Vraag
+from ..werkwijze import hoofdletter
+from .vraagstukken import MAP
 
 D = Decimal
-_MAP = Path(__file__).resolve().parent.parent.parent / "inhoud" / "vraagstukken"
-VERHALEN = json.loads((_MAP / "bewerkingsverhalen.json").read_text(encoding="utf-8"))
-NAMEN = json.loads((_MAP / "werelden.json").read_text(encoding="utf-8"))["namen"]
+VERHALEN = json.loads((MAP / "bewerkingsverhalen.json").read_text(encoding="utf-8"))
+NAMEN = json.loads((MAP / "werelden.json").read_text(encoding="utf-8"))["namen"]
 OPS = ("+", "−", "×", ":")
 
 TAFEL_SOORTEN = ("rest", "namen", "volgorde", "verhaal")
@@ -167,7 +167,7 @@ def uitleg_namen(d):
     op, zin, wat = NAAM_OP[d["naam"]]
     a, b = d["a"], d["b"]
     zin = zin.format(a=fmt_groot(D(a)), b=fmt_groot(D(b)))
-    return [f"{zin[0].upper() + zin[1:]} is de uitkomst van {wat}: {fmt_groot(D(a))} {op} {fmt_groot(D(b))} = "
+    return [f"{hoofdletter(zin)} is de uitkomst van {wat}: {fmt_groot(D(a))} {op} {fmt_groot(D(b))} = "
             f"{fmt_groot(_getal(reken(a, op, b)))}.",
             "som = +   verschil = −   product = ×   quotiënt = :"]
 

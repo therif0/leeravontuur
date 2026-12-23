@@ -19,11 +19,12 @@ from dataclasses import asdict, dataclass
 from ..modellen import meerkeuze
 from ..onderwerp import Vraag
 from ..taal.werkwoorden import GAT, Stap
+from ..werkwijze import hoofdletter
 from . import accenten as A
 from . import consignes as C
 from . import taalniveau as T
 from . import werkwoorden as F
-from .werkwoorden import KORT, hoofd, klinker, lijst, regelmatig, ww
+from .werkwoorden import KORT, klinker, lijst, regelmatig, ww
 
 LIJST = F.LIJST
 FRANS = True
@@ -225,13 +226,13 @@ def zin_in_tijd(z, tijd, met_tijdwoord=True):
     """De volledige zin in een tijd: p = nu (zonder tijdwoord), f of c (met Demain/Hier als met_tijdwoord)."""
     if tijd == "p":
         vorm = ww(z.inf)["vormen"][z.persoon]
-        voor = ("J'" if klinker(vorm) else "Je") if z.persoon == 0 else hoofd(z.o)
+        voor = ("J'" if klinker(vorm) else "Je") if z.persoon == 0 else hoofdletter(z.o)
         sep = "" if voor.endswith("'") else " "
         return f"{voor}{sep}{vorm} {z.rest}"
     t = TijdZin(z.o, z.persoon, z.vnw, z.inf, z.rest, tijd)
     if met_tijdwoord:
         return t.vol()
-    voor = ("J'" if klinker(t.eerste) else "Je") if z.persoon == 0 else hoofd(z.o)
+    voor = ("J'" if klinker(t.eerste) else "Je") if z.persoon == 0 else hoofdletter(z.o)
     sep = "" if voor.endswith("'") else " "
     return f"{voor}{sep}{t.vorm} {z.rest}"
 
@@ -583,27 +584,6 @@ class _Tijden(F._Werkwoorden):
     def maak_met(self, p, rng, data=None):
         vorm = rng.choice(p["vormen"])
         return self.stel(self.kies_zin(p, rng, data), p, rng, vorm)
-
-    def nakijken(self, v, getal):
-        if v.invoer == "meerkeuze":
-            return getal == v.antwoord
-        return nakijken(zin_van(v), getal)
-
-    def diagnose(self, v, getal):
-        return diagnose_vorm(zin_van(v), getal)
-
-    def uitleg(self, v):
-        return uitleg(zin_van(v))
-
-    def tips(self, v):
-        return list(stappen(zin_van(v), False)[0].tips)
-
-    def spiekbrief(self):
-        return _brief()
-
-    def kop_op_spiekbrief(self, v):
-        kop = v.data.get("spiek_kop") or stappen(zin_van(v), False)[0].kop
-        return kop if kop in {t for t, rol in _brief() if rol == "accent"} else None
 
 
 class FuturProche(_Tijden):

@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/stappenhulp.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 48,
- "source_sha256": "d496a50aae897129d5327d8e10606b9527130c810813b21cd43a66805315c14a",
+ "lines": 89,
+ "source_sha256": "e8d0ab5c533980f4fbf5050a25364a51337ea5690e693f3e0c239373b91adeb6",
  "purpose": "What input objects with their own steps (Zinsdelen, Werkwoordspelling) share: hints per step, the cheat sheet after the last hint, and the switches the Oefenaar sets from the Hulp object.",
  "details": "Added in the 'opruimen' cleanup so a new object (Woordsoorten later) does not make a third copy. StappenHulp extends Plaats (invoer.py) and sets the flags the Oefenaar reads: eigen_tekst (draws the question itself), eigen_tip (F1 goes to the object), geen_tweede_kans (it checks step by step with its own second chance) and vraag_is_zin (the report shows the sentence as the question). Subclasses call begin_hulp in their constructor and geef_tip when F1 is pressed.",
  "module_docstring": "Wat een invoer-object met eigen stappen deelt (Zinsdelen, Werkwoordspelling): de tips per stap, de spiekbrief na de laatste tip en de schakelaars die de Oefenaar volgens de `Hulp` zet. Zo maakt een nieuw object (Woordsoorten …) geen derde …",
@@ -16,6 +16,14 @@
    "line": 5,
    "resolves_to": ["leeravontuur/terminal/invoer.py"],
    "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["ENTER_TOETS", "ESC", "HULP", "TAB"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
   }
  ],
  "imported_by": [
@@ -25,29 +33,39 @@
   "leeravontuur/terminal/zinsdelen.py",
   "tests/test_invoer_objecten.py"
  ],
- "module_calls": [],
- "constants": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["ord"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "SPATIE",
+   "line": 8,
+   "value_type": "Call",
+   "value_preview": "ord(' ')",
+   "explanation": "The key code of the space bar (mark a word on or off)."
+  }
+ ],
  "registries": [],
  "classes": [
   {
    "name": "StappenHulp",
    "qualname": "StappenHulp",
-   "lines": [8, 48],
+   "lines": [11, 51],
    "bases": ["Plaats"],
    "decorators": [],
    "docstring": "",
    "explanation": "Mixin/base class of step-by-step input objects: hints, cheat sheet access and the help switches.",
    "attributes": [
-    {"name": "x0", "line": 9, "scope": "class", "value_preview": "4"},
-    {"name": "geen_tweede_kans", "line": 10, "scope": "class", "value_preview": "True"},
-    {"name": "vraag_is_zin", "line": 11, "scope": "class", "value_preview": "True"},
-    {"name": "tip_getoond", "line": 15, "scope": "instance", "value_preview": null},
-    {"name": "tweede_kans", "line": 16, "scope": "instance", "value_preview": null},
-    {"name": "spiekbrief_aan", "line": 17, "scope": "instance", "value_preview": null},
-    {"name": "aantal_tips", "line": 18, "scope": "instance", "value_preview": null},
-    {"name": "tips", "line": 27, "scope": "instance", "value_preview": null},
-    {"name": "tiptekst", "line": 28, "scope": "instance", "value_preview": null},
-    {"name": "tip_nr", "line": 29, "scope": "instance", "value_preview": null}
+    {"name": "x0", "line": 12, "scope": "class", "value_preview": "4"},
+    {"name": "geen_tweede_kans", "line": 13, "scope": "class", "value_preview": "True"},
+    {"name": "vraag_is_zin", "line": 14, "scope": "class", "value_preview": "True"},
+    {"name": "tip_getoond", "line": 18, "scope": "instance", "value_preview": null},
+    {"name": "tweede_kans", "line": 19, "scope": "instance", "value_preview": null},
+    {"name": "spiekbrief_aan", "line": 20, "scope": "instance", "value_preview": null},
+    {"name": "aantal_tips", "line": 21, "scope": "instance", "value_preview": null},
+    {"name": "tips", "line": 30, "scope": "instance", "value_preview": null},
+    {"name": "tiptekst", "line": 31, "scope": "instance", "value_preview": null},
+    {"name": "tip_nr", "line": 32, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {
@@ -60,7 +78,7 @@
      "name": "begin_hulp",
      "qualname": "StappenHulp.begin_hulp",
      "kind": "method",
-     "lines": [13, 18],
+     "lines": [16, 21],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -73,7 +91,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.__init__", "lines": [54]},
+      {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.__init__", "lines": [53]},
       {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.__init__", "lines": [43]},
       {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.__init__", "lines": [47]},
       {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.__init__", "lines": [52]}
@@ -83,7 +101,7 @@
      "name": "geef_tip",
      "qualname": "StappenHulp.geef_tip",
      "kind": "method",
-     "lines": [20, 32],
+     "lines": [23, 35],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "tips", "kind": "positional", "default": null, "annotation": null},
@@ -98,8 +116,8 @@
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.toets", "lines": [255]},
-      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.volgende_tip", "lines": [380]},
+      {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.toets", "lines": [216]},
+      {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.volgende_tip", "lines": [342]},
       {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.volgende_tip", "lines": [412]},
       {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.volgende_tip", "lines": [486]}
      ]
@@ -108,7 +126,7 @@
      "name": "tips_op",
      "qualname": "StappenHulp.tips_op",
      "kind": "property",
-     "lines": [35, 37],
+     "lines": [38, 40],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -126,7 +144,7 @@
      "name": "spiekbrief_bekeken",
      "qualname": "StappenHulp.spiekbrief_bekeken",
      "kind": "method",
-     "lines": [39, 42],
+     "lines": [42, 45],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -144,7 +162,7 @@
      "name": "hulp",
      "qualname": "StappenHulp.hulp",
      "kind": "method",
-     "lines": [44, 45],
+     "lines": [47, 48],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null}
@@ -163,7 +181,7 @@
      "name": "rijen",
      "qualname": "StappenHulp.rijen",
      "kind": "method",
-     "lines": [47, 48],
+     "lines": [50, 51],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -173,6 +191,163 @@
      "explanation": "No extra rows.",
      "calls": [],
      "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "StapVoorStap",
+   "qualname": "StapVoorStap",
+   "lines": [54, 89],
+   "bases": ["StappenHulp"],
+   "decorators": [],
+   "docstring": "Een vraag in stappen (`stappen`, een lijst uit de kern; `stap` = de hoeveelste): een keuze, een woord aanduiden of typen, met Tab = meteen typen (`kan_wisselen`, `direct`).",
+   "explanation": "A question in steps that come from the kern (Werkwoordspelling, French verbs, Spelling): the current step, the keys, Tab = type at once.",
+   "attributes": [
+    {"name": "stappen_breed", "line": 57, "scope": "class", "value_preview": "None"},
+    {"name": "stappen_hoog", "line": 58, "scope": "class", "value_preview": "None"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "nu",
+     "qualname": "StapVoorStap.nu",
+     "kind": "property",
+     "lines": [61, 62],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "The step that is asked now.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len", "min"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "knoppen",
+     "qualname": "StapVoorStap.knoppen",
+     "kind": "method",
+     "lines": [64, 72],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The keys at the bottom for the current kind of step: choose, point at a word, mark words, or type.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "toon_stappen",
+     "qualname": "StapVoorStap.toon_stappen",
+     "kind": "property",
+     "lines": [75, 77],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "Meteen typen (Tab, of Moeilijk) is één stap: dan geen vak Stappen (het maatje krijgt de kolom).",
+     "explanation": "Whether the Stappen panel is shown: only with more than one step.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tab_tekst",
+     "qualname": "StapVoorStap.tab_tekst",
+     "kind": "method",
+     "lines": [79, 80],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The text for Tab: back to the steps, or type at once.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tip_aantal",
+     "qualname": "StapVoorStap.tip_aantal",
+     "kind": "method",
+     "lines": [82, 83],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "How many tips the current step has (at least 1).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "spiek_kop",
+     "qualname": "StapVoorStap.spiek_kop",
+     "kind": "method",
+     "lines": [85, 86],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The heading where the cheat sheet opens for this step.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "vak_hoogte",
+     "qualname": "StapVoorStap.vak_hoogte",
+     "kind": "method",
+     "lines": [88, 89],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "breed", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "examen", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The height of the work area: draws it without a screen and counts the rows.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.teken_vak",
+       "lines": [89],
+       "candidates": [
+        "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.teken_vak",
+        "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.teken_vak",
+        "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.teken_vak",
+        "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.teken_vak"
+       ],
+       "candidates_count": 4
+      }
+     ],
      "external_calls": [],
      "dynamic": [],
      "called_by": []

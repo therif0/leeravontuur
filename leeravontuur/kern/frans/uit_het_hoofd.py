@@ -168,8 +168,7 @@ class _VanBuiten(Onderwerp):
     def regels(self):
         raise NotImplementedError
 
-    def jaar_naam(self, jaar):
-        return JAAR_NAAM.get(jaar) or super().jaar_naam(jaar)
+    jaar_namen = JAAR_NAAM
 
     # ---- de vraag --------------------------------------------------------------------------------------------------
     def groep(self, i):
@@ -180,8 +179,7 @@ class _VanBuiten(Onderwerp):
         return {"onderwerp": rng.choices(groepen, weights=[gewichten.get(g, 1.0) for g in groepen], k=1)[0]}
 
     def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":", 1)
-        return delen[1] if len(delen) == 2 and delen[0] == self.id and delen[1].startswith(PREFIX + "/") else None
+        return self.groep_van_sleutel(sleutel, PREFIX)
 
     def maak_met(self, p, rng, data=None):
         regels = self.regels()

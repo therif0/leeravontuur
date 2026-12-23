@@ -1,4 +1,5 @@
-"""Geen dode code: elke functie, klasse en constante van het programma wordt ergens gebruikt, en elke import ook.
+"""Geen dode code: elke functie, klasse en constante van het programma wordt ergens gebruikt, en elke import ook. En geen
+kopieën van een functie.
 Alleen de standaardbibliotheek (dus geen pyflakes nodig)."""
 
 import ast
@@ -54,6 +55,17 @@ class TestOpgeruimd(unittest.TestCase):
         dood = [f"{p.name}: {n}" for p, s in PROGRAMMA.items() for n in gemaakt(ast.parse(s))
                 if aantal[n] == 1 and n not in MAG and n not in soorten]
         self.assertEqual(dood, [], "nergens gebruikt: weg ermee")
+
+    def test_geen_kopieen(self):
+        """Dezelfde functie van 4 regels of meer op twee plaatsen: zet ze samen op één plaats."""
+        plaatsen = collections.defaultdict(list)
+        for p, s in PROGRAMMA.items():
+            for n in ast.walk(ast.parse(s)):
+                if isinstance(n, ast.FunctionDef):
+                    inhoud = n.body[1:] if ast.get_docstring(n) else n.body
+                    if inhoud and n.end_lineno - inhoud[0].lineno >= 3:
+                        plaatsen[ast.dump(ast.Module(inhoud, []))].append(f"{p.name}: {n.name}")
+        self.assertEqual([p for p in plaatsen.values() if len(p) > 1], [])
 
     def test_de_uitzonderingen_zijn_nodig(self):
         elders = {n for s in ELDERS.values() for n in namen(s)}

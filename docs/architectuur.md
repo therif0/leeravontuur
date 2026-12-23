@@ -272,7 +272,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   precies een pagina (dat bewaakt `tests/test_t8_lezen.py`) en de vragen gaan door elkaar over de pagina's. Waar de tekst openligt als een vraag
   begint, staat in de stand van de lopende reeks (`Stand.blad`). `zelf_kiezen = False` voor Tekstsoorten en Frans › Korte teksten.
 - Een object met eigen stappen (Zinsdelen, Werkwoordspelling, later Woordsoorten) erft van
-  `terminal/stappenhulp.StappenHulp` (tips per stap, spiekbrief, de schakelaars van de `Hulp`).
+  `terminal/stappenhulp.StappenHulp` (tips per stap, spiekbrief, de schakelaars van de `Hulp`); met een denkschema uit de kern `StapVoorStap` (stap, toetsen, Tab).
 - **Taal** (0.25, het plan in `docs/taal.md`; de ontwikkelaar: thuis het katholieke leerplan):
   - `kern/taal/zinnen.py`: `Zin` (woorden met hun woordsoort + `Deel`en; volledig ontleed, de pv hoort bij het
     gezegde) en de **haakjes** (`[o De juf] [pv geeft] [lv een boek].`, `lees_haakjes`/`Zin.haakjes`), met fouten in

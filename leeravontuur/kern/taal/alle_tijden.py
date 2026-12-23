@@ -16,6 +16,7 @@ T11 (0.65): de onvoltooid tegenwoordige toekomende tijd (ottt: zal, zult of zull
 
 import random
 
+from ..werkwijze import hoofdletter
 from . import werkwoorden as WW
 from .werkwoorden import GAT, MENSEN, WwZin, ww, vorm_van
 
@@ -87,7 +88,7 @@ def keuzes(tijd, tijden, rng):
 def zin_in(w, tijd, o, persoon, rest):
     """De volledige zin: "Noor heeft in het park gefietst." """
     d = delen(w, tijd, persoon)
-    o = o[:1].upper() + o[1:]
+    o = hoofdletter(o)
     if len(d) == 1:
         return f"{o} {d[0]} {rest}."
     return f"{o} {d[0]} {rest} {d[1]}."
@@ -139,8 +140,7 @@ def maak(soort, p, rng=random, tijd=None):
                 tijd = rng.choice([t for t in ("vtt", "vvt") if t in tijden] or ["vtt"])
                 data["tijd"] = tijd
             vorm = "tt" if tijd == "vtt" else "vt"
-            o_hoofd = o[:1].upper() + o[1:]
-            tekst = f"{o_hoofd} {GAT} {rest} {w['vd']}. (hebben of zijn?)"
+            tekst = f"{hoofdletter(o)} {GAT} {rest} {w['vd']}. (hebben of zijn?)"
             opties = [vorm_van(ww("hebben"), vorm, persoon), vorm_van(ww("zijn"), vorm, persoon)]
             return tekst, hulp_vorm(w, tijd, persoon), data, "meerkeuze", opties
         # zet: de zin staat in een andere tijd

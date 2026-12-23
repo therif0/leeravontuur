@@ -4,6 +4,7 @@ import curses
 import os
 import tempfile
 import unittest
+from unittest import mock
 
 
 from leeravontuur.kern import lopend
@@ -109,6 +110,12 @@ class Basis(unittest.TestCase):
             if o.algemeen("laatste_kind") is None:
                 o.zet_algemeen("laatste_kind", kind.id)
         return o
+
+    def speel_vast(self, o, maak, toetsen, **opties):
+        """Een reeks van onderwerp o waarin elke vraag `maak()` is. Geeft (nepscherm, de laatste antwoorden)."""
+        with mock.patch.object(type(o), "maak_met", side_effect=lambda p, rng, data=None: maak()):
+            scherm, app = self.speel([*naar(o.id, "Enter", niveau=OK), *toetsen, ESC, ESC, ESC], **opties)
+        return scherm, app.opslag.recente_antwoorden(app.kind.id, o.id, 5)
 
     def speel(self, toetsen, opslag=None, voorrang=None, klokvenster=None, **scherm_opties):
         """Speelt de toetsen af. Geeft (nepscherm, app). Stopt netjes als de toetsen op zijn.
@@ -475,7 +482,6 @@ class TestVraagstuk(Basis):
     def setUp(self):
         super().setUp()
         import random
-        from unittest import mock
         from leeravontuur.kern.wiskunde import vraagstukken as VS
         o = VS.VRAAGSTUKKEN
         self.v = o.maak_met(o.parameters("5"), random.Random(8), {"structuur": "wisselgeld", "variant": "meer"})
@@ -555,7 +561,6 @@ class TestSpeurneusEnSchatten(Basis):
 
     def test_schatten_met_de_muis(self):
         import random
-        from unittest import mock
         from leeravontuur.kern.wiskunde import vraagstukken as VS
         v = VS.SCHATTEN.maak("5", rng=random.Random(3))
         patch = mock.patch.object(VS.SCHATTEN, "maak", return_value=v)
@@ -576,7 +581,6 @@ class TestKlok(Basis):
     def vaste_vraag(self, soort, t):
         import random
         from decimal import Decimal
-        from unittest import mock
         from leeravontuur.kern.modellen import Wijzerklok
         from leeravontuur.kern.wiskunde import klok as K
         v = K.KLOK.maak_met(K.KLOK.parameters("5"), random.Random(1), {"soort": soort, "t": t})
@@ -704,7 +708,6 @@ class TestWerkwijze(Basis):
     """De vaste werkwijze in elke oefening: klad met Tab, getrapte tips, een tweede kans en "Zo kan het:"."""
 
     def vast(self, o, v):
-        from unittest import mock
         patch = mock.patch.object(o, "maak", return_value=v)
         patch.start()
         self.addCleanup(patch.stop)
@@ -920,7 +923,6 @@ class TestWerkwijze(Basis):
                 if v is None or v.invoer in INVOER_OBJECTEN or v.invoer == "janee":
                     continue
                 with self.subTest(oid=oid, jaar=jaar, vraag=v.tekst):
-                    from unittest import mock
                     from leeravontuur.kern.wiskunde.echt import MatenMetEcht
                     # Meten in het echt staat in Maten gemengd: daar is dan elke vraag een vraag in het echt
                     with mock.patch.object(o, "maak", return_value=v), mock.patch.object(MatenMetEcht, "KANS", 1):
@@ -1061,7 +1063,6 @@ class TestWerkwijze(Basis):
                 if v is None or v.invoer in INVOER_OBJECTEN:
                     continue
                 with self.subTest(oid=oid, jaar=jaar, vraag=v.tekst):
-                    from unittest import mock
                     from leeravontuur.kern.wiskunde.echt import MatenMetEcht
                     # Meten in het echt staat in Maten gemengd: daar is dan elke vraag een vraag in het echt
                     with mock.patch.object(o, "maak", return_value=v), mock.patch.object(MatenMetEcht, "KANS", 1):
@@ -1106,7 +1107,6 @@ class TestNumeriekKlavier(Basis):
 
     def setUp(self):
         super().setUp()
-        from unittest import mock
         from leeravontuur.terminal import scherm
         patch = mock.patch.object(scherm, "KLAVIER", scherm.KLAVIER_PDCURSES)  # zoals op Windows
         patch.start()
@@ -1138,14 +1138,12 @@ class TestNumeriekKlavier(Basis):
 
     def test_elders_ongewijzigd(self):
         """Op Linux en macOS (ncurses) blijven die codes wat ze zijn."""
-        from unittest import mock
         from leeravontuur.terminal import scherm
         with mock.patch.object(scherm, "KLAVIER", {}):
             self.assertEqual(self.toetsen([463, 459]), [463, 459])
 
     def test_linux_op_naam(self):
         """ncurses: het klavier in toepassingsmodus geeft extra toetsen (code boven KEY_MAX) met een naam."""
-        from unittest import mock
         from leeravontuur.terminal import scherm
         from leeravontuur.terminal.scherm import teken_van
         namen = {583: b"kpADD", 585: b"kpDIV", 587: b"kpMUL", 588: b"kpSUB", 586: b"kpDOT", 600: b"kRIT5"}

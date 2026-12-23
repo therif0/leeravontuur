@@ -1231,7 +1231,19 @@ SPIEKBRIEF = [
 ]
 
 
-class Vraagstukken(Onderwerp):
+class _MetVerhaal(Onderwerp):
+    """Wat Oplossen, de Speurneus en Schatten delen: de structuur van het verhaal is het onderdeel (diagnose, gewichten)."""
+
+    def kies_onderwerp(self, gewichten, p, rng):
+        return VRAAGSTUKKEN.kies_onderwerp(gewichten, p, rng)
+
+    def onderwerp_van_sleutel(self, sleutel):
+        """De structuur, zonder de variant ("samen/3" → "samen")."""
+        onderdeel = super().onderwerp_van_sleutel(sleutel)
+        return onderdeel and onderdeel.split("/")[0]
+
+
+class Vraagstukken(_MetVerhaal):
     id = "wiskunde.vraagstukken.oplossen"
     lang = True
     naam = "Vraagstukken oplossen"
@@ -1271,10 +1283,6 @@ class Vraagstukken(Onderwerp):
                          "", {"structuur": structuur, "variant": variant, "onderwerp": structuur}, invoer="vraagstuk",
                          model=model, verwacht_tekst=verwacht)
         raise RuntimeError("geen vraagstuk gevonden")  # komt niet voor (de tests maken er duizenden)
-
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1].split("/")[0] if len(delen) >= 3 and delen[0] == self.id else None
 
     def lees(self, tekst):
         return lees_antwoord(tekst)
@@ -1358,7 +1366,7 @@ def regel_tekst(model, st, op, ops, r):
     return f" {op} ".join(t) + f" = {uit}"
 
 
-class Speurneus(Onderwerp):
+class Speurneus(_MetVerhaal):
     id = "wiskunde.vraagstukken.speurneus"
     lang = True
     naam = "Speurneus: zoek de fout"
@@ -1367,13 +1375,6 @@ class Speurneus(Onderwerp):
     denkfouten = {"vs_speur_regel": "de foute regel niet gevonden", "vs_speur_reden": "de fout gevonden, maar niet waarom",
                   "vs_speur_niets": "een fout gezien waar er geen was", "vs_speur_gemist": "de fout niet gezien"}
     vast = ("structuur", "variant")
-
-    def kies_onderwerp(self, gewichten, p, rng):
-        return VRAAGSTUKKEN.kies_onderwerp(gewichten, p, rng)
-
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1].split("/")[0] if len(delen) >= 3 and delen[0] == self.id else None
 
     def maak_met(self, p, rng, data=None):
         for poging in range(200):
@@ -1515,7 +1516,7 @@ STIP_ZICHTBAAR = 3  # seconden
 DINGEN = ["schriften", "boeken", "potten verf", "zakjes snoep", "tickets", "balpennen", "puzzels", "kaarten"]
 
 
-class Schatten(Onderwerp):
+class Schatten(_MetVerhaal):
     id = "wiskunde.vraagstukken.schatten"
     naam = "Schatten en controleren"
     spiek_kop = "KAN DAT KLOPPEN?"
@@ -1527,13 +1528,6 @@ class Schatten(Onderwerp):
                   "vs_grootte": "een maat verkeerd geschat (vergelijk met iets dat je kent)",
                   "vs_aantal": "een aantal stippen verkeerd geschat"}
     vast = ("structuur", "variant", "soort")
-
-    def kies_onderwerp(self, gewichten, p, rng):
-        return VRAAGSTUKKEN.kies_onderwerp(gewichten, p, rng)
-
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1].split("/")[0] if len(delen) >= 3 and delen[0] == self.id else None
 
     def maak_met(self, p, rng, data=None):
         kaal = (data or {}).get("soort")
