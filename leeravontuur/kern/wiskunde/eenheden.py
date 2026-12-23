@@ -470,6 +470,11 @@ def omzetting(v):
     return v.data["omzetting"] if hasattr(v, "data") else v
 
 
+def keuze(maat):
+    """(eenheden, naam) van een oefening zoals ze bewaard wordt; maat = een soort (SOORTEN) of "alles" (Maten gemengd)."""
+    return ("alles", "Door elkaar") if maat == "alles" else (EENHEDEN[maat], NAMEN[maat])
+
+
 class Maten:
     """Maten (de eenheden omzetten) als onderwerp van de Oefenaar: dezelfde namen als een Onderwerp. eenheden = de
     gekozen eenheden (None = alle eenheden van het leerjaar), tabel = in de eenhedentabel. Een reeks maakt de vragen

@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.37.1 — Maten gemengd stopt niet meer
+- Bij *Maten gemengd* kwam bij sommige vragen (een schaal aflezen, bruto en netto) na je antwoord *Oei, er ging iets mis*, en dan het menu. Nu gaat de
+  oefening gewoon verder. Je antwoord was wel bewaard.
+- Ook *Dit leerde ik nog niet* (`F5`) › *Leg het me uit* werkt nu bij die vragen.
+
 ## 1.37.0 — De spin is een echte spin
 - *Vul de spin aan* (Getallenkennis en Plaatswaarde) was een tabel met 4 rijen. Nu staat het getal in het midden, in het lijf van een spinnetje,
   en elke poot is een zin met een vakje erin: *[400000] minder dan 1 000 000*.

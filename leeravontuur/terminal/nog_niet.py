@@ -91,8 +91,9 @@ class NogNiet:
         """De oefening op Makkelijk, zoals ▶ Verder ze onthoudt."""
         vorm = "reeks" if "reeks" in x.modi else "vrij"
         if x.opslag[0] == E.OMZETTEN.id:
-            soort = x.id.rsplit(".", 1)[-1]
-            return {"onderwerp": "eenheden", "vorm": vorm, "eenheden": E.EENHEDEN[soort], "niveau": 0, "soort": E.NAMEN[soort]}
+            maat = x.id.rsplit(".", 1)[-1]
+            eenheden, soort = E.keuze(maat if maat in E.EENHEDEN else "alles")   # geen soort: Maten gemengd (Meten in het echt)
+            return {"onderwerp": "eenheden", "vorm": vorm, "eenheden": eenheden, "niveau": 0, "soort": soort}
         o = catalogus.ONDERWERPEN[x.opslag[0]]
         eigen = self.app.leerjaar_voor(o.id)
         niveau = leerjaren.dichtste_niveau([o.aangeboden(leerjaren.leerjaar_voor_niveau(eigen, i))

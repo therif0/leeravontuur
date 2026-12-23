@@ -38,10 +38,8 @@ class MatenOefenaar(Oefenaar):
             if gekozen is None:
                 return False
             soort = "Zelf gekozen"
-        elif maat == "alles":
-            gekozen, soort = "alles", "Door elkaar"
         else:
-            gekozen, soort = E.EENHEDEN[maat], E.NAMEN[maat]
+            gekozen, soort = E.keuze(maat)
         niveau = self.kies_niveau(kr)
         if niveau is None:
             return False
