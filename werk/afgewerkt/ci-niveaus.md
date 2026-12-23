@@ -93,4 +93,5 @@ Wat vooraf niet te testen is: de echte uitgave met een tag. De eerste uitgave er
 - `tests/ci_niveau.py` kiest het niveau en doet de eindcontrole; `tests/test_ci_niveau.py` bewaakt beide.
 - `tests.yml` bevat alle niveaus. De Windows-build staat in `windows-bouwen.yml`, zodat een pull request en een uitgave
   dezelfde gebruiken. `windows-release.yml` roept bij een tag `tests.yml` op met niveau Maximum en publiceert daarna.
-- **Anders dan gepland:** de proef (C3) kan pas als dit in `main` zit; ze gebeurt meteen daarna.
+- **Anders dan gepland:** de proef (C3) kon pas toen dit in `main` zat. Gedaan op 23/12: Geen, Documenten en Normaal kozen juist, en een fout in een
+  document en een test die met opzet faalt, maakten "CI klaar" rood. De overgeslagen test is alleen in `tests/test_ci_niveau.py` nagekeken.

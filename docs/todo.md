@@ -10,7 +10,7 @@ periode = in de rij; al de rest = geparkeerd als GitHub-issue of hieronder.
       nakijken en de oude branches weg.
 - [ ] Als de CI in vier niveaus een paar keer goed gewerkt heeft: op GitHub *CI klaar* verplicht maken voor `main`
       (Settings › Branches).
-- [ ] De 8 keuzes in [werk/toetsen.md](../werk/toetsen.md) (overhoring, toets en examen).
+- [ ] "Actie" voor E2 van [werk/toetsen.md](../werk/toetsen.md) (het kind maakt een toets), na het nakijken van E1.
 - [ ] Beslissen (4/12): de inhoudsfout a → dam².
 
 ## Geparkeerd: vragen voor later
