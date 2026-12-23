@@ -1,6 +1,6 @@
 # Bladeren: overal per pagina lezen
 
-**Status:** afgewerkt (1.4.2, 22/12/2026). De lange verhalen (P4) staan in [leesteksten.md](../taal/leesteksten.md), idee B.
+**Status:** afgewerkt (1.4.2, 22/12/2026). De lange verhalen (P4) staan in [leesteksten.md](taal/leesteksten.md), idee B.
 **Gevraagd door de ontwikkelaar:** lange verhalen per pagina in plaats van scrollen, en dan ook de leerstof: één manier van werken.
 
 ## De regel
@@ -41,7 +41,7 @@ Eén functie in de kern verdeelt stukken over pagina's, één stuk tekent de aan
 - **P1:** de functie, en de leesteksten (gewone teksten 2 à 3 pagina's).
 - **P2:** de leerstof, in een oefening en in het menu.
 - **P3:** "Wat ging er mis?", het resultaat en de uitlegschermen; het oude scrollen weg.
-- **P4:** de lange verhalen (5 à 6 pagina's, ± 400 woorden), zie [taal/leesteksten.md](../taal/leesteksten.md) idee B.
+- **P4:** de lange verhalen (5 à 6 pagina's, ± 400 woorden), zie [taal/leesteksten.md](taal/leesteksten.md) idee B.
 
 ## Hoe het geworden is
 - Een pagina van een leestekst heeft 7 regels. Het vak kreeg er op 80×24 maar 5 à 6; nu wijken eerst de hint en de lege rijen. De 46 teksten

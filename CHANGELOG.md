@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.13.0 — Leesteksten voor het 4de leerjaar
+- **20 nieuwe teksten voor het 4de**: dino's onder de grond, de eerste trein van België, een papa die op het ei past, praten met je handen, hoe een
+  bij honing maakt, wat een slurf kan, van cacaoboon tot praline, eerst de flits en dan de knal … Kort, met korte zinnen en een *Wist je dat?*.
+- **Elke leestekst heeft nu een tweede reeks vragen**, in alle leerjaren.
+
 ## 1.12.0 — Leesteksten voor het 6de leerjaar
 - **20 nieuwe teksten voor het 6de**: de Berlijnse Muur, Kerstmis in de loopgraven, Marie Curie, hoe je gsm weet waar je bent, de eerste foto van
   een zwart gat, waarom de zee wegloopt, trekvogels, hoe een vaccin werkt, de reis van een T-shirt … Elke tekst heeft een *Wist je dat?*.

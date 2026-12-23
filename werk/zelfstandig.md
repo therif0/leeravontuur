@@ -3,7 +3,7 @@
 **Status:** in aanbouw ("actie" voor alles wat gepland of geparkeerd is, de ontwikkelaar, 22/12/2026).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 1.13 (20 leesteksten voor het 4de, met een tweede reeks vragen). Daarna de rij hieronder, van boven naar onder.
+- **Nu:** 1.14 (Frans aanvullen, A4, en #179). Daarna de rij hieronder, van boven naar onder.
 - **Wat klaar is**, staat afgevinkt in de rij, met het nummer van de pull request.
 
 ## Waarvoor we het doen
@@ -33,17 +33,17 @@ Na elke 3 versies komt een ronde die alleen nakijkt en opruimt.
 | | Voor | Wat | Waar |
 |---|---|---|---|
 | [x] | 🧒 | **V · 1.4.3** (#246) het venster minstens 120×30, de leerstof naast een vraag korter | [venstergrootte](afgewerkt/venstergrootte.md) |
-| [x] | 🧒 | **1.5** lezen: nog 10 teksten voor het 5de, een tweede reeks vragen bij elke tekst, het juiste antwoord niet langer het langste (#242) | [leesteksten](taal/leesteksten.md) |
+| [x] | 🧒 | **1.5** lezen: nog 10 teksten voor het 5de, een tweede reeks vragen bij elke tekst, het juiste antwoord niet langer het langste (#242) | [leesteksten](afgewerkt/taal/leesteksten.md) |
 | [x] | 🧒 | **1.6** badges en de trofeeënbalk | [motivatie](afgewerkt/motivatie.md) |
 | [x] | 🌍 | **1.7** de demo zonder licentie, die niets bewaart; de snelgids, de veelgestelde vragen en de Bijbel | [licentie](licentie.md) |
 | [x] | | **nakijkronde 1** · 1.7.1: dode en dubbele code weg, met een test die het bewaakt | |
 | [x] | 🌍 | **1.8** Frans aanvullen: A1 en A2, de elf dunste onderwerpen (#226) | [aanvullen](frans/aanvullen.md) |
 | [x] | 🧒 | **1.9** de winkel: achtergronden en huisdieren | [motivatie](afgewerkt/motivatie.md) |
-| [x] | 🧒 | **1.10** lange leesteksten van 5 à 6 pagina's | [leesteksten](taal/leesteksten.md) |
+| [x] | 🧒 | **1.10** lange leesteksten van 5 à 6 pagina's | [leesteksten](afgewerkt/taal/leesteksten.md) |
 | [x] | | **nakijkronde 2** · 1.10.1: kopieën in de code samen op één plaats, met een test die het bewaakt | |
 | [x] | 🌍 | **1.11** Frans: korte teksten van 6 naar 15 (A3) | [aanvullen](frans/aanvullen.md) |
-| [x] | 🌍 | **1.12** 20 leesteksten voor het 6de, met reeks B | [leesteksten](taal/leesteksten.md) |
-| [ ] | 🌍 | **1.13** 20 leesteksten voor het 4de, met reeks B | [leesteksten](taal/leesteksten.md) |
+| [x] | 🌍 | **1.12** 20 leesteksten voor het 6de, met reeks B | [leesteksten](afgewerkt/taal/leesteksten.md) |
+| [x] | 🌍 | **1.13** 20 leesteksten voor het 4de, met reeks B | [leesteksten](afgewerkt/taal/leesteksten.md) |
 | [ ] | 🌍 | **1.14** Frans: de rest (A4), de markeerders met de muis (#179) | [aanvullen](frans/aanvullen.md) |
 | [ ] | | **nakijkronde 3** | |
 | [ ] | 🌍 | **1.15** schermen: een kader rond ouder/leraar, kinderkeuze en winkel (#95) | |

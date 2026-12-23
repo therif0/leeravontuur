@@ -3,7 +3,12 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.12.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.13.0.
+
+## 0o. Nieuw in 1.13.0 (± 10 minuten)
+- [ ] Zet het niveau op **4de leerjaar** en open Taal › Begrijpend lezen › Teksten lezen: lees twee nieuwe teksten. Zijn de zinnen kort genoeg voor het 4de?
+- [ ] Lees **De redders aan zee**: klopt wat er over de drie vlaggen staat? (Het gaat over veiligheid, dus graag extra nakijken.)
+- [ ] Lees **De maan** twee keer: de tweede keer krijg je andere vragen.
 
 ## 0n. Nieuw in 1.12.0 (± 10 minuten)
 - [ ] Zet het niveau op **6de leerjaar** en open Taal › Begrijpend lezen › Teksten lezen: lees twee nieuwe teksten. Klopt elk feit? Is er telkens maar één juist antwoord?
