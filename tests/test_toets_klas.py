@@ -192,6 +192,15 @@ class DeKlas(Klas):
             self.assertRaises(TM.MapWeg, TM.probeer_map, self.map)
             self.assertLess(time.monotonic() - begin, 0.4)
 
+    def test_dezelfde_bytes_op_windows(self):
+        """Windows maakt van een nieuwe regel in een tekstbestand 2 tekens. In de map staan op elk systeem dezelfde bytes."""
+        echt = Path.write_text
+        with mock.patch.object(Path, "write_text", lambda pad, tekst, **hoe: echt(pad, tekst, **{"newline": "\r\n", **hoe})):
+            p = self.klastoets()
+        a, _ = self.computer("Aya")
+        self.assertEqual(TM.zoek(a, p.id).toets, p.toets)
+        self.assertNotIn(b"\r", (self.map / f"{p.id}.klas").read_bytes())
+
     def test_niemand_leest_het_zomaar(self):
         """Geen antwoord, vraag, naam of wachtwoord in gewone tekst; het wachtwoord staat er alleen gehasht in."""
         p = self.klastoets()

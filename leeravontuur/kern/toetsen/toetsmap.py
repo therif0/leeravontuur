@@ -87,7 +87,7 @@ def _schrijf(map_, naam, gegevens):
         if not map_.is_dir():
             raise FileNotFoundError(map_)
         tijdelijk = map_ / f"{naam}.{os.getpid()}.tmp"
-        tijdelijk.write_text(KOP + DL.dicht(gegevens), encoding="ascii")
+        tijdelijk.write_bytes((KOP + DL.dicht(gegevens)).encode("ascii"))     # bytes: Windows zou de regeleinden veranderen
         os.replace(tijdelijk, map_ / naam)
     _op_tijd(doe)
 
