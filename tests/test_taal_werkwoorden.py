@@ -618,7 +618,7 @@ class TestHetScherm(Basis):
     def test_de_spiekbrief_met_de_rijtjes(self):
         stappen = naar(STERK.id, "Enter", niveau=None)[:-1]
         i = [o.id for o in ONDERWERPEN].index(STERK.id)
-        scherm, _ = self.speel([*stappen, *[curses.KEY_DOWN] * i, "s", ESC, ESC, ESC])
+        scherm, _ = self.speel([*stappen, *[curses.KEY_DOWN] * i, "s", *[curses.KEY_NPAGE] * 5, ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "Sterke werkwoorden: de klank verandert"))
         self.assertTrue(self.ergens(scherm, "lopen – liep – gelopen"))
 

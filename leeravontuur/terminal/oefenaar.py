@@ -18,7 +18,6 @@ from ..kern.frans import taalniveau as FT
 from ..kern.klad import analyseer
 from ..kern.rapporten import seconden
 from ..kern.werkwijze import BEWAARD, LOF, MEER_HULP, tip_titel
-from . import vak
 from .oefenscherm import OefenScherm
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, NIETS, TAAL, TerugNaar, Vergrendeld, teken_van
 from .schermen.reeksen import haal, maak_plaats
@@ -172,8 +171,10 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         self.speelt_af = True
         try:
             for k in toetsen:
+                self.blad_zicht = {}
                 teken()
-                toets(k)
+                if not self.blader(k):
+                    toets(k)
         except Exception as e:  # noqa: BLE001 (een nieuwe versie, vreemde gegevens: dan begint de vraag opnieuw)
             raise HerspeelFout from e
         finally:
@@ -184,15 +185,14 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
     # hetzelfde bewaren; per soort verschillen alleen de knoppen, het tekenen en wat een toets doet.
 
     def vraag_lus(self, kr, nr, vrij, t, knoppen, teken, toets, volgende="volgende vraag", eerst=None,
-                  scroll=lambda k: True, wacht=lambda: None):
+                  bladert=lambda k: True, wacht=lambda: None):
         """Tot de vraag nagekeken is en het kind verder wil. t = de staat (goed, buf, spring); knoppen() = de knoppen
         tijdens de vraag; teken() tekent alles; toets(k) = een toets tijdens de vraag (nakijken zet t.goed).
-        eerst(k) = True als de toets al afgehandeld is (vóór de spiekbrief: F3); scroll(k) = mag de spiekbrief deze
-        toets nemen (de getallenlijn houdt het wiel voor zichzelf); wacht() = hoogstens zoveel ms op een toets wachten
+        eerst(k) = True als de toets al afgehandeld is (vóór het bladeren: F3); bladert(k) = mag deze toets
+        bladeren (de getallenlijn houdt het wiel voor zichzelf); wacht() = hoogstens zoveel ms op een toets wachten
         en dan opnieuw tekenen (een stippenveld dat verdwijnt, 0.53), of None. Geeft (antwoord, goed?, stoppen?) of None bij
         Esc (al bevestigd in het kader: Scherm.bewaak, #33)."""
         s = self.s
-        self.uitleg_top = 0
         while True:
             if s.te_klein():
                 continue
@@ -202,7 +202,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             else:
                 kn = knoppen()
             s.nieuw(kr, self.met_taalknop(kn))
-            self.uitleg_zicht = None  # teken_uitleg zet het als de uitleg scrolt
+            self.blad_zicht = {}  # wat er nu te bladeren valt: het tekenen vult het in (OefenScherm.pagina)
             if self._af_te_spelen:
                 self._speel_af(teken, toets)
                 continue
@@ -219,11 +219,9 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                 continue
             if eerst and eerst(k):
                 continue
-            if self.uitleg_zicht and (top := vak.scroll_stap(k, *self.uitleg_zicht)) is not None:
-                self.uitleg_top = max(0, top)  # de uitleg na het nakijken scrolt (#189), vóór de spiekbrief
-                continue
-            if scroll(k) and self.spiek_zicht and (top := vak.scroll_stap(k, *self.spiek_zicht)) is not None:
-                self.spiek_top = max(0, top)  # de spiekbrief scrolt
+            if bladert(k) and self.blader(k):
+                if self.lopend and t.goed is None:  # later verder op dezelfde pagina
+                    self.lopend.toets(k, self.ses.bezig(), meteen=False)
                 continue
             if t.goed is not None:
                 if k in ENTER or k == ord(" "):
@@ -308,7 +306,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         return self.vraag_lus(kr, nr, vrij, t, obj.knoppen,
                               lambda: self.teken_scherm(obj, ses, soort, nr, resultaten, vrij, t.goed, t.gezicht,
                                                         t.ballon, t.spring),
-                              toets, volgende=obj.volgende, scroll=lambda k: False)
+                              toets, volgende=obj.volgende, bladert=lambda k: False)
 
     @classmethod
     def volgende_tip(cls, o, v, tips, nr, kb, spiek=False):
@@ -638,7 +636,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         knoppen.append(("Esc", "menu", ("menu",)))
         if wacht:  # achteraan: in een smal venster valt deze knop weg, niet Esc
             knoppen.append(("N", "nieuw", ("nieuw",)))
-        return self.s.lezer(kr + ["Resultaat"], regels, knoppen, toetsen, scroll_uitleg="")
+        return self.s.lezer(kr + ["Resultaat"], regels, knoppen, toetsen)
 
     @staticmethod
     def weetje_van(resultaten):

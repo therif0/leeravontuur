@@ -157,13 +157,13 @@ class TestScherm(Basis):
         self.assertIn("▸ OPTELLEN", beeld)
         self.assertFalse(Hulp.EXAMEN.spiekbrief)  # in een examen: geen spiekbrief (spiek = ... and hulp.spiekbrief)
 
-    def test_spiekbrief_scrollt(self):
-        """Past de spiekbrief niet: PgDn en het scrollwiel tonen de rest."""
+    def test_bladeren_in_de_leerstof(self):
+        """Past de spiekbrief niet: PgDn en het wieltje bladeren."""
         import curses
         o = ONDERWERPEN["wiskunde.cijferen.vermenigvuldigen"]
         scherm, _ = self.speel([*naar(o, "Enter"), curses.KEY_NPAGE, ("wiel", 1)], hoogte=34, breedte=110)
         beelden = [b for b in scherm.beelden if "┤ Leerstof ├" in b]
-        self.assertIn("PgUp PgDn", beelden[0])
+        self.assertRegex(beelden[0], r"pagina \d van \d+")
         self.assertIn("▸ VERMENIGVULDIGEN", beelden[0])
         self.assertNotIn("▸ VERMENIGVULDIGEN", beelden[-1])
         self.assertTrue(all("[Esc] stoppen" in b for b in beelden))
@@ -177,9 +177,10 @@ class TestScherm(Basis):
     def test_spiekbrief_verliest_geen_letters(self):
         """Een lange regel in de spiekbrief wordt gebroken, nooit afgeknipt (ook met "▸ " ervoor)."""
         o = ONDERWERPEN["wiskunde.hoofdrekenen.plusmin"]
-        scherm, _ = self.speel([*naar(o, "Enter")], hoogte=40, breedte=120)
-        beeld = vraagbeeld(scherm, "┤ Leerstof ├")
-        rijen = [r.split("│")[1] for r in beeld.splitlines() if "│" in r and "┤ Leerstof" not in r]
+        scherm, _ = self.speel([*naar(o, "Enter"), *[curses.KEY_PPAGE] * 5, *[curses.KEY_NPAGE] * 9],
+                               hoogte=40, breedte=120)
+        rijen = [r.split("│")[1] for beeld in scherm.beelden if "┤ Leerstof ├" in beeld
+                 for r in beeld.splitlines() if "│" in r and "┤ Leerstof" not in r]
         brief = " ".join(w for r in rijen for w in r.split())
         self.assertIn("de tafel van 7 met een 0", brief)
 
@@ -340,7 +341,8 @@ class TestGewoneVraag(Basis):
         self.assertIn("┤ Tip", rustig[-1])  # F1 geeft toch een tip
         self.assertTrue(app.inst.rustig)
         self.assertTrue(app.opslag.instellingen_van(app.kind.id).rustig)  # onthouden voor dit kind
-        scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin", [F3], opslag=app.opslag)
+        with zonder_nieuwe_soorten():
+            scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin", [F3], opslag=app.opslag)
         self.assertFalse(app.inst.rustig)  # nog eens F3: alles tonen
 
     def test_vrij_oefenen(self):
@@ -362,6 +364,7 @@ class TestGewoneVraag(Basis):
         self.assertEqual(len(app.opslag.antwoorden(app.kind.id)), 1)  # geen tweede kans
 
     def test_een_model_staat_in_het_vak_vraag(self):
+        random.seed(1)  # een vraag met een strook (niet elke soort heeft er een)
         scherm, _ = self.speel_vakken("wiskunde.procenten.van", [])
         beeld = vraagbeeld(scherm)
         self.assertIn("100 %", beeld)  # de procentstrook
@@ -925,7 +928,9 @@ class TestUitlegGestapeld(unittest.TestCase):
         uitleg = [("1/3 = 3/9", "accent"), ("1/9 = 1/9", "accent"), ("3/9 + 1/9 = 4/9", "accent")]
         for h, gestapeld in ((11, 3), (9, 2), (7, 1), (5, 0)):
             s = _Vlak(h, 40)
-            OS.OefenScherm.teken_uitleg(SimpleNamespace(s=s), Rechthoek(0, 0, h, 40), "fout", uitleg, True)
+            scherm = SimpleNamespace(s=s, blad={}, blad_zicht={})
+            scherm.pagina = lambda *a: OS.OefenScherm.pagina(scherm, *a)
+            OS.OefenScherm.teken_uitleg(scherm, Rechthoek(0, 0, h, 40), "fout", uitleg, True)
             binnen = "\n".join(s.rijen()[1:-1])
             with self.subTest(h=h):
                 self.assertEqual(sum("───" in r for r in s.rijen()[1:-1]), gestapeld)

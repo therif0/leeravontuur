@@ -381,7 +381,7 @@ class TestScherm(Basis):
         self.assertFalse(any("WOORDEN: OP SCHOOL" in b for b in vraagbeelden))
         scherm, _ = self.speel_woord("ecole", "schrijf_kies", [curses.KEY_F1] * 3)
         self.assertTrue(self.ergens(scherm, "WOORDEN: OP SCHOOL"))
-        scherm, _ = self.speel_woord("ecole", "schrijf_typ", [curses.KEY_F1] * 3)
+        scherm, _ = self.speel_woord("ecole", "schrijf_typ", [curses.KEY_F1] * 3 + [curses.KEY_NPAGE] * 4)
         self.assertTrue(self.ergens(scherm, W.TIPS["schrijf"][0]))
         self.assertTrue(self.ergens(scherm, "WOORDEN: OP SCHOOL"))
         self.assertTrue(self.ergens(scherm, "l'école (v)"))

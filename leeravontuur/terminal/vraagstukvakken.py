@@ -79,7 +79,7 @@ class VraagstukVakken:
         t = SimpleNamespace(goed=None, buf="", tip=False, gezicht="normaal", ballon="", spring=False, kop="", rol="",
                             uitleg=[])
         tip_gebruikt = False
-        self.spiek_top, self.spiek_zicht = None, None
+        self.blad = {}
         self.herkansing = False
         ses.vraag_getoond()
         lof = random.choice(LOF)
@@ -235,7 +235,6 @@ class VraagstukVakken:
                 s.put(y + i, x, stuk, rol)
             if not obj.uitwerking:  # een examen: wat het kind schreef, zonder ✔ of ✘
                 s.put(y + len(kop_r), x, kort("Jouw antwoord: " + obj.jouw_antwoordzin(), rechts - x), "")
-        self.spiek_zicht = None
         if bezig:
             inhoud = self.vraagstuk_tip(obj, spiek, tip_r)
             tip_r, spiek_r = self.groei_tip(tip_r, spiek_r, inhoud[2])
@@ -402,7 +401,6 @@ class VraagstukVakken:
         for i, stuk in enumerate(hint if bezig else onder):
             if y + i < vraag_r.onder - 1:
                 s.put(y + i, x, stuk, "dim" if bezig else rol)
-        self.spiek_zicht = None
         if bezig:
             if not self.hulp.tips:
                 inhoud = ("Tip", "", GEEN_TIPS, "dim")

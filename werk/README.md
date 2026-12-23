@@ -69,6 +69,7 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 | [pdca.md](afgewerkt/pdca.md) | 0.99.1–0.99.7: elke module nagekeken, de handleiding herschreven; het voorstel 1.0.0 werd [naar-1.0.md](afgewerkt/naar-1.0.md) |
 | [autonoom.md](afgewerkt/autonoom.md) | 12–16/12: het zelfstandige plan (heel Taal, heel Frans, de PDCA) terwijl de ontwikkelaar weg was |
 | [verkoopklaar.md](afgewerkt/verkoopklaar.md) | 1.2.0 (1.0.1–1.0.11): de eerste start, F12, Voor jou, de instaptoets, voorstellen, opmerkingen versturen, `--demo` |
+| [bladeren.md](afgewerkt/bladeren.md) | 1.4.2: overal per pagina lezen in plaats van scrollen |
 | [hervatten.md](afgewerkt/hervatten.md) | 1.3.0: verder in dezelfde vraag, hoogstens 5 open reeksen, punten in een pot, de bonus in één keer |
 | [pdca-1.2.md](afgewerkt/pdca-1.2.md) | 1.0.12 en 1.2.0: alles sinds 1.0.0 samen nagekeken |
 | [gebruikslog.md](afgewerkt/gebruikslog.md) | 1.0.10: een lokaal gebruikslog zonder namen of scores, en het scherm Gebruik in Rapporten |

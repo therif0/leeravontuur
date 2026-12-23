@@ -4,8 +4,8 @@
 tijdens het oefenen het vak **Leerstof** onderaan of twee keer `F1`) · [← terug naar de inhoud](README.md)
 
 Per domein een blad met de regels, trucjes en voorbeelden om terug te lezen, zoals een spiekbriefje van school.
-Heeft een domein meer spiekbrieven (bv. per thema bij Frans), dan kies je er eerst een. Scrollen met `↑` `↓` of het
-scrollwiel, terug met `Esc`.
+Heeft een domein meer spiekbrieven (bv. per thema bij Frans), dan kies je er eerst een. Bladeren met `PgDn`, `↓` of het
+muiswiel, terug met `Esc`.
 
 ![Spiekbrieven](beelden/spiekbrieven.svg)
 

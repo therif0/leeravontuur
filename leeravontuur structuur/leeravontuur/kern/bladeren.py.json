@@ -1,0 +1,246 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/bladeren.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 90,
+ "source_sha256": "0519e38bc590c77539fd05b3e1a50973b30963dbbb77c808b2f03b0bf6721ac7",
+ "purpose": "Reading by pages (1.4.2): divides lines over pages, whole pieces first.",
+ "details": "A small dynamic programme: least harm from splitting, then the fewest pages, then evenly filled pages. Knows nothing about screens or keys.",
+ "module_docstring": "Bladeren (1.4.2, werk/afgewerkt/bladeren.md): wat het kind leest, staat op pagina's, overal op dezelfde manier.",
+ "imports": [],
+ "imported_by": [
+  "leeravontuur/terminal/leestekst.py",
+  "leeravontuur/terminal/oefenscherm.py",
+  "leeravontuur/terminal/scherm.py",
+  "tests/test_bladeren.py"
+ ],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "HEEL",
+   "line": 10,
+   "value_type": "Constant",
+   "value_preview": "0",
+   "explanation": "Pieces stay whole."
+  },
+  {
+   "name": "NIEUWE_REGEL",
+   "line": 11,
+   "value_type": "Constant",
+   "value_preview": "1",
+   "explanation": "Split inside a piece, before a line at the margin."
+  },
+  {
+   "name": "INGESPRONGEN",
+   "line": 12,
+   "value_type": "Constant",
+   "value_preview": "10",
+   "explanation": "Split before an indented line."
+  },
+  {
+   "name": "MIDDEN_IN",
+   "line": 13,
+   "value_type": "Constant",
+   "value_preview": "100",
+   "explanation": "Split inside a wrapped sentence."
+  },
+  {
+   "name": "NA_KOPJE",
+   "line": 14,
+   "value_type": "Constant",
+   "value_preview": "1000",
+   "explanation": "A heading alone at the bottom."
+  },
+  {
+   "name": "DUN",
+   "line": 15,
+   "value_type": "Constant",
+   "value_preview": "30",
+   "explanation": "A page with only 1 or 2 lines counts against a division."
+  },
+  {
+   "name": "DUN_VANAF",
+   "line": 16,
+   "value_type": "Constant",
+   "value_preview": "8",
+   "explanation": "Only where many more lines fit."
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "is_leeg",
+   "qualname": "is_leeg",
+   "kind": "function",
+   "lines": [19, 20],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Is this (text, role) line blank?",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/bladeren.py::is_kopje", "lines": [24]},
+    {"caller": "leeravontuur/kern/bladeren.py::knippen", "lines": [33]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [163]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [232]},
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [661]},
+    {
+     "caller": "tests/test_bladeren.py::TestPaginas.test_alles_staat_er_een_keer_op_en_niets_is_te_lang",
+     "lines": [20]
+    },
+    {"caller": "tests/test_bladeren.py::TestPaginas.test_geen_bijna_lege_pagina", "lines": [44]},
+    {
+     "caller": "tests/test_bladeren.py::TestPaginas.test_hele_stukken_en_geen_kopje_alleen",
+     "lines": [32, 34]
+    }
+   ]
+  },
+  {
+   "name": "is_kopje",
+   "qualname": "is_kopje",
+   "kind": "function",
+   "lines": [23, 24],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Is this line a heading (accent or bold, not indented)?",
+   "calls": [
+    {"target": "leeravontuur/kern/bladeren.py::is_leeg", "lines": [24]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/bladeren.py::knippen", "lines": [37, 39]},
+    {"caller": "tests/test_bladeren.py::TestPaginas.test_hele_stukken_en_geen_kopje_alleen", "lines": [35]}
+   ]
+  },
+  {
+   "name": "knippen",
+   "qualname": "knippen",
+   "kind": "function",
+   "lines": [27, 43],
+   "params": [
+    {"name": "regels", "kind": "positional", "default": null, "annotation": null},
+    {"name": "vervolg", "kind": "positional", "default": "()", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Per regel (tekst, rol) hoe erg een nieuwe pagina ervoor is. vervolg = de nummers van de regels die het vervolg zijn van een afgebroken regel.",
+   "explanation": "Per line, how bad a new page before it is: fine after a blank line or before a heading, worst right after a heading.",
+   "calls": [
+    {"target": "leeravontuur/kern/bladeren.py::is_kopje", "lines": [37, 39]},
+    {"target": "leeravontuur/kern/bladeren.py::is_leeg", "lines": [33]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["enumerate", "set"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [163]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [232]},
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [661]},
+    {
+     "caller": "tests/test_bladeren.py::TestPaginas.test_alles_staat_er_een_keer_op_en_niets_is_te_lang",
+     "lines": [22]
+    },
+    {"caller": "tests/test_bladeren.py::TestPaginas.test_geen_bijna_lege_pagina", "lines": [44]},
+    {
+     "caller": "tests/test_bladeren.py::TestPaginas.test_hele_stukken_en_geen_kopje_alleen",
+     "lines": [32, 34]
+    }
+   ]
+  },
+  {
+   "name": "paginas",
+   "qualname": "paginas",
+   "kind": "function",
+   "lines": [46, 85],
+   "params": [
+    {"name": "leeg", "kind": "positional", "default": null, "annotation": null},
+    {"name": "plaats", "kind": "positional", "default": null, "annotation": null},
+    {"name": "knip", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De pagina's als [(van, tot)] over de regels (tot telt niet mee). leeg = per regel of ze leeg is: een lege regel staat nooit boven of onder aan een pagina. plaats = zoveel regels passen er. knip = per regel hoe erg een nieuwe pagina ervoor …",
+   "explanation": "The pages as [(from, to)] over the lines; never a blank line at the top or bottom of a page.",
+   "calls": [
+    {"target": "leeravontuur/kern/bladeren.py::paginas.begin_van", "lines": [73, 80, 84]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len", "max", "min", "range"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/leestekst.py::paginas_van", "lines": [67]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [163]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [232]},
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [661]},
+    {
+     "caller": "tests/test_bladeren.py::TestPaginas.test_alles_staat_er_een_keer_op_en_niets_is_te_lang",
+     "lines": [22]
+    },
+    {"caller": "tests/test_bladeren.py::TestPaginas.test_geen_bijna_lege_pagina", "lines": [44]},
+    {
+     "caller": "tests/test_bladeren.py::TestPaginas.test_hele_stukken_en_geen_kopje_alleen",
+     "lines": [32, 34]
+    },
+    {"caller": "tests/test_bladeren.py::TestPaginas.test_ongeveer_even_vol", "lines": [39]},
+    {"caller": "tests/test_bladeren.py::TestPaginas.test_past_alles_dan_een_pagina", "lines": [49, 50, 51]}
+   ]
+  },
+  {
+   "name": "begin_van",
+   "qualname": "paginas.begin_van",
+   "kind": "nested",
+   "lines": [61, 64],
+   "params": [
+    {"name": "i", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The first line that is not blank from here.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/bladeren.py::paginas", "lines": [73, 80, 84]}
+   ]
+  },
+  {
+   "name": "pagina_van",
+   "qualname": "pagina_van",
+   "kind": "function",
+   "lines": [88, 90],
+   "params": [
+    {"name": "paginas_", "kind": "positional", "default": null, "annotation": null},
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het nummer van de pagina waar deze regel op staat (een lege regel ertussen: de pagina erna).",
+   "explanation": "The page a line is on.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["enumerate", "len", "next"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.pagina", "lines": [123]},
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [664]},
+    {"caller": "tests/test_bladeren.py::TestPaginas.test_pagina_van", "lines": [54]}
+   ]
+  }
+ ]
+}

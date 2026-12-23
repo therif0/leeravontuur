@@ -2,6 +2,17 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.4.2 — Bladeren in plaats van scrollen
+- **Wat het kind leest, staat overal op pagina's**, zoals in een boek: leesteksten (Nederlands en Frans), de leerstof, *Wat ging er mis?*,
+  het resultaat van een reeks en de uitlegschermen.
+- **Een pagina toont hele stukken:** nooit een halve alinea of een kopje zonder zijn uitleg.
+- **Overal dezelfde toetsen:** `PgDn` en `PgUp`, het wieltje of een klik op ◀ ▶. In de rand staat bv. *pagina 2 van 4*. In de leerstof en het
+  resultaat bladeren ook `↑` `↓` en de spatiebalk.
+- **Een leestekst heeft op elk scherm dezelfde pagina's**, dus "het stond op pagina 3" klopt altijd. Een volgende vraag opent op de pagina waar het
+  kind was.
+- **De tweede tip** slaat de juiste pagina open en zet ▸ naast de alinea waar het staat. Een lange tip wordt niet meer afgeknipt.
+- Bij Ouder/leraar scrollen het rapport en de andere lijsten zoals vroeger: daar zoek je iets op.
+
 ## 1.4.1 — Verhalen uit de heilige boeken
 - **Zes nieuwe verhalen voor het 5de** bij Begrijpend lezen › Teksten lezen, twee per godsdienst:
   - uit de Koran: *Koning Soelaiman en de mier*, *De slapers in de grot*;

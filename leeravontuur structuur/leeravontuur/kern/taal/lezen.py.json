@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "kern",
  "lines": 486,
- "source_sha256": "7248425b1e889832589ef04e4bfca7a0b0b5d1662b080f6457895d9a0faf1d69",
+ "source_sha256": "a46e5b10905aa6514dffd0587166b12b12f52f161dcf0f8202cbbb72831d35ba",
  "purpose": "Taal › Begrijpend lezen: a reading text with questions (Teksten lezen) and short text types (Tekstsoorten).",
  "details": "The texts are in inhoud/taal/lezen/teksten.json (written by Claude, checked by a reviewer, read by the developer). A series = one text: all its questions in a row (Oefenaar: reeks_vragen); after a question with \"waar\": true comes 'Waar staat het?', where the child marks the sentence that holds the answer. A question about the text is multiple choice (input 'leestekst', no second chance); 'Waar staat het?' has input 'leestekst_zin' (the answer is a sentence number from 0 over the whole text; a list line counts as a sentence) and does get a second chance. After checking the answer's sentence lights up (bron); during the question the sentence it is about (licht). The second tip names the paragraph, and the terminal scrolls to it. Tekstsoorten (T9) uses tekstsoorten.json: short pieces (a recipe, a table of contents, a map legend, an e-mail) with separate questions.",
  "module_docstring": "Taal › Begrijpend lezen (T8, 0.62; werk/afgewerkt/taal/begrijpend-lezen.md): een leestekst met vragen. Zonder curses.",
@@ -50,8 +50,10 @@
   "leeravontuur/kern/catalogus.py",
   "leeravontuur/kern/frans/lezen.py",
   "leeravontuur/terminal/curriculum/taal.py",
+  "tests/test_bladeren.py",
   "tests/test_f7_frans.py",
   "tests/test_frans_in_het_frans.py",
+  "tests/test_lopend.py",
   "tests/test_t8_lezen.py",
   "tests/test_t9_lezen.py"
  ],
@@ -783,6 +785,10 @@
     {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.teksten_voor", "lines": [275]},
     {"caller": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [218]},
     {"caller": "leeravontuur/kern/taal/lezen.py::teksten", "lines": [214]},
+    {
+     "caller": "tests/test_bladeren.py::TestLeesteksten.test_elke_tekst_heeft_alleen_hele_alineas_op_een_pagina",
+     "lines": [60]
+    },
     {"caller": "tests/test_f7_frans.py::teksten", "lines": [30]},
     {
      "caller": "tests/test_frans_in_het_frans.py::TestKorteTeksten.test_elke_vraag_heeft_de_franse_velden",
@@ -808,32 +814,37 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_t8_lezen.py::TestReeks.test_eerst_een_tekst_die_je_nog_niet_las", "lines": [83]},
+    {
+     "caller": "tests/test_bladeren.py::TestLeesteksten.test_elke_tekst_heeft_alleen_hele_alineas_op_een_pagina",
+     "lines": [60]
+    },
+    {"caller": "tests/test_t8_lezen.py::TestReeks.test_eerst_een_tekst_die_je_nog_niet_las", "lines": [86]},
     {
      "caller": "tests/test_t8_lezen.py::TestReeks.test_elke_vraag_heeft_juist_een_juist_antwoord",
-     "lines": [93]
+     "lines": [96]
     },
-    {"caller": "tests/test_t8_lezen.py::TestScherm.test_elke_tekst_past_op_elke_grootte", "lines": [240]},
-    {"caller": "tests/test_t8_lezen.py::TestTeksten.test_elke_vraag_is_volledig_en_eenduidig", "lines": [34]},
+    {"caller": "tests/test_t8_lezen.py::TestScherm.test_een_open_tip_staat_er_helemaal_op", "lines": [287]},
+    {"caller": "tests/test_t8_lezen.py::TestScherm.test_elke_tekst_past_op_elke_grootte", "lines": [301]},
+    {"caller": "tests/test_t8_lezen.py::TestTeksten.test_elke_vraag_is_volledig_en_eenduidig", "lines": [37]},
     {
      "caller": "tests/test_t8_lezen.py::TestTeksten.test_twintig_teksten_van_het_5de_in_de_vier_leesdoelen",
-     "lines": [28, 31]
+     "lines": [31, 34]
     },
     {
      "caller": "tests/test_t8_lezen.py::TestZelfKiezen.test_de_heilige_boeken_krijgen_evenveel_verhalen",
-     "lines": [355]
+     "lines": [416]
     },
     {
      "caller": "tests/test_t8_lezen.py::TestZelfKiezen.test_een_nieuwe_tekst_gaat_voor_op_een_ander_thema",
-     "lines": [336]
+     "lines": [397]
     },
     {
      "caller": "tests/test_t8_lezen.py::TestZelfKiezen.test_elke_tekst_heeft_een_thema_en_een_weettekst_zijn_bronnen",
-     "lines": [345, 350]
+     "lines": [406, 411]
     },
     {
      "caller": "tests/test_t8_lezen.py::TestZelfKiezen.test_het_juiste_antwoord_is_niet_te_raden_aan_de_lengte",
-     "lines": [364]
+     "lines": [425]
     },
     {"caller": "tests/test_t9_lezen.py::TestTeksten.test_de_verhalen_hebben_literatuurvragen", "lines": [50]},
     {
@@ -873,42 +884,47 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.zoek_tekst", "lines": [271]},
+    {"caller": "tests/test_lopend.py::TestVerder.test_de_tekst_ligt_open_op_dezelfde_pagina", "lines": [275]},
     {
      "caller": "tests/test_t8_lezen.py::TestReeks.test_een_reeks_is_een_tekst_met_waar_staat_het",
-     "lines": [72]
+     "lines": [75]
     },
     {
      "caller": "tests/test_t8_lezen.py::TestReeks.test_een_tabel_of_lijstje_is_geen_alinea",
-     "lines": [135, 138]
+     "lines": [138, 141]
     },
-    {"caller": "tests/test_t8_lezen.py::TestReeks.test_tips_en_de_alinea", "lines": [125]},
+    {"caller": "tests/test_t8_lezen.py::TestReeks.test_tips_en_de_alinea", "lines": [128]},
     {
      "caller": "tests/test_t8_lezen.py::TestReeks.test_waar_staat_het_herkent_een_woord_uit_de_vraag",
-     "lines": [107]
+     "lines": [110]
     },
     {
      "caller": "tests/test_t8_lezen.py::TestRegels.test_de_tekst_breekt_af_en_houdt_de_zinnen",
-     "lines": [151]
+     "lines": [154]
     },
-    {"caller": "tests/test_t8_lezen.py::TestScherm.eerste", "lines": [188]},
+    {"caller": "tests/test_t8_lezen.py::TestScherm.eerste", "lines": [191]},
     {
      "caller": "tests/test_t8_lezen.py::TestScherm.test_een_foute_keuze_geeft_de_denkfout_en_de_tip_scrolt",
-     "lines": [210]
+     "lines": [213]
     },
     {
      "caller": "tests/test_t8_lezen.py::TestScherm.test_na_de_reeks_de_echte_uitleg_en_de_zin",
-     "lines": [262]
+     "lines": [323]
     },
     {
      "caller": "tests/test_t8_lezen.py::TestScherm.test_na_de_tekst_fouten_opnieuw_en_gelijkaardig",
-     "lines": [310]
+     "lines": [371]
     },
-    {"caller": "tests/test_t8_lezen.py::TestZelfKiezen.lees", "lines": [378, 380]},
+    {
+     "caller": "tests/test_t8_lezen.py::TestScherm.test_tip_2_slaat_de_pagina_open_met_een_pijl",
+     "lines": [262]
+    },
+    {"caller": "tests/test_t8_lezen.py::TestZelfKiezen.lees", "lines": [439, 441]},
     {
      "caller": "tests/test_t8_lezen.py::TestZelfKiezen.test_wist_je_dat_na_de_hele_tekst_en_niet_na_stoppen",
-     "lines": [399]
+     "lines": [460]
     },
-    {"caller": "tests/test_t8_lezen.py::vaste_reeks", "lines": [165]},
+    {"caller": "tests/test_t8_lezen.py::vaste_reeks", "lines": [168]},
     {
      "caller": "tests/test_t9_lezen.py::TestBlokken.test_een_gedicht_toont_elke_versregel_apart",
      "lines": [115]
@@ -924,7 +940,7 @@
     },
     {
      "caller": "tests/test_t9_lezen.py::TestScherm.test_een_tekst_van_het_4de_met_een_gedicht",
-     "lines": [251]
+     "lines": [250]
     },
     {
      "caller": "tests/test_t9_lezen.py::TestScherm.test_tekstsoorten_in_het_menu_met_toetsen_en_muis",
@@ -932,7 +948,7 @@
     },
     {
      "caller": "tests/test_t9_lezen.py::TestScherm.test_tip_2_toont_de_tussentitel_die_ze_noemt",
-     "lines": [231]
+     "lines": [230]
     },
     {"caller": "tests/test_t9_lezen.py::vaste_stukjes", "lines": [184]}
    ]
@@ -989,17 +1005,17 @@
     {"caller": "tests/test_f7_frans.py::TestTeksten.test_elke_vraag_is_volledig_en_eenduidig", "lines": [51]},
     {
      "caller": "tests/test_t8_lezen.py::TestReeks.test_elke_vraag_heeft_juist_een_juist_antwoord",
-     "lines": [104]
+     "lines": [107]
     },
     {
      "caller": "tests/test_t8_lezen.py::TestReeks.test_waar_staat_het_herkent_een_woord_uit_de_vraag",
-     "lines": [110]
+     "lines": [113]
     },
     {
      "caller": "tests/test_t8_lezen.py::TestRegels.test_de_tekst_breekt_af_en_houdt_de_zinnen",
-     "lines": [157, 160]
+     "lines": [160, 163]
     },
-    {"caller": "tests/test_t8_lezen.py::TestTeksten.test_elke_vraag_is_volledig_en_eenduidig", "lines": [35]},
+    {"caller": "tests/test_t8_lezen.py::TestTeksten.test_elke_vraag_is_volledig_en_eenduidig", "lines": [38]},
     {"caller": "tests/test_t9_lezen.py::regels_van", "lines": [34]}
    ]
   },
@@ -1052,8 +1068,12 @@
    "called_by": [
     {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.vraag", "lines": [347]},
     {
+     "caller": "tests/test_bladeren.py::TestLeesteksten.test_elke_tekst_heeft_alleen_hele_alineas_op_een_pagina",
+     "lines": [62]
+    },
+    {
      "caller": "tests/test_t8_lezen.py::TestRegels.test_de_tekst_breekt_af_en_houdt_de_zinnen",
-     "lines": [152]
+     "lines": [155]
     },
     {
      "caller": "tests/test_t9_lezen.py::TestBlokken.test_een_gedicht_toont_elke_versregel_apart",

@@ -179,7 +179,7 @@ toetsen die nu werken. Elke knop kun je ook **aanklikken**.
 
 | Toets | Wat het doet |
 |---|---|
-| `↑` `↓` of het scrollwiel | Een keuze kiezen in een menu; scrollen in een lange tekst. |
+| `↑` `↓` of het scrollwiel | Een keuze kiezen in een menu; bladeren in de leerstof en het resultaat. |
 | `Enter` | Kiezen, een antwoord nakijken, naar de volgende vraag. |
 | Een cijfer (`1` … `9`, `0`) | Meteen die keuze in een menu. |
 | `Esc` | Terug (een menu hoger), of stoppen met oefenen. Is de vraag nog niet nagekeken, dan vraagt het programma eerst of je wil stoppen. |
@@ -188,7 +188,7 @@ toetsen die nu werken. Elke knop kun je ook **aanklikken**.
 | `F3` | **Rustig**: alleen de vraag en het klad (nog eens `F3` = alles terug). Het programma onthoudt dat per kind. |
 | `F12` | **Melden**, overal: iets laten weten, met de vraag en het scherm erbij ([Zeg het ons](zeg-het-ons.md#overal-melden-met-f12)). |
 | `F4` | **Frans:** de opdracht in het Nederlands (nog eens `F4` = terug in het Frans). Alleen op Normaal en Moeilijk; ook met de knop NL. |
-| `PgUp` `PgDn` | De Leerstof onderaan het scherm doorbladeren; na het nakijken een lange uitleg ("Wat ging er mis?"). Het muiswiel en een klik op `PgUp` `PgDn` in de rand doen hetzelfde. |
+| `PgUp` `PgDn` | Bladeren in wat je leest: een tekst, de leerstof, een lange uitleg ("Wat ging er mis?"), het resultaat. In de rand staat *pagina 2 van 4*. Het muiswiel en een klik op ◀ ▶ doen hetzelfde. |
 | Muisklik | Een keuze, een knop, een vakje, een stuk van de breukbalk, een streepje op de getallenlijn … |
 
 Kommagetallen typ je met een **komma**: `0,25` (een punt mag ook). Een negatief getal met een min: `-5`.
@@ -303,7 +303,7 @@ Typ je antwoord en druk Enter (zie [de vaste werkwijze](#de-vaste-werkwijze-lees
 
 - Fout: eerst een tweede kans. Weer fout: ✘, het juiste antwoord en de uitleg. Herkent het programma een
   **denkfout**, dan staat die er eerst bij (bij elk onderwerp staat welke denkfouten het herkent). Het maatje geeft
-  een kleine hint. Past de uitleg niet in het vak, dan staat er ▼ `PgUp` `PgDn` in de rand: scrol verder met `PgDn`
+  een kleine hint. Past de uitleg niet in het vak, dan staat er *pagina 1 van 2* in de rand: blader verder met `PgDn`
   of het muiswiel.
 
   ![Een fout antwoord](beelden/basis-fout.svg)
@@ -318,8 +318,8 @@ Bovenaan zie je hoe ver je bent: ✔ juist, ✘ fout, ◉ waar je nu bent.
 
 ![Een reeks van 10](beelden/basis-reeks-vraag.svg)
 
-Na de reeks: je score, je punten en bij elke fout wat je schreef, het juiste antwoord en de uitleg (scrollen met
-`↑` `↓`). Liet de ouder de timer zichtbaar, dan staat er ook je gemiddelde tijd.
+Na de reeks: je score, je punten en bij elke fout wat je schreef, het juiste antwoord en de uitleg (bladeren met
+`PgDn` of `↓`). Liet de ouder de timer zichtbaar, dan staat er ook je gemiddelde tijd.
 
 ![Het resultaat na een reeks](beelden/basis-reeks-rapport.svg)
 

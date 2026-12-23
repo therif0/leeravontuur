@@ -3,8 +3,8 @@
  "path": "tests/test_t10_schrijven.py",
  "kind": "test",
  "layer": "tests",
- "lines": 248,
- "source_sha256": "3527331675e7ce4c1692e7a1765970a5928f7b9cf0444b5f64c4e9e4487f5630",
+ "lines": 249,
+ "source_sha256": "c2d41fd0f004eb06e283e4212e3637705a42d9be90ee7465547812fb700da2f4",
  "purpose": "Tests Taal T10 (0.64): Zinnen verbinden and Tekst ordenen en verbeteren, from checked card lists.",
  "details": "The lists (complete cards, the gap ___ also in ASCII, misconceptions and cheat sheet, enough cards per grade, the cheat sheet gives no signal word away, every card is chosen and checked, the ordering diagnosis) and the screens (ordering by keys and mouse, the right order after two wrong tries, the piece above the options, choosing by letter, every card fits at 80×24 and 120×40, in Gemengd).",
  "module_docstring": "Taal T10 (0.64): Zinnen verbinden (Zinsontleding) en Tekst ordenen en verbeteren (Begrijpend lezen), uit nagekeken lijsten van kaartjes (kern/taal/schrijven.py, inhoud/taal/zinsontleding/zinnen_verbinden.json, inhoud/taal/lezen/tekst_orden…",
@@ -106,7 +106,7 @@
    "module": "leeravontuur.terminal",
    "names": ["curriculum"],
    "alias": null,
-   "line": 242,
+   "line": 243,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
    "internal": true
   }
@@ -436,7 +436,7 @@
   {
    "name": "TestScherm",
    "qualname": "TestScherm",
-   "lines": [142, 244],
+   "lines": [142, 245],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -448,7 +448,7 @@
      "name": "speel_kaartje",
      "qualname": "TestScherm.speel_kaartje",
      "kind": "method",
-     "lines": [143, 146],
+     "lines": [143, 147],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -467,7 +467,7 @@
      "unresolved_calls": [
       {
        "expr": "app.opslag.recente_antwoorden",
-       "lines": [146],
+       "lines": [147],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
        "candidates_count": 1
       },
@@ -487,22 +487,22 @@
      "called_by": [
       {
        "caller": "tests/test_t10_schrijven.py::TestScherm.test_elk_kaartje_past_op_elke_grootte",
-       "lines": [222]
+       "lines": [223]
       },
       {
        "caller": "tests/test_t10_schrijven.py::TestScherm.test_ordenen_fout_toont_de_juiste_volgorde",
-       "lines": [159]
+       "lines": [160]
       },
-      {"caller": "tests/test_t10_schrijven.py::TestScherm.test_ordenen_met_de_muis", "lines": [185]},
-      {"caller": "tests/test_t10_schrijven.py::TestScherm.test_ordenen_met_toetsen", "lines": [150]},
+      {"caller": "tests/test_t10_schrijven.py::TestScherm.test_ordenen_met_de_muis", "lines": [186]},
+      {"caller": "tests/test_t10_schrijven.py::TestScherm.test_ordenen_met_toetsen", "lines": [151]},
       {
        "caller": "tests/test_t10_schrijven.py::TestScherm.test_stukje_boven_de_keuzes_en_klik",
-       "lines": [192]
+       "lines": [193]
       },
-      {"caller": "tests/test_t10_schrijven.py::TestScherm.test_tip_en_spiekbrief", "lines": [206]},
+      {"caller": "tests/test_t10_schrijven.py::TestScherm.test_tip_en_spiekbrief", "lines": [207]},
       {
        "caller": "tests/test_t10_schrijven.py::TestScherm.test_voegwoord_kiezen_met_een_letter",
-       "lines": [200]
+       "lines": [201]
       }
      ]
     },
@@ -510,7 +510,7 @@
      "name": "test_ordenen_met_toetsen",
      "qualname": "TestScherm.test_ordenen_met_toetsen",
      "kind": "method",
-     "lines": [148, 153],
+     "lines": [149, 154],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -519,16 +519,16 @@
      "docstring": "",
      "explanation": "Ordering by keys.",
      "calls": [
-      {"target": "tests/test_t10_schrijven.py::TestScherm.speel_kaartje", "lines": [150]}
+      {"target": "tests/test_t10_schrijven.py::TestScherm.speel_kaartje", "lines": [151]}
      ],
      "unresolved_calls": [
       {
        "expr": "TO.kaartje",
-       "lines": [149, 151],
+       "lines": [150, 152],
        "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
        "candidates_count": 1
       },
-      {"expr": "TO.vraag", "lines": [149], "candidates": [], "candidates_count": 12}
+      {"expr": "TO.vraag", "lines": [150], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertTrue", ".ergens", "random.Random", "test_t7_zinsontleding.zet_goed"],
      "dynamic": [],
@@ -538,7 +538,7 @@
      "name": "test_ordenen_fout_toont_de_juiste_volgorde",
      "qualname": "TestScherm.test_ordenen_fout_toont_de_juiste_volgorde",
      "kind": "method",
-     "lines": [155, 174],
+     "lines": [156, 175],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -547,17 +547,17 @@
      "docstring": "Twee keer fout (de tweede kans met een denkfout); daarna staat de kolom in de juiste volgorde, met ✔ en ✘, en de kop herhaalt de hele tekst niet.",
      "explanation": "After two wrong tries the column shows the right order with ✔ and ✘.",
      "calls": [
-      {"target": "tests/test_t10_schrijven.py::TestScherm.speel_kaartje", "lines": [159]}
+      {"target": "tests/test_t10_schrijven.py::TestScherm.speel_kaartje", "lines": [160]}
      ],
      "unresolved_calls": [
-      {"expr": "TO.diagnose", "lines": [162], "candidates": [], "candidates_count": 64},
+      {"expr": "TO.diagnose", "lines": [163], "candidates": [], "candidates_count": 64},
       {
        "expr": "TO.kaartje",
-       "lines": [158],
+       "lines": [159],
        "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
        "candidates_count": 1
       },
-      {"expr": "TO.vraag", "lines": [160], "candidates": [], "candidates_count": 12}
+      {"expr": "TO.vraag", "lines": [161], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [
       ".assertEqual",
@@ -578,7 +578,7 @@
      "name": "test_ordenen_met_de_muis",
      "qualname": "TestScherm.test_ordenen_met_de_muis",
      "kind": "method",
-     "lines": [176, 186],
+     "lines": [177, 187],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -587,16 +587,16 @@
      "docstring": "",
      "explanation": "Ordering by mouse.",
      "calls": [
-      {"target": "tests/test_t10_schrijven.py::TestScherm.speel_kaartje", "lines": [185]}
+      {"target": "tests/test_t10_schrijven.py::TestScherm.speel_kaartje", "lines": [186]}
      ],
      "unresolved_calls": [
       {
        "expr": "TO.kaartje",
-       "lines": [177],
+       "lines": [178],
        "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
        "candidates_count": 1
       },
-      {"expr": "TO.vraag", "lines": [178], "candidates": [], "candidates_count": 12}
+      {"expr": "TO.vraag", "lines": [179], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertTrue", "enumerate", "list", "random.Random"],
      "dynamic": [],
@@ -606,7 +606,7 @@
      "name": "test_stukje_boven_de_keuzes_en_klik",
      "qualname": "TestScherm.test_stukje_boven_de_keuzes_en_klik",
      "kind": "method",
-     "lines": [188, 196],
+     "lines": [189, 197],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -615,16 +615,16 @@
      "docstring": "",
      "explanation": "The piece above the options, and a click.",
      "calls": [
-      {"target": "tests/test_t10_schrijven.py::TestScherm.speel_kaartje", "lines": [192]}
+      {"target": "tests/test_t10_schrijven.py::TestScherm.speel_kaartje", "lines": [193]}
      ],
      "unresolved_calls": [
       {
        "expr": "TO.kaartje",
-       "lines": [189],
+       "lines": [190],
        "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
        "candidates_count": 1
       },
-      {"expr": "TO.vraag", "lines": [190], "candidates": [], "candidates_count": 12}
+      {"expr": "TO.vraag", "lines": [191], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertTrue", ".ergens", "random.Random"],
      "dynamic": [],
@@ -634,7 +634,7 @@
      "name": "test_voegwoord_kiezen_met_een_letter",
      "qualname": "TestScherm.test_voegwoord_kiezen_met_een_letter",
      "kind": "method",
-     "lines": [198, 203],
+     "lines": [199, 204],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -643,16 +643,16 @@
      "docstring": "",
      "explanation": "Choosing a conjunction by letter.",
      "calls": [
-      {"target": "tests/test_t10_schrijven.py::TestScherm.speel_kaartje", "lines": [200]}
+      {"target": "tests/test_t10_schrijven.py::TestScherm.speel_kaartje", "lines": [201]}
      ],
      "unresolved_calls": [
       {
        "expr": "ZV.kaartje",
-       "lines": [199],
+       "lines": [200],
        "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
        "candidates_count": 1
       },
-      {"expr": "ZV.vraag", "lines": [199], "candidates": [], "candidates_count": 12}
+      {"expr": "ZV.vraag", "lines": [200], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertTrue", ".ergens", "random.Random"],
      "dynamic": [],
@@ -662,7 +662,7 @@
      "name": "test_tip_en_spiekbrief",
      "qualname": "TestScherm.test_tip_en_spiekbrief",
      "kind": "method",
-     "lines": [205, 208],
+     "lines": [206, 209],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -671,7 +671,7 @@
      "docstring": "",
      "explanation": "Tip and cheat sheet.",
      "calls": [
-      {"target": "tests/test_t10_schrijven.py::TestScherm.speel_kaartje", "lines": [206]}
+      {"target": "tests/test_t10_schrijven.py::TestScherm.speel_kaartje", "lines": [207]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens"],
@@ -682,7 +682,7 @@
      "name": "test_elk_kaartje_past_op_elke_grootte",
      "qualname": "TestScherm.test_elk_kaartje_past_op_elke_grootte",
      "kind": "method",
-     "lines": [210, 233],
+     "lines": [211, 234],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -691,12 +691,12 @@
      "docstring": "Elk kaartje, fout beantwoord (denkfout en uitleg), op 80×24 en 120×40: niets te breed of te hoog, het stukje en de keuzes helemaal in beeld.",
      "explanation": "Every card, answered wrong, fits at 80×24 and 120×40.",
      "calls": [
-      {"target": "tests/test_t10_schrijven.py::TestScherm.speel_kaartje", "lines": [222]}
+      {"target": "tests/test_t10_schrijven.py::TestScherm.speel_kaartje", "lines": [223]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.alle",
-       "lines": [214],
+       "lines": [215],
        "candidates": [
         "leeravontuur/kern/kaartjes.py::Kaartjes.alle",
         "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.alle",
@@ -705,8 +705,8 @@
        ],
        "candidates_count": 4
       },
-      {"expr": "o.tekst", "lines": [229], "candidates": [], "candidates_count": 40},
-      {"expr": "o.vraag", "lines": [215], "candidates": [], "candidates_count": 12}
+      {"expr": "o.tekst", "lines": [230], "candidates": [], "candidates_count": 40},
+      {"expr": "o.vraag", "lines": [216], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertLessEqual", ".assertTrue", ".ergens", ".subTest", "len", "random.Random"],
      "dynamic": [],
@@ -716,7 +716,7 @@
      "name": "test_in_het_menu",
      "qualname": "TestScherm.test_in_het_menu",
      "kind": "method",
-     "lines": [235, 239],
+     "lines": [236, 240],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -728,7 +728,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [236, 238],
+       "lines": [237, 239],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -745,7 +745,7 @@
      "name": "test_zinnen_verbinden_in_gemengd",
      "qualname": "TestScherm.test_zinnen_verbinden_in_gemengd",
      "kind": "method",
-     "lines": [241, 244],
+     "lines": [242, 245],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -754,7 +754,7 @@
      "docstring": "",
      "explanation": "Zinnen verbinden in Gemengd.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [243]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [244]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn"],

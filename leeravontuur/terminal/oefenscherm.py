@@ -16,6 +16,7 @@ from . import breuk as BR
 from . import indeling as I
 from . import vak
 from ..kern import avatar as A
+from ..kern import bladeren as BL
 from ..kern import overzicht as OZ
 from ..kern.frans import taalniveau as FT
 from .kladblad import kort
@@ -31,9 +32,7 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
     Hier: welke soort vraag, en wat elke soort deelt (de titel, de reeks, de spiekbrief, het maatje, het vak Tip en
     de uitleg na het nakijken). Een gewone vraag: vraag_gewoon.py; een invoer-object: vraag_object.py."""
 
-    # de uitleg na het nakijken scrolt als ze niet past (#189): de bovenste regel en (top, plaats) zoals bij de
-    # spiekbrief; Oefenaar.vraag_lus zet ze terug per vraag en geeft er PgUp, PgDn en het wiel aan
-    uitleg_top, uitleg_zicht = 0, None
+    blad, blad_zicht = {}, {}  # zie `pagina`
 
     def _stel_vraag(self, kr, o, v, soort, ses, nr, resultaten, vrij):
         if v.invoer in ("vraagstuk", "speur", "keuze", "zinsdelen", "woordsoorten", "werkwoord",
@@ -112,28 +111,59 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
             s.put(y, x, tekst[:max(0, r.rechts - 2 - x)], rol)
             x += len(tekst)
 
+    # ---- bladeren (1.4.2, kern/bladeren.py) ---------------------------------------------
+    # blad = {vak: de regel waar de pagina begint waar het kind naartoe bladerde} (zo blijft het bij hetzelfde stuk als
+    # een vak groeit of krimpt);
+    # blad_zicht = {vak: (de pagina's, het nummer)} van de vakken die nu op het scherm staan en meer dan één pagina
+    # hebben. Het eerste vak dat getekend wordt, krijgt PgUp en PgDn; elk vak heeft klikbare pijlen.
+
+    def pagina(self, naam, bladen, begin=0):
+        """Welke pagina van dit vak staat er? bladen = de pagina's [(van, tot)]; begin = de regel die het eerst in
+        beeld moet. Geeft (van, tot, tekenrand): tekenrand(r) zet de aanduiding in de rand van vak r."""
+        nr = BL.pagina_van(bladen, self.blad.get(naam, begin))
+        if len(bladen) < 2:
+            return (*bladen[nr], lambda r: None)
+        self.blad_zicht[naam] = (bladen, nr)
+        toetsen = next(iter(self.blad_zicht)) == naam
+        return (*bladen[nr], lambda r: vak.blad_rand(self.s, r, naam, nr, len(bladen), toetsen))
+
+    def blader(self, k):
+        """Een toets, het wieltje of een klik op een pijl: een pagina verder of terug. True als de toets daarvoor was."""
+        if not self.blad_zicht:
+            return False
+        if isinstance(k, tuple) and k[0] == "blad":
+            naam, stap = k[1], k[2]
+        else:
+            naam, stap = next(iter(self.blad_zicht)), vak.blad_stap(k)
+        if stap is None or naam not in self.blad_zicht:
+            return False
+        bladen, nr = self.blad_zicht[naam]
+        self.blad[naam] = bladen[max(0, min(len(bladen) - 1, nr + stap))][0]
+        return True
+
     def teken_spiek(self, o, v, r):
-        """De spiekbrief in een vak, met het stuk van deze vraag in het licht (de rest gedimd). Past ze niet: PgUp,
-        PgDn, het scrollwiel of een klik op PgUp/PgDn in de rand (vak.scroll_rand)."""
+        """De spiekbrief in een vak, met het stuk van deze vraag in het licht (de rest gedimd). Past ze niet, dan
+        blader je; ze opent op de pagina met dat stuk."""
         s, b = self.s, r.binnen
         kop = o.kop_op_spiekbrief(v)
-        brief, i_kop = [], None  # de regels, gebroken op de breedte van het vak (met dezelfde inspringing)
+        brief, i_kop, vervolg = [], None, []  # de regels, gebroken op de breedte van het vak (met dezelfde inspringing)
         for tekst, ro in FT.leerstof(o, o.spiekbrief()):   # Frans: onderaan "Les consignes" (#180)
             if tekst == kop:
                 i_kop = len(brief)
             inspring = " " * (len(tekst) - len(tekst.lstrip()))
-            brief += [(stuk, ro) for stuk in regels(tekst, b.w, inspring + "  ")]  # + "▸ " = r.w - 4; 10 000 blijft heel
+            stukken = regels(tekst, b.w, inspring + "  ")  # + "▸ " = r.w - 4; 10 000 blijft heel
+            vervolg += range(len(brief) + 1, len(brief) + len(stukken))
+            brief += [(stuk, ro) for stuk in stukken]
         stuk, getoond = False, []
         for i, (tekst, ro) in enumerate(brief):
             if i_kop is not None:  # het stuk van de vraag: van het kopje tot de volgende lege regel
                 stuk = i >= i_kop and (stuk or i == i_kop) and not (i > i_kop and not tekst.strip())
             getoond.append((("▸ " if i == i_kop else "  ") + tekst, (ro or "") if stuk or i_kop is None else "dim"))
         vak.teken(s, r.y, r.x, r.h, r.w, "Leerstof", o.naam)
-        top = self.spiek_top if self.spiek_top is not None else (i_kop or 0)
-        top, boven, onder = vak.lijst(s, r.y + 1, r.x + 2, r.h - 2, r.w - 4, getoond, top)
-        if boven or onder:
-            self.spiek_zicht = (top, r.h - 2)
-            vak.scroll_rand(s, r.y, r.x, r.h, r.w, boven, onder)
+        bladen = BL.paginas([BL.is_leeg(x) for x in brief], r.h - 2, BL.knippen(brief, vervolg))
+        van, tot, rand = self.pagina("leerstof", bladen, i_kop or 0)
+        vak.lijst(s, r.y + 1, r.x + 2, r.h - 2, r.w - 4, getoond[van:tot])
+        rand(r)
 
     def teken_maatje(self, r, goed, tip, gezicht, ballon, spring):
         """De rechterkolom: het maatje, van boven tot onder."""
@@ -184,21 +214,22 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
         return vraag_r, tip_r, spiek_r
 
     def teken_uitleg(self, r, rol, uitleg, gestapeld=False):
-        """Na het nakijken: "Wat ging er mis?" (of "Goed!") met de uitleg. Past ze niet, dan scrolt ze zoals de
-        Leerstof: PgUp, PgDn, het wiel of een klik op ▲▼ PgUp PgDn in de rand (#189; vroeger eindigde ze op …).
+        """Na het nakijken: "Wat ging er mis?" (of "Goed!") met de uitleg. Past ze niet, dan blader je
+        zoals in de Leerstof (#189).
         gestapeld: breuken zoals op papier (terminal/breuk.py), zoveel regels als er passen (van onderaan)."""
         s, b = self.s, r.binnen
         titel = {"goed": "Goed!", "fout": "Wat ging er mis?"}.get(rol, "Uitleg")
         vak.teken(s, r.y, r.x, r.h, r.w, OefenScherm.taal(self, titel))   # Frans op Moeilijk: in het Frans (#180)
-        uit = uitleg_regels(uitleg, b.w)
+        uit, vervolg = uitleg_regels(uitleg, b.w), []
         if gestapeld:  # stapelen zoveel als past, van onderaan (meestal de som zelf); de rest plat (#124)
-            hoog, i = [], len(uit)
+            hoog, i, delen = [], len(uit), []
             while i and len(uit[:i - 1]) + len(hoog) + len(BR.stapel(uit[i - 1][0])) <= r.h - 2:
                 i -= 1
-                hoog = [(rij, uit[i][1]) for rij in BR.stapel(uit[i][0])] + hoog
+                rijen = [(rij, uit[i][1]) for rij in BR.stapel(uit[i][0])]
+                hoog, delen = rijen + hoog, [0] + [1] * (len(rijen) - 1) + delen
+            vervolg = [i + n for n, deel in enumerate(delen) if deel]  # een gestapelde som blijft op één pagina
             uit = uit[:i] + hoog
-        top, boven, onder = vak.lijst(s, r.y + 1, b.x, r.h - 2, b.w, uit, getattr(self, "uitleg_top", 0))
-        self.uitleg_top = top
-        if boven or onder:
-            self.uitleg_zicht = (top, r.h - 2)
-            vak.scroll_rand(s, r.y, r.x, r.h, r.w, boven, onder)
+        bladen = BL.paginas([BL.is_leeg(x) for x in uit], r.h - 2, BL.knippen(uit, vervolg))
+        van, tot, rand = self.pagina("uitleg", bladen)
+        vak.lijst(s, r.y + 1, b.x, r.h - 2, b.w, uit[van:tot])
+        rand(r)

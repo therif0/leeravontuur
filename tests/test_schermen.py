@@ -743,7 +743,7 @@ class TestWerkwijze(Basis):
         self.assertIn("[F1] leerstof", next(b for b in reversed(scherm.beelden) if staat_in(b, v.tekst)))
         scherm, app = self.speel([*toetsen, F1, ESC, F1, *antwoord[1:], OK], opslag=o)
         brief = next(b for b in scherm.beelden if "› Leerstof" in b)
-        self.assertIn("TAFELS", [r.strip() for r in brief.split("\n")[2:5]], brief)  # meteen bij het kopje
+        self.assertIn("▸ TAFELS", [r.strip() for r in brief.split("\n")], brief)  # de pagina met het kopje
         self.assertIn("[Esc] terug naar je vraag", brief)
         terug = scherm.beelden[scherm.beelden.index(brief) + 1]
         self.assertTrue(staat_in(terug, v.tekst))
@@ -760,7 +760,7 @@ class TestWerkwijze(Basis):
             with self.subTest(o.id):
                 scherm, _ = self.speel([*naar(o), *[F1] * n, ESC])
                 brief = next(b for b in scherm.beelden if "› Leerstof" in b)
-                self.assertIn(kop, [r.strip() for r in brief.split("\n")[2:5]])
+                self.assertIn("▸ " + kop, [r.strip() for r in brief.split("\n")])
                 self.assertFalse(any("› Leerstof" in b for b in scherm.beelden[:scherm.beelden.index(brief)]))
         scherm, _ = self.speel([*naar("wiskunde.meten.massa"), F1, F1, ESC])
         self.assertTrue(self.ergens(scherm, "Nog hulp nodig? Druk nog eens F1: de leerstof."))

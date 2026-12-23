@@ -142,7 +142,8 @@ class TestLijsten(unittest.TestCase):
 class TestScherm(Basis):
     def speel_kaartje(self, o, id_, toetsen, seed=0, **maat):
         with vast_kaartje(o, id_, seed):
-            scherm, app = self.speel([*naar(o.id, "Enter", niveau=OK), *toetsen, ESC, curses.KEY_LEFT, OK, ESC, ESC, ESC], **maat)
+            scherm, app = self.speel([*naar(o.id, "Enter", niveau=OK), *toetsen, ESC, curses.KEY_LEFT, OK,
+                                      curses.KEY_NPAGE, ESC, ESC, ESC], **maat)  # PgDn: het hele resultaat
         return scherm, app.opslag.recente_antwoorden(app.kind.id, o.id, 5)
 
     def test_ordenen_met_toetsen(self):

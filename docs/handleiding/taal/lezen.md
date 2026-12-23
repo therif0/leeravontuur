@@ -19,12 +19,12 @@ andere twee onderwerpen werken zoals [elk onderwerp](../README.md#een-onderwerp-
 
 Bovenaan staat de tekst, met de titel in de rand; daaronder het vak **Vraag** met de keuzes (a, b, c, d).
 
-- Scrollen in de tekst: `PgUp` `PgDn`, het wieltje, of een klik op PgUp/PgDn in de rand. De zin waarover de vraag
-  gaat, licht op (`▸` in de kantlijn).
+- De tekst staat op pagina's, zoals in een boek. Bladeren: `PgDn` en `PgUp`, het wieltje, of een klik op ◀ ▶ in de rand,
+  waar bv. *pagina 2 van 4* staat. De zin waarover de vraag gaat, licht op (`▸` in de kantlijn).
 - Een keuze: typ de letter, of kies met `↑` `↓` en `Enter`, of klik op het antwoord.
 - **Waar staat het?** Na een vraag waarvan het antwoord letterlijk in de tekst staat, duidt het kind de zin aan waar
   het staat: `↑` `↓` en `Enter`, of een klik op de zin. Hier is er wel een tweede kans: er zijn veel zinnen.
-- De tweede tip (`F1`) zegt in welke alinea het staat, en de tekst scrolt ernaartoe.
+- De tweede tip (`F1`) zegt in welke alinea het staat: die pagina gaat open, met `▸` naast de alinea.
 - Na het nakijken licht de zin op waar het antwoord staat, met de uitleg.
 
 ![Teksten lezen: de tekst en de eerste vraag](../beelden/taal-lezen.svg)

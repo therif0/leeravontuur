@@ -7,8 +7,9 @@ import sys
 import time
 from dataclasses import dataclass
 
+from ..kern import bladeren as BL
 from ..kern.taal import spelling as SP
-from . import tekens, thema
+from . import tekens, thema, vak
 from .indeling import MIN_B, MIN_H
 from .klikzones import Klikzones
 from .tekst import leesbaar
@@ -645,26 +646,65 @@ class Scherm:
                 return None
 
     @deelscherm
-    def lezer(self, kruimel, regels, knoppen, toetsen, scroll_uitleg="scrollen", begin=None):
-        """Scrollbare tekst. regels = [(tekst, rol)]; toetsen = {toets of actie: terugwaarde}.
-        begin = de tekst van een regel (bv. een kopje) die bovenaan moet staan bij het openen."""
+    def lezer(self, kruimel, regels, knoppen, toetsen, begin=None):
+        """Lezen op pagina's (kern/bladeren.py): PgDn, PgUp, ↑↓, spatie, het wieltje of een klik op ◀ ▶.
+        regels = [(tekst, rol)]; toetsen = {toets of actie: terugwaarde}; begin = de tekst van een regel (bv. een
+        kopje): de pagina met die regel gaat eerst open, met ▸ ernaast. Een lijst om iets in op te zoeken: `lijst_lezer`."""
+        van = None  # de regel waar de pagina begint
+        stappen = {curses.KEY_UP: -1, curses.KEY_DOWN: 1, ord(" "): 1}
+        while True:
+            if self.te_klein():
+                continue
+            self.cursor(False)
+            h, w = self.win.getmaxyx()
+            lijnen, vervolg = self._gebroken(regels, w - 8)
+            bladen = BL.paginas([BL.is_leeg(x) for x in lijnen], h - 4, BL.knippen(lijnen, vervolg))
+            if van is None:
+                van = next((i for i, (t, _) in enumerate(lijnen) if begin and t.strip() == begin), 0)
+            nr = BL.pagina_van(bladen, van)
+            self.nieuw(kruimel, knoppen)
+            for i, (tekst, rol) in enumerate(lijnen[slice(*bladen[nr])]):
+                self.put(2 + i, 4, tekst, rol)
+                if begin and tekst.strip() == begin:  # hier staat wat bij de vraag past
+                    self.put(2 + i, 2, "▸", "accent")
+            if len(bladen) > 1:
+                vak.blad_teken(self, h - 2, w - 6 - sum(map(len, vak.blad_tekst(nr, len(bladen)))), "lezer", nr,
+                               len(bladen))
+            k = self.toets()
+            if k in toetsen:
+                return toetsen[k]
+            if isinstance(k, tuple) and k[0] == "blad":
+                stap = k[2]
+            else:
+                stap = vak.blad_stap(k) or stappen.get(k, 0)
+            nr = {curses.KEY_HOME: 0, curses.KEY_END: len(bladen) - 1}.get(k, nr + stap)
+            if k != curses.KEY_RESIZE:
+                van = bladen[max(0, min(len(bladen) - 1, nr))][0]
+
+    @staticmethod
+    def _gebroken(regels, breed):
+        """De regels gebroken op breed (met dezelfde inspringing), en de nummers van de vervolgregels."""
+        lijnen, vervolg = [], []
+        for tekst, rol in regels:
+            inspring = " " * (len(tekst) - len(tekst.lstrip()))
+            stukken = breek(tekst, breed, inspring + "  ")  # een getal als 10 000 blijft heel
+            vervolg += range(len(lijnen) + 1, len(lijnen) + len(stukken))
+            lijnen += [(s, rol) for s in stukken]
+        return lijnen, vervolg
+
+    def lijst_lezer(self, kruimel, regels, knoppen, toetsen):
+        """Een lange lijst om iets in op te zoeken (ouder/leraar: rapport, gebruik, een antwoord): scrollen, regel per
+        regel. regels en toetsen zoals bij `lezer`."""
         top = 0
         while True:
             if self.te_klein():
                 continue
             self.cursor(False)
             h, w = self.win.getmaxyx()
-            lijnen = []
-            for tekst, rol in regels:
-                inspring = " " * (len(tekst) - len(tekst.lstrip()))
-                stukken = breek(tekst, w - 8, inspring + "  ")  # een getal als 10 000 blijft heel
-                lijnen += [(s, rol) for s in stukken]
+            lijnen, _ = self._gebroken(regels, w - 8)
             zicht = h - 4
-            if begin is not None:
-                top = next((i for i, (t, _) in enumerate(lijnen) if t.strip() == begin), 0)
-                begin = None
             top = max(0, min(top, len(lijnen) - zicht))
-            self.nieuw(kruimel, [("↑↓", scroll_uitleg, None)] + list(knoppen))
+            self.nieuw(kruimel, [("↑↓", "scrollen", None)] + list(knoppen))
             for i, (tekst, rol) in enumerate(lijnen[top:top + zicht]):
                 self.put(2 + i, 4, tekst, rol)
             if top + zicht < len(lijnen):
