@@ -89,6 +89,13 @@ class Instellingen:
     winkel: str = ""
     winkel_na_doel: bool = False  # 1.4.0–1.18.0; sinds 1.19.0 alleen nog gelezen om `winkel` in te vullen (regel 4)
 
+    # onderwerpen (menu-ids) die ouder/leraar uitzette: ze staan niet in het menu en niet in Leerstof (nu enkel Zelf schrijven)
+    verborgen: list = field(default_factory=list)
+
+    def zet_zichtbaar(self, menu_id, zichtbaar):
+        """Een onderwerp in het menu van dit kind zetten, of eruit. Wat het kind al deed, blijft bewaard."""
+        self.verborgen = [m for m in self.verborgen if m != menu_id] + ([] if zichtbaar else [menu_id])
+
     def leerjaar_voor(self, vak_id):
         """Het leerjaar voor dit vak: het eigen leerjaar van dat vak, anders het leerjaar van het kind."""
         return self.leerjaar_vak.get(vak_id) or self.leerjaar
@@ -131,6 +138,8 @@ class Instellingen:
         if not (isinstance(self.moeilijk, list) and all(isinstance(t, str) for t in self.moeilijk)):
             self.moeilijk = []
         self.moeilijk = nieuwe_themas(self.moeilijk)
+        if not (isinstance(self.verborgen, list) and all(isinstance(m, str) for m in self.verborgen)):
+            self.verborgen = []
         if not isinstance(self.moeilijk_klaar, bool):
             self.moeilijk_klaar = False
         if not isinstance(self.instap, dict):

@@ -16,6 +16,7 @@ from pathlib import Path
 from .. import klok
 from ..punten import BONUS_TEKST
 
+MENU_ID = "taal.lezen.schrijven"   # ouder/leraar kan het uitzetten (Instellingen.verborgen)
 PAD = Path(__file__).resolve().parent.parent.parent / "inhoud" / "taal" / "schrijven" / "opdrachten.json"
 BEZIG, INGELEVERD, GELEZEN = "bezig", "ingeleverd", "gelezen"
 LANGST = 6000   # tekens: ruim 1000 woorden

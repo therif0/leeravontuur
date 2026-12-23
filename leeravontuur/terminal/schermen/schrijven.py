@@ -32,7 +32,7 @@ class Schrijven:
         """Welke opdracht? Eén tekst per opdracht: wat al begonnen is, gaat gewoon verder."""
         start = 0
         while True:
-            lijst = ZS.voor(self.app.leerjaar_voor("taal.lezen.schrijven"))
+            lijst = ZS.voor(self.app.leerjaar_voor(ZS.MENU_ID))
             teksten = [ZS.laad(self.o, self.kind, o["id"]) for o in lijst]
             k = self.s.menu(self.kr, "Wat ga je schrijven?",
                             [(o["titel"], ZS.stand_tekst(o, t)) for o, t in zip(lijst, teksten)], start=start,

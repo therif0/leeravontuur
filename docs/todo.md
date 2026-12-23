@@ -1,4 +1,4 @@
-# Leeravontuur: to-do (stand 23/12/2026, 1.23.0)
+# Leeravontuur: to-do (stand 23/12/2026, 1.23.1)
 
 De richting en de volgorde staan in [koers.md](koers.md), de versies die eraan komen in
 [werk/zelfstandig.md](../werk/zelfstandig.md). Nieuwe ideeën: een fout die het kind merkt = meteen; past in de huidige
@@ -8,7 +8,8 @@ periode = in de rij; al de rest = geparkeerd als GitHub-issue of hieronder.
 - [ ] De nieuwe versies testen met [testlijst.md](testlijst.md) (op een kopie, `LEERAVONTUUR_DATA`).
 - [ ] Na het samenvoegen `tools/uitgave.sh --takken` (Linux) of `tools/uitgave.ps1 --takken` (Windows): de tags, en de
       samengevoegde branches weg.
-- [ ] Beslissen (4/12): in een examen ook het ✔ van stap 1 en de ✔ ✘ in het klad weg? De inhoudsfout a → dam².
+- [ ] De 8 keuzes in [werk/toetsen.md](../werk/toetsen.md) (overhoring, toets en examen).
+- [ ] Beslissen (4/12): de inhoudsfout a → dam².
 
 ## Geparkeerd: vragen voor later
 - [ ] Machten in het klad (`2² = 4`, `10³ = 1000`): pas als het kind machten leert (de ontwikkelaar, 22/11).

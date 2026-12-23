@@ -576,25 +576,48 @@ class Ouderdeel:
     # ---- teksten (kern/taal/zelf_schrijven.py) -----------------------------------------
 
     def teksten(self):
-        """De ingeleverde teksten van een kind; wat nog niet gelezen is, staat bovenaan."""
+        """De ingeleverde teksten van een kind (wat nog niet gelezen is, staat bovenaan), en Zelf schrijven aan of uit."""
         kr = KR + ["Teksten"]
         while True:
-            kind = self.kies_kind(kr, "Van welk kind?")
+            kind = self.kies_kind(kr, "Van welk kind?", [("Voor alle kinderen", "Zelf schrijven aan of uit")])
             if kind is None:
                 return
-            sel = 0
-            while True:
-                lijst = ZS.ingeleverd(self.o, kind.id)
-                if not lijst:
-                    self.melding("Teksten", [f"{kind.naam} leverde nog geen tekst in.", "",
-                                             "Taal › Begrijpend lezen › Zelf schrijven."])
-                    break
-                sel = self.s.menu(kr + [kind.naam], "Welke tekst?", [
-                    (o["titel"], f"{ZS.woorden(t.tekst)} woorden · {'nieuw' if t.stand == ZS.INGELEVERD else '✔ gelezen'}")
-                    for o, t in lijst], start=min(sel, len(lijst) - 1))
-                if sel is None:
-                    break
-                self.lees_tekst(kr + [kind.naam], kind, *lijst[sel])
+            if kind == 0:
+                self.schrijven_voor_allen(kr + ["Voor alle kinderen"])
+            else:
+                self.teksten_van(kr + [kind.naam], kind)
+
+    def teksten_van(self, kr, kind):
+        sel = 0
+        while True:
+            lijst = ZS.ingeleverd(self.o, kind.id)
+            aan = ZS.MENU_ID not in self.o.instellingen_van(kind.id).verborgen
+            sel = self.s.menu(kr, "Welke tekst?" if lijst else f"{kind.naam} leverde nog geen tekst in.", [
+                *((o["titel"], f"{ZS.woorden(t.tekst)} woorden · {'nieuw' if t.stand == ZS.INGELEVERD else '✔ gelezen'}")
+                  for o, t in lijst),
+                ("Zelf schrijven", "aan: het staat in Taal › Begrijpend lezen" if aan else "uit: je kind ziet het niet")],
+                start=min(sel, len(lijst)), info=["Zet je Zelf schrijven uit, dan blijven de teksten hier staan."])
+            if sel is None:
+                return
+            if sel < len(lijst):
+                self.lees_tekst(kr, kind, *lijst[sel])
+            else:
+                self.zet_schrijven([kind], not aan)
+
+    def zet_schrijven(self, kinderen, aan):
+        for kind in kinderen:
+            inst = self.o.instellingen_van(kind.id)
+            inst.zet_zichtbaar(ZS.MENU_ID, aan)
+            self.o.bewaar_instellingen(kind.id, inst)
+        self.app.herlaad_kind()
+
+    def schrijven_voor_allen(self, kr):
+        k = self.s.menu(kr, "Zelf schrijven, voor alle kinderen samen:", [
+            ("Aan", "het staat in Taal › Begrijpend lezen"), ("Uit", "geen kind ziet het nog")], info=[
+                "Per kind aanpassen kan daarna nog.", "Komt er later een kind bij? Kies dit dan nog eens."])
+        if k is not None:
+            self.zet_schrijven(self.o.kinderen(), k == 0)
+            self.melding("Teksten", [f"✔ Zelf schrijven staat {'aan' if k == 0 else 'uit'} voor alle kinderen."])
 
     def lees_tekst(self, kr, kind, opdracht, t):
         """Lezen, en met G iets erbij schrijven: het kind ziet het bij zijn tekst en krijgt (één keer) zijn punten."""
