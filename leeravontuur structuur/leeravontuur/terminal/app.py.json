@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/app.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 845,
- "source_sha256": "30c8869a3ed9ddb530196aee870b6ecc82946cd337b6fa7d90441c5acae9c77e",
+ "lines": 868,
+ "source_sha256": "89575b5561506fbf65c566130e3cfb2aa6363dcde8d3a9d6d64aee12c3c0ff0d",
  "purpose": "The terminal app: the start screen, the main menu, the active child with their settings, the safety net for errors, and the Herhalen menus.",
  "details": "App.start decides the first screen: with the lock on Stoppen (stopslot) it goes straight to that child; otherwise title screen, 'Wie ben jij?' (kinderen.kies_kind), main menu, and back to the title screen on Stoppen; Esc on the title screen exits the program. The main menu (hoofdmenu) is built from the curriculum plus fixed items in groups (OEFENEN with Verder, Voor jou and Herhalen; VAKKEN with Leerstof; JIJ with avatar and shop; Stoppen; F12 as an explanation at the bottom). Any exception in a screen is caught by App.oeps (logged to fouten.log, the child is reassured and returns to the menu; three errors within a minute exit; LEERAVONTUUR_DEBUG=1 re-raises). Settings: the active child's settings, with start arguments overriding them for the session without being stored (voorrang). The clock window (terminal/venster.py) is started or stopped by zet_klokvenster. 'Verder' continues the last exercise stored per child, and first offers to repeat when the last one was finished and repeat questions are due.",
  "module_docstring": "De terminal-app: startscherm en hoofdmenu (de vakken komen uit het leerplan: terminal/curriculum).",
@@ -144,10 +144,18 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["toezicht"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/toezicht.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.terminal.scherm",
    "names": ["ENTER", "ENTER_TOETS", "ESC", "Scherm", "TerugNaar", "Vergrendeld"],
    "alias": null,
-   "line": 22,
+   "line": 23,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   },
@@ -155,7 +163,7 @@
    "module": "leeravontuur.kern.wiskunde",
    "names": ["eenheden"],
    "alias": null,
-   "line": 23,
+   "line": 24,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/eenheden.py"],
    "internal": true
   },
@@ -163,7 +171,7 @@
    "module": "leeravontuur.terminal",
    "names": ["curriculum"],
    "alias": null,
-   "line": 24,
+   "line": 25,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
    "internal": true
   },
@@ -171,7 +179,7 @@
    "module": "leeravontuur.terminal",
    "names": ["navigatie", "vak"],
    "alias": null,
-   "line": 25,
+   "line": 26,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/navigatie.py", "leeravontuur/terminal/vak.py"],
    "internal": true
   },
@@ -179,7 +187,7 @@
    "module": "leeravontuur.terminal.oefenaar",
    "names": ["Oefenaar", "vorm_naam"],
    "alias": null,
-   "line": 26,
+   "line": 27,
    "resolves_to": ["leeravontuur/terminal/oefenaar.py"],
    "internal": true
   },
@@ -187,7 +195,7 @@
    "module": "leeravontuur.terminal.schermen",
    "names": ["eenheden"],
    "alias": null,
-   "line": 27,
+   "line": 28,
    "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/eenheden.py"],
    "internal": true
   },
@@ -195,7 +203,7 @@
    "module": "leeravontuur.terminal.schermen.demo",
    "names": ["NIETS_BEWAARD", "zonder_licentie"],
    "alias": null,
-   "line": 28,
+   "line": 29,
    "resolves_to": ["leeravontuur/terminal/schermen/demo.py"],
    "internal": true
   },
@@ -203,7 +211,7 @@
    "module": "leeravontuur.terminal.schermen.demo",
    "names": ["begin"],
    "alias": null,
-   "line": 29,
+   "line": 30,
    "resolves_to": ["leeravontuur/terminal/schermen/demo.py"],
    "internal": true
   },
@@ -211,7 +219,7 @@
    "module": "leeravontuur.terminal.schermen.kinderen",
    "names": ["kies_kind"],
    "alias": null,
-   "line": 30,
+   "line": 31,
    "resolves_to": ["leeravontuur/terminal/schermen/kinderen.py"],
    "internal": true
   },
@@ -219,7 +227,7 @@
    "module": "leeravontuur.terminal.schermen",
    "names": ["instaptoets"],
    "alias": null,
-   "line": 31,
+   "line": 32,
    "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/instaptoets.py"],
    "internal": true
   },
@@ -227,7 +235,7 @@
    "module": "leeravontuur.terminal.schermen.instaptoets",
    "names": ["aanbieden"],
    "alias": null,
-   "line": 32,
+   "line": 33,
    "resolves_to": ["leeravontuur/terminal/schermen/instaptoets.py"],
    "internal": true
   },
@@ -235,7 +243,7 @@
    "module": "leeravontuur.terminal.schermen.onboarding",
    "names": ["eerste_vragen", "intussen_geleerd", "vraag_geleerd", "vraag_moeilijk"],
    "alias": null,
-   "line": 33,
+   "line": 34,
    "resolves_to": ["leeravontuur/terminal/schermen/onboarding.py"],
    "internal": true
   },
@@ -243,7 +251,7 @@
    "module": "leeravontuur.terminal.schermen",
    "names": ["reeksen"],
    "alias": null,
-   "line": 34,
+   "line": 35,
    "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/reeksen.py"],
    "internal": true
   },
@@ -251,7 +259,7 @@
    "module": "leeravontuur.terminal.tekst",
    "names": ["klein"],
    "alias": null,
-   "line": 35,
+   "line": 36,
    "resolves_to": ["leeravontuur/terminal/tekst.py"],
    "internal": true
   },
@@ -259,7 +267,7 @@
    "module": "leeravontuur.terminal.venster",
    "names": ["Klokvenster"],
    "alias": null,
-   "line": 36,
+   "line": 37,
    "resolves_to": ["leeravontuur/terminal/venster.py"],
    "internal": true
   },
@@ -267,7 +275,7 @@
    "module": "leeravontuur.kern",
    "names": ["avatar"],
    "alias": null,
-   "line": 170,
+   "line": 190,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/avatar.py"],
    "internal": true
   },
@@ -275,7 +283,7 @@
    "module": "leeravontuur.terminal",
    "names": ["avatar"],
    "alias": null,
-   "line": 465,
+   "line": 487,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/avatar.py"],
    "internal": true
   },
@@ -283,7 +291,7 @@
    "module": "leeravontuur.terminal",
    "names": ["avatar"],
    "alias": null,
-   "line": 483,
+   "line": 505,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/avatar.py"],
    "internal": true
   },
@@ -291,7 +299,7 @@
    "module": "leeravontuur.terminal.schermen.winkel",
    "names": ["AvatarSchermen"],
    "alias": null,
-   "line": 510,
+   "line": 532,
    "resolves_to": ["leeravontuur/terminal/schermen/winkel.py"],
    "internal": true
   },
@@ -299,7 +307,7 @@
    "module": "leeravontuur.terminal.schermen.winkel",
    "names": ["AvatarSchermen"],
    "alias": null,
-   "line": 518,
+   "line": 540,
    "resolves_to": ["leeravontuur/terminal/schermen/winkel.py"],
    "internal": true
   },
@@ -307,7 +315,7 @@
    "module": "leeravontuur.terminal.schermen.gemengd",
    "names": ["TITEL", "Gemengd"],
    "alias": null,
-   "line": 784,
+   "line": 807,
    "resolves_to": ["leeravontuur/terminal/schermen/gemengd.py"],
    "internal": true
   },
@@ -315,7 +323,7 @@
    "module": "leeravontuur.kern",
    "names": ["catalogus"],
    "alias": null,
-   "line": 802,
+   "line": 825,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py"],
    "internal": true
   },
@@ -323,7 +331,7 @@
    "module": "leeravontuur.terminal.schermen.ouder",
    "names": ["Ouderdeel"],
    "alias": null,
-   "line": 215,
+   "line": 235,
    "resolves_to": ["leeravontuur/terminal/schermen/ouder.py"],
    "internal": true
   },
@@ -331,7 +339,7 @@
    "module": "leeravontuur.kern",
    "names": ["catalogus"],
    "alias": null,
-   "line": 721,
+   "line": 744,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py"],
    "internal": true
   },
@@ -339,7 +347,7 @@
    "module": "leeravontuur.kern.reeks",
    "names": ["DOMEIN_AANTAL", "GEMENGD_AANTAL"],
    "alias": null,
-   "line": 730,
+   "line": 753,
    "resolves_to": ["leeravontuur/kern/reeks.py"],
    "internal": true
   },
@@ -347,7 +355,7 @@
    "module": "leeravontuur.terminal.schermen.gemengd",
    "names": ["Gemengd"],
    "alias": null,
-   "line": 731,
+   "line": 754,
    "resolves_to": ["leeravontuur/terminal/schermen/gemengd.py"],
    "internal": true
   },
@@ -355,13 +363,14 @@
    "module": "leeravontuur.kern",
    "names": ["winkel"],
    "alias": null,
-   "line": 338,
+   "line": 358,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/winkel.py"],
    "internal": true
   }
  ],
  "imported_by": [
   "leeravontuur/__main__.py",
+  "leeravontuur/terminal/toetsoefenaar.py",
   "tests/test_badges.py",
   "tests/test_demo.py",
   "tests/test_gemengd.py",
@@ -374,6 +383,7 @@
   "tests/test_stabiliteit.py",
   "tests/test_stopslot.py",
   "tests/test_toets_afname.py",
+  "tests/test_toets_toezicht.py",
   "tests/test_zelf_schrijven.py"
  ],
  "module_calls": [
@@ -388,14 +398,14 @@
  "constants": [
   {
    "name": "HOOFD",
-   "line": 38,
+   "line": 39,
    "value_type": "Constant",
    "value_preview": "'Leeravontuur'",
    "explanation": "The root breadcrumb text 'Leeravontuur'."
   },
   {
    "name": "ONDERBREKERS",
-   "line": 42,
+   "line": 43,
    "value_type": "ListComp",
    "value_preview": "[getattr(signal, naam) for naam in ('SIGINT', 'SIGQUIT', 'SIGTSTP') i…",
    "explanation": "The signals that interrupt the program (Ctrl-C, Ctrl-\\, Ctrl-Z where they exist)."
@@ -406,24 +416,24 @@
   {
    "name": "App",
    "qualname": "App",
-   "lines": [65, 845],
+   "lines": [66, 868],
    "bases": [],
    "decorators": [],
    "docstring": "",
    "explanation": "The application object: active child, settings, screen, storage and the main flows.",
    "attributes": [
-    {"name": "voorrang", "line": 70, "scope": "instance", "value_preview": null},
-    {"name": "kind", "line": 71, "scope": "instance", "value_preview": null},
-    {"name": "basis", "line": 73, "scope": "instance", "value_preview": null},
-    {"name": "inst", "line": 74, "scope": "instance", "value_preview": null},
-    {"name": "s", "line": 75, "scope": "instance", "value_preview": null},
-    {"name": "gebruik", "line": 77, "scope": "instance", "value_preview": null},
-    {"name": "lic", "line": 85, "scope": "instance", "value_preview": null},
-    {"name": "badge_balk", "line": 346, "scope": "instance", "value_preview": null},
-    {"name": "_fouten", "line": 403, "scope": "instance", "value_preview": null}
+    {"name": "voorrang", "line": 71, "scope": "instance", "value_preview": null},
+    {"name": "kind", "line": 72, "scope": "instance", "value_preview": null},
+    {"name": "basis", "line": 74, "scope": "instance", "value_preview": null},
+    {"name": "inst", "line": 75, "scope": "instance", "value_preview": null},
+    {"name": "s", "line": 76, "scope": "instance", "value_preview": null},
+    {"name": "gebruik", "line": 78, "scope": "instance", "value_preview": null},
+    {"name": "lic", "line": 86, "scope": "instance", "value_preview": null},
+    {"name": "badge_balk", "line": 366, "scope": "instance", "value_preview": null},
+    {"name": "_fouten", "line": 423, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/__main__.py::speel.draai", "lines": [239]},
+    {"caller": "leeravontuur/__main__.py::speel.draai", "lines": [242]},
     {"caller": "tests/test_demo.py::TestScherm.start", "lines": [59]},
     {"caller": "tests/test_gemengd.py::TestGerichteAap.test_aapjes_in_gemengd_oefenen", "lines": [226]},
     {"caller": "tests/test_licentie_demo.py::TestZonderLicentie.test_aapjes_zonder_licentie", "lines": [101]},
@@ -441,7 +451,9 @@
      "caller": "tests/test_stopslot.py::TestOuderOpentHetSlot.test_met_ouder_slot_af_dan_een_gewone_start",
      "lines": [131]
     },
-    {"caller": "tests/test_toets_afname.py::Kind.app", "lines": [78]},
+    {"caller": "tests/test_toets_afname.py::Kind.app", "lines": [80]},
+    {"caller": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [90]},
+    {"caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.app_nu", "lines": [376]},
     {"caller": "tests/test_zelf_schrijven.py::TestScherm.ouder", "lines": [152]},
     {
      "caller": "tests/test_zelf_schrijven.py::TestScherm.test_ouder_leest_en_schrijft_iets_bij",
@@ -453,7 +465,7 @@
      "name": "__init__",
      "qualname": "App.__init__",
      "kind": "method",
-     "lines": [66, 80],
+     "lines": [67, 81],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "win", "kind": "positional", "default": null, "annotation": null},
@@ -467,28 +479,28 @@
      "docstring": "voorrang = instellingen uit de argumenten bij het starten (bv. {\"thema\": \"contrast\"}). demo = alles open, maar niets bewaard (kern/demo.py: opslag zit dan in het geheugen).",
      "explanation": "Creates the app on a window and the storage; loads the last child's settings (or defaults), applies the start-argument overrides, makes the Scherm and sets up the clock window.",
      "calls": [
-      {"target": "leeravontuur/kern/gebruikslog.py::Log.__init__", "lines": [77]},
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [73]},
-      {"target": "leeravontuur/terminal/app.py::App.ververs_licentie", "lines": [80]},
-      {"target": "leeravontuur/terminal/app.py::App.zet_klokvenster", "lines": [79]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [75]}
+      {"target": "leeravontuur/kern/gebruikslog.py::Log.__init__", "lines": [78]},
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [74]},
+      {"target": "leeravontuur/terminal/app.py::App.ververs_licentie", "lines": [81]},
+      {"target": "leeravontuur/terminal/app.py::App.zet_klokvenster", "lines": [80]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [76]}
      ],
      "unresolved_calls": [
       {
        "expr": "opslag.algemeen",
-       "lines": [72],
+       "lines": [73],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
        "candidates_count": 1
       },
       {
        "expr": "opslag.instellingen_van",
-       "lines": [73],
+       "lines": [74],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "opslag.kind",
-       "lines": [72],
+       "lines": [73],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kind",
         "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.kind"
@@ -499,7 +511,7 @@
      "external_calls": ["dataclasses.replace", "dict"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/__main__.py::speel.draai", "lines": [239]},
+      {"caller": "leeravontuur/__main__.py::speel.draai", "lines": [242]},
       {"caller": "tests/test_demo.py::TestScherm.start", "lines": [59]},
       {"caller": "tests/test_gemengd.py::TestGerichteAap.test_aapjes_in_gemengd_oefenen", "lines": [226]},
       {
@@ -520,7 +532,9 @@
        "caller": "tests/test_stopslot.py::TestOuderOpentHetSlot.test_met_ouder_slot_af_dan_een_gewone_start",
        "lines": [131]
       },
-      {"caller": "tests/test_toets_afname.py::Kind.app", "lines": [78]},
+      {"caller": "tests/test_toets_afname.py::Kind.app", "lines": [80]},
+      {"caller": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [90]},
+      {"caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.app_nu", "lines": [376]},
       {"caller": "tests/test_zelf_schrijven.py::TestScherm.ouder", "lines": [152]},
       {
        "caller": "tests/test_zelf_schrijven.py::TestScherm.test_ouder_leest_en_schrijft_iets_bij",
@@ -532,7 +546,7 @@
      "name": "ververs_licentie",
      "qualname": "App.ververs_licentie",
      "kind": "method",
-     "lines": [84, 85],
+     "lines": [85, 86],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -541,20 +555,20 @@
      "docstring": "",
      "explanation": "Re-reads the licence status.",
      "calls": [
-      {"target": "leeravontuur/kern/licentie.py::status", "lines": [85]}
+      {"target": "leeravontuur/kern/licentie.py::status", "lines": [86]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.__init__", "lines": [80]}
+      {"caller": "leeravontuur/terminal/app.py::App.__init__", "lines": [81]}
      ]
     },
     {
      "name": "aan_de_beurt",
      "qualname": "App.aan_de_beurt",
      "kind": "method",
-     "lines": [87, 89],
+     "lines": [88, 90],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -563,48 +577,148 @@
      "docstring": "De herhaalvragen van vandaag.",
      "explanation": "Today's repeat questions (in the demo only of open topics).",
      "calls": [
-      {"target": "leeravontuur/kern/herhaling.py::aan_de_beurt", "lines": [89]},
-      {"target": "leeravontuur/terminal/app.py::App.niet_geleerd", "lines": [89]}
+      {"target": "leeravontuur/kern/herhaling.py::aan_de_beurt", "lines": [90]},
+      {"target": "leeravontuur/terminal/app.py::App.niet_geleerd", "lines": [90]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [795]},
-      {"caller": "leeravontuur/terminal/app.py::App.herhalen", "lines": [772]},
-      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [347]},
-      {"caller": "leeravontuur/terminal/app.py::App.voorstel", "lines": [526]}
+      {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [818]},
+      {"caller": "leeravontuur/terminal/app.py::App.herhalen", "lines": [795]},
+      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [367]},
+      {"caller": "leeravontuur/terminal/app.py::App.voorstel", "lines": [548]}
      ]
     },
     {
-     "name": "niet_geleerd",
-     "qualname": "App.niet_geleerd",
+     "name": "toets_dicht",
+     "qualname": "App.toets_dicht",
      "kind": "method",
-     "lines": [91, 94],
+     "lines": [92, 97],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
-     "docstring": "De bewaarde ids die het kind nog niet leerde in de klas: het programma vraagt ze niet (kern/niet_geleerd.py).",
-     "explanation": "The stored ids the child was not taught yet.",
+     "docstring": "De menu-ids van de onderwerpen in een toets die nog niet af is: dicht, net als Leerstof (kern/toetsen/toezicht.py).",
+     "explanation": "Menu ids of topics in an unfinished test.",
      "calls": [
-      {"target": "leeravontuur/kern/niet_geleerd.py::bewaarde_ids", "lines": [94]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [94]}
+      {"target": "leeravontuur/kern/toetsen/toezicht.py::onderbroken", "lines": [96]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [97]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [97]}
      ],
      "unresolved_calls": [],
      "external_calls": ["set"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [89]},
-      {"caller": "leeravontuur/terminal/app.py::App.geleerd", "lines": [98]}
+      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [739]},
+      {"caller": "leeravontuur/terminal/app.py::App.dichte_vaardigheden", "lines": [100]},
+      {"caller": "leeravontuur/terminal/app.py::App.leerstof", "lines": [108]},
+      {"caller": "leeravontuur/terminal/app.py::App.niet_geleerd", "lines": [113]},
+      {"caller": "leeravontuur/terminal/app.py::App.uitdaging", "lines": [641]}
+     ]
+    },
+    {
+     "name": "dichte_vaardigheden",
+     "qualname": "App.dichte_vaardigheden",
+     "kind": "method",
+     "lines": [99, 100],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The stored ids of closed topics.",
+     "calls": [
+      {"target": "leeravontuur/terminal/app.py::App.toets_dicht", "lines": [100]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [100]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "nog_een_toets",
+     "qualname": "App.nog_een_toets",
+     "kind": "method",
+     "lines": [102, 104],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kr", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Says that the test is not finished.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.s.lezer",
+       "lines": [103],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/app.py::App.leerstof", "lines": [108]}
+     ]
+    },
+    {
+     "name": "leerstof",
+     "qualname": "App.leerstof",
+     "kind": "method",
+     "lines": [106, 108],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Opens the theory, unless a test is unfinished.",
+     "calls": [
+      {"target": "leeravontuur/terminal/app.py::App.nog_een_toets", "lines": [108]},
+      {"target": "leeravontuur/terminal/app.py::App.toets_dicht", "lines": [108]},
+      {"target": "leeravontuur/terminal/navigatie.py::spiekbrieven", "lines": [108]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "niet_geleerd",
+     "qualname": "App.niet_geleerd",
+     "kind": "method",
+     "lines": [110, 114],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De bewaarde ids die het programma niet vraagt: wat het kind nog niet leerde in de klas (kern/niet_geleerd.py), en wat in een toets zit die nog niet af is.",
+     "explanation": "The stored ids the child was not taught yet.",
+     "calls": [
+      {"target": "leeravontuur/kern/niet_geleerd.py::bewaarde_ids", "lines": [114]},
+      {"target": "leeravontuur/terminal/app.py::App.toets_dicht", "lines": [113]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [114]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["set"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [90]},
+      {"caller": "leeravontuur/terminal/app.py::App.geleerd", "lines": [118]}
      ]
     },
     {
      "name": "geleerd",
      "qualname": "App.geleerd",
      "kind": "method",
-     "lines": [96, 98],
+     "lines": [116, 118],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -613,23 +727,23 @@
      "docstring": "De thema's van het leerplan (curriculum.gemengd_themas) zonder wat het kind nog niet leerde.",
      "explanation": "The themes of the curriculum without what was not taught yet; everything the program proposes uses this.",
      "calls": [
-      {"target": "leeravontuur/kern/niet_geleerd.py::zonder", "lines": [98]},
-      {"target": "leeravontuur/terminal/app.py::App.niet_geleerd", "lines": [98]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [98]}
+      {"target": "leeravontuur/kern/niet_geleerd.py::zonder", "lines": [118]},
+      {"target": "leeravontuur/terminal/app.py::App.niet_geleerd", "lines": [118]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [118]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.check", "lines": [592]},
-      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [545]}
+      {"caller": "leeravontuur/terminal/app.py::App.check", "lines": [614]},
+      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [567]}
      ]
     },
     {
      "name": "bewaar_velden",
      "qualname": "App.bewaar_velden",
      "kind": "method",
-     "lines": [100, 103],
+     "lines": [120, 123],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "velden", "kind": "kwarg", "default": null, "annotation": null}
@@ -639,7 +753,7 @@
      "docstring": "Deze instellingen van het kind veranderen en bewaren.",
      "explanation": "Changes settings of the child and stores them.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.bewaar", "lines": [103]}
+      {"target": "leeravontuur/terminal/app.py::App.bewaar", "lines": [123]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dataclasses.replace"],
@@ -650,7 +764,7 @@
      "name": "activeer",
      "qualname": "App.activeer",
      "kind": "method",
-     "lines": [107, 116],
+     "lines": [127, 136],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind", "kind": "positional", "default": null, "annotation": null}
@@ -660,26 +774,26 @@
      "docstring": "",
      "explanation": "Makes a child the active one: loads their settings (with overrides), applies theme and mouse, sets the clock window, remembers them as the last child and updates the status.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::zet_eigen", "lines": [114]},
-      {"target": "leeravontuur/terminal/app.py::App.ververs_status", "lines": [116]},
-      {"target": "leeravontuur/terminal/app.py::App.zet_klokvenster", "lines": [113]}
+      {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::zet_eigen", "lines": [134]},
+      {"target": "leeravontuur/terminal/app.py::App.ververs_status", "lines": [136]},
+      {"target": "leeravontuur/terminal/app.py::App.zet_klokvenster", "lines": [133]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.opslag.instellingen_van",
-       "lines": [109],
+       "lines": [129],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "self.opslag.zet_algemeen",
-       "lines": [115],
+       "lines": [135],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.pas_toe",
-       "lines": [112],
+       "lines": [132],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.pas_toe"],
        "candidates_count": 1
       }
@@ -687,16 +801,16 @@
      "external_calls": ["dataclasses.replace"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.herlaad_kind", "lines": [144]},
-      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [332]},
-      {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [221]}
+      {"caller": "leeravontuur/terminal/app.py::App.herlaad_kind", "lines": [164]},
+      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [352]},
+      {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [241]}
      ]
     },
     {
      "name": "zet_klokvenster",
      "qualname": "App.zet_klokvenster",
      "kind": "method",
-     "lines": [118, 133],
+     "lines": [138, 153],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "aan", "kind": "positional", "default": "None", "annotation": null}
@@ -706,24 +820,24 @@
      "docstring": "Het klokvenster (terminal/venster.py) volgens de instelling: aan, of uit (en het proces stoppen). Niet met LEERAVONTUUR_KLOKVENSTER=0 (bv. de schermafdrukken); bij de tests (NepScherm) zet de test het zelf.",
      "explanation": "Starts or stops the clock window according to the setting and LEERAVONTUUR_KLOKVENSTER (not in tests unless told); restores its dragged position from storage.",
      "calls": [
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster.__init__", "lines": [130]}
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster.__init__", "lines": [150]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.opslag.algemeen",
-       "lines": [127],
+       "lines": [147],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
        "candidates_count": 1
       },
       {
        "expr": "self.opslag.zet_algemeen",
-       "lines": [130],
+       "lines": [150],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.klokvenster.stop",
-       "lines": [132],
+       "lines": [152],
        "candidates": [
         "docs/tools/schermafdrukken.py::Draai.stop",
         "leeravontuur/terminal/nepscherm.py::NepKlokvenster.stop",
@@ -735,15 +849,15 @@
      "external_calls": ["getattr", "json.dumps", "json.loads", "os.environ.get"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.__init__", "lines": [79]},
-      {"caller": "leeravontuur/terminal/app.py::App.activeer", "lines": [113]}
+      {"caller": "leeravontuur/terminal/app.py::App.__init__", "lines": [80]},
+      {"caller": "leeravontuur/terminal/app.py::App.activeer", "lines": [133]}
      ]
     },
     {
      "name": "herlaad_kind",
      "qualname": "App.herlaad_kind",
      "kind": "method",
-     "lines": [135, 144],
+     "lines": [155, 164],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -752,12 +866,12 @@
      "docstring": "Na wijzigingen in het ouderdeel: het actieve kind opnieuw laden (of loslaten als het gewist is).",
      "explanation": "After parent changes: reloads the active child, or lets go of them if deleted.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.activeer", "lines": [144]}
+      {"target": "leeravontuur/terminal/app.py::App.activeer", "lines": [164]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.opslag.kind",
-       "lines": [139],
+       "lines": [159],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kind",
         "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.kind"
@@ -773,7 +887,7 @@
      "name": "vandaag",
      "qualname": "App.vandaag",
      "kind": "method",
-     "lines": [146, 148],
+     "lines": [166, 168],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -782,12 +896,12 @@
      "docstring": "(aantal, juist) van vandaag voor het actieve kind.",
      "explanation": "(answers, correct) of today for the active child.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::dag", "lines": [148]}
+      {"target": "leeravontuur/kern/klok.py::dag", "lines": [168]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.opslag.telling",
-       "lines": [148],
+       "lines": [168],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.telling"],
        "candidates_count": 1
       }
@@ -795,15 +909,15 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.open_uitdaging", "lines": [627, 631]},
-      {"caller": "leeravontuur/terminal/app.py::App.ververs_status", "lines": [151]}
+      {"caller": "leeravontuur/terminal/app.py::App.open_uitdaging", "lines": [650, 654]},
+      {"caller": "leeravontuur/terminal/app.py::App.ververs_status", "lines": [171]}
      ]
     },
     {
      "name": "ververs_status",
      "qualname": "App.ververs_status",
      "kind": "method",
-     "lines": [150, 153],
+     "lines": [170, 173],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -812,20 +926,20 @@
      "docstring": "",
      "explanation": "Updates the status text in the title bar ('Vandaag: 14/17 juist').",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.vandaag", "lines": [151]}
+      {"target": "leeravontuur/terminal/app.py::App.vandaag", "lines": [171]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.activeer", "lines": [116]}
+      {"caller": "leeravontuur/terminal/app.py::App.activeer", "lines": [136]}
      ]
     },
     {
      "name": "bewaar",
      "qualname": "App.bewaar",
      "kind": "method",
-     "lines": [155, 167],
+     "lines": [175, 187],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -837,13 +951,13 @@
      "unresolved_calls": [
       {
        "expr": "self.opslag.bewaar_instellingen",
-       "lines": [165],
+       "lines": [185],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
        "candidates_count": 1
       },
       {
        "expr": "self.opslag.kind",
-       "lines": [167],
+       "lines": [187],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kind",
         "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.kind"
@@ -854,14 +968,14 @@
      "external_calls": ["dataclasses.replace", "getattr", "list", "setattr"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.bewaar_velden", "lines": [103]}
+      {"caller": "leeravontuur/terminal/app.py::App.bewaar_velden", "lines": [123]}
      ]
     },
     {
      "name": "avatar_config",
      "qualname": "App.avatar_config",
      "kind": "method",
-     "lines": [169, 171],
+     "lines": [189, 191],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -870,12 +984,12 @@
      "docstring": "",
      "explanation": "The active child's valid avatar config.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [171]}
+      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [191]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.opslag.avatar",
-       "lines": [171],
+       "lines": [191],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.avatar"],
        "candidates_count": 1
       }
@@ -883,14 +997,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.teken_avatar_menu", "lines": [485]}
+      {"caller": "leeravontuur/terminal/app.py::App.teken_avatar_menu", "lines": [507]}
      ]
     },
     {
      "name": "onthoud_oefening",
      "qualname": "App.onthoud_oefening",
      "kind": "method",
-     "lines": [173, 175],
+     "lines": [193, 195],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "data", "kind": "positional", "default": null, "annotation": null}
@@ -903,7 +1017,7 @@
      "unresolved_calls": [
       {
        "expr": "self.opslag.zet_algemeen",
-       "lines": [175],
+       "lines": [195],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
        "candidates_count": 1
       }
@@ -911,14 +1025,14 @@
      "external_calls": ["json.dumps"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.oefening_af", "lines": [182]}
+      {"caller": "leeravontuur/terminal/app.py::App.oefening_af", "lines": [202]}
      ]
     },
     {
      "name": "oefening_af",
      "qualname": "App.oefening_af",
      "kind": "method",
-     "lines": [177, 182],
+     "lines": [197, 202],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "af", "kind": "positional", "default": "True", "annotation": null}
@@ -928,8 +1042,8 @@
      "docstring": "De vorige oefening (voor Verder) is af (een reeks tot het resultaat) of nog bezig/vrij oefenen.",
      "explanation": "Marks the last exercise as finished (a series that reached the result) or not.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.laatste_oefening", "lines": [179]},
-      {"target": "leeravontuur/terminal/app.py::App.onthoud_oefening", "lines": [182]}
+      {"target": "leeravontuur/terminal/app.py::App.laatste_oefening", "lines": [199]},
+      {"target": "leeravontuur/terminal/app.py::App.onthoud_oefening", "lines": [202]}
      ],
      "unresolved_calls": [],
      "external_calls": ["bool", "isinstance"],
@@ -940,7 +1054,7 @@
      "name": "laatste_oefening",
      "qualname": "App.laatste_oefening",
      "kind": "method",
-     "lines": [184, 188],
+     "lines": [204, 208],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -952,7 +1066,7 @@
      "unresolved_calls": [
       {
        "expr": "self.opslag.algemeen",
-       "lines": [186],
+       "lines": [206],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
        "candidates_count": 1
       }
@@ -960,17 +1074,17 @@
      "external_calls": ["json.loads"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [715]},
-      {"caller": "leeravontuur/terminal/app.py::App.oefening_af", "lines": [179]},
-      {"caller": "leeravontuur/terminal/app.py::App.onderwerp_van", "lines": [708]},
-      {"caller": "leeravontuur/terminal/app.py::App.voorstel", "lines": [534]}
+      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [738]},
+      {"caller": "leeravontuur/terminal/app.py::App.oefening_af", "lines": [199]},
+      {"caller": "leeravontuur/terminal/app.py::App.onderwerp_van", "lines": [731]},
+      {"caller": "leeravontuur/terminal/app.py::App.voorstel", "lines": [556]}
      ]
     },
     {
      "name": "sessie",
      "qualname": "App.sessie",
      "kind": "method",
-     "lines": [190, 192],
+     "lines": [210, 212],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "modus", "kind": "positional", "default": null, "annotation": null},
@@ -984,8 +1098,8 @@
      "docstring": "",
      "explanation": "A new Sessie for the active child with this app's status callback and own year.",
      "calls": [
-      {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [191]},
-      {"target": "leeravontuur/terminal/app.py::App.leerjaar_voor", "lines": [192]}
+      {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [211]},
+      {"target": "leeravontuur/terminal/app.py::App.leerjaar_voor", "lines": [212]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -996,7 +1110,7 @@
      "name": "start",
      "qualname": "App.start",
      "kind": "method",
-     "lines": [196, 231],
+     "lines": [216, 251],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "ouder", "kind": "positional", "default": "False", "annotation": null}
@@ -1006,40 +1120,41 @@
      "docstring": "Speelt tot het programma sluit. Geeft True als er zonder licentie voor de demo gekozen werd: wie dit aanroept, begint dan opnieuw met een lege opslag in het geheugen (__main__.speel).",
      "explanation": "The main flow: lock-on start at the locked child, or title screen; shows a storage problem message; with ouder=True opens the parent area; otherwise loops title screen > choose child > main menu.",
      "calls": [
-      {"target": "leeravontuur/kern/stopslot.py::heeft_slot", "lines": [227]},
-      {"target": "leeravontuur/kern/stopslot.py::vergrendeld_kind", "lines": [204]},
-      {"target": "leeravontuur/terminal/app.py::App.activeer", "lines": [221]},
-      {"target": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [228]},
-      {"target": "leeravontuur/terminal/app.py::App.log_kind", "lines": [223]},
-      {"target": "leeravontuur/terminal/app.py::App.startscherm", "lines": [207, 231]},
-      {"target": "leeravontuur/terminal/app.py::App.venster_maat", "lines": [200, 206]},
-      {"target": "leeravontuur/terminal/app.py::App.voor_het_menu", "lines": [209, 213, 224, 225, 226]},
-      {"target": "leeravontuur/terminal/app.py::zonder_onderbreken", "lines": [227]},
-      {"target": "leeravontuur/terminal/schermen/demo.py::zonder_licentie", "lines": [201]},
-      {"target": "leeravontuur/terminal/schermen/kinderen.py::kies_kind", "lines": [219]},
-      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.__init__", "lines": [216]}
+      {"target": "leeravontuur/kern/stopslot.py::heeft_slot", "lines": [247]},
+      {"target": "leeravontuur/kern/stopslot.py::vergrendeld_kind", "lines": [224]},
+      {"target": "leeravontuur/terminal/app.py::App.activeer", "lines": [241]},
+      {"target": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [248]},
+      {"target": "leeravontuur/terminal/app.py::App.log_kind", "lines": [243]},
+      {"target": "leeravontuur/terminal/app.py::App.startscherm", "lines": [227, 251]},
+      {"target": "leeravontuur/terminal/app.py::App.venster_maat", "lines": [220, 226]},
+      {"target": "leeravontuur/terminal/app.py::App.voor_het_menu", "lines": [229, 233, 244, 245, 246]},
+      {"target": "leeravontuur/terminal/app.py::zonder_onderbreken", "lines": [247]},
+      {"target": "leeravontuur/terminal/schermen/demo.py::zonder_licentie", "lines": [221]},
+      {"target": "leeravontuur/terminal/schermen/kinderen.py::kies_kind", "lines": [239]},
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.__init__", "lines": [236]}
      ],
      "unresolved_calls": [
       {
        "expr": "Ouderdeel(self).open",
-       "lines": [216],
+       "lines": [236],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.open",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.open",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.open",
-        "leeravontuur/terminal/schermen/schrijven.py::Schrijven.open"
+        "leeravontuur/terminal/schermen/schrijven.py::Schrijven.open",
+        "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open"
        ],
-       "candidates_count": 4
+       "candidates_count": 5
       },
       {
        "expr": "app.s.lezer",
-       "lines": [209],
+       "lines": [229],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
        "candidates_count": 1
       },
       {
        "expr": "self.gebruik.einde",
-       "lines": [230],
+       "lines": [250],
        "candidates": ["leeravontuur/kern/gebruikslog.py::Log.einde"],
        "candidates_count": 1
       }
@@ -1052,7 +1167,7 @@
      "name": "log_kind",
      "qualname": "App.log_kind",
      "kind": "method",
-     "lines": [233, 235],
+     "lines": [253, 255],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1064,23 +1179,26 @@
      "unresolved_calls": [
       {
        "expr": "self.gebruik.begin",
-       "lines": [235],
-       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.begin"],
-       "candidates_count": 1
+       "lines": [255],
+       "candidates": [
+        "leeravontuur/kern/gebruikslog.py::Log.begin",
+        "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.begin"
+       ],
+       "candidates_count": 2
       }
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [333]},
-      {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [223]}
+      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [353]},
+      {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [243]}
      ]
     },
     {
      "name": "gelogd",
      "qualname": "App.gelogd",
      "kind": "method",
-     "lines": [237, 242],
+     "lines": [257, 262],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "id_", "kind": "positional", "default": null, "annotation": null},
@@ -1095,14 +1213,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [727, 741, 748, 754]}
+      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [750, 764, 771, 777]}
      ]
     },
     {
      "name": "doe",
      "qualname": "App.gelogd.doe",
      "kind": "nested",
-     "lines": [239, 241],
+     "lines": [259, 261],
      "params": [],
      "returns": null,
      "decorators": [],
@@ -1110,10 +1228,10 @@
      "explanation": "Logs the topic, then runs the action.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "actie", "lines": [241], "candidates": [], "candidates_count": 0},
+      {"expr": "actie", "lines": [261], "candidates": [], "candidates_count": 0},
       {
        "expr": "self.gebruik.onderwerp",
-       "lines": [240],
+       "lines": [260],
        "candidates": [
         "leeravontuur/kern/gebruikslog.py::Log.onderwerp",
         "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
@@ -1131,7 +1249,7 @@
      "name": "voor_het_menu",
      "qualname": "App.voor_het_menu",
      "kind": "method",
-     "lines": [244, 254],
+     "lines": [264, 274],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "stap", "kind": "positional", "default": null, "annotation": null}
@@ -1141,22 +1259,22 @@
      "docstring": "Een scherm vóór het hoofdmenu (stap(app)), met hetzelfde vangnet als het hoofdmenu: een klik op de broodkruimel gaat gewoon verder naar het menu, en een fout sluit het programma niet af.",
      "explanation": "Runs a screen that comes before the main menu with the same safety net as the main menu: a breadcrumb click continues to the menu, an error does not close the program.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.oeps", "lines": [254]}
+      {"target": "leeravontuur/terminal/app.py::App.oeps", "lines": [274]}
      ],
      "unresolved_calls": [
-      {"expr": "stap", "lines": [248], "candidates": [], "candidates_count": 0}
+      {"expr": "stap", "lines": [268], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [209, 213, 224, 225, 226]}
+      {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [229, 233, 244, 245, 246]}
      ]
     },
     {
      "name": "venster_maat",
      "qualname": "App.venster_maat",
      "kind": "method",
-     "lines": [256, 286],
+     "lines": [276, 306],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1165,14 +1283,14 @@
      "docstring": "Het scherm Venster (werk/afgewerkt/schermgrootte.md): alleen bij het opstarten en alleen onder de beste maat. Toont de grootte van nu (live, terwijl het kind de rand sleept) en wat elke maat betekent; Enter = verder. Onder de kleinste maat…",
      "explanation": "The Venster screen at start-up below the best size: live size and what each size means. Below the minimum there is no way past it; it continues by itself once the window is big enough.",
      "calls": [
-      {"target": "leeravontuur/kern/schermmaat.py::is_beste", "lines": [264, 273]},
-      {"target": "leeravontuur/kern/schermmaat.py::is_genoeg", "lines": [266, 270]},
-      {"target": "leeravontuur/kern/schermmaat.py::regels", "lines": [277]}
+      {"target": "leeravontuur/kern/schermmaat.py::is_beste", "lines": [284, 293]},
+      {"target": "leeravontuur/kern/schermmaat.py::is_genoeg", "lines": [286, 290]},
+      {"target": "leeravontuur/kern/schermmaat.py::regels", "lines": [297]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.cursor",
-       "lines": [268],
+       "lines": [288],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -1182,7 +1300,7 @@
       },
       {
        "expr": "s.maat",
-       "lines": [263, 269],
+       "lines": [283, 289],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
         "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -1192,7 +1310,7 @@
       },
       {
        "expr": "s.nieuw",
-       "lines": [274],
+       "lines": [294],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.nieuw",
         "leeravontuur/kern/toetsen/afname.py::Afname.nieuw",
@@ -1202,23 +1320,23 @@
       },
       {
        "expr": "s.put",
-       "lines": [281],
+       "lines": [301],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
-      {"expr": "s.toets", "lines": [282], "candidates": [], "candidates_count": 27}
+      {"expr": "s.toets", "lines": [302], "candidates": [], "candidates_count": 27}
      ],
      "external_calls": ["enumerate", "getattr", "len", "max"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [200, 206]}
+      {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [220, 226]}
      ]
     },
     {
      "name": "startscherm",
      "qualname": "App.startscherm",
      "kind": "method",
-     "lines": [289, 324],
+     "lines": [309, 344],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1227,12 +1345,12 @@
      "docstring": "",
      "explanation": "Draws the title screen (name, tagline, version, licence) and waits for a key; Esc exits the program.",
      "calls": [
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [314]}
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [334]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.cursor",
-       "lines": [294],
+       "lines": [314],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -1242,7 +1360,7 @@
       },
       {
        "expr": "s.maat",
-       "lines": [296],
+       "lines": [316],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
         "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -1252,7 +1370,7 @@
       },
       {
        "expr": "s.nieuw",
-       "lines": [295],
+       "lines": [315],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.nieuw",
         "leeravontuur/kern/toetsen/afname.py::Afname.nieuw",
@@ -1262,20 +1380,20 @@
       },
       {
        "expr": "s.put",
-       "lines": [316, 317],
+       "lines": [336, 337],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.te_klein",
-       "lines": [292],
+       "lines": [312],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.te_klein"],
        "candidates_count": 1
       },
-      {"expr": "s.toets", "lines": [319], "candidates": [], "candidates_count": 27},
+      {"expr": "s.toets", "lines": [339], "candidates": [], "candidates_count": 27},
       {
        "expr": "s.zones.voeg",
-       "lines": [318],
+       "lines": [338],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -1288,14 +1406,14 @@
      "external_calls": ["enumerate", "len", "max"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [207, 231]}
+      {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [227, 251]}
      ]
     },
     {
      "name": "hoofdmenu",
      "qualname": "App.hoofdmenu",
      "kind": "method",
-     "lines": [326, 382],
+     "lines": [346, 402],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1304,31 +1422,30 @@
      "docstring": "",
      "explanation": "The main menu loop: delivers arrived shop packages, lists the groups of items, runs the chosen item and catches errors with oeps; on Stoppen or Esc returns (after the PIN when the lock is on).",
      "calls": [
-      {"target": "leeravontuur/kern/badges.py::balk", "lines": [346]},
-      {"target": "leeravontuur/kern/badges.py::melding", "lines": [341]},
-      {"target": "leeravontuur/kern/regelmaat.py::begin", "lines": [337]},
-      {"target": "leeravontuur/kern/stopslot.py::heeft_slot", "lines": [373]},
-      {"target": "leeravontuur/kern/winkel.py::lever_pakjes", "lines": [339]},
-      {"target": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [347]},
-      {"target": "leeravontuur/terminal/app.py::App.activeer", "lines": [332]},
-      {"target": "leeravontuur/terminal/app.py::App.avatar_links", "lines": [367]},
-      {"target": "leeravontuur/terminal/app.py::App.badges", "lines": [346]},
-      {"target": "leeravontuur/terminal/app.py::App.log_kind", "lines": [333]},
-      {"target": "leeravontuur/terminal/app.py::App.mijn_badges", "lines": [370]},
-      {"target": "leeravontuur/terminal/app.py::App.nieuwe_badges", "lines": [341]},
-      {"target": "leeravontuur/terminal/app.py::App.oeps", "lines": [382]},
-      {"target": "leeravontuur/terminal/app.py::App.slotscherm", "lines": [373]},
-      {"target": "leeravontuur/terminal/app.py::App.voor_jou_uitleg", "lines": [350]},
-      {"target": "leeravontuur/terminal/app.py::App.voorstel", "lines": [349]},
-      {"target": "leeravontuur/terminal/app.py::App.winkel_uitleg", "lines": [360]},
-      {"target": "leeravontuur/terminal/navigatie.py::spiekbrieven", "lines": [357]},
-      {"target": "leeravontuur/terminal/navigatie.py::vak", "lines": [353]},
-      {"target": "leeravontuur/terminal/schermen/kinderen.py::kies_kind", "lines": [329]}
+      {"target": "leeravontuur/kern/badges.py::balk", "lines": [366]},
+      {"target": "leeravontuur/kern/badges.py::melding", "lines": [361]},
+      {"target": "leeravontuur/kern/regelmaat.py::begin", "lines": [357]},
+      {"target": "leeravontuur/kern/stopslot.py::heeft_slot", "lines": [393]},
+      {"target": "leeravontuur/kern/winkel.py::lever_pakjes", "lines": [359]},
+      {"target": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [367]},
+      {"target": "leeravontuur/terminal/app.py::App.activeer", "lines": [352]},
+      {"target": "leeravontuur/terminal/app.py::App.avatar_links", "lines": [387]},
+      {"target": "leeravontuur/terminal/app.py::App.badges", "lines": [366]},
+      {"target": "leeravontuur/terminal/app.py::App.log_kind", "lines": [353]},
+      {"target": "leeravontuur/terminal/app.py::App.mijn_badges", "lines": [390]},
+      {"target": "leeravontuur/terminal/app.py::App.nieuwe_badges", "lines": [361]},
+      {"target": "leeravontuur/terminal/app.py::App.oeps", "lines": [402]},
+      {"target": "leeravontuur/terminal/app.py::App.slotscherm", "lines": [393]},
+      {"target": "leeravontuur/terminal/app.py::App.voor_jou_uitleg", "lines": [370]},
+      {"target": "leeravontuur/terminal/app.py::App.voorstel", "lines": [369]},
+      {"target": "leeravontuur/terminal/app.py::App.winkel_uitleg", "lines": [380]},
+      {"target": "leeravontuur/terminal/navigatie.py::vak", "lines": [373]},
+      {"target": "leeravontuur/terminal/schermen/kinderen.py::kies_kind", "lines": [349]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.s.menu",
-       "lines": [363],
+       "lines": [383],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -1338,18 +1455,18 @@
      ],
      "external_calls": ["enumerate", "len"],
      "dynamic": [
-      {"kind": "subscript-call", "line": 349, "expr": "self.voorstel()[1]"},
-      {"kind": "subscript-call", "line": 376, "expr": "keuzes[k][2]"}
+      {"kind": "subscript-call", "line": 369, "expr": "self.voorstel()[1]"},
+      {"kind": "subscript-call", "line": 396, "expr": "keuzes[k][2]"}
      ],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [228]}
+      {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [248]}
      ]
     },
     {
      "name": "slotscherm",
      "qualname": "App.slotscherm",
      "kind": "method",
-     "lines": [384, 395],
+     "lines": [404, 415],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1358,12 +1475,12 @@
      "docstring": "Stoppen staat op slot: True als de ouder de ouderpin typt (Esc of 3 keer fout = False).",
      "explanation": "Asks the parent PIN (up to 3 tries) to quit; True when correct, False for Esc or 3 failures.",
      "calls": [
-      {"target": "leeravontuur/kern/stopslot.py::pin_ok", "lines": [392]}
+      {"target": "leeravontuur/kern/stopslot.py::pin_ok", "lines": [412]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.s.invoer",
-       "lines": [388],
+       "lines": [408],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.invoer"],
        "candidates_count": 1
       }
@@ -1371,14 +1488,14 @@
      "external_calls": ["range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [373]}
+      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [393]}
      ]
     },
     {
      "name": "oeps",
      "qualname": "App.oeps",
      "kind": "method",
-     "lines": [397, 417],
+     "lines": [417, 437],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "fout", "kind": "positional", "default": null, "annotation": null}
@@ -1388,13 +1505,13 @@
      "docstring": "Een onverwachte fout: bewaren in fouten.log, het kind geruststellen en terug naar het menu. Drie fouten binnen een minuut: dan toch stoppen (geen eindeloze lus).",
      "explanation": "The safety net: logs the error, tells the child it was not their fault and returns to the menu; re-raises with LEERAVONTUUR_DEBUG or after 3 errors within a minute.",
      "calls": [
-      {"target": "leeravontuur/kern/foutlog.py::pad", "lines": [413]},
-      {"target": "leeravontuur/kern/foutlog.py::schrijf", "lines": [404]}
+      {"target": "leeravontuur/kern/foutlog.py::pad", "lines": [433]},
+      {"target": "leeravontuur/kern/foutlog.py::schrijf", "lines": [424]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.s.cursor",
-       "lines": [408],
+       "lines": [428],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -1404,7 +1521,7 @@
       },
       {
        "expr": "self.s.lezer",
-       "lines": [409],
+       "lines": [429],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
        "candidates_count": 1
       }
@@ -1412,15 +1529,15 @@
      "external_calls": ["getattr", "len", "os.environ.get", "time.monotonic"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [382]},
-      {"caller": "leeravontuur/terminal/app.py::App.voor_het_menu", "lines": [254]}
+      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [402]},
+      {"caller": "leeravontuur/terminal/app.py::App.voor_het_menu", "lines": [274]}
      ]
     },
     {
      "name": "melden",
      "qualname": "App.melden",
      "kind": "method",
-     "lines": [419, 452],
+     "lines": [439, 474],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "regels", "kind": "positional", "default": null, "annotation": null},
@@ -1431,26 +1548,26 @@
      "docstring": "F12, overal: een opmerking met wat er op het scherm stond en (in een oefening) de vraag. Ze komt bij ouder/leraar (Opmerkingen); er wordt niets verstuurd. Esc = niets bewaren, terug naar waar je was.",
      "explanation": "F12 everywhere: asks for a kind and an optional text, stores it with the screen, breadcrumb and exercise context; the worked steps are shown only after marking.",
      "calls": [
-      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [446]},
-      {"target": "leeravontuur/kern/feedback.py::context", "lines": [439]},
-      {"target": "leeravontuur/terminal/app.py::App.toon_stappen", "lines": [436]}
+      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [468]},
+      {"target": "leeravontuur/kern/feedback.py::context", "lines": [461]},
+      {"target": "leeravontuur/terminal/app.py::App.toon_stappen", "lines": [458]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.s.invoer",
-       "lines": [440],
+       "lines": [462],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.invoer"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.lezer",
-       "lines": [451],
+       "lines": [473],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.maat",
-       "lines": [439],
+       "lines": [461],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
         "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -1460,7 +1577,7 @@
       },
       {
        "expr": "self.s.menu",
-       "lines": [427],
+       "lines": [447],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -1476,7 +1593,7 @@
      "name": "toon_stappen",
      "qualname": "App.toon_stappen",
      "kind": "method",
-     "lines": [454, 461],
+     "lines": [476, 483],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -1490,7 +1607,7 @@
      "unresolved_calls": [
       {
        "expr": "self.s.lezer",
-       "lines": [460],
+       "lines": [482],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
        "candidates_count": 1
       }
@@ -1498,14 +1615,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.melden", "lines": [436]}
+      {"caller": "leeravontuur/terminal/app.py::App.melden", "lines": [458]}
      ]
     },
     {
      "name": "avatar_links",
      "qualname": "App.avatar_links",
      "kind": "method",
-     "lines": [463, 466],
+     "lines": [485, 488],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1517,7 +1634,7 @@
      "unresolved_calls": [
       {
        "expr": "self.s.maat",
-       "lines": [466],
+       "lines": [488],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
         "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -1529,16 +1646,16 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [367]},
-      {"caller": "leeravontuur/terminal/app.py::App.teken_avatar_menu", "lines": [484]},
-      {"caller": "leeravontuur/terminal/app.py::App.teken_badges_menu", "lines": [491]}
+      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [387]},
+      {"caller": "leeravontuur/terminal/app.py::App.teken_avatar_menu", "lines": [506]},
+      {"caller": "leeravontuur/terminal/app.py::App.teken_badges_menu", "lines": [513]}
      ]
     },
     {
      "name": "teken_hoofdmenu",
      "qualname": "App.teken_hoofdmenu",
      "kind": "method",
-     "lines": [468, 476],
+     "lines": [490, 498],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1547,15 +1664,15 @@
      "docstring": "Onder \"Hallo\" de week (kern/regelmaat.py), rechts de avatar en de punten.",
      "explanation": "Draws the week line under the greeting and the avatar on the right.",
      "calls": [
-      {"target": "leeravontuur/kern/regelmaat.py::regel", "lines": [473]},
-      {"target": "leeravontuur/kern/regelmaat.py::week", "lines": [470]},
-      {"target": "leeravontuur/terminal/app.py::App.teken_avatar_menu", "lines": [476]},
-      {"target": "leeravontuur/terminal/app.py::App.teken_badges_menu", "lines": [476]}
+      {"target": "leeravontuur/kern/regelmaat.py::regel", "lines": [495]},
+      {"target": "leeravontuur/kern/regelmaat.py::week", "lines": [492]},
+      {"target": "leeravontuur/terminal/app.py::App.teken_avatar_menu", "lines": [498]},
+      {"target": "leeravontuur/terminal/app.py::App.teken_badges_menu", "lines": [498]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.s.put",
-       "lines": [474],
+       "lines": [496],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       }
@@ -1568,7 +1685,7 @@
      "name": "teken_avatar_menu",
      "qualname": "App.teken_avatar_menu",
      "kind": "method",
-     "lines": [478, 487],
+     "lines": [500, 509],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "y", "kind": "positional", "default": null, "annotation": null}
@@ -1578,20 +1695,20 @@
      "docstring": "Rechts in het hoofdmenu: de avatar en de punten. Met de week erboven een rij lager (een hoed is tot boven). Geeft de rij eronder.",
      "explanation": "Draws the avatar and the points balance at the right of the main menu.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.avatar_config", "lines": [485]},
-      {"target": "leeravontuur/terminal/app.py::App.avatar_links", "lines": [484]},
-      {"target": "leeravontuur/terminal/avatar.py::teken", "lines": [485]}
+      {"target": "leeravontuur/terminal/app.py::App.avatar_config", "lines": [507]},
+      {"target": "leeravontuur/terminal/app.py::App.avatar_links", "lines": [506]},
+      {"target": "leeravontuur/terminal/avatar.py::teken", "lines": [507]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.opslag.punten_saldo",
-       "lines": [486],
+       "lines": [508],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.put",
-       "lines": [486],
+       "lines": [508],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       }
@@ -1599,14 +1716,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.teken_hoofdmenu", "lines": [476]}
+      {"caller": "leeravontuur/terminal/app.py::App.teken_hoofdmenu", "lines": [498]}
      ]
     },
     {
      "name": "teken_badges_menu",
      "qualname": "App.teken_badges_menu",
      "kind": "method",
-     "lines": [489, 494],
+     "lines": [511, 516],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "y", "kind": "positional", "default": null, "annotation": null}
@@ -1616,12 +1733,12 @@
      "docstring": "De trofeeënbalk onder de avatar (kern/badges.py). Een klik erop doet hetzelfde als B.",
      "explanation": "The trophy bar below the avatar; a click does the same as B.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.avatar_links", "lines": [491]}
+      {"target": "leeravontuur/terminal/app.py::App.avatar_links", "lines": [513]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.s.maat",
-       "lines": [494],
+       "lines": [516],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
         "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -1631,13 +1748,13 @@
       },
       {
        "expr": "self.s.put",
-       "lines": [493],
+       "lines": [515],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "self.s.zones.voeg",
-       "lines": [494],
+       "lines": [516],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -1650,14 +1767,14 @@
      "external_calls": ["enumerate", "len", "ord"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.teken_hoofdmenu", "lines": [476]}
+      {"caller": "leeravontuur/terminal/app.py::App.teken_hoofdmenu", "lines": [498]}
      ]
     },
     {
      "name": "badges",
      "qualname": "App.badges",
      "kind": "method",
-     "lines": [498, 499],
+     "lines": [520, 521],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1666,22 +1783,22 @@
      "docstring": "",
      "explanation": "The state of all badges for this child.",
      "calls": [
-      {"target": "leeravontuur/kern/badges.py::standen", "lines": [499]},
-      {"target": "leeravontuur/terminal/app.py::App.voor_jou", "lines": [499]}
+      {"target": "leeravontuur/kern/badges.py::standen", "lines": [521]},
+      {"target": "leeravontuur/terminal/app.py::App.voor_jou", "lines": [521]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [346]},
-      {"caller": "leeravontuur/terminal/app.py::App.mijn_badges", "lines": [506]}
+      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [366]},
+      {"caller": "leeravontuur/terminal/app.py::App.mijn_badges", "lines": [528]}
      ]
     },
     {
      "name": "nieuwe_badges",
      "qualname": "App.nieuwe_badges",
      "kind": "method",
-     "lines": [501, 503],
+     "lines": [523, 525],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1690,21 +1807,21 @@
      "docstring": "Wat het kind net verdiende (bewaard, dus elke badge komt hier één keer uit).",
      "explanation": "What the child just earned; it is stored, so each badge comes out once.",
      "calls": [
-      {"target": "leeravontuur/kern/badges.py::verdien", "lines": [503]},
-      {"target": "leeravontuur/terminal/app.py::App.voor_jou", "lines": [503]}
+      {"target": "leeravontuur/kern/badges.py::verdien", "lines": [525]},
+      {"target": "leeravontuur/terminal/app.py::App.voor_jou", "lines": [525]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [341]}
+      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [361]}
      ]
     },
     {
      "name": "mijn_badges",
      "qualname": "App.mijn_badges",
      "kind": "method",
-     "lines": [505, 507],
+     "lines": [527, 529],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null}
@@ -1714,13 +1831,13 @@
      "docstring": "",
      "explanation": "The screen with all badges.",
      "calls": [
-      {"target": "leeravontuur/kern/badges.py::scherm", "lines": [506]},
-      {"target": "leeravontuur/terminal/app.py::App.badges", "lines": [506]}
+      {"target": "leeravontuur/kern/badges.py::scherm", "lines": [528]},
+      {"target": "leeravontuur/terminal/app.py::App.badges", "lines": [528]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.s.lezer",
-       "lines": [506],
+       "lines": [528],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
        "candidates_count": 1
       }
@@ -1728,14 +1845,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [370]}
+      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [390]}
      ]
     },
     {
      "name": "mijn_avatar",
      "qualname": "App.mijn_avatar",
      "kind": "method",
-     "lines": [509, 511],
+     "lines": [531, 533],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1744,12 +1861,12 @@
      "docstring": "",
      "explanation": "Opens the avatar hub (kast and screen colours).",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.__init__", "lines": [511]}
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.__init__", "lines": [533]}
      ],
      "unresolved_calls": [
       {
        "expr": "AvatarSchermen(self).hub",
-       "lines": [511],
+       "lines": [533],
        "candidates": ["leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.hub"],
        "candidates_count": 1
       }
@@ -1762,7 +1879,7 @@
      "name": "winkel_uitleg",
      "qualname": "App.winkel_uitleg",
      "kind": "method",
-     "lines": [513, 515],
+     "lines": [535, 537],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1771,20 +1888,20 @@
      "docstring": "",
      "explanation": "The text beside Winkel; says how many minutes are left when it waits for the day goal.",
      "calls": [
-      {"target": "leeravontuur/kern/regelmaat.py::winkel_dicht", "lines": [514]}
+      {"target": "leeravontuur/kern/regelmaat.py::winkel_dicht", "lines": [536]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [360]}
+      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [380]}
      ]
     },
     {
      "name": "winkel",
      "qualname": "App.winkel",
      "kind": "method",
-     "lines": [517, 519],
+     "lines": [539, 541],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1793,12 +1910,12 @@
      "docstring": "",
      "explanation": "Opens the shop directly.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.__init__", "lines": [519]}
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.__init__", "lines": [541]}
      ],
      "unresolved_calls": [
       {
        "expr": "AvatarSchermen(self).winkel",
-       "lines": [519],
+       "lines": [541],
        "candidates": [
         "leeravontuur/terminal/app.py::App.winkel",
         "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.winkel"
@@ -1814,7 +1931,7 @@
      "name": "voorstel",
      "qualname": "App.voorstel",
      "kind": "method",
-     "lines": [521, 536],
+     "lines": [543, 558],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1823,25 +1940,25 @@
      "docstring": "(uitleg, actie) voor 'Verder': een reeks die nog niet af is, anders de vorige oefening. Was die af en staan er herhaalvragen klaar, dan vraagt Verder eerst of het kind wil herhalen (Verder gekozen). Geen vorige oefening: herhalen, anders k…",
      "explanation": "(explanation, action) for 'Verder': the last exercise, first offering to repeat when it was finished and questions are due; with no last exercise, the repeat questions or choosing a subject.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [528]},
-      {"target": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [526]},
-      {"target": "leeravontuur/terminal/app.py::App.herhalen_of_verder", "lines": [535]},
-      {"target": "leeravontuur/terminal/app.py::App.kiezen", "lines": [532]},
-      {"target": "leeravontuur/terminal/app.py::App.laatste_oefening", "lines": [534]},
-      {"target": "leeravontuur/terminal/schermen/reeksen.py::voorstel", "lines": [524]}
+      {"target": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [550]},
+      {"target": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [548]},
+      {"target": "leeravontuur/terminal/app.py::App.herhalen_of_verder", "lines": [557]},
+      {"target": "leeravontuur/terminal/app.py::App.kiezen", "lines": [554]},
+      {"target": "leeravontuur/terminal/app.py::App.laatste_oefening", "lines": [556]},
+      {"target": "leeravontuur/terminal/schermen/reeksen.py::voorstel", "lines": [546]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [349]}
+      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [369]}
      ]
     },
     {
      "name": "voor_jou_tips",
      "qualname": "App.voor_jou_tips",
      "kind": "method",
-     "lines": [540, 552],
+     "lines": [562, 574],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1850,31 +1967,31 @@
      "docstring": "[(label, uitleg, actie)]: de korte check, de domeinen om te oefenen (kern/voor_jou.py) en de uitdaging.",
      "explanation": "The suggestions as (label, explanation, action): short check, domains, challenge.",
      "calls": [
-      {"target": "leeravontuur/kern/voor_jou.py::voorstellen", "lines": [545]},
-      {"target": "leeravontuur/terminal/app.py::App.check", "lines": [543]},
-      {"target": "leeravontuur/terminal/app.py::App.geleerd", "lines": [545]},
-      {"target": "leeravontuur/terminal/app.py::App.open_uitdaging", "lines": [551]},
-      {"target": "leeravontuur/terminal/app.py::App.uitdaging", "lines": [549]},
-      {"target": "leeravontuur/terminal/app.py::App.voor_jou", "lines": [545]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [550]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [546]},
-      {"target": "leeravontuur/terminal/navigatie.py::domein", "lines": [548]},
-      {"target": "leeravontuur/terminal/schermen/instaptoets.py::check", "lines": [544]}
+      {"target": "leeravontuur/kern/voor_jou.py::voorstellen", "lines": [567]},
+      {"target": "leeravontuur/terminal/app.py::App.check", "lines": [565]},
+      {"target": "leeravontuur/terminal/app.py::App.geleerd", "lines": [567]},
+      {"target": "leeravontuur/terminal/app.py::App.open_uitdaging", "lines": [573]},
+      {"target": "leeravontuur/terminal/app.py::App.uitdaging", "lines": [571]},
+      {"target": "leeravontuur/terminal/app.py::App.voor_jou", "lines": [567]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [572]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [568]},
+      {"target": "leeravontuur/terminal/navigatie.py::domein", "lines": [570]},
+      {"target": "leeravontuur/terminal/schermen/instaptoets.py::check", "lines": [566]}
      ],
      "unresolved_calls": [],
      "external_calls": ["next"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.kiezen", "lines": [645]},
-      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_keuzes", "lines": [556]},
-      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_uitleg", "lines": [568]}
+      {"caller": "leeravontuur/terminal/app.py::App.kiezen", "lines": [668]},
+      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_keuzes", "lines": [578]},
+      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_uitleg", "lines": [590]}
      ]
     },
     {
      "name": "voor_jou_keuzes",
      "qualname": "App.voor_jou_keuzes",
      "kind": "method",
-     "lines": [554, 563],
+     "lines": [576, 585],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1883,23 +2000,23 @@
      "docstring": "De tips, en daaronder wat het kind zelf kan zeggen of tonen (ook als het dat bij de start oversloeg).",
      "explanation": "The suggestions plus what the child can say or show itself (placement test, what is difficult).",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [556]},
-      {"target": "leeravontuur/terminal/schermen/instaptoets.py::kies_vak", "lines": [558]},
-      {"target": "leeravontuur/terminal/schermen/onboarding.py::vraag_geleerd", "lines": [561]},
-      {"target": "leeravontuur/terminal/schermen/onboarding.py::vraag_moeilijk", "lines": [559]}
+      {"target": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [578]},
+      {"target": "leeravontuur/terminal/schermen/instaptoets.py::kies_vak", "lines": [580]},
+      {"target": "leeravontuur/terminal/schermen/onboarding.py::vraag_geleerd", "lines": [583]},
+      {"target": "leeravontuur/terminal/schermen/onboarding.py::vraag_moeilijk", "lines": [581]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_menu", "lines": [575]}
+      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_menu", "lines": [597]}
      ]
     },
     {
      "name": "voor_jou_uitleg",
      "qualname": "App.voor_jou_uitleg",
      "kind": "method",
-     "lines": [565, 569],
+     "lines": [587, 591],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1908,21 +2025,21 @@
      "docstring": "Wat er naast ★ Voor jou staat.",
      "explanation": "The text next to Voor jou in the main menu.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [568]},
-      {"target": "leeravontuur/terminal/tekst.py::klein", "lines": [567]}
+      {"target": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [590]},
+      {"target": "leeravontuur/terminal/tekst.py::klein", "lines": [589]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [350]}
+      {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [370]}
      ]
     },
     {
      "name": "voor_jou_menu",
      "qualname": "App.voor_jou_menu",
      "kind": "method",
-     "lines": [571, 584],
+     "lines": [593, 606],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1931,12 +2048,12 @@
      "docstring": "★ Voor jou: kiezen uit de voorstellen.",
      "explanation": "The Voor jou menu: choose one of the suggestions.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.voor_jou_keuzes", "lines": [575]}
+      {"target": "leeravontuur/terminal/app.py::App.voor_jou_keuzes", "lines": [597]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.s.menu",
-       "lines": [576],
+       "lines": [598],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -1946,7 +2063,7 @@
      ],
      "external_calls": [],
      "dynamic": [
-      {"kind": "subscript-call", "line": 581, "expr": "keuzes[k][2]"}
+      {"kind": "subscript-call", "line": 603, "expr": "keuzes[k][2]"}
      ],
      "called_by": []
     },
@@ -1954,7 +2071,7 @@
      "name": "check",
      "qualname": "App.check",
      "kind": "method",
-     "lines": [588, 602],
+     "lines": [610, 624],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1963,21 +2080,21 @@
      "docstring": "(vak-id, [thema-ids]) als het tijd is voor een korte check (kern/instaptoets.py), anders None. Nooit een fout.",
      "explanation": "The short check if it is time, else None; never raises.",
      "calls": [
-      {"target": "leeravontuur/kern/instaptoets.py::check", "lines": [600]},
-      {"target": "leeravontuur/terminal/app.py::App.geleerd", "lines": [592]}
+      {"target": "leeravontuur/kern/instaptoets.py::check", "lines": [622]},
+      {"target": "leeravontuur/terminal/app.py::App.geleerd", "lines": [614]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [543]}
+      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [565]}
      ]
     },
     {
      "name": "telling",
      "qualname": "App.check.telling",
      "kind": "nested",
-     "lines": [595, 599],
+     "lines": [617, 621],
      "params": [
       {"name": "dag", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1989,7 +2106,7 @@
      "unresolved_calls": [
       {
        "expr": "self.opslag.telling_per_leerjaar",
-       "lines": [597],
+       "lines": [619],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.telling_per_leerjaar"],
        "candidates_count": 1
       }
@@ -2002,7 +2119,7 @@
      "name": "uitdaging",
      "qualname": "App.uitdaging",
      "kind": "method",
-     "lines": [604, 622],
+     "lines": [626, 645],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2011,17 +2128,18 @@
      "docstring": "(het beheerste domein, het onderwerp van de uitdaging, de toets) voor het eerste domein dat het kind op Heel moeilijk beheerst, of None. Nooit een fout.",
      "explanation": "The challenge for a mastered domain, or None; never raises.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::dag", "lines": [608]},
-      {"target": "leeravontuur/kern/klok.py::nu", "lines": [608]},
-      {"target": "leeravontuur/kern/voorstel.py::beheerst_heel_moeilijk", "lines": [610]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [618]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [609]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [616]}
+      {"target": "leeravontuur/kern/klok.py::dag", "lines": [630]},
+      {"target": "leeravontuur/kern/klok.py::nu", "lines": [630]},
+      {"target": "leeravontuur/kern/voorstel.py::beheerst_heel_moeilijk", "lines": [632]},
+      {"target": "leeravontuur/terminal/app.py::App.toets_dicht", "lines": [641]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [640]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [631]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [638]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.inst.leerjaar_voor",
-       "lines": [612],
+       "lines": [634],
        "candidates": [
         "leeravontuur/kern/instellingen.py::Instellingen.leerjaar_voor",
         "leeravontuur/terminal/app.py::App.leerjaar_voor"
@@ -2030,7 +2148,7 @@
       },
       {
        "expr": "self.opslag.telling_per_leerjaar",
-       "lines": [611],
+       "lines": [633],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.telling_per_leerjaar"],
        "candidates_count": 1
       }
@@ -2038,14 +2156,14 @@
      "external_calls": ["datetime.timedelta"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [549]}
+      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [571]}
      ]
     },
     {
      "name": "open_uitdaging",
      "qualname": "App.open_uitdaging",
      "kind": "method",
-     "lines": [624, 632],
+     "lines": [647, 655],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "u", "kind": "positional", "default": null, "annotation": null}
@@ -2055,17 +2173,17 @@
      "docstring": "",
      "explanation": "Opens the challenge.",
      "calls": [
-      {"target": "leeravontuur/kern/badges.py::tel", "lines": [632]},
-      {"target": "leeravontuur/terminal/app.py::App.vandaag", "lines": [627, 631]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [626]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::vak_van", "lines": [629]},
-      {"target": "leeravontuur/terminal/navigatie.py::start", "lines": [629]}
+      {"target": "leeravontuur/kern/badges.py::tel", "lines": [655]},
+      {"target": "leeravontuur/terminal/app.py::App.vandaag", "lines": [650, 654]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [649]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::vak_van", "lines": [652]},
+      {"target": "leeravontuur/terminal/navigatie.py::start", "lines": [652]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [551]},
+      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [573]},
       {
        "caller": "tests/test_badges.py::TestScherm.test_een_uitdaging_telt_als_er_echt_geoefend_is",
        "lines": [217]
@@ -2076,7 +2194,7 @@
      "name": "herhalen_of_verder",
      "qualname": "App.herhalen_of_verder",
      "kind": "method",
-     "lines": [634, 641],
+     "lines": [657, 664],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "verder", "kind": "positional", "default": null, "annotation": null},
@@ -2087,28 +2205,28 @@
      "docstring": "De vorige oefening is af: eerst herhalen voorstellen, maar Verder staat gekozen (0.23).",
      "explanation": "A box 'Je vorige oefening is af' offering to repeat first, with continuing preselected.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [639]}
+      {"target": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [662]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.s.bevestig",
-       "lines": [636],
+       "lines": [659],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.bevestig"],
        "candidates_count": 1
       },
-      {"expr": "verder", "lines": [641], "candidates": [], "candidates_count": 0}
+      {"expr": "verder", "lines": [664], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.voorstel", "lines": [535]}
+      {"caller": "leeravontuur/terminal/app.py::App.voorstel", "lines": [557]}
      ]
     },
     {
      "name": "kiezen",
      "qualname": "App.kiezen",
      "kind": "method",
-     "lines": [643, 647],
+     "lines": [666, 670],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2117,21 +2235,21 @@
      "docstring": "Geen vorige oefening: Voor jou als er iets voor te stellen is, anders het eerste vak openen.",
      "explanation": "No last exercise: Voor jou when there is something to suggest, otherwise the first subject.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [645]},
-      {"target": "leeravontuur/terminal/navigatie.py::vak", "lines": [647]}
+      {"target": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [668]},
+      {"target": "leeravontuur/terminal/navigatie.py::vak", "lines": [670]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.voorstel", "lines": [532]}
+      {"caller": "leeravontuur/terminal/app.py::App.voorstel", "lines": [554]}
      ]
     },
     {
      "name": "voor_jou",
      "qualname": "App.voor_jou",
      "kind": "method",
-     "lines": [649, 661],
+     "lines": [672, 684],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind", "kind": "positional", "default": "None", "annotation": null},
@@ -2143,16 +2261,16 @@
      "docstring": "Per domein wat het kind zegt en wat het programma meet (kern/voor_jou.py). themas = alleen deze (zoals curriculum.gemengd_themas). Nooit een fout: [] bij een probleem.",
      "explanation": "Per-domain saying and measuring for a child (kern/voor_jou.py); [] on any problem.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::dag", "lines": [656]},
-      {"target": "leeravontuur/kern/klok.py::nu", "lines": [656]},
-      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [658]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [657]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [657]}
+      {"target": "leeravontuur/kern/klok.py::dag", "lines": [679]},
+      {"target": "leeravontuur/kern/klok.py::nu", "lines": [679]},
+      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [681]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [680]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [680]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.opslag.telling_per_vaardigheid",
-       "lines": [658],
+       "lines": [681],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.telling_per_vaardigheid"],
        "candidates_count": 1
       }
@@ -2160,16 +2278,16 @@
      "external_calls": ["datetime.timedelta", "list"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.badges", "lines": [499]},
-      {"caller": "leeravontuur/terminal/app.py::App.nieuwe_badges", "lines": [503]},
-      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [545]}
+      {"caller": "leeravontuur/terminal/app.py::App.badges", "lines": [521]},
+      {"caller": "leeravontuur/terminal/app.py::App.nieuwe_badges", "lines": [525]},
+      {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [567]}
      ]
     },
     {
      "name": "vak_van_id",
      "qualname": "App.vak_van_id",
      "kind": "method",
-     "lines": [663, 668],
+     "lines": [686, 691],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "opslag_id", "kind": "positional", "default": null, "annotation": null}
@@ -2179,22 +2297,22 @@
      "docstring": "Het vak (id) van een bewaarde id, via het leerplan; \"\" als het leerplan ze niet kent.",
      "explanation": "The subject id of a stored id, via the curriculum.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [666]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::vak_van", "lines": [666]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [666]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [689]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::vak_van", "lines": [689]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [689]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.leerjaar_voor", "lines": [672]}
+      {"caller": "leeravontuur/terminal/app.py::App.leerjaar_voor", "lines": [695]}
      ]
     },
     {
      "name": "leerjaar_voor",
      "qualname": "App.leerjaar_voor",
      "kind": "method",
-     "lines": [670, 672],
+     "lines": [693, 695],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "opslag_id", "kind": "positional", "default": null, "annotation": null},
@@ -2205,12 +2323,12 @@
      "docstring": "Het leerjaar van het kind voor het vak van deze oefening (Instellingen.leerjaar_vak, stap 3).",
      "explanation": "The child's year for the subject of this exercise.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.vak_van_id", "lines": [672]}
+      {"target": "leeravontuur/terminal/app.py::App.vak_van_id", "lines": [695]}
      ],
      "unresolved_calls": [
       {
        "expr": "(inst or self.inst).leerjaar_voor",
-       "lines": [672],
+       "lines": [695],
        "candidates": [
         "leeravontuur/kern/instellingen.py::Instellingen.leerjaar_voor",
         "leeravontuur/terminal/app.py::App.leerjaar_voor"
@@ -2221,14 +2339,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.sessie", "lines": [192]}
+      {"caller": "leeravontuur/terminal/app.py::App.sessie", "lines": [212]}
      ]
     },
     {
      "name": "niveau_voor",
      "qualname": "App.niveau_voor",
      "kind": "method",
-     "lines": [674, 680],
+     "lines": [697, 703],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "opslag_id", "kind": "positional", "default": null, "annotation": null}
@@ -2238,9 +2356,9 @@
      "docstring": "Het niveau dat ouder/leraar koos voor het domein van deze oefening, of None (dan Normaal).",
      "explanation": "The level ouder/leraar preset for the domain of this exercise, or None.",
      "calls": [
-      {"target": "leeravontuur/kern/voorstel.py::niveau_van", "lines": [680]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [677]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [677]}
+      {"target": "leeravontuur/kern/voorstel.py::niveau_van", "lines": [703]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [700]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [700]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -2251,7 +2369,7 @@
      "name": "voorstellen",
      "qualname": "App.voorstellen",
      "kind": "method",
-     "lines": [682, 695],
+     "lines": [705, 718],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind", "kind": "positional", "default": null, "annotation": null},
@@ -2262,17 +2380,17 @@
      "docstring": "(niveaus, jaren): de voorstellen van stap 3 voor ouder/leraar (kern/voorstel.py). Nooit een fout.",
      "explanation": "The step-3 suggestions (levels, years) for ouder/leraar; never raises.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::dag", "lines": [685]},
-      {"target": "leeravontuur/kern/klok.py::nu", "lines": [685]},
-      {"target": "leeravontuur/kern/voorstel.py::jaren", "lines": [692]},
-      {"target": "leeravontuur/kern/voorstel.py::niveaus", "lines": [690]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [687]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [686]}
+      {"target": "leeravontuur/kern/klok.py::dag", "lines": [708]},
+      {"target": "leeravontuur/kern/klok.py::nu", "lines": [708]},
+      {"target": "leeravontuur/kern/voorstel.py::jaren", "lines": [715]},
+      {"target": "leeravontuur/kern/voorstel.py::niveaus", "lines": [713]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [710]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [709]}
      ],
      "unresolved_calls": [
       {
        "expr": "inst.leerjaar_voor",
-       "lines": [688, 692],
+       "lines": [711, 715],
        "candidates": [
         "leeravontuur/kern/instellingen.py::Instellingen.leerjaar_voor",
         "leeravontuur/terminal/app.py::App.leerjaar_voor"
@@ -2281,7 +2399,7 @@
       },
       {
        "expr": "self.opslag.telling_per_leerjaar",
-       "lines": [689],
+       "lines": [712],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.telling_per_leerjaar"],
        "candidates_count": 1
       }
@@ -2294,7 +2412,7 @@
      "name": "kruimel_van",
      "qualname": "App.kruimel_van",
      "kind": "method",
-     "lines": [697, 701],
+     "lines": [720, 724],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "opslag_id", "kind": "positional", "default": null, "annotation": null}
@@ -2304,22 +2422,22 @@
      "docstring": "Hoofdmenu › Vak › Domein › Onderwerp van een bewaarde id (via het leerplan), en het domein.",
      "explanation": "The breadcrumb Main menu > Subject > Domain > Topic of a stored id, and the domain.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [700]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::vak_van", "lines": [701]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [699]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [723]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::vak_van", "lines": [724]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [722]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [725, 752]}
+      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [748, 775]}
      ]
     },
     {
      "name": "onderwerp_van",
      "qualname": "App.onderwerp_van",
      "kind": "method",
-     "lines": [703, 711],
+     "lines": [726, 734],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -2330,11 +2448,11 @@
      "docstring": "Het onderwerp in het menu waar deze vraag bij hoort (nog_niet.py), of None. De maten delen één bewaarde id: daar zegt de eenheid welk onderwerp het is. Liter hoort bij Inhoud en bij Volume: dan telt wat het kind opende.",
      "explanation": "The menu topic a question belongs to; for units the unit decides, and for litres the topic the child opened.",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::vaardigheid_van", "lines": [706]},
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [708]},
-      {"target": "leeravontuur/terminal/app.py::App.laatste_oefening", "lines": [708]},
-      {"target": "leeravontuur/terminal/app.py::App.log_id", "lines": [708]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [706]}
+      {"target": "leeravontuur/kern/reeks.py::vaardigheid_van", "lines": [729]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [731]},
+      {"target": "leeravontuur/terminal/app.py::App.laatste_oefening", "lines": [731]},
+      {"target": "leeravontuur/terminal/app.py::App.log_id", "lines": [731]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [729]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len", "sorted"],
@@ -2345,7 +2463,7 @@
      "name": "_vorige_voorstel",
      "qualname": "App._vorige_voorstel",
      "kind": "method",
-     "lines": [713, 755],
+     "lines": [736, 778],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2354,31 +2472,36 @@
      "docstring": "De vorige oefening (ook een die nog door een oudere versie bewaard is: het leerplan vindt ze via opslag).",
      "explanation": "Rebuilds the last exercise to continue (a topic of the Oefenaar, mixed practice, or unit conversion), or None.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.gelogd", "lines": [727, 741, 748, 754]},
-      {"target": "leeravontuur/terminal/app.py::App.kruimel_van", "lines": [725, 752]},
-      {"target": "leeravontuur/terminal/app.py::App.laatste_oefening", "lines": [715]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [736, 745]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::domeinen", "lines": [732]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::vak_van", "lines": [737]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [727]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [735, 744]},
-      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [727]},
-      {"target": "leeravontuur/terminal/oefenaar.py::vorm_naam", "lines": [724]},
-      {"target": "leeravontuur/terminal/schermen/eenheden.py::maten_oefenaar", "lines": [754]},
-      {"target": "leeravontuur/terminal/schermen/eenheden.py::menu_id", "lines": [754]},
-      {"target": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.__init__", "lines": [741, 748]},
-      {"target": "leeravontuur/terminal/tekst.py::klein", "lines": [726, 739]}
+      {"target": "leeravontuur/terminal/app.py::App.gelogd", "lines": [750, 764, 771, 777]},
+      {"target": "leeravontuur/terminal/app.py::App.kruimel_van", "lines": [748, 775]},
+      {"target": "leeravontuur/terminal/app.py::App.laatste_oefening", "lines": [738]},
+      {"target": "leeravontuur/terminal/app.py::App.log_id", "lines": [739]},
+      {"target": "leeravontuur/terminal/app.py::App.toets_dicht", "lines": [739]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [759, 768]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domeinen", "lines": [755]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::vak_van", "lines": [760]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [750]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [758, 767]},
+      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [750]},
+      {"target": "leeravontuur/terminal/oefenaar.py::vorm_naam", "lines": [747]},
+      {"target": "leeravontuur/terminal/schermen/eenheden.py::maten_oefenaar", "lines": [777]},
+      {"target": "leeravontuur/terminal/schermen/eenheden.py::menu_id", "lines": [777]},
+      {"target": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.__init__", "lines": [764, 771]},
+      {"target": "leeravontuur/terminal/tekst.py::klein", "lines": [749, 762]}
      ],
      "unresolved_calls": [
       {
        "expr": "EH.maten_oefenaar(self, kr).hervat",
-       "lines": [754],
-       "candidates": ["leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.hervat"],
-       "candidates_count": 1
+       "lines": [777],
+       "candidates": [
+        "leeravontuur/kern/toetsen/afname.py::Afname.hervat",
+        "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.hervat"
+       ],
+       "candidates_count": 2
       },
       {
        "expr": "Gemengd(self, kr).domein",
-       "lines": [741],
+       "lines": [764],
        "candidates": [
         "leeravontuur/kern/vaardigheden.py::Vaardigheid.domein",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.domein"
@@ -2387,7 +2510,7 @@
       },
       {
        "expr": "Gemengd(self, kr).vak",
-       "lines": [748],
+       "lines": [771],
        "candidates": [
         "leeravontuur/kern/vaardigheden.py::Vaardigheid.vak",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.vak"
@@ -2396,22 +2519,26 @@
       },
       {
        "expr": "Oefenaar(self, kr, [o], d.label).start",
-       "lines": [727],
-       "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
-       "candidates_count": 2
+       "lines": [750],
+       "candidates": [
+        "leeravontuur/kern/toetsen/publicatie.py::Publicatie.start",
+        "leeravontuur/terminal/app.py::App.start",
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.start"
+       ],
+       "candidates_count": 3
       }
      ],
      "external_calls": ["isinstance", "len", "next"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.voorstel", "lines": [528]}
+      {"caller": "leeravontuur/terminal/app.py::App.voorstel", "lines": [550]}
      ]
     },
     {
      "name": "log_id",
      "qualname": "App.log_id",
      "kind": "method",
-     "lines": [757, 766],
+     "lines": [780, 789],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "vorige", "kind": "positional", "default": null, "annotation": null}
@@ -2421,21 +2548,22 @@
      "docstring": "Het menu-id van een onthouden oefening, voor het gebruikslog. Nooit een fout.",
      "explanation": "The menu id of a stored exercise, for the usage log.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [763]},
-      {"target": "leeravontuur/terminal/schermen/eenheden.py::menu_id", "lines": [761]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [786]},
+      {"target": "leeravontuur/terminal/schermen/eenheden.py::menu_id", "lines": [784]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.onderwerp_van", "lines": [708]}
+      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [739]},
+      {"caller": "leeravontuur/terminal/app.py::App.onderwerp_van", "lines": [731]}
      ]
     },
     {
      "name": "herhalen",
      "qualname": "App.herhalen",
      "kind": "method",
-     "lines": [768, 781],
+     "lines": [791, 804],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2444,14 +2572,14 @@
      "docstring": "Herhalen (0.24): de herhaalvragen, of Gemengd oefenen (zodat het kind niets vergeet).",
      "explanation": "The Herhalen menu: my repeat questions, or mixed practice.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [772]},
-      {"target": "leeravontuur/terminal/app.py::App.gemengd", "lines": [781]},
-      {"target": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [779]}
+      {"target": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [795]},
+      {"target": "leeravontuur/terminal/app.py::App.gemengd", "lines": [804]},
+      {"target": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [802]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.s.menu",
-       "lines": [773],
+       "lines": [796],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -2467,7 +2595,7 @@
      "name": "gemengd",
      "qualname": "App.gemengd",
      "kind": "method",
-     "lines": [783, 786],
+     "lines": [806, 809],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2476,23 +2604,24 @@
      "docstring": "",
      "explanation": "Opens the mixed-practice screen.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.__init__", "lines": [786]}
+      {"target": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.__init__", "lines": [809]}
      ],
      "unresolved_calls": [
       {
        "expr": "Gemengd(self, [HOOFD, 'Herhalen', TITEL]).open",
-       "lines": [786],
+       "lines": [809],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.open",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.open",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.open",
-        "leeravontuur/terminal/schermen/schrijven.py::Schrijven.open"
+        "leeravontuur/terminal/schermen/schrijven.py::Schrijven.open",
+        "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open"
        ],
-       "candidates_count": 4
+       "candidates_count": 5
       },
       {
        "expr": "self.gebruik.onderwerp",
-       "lines": [785],
+       "lines": [808],
        "candidates": [
         "leeravontuur/kern/gebruikslog.py::Log.onderwerp",
         "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
@@ -2505,14 +2634,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.herhalen", "lines": [781]}
+      {"caller": "leeravontuur/terminal/app.py::App.herhalen", "lines": [804]}
      ]
     },
     {
      "name": "herhaalvragen",
      "qualname": "App.herhaalvragen",
      "kind": "method",
-     "lines": [788, 815],
+     "lines": [811, 838],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2521,31 +2650,31 @@
      "docstring": "",
      "explanation": "Plays the repeat questions due today (unit conversion first, then others in the Oefenaar) and shows what became mastered, comes back later or tomorrow.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [795]},
-      {"target": "leeravontuur/terminal/app.py::App.herhaal_resultaat", "lines": [815]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::indeling", "lines": [811]},
-      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [812]},
-      {"target": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [808]},
-      {"target": "leeravontuur/terminal/schermen/eenheden.py::maten_oefenaar", "lines": [807]},
-      {"target": "leeravontuur/terminal/schermen/reeksen.py::open_van", "lines": [790]},
-      {"target": "leeravontuur/terminal/schermen/reeksen.py::open_weer", "lines": [792]}
+      {"target": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [818]},
+      {"target": "leeravontuur/terminal/app.py::App.herhaal_resultaat", "lines": [838]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::indeling", "lines": [834]},
+      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [835]},
+      {"target": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [831]},
+      {"target": "leeravontuur/terminal/schermen/eenheden.py::maten_oefenaar", "lines": [830]},
+      {"target": "leeravontuur/terminal/schermen/reeksen.py::open_van", "lines": [813]},
+      {"target": "leeravontuur/terminal/schermen/reeksen.py::open_weer", "lines": [815]}
      ],
      "unresolved_calls": [
       {
        "expr": "scherm.herhalen",
-       "lines": [813],
+       "lines": [836],
        "candidates": ["leeravontuur/terminal/app.py::App.herhalen", "leeravontuur/terminal/oefenaar.py::Oefenaar.herhalen"],
        "candidates_count": 2
       },
       {
        "expr": "scherm.wacht_regel",
-       "lines": [809, 814],
+       "lines": [832, 837],
        "candidates": ["leeravontuur/terminal/oefenaar.py::Oefenaar.wacht_regel"],
        "candidates_count": 1
       },
       {
        "expr": "self.gebruik.onderwerp",
-       "lines": [794],
+       "lines": [817],
        "candidates": [
         "leeravontuur/kern/gebruikslog.py::Log.onderwerp",
         "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
@@ -2556,7 +2685,7 @@
       },
       {
        "expr": "self.s.lezer",
-       "lines": [797],
+       "lines": [820],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
        "candidates_count": 1
       }
@@ -2564,15 +2693,15 @@
      "external_calls": ["next"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.herhalen", "lines": [779]},
-      {"caller": "leeravontuur/terminal/app.py::App.herhalen_of_verder", "lines": [639]}
+      {"caller": "leeravontuur/terminal/app.py::App.herhalen", "lines": [802]},
+      {"caller": "leeravontuur/terminal/app.py::App.herhalen_of_verder", "lines": [662]}
      ]
     },
     {
      "name": "herhaal_resultaat",
      "qualname": "App.herhaal_resultaat",
      "kind": "method",
-     "lines": [817, 845],
+     "lines": [840, 868],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "items", "kind": "positional", "default": null, "annotation": null},
@@ -2587,13 +2716,13 @@
      "unresolved_calls": [
       {
        "expr": "self.opslag.herhaalbak",
-       "lines": [823],
+       "lines": [846],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaalbak"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.lezer",
-       "lines": [845],
+       "lines": [868],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
        "candidates_count": 1
       }
@@ -2601,7 +2730,7 @@
      "external_calls": ["len", "sum", "zip"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [815]}
+      {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [838]}
      ]
     }
    ]
@@ -2612,7 +2741,7 @@
    "name": "zonder_onderbreken",
    "qualname": "zonder_onderbreken",
    "kind": "function",
-   "lines": [46, 62],
+   "lines": [47, 63],
    "params": [
     {"name": "aan", "kind": "positional", "default": "True", "annotation": null}
    ],
@@ -2625,7 +2754,8 @@
    "external_calls": ["signal.signal"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [227]},
+    {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [247]},
+    {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.bezig", "lines": [98]},
     {"caller": "tests/test_stopslot.py::TestCtrlC.test_ook_na_een_fout_teruggezet", "lines": [171]}
    ]
   }

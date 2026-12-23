@@ -12,7 +12,7 @@ from . import klok
 from .paden import data_map
 
 BESTAND = "leeravontuur.lock"
-TOETS = " toets"
+TOETS = " T"   # achteraan in het slotbestand: er loopt een toets
 
 
 def _draait(pid):

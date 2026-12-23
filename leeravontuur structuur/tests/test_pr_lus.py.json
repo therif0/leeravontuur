@@ -3,8 +3,8 @@
  "path": "tests/test_pr_lus.py",
  "kind": "test",
  "layer": "tests",
- "lines": 153,
- "source_sha256": "6c4d44a5355534e45994ece7c76d3eb480e84572dd07fcb1e3cd380e7a176530",
+ "lines": 156,
+ "source_sha256": "ffd63d1183551239a8dbb1b0fd181706c75c4c21cf3fc13445237fe9dc0080a4",
  "purpose": "Guards what a test can guard of docs/pr-loop.md: kern knows no screen, key names only in the fixed places, nothing new stored unnoticed.",
  "details": "Reads the source with ast, so comments and docstrings do not count. OUD and BEWAARD list today's exceptions exactly: more is red, and so is fewer, so the lists stay true. Who decides what happens after an answer cannot be tested and is read by hand.",
  "module_docstring": "Bewaakt wat een test kan bewaken van docs/pr-loop.md: de kern los van het scherm, toetsen alleen op de vaste plaats in de teksten, en niets nieuws bewaard zonder dat iemand ernaar kijkt. Wie beslist wat er na een antwoord gebeurt, moet je …",
@@ -103,7 +103,7 @@
   {
    "name": "TestPrLus",
    "qualname": "TestPrLus",
-   "lines": [118, 149],
+   "lines": [121, 152],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -115,7 +115,7 @@
      "name": "test_kern_los_van_het_scherm",
      "qualname": "TestPrLus.test_kern_los_van_het_scherm",
      "kind": "method",
-     "lines": [119, 123],
+     "lines": [122, 126],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -124,8 +124,8 @@
      "docstring": "Punt 1: geen print() of input(), en niets uit terminal/ of venster/, ook niet binnen een functie.",
      "explanation": "Test: point 1, also for imports inside a function.",
      "calls": [
-      {"target": "tests/test_pr_lus.py::aan_het_scherm", "lines": [123]},
-      {"target": "tests/test_pr_lus.py::bomen", "lines": [121]}
+      {"target": "tests/test_pr_lus.py::aan_het_scherm", "lines": [126]},
+      {"target": "tests/test_pr_lus.py::bomen", "lines": [124]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".subTest"],
@@ -136,7 +136,7 @@
      "name": "test_toetsen_alleen_op_de_vaste_plaats",
      "qualname": "TestPrLus.test_toetsen_alleen_op_de_vaste_plaats",
      "kind": "method",
-     "lines": [125, 131],
+     "lines": [128, 134],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -145,7 +145,7 @@
      "docstring": "Punt 2: hoe je iets bedient, staat in kern/werkwijze.py en kern/frans/hulp_fr.py.",
      "explanation": "Test: point 2, against the list OUD.",
      "calls": [
-      {"target": "tests/test_pr_lus.py::toetsen_per_bestand", "lines": [127]}
+      {"target": "tests/test_pr_lus.py::toetsen_per_bestand", "lines": [130]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".subTest", "sorted"],
@@ -156,7 +156,7 @@
      "name": "test_geen_toetsen_in_de_data",
      "qualname": "TestPrLus.test_geen_toetsen_in_de_data",
      "kind": "method",
-     "lines": [133, 137],
+     "lines": [136, 140],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -165,7 +165,7 @@
      "docstring": "",
      "explanation": "Test: no key instructions in inhoud/.",
      "calls": [
-      {"target": "tests/test_pr_lus.py::teksten_in", "lines": [136]}
+      {"target": "tests/test_pr_lus.py::teksten_in", "lines": [139]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".read_text", ".rglob", ".search", ".subTest", "json.loads", "sorted"],
@@ -176,7 +176,7 @@
      "name": "test_niets_nieuws_bewaard_zonder_kijken",
      "qualname": "TestPrLus.test_niets_nieuws_bewaard_zonder_kijken",
      "kind": "method",
-     "lines": [139, 141],
+     "lines": [142, 144],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -185,7 +185,7 @@
      "docstring": "Punt 4, voor een deel: elke losse sleutel staat in de lijst.",
      "explanation": "Test: point 4 in part, against the list BEWAARD.",
      "calls": [
-      {"target": "tests/test_pr_lus.py::bewaard", "lines": [141]}
+      {"target": "tests/test_pr_lus.py::bewaard", "lines": [144]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -196,7 +196,7 @@
      "name": "test_de_controle_ziet_een_fout",
      "qualname": "TestPrLus.test_de_controle_ziet_een_fout",
      "kind": "method",
-     "lines": [143, 149],
+     "lines": [146, 152],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -205,8 +205,8 @@
      "docstring": "De zoekers zelf: een verstopte import, een print, en een toets in een f-string; een docstring telt niet.",
      "explanation": "Test: the searchers find planted mistakes and skip docstrings.",
      "calls": [
-      {"target": "tests/test_pr_lus.py::aan_het_scherm", "lines": [147]},
-      {"target": "tests/test_pr_lus.py::teksten", "lines": [148]}
+      {"target": "tests/test_pr_lus.py::aan_het_scherm", "lines": [150]},
+      {"target": "tests/test_pr_lus.py::teksten", "lines": [151]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".findall", "ast.parse", "sorted"],
@@ -221,7 +221,7 @@
    "name": "bomen",
    "qualname": "bomen",
    "kind": "function",
-   "lines": [68, 71],
+   "lines": [71, 74],
    "params": [
     {"name": "map_", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -234,16 +234,16 @@
    "external_calls": [".as_posix", ".read_text", ".relative_to", ".rglob", "ast.parse", "sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_pr_lus.py::TestPrLus.test_kern_los_van_het_scherm", "lines": [121]},
-    {"caller": "tests/test_pr_lus.py::bewaard", "lines": [114]},
-    {"caller": "tests/test_pr_lus.py::toetsen_per_bestand", "lines": [109]}
+    {"caller": "tests/test_pr_lus.py::TestPrLus.test_kern_los_van_het_scherm", "lines": [124]},
+    {"caller": "tests/test_pr_lus.py::bewaard", "lines": [117]},
+    {"caller": "tests/test_pr_lus.py::toetsen_per_bestand", "lines": [112]}
    ]
   },
   {
    "name": "teksten",
    "qualname": "teksten",
    "kind": "function",
-   "lines": [74, 79],
+   "lines": [77, 82],
    "params": [
     {"name": "boom", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -256,15 +256,15 @@
    "external_calls": ["ast.walk", "id", "isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_pr_lus.py::TestPrLus.test_de_controle_ziet_een_fout", "lines": [148]},
-    {"caller": "tests/test_pr_lus.py::toetsen_per_bestand", "lines": [109]}
+    {"caller": "tests/test_pr_lus.py::TestPrLus.test_de_controle_ziet_een_fout", "lines": [151]},
+    {"caller": "tests/test_pr_lus.py::toetsen_per_bestand", "lines": [112]}
    ]
   },
   {
    "name": "aan_het_scherm",
    "qualname": "aan_het_scherm",
    "kind": "function",
-   "lines": [82, 96],
+   "lines": [85, 99],
    "params": [
     {"name": "boom", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -277,15 +277,15 @@
    "external_calls": ["ast.walk", "isinstance", "set"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_pr_lus.py::TestPrLus.test_de_controle_ziet_een_fout", "lines": [147]},
-    {"caller": "tests/test_pr_lus.py::TestPrLus.test_kern_los_van_het_scherm", "lines": [123]}
+    {"caller": "tests/test_pr_lus.py::TestPrLus.test_de_controle_ziet_een_fout", "lines": [150]},
+    {"caller": "tests/test_pr_lus.py::TestPrLus.test_kern_los_van_het_scherm", "lines": [126]}
    ]
   },
   {
    "name": "teksten_in",
    "qualname": "teksten_in",
    "kind": "function",
-   "lines": [99, 104],
+   "lines": [102, 107],
    "params": [
     {"name": "data", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -294,55 +294,55 @@
    "docstring": "Alle teksten in een JSON-bestand, zonder de namen van de velden.",
    "explanation": "All texts in JSON data, without field names.",
    "calls": [
-    {"target": "tests/test_pr_lus.py::teksten_in", "lines": [104]}
+    {"target": "tests/test_pr_lus.py::teksten_in", "lines": [107]}
    ],
    "unresolved_calls": [],
    "external_calls": ["isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_pr_lus.py::TestPrLus.test_geen_toetsen_in_de_data", "lines": [136]},
-    {"caller": "tests/test_pr_lus.py::teksten_in", "lines": [104]}
+    {"caller": "tests/test_pr_lus.py::TestPrLus.test_geen_toetsen_in_de_data", "lines": [139]},
+    {"caller": "tests/test_pr_lus.py::teksten_in", "lines": [107]}
    ]
   },
   {
    "name": "toetsen_per_bestand",
    "qualname": "toetsen_per_bestand",
    "kind": "function",
-   "lines": [107, 110],
+   "lines": [110, 113],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "",
    "explanation": "How often each kern file names a key or the mouse, outside the fixed places.",
    "calls": [
-    {"target": "tests/test_pr_lus.py::bomen", "lines": [109]},
-    {"target": "tests/test_pr_lus.py::teksten", "lines": [109]}
+    {"target": "tests/test_pr_lus.py::bomen", "lines": [112]},
+    {"target": "tests/test_pr_lus.py::teksten", "lines": [112]}
    ],
    "unresolved_calls": [],
    "external_calls": [".findall", "collections.Counter", "dict", "len", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_pr_lus.py::TestPrLus.test_toetsen_alleen_op_de_vaste_plaats", "lines": [127]}
+    {"caller": "tests/test_pr_lus.py::TestPrLus.test_toetsen_alleen_op_de_vaste_plaats", "lines": [130]}
    ]
   },
   {
    "name": "bewaard",
    "qualname": "bewaard",
    "kind": "function",
-   "lines": [113, 115],
+   "lines": [116, 118],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "",
    "explanation": "Every place that calls zet_algemeen, with its key.",
    "calls": [
-    {"target": "tests/test_pr_lus.py::bomen", "lines": [114]}
+    {"target": "tests/test_pr_lus.py::bomen", "lines": [117]}
    ],
    "unresolved_calls": [],
    "external_calls": ["ast.unparse", "ast.walk", "isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_pr_lus.py::TestPrLus.test_niets_nieuws_bewaard_zonder_kijken", "lines": [141]}
+    {"caller": "tests/test_pr_lus.py::TestPrLus.test_niets_nieuws_bewaard_zonder_kijken", "lines": [144]}
    ]
   }
  ]
