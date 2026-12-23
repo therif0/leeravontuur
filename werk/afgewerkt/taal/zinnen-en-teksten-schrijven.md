@@ -2,7 +2,7 @@
 
 **Status:** afgewerkt: gebouwd in T10 · 0.64.0 (therif0/leeravontuur#156) en 0.64.1 (therif0/leeravontuur#159). Uit het
 leerplan Op.stap; de keuzes staan in `docs/taal.md` en op [de kaart van Taal](../../taal/README.md). Vrij schrijven
-(niet na te kijken): geparkeerd in therif0/leeravontuur#144.
+kwam in 1.23.0: [zelf-schrijven](zelf-schrijven.md).
 **Vak › domein:** Taal › Zinsontleding en Begrijpend lezen (geen nieuw domein, 9/12) · **Leerjaren:** L1–L6 · **Op.stap:** Schrijven › Zinnen en teksten
 schrijven; Schrijven om te leren; Schrijven om te delen (zich oriënteren, tot schrijven komen, bijsturen) ·
 **Minimumdoelen:** 4-1.2.8–1.2.19, 6-1.2.6–1.2.18

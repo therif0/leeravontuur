@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.23.0 — Zelf schrijven
+- **Nieuw bij Taal › Begrijpend lezen: Zelf schrijven.** Een verhaal, een brief, een mening, spelregels, een gedicht … 24 opdrachten, 8 per
+  leerjaar. Het kind schrijft op een rustig blad, kijkt zelf na met vinkjes en levert in. De tekst wordt vanzelf bewaard.
+- **Ouder/leraar › Teksten:** lees wat het kind schreef en schrijf er iets bij. Dan krijgt het kind 50 punten, en het kan zijn tekst nog verbeteren.
+
 ## 1.22.0 — Vaardigheidspunten, een proef
 - Voor het kind en voor ouder/leraar verandert er niets. Uit de bewaarde antwoorden kan nu berekend worden hoe ver een kind staat, per vaardigheid.
   De ontwikkelaar kijkt eerst na of die getallen kloppen (`tools/vaardigheidspunten.py`); later kunnen de oefeningen zich eraan aanpassen.

@@ -30,7 +30,8 @@ wissen; een ontgrendelcode werkt maar één keer.
 | **5. Wachtwoord en pin** | Het ouderwachtwoord wijzigen, of de pin van ouder/leraar kiezen (die opent Stoppen op slot). |
 | **6. Opmerkingen (n)** | Wat er met [F12](zeg-het-ons.md) gemeld werd, met waar het kind was en de vraag. |
 | **7. Eigen inhoud** | Een eigen Frans tekstje om van buiten te leren, per kind. |
-| **8. Sluiten** | Terug naar "Wie ben jij?". |
+| **8. Teksten (n te lezen)** | Lezen wat het kind zelf schreef, en er iets bij schrijven. |
+| **9. Sluiten** | Terug naar "Wie ben jij?". |
 
 Stonden er fouten in het foutenlogboek, dan meldt het deel ouder/leraar dat onderaan (zie
 [Problemen oplossen](problemen-oplossen.md#het-foutenlogboek)).
@@ -166,6 +167,16 @@ Kies een kind en typ een **titel** en een **tekst** (een versje, een dialoog uit
 hoogstens 7 regels van 40 tekens. Typ of plak de tekst; accenten (é, è, ç, ê …) mogen. Alles leegmaken en bewaren
 haalt de eigen tekst weg. Het kind vindt de tekst in Frans → Van buiten leren → **Mijn eigen tekst** en leert hem
 stap voor stap van buiten. Zie [Van buiten leren](frans/van-buiten.md#mijn-eigen-tekst).
+
+## Teksten
+
+Bij Taal → Begrijpend lezen → [Zelf schrijven](taal/lezen.md#zelf-schrijven) schrijft het kind een eigen tekst. Hier lees je wat het inleverde; wat je
+nog niet las, staat bovenaan. Onder de tekst staat wat het kind zelf aanvinkte.
+
+![Een tekst lezen](beelden/ouder-tekst.svg)
+
+`G` = gelezen: schrijf er iets bij (hoogstens 4 regels, leeg mag ook) en bewaar met `F2`. Begin met iets wat goed is, en geef dan hoogstens één tip.
+Het kind ziet je opmerking bij zijn tekst en krijgt 50 punten, één keer per opdracht. Het kan de tekst daarna verbeteren en opnieuw inleveren.
 
 ## Licentie
 

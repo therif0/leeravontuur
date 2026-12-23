@@ -10,6 +10,7 @@ Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees
 | **Teksten lezen** | Een hele tekst lezen en er de vragen over beantwoorden; daarna: waar staat het? |
 | **Tekstsoorten** | Een kort stukje (een recept, een inhoudstafel, een kaart met een legende, een e-mail …): wat voor tekst is het, waarvoor dient het, wat lees je eruit? |
 | **Tekst ordenen en verbeteren** | De zinnen in de juiste volgorde, begin, midden of slot, het kernidee, en wat er beter kan. |
+| **Zelf schrijven** | Een eigen verhaal, brief, verslag, mening …; ouder of leraar leest de tekst. |
 
 Bij **Teksten lezen** start `Enter` meteen een reeks: één tekst met al zijn vragen (vrij oefenen is er niet). De
 andere twee onderwerpen werken zoals [elk onderwerp](../README.md#een-onderwerp-kiezen): `Enter` = een reeks van 10,
@@ -128,6 +129,26 @@ Het kind schrijft niet vrij: het ordent of kiest, en leert uit de fout.
 - een versie gekozen die iets anders zegt dan het stukje
 - een versie gekozen waarin nog altijd ‘en toen’ staat
 <!-- /auto -->
+
+## Zelf schrijven
+
+Het programma kan een eigen tekst niet nakijken. Daarom leest een mens ze: je mama, papa of leraar.
+
+![Zelf schrijven](../beelden/schrijven-blad.svg)
+
+1. Kies een opdracht. Er zijn er 8 per leerjaar; elke opdracht heeft één tekst, waar je altijd aan verder kan.
+2. Schrijf. Bovenaan staan de opdracht en drie dingen om aan te denken. Je tekst wordt **vanzelf bewaard**.
+3. `F2` = klaar. Kijk je tekst na en vink aan wat klopt. Klopt er iets nog niet? `Esc` = terug naar je tekst.
+4. `Enter` = inleveren. Ouder/leraar leest de tekst bij [Teksten](../ouderdeel.md#teksten).
+5. Daarna krijg je **50 punten** (één keer per opdracht) en zie je wat erbij geschreven is. Met `T` verbeter je je tekst.
+
+| Toets | Wat het doet |
+|---|---|
+| `Enter` | een nieuwe regel (twee keer = een nieuwe alinea) |
+| `↑` `↓` `←` `→` `Home` `End` | door je tekst bewegen; een klik gaat naar het einde van die regel |
+| `F1` | hoe schrijf ik een goede tekst? |
+| `F2` | klaar: nakijken en inleveren |
+| `Esc` | bewaren en terug |
 
 ## Leerstof
 

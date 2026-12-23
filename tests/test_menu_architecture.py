@@ -143,7 +143,7 @@ class TestRegistry(unittest.TestCase):
             with self.subTest(t):
                 self.assertRegex(t, r"^[a-z]$")
                 self.assertNotIn(t, "jkq")
-        self.assertEqual(set(CU.TOETS), set(CU.MODI) - {"reeks"})
+        self.assertEqual(set(CU.TOETS), set(CU.MODI) - {"reeks", "schrijf"})
 
     def test_labels_uniek_per_menu(self):
         for vak in CU.VAKKEN:
@@ -193,6 +193,8 @@ class TestModiStarten(unittest.TestCase):
                         self.assertIn("Duid minstens 2 eenheden", beelden[0])
                     elif o.id == "frans.uit_het_hoofd.eigen":  # de ouder zette nog geen tekst klaar
                         self.assertIn("geen eigen tekst", beelden[0])
+                    elif naam == "schrijf":  # Zelf schrijven (1.23): eerst een opdracht kiezen
+                        self.assertIn("Wat ga je schrijven?", beelden[0])
                     elif not o.opslag:  # Gemengd in een domein (Spelling): een nieuw kind oefende nog niets
                         self.assertIn("nog niets geoefend", beelden[0])
                     else:
@@ -236,7 +238,7 @@ class TestNavigatie(TestModiStarten):
                         beeld = self.speel([OK, OK, *keuzes])[-1]
                         self.assertIn(o.label, self.app.s.kruimel)  # de volledige broodkruimel
                         self.assertTrue(any(t in beeld for t in ("Hoe moeilijk?", "Duid minstens", "Som 1 van",
-                                                                   "Nog ", "nog niets geoefend", "geen eigen tekst")),
+                                                                   "Nog ", "nog niets geoefend", "geen eigen tekst", "Wat ga je schrijven?")),
                                         beeld)
 
     def test_terug_op_hetzelfde_onderwerp(self):

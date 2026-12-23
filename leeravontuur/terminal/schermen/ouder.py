@@ -12,11 +12,13 @@ from ...kern import voorstel as VS
 from ...kern.frans import uit_het_hoofd as UH
 from ...kern.instellingen import MAX_TITEL, STRAFFEN
 from ...kern.paden import documenten_map
+from ...kern.taal import zelf_schrijven as ZS
 from .. import curriculum
 from ..scherm import ENTER, ENTER_TOETS, ESC, TerugNaar, Vergrendeld
 from .demo import NIETS_BEWAARD
 from .datumkeuze import kies_datum
 from .gemengd import namen_tekst
+from .schrijven import tekst_regels
 
 HOOFD = "Leeravontuur"
 KR = [HOOFD, "Ouder/leraar"]
@@ -244,7 +246,9 @@ class Ouderdeel:
                 (f"Opmerkingen ({len(feedback.alle(self.o))})", "wat er met F12 gemeld werd",
                  self.opmerkingen),
                 # achteraan (F8): de vertrouwde nummers 1–6 blijven dezelfde
-                ("Eigen inhoud", "Frans: een tekst om van buiten te leren", self.eigen_inhoud)]
+                ("Eigen inhoud", "Frans: een tekst om van buiten te leren", self.eigen_inhoud),
+                (f"Teksten ({ZS.nieuw(self.o, [k.id for k in self.o.kinderen()])} te lezen)",
+                 "wat je kind zelf schreef (Taal › Begrijpend lezen › Zelf schrijven)", self.teksten)]
             if licentie.actief() and not self.app.demo:  # de licenties staan aan (kern/licentie.py)
                 keuzes.append(("Licentie", f"tot {licentie._datum(lic.tot)}", self.licentie))
             keuzes.append(("Sluiten", "", None))
@@ -568,6 +572,47 @@ class Ouderdeel:
             if keuze is None:
                 return
             melding = self.herhaal(kind, a)
+
+    # ---- teksten (kern/taal/zelf_schrijven.py) -----------------------------------------
+
+    def teksten(self):
+        """De ingeleverde teksten van een kind; wat nog niet gelezen is, staat bovenaan."""
+        kr = KR + ["Teksten"]
+        while True:
+            kind = self.kies_kind(kr, "Van welk kind?")
+            if kind is None:
+                return
+            sel = 0
+            while True:
+                lijst = ZS.ingeleverd(self.o, kind.id)
+                if not lijst:
+                    self.melding("Teksten", [f"{kind.naam} leverde nog geen tekst in.", "",
+                                             "Taal › Begrijpend lezen › Zelf schrijven."])
+                    break
+                sel = self.s.menu(kr + [kind.naam], "Welke tekst?", [
+                    (o["titel"], f"{ZS.woorden(t.tekst)} woorden · {'nieuw' if t.stand == ZS.INGELEVERD else '✔ gelezen'}")
+                    for o, t in lijst], start=min(sel, len(lijst) - 1))
+                if sel is None:
+                    break
+                self.lees_tekst(kr + [kind.naam], kind, *lijst[sel])
+
+    def lees_tekst(self, kr, kind, opdracht, t):
+        """Lezen, en met G iets erbij schrijven: het kind ziet het bij zijn tekst en krijgt (één keer) zijn punten."""
+        kr = kr + [opdracht["titel"]]
+        regels = [(f"Opdracht ({opdracht['soort']}): {opdracht['opdracht']}", "dim"), ("", "")]
+        regels += tekst_regels(t.tekst) + [("", ""), ("ZELF NAGEKEKEN DOOR HET KIND", "accent")]
+        regels += [(f"  {'✔' if v in t.gevinkt else '·'} {v}", "" if v in t.gevinkt else "dim") for v in ZS.vinkjes(opdracht)]
+        if t.nota:
+            regels += [("", ""), ("WAT JIJ ERBIJ SCHREEF", "accent")] + [(f"  {r}", "") for r in t.nota]
+        toetsen = {ord("g"): "g", ord("G"): "g", ("gelezen",): "g", ESC: None, ("terug",): None}
+        if self.s.lijst_lezer(kr, regels, [("G", "gelezen, iets erbij schrijven", ("gelezen",)), ("Esc", "terug", ("terug",))],
+                              toetsen) is None:
+            return
+        nota = self.s.regels_invoer(kr, "Wat schrijf je erbij? (mag leeg blijven)", t.nota, max_regels=4, max_lengte=80, uitleg=[
+            "Begin met iets wat goed is, en geef dan hoogstens één tip.",
+            "" if t.beloond else f"{kind.naam} krijgt {ZS.BONUS_TEKST} punten voor deze tekst."])
+        if nota is not None:
+            ZS.lees_na(self.o, kind.id, t, nota)
 
     # ---- punten ----------------------------------------------------------------------
 

@@ -13,6 +13,7 @@ Regels (eerlijk en moeilijk te 'farmen'):
 - een volle reeks in één keer afmaken (niet zelf gestopt): +5
 - een gewone oefening (de vaste werkwijze): −2 per tip (minstens 2), +2 als het klad helemaal juist is, pas juist na
   een tweede kans: de helft
+- een eigen tekst (Zelf schrijven): +50, één keer per opdracht, en pas als ouder/leraar ze gelezen heeft
 """
 
 from .leerjaren import LEERJAREN
@@ -29,6 +30,7 @@ BONUS_ZONDER_TIP = 5
 BONUS_KLAD = 5
 TIP_KOST_GEWOON = 2
 BONUS_KLAD_GEWOON = 2
+BONUS_TEKST = 50   # een eigen tekst, als ouder/leraar ze gelezen heeft (kern/taal/zelf_schrijven.py)
 
 
 def niveau_verschil(eigen_leerjaar, leerjaar):

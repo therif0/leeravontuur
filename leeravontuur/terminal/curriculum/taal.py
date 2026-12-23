@@ -96,5 +96,8 @@ TAAL = Vak("taal", "Taal", (
         oefenaar("lezen.tekstsoorten", "Tekstsoorten", LZ.TEKSTSOORTEN, "Begrijpend lezen", "Tekstsoorten"),
         oefenaar("lezen.ordenen", "Tekst ordenen en verbeteren", SC.TEKST_ORDENEN, "Begrijpend lezen",
                  "Tekst ordenen en verbeteren"),
-    ), "teksten lezen, tekstsoorten, ordenen"),
+        Onderwerp("taal.lezen.schrijven", "Zelf schrijven", {"schrijf": M.zelf_schrijven},
+                  Spiekbrief("Zelf schrijven", M.spiek_schrijven), (), "een verhaal, een brief … en iemand leest het",
+                  gemengd=False),
+    ), "teksten lezen, tekstsoorten, ordenen, schrijven"),
 ), "zinsontleding, woordsoorten, spelling …")
