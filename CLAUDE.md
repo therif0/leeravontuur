@@ -103,8 +103,8 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
   geen squash).
 - Elke versie: `VERSIE` in `leeravontuur/__init__.py`, een stukje in `CHANGELOG.md` in gewone taal, README bijwerken.
 - Een release alleen bij een hoofd- of tussenversie (`X.0.0`, `X.Y.0`), niet bij een herstelversie (`1.3.1`). De ontwikkelaar start daarvoor
-  `tools/uitgave.sh` (Linux) of `tools/uitgave.ps1` (Windows): dat zet de ontbrekende tags op `main` en ruimt met `--takken` de samengevoegde
-  branches op. GitHub bouwt dan zelf de zip en de release, met de herstelversies sinds de vorige tussenversie erbij.
+  `tools/uitgave.sh` (Linux) of `tools/uitgave.ps1` (Windows): dat zet de ontbrekende tags op `main` en ruimt met `--alles` de oude
+  branches op, na een blik op mislukte releases. GitHub bouwt dan zelf de zip en de release, met de herstelversies sinds de vorige tussenversie erbij.
 - De handleiding (`docs/handleiding/`) wordt niet per versie herschreven, maar in één handleidingproject (een
   volledige test van alle functies + de handleiding voor kind, ouder en coach), als de ontwikkelaar dat vraagt. Tot dan:
   - een nieuw onderwerp komt in `NOG_TE_BESCHRIJVEN` in `tests/test_handleiding.py`;
