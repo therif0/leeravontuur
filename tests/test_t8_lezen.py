@@ -349,6 +349,16 @@ class TestZelfKiezen(Basis):
                 self.assertGreaterEqual(len(t["bron_feiten"]), 2, t["id"])
         self.assertGreaterEqual(sum(bool(t.get("weetje")) for t in LZ.teksten()), 10)
 
+    def test_de_heilige_boeken_krijgen_evenveel_verhalen(self):
+        """1.4.1: evenveel verhalen per godsdienst, en de eerste alinea zegt uit welk boek het komt."""
+        for jaar in ("4", "5", "6"):
+            per_boek = {boek: [t for t in LZ.teksten() if t["leerjaar"] == jaar and t["thema"] == f"uit {boek}"]
+                        for boek in ("de Koran", "het Nieuwe Testament", "de Thora")}
+            self.assertEqual(len({len(ts) for ts in per_boek.values()}), 1, jaar)
+            for boek, ts in per_boek.items():
+                for t in ts:
+                    self.assertIn(boek.split()[-1], " ".join(t["alineas"][0]), t["id"])
+
     def test_het_juiste_antwoord_is_niet_te_raden_aan_de_lengte(self):
         """Bij de nieuwe teksten is het langste (of kortste) antwoord hoogstens in 40 % van de vragen juist."""
         vragen = [q for t in LZ.teksten() if t.get("weetje") for q in t["vragen"]]

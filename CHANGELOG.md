@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.4.1 — Verhalen uit de heilige boeken
+- **Zes nieuwe verhalen voor het 5de** bij Begrijpend lezen › Teksten lezen, twee per godsdienst:
+  - uit de Koran: *Koning Soelaiman en de mier*, *De slapers in de grot*;
+  - uit het Nieuwe Testament: *De barmhartige Samaritaan*, *Zacheüs in de boom*;
+  - uit de Thora: *Een baby in een mand* (Mozes), *Jozef en de dromen*.
+- Elk verhaal zegt uit welk boek het komt. De vragen gaan enkel over wat er in de tekst staat, niet over wat je gelooft.
+- *Wist je dat?* toont vaak wat de godsdiensten samen hebben: Mozes en Jozef staan ook in de Koran.
+
 ## 1.4.0 — Regelmaat
 - **Een dagdoel:** 20 minuten oefenen per dag. Alles telt mee: elk vak, elk niveau, ook herhalen. Enkel de tijd van de antwoorden
   telt, hoogstens 3 minuten per vraag, dus het programma open laten staan helpt niet.
