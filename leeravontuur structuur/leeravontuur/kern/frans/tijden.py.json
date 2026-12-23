@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "kern",
  "lines": 707,
- "source_sha256": "e431b1b1b3a86a4ae9a0b1c85b8b4f2826ad3112c1a1ac66e3e8edc9987ce590",
+ "source_sha256": "1e1740fb639522f40a1287f95b398a138211210fe2a458e6bdbc39e585807604",
  "purpose": "Frans › Werkwoorden (2): the near future (futur proche) and the passé composé.",
  "details": "Uses F3's list (inhoud/frans/werkwoorden.json): per verb also the participle and the auxiliary, per free sentence the tenses it fits (p = now, f = Demain + near future, c = Hier + passé composé). A tense is two words (allons jouer, ai mangé, est allée); the gap takes both, the subject stands before it (j' when the first word starts with a vowel, so the child never types je or j'; in the passé composé the gap takes je along so j' doesn't give away avoir). Step by step through terminal/werkwoord.py (this module is the `machine`): who? → (passé composé) avoir or être? → first word → second word → type it all; Tab types at once. Agreement with être (elle est allée): accepted without it on the 6th grade (the explanation says it), 'Bijna!' on Moeilijk; with je, tu, nous, vous and on every form is right because the gender is unknown. Four topics: futur proche, passé composé, Omzetten, Welke tijd?.",
  "module_docstring": "Frans › Werkwoorden (F4, 0.69; werk/afgewerkt/frans/werkwoorden.md): de nabije toekomst en de passé composé. Zonder curses.",
@@ -705,7 +705,8 @@
       {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.kies_zin", "lines": [547]},
       {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.tijd_van", "lines": [539]},
       {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.vrije_zinnen", "lines": [540]},
-      {"target": "leeravontuur/kern/frans/werkwoorden.py::_Werkwoorden.werkwoorden", "lines": [535, 537]}
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::_Werkwoorden.werkwoorden", "lines": [535, 537]},
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::van_groep", "lines": [535, 536]}
      ],
      "unresolved_calls": [
       {"expr": "past", "lines": [540], "candidates": [], "candidates_count": 0}
@@ -1272,8 +1273,8 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/frans/tijden.py::WelkeTijd.uitleg", "lines": [682]},
-    {"caller": "tests/test_f4_frans.py::TestNakijken.test_herhaling", "lines": [224]},
-    {"caller": "tests/test_f4_frans.py::TestNakijken.test_omzetten", "lines": [211]}
+    {"caller": "tests/test_f4_frans.py::TestNakijken.test_herhaling", "lines": [237]},
+    {"caller": "tests/test_f4_frans.py::TestNakijken.test_omzetten", "lines": [224]}
    ]
   },
   {
@@ -1320,7 +1321,7 @@
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_avoir", "lines": [118, 119, 131]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_etre_akkoord", "lines": [167, 171, 175]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_onregelmatig", "lines": [186]},
-    {"caller": "tests/test_f4_frans.py::TestNakijken.test_spelling_1990", "lines": [193]}
+    {"caller": "tests/test_f4_frans.py::TestNakijken.test_spelling_1990", "lines": [195]}
    ]
   },
   {
@@ -1601,7 +1602,7 @@
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_avoir", "lines": [128, 133]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_stap_deelwoord_accent", "lines": [180]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_stap_met_onderwerp", "lines": [138, 143]},
-    {"caller": "tests/test_f4_frans.py::TestScherm.test_futur_stap_voor_stap", "lines": [235]},
+    {"caller": "tests/test_f4_frans.py::TestScherm.test_futur_stap_voor_stap", "lines": [248]},
     {"caller": "tests/test_frans_in_het_frans.py::TestKern.test_geen_de_voor_een_klinker", "lines": [139]},
     {"caller": "tests/test_frans_in_het_frans.py::TestKern.test_stappen_in_het_frans", "lines": [129, 130]}
    ]

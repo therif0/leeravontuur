@@ -532,8 +532,8 @@ class _Tijden(F._Werkwoorden):
         groep = (data or {}).get("onderwerp") or ""
         inf, persoon = None, None
         delen = groep.split("/")
-        if len(delen) == 3 and delen[0] == self.prefix and delen[1] in self.werkwoorden(p) and delen[2].isdigit():
-            inf, persoon = delen[1], int(delen[2])
+        if len(delen) == 3 and delen[0] == self.prefix and F.van_groep(delen[1]) in self.werkwoorden(p) and delen[2].isdigit():
+            inf, persoon = F.van_groep(delen[1]), int(delen[2])
         infs = [inf] if inf else self.werkwoorden(p)
         for _ in range(50):
             tijd, van = self.tijd_van(p, rng)

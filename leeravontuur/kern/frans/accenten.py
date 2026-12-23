@@ -10,6 +10,7 @@
 - Het lidwoord: le, la, l', les (bepaald) en un, une, des (onbepaald) vooraan.
 """
 
+import functools
 import re
 import unicodedata
 
@@ -55,6 +56,7 @@ def zonder_accent(tekst):
     return "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
 
 
+@functools.lru_cache(maxsize=8192)   # dezelfde woorden worden duizenden keren vergeleken
 def normaal(tekst):
     """Zo kijken we na: kleine letters, ’ → ', œ → oe, geen spatie na l' (of j', d'), geen . ! ? op het einde."""
     t = (tekst or "").replace("’", "'").replace("‘", "'").replace("œ", "oe").replace("Œ", "oe").lower()
@@ -80,19 +82,25 @@ def kaal(tekst):
     return lidwoord(tekst)[1]
 
 
-# Hier houdt de spelling van 1990 de û: anders is het een ander woord (du, sur, mur, mure).
-_HOUDT_DAKJE = re.compile(r"\b(?:dû|sûre?s?|mûre?s?)\b")
+# De spelling van 1990, zoals in de officiële woordenlijst (Bijlage 1): de oude vorm → wat wij tonen. Alleen deze woorden, dus vîlle
+# blijft fout, en sûr, dû en mûr houden hun dakje. Staat er een nieuw woord met î of û in de lijsten, dan komt het hier bij
+# (tests/test_f1_frans.py).
+_OUD_NAAR_NIEUW = tuple((re.compile(oud, re.IGNORECASE), nieuw) for oud, nieuw in (
+    (r"\baoût\b", "aout"), (r"\bdîn(?=[eéo])", "din"), (r"plaît\b", "plait"), (r"\bboîte", "boite"), (r"\bîle", "ile"), (r"\bcoût", "cout"),
+    (r"(conn|p?par|n)aît", r"\1ait"), (r"\bfraîche", "fraiche"), (r"\bgoût", "gout"), (r"\bbûche", "buche"), (r"\bbrûl", "brul"),
+    (r"\bentraîn", "entrain"), (r"\bmaître", "maitre"), (r"\bweek-end", "weekend"), (r"\bpetit-déjeuner", "petit déjeuner")))
 
 
-def spelling_1990(tekst):
-    """Hetzelfde in de spelling van 1990 (Bijlage 1, de scholen in Wallonië en Brussel): geen ^ op i en u (aout, diner)."""
-    if _HOUDT_DAKJE.search(tekst):
-        return tekst
-    return tekst.translate(str.maketrans("îûÎÛ", "iuIU"))
+@functools.lru_cache(maxsize=8192)
+def nieuwe_spelling(tekst):
+    """Hetzelfde in de spelling van 1990 (août → aout, le week-end → le weekend)."""
+    for oud, nieuw in _OUD_NAAR_NIEUW:
+        tekst = oud.sub(nieuw, tekst)
+    return tekst
 
 
 def gelijk(getypt, juist, accenten=True):
-    """Is het getypte hetzelfde als het juiste antwoord (na normaal)? De spelling van 1990 is ook juist (diner = dîner), een ^ te veel
-    niet. accenten=False: zonder op de accenten te letten (de ASCII-modus)."""
-    a, b = normaal(getypt), normaal(juist)
-    return a in (b, spelling_1990(b)) if accenten else zonder_accent(a) == zonder_accent(b)
+    """Is het getypte hetzelfde als het juiste antwoord (na normaal)? De oude en de nieuwe spelling zijn allebei juist (août en
+    aout). accenten=False: zonder op de accenten te letten (de ASCII-modus)."""
+    a, b = nieuwe_spelling(normaal(getypt)), nieuwe_spelling(normaal(juist))
+    return a == b if accenten else zonder_accent(a) == zonder_accent(b)

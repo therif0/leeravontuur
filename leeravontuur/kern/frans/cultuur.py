@@ -3,7 +3,7 @@
 Drie onderwerpen uit één nagekeken lijst (inhoud/frans/cultuur.json), elk een meerkeuze in het Nederlands:
 - Waar spreekt men Frans? (`cw`): Frankrijk, Zwitserland, Québec, Monaco, Afrika, la francophonie;
 - België (`cb`): de drie landstalen, Brussel tweetalig, Wallonië, de Duitstalige Gemeenschap, Belgisch Frans
-  (septante, le dîner, un GSM); wat de Fransen anders zeggen, komt erbij als weetje;
+  (septante, le diner, un GSM); wat de Fransen anders zeggen, komt erbij als weetje;
 - Wist je dat? (`cv`): personen, plaatsen, eten en tradities uit België, Frankrijk en de Franstalige wereld.
 Na elk antwoord, ook een juist, staat het weetje (`uitleg` van het kaartje): dat is het leuke en het leerrijke.
 
@@ -127,9 +127,9 @@ class Belgie(_Cultuur):
     prefix = "cb"
     soort = "belgie"
     TIPS = ["België heeft drie landstalen. Welke spreek je in het noorden, het zuiden en het oosten?",
-            "Belgisch Frans is soms anders dan het Frans van Frankrijk (septante, le dîner)."]
+            "Belgisch Frans is soms anders dan het Frans van Frankrijk (septante, le diner)."]
     TIPS_FR = ["La Belgique a trois langues nationales. Laquelle parle-t-on au nord, au sud et à l'est?",
-               "Le français de Belgique est parfois différent du français de France (septante, le dîner)."]
+               "Le français de Belgique est parfois différent du français de France (septante, le diner)."]
 
 
 class WistJeDat(_Cultuur):

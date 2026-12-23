@@ -401,8 +401,13 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   andere juiste Franse vormen, `apart` = nooit samen als keuze, `fout` = een valse vriend. Vormen: `lees_kies`,
   `lees_typ`, `schrijf_kies`, `schrijf_typ` (de leerlijn kiest ze per niveau). Foute keuzes: hetzelfde thema, dezelfde
   soort (zn of niet), geen gedeelde betekenis; te weinig in het thema (werkwoorden) → uit de andere thema's.
-  Herhaalbak per woord (`fr/<id>`). Niveaus: Frans begint in het 5de, dus leerjaar "4" heet "begin Frans, 5de
+  Herhaalbak per woord (`fr/<id>`). **Eerst de officiële lijst** (1.36.0): een woord met `"extra": true` is van ons en komt pas
+  aan de beurt als de woorden van de lijst goed gaan (`Woorden.extra_open`); een herhaling ervan komt altijd terug, en op het
+  leerstofblad staan ze onder *Extra*. Niveaus: Frans begint in het 5de, dus leerjaar "4" heet "begin Frans, 5de
   leerjaar" (`Onderwerp.jaar_naam`; zonder haakjes, want de kop zet het niveau al tussen haakjes).
+- **De spelling van 1990** (1.36.0): wij tonen *aout, diner, plait* zoals de officiële lijst; `FA.gelijk` rekent de oude
+  spelling overal ook juist, met één tabel (`accenten._OUD_NAAR_NIEUW`: een nieuw woord met î of û komt daar bij). Het werkwoord
+  *diner* heet in de bewaarde groepen nog `dîner` (`"bewaard"` in werkwoorden.json, `werkwoorden.bewaard_als`).
 - **Invoer `frans`:** het gewone antwoordvak; na elk teken `FA.snelcode` (terminal/vraag_gewoon.py) en, buiten de
   ASCII-modus, een rij letters met een accent onder het vak (klikzone `("teken", "é")` = hetzelfde als typen). Een zn
   vraagt het lidwoord (de hint `frans_zn`).

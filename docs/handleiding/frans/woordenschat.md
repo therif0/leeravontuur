@@ -32,6 +32,10 @@ in een zin**, nooit los. Elk woord wordt op vier manieren gevraagd:
 - **schrijven en typen:** hetzelfde, maar het kind typt het Franse woord, bij een zelfstandig naamwoord mét
   het lidwoord (*le chien*).
 
+De woorden van de officiële woordenlijst voor het basisonderwijs komen eerst. Gaan die goed, dan komen er andere woorden bij
+(op het blad *Leerstof* staan ze onderaan, bij *Extra*). We schrijven zoals die lijst: *aout, diner, s'il te plait*. De oude
+spelling (*aout, diner*) is ook juist.
+
 De herhaalbak onthoudt het woord, niet de manier: een fout woord komt later terug, op een andere manier.
 
 ![Schrijven en typen: hoe zeg je het in het Frans?](../beelden/frans-woordenschat.svg)
@@ -271,8 +275,8 @@ Begin
   bonjour                   hallo
   au revoir                 tot ziens
   merci                     dank je
-  s'il te plaît             alsjeblieft
-  s'il vous plaît           alstublieft
+  s'il te plait             alsjeblieft
+  s'il vous plait           alstublieft
   oui                       ja
   non                       nee
   je m'appelle              ik heet
@@ -297,32 +301,75 @@ Begin
   les parents (m mv)        de ouders
   l'oncle (m)               de oom
   la tante                  de tante
-  le cousin                 de neef
-  la cousine                de nicht
   le bébé                   de baby
   l'enfant (m)              het kind
   l'homme (m)               de man
   la femme                  de vrouw
   gentil                    lief
-  drôle                     grappig
-  fatigué                   moe
   le prénom                 de voornaam
   l'anniversaire (m)        de verjaardag
   madame                    mevrouw
   monsieur                  meneer
-  sympa                     tof
+  sympa                     sympathiek
   les grands-parents (m mv) de grootouders
   aimer                     houden van
+  le papa                   de papa
+  la maman                  de mama
+  le fils                   de zoon
+  le copain                 de vriend
+  la copine                 de vriendin
+  la dame                   de dame
+  le Belge                  de Belg
+  le Français               de Fransman
+  le nom                    de naam
+  l'âge (m)                 de leeftijd
+  avoir dix ans             tien jaar zijn
+  le numéro de téléphone    het telefoonnummer
+  le numéro                 het nummer
+  excusez-moi               excuseer mij
+  pardon                    sorry
+  d'accord                  akkoord
+  merci bien                hartelijk bedankt
+  de rien                   graag gedaan
+  à demain                  tot morgen
+  bonne chance              veel geluk
+  allo                      hallo
+  bravo                     bravo
 
 6de leerjaar
   le voisin                 de buurman
   la voisine                de buurvrouw
   l'adresse (v)             het adres
-  jeune                     jong
   vieux                     oud
+  à bientôt                 tot binnenkort
+  mademoiselle              juffrouw
+  la personne               de persoon
+  l'e-mail (m)              de e-mail
+  avoir les cheveux noirs   zwart haar hebben
+  avoir les yeux bleus      blauwe ogen hebben
+  malheureux                ongelukkig
+  heureux                   gelukkig
+  amoureux                  verliefd
+  méchant                   stout
+  joli                      mooi
+  blond                     blond
+  fort                      sterk
+  avoir envie de            zin hebben in
+  avoir peur de             bang zijn voor
+  vouloir                   willen
+  pouvoir                   kunnen
+  devoir                    moeten
+  aider                     helpen
+  donner                    geven
+
+Extra: als de andere goed gaan
+  le cousin                 de neef
+  la cousine                de nicht
+  drôle                     grappig
+  fatigué                   moe
+  jeune                     jong
   timide                    verlegen
   en colère                 boos
-  à bientôt                 tot binnenkort
   bienvenue                 welkom
 
 ACCENTEN TYPEN

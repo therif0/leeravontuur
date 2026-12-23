@@ -45,7 +45,6 @@ bouwen, op hun gewone plaats.
 |---|---|
 | [wiskunde/](wiskunde/README.md) | afgewerkt (W1–W9, 0.46.0–0.54.0): de kaart van Wiskunde L3–L6; hier blijven alleen de bestanden met een open stuk (L1–L2) |
 | [taal/](taal/README.md) | afgewerkt (T1–T11, 0.55.0–0.65.0): de kaart van Taal; hier blijven alleen de ideeën "Niet nu" (technisch lezen, klanken en alfabet L1–L2, klankzuivere woorden, luisteren en spreken: #142, #143) |
-| [frans/woordenlijst.md](frans/woordenlijst.md) | in overleg (23/12): onze Franse woorden naast de officiële woordenlijst (Bijlage 1); wacht op 5 keuzes van de ontwikkelaar |
 | [windows-scholen.md](windows-scholen.md) | in overleg (15/12): Windows voor scholen: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen; eerst de test van de ontwikkelaar |
 | [zelfstandig.md](zelfstandig.md) | in aanbouw (22/12): de volgorde van alles wat gepland en geparkeerd is, tot hoogstens 1.99; **begin hier na een pauze** |
 | [toetsen.md](toetsen.md) | in aanbouw (E1 tot E3 klaar): overhoring, toets en examen; de volgende fasen na elkaar |
@@ -64,7 +63,7 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 |---|---|
 | [wiskunde/](afgewerkt/wiskunde/) (42 bronbestanden, bv. [hoeken.md](afgewerkt/wiskunde/hoeken.md)) | 0.42.0–0.99.12: gebouwd volgens de kaart [wiskunde/README.md](wiskunde/README.md), met de staartdeling (#17), Gemengd (0.99.8) en Getallenkennis (0.99.12) |
 | [taal/](afgewerkt/taal/) (21 bronbestanden, bv. [woordsoorten.md](afgewerkt/taal/woordsoorten.md)) | 0.55.0–0.65.0: T1–T11, heel Taal L3–L6 volgens de kaart [taal/README.md](taal/README.md) |
-| [frans/](afgewerkt/frans/README.md) (de kaart en 11 bronbestanden) | 0.66.0–1.14.0: F1–F9, Frans compleet (0.99.0), Frans in het Frans (#180) en aanvullen tot 60 vragen (#226) |
+| [frans/](afgewerkt/frans/README.md) (de kaart en 12 bronbestanden) | 0.66.0–1.36.0: F1–F9, Frans compleet (0.99.0), Frans in het Frans (#180), aanvullen tot 60 vragen (#226) en de officiële woordenlijst (#161) |
 | [naar-1.0.md](afgewerkt/naar-1.0.md) | 0.99.15–1.0.0 (18/12): Ouder/leraar en ontgrendelen via Solve It Now, #199 opruimen, 1.0.0; daarna 1.1.0 |
 | [pdca.md](afgewerkt/pdca.md) | 0.99.1–0.99.7: elke module nagekeken, de handleiding herschreven; het voorstel 1.0.0 werd [naar-1.0.md](afgewerkt/naar-1.0.md) |
 | [autonoom.md](afgewerkt/autonoom.md) | 12–16/12: het zelfstandige plan (heel Taal, heel Frans, de PDCA) terwijl de ontwikkelaar weg was |

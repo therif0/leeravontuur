@@ -7,7 +7,7 @@
   (bij -er) de stam en de uitgang → (je voor een klinker) je of j'? → de vorm typen. Tab = meteen typen.
 - Een gat bij je voor een klinker of h neemt je mee: "___ le chocolat. (je + aimer)" → j'aime.
 - Nakijken: kleine letters, ’ = ', een accent telt niet in de ASCII-modus; "Bijna!" bij een vergeten accent.
-- België: dîner = 's middags eten, le souper, septante, en cinquième primaire (een noot zegt wat Frankrijk doet).
+- België: diner = 's middags eten, le souper, septante, en cinquième primaire (een noot zegt wat Frankrijk doet).
 """
 
 import functools
@@ -82,11 +82,21 @@ def lijst():
 
 @functools.lru_cache(maxsize=None)
 def _op_inf():
-    return {w["inf"]: w for w in lijst()["werkwoorden"]}
+    return {naam: w for w in lijst()["werkwoorden"] for naam in (w["inf"], w.get("bewaard", w["inf"]))}
 
 
 def ww(inf):
     return _op_inf()[inf]
+
+
+def bewaard_als(inf):
+    """De naam van dit werkwoord in de bewaarde groepen: dîner heet sinds 1.36.0 diner, wat bewaard is blijft fw/dîner/… heten."""
+    return ww(inf).get("bewaard", inf)
+
+
+def van_groep(naam):
+    """Het werkwoord bij een naam uit een bewaarde groep (dîner → diner), of None."""
+    return _op_inf().get(naam, {}).get("inf")
 
 
 def regelmatig(inf):
@@ -483,10 +493,10 @@ class _Werkwoorden(Onderwerp):
         return uit
 
     def groep(self, zin):
-        return f"{self.prefix}/{zin.inf}/{zin.persoon}"
+        return f"{self.prefix}/{bewaard_als(zin.inf)}/{zin.persoon}"
 
     def kies_onderwerp(self, gewichten, p, rng):
-        groepen = [f"{self.prefix}/{inf}/{i}" for inf in self.werkwoorden(p) for i in range(6)]
+        groepen = [f"{self.prefix}/{bewaard_als(inf)}/{i}" for inf in self.werkwoorden(p) for i in range(6)]
         return {"onderwerp": rng.choices(groepen, weights=[gewichten.get(g, 1.0) for g in groepen], k=1)[0]}
 
     def onderwerp_van_sleutel(self, sleutel):
@@ -499,8 +509,8 @@ class _Werkwoorden(Onderwerp):
         groep = (data or {}).get("onderwerp") or ""
         inf, persoon = None, None
         delen = groep.split("/")
-        if len(delen) == 3 and delen[0] == self.prefix and delen[1] in self.werkwoorden(p) and delen[2].isdigit():
-            inf, persoon = delen[1], int(delen[2])
+        if len(delen) == 3 and delen[0] == self.prefix and van_groep(delen[1]) in self.werkwoorden(p) and delen[2].isdigit():
+            inf, persoon = van_groep(delen[1]), int(delen[2])
         infs = [inf] if inf else self.werkwoorden(p)
         for _ in range(50):
             kandidaten = [z for z in self.zinnen(rng.choice(infs), p, vast_alleen) if past(z)]
@@ -650,19 +660,20 @@ class Tabel(_Werkwoorden):
         return ["j'" if klinker(v[0]) else "je", "tu", "il, elle, on", "nous", "vous", "ils, elles"]
 
     def kies_onderwerp(self, gewichten, p, rng):
-        groepen = [f"{self.prefix}/{inf}" for inf in self.werkwoorden(p)]
+        groepen = [f"{self.prefix}/{bewaard_als(inf)}" for inf in self.werkwoorden(p)]
         return {"onderwerp": rng.choices(groepen, weights=[gewichten.get(g, 1.0) for g in groepen], k=1)[0]}
 
     def maak_met(self, p, rng, data=None):
         groep = (data or {}).get("onderwerp") or ""
         infs = self.werkwoorden(p)
-        inf = groep.partition("/")[2] if groep.partition("/")[2] in infs else rng.choice(infs)
+        inf = van_groep(groep.partition("/")[2])
+        inf = inf if inf in infs else rng.choice(infs)
         vormen = ww(inf)["vormen"]
         gegeven = set(rng.sample(range(6), p.get("gegeven", 0)))
         tabel = Invultabel(self.koppen(inf), [[vormen[i] if i in gegeven else None] for i in range(6)])
         juist = "; ".join(vormen[i] for i in range(6) if i not in gegeven)
-        d = {"onderwerp": f"{self.prefix}/{inf}", "inf": inf, "soort": "tabel", "gegeven": sorted(gegeven)}
-        v = Vraag(self.id, f"{self.id}:{self.prefix}/{inf}:{sorted(gegeven)}",
+        d = {"onderwerp": f"{self.prefix}/{bewaard_als(inf)}", "inf": inf, "soort": "tabel", "gegeven": sorted(gegeven)}
+        v = Vraag(self.id, f"{self.id}:{d['onderwerp']}:{sorted(gegeven)}",
                   f"Vervoeg ‘{inf}’ = {ww(inf)['nl']}.", juist, "", d, invoer="frans_tabel", model=tabel)
         # Normaal: de betekenis blijft erbij; Moeilijk: alleen Frans (#180)
         return T.zet_talen(v, f"{C.fr('vervoeg', inf)[:-1]} ({ww(inf)['nl']}).", C.fr("vervoeg", inf))

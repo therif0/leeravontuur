@@ -93,7 +93,7 @@ class TestCultuurBelgisch(unittest.TestCase):
 
 
 class TestJijEnU(Basis):
-    """#181: s'il te plaît (jij) en s'il vous plaît (u). Alstublieft bij s'il te plaît blijft juist (Vlaams), met een
+    """#181: s'il te plait (jij) en s'il vous plait (u). Alstublieft bij s'il te plait blijft juist (Vlaams), met een
     korte opmerking; omgekeerd net zo."""
 
     def setUp(self):
@@ -125,8 +125,8 @@ class TestJijEnU(Basis):
 
     def test_naar_het_frans(self):
         te = self.vraag("s_il_te_plait", "schrijf_typ")
-        self.assertEqual(self.antwoord(te, "s'il te plaît"), (True, []))
-        juist, noot = self.antwoord(te, "s'il vous plaît")
+        self.assertEqual(self.antwoord(te, "s'il te plait"), (True, []))
+        juist, noot = self.antwoord(te, "s'il vous plait")
         self.assertTrue(juist)
         self.assertIn("tegen u", noot[0])
 
@@ -140,7 +140,7 @@ class TestJijEnU(Basis):
                 self.assertLessEqual(len(noot), 108, noot)
 
     def test_foute_keuzes_nooit_twee_met_dezelfde_betekenis(self):
-        """Code-review 0.99.0: alsjeblieft en alstublieft (of s'il te plaît en s'il vous plaît) nooit samen."""
+        """Code-review 0.99.0: alsjeblieft en alstublieft (of s'il te plait en s'il vous plait) nooit samen."""
         from leeravontuur.kern.frans.woordenschat import juiste_nl, woorden
         for w in woorden("familie"):
             for seed in range(30):
@@ -151,11 +151,11 @@ class TestJijEnU(Basis):
                             self.assertFalse(juiste_nl(x) & juiste_nl(y), (x["id"], y["id"]))
 
     def test_alstublieft_is_s_il_vous_plait_in_de_uitleg(self):
-        """Een fout antwoord alstublieft bij een ander woord: dat is s'il vous plaît (niet s'il te plaît)."""
+        """Een fout antwoord alstublieft bij een ander woord: dat is s'il vous plait (niet s'il te plait)."""
         v = self.vraag("merci", "lees_typ")
         code, tekst = self.O.diagnose(v, self.O.lees_vraag(v, "alstublieft"))
         self.assertEqual(code, "fr_verwisseld")
-        self.assertIn("s'il vous plaît", tekst)
+        self.assertIn("s'il vous plait", tekst)
 
     def test_op_het_scherm(self):
         v = self.vraag("s_il_te_plait", "lees_typ")

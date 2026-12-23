@@ -1,6 +1,6 @@
 # Frans: onze woorden naast de officiële woordenlijst
 
-**Status:** in overleg (23/12/2026). Er wordt niets gebouwd voor "actie". Issue: therif0/leeravontuur#161.
+**Status:** afgewerkt in 1.36.0 (23/12/2026), volgens de 5 aanbevelingen hieronder; de 3 fasen in één versie. Issue: therif0/leeravontuur#161.
 **Bron:** Bijlage 1 – Woordenlijst (Katholiek Onderwijs Vlaanderen, 23/2/2026). Alleen gebruikt om te vergelijken; het document zelf komt niet in de repo.
 
 ## Waarom
@@ -55,10 +55,10 @@ De lijst waarschuwt: veel extra woorden maken van Frans "woordjes leren".
 
 ### D. De spelling
 De lijst volgt de spelling van 1990: *aout, diner, plait, connaitre*. Bij *Woordenschat* werd dat fout gerekend. **Opgelost in 1.35.1:** beide spellingen zijn
-overal juist. Wij **tonen** nog de oude (*août, dîner*): zie vraag 4.
+overal juist. Sinds 1.36.0 tonen wij ook de nieuwe (vraag 4).
 
-## Open vragen (met de aanbeveling van Claude)
-1. **Alles uit A en B toevoegen?** *Aanbeveling: ja.* Het is het minimumdoel. Samen ongeveer 220 woorden, elk met een zin en nagekeken door de reviewer.
+## Vragen (de ontwikkelaar volgde de 5 aanbevelingen, 23/12)
+1. **Alles uit A en B toevoegen?** *Aanbeveling: ja.* Het is het minimumdoel. Samen ongeveer 220 woorden, elk met een zin en nagekeken.
    *Le vin* en *une bière* ook: ze staan in de lijst.
 2. **Welk leerjaar?** *Aanbeveling:* gewone dingen en zinnetjes in het 5de, werkwoorden en kleine woorden in het 6de.
 3. **Wat met de 105 woorden van ons?** *Aanbeveling:* houden (de ids zijn bewaard), maar pas aan de beurt als de woorden van de lijst goed gaan.
@@ -66,7 +66,10 @@ overal juist. Wij **tonen** nog de oude (*août, dîner*): zie vraag 4.
 5. **Waar komen ze?** *Aanbeveling:* in de 8 thema's die er zijn. Een nieuw thema *Kleine woorden* kan niet: het menu heeft al 10 items, het maximum. Woorden van
    tijd gaan bij *De dag, de week en het jaar*, woorden van plaats en verbinden bij *Vrije tijd en op weg* en *Op school*.
 
-## Fasen (na "actie")
+## Wat er gebouwd is
+240 woorden erbij (samen 620), 95 van onze eigen woorden kregen `"extra"`. De keuzes die hier niet staan, staan in de pull request.
+
+## Fasen
 1. **Spelling en 5de leerjaar:** vraag 4, en de dingen en zinnetjes uit A en B.
 2. **6de leerjaar:** werkwoorden, bijvoeglijke naamwoorden en de kleine woorden (plaats, tijd en verbinden).
 3. **Volgorde:** eerst de woorden van de lijst, dan die van ons.
