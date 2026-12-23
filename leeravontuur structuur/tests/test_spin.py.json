@@ -1,0 +1,980 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_spin.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 251,
+ "source_sha256": "8139f06a100a124b5e039b32824a5415c261942bff87b00a25fd58f7bdb9307f",
+ "purpose": "Tests of the spider: does it fit, arrow keys, eyes, blinking, reopening.",
+ "details": "Every spider of Getallenkennis and Plaatswaarde (years 3-6) empty, full and checked; every answer can be typed; the pupil per box; blinking at a fixed time; a half-filled spider reopens the same.",
+ "module_docstring": "1.37.0 · De spin (#295): het getal in het midden, elke poot is een zin met een vakje. Past ze, kijkt ze naar het juiste vakje, en knippert ze alleen als het mag?",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {
+   "module": "types",
+   "names": ["SimpleNamespace"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {
+   "module": "tests.test_schermen",
+   "names": ["OK", "Basis", "hm", "naar"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "test_schermen",
+   "names": ["OK", "Basis", "hm", "naar"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["bewaarvorm"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/bewaarvorm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.catalogus",
+   "names": ["ONDERWERPEN"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["leeravontuur/kern/catalogus.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["invul_waarden"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["indeling"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["spin"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/spin.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.invultabel",
+   "names": ["InvultabelInvoer"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": ["leeravontuur/terminal/invultabel.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.nakijkoefenaar",
+   "names": ["RECHTS"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": ["leeravontuur/terminal/nakijkoefenaar.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["TAB"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.werkwijze",
+   "names": ["INVOER"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": ["leeravontuur/terminal/werkwijze.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "GK",
+   "line": 26,
+   "value_type": "Tuple",
+   "value_preview": "(ONDERWERPEN['wiskunde.getallen.getallenkennis'], ONDERWERPEN['wiskunde.getallen.plaatswaarde'])",
+   "explanation": ""
+  },
+  {
+   "name": "PW",
+   "line": 26,
+   "value_type": "Tuple",
+   "value_preview": "(ONDERWERPEN['wiskunde.getallen.getallenkennis'], ONDERWERPEN['wiskunde.getallen.plaatswaarde'])",
+   "explanation": ""
+  },
+  {
+   "name": "LINKS",
+   "line": 27,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_LEFT, curses.KEY_RIGHT, curses.KEY_UP, curses.KEY_DOWN)",
+   "explanation": ""
+  },
+  {
+   "name": "RECHTS_T",
+   "line": 27,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_LEFT, curses.KEY_RIGHT, curses.KEY_UP, curses.KEY_DOWN)",
+   "explanation": ""
+  },
+  {
+   "name": "OP",
+   "line": 27,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_LEFT, curses.KEY_RIGHT, curses.KEY_UP, curses.KEY_DOWN)",
+   "explanation": ""
+  },
+  {
+   "name": "NEER",
+   "line": 27,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_LEFT, curses.KEY_RIGHT, curses.KEY_UP, curses.KEY_DOWN)",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Vel",
+   "qualname": "Vel",
+   "lines": [43, 62],
+   "bases": [],
+   "decorators": [],
+   "docstring": "Onthoudt welk teken en welke rol op elke plaats komt; 2 tekens op dezelfde plaats = een fout.",
+   "explanation": "A fake screen that remembers each character and its role, and reports two on one place.",
+   "attributes": [
+    {"name": "kleuren", "line": 47, "scope": "instance", "value_preview": null},
+    {"name": "ascii", "line": 47, "scope": "instance", "value_preview": null},
+    {"name": "cel", "line": 47, "scope": "instance", "value_preview": null},
+    {"name": "dubbel", "line": 47, "scope": "instance", "value_preview": null},
+    {"name": "zones", "line": 47, "scope": "instance", "value_preview": null},
+    {"name": "inst", "line": 48, "scope": "instance", "value_preview": null},
+    {"name": "klik", "line": 49, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "tests/test_spin.py::TestOgen.test_knipperen", "lines": [205]},
+    {"caller": "tests/test_spin.py::teken", "lines": [72]}
+   ],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "Vel.__init__",
+     "kind": "method",
+     "lines": [46, 49],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kleuren", "kind": "positional", "default": "False", "annotation": null},
+      {"name": "ascii", "kind": "positional", "default": "False", "annotation": null},
+      {"name": "thema", "kind": "positional", "default": "'standaard'", "annotation": null},
+      {"name": "animaties", "kind": "positional", "default": "True", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Colours, ASCII, theme and animations as asked.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["types.SimpleNamespace"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_spin.py::TestOgen.test_knipperen", "lines": [205]},
+      {"caller": "tests/test_spin.py::teken", "lines": [72]}
+     ]
+    },
+    {
+     "name": "put",
+     "qualname": "Vel.put",
+     "kind": "method",
+     "lines": [51, 55],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "x", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rol", "kind": "positional", "default": "''", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Remembers the characters.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".append", "enumerate"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "voeg",
+     "qualname": "Vel.voeg",
+     "kind": "method",
+     "lines": [57, 58],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "x", "kind": "positional", "default": null, "annotation": null},
+      {"name": "h", "kind": "positional", "default": null, "annotation": null},
+      {"name": "b", "kind": "positional", "default": null, "annotation": null},
+      {"name": "actie", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Remembers the click zones.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "regel",
+     "qualname": "Vel.regel",
+     "kind": "method",
+     "lines": [60, 62],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "One row as text.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".get", ".join", "max", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestPast",
+   "qualname": "TestPast",
+   "lines": [77, 147],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Does every spider fit?",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elke_spin",
+     "qualname": "TestPast.test_elke_spin",
+     "kind": "method",
+     "lines": [78, 95],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Leeg, vol (8 cijfers) en nagekeken: binnen het vak, 7 rijen, en nergens 2 tekens op dezelfde plaats.",
+     "explanation": "",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::invul_waarden", "lines": [87]},
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [85]},
+      {"target": "tests/test_spin.py::obj", "lines": [83]},
+      {"target": "tests/test_spin.py::spinnen", "lines": [81]},
+      {"target": "tests/test_spin.py::teken", "lines": [90]}
+     ],
+     "unresolved_calls": [
+      {"expr": "ob.past", "lines": [84, 86], "candidates": [], "candidates_count": 7},
+      {
+       "expr": "ob.plaats",
+       "lines": [85],
+       "candidates": [
+        "leeravontuur/kern/modellen.py::Rooster.plaats",
+        "leeravontuur/terminal/invoer.py::Plaats.plaats",
+        "leeravontuur/terminal/tabel.py::_Maat.plaats",
+        "leeravontuur/venster/klokvenster.py::Venster.plaats"
+       ],
+       "candidates_count": 4
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertGreater",
+      ".assertGreaterEqual",
+      ".assertLessEqual",
+      ".assertTrue",
+      "list",
+      "max",
+      "min",
+      "range",
+      "set"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elk_antwoord_kan_je_typen",
+     "qualname": "TestPast.test_elk_antwoord_kan_je_typen",
+     "kind": "method",
+     "lines": [97, 106],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Ook 8 cijfers (4 van de 1000 spinnen): anders kan het kind nooit juist antwoorden.",
+     "explanation": "",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::invul_waarden", "lines": [101, 105]},
+      {"target": "tests/test_spin.py::obj", "lines": [100]},
+      {"target": "tests/test_spin.py::spinnen", "lines": [99]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ob.oordeel",
+       "lines": [106],
+       "candidates": [
+        "leeravontuur/terminal/invultabel.py::FransTabelInvoer.oordeel",
+        "leeravontuur/terminal/invultabel.py::InvultabelInvoer.oordeel"
+       ],
+       "candidates_count": 2
+      },
+      {"expr": "ob.toets", "lines": [104], "candidates": [], "candidates_count": 28}
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".replace", "all", "enumerate", "ord", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_niets_verspringt_na_het_nakijken",
+     "qualname": "TestPast.test_niets_verspringt_na_het_nakijken",
+     "kind": "method",
+     "lines": [108, 114],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "",
+     "calls": [
+      {"target": "tests/test_spin.py::obj", "lines": [110]},
+      {"target": "tests/test_spin.py::spinnen", "lines": [109]},
+      {"target": "tests/test_spin.py::teken", "lines": [112]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".items"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_smal_blijft_het_de_tabel",
+     "qualname": "TestPast.test_smal_blijft_het_de_tabel",
+     "kind": "method",
+     "lines": [116, 127],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De leraar kijkt een toets na, met de uitwerking ernaast: te smal voor de meeste spinnen.",
+     "explanation": "",
+     "calls": [
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [118]},
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.__init__", "lines": [121]},
+      {"target": "tests/test_spin.py::obj", "lines": [121]},
+      {"target": "tests/test_spin.py::spinnen", "lines": [120]},
+      {"target": "tests/test_spin.py::teken", "lines": [126]}
+     ],
+     "unresolved_calls": [
+      {"expr": "ob.hoogte", "lines": [125], "candidates": [], "candidates_count": 14},
+      {"expr": "ob.past", "lines": [123], "candidates": [], "candidates_count": 7},
+      {"expr": "tabel.hoogte", "lines": [125], "candidates": [], "candidates_count": 14},
+      {
+       "expr": "tabel.plaats",
+       "lines": [122],
+       "candidates": [
+        "leeravontuur/kern/modellen.py::Rooster.plaats",
+        "leeravontuur/terminal/invoer.py::Plaats.plaats",
+        "leeravontuur/terminal/tabel.py::_Maat.plaats",
+        "leeravontuur/venster/klokvenster.py::Venster.plaats"
+       ],
+       "candidates_count": 4
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertGreater"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elke_zin_staat_in_haar_hoek",
+     "qualname": "TestPast.test_elke_zin_staat_in_haar_hoek",
+     "kind": "method",
+     "lines": [129, 137],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "",
+     "calls": [
+      {"target": "tests/test_spin.py::een_spin", "lines": [130]},
+      {"target": "tests/test_spin.py::obj", "lines": [131]},
+      {"target": "tests/test_spin.py::teken", "lines": [131]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "vel.regel",
+       "lines": [134],
+       "candidates": ["leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.regel"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertIn", ".join", ".split", "enumerate"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_andere_invultabel",
+     "qualname": "TestPast.test_een_andere_invultabel",
+     "kind": "method",
+     "lines": [139, 147],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [143],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak",
+        "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.maak"
+       ],
+       "candidates_count": 4
+      }
+     ],
+     "external_calls": [
+      ".assertGreater",
+      ".assertIs",
+      ".get",
+      ".items",
+      ".startswith",
+      "random.Random",
+      "range",
+      "type"
+     ],
+     "dynamic": [
+      {"kind": "subscript-call", "line": 145, "expr": "INVOER[v.invoer]"}
+     ],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestToetsen",
+   "qualname": "TestToetsen",
+   "lines": [150, 171],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Arrows, Tab and clicks.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_pijltjes",
+     "qualname": "TestToetsen.test_pijltjes",
+     "kind": "method",
+     "lines": [151, 158],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "",
+     "calls": [
+      {"target": "tests/test_spin.py::een_spin", "lines": [153]},
+      {"target": "tests/test_spin.py::obj", "lines": [153]}
+     ],
+     "unresolved_calls": [
+      {"expr": "ob.toets", "lines": [157], "candidates": [], "candidates_count": 28}
+     ],
+     "external_calls": [".assertEqual", ".assertIsNone", ".items", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_tab_en_klik",
+     "qualname": "TestToetsen.test_tab_en_klik",
+     "kind": "method",
+     "lines": [160, 171],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "",
+     "calls": [
+      {"target": "tests/test_spin.py::een_spin", "lines": [161]},
+      {"target": "tests/test_spin.py::obj", "lines": [161]},
+      {"target": "tests/test_spin.py::teken", "lines": [167]}
+     ],
+     "unresolved_calls": [
+      {"expr": "ob.toets", "lines": [165, 170], "candidates": [], "candidates_count": 28}
+     ],
+     "external_calls": [".append", ".assertEqual", "range", "set"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestOgen",
+   "qualname": "TestOgen",
+   "lines": [174, 220],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Looking and blinking.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "ogen",
+     "qualname": "TestOgen.ogen",
+     "kind": "method",
+     "lines": [175, 178],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "ob", "kind": "positional", "default": null, "annotation": null},
+      {"name": "opties", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De 2 ogen: per oog de 2 tekens met hun rol.",
+     "explanation": "The two eyes as drawn.",
+     "calls": [
+      {"target": "tests/test_spin.py::teken", "lines": [177]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ob.lijf_x",
+       "lines": [177],
+       "candidates": ["leeravontuur/terminal/spin.py::SpinInvoer.lijf_x"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["range"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_spin.py::TestOgen.test_de_pupil_kijkt_naar_het_vakje", "lines": [186]},
+      {"caller": "tests/test_spin.py::TestOgen.test_knipperen", "lines": [203]},
+      {"caller": "tests/test_spin.py::TestOgen.test_zonder_pixels", "lines": [196]}
+     ]
+    },
+    {
+     "name": "test_de_pupil_kijkt_naar_het_vakje",
+     "qualname": "TestOgen.test_de_pupil_kijkt_naar_het_vakje",
+     "kind": "method",
+     "lines": [180, 189],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "",
+     "calls": [
+      {"target": "tests/test_spin.py::TestOgen.ogen", "lines": [186]},
+      {"target": "tests/test_spin.py::een_spin", "lines": [181]},
+      {"target": "tests/test_spin.py::obj", "lines": [181]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "range", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_zonder_pixels",
+     "qualname": "TestOgen.test_zonder_pixels",
+     "kind": "method",
+     "lines": [191, 196],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "",
+     "calls": [
+      {"target": "tests/test_spin.py::TestOgen.ogen", "lines": [196]},
+      {"target": "tests/test_spin.py::een_spin", "lines": [192]},
+      {"target": "tests/test_spin.py::obj", "lines": [192]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".join", "enumerate"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_knipperen",
+     "qualname": "TestOgen.test_knipperen",
+     "kind": "method",
+     "lines": [198, 207],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "",
+     "calls": [
+      {"target": "tests/test_spin.py::TestOgen.ogen", "lines": [203]},
+      {"target": "tests/test_spin.py::Vel.__init__", "lines": [205]},
+      {"target": "tests/test_spin.py::een_spin", "lines": [199]},
+      {"target": "tests/test_spin.py::obj", "lines": [199]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ob.ogen_dicht",
+       "lines": [207],
+       "candidates": ["leeravontuur/terminal/spin.py::SpinInvoer.ogen_dicht"],
+       "candidates_count": 1
+      },
+      {"expr": "ob.teken", "lines": [205], "candidates": [], "candidates_count": 19},
+      {
+       "expr": "ob.wacht_ms",
+       "lines": [206],
+       "candidates": [
+        "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.wacht_ms",
+        "leeravontuur/terminal/spin.py::SpinInvoer.wacht_ms"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".join", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_wanneer_niet",
+     "qualname": "TestOgen.test_wanneer_niet",
+     "kind": "method",
+     "lines": [209, 220],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "",
+     "calls": [
+      {"target": "tests/test_spin.py::een_spin", "lines": [211]},
+      {"target": "tests/test_spin.py::obj", "lines": [211]},
+      {"target": "tests/test_spin.py::teken", "lines": [216]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ob.lijf_x",
+       "lines": [220],
+       "candidates": ["leeravontuur/terminal/spin.py::SpinInvoer.lijf_x"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "ob.ogen_dicht",
+       "lines": [217],
+       "candidates": ["leeravontuur/terminal/spin.py::SpinInvoer.ogen_dicht"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "ob.wacht_ms",
+       "lines": [218],
+       "candidates": [
+        "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.wacht_ms",
+        "leeravontuur/terminal/spin.py::SpinInvoer.wacht_ms"
+       ],
+       "candidates_count": 2
+      },
+      {"expr": "ob.zet_stil", "lines": [214], "candidates": [], "candidates_count": 7}
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertIsNone", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestScherm",
+   "qualname": "TestScherm",
+   "lines": [223, 247],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "In the whole program.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "speel_spin",
+     "qualname": "TestScherm.speel_spin",
+     "kind": "method",
+     "lines": [224, 226],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "opties", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays a series of one spider.",
+     "calls": [
+      {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [226]},
+      {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [226]},
+      {"target": "tests/test_schermen.py::Basis.speel_vast", "lines": [226]},
+      {"target": "tests/test_spin.py::een_spin", "lines": [225]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["json.dumps", "json.loads"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_spin.py::TestScherm.test_een_juiste_spin", "lines": [232]}
+     ]
+    },
+    {
+     "name": "test_een_juiste_spin",
+     "qualname": "TestScherm.test_een_juiste_spin",
+     "kind": "method",
+     "lines": [228, 234],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::invul_waarden", "lines": [230]},
+      {"target": "tests/test_spin.py::TestScherm.speel_spin", "lines": [232]},
+      {"target": "tests/test_spin.py::een_spin", "lines": [229]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".replace", "any", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_halve_spin_gaat_weer_open",
+     "qualname": "TestScherm.test_een_halve_spin_gaat_weer_open",
+     "kind": "method",
+     "lines": [236, 247],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een halve spin die later weer opengaat: dezelfde cijfers in dezelfde vakjes.",
+     "explanation": "",
+     "calls": [
+      {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [240]},
+      {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [240]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [239]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [242, 243]},
+      {"target": "tests/test_schermen.py::hm", "lines": [243]},
+      {"target": "tests/test_schermen.py::naar", "lines": [242]},
+      {"target": "tests/test_spin.py::een_spin", "lines": [238]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertTrue",
+      ".splitlines",
+      "any",
+      "json.dumps",
+      "json.loads",
+      "next",
+      "reversed",
+      "type",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "spinnen",
+   "qualname": "spinnen",
+   "kind": "function",
+   "lines": [30, 36],
+   "params": [
+    {"name": "zaden", "kind": "positional", "default": "100", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Every spider for a number of seeds (topic, question).",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "o.maak",
+     "lines": [34],
+     "candidates": [
+      "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+      "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+      "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak",
+      "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.maak"
+     ],
+     "candidates_count": 4
+    }
+   ],
+   "external_calls": [".get", "random.Random", "range"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_spin.py::TestPast.test_elk_antwoord_kan_je_typen", "lines": [99]},
+    {"caller": "tests/test_spin.py::TestPast.test_elke_spin", "lines": [81]},
+    {"caller": "tests/test_spin.py::TestPast.test_niets_verspringt_na_het_nakijken", "lines": [109]},
+    {"caller": "tests/test_spin.py::TestPast.test_smal_blijft_het_de_tabel", "lines": [120]},
+    {"caller": "tests/test_spin.py::een_spin", "lines": [40]}
+   ]
+  },
+  {
+   "name": "een_spin",
+   "qualname": "een_spin",
+   "kind": "function",
+   "lines": [39, 40],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The first spider of Getallenkennis.",
+   "calls": [
+    {"target": "tests/test_spin.py::spinnen", "lines": [40]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["next"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_spin.py::TestOgen.test_de_pupil_kijkt_naar_het_vakje", "lines": [181]},
+    {"caller": "tests/test_spin.py::TestOgen.test_knipperen", "lines": [199]},
+    {"caller": "tests/test_spin.py::TestOgen.test_wanneer_niet", "lines": [211]},
+    {"caller": "tests/test_spin.py::TestOgen.test_zonder_pixels", "lines": [192]},
+    {"caller": "tests/test_spin.py::TestPast.test_elke_zin_staat_in_haar_hoek", "lines": [130]},
+    {"caller": "tests/test_spin.py::TestScherm.speel_spin", "lines": [225]},
+    {"caller": "tests/test_spin.py::TestScherm.test_een_halve_spin_gaat_weer_open", "lines": [238]},
+    {"caller": "tests/test_spin.py::TestScherm.test_een_juiste_spin", "lines": [229]},
+    {"caller": "tests/test_spin.py::TestToetsen.test_pijltjes", "lines": [153]},
+    {"caller": "tests/test_spin.py::TestToetsen.test_tab_en_klik", "lines": [161]}
+   ]
+  },
+  {
+   "name": "obj",
+   "qualname": "obj",
+   "kind": "function",
+   "lines": [65, 68],
+   "params": [
+    {"name": "v", "kind": "positional", "default": null, "annotation": null},
+    {"name": "breed", "kind": "positional", "default": "94", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The input object, placed in a box of this width.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "uit.plaats",
+     "lines": [67],
+     "candidates": [
+      "leeravontuur/kern/modellen.py::Rooster.plaats",
+      "leeravontuur/terminal/invoer.py::Plaats.plaats",
+      "leeravontuur/terminal/tabel.py::_Maat.plaats",
+      "leeravontuur/venster/klokvenster.py::Venster.plaats"
+     ],
+     "candidates_count": 4
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [
+    {"kind": "subscript-call", "line": 66, "expr": "INVOER[v.invoer]"}
+   ],
+   "called_by": [
+    {"caller": "tests/test_spin.py::TestOgen.test_de_pupil_kijkt_naar_het_vakje", "lines": [181]},
+    {"caller": "tests/test_spin.py::TestOgen.test_knipperen", "lines": [199]},
+    {"caller": "tests/test_spin.py::TestOgen.test_wanneer_niet", "lines": [211]},
+    {"caller": "tests/test_spin.py::TestOgen.test_zonder_pixels", "lines": [192]},
+    {"caller": "tests/test_spin.py::TestPast.test_elk_antwoord_kan_je_typen", "lines": [100]},
+    {"caller": "tests/test_spin.py::TestPast.test_elke_spin", "lines": [83]},
+    {"caller": "tests/test_spin.py::TestPast.test_elke_zin_staat_in_haar_hoek", "lines": [131]},
+    {"caller": "tests/test_spin.py::TestPast.test_niets_verspringt_na_het_nakijken", "lines": [110]},
+    {"caller": "tests/test_spin.py::TestPast.test_smal_blijft_het_de_tabel", "lines": [121]},
+    {"caller": "tests/test_spin.py::TestToetsen.test_pijltjes", "lines": [153]},
+    {"caller": "tests/test_spin.py::TestToetsen.test_tab_en_klik", "lines": [161]}
+   ]
+  },
+  {
+   "name": "teken",
+   "qualname": "teken",
+   "kind": "function",
+   "lines": [71, 74],
+   "params": [
+    {"name": "ob", "kind": "positional", "default": null, "annotation": null},
+    {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
+    {"name": "opties", "kind": "kwarg", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Draws it on a fresh Vel.",
+   "calls": [
+    {"target": "tests/test_spin.py::Vel.__init__", "lines": [72]}
+   ],
+   "unresolved_calls": [
+    {"expr": "ob.teken", "lines": [73], "candidates": [], "candidates_count": 19}
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_spin.py::TestOgen.ogen", "lines": [177]},
+    {"caller": "tests/test_spin.py::TestOgen.test_wanneer_niet", "lines": [216]},
+    {"caller": "tests/test_spin.py::TestPast.test_elke_spin", "lines": [90]},
+    {"caller": "tests/test_spin.py::TestPast.test_elke_zin_staat_in_haar_hoek", "lines": [131]},
+    {"caller": "tests/test_spin.py::TestPast.test_niets_verspringt_na_het_nakijken", "lines": [112]},
+    {"caller": "tests/test_spin.py::TestPast.test_smal_blijft_het_de_tabel", "lines": [126]},
+    {"caller": "tests/test_spin.py::TestToetsen.test_tab_en_klik", "lines": [167]}
+   ]
+  }
+ ]
+}

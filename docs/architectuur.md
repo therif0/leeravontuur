@@ -174,6 +174,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - **Een deel van een onderwerp apart oefenen** (0.99.12, Getallenkennis): een subklasse met een eigen `id`, `naam`
   en `spiek_kop` (`Getallenkennis(Plaatswaarde)` in `kern/wiskunde/getallen.py`) en een eigen leerlijn die alleen
   die `soorten` geeft (`relatie`, `spin`). Geen nieuwe logica; het oude onderwerp blijft zoals het was.
+- **De spin** (1.37.0, #295, `terminal/spin.py`): een vraag met invoer `invultabel` en `data["vorm"] == "spin"` krijgt `SpinInvoer`: dezelfde vakjes,
+  hetzelfde antwoord en nakijken als `InvultabelInvoer`, alleen anders getekend. Past ze niet in het vak (de leraar kijkt een toets na, met
+  de uitwerking ernaast), dan blijft het de tabel. Knipperen gaat via `wacht_ms()` van de vraag-lus, zonder eigen lus.
 - **Spiekbrieven breken** met `terminal/tekst.regels` (zoals meldingen): een getal (10 000), een bedrag of een maat
   blijft op één regel. Het vak Leerstof licht het stuk van de vraag op van het kopje tot de eerste lege regel: zet
   binnen één stuk dus geen lege regel (tussenkopjes in de rol `bold`).

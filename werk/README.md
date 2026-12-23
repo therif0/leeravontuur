@@ -61,7 +61,7 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 
 | Bestand | Gebouwd |
 |---|---|
-| [wiskunde/](afgewerkt/wiskunde/) (42 bronbestanden, bv. [hoeken.md](afgewerkt/wiskunde/hoeken.md)) | 0.42.0–0.99.12: gebouwd volgens de kaart [wiskunde/README.md](wiskunde/README.md), met de staartdeling (#17), Gemengd (0.99.8) en Getallenkennis (0.99.12) |
+| [wiskunde/](afgewerkt/wiskunde/) (43 bronbestanden, bv. [hoeken.md](afgewerkt/wiskunde/hoeken.md)) | 0.42.0–0.99.12: gebouwd volgens de kaart [wiskunde/README.md](wiskunde/README.md), met de staartdeling (#17), Gemengd (0.99.8) en Getallenkennis (0.99.12) |
 | [taal/](afgewerkt/taal/) (21 bronbestanden, bv. [woordsoorten.md](afgewerkt/taal/woordsoorten.md)) | 0.55.0–0.65.0: T1–T11, heel Taal L3–L6 volgens de kaart [taal/README.md](taal/README.md) |
 | [frans/](afgewerkt/frans/README.md) (de kaart en 12 bronbestanden) | 0.66.0–1.36.0: F1–F9, Frans compleet (0.99.0), Frans in het Frans (#180), aanvullen tot 60 vragen (#226) en de officiële woordenlijst (#161) |
 | [naar-1.0.md](afgewerkt/naar-1.0.md) | 0.99.15–1.0.0 (18/12): Ouder/leraar en ontgrendelen via Solve It Now, #199 opruimen, 1.0.0; daarna 1.1.0 |
