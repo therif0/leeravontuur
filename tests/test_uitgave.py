@@ -85,6 +85,20 @@ class TestUitgave(unittest.TestCase):
         self.assertEqual(self.tags(), {"v1.3.0": self.commits["1.3.0"], "v1.4.0": self.commits["na"]})
         self.assertIn("niets te doen", self.draai()[1])   # nog eens: alles bestaat al
 
+    def test_de_nieuwste_tag_gaat_eerst(self):
+        """Zo ziet GitHub bij elke andere tag dat er al een nieuwere is: alleen de laatste van een reeks krijgt een release."""
+        echt, volgorde = uitgave.git, []
+
+        def git(*args, **extra):
+            if args[0] == "push":
+                volgorde.append(args[2].split("refs/tags/")[1])
+            return echt(*args, **extra)
+        with mock.patch.object(uitgave, "git", git):
+            uit = self.draai()[1]
+        self.assertEqual(volgorde, ["v1.4.0", "v1.3.0"])
+        self.assertIn("Alleen een tag v1.3.0", uit)
+        self.assertIn("Nieuwe uitgave v1.4.0", uit)
+
     def test_proef_en_nee_veranderen_niets(self):
         for args, mag in ((("--proef", "--takken"), True), (("--takken",), False)):
             code, uit = self.draai(*args, mag=mag)
@@ -132,6 +146,7 @@ class TestUitgave(unittest.TestCase):
         goed = release("v1.3.0", "Leeravontuur-1.3.0-Windows.zip")
         for wat, hub, verwacht in (
                 ("alles in orde", NepHub(releases=[goed, release("v1.4.0", "Leeravontuur-1.4.0-Windows.zip")]), []),
+                ("een oudere zonder release", NepHub(releases=[release("v1.4.0", "Leeravontuur-1.4.0-Windows.zip")]), []),
                 ("geen release", NepHub(releases=[goed]), ["v1.4.0"]),
                 ("geen zip", NepHub(releases=[goed, release("v1.4.0")]), ["v1.4.0"]),
                 ("nog bezig", NepHub(releases=[goed], runs=[
@@ -151,6 +166,7 @@ class TestUitgave(unittest.TestCase):
         hub.vraag = mock.Mock(side_effect=uitgave.GeenGitHub("dicht"))
         code, uit = self.draai("--alles", hub=hub)
         self.assertEqual((code, set(self.tags())), (1, {"v1.3.0", "v1.4.0"}))   # de tags staan er toch
+        self.assertEqual(self.draai("--releases", hub=hub)[0], 1)
         self.assertEqual(self.takken(), {"main", "bezig"})
         self.assertIn("lukte niet", uit)
 

@@ -3,27 +3,27 @@
  "path": "tools/uitgave.py",
  "kind": "python",
  "layer": "root",
- "lines": 212,
- "source_sha256": "0ab02c6560fa07663fb068c4d54097854cfd98bf5e1ddd562c17b2e6a173945d",
+ "lines": 219,
+ "source_sha256": "ae667be0ecafab78306831b800d7939fa379dcebb9fb17e0aa1292cfd9d7b96c",
  "purpose": "Makes a release and tidies up GitHub: missing tags of X.Y.0 versions, releases that failed, old branches. Run by the developer.",
- "details": "Git does the tags and the merged branches; the tag starts the Windows workflow, which builds the zip and creates the release. --takken also offers branches of pull requests closed without merging (separate question); --releases looks for tags without a release or zip and restarts them; --alles does both. Shows everything first and asks; --proef changes nothing. Reading GitHub needs no key while the repo is public; restarting does.",
+ "details": "Git does the tags and the merged branches. Every X.Y.0 version gets its tag, the newest is pushed first, and only the newest is tested and released by the Windows workflow; an older tag stops there at once. --takken also offers branches of pull requests closed without merging (separate question); --releases checks the newest tag and restarts it if its release failed; --alles does both. Shows everything first and asks; --proef changes nothing. Reading GitHub needs no key while the repo is public; restarting does.",
  "module_docstring": "Een uitgave maken: de ontbrekende tags zetten, de releases nakijken en oude branches opruimen. Voor de ontwikkelaar.",
  "imports": [
-  {"module": "argparse", "names": [], "alias": null, "line": 15, "resolves_to": [], "internal": false},
-  {"module": "json", "names": [], "alias": null, "line": 16, "resolves_to": [], "internal": false},
-  {"module": "os", "names": [], "alias": null, "line": 17, "resolves_to": [], "internal": false},
-  {"module": "re", "names": [], "alias": null, "line": 18, "resolves_to": [], "internal": false},
-  {"module": "shutil", "names": [], "alias": null, "line": 19, "resolves_to": [], "internal": false},
-  {"module": "subprocess", "names": [], "alias": null, "line": 20, "resolves_to": [], "internal": false},
-  {"module": "sys", "names": [], "alias": null, "line": 21, "resolves_to": [], "internal": false},
-  {"module": "urllib.request", "names": [], "alias": null, "line": 22, "resolves_to": [], "internal": false}
+  {"module": "argparse", "names": [], "alias": null, "line": 17, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 18, "resolves_to": [], "internal": false},
+  {"module": "os", "names": [], "alias": null, "line": 19, "resolves_to": [], "internal": false},
+  {"module": "re", "names": [], "alias": null, "line": 20, "resolves_to": [], "internal": false},
+  {"module": "shutil", "names": [], "alias": null, "line": 21, "resolves_to": [], "internal": false},
+  {"module": "subprocess", "names": [], "alias": null, "line": 22, "resolves_to": [], "internal": false},
+  {"module": "sys", "names": [], "alias": null, "line": 23, "resolves_to": [], "internal": false},
+  {"module": "urllib.request", "names": [], "alias": null, "line": 24, "resolves_to": [], "internal": false}
  ],
  "imported_by": ["tests/test_uitgave.py"],
  "module_calls": [
   {
    "scope": "module",
    "calls": [
-    {"target": "tools/uitgave.py::main", "lines": [212]}
+    {"target": "tools/uitgave.py::main", "lines": [219]}
    ],
    "unresolved_calls": [],
    "external_calls": ["re.compile", "sys.exit"],
@@ -33,14 +33,14 @@
  "constants": [
   {
    "name": "VANAF",
-   "line": 24,
+   "line": 26,
    "value_type": "Tuple",
    "value_preview": "(1, 3, 0)",
    "explanation": "Older versions are left alone."
   },
   {
    "name": "VERSIE",
-   "line": 25,
+   "line": 27,
    "value_type": "Call",
    "value_preview": "re.compile('^VERSIE = \"(\\\\d+)\\\\.(\\\\d+)\\\\.(\\\\d+)\"', re.M)",
    "explanation": "Finds the version in leeravontuur/__init__.py."
@@ -51,40 +51,40 @@
   {
    "name": "GeenGitHub",
    "qualname": "GeenGitHub",
-   "lines": [67, 68],
+   "lines": [69, 70],
    "bases": ["RuntimeError"],
    "decorators": [],
    "docstring": "GitHub antwoordt niet. Wat met git alleen kan, gaat door.",
    "explanation": "GitHub does not answer; what git alone can do goes on.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "tests/test_uitgave.py::TestUitgave.test_github_antwoordt_niet_maar_git_wel", "lines": [151]},
-    {"caller": "tools/uitgave.py::GitHub.__init__", "lines": [77]},
-    {"caller": "tools/uitgave.py::GitHub.vraag", "lines": [91]}
+    {"caller": "tests/test_uitgave.py::TestUitgave.test_github_antwoordt_niet_maar_git_wel", "lines": [166]},
+    {"caller": "tools/uitgave.py::GitHub.__init__", "lines": [79]},
+    {"caller": "tools/uitgave.py::GitHub.vraag", "lines": [93]}
    ],
    "methods": []
   },
   {
    "name": "GitHub",
    "qualname": "GitHub",
-   "lines": [71, 112],
+   "lines": [73, 114],
    "bases": [],
    "decorators": [],
    "docstring": "De paar vragen aan GitHub die git niet kan stellen.",
    "explanation": "The few questions to GitHub that git cannot ask.",
    "attributes": [
-    {"name": "repo", "line": 79, "scope": "instance", "value_preview": null}
+    {"name": "repo", "line": 81, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "tests/test_uitgave.py::TestUitgave.test_de_repo_uit_het_adres", "lines": [170]},
-    {"caller": "tools/uitgave.py::main", "lines": [175, 197]}
+    {"caller": "tests/test_uitgave.py::TestUitgave.test_de_repo_uit_het_adres", "lines": [186]},
+    {"caller": "tools/uitgave.py::main", "lines": [181, 204]}
    ],
    "methods": [
     {
      "name": "__init__",
      "qualname": "GitHub.__init__",
      "kind": "method",
-     "lines": [74, 79],
+     "lines": [76, 81],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "map_", "kind": "positional", "default": "None", "annotation": null}
@@ -94,24 +94,24 @@
      "docstring": "",
      "explanation": "Finds the repo from the address of origin and asks its current name (an older clone may have the old one).",
      "calls": [
-      {"target": "tools/uitgave.py::GeenGitHub", "lines": [77]},
-      {"target": "tools/uitgave.py::GitHub.vraag", "lines": [79]},
-      {"target": "tools/uitgave.py::git", "lines": [75]},
-      {"target": "tools/uitgave.py::sleutel", "lines": [78]}
+      {"target": "tools/uitgave.py::GeenGitHub", "lines": [79]},
+      {"target": "tools/uitgave.py::GitHub.vraag", "lines": [81]},
+      {"target": "tools/uitgave.py::git", "lines": [77]},
+      {"target": "tools/uitgave.py::sleutel", "lines": [80]}
      ],
      "unresolved_calls": [],
      "external_calls": [".group", "re.search"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_uitgave.py::TestUitgave.test_de_repo_uit_het_adres", "lines": [170]},
-      {"caller": "tools/uitgave.py::main", "lines": [175, 197]}
+      {"caller": "tests/test_uitgave.py::TestUitgave.test_de_repo_uit_het_adres", "lines": [186]},
+      {"caller": "tools/uitgave.py::main", "lines": [181, 204]}
      ]
     },
     {
      "name": "vraag",
      "qualname": "GitHub.vraag",
      "kind": "method",
-     "lines": [81, 91],
+     "lines": [83, 93],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "pad", "kind": "positional", "default": null, "annotation": null},
@@ -122,24 +122,24 @@
      "docstring": "",
      "explanation": "One request to the GitHub API; data makes it a POST. Any failure becomes GeenGitHub.",
      "calls": [
-      {"target": "tools/uitgave.py::GeenGitHub", "lines": [91]}
+      {"target": "tools/uitgave.py::GeenGitHub", "lines": [93]}
      ],
      "unresolved_calls": [],
      "external_calls": [".read", "json.dumps", "json.loads", "urllib.request.Request", "urllib.request.urlopen"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tools/uitgave.py::GitHub.__init__", "lines": [79]},
-      {"caller": "tools/uitgave.py::GitHub.bezig", "lines": [107]},
-      {"caller": "tools/uitgave.py::GitHub.gesloten", "lines": [95, 96]},
-      {"caller": "tools/uitgave.py::GitHub.herstart", "lines": [112]},
-      {"caller": "tools/uitgave.py::GitHub.met_zip", "lines": [102]}
+      {"caller": "tools/uitgave.py::GitHub.__init__", "lines": [81]},
+      {"caller": "tools/uitgave.py::GitHub.bezig", "lines": [109]},
+      {"caller": "tools/uitgave.py::GitHub.gesloten", "lines": [97, 98]},
+      {"caller": "tools/uitgave.py::GitHub.herstart", "lines": [114]},
+      {"caller": "tools/uitgave.py::GitHub.met_zip", "lines": [104]}
      ]
     },
     {
      "name": "gesloten",
      "qualname": "GitHub.gesloten",
      "kind": "method",
-     "lines": [93, 98],
+     "lines": [95, 100],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -148,7 +148,7 @@
      "docstring": "{branch: commit} van de pull requests die gesloten zijn zonder samenvoegen, zonder die met een open pull request.",
      "explanation": "Branches with their last commit of pull requests closed without merging, without those that also have an open pull request or come from a fork.",
      "calls": [
-      {"target": "tools/uitgave.py::GitHub.vraag", "lines": [95, 96]}
+      {"target": "tools/uitgave.py::GitHub.vraag", "lines": [97, 98]}
      ],
      "unresolved_calls": [],
      "external_calls": ["reversed"],
@@ -159,7 +159,7 @@
      "name": "met_zip",
      "qualname": "GitHub.met_zip",
      "kind": "method",
-     "lines": [100, 103],
+     "lines": [102, 105],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -168,7 +168,7 @@
      "docstring": "De tags met een release waar de Windows-zip bij zit.",
      "explanation": "The tags whose release has the Windows zip.",
      "calls": [
-      {"target": "tools/uitgave.py::GitHub.vraag", "lines": [102]}
+      {"target": "tools/uitgave.py::GitHub.vraag", "lines": [104]}
      ],
      "unresolved_calls": [],
      "external_calls": ["any"],
@@ -179,7 +179,7 @@
      "name": "bezig",
      "qualname": "GitHub.bezig",
      "kind": "method",
-     "lines": [105, 109],
+     "lines": [107, 111],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -188,7 +188,7 @@
      "docstring": "De tags waarvan de release nu gebouwd wordt. None = er loopt een herstart, en die zegt niet van welke tag.",
      "explanation": "The tags being built now; None when a manual restart runs, because that does not say which tag.",
      "calls": [
-      {"target": "tools/uitgave.py::GitHub.vraag", "lines": [107]}
+      {"target": "tools/uitgave.py::GitHub.vraag", "lines": [109]}
      ],
      "unresolved_calls": [],
      "external_calls": ["any"],
@@ -199,7 +199,7 @@
      "name": "herstart",
      "qualname": "GitHub.herstart",
      "kind": "method",
-     "lines": [111, 112],
+     "lines": [113, 114],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "tag", "kind": "positional", "default": null, "annotation": null}
@@ -209,7 +209,7 @@
      "docstring": "",
      "explanation": "Starts the release workflow again for a tag.",
      "calls": [
-      {"target": "tools/uitgave.py::GitHub.vraag", "lines": [112]}
+      {"target": "tools/uitgave.py::GitHub.vraag", "lines": [114]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -224,7 +224,7 @@
    "name": "git",
    "qualname": "git",
    "kind": "function",
-   "lines": [28, 32],
+   "lines": [30, 34],
    "params": [
     {"name": "args", "kind": "vararg", "default": null, "annotation": null},
     {"name": "map_", "kind": "keyword-only", "default": "None", "annotation": null},
@@ -240,20 +240,20 @@
    "dynamic": [],
    "called_by": [
     {"caller": "tests/test_uitgave.py::TestUitgave.git", "lines": [65]},
-    {"caller": "tools/uitgave.py::GitHub.__init__", "lines": [75]},
-    {"caller": "tools/uitgave.py::gesloten_takken", "lines": [117]},
-    {"caller": "tools/uitgave.py::klare_takken", "lines": [54]},
-    {"caller": "tools/uitgave.py::main", "lines": [172, 182, 193]},
-    {"caller": "tools/uitgave.py::ontbrekend", "lines": [39, 41, 42]},
-    {"caller": "tools/uitgave.py::takken_weg", "lines": [158]},
-    {"caller": "tools/uitgave.py::zonder_release", "lines": [125]}
+    {"caller": "tools/uitgave.py::GitHub.__init__", "lines": [77]},
+    {"caller": "tools/uitgave.py::gesloten_takken", "lines": [119]},
+    {"caller": "tools/uitgave.py::klare_takken", "lines": [56]},
+    {"caller": "tools/uitgave.py::main", "lines": [177, 187, 200]},
+    {"caller": "tools/uitgave.py::ontbrekend", "lines": [41, 43, 44]},
+    {"caller": "tools/uitgave.py::takken_weg", "lines": [163]},
+    {"caller": "tools/uitgave.py::zonder_release", "lines": [128]}
    ]
   },
   {
    "name": "ontbrekend",
    "qualname": "ontbrekend",
    "kind": "function",
-   "lines": [35, 49],
+   "lines": [37, 51],
    "params": [
     {"name": "map_", "kind": "positional", "default": "None", "annotation": null}
    ],
@@ -262,20 +262,20 @@
    "docstring": "[(tag, commit)] van de tussenversies op main zonder tag, van oud naar nieuw. De commit = de laatste op main met die versie (de herstelversies erna horen bij de volgende uitgave).",
    "explanation": "The X.Y.0 versions on main (first parent) from VANAF on that have no tag yet, each with the last commit of that version.",
    "calls": [
-    {"target": "tools/uitgave.py::git", "lines": [39, 41, 42]}
+    {"target": "tools/uitgave.py::git", "lines": [41, 43, 44]}
    ],
    "unresolved_calls": [],
    "external_calls": [".groups", ".search", "map", "sorted", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tools/uitgave.py::main", "lines": [179]}
+    {"caller": "tools/uitgave.py::main", "lines": [178]}
    ]
   },
   {
    "name": "klare_takken",
    "qualname": "klare_takken",
    "kind": "function",
-   "lines": [52, 55],
+   "lines": [54, 57],
    "params": [
     {"name": "map_", "kind": "positional", "default": "None", "annotation": null}
    ],
@@ -284,21 +284,21 @@
    "docstring": "De branches op GitHub die helemaal in main zitten.",
    "explanation": "The remote branches that are fully merged into main.",
    "calls": [
-    {"target": "tools/uitgave.py::git", "lines": [54]}
+    {"target": "tools/uitgave.py::git", "lines": [56]}
    ],
    "unresolved_calls": [],
    "external_calls": ["sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tools/uitgave.py::gesloten_takken", "lines": [118]},
-    {"caller": "tools/uitgave.py::main", "lines": [180]}
+    {"caller": "tools/uitgave.py::gesloten_takken", "lines": [120]},
+    {"caller": "tools/uitgave.py::main", "lines": [185]}
    ]
   },
   {
    "name": "sleutel",
    "qualname": "sleutel",
    "kind": "function",
-   "lines": [58, 64],
+   "lines": [60, 66],
    "params": [],
    "returns": null,
    "decorators": [],
@@ -309,14 +309,14 @@
    "external_calls": ["os.environ.get", "shutil.which", "subprocess.run"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tools/uitgave.py::GitHub.__init__", "lines": [78]}
+    {"caller": "tools/uitgave.py::GitHub.__init__", "lines": [80]}
    ]
   },
   {
    "name": "gesloten_takken",
    "qualname": "gesloten_takken",
    "kind": "function",
-   "lines": [115, 119],
+   "lines": [117, 121],
    "params": [
     {"name": "hub", "kind": "positional", "default": null, "annotation": null},
     {"name": "map_", "kind": "positional", "default": "None", "annotation": null}
@@ -326,13 +326,13 @@
    "docstring": "De branches van gesloten pull requests waar daarna niets meer bij kwam. Hun werk zit niet in main.",
    "explanation": "Branches of closed pull requests that got no new commit since.",
    "calls": [
-    {"target": "tools/uitgave.py::git", "lines": [117]},
-    {"target": "tools/uitgave.py::klare_takken", "lines": [118]}
+    {"target": "tools/uitgave.py::git", "lines": [119]},
+    {"target": "tools/uitgave.py::klare_takken", "lines": [120]}
    ],
    "unresolved_calls": [
     {
      "expr": "hub.gesloten",
-     "lines": [119],
+     "lines": [121],
      "candidates": ["tools/uitgave.py::GitHub.gesloten"],
      "candidates_count": 1
     }
@@ -340,29 +340,29 @@
    "external_calls": ["dict", "reversed", "sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tools/uitgave.py::main", "lines": [197]}
+    {"caller": "tools/uitgave.py::main", "lines": [204]}
    ]
   },
   {
    "name": "zonder_release",
    "qualname": "zonder_release",
    "kind": "function",
-   "lines": [122, 129],
+   "lines": [124, 134],
    "params": [
     {"name": "hub", "kind": "positional", "default": null, "annotation": null},
     {"name": "map_", "kind": "positional", "default": "None", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "(ontbreekt, bezig): de tags zonder release met zip, en die waarvan ze nu gebouwd wordt (None = niet te zien).",
-   "explanation": "The tags without a release or zip, and those being built now.",
+   "docstring": "(tag, bezig): de nieuwste tag als ze geen release met zip heeft (anders None), en of GitHub ze nu bouwt (None = niet te zien). Een oudere tag zonder release is geen fout: van een reeks krijgt alleen de laatste er een.",
+   "explanation": "The newest tag if it has no release with a zip, and whether it is being built now.",
    "calls": [
-    {"target": "tools/uitgave.py::git", "lines": [125]}
+    {"target": "tools/uitgave.py::git", "lines": [128]}
    ],
    "unresolved_calls": [
     {
      "expr": "hub.bezig",
-     "lines": [127],
+     "lines": [133],
      "candidates": [
       "leeravontuur/kern/gebruikslog.py::Log.bezig",
       "leeravontuur/kern/sessie.py::Sessie.bezig",
@@ -372,22 +372,22 @@
     },
     {
      "expr": "hub.met_zip",
-     "lines": [127],
+     "lines": [131],
      "candidates": ["tools/uitgave.py::GitHub.met_zip"],
      "candidates_count": 1
     }
    ],
-   "external_calls": ["map", "re.fullmatch", "sorted", "tuple"],
+   "external_calls": ["map", "max", "re.fullmatch", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tools/uitgave.py::releases_nakijken", "lines": [133]}
+    {"caller": "tools/uitgave.py::releases_nakijken", "lines": [138]}
    ]
   },
   {
    "name": "releases_nakijken",
    "qualname": "releases_nakijken",
    "kind": "function",
-   "lines": [132, 149],
+   "lines": [137, 154],
    "params": [
     {"name": "hub", "kind": "positional", "default": null, "annotation": null},
     {"name": "mag", "kind": "positional", "default": null, "annotation": null},
@@ -397,30 +397,30 @@
    "returns": null,
    "decorators": [],
    "docstring": "",
-   "explanation": "Shows which releases are missing and, after a yes, restarts them; without a key it shows the link.",
+   "explanation": "Shows whether the newest tag has its release and, after a yes, restarts it; without a key it shows the link.",
    "calls": [
-    {"target": "tools/uitgave.py::zonder_release", "lines": [133]}
+    {"target": "tools/uitgave.py::zonder_release", "lines": [138]}
    ],
    "unresolved_calls": [
     {
      "expr": "hub.herstart",
-     "lines": [148],
+     "lines": [153],
      "candidates": ["tools/uitgave.py::GitHub.herstart"],
      "candidates_count": 1
     },
-    {"expr": "mag", "lines": [146], "candidates": [], "candidates_count": 0}
+    {"expr": "mag", "lines": [152], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": ["print"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tools/uitgave.py::main", "lines": [175]}
+    {"caller": "tools/uitgave.py::main", "lines": [181]}
    ]
   },
   {
    "name": "vraag",
    "qualname": "vraag",
    "kind": "function",
-   "lines": [152, 153],
+   "lines": [157, 158],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -438,7 +438,7 @@
    "name": "takken_weg",
    "qualname": "takken_weg",
    "kind": "function",
-   "lines": [156, 159],
+   "lines": [161, 164],
    "params": [
     {"name": "takken", "kind": "positional", "default": null, "annotation": null},
     {"name": "map_", "kind": "positional", "default": "None", "annotation": null}
@@ -448,20 +448,20 @@
    "docstring": "",
    "explanation": "Deletes branches on GitHub.",
    "calls": [
-    {"target": "tools/uitgave.py::git", "lines": [158]}
+    {"target": "tools/uitgave.py::git", "lines": [163]}
    ],
    "unresolved_calls": [],
    "external_calls": ["print"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tools/uitgave.py::main", "lines": [195, 201]}
+    {"caller": "tools/uitgave.py::main", "lines": [202, 208]}
    ]
   },
   {
    "name": "main",
    "qualname": "main",
    "kind": "function",
-   "lines": [162, 208],
+   "lines": [167, 215],
    "params": [
     {"name": "argv", "kind": "positional", "default": "None", "annotation": null},
     {"name": "map_", "kind": "positional", "default": "None", "annotation": null},
@@ -473,22 +473,22 @@
    "docstring": "",
    "explanation": "Shows what is missing, asks, and does it; when GitHub does not answer, the git part still goes on.",
    "calls": [
-    {"target": "tools/uitgave.py::GitHub.__init__", "lines": [175, 197]},
-    {"target": "tools/uitgave.py::gesloten_takken", "lines": [197]},
-    {"target": "tools/uitgave.py::git", "lines": [172, 182, 193]},
-    {"target": "tools/uitgave.py::klare_takken", "lines": [180]},
-    {"target": "tools/uitgave.py::ontbrekend", "lines": [179]},
-    {"target": "tools/uitgave.py::releases_nakijken", "lines": [175]},
-    {"target": "tools/uitgave.py::takken_weg", "lines": [195, 201]}
+    {"target": "tools/uitgave.py::GitHub.__init__", "lines": [181, 204]},
+    {"target": "tools/uitgave.py::gesloten_takken", "lines": [204]},
+    {"target": "tools/uitgave.py::git", "lines": [177, 187, 200]},
+    {"target": "tools/uitgave.py::klare_takken", "lines": [185]},
+    {"target": "tools/uitgave.py::ontbrekend", "lines": [178]},
+    {"target": "tools/uitgave.py::releases_nakijken", "lines": [181]},
+    {"target": "tools/uitgave.py::takken_weg", "lines": [202, 208]}
    ],
    "unresolved_calls": [
-    {"expr": "mag", "lines": [188, 200], "candidates": [], "candidates_count": 0}
+    {"expr": "mag", "lines": [193, 207], "candidates": [], "candidates_count": 0}
    ],
-   "external_calls": [".add_argument", ".parse_args", "argparse.ArgumentParser", "print"],
+   "external_calls": [".add_argument", ".parse_args", "argparse.ArgumentParser", "print", "reversed"],
    "dynamic": [],
    "called_by": [
     {"caller": "tests/test_uitgave.py::TestUitgave.draai", "lines": [76]},
-    {"caller": "tools/uitgave.py::<module>", "lines": [212]}
+    {"caller": "tools/uitgave.py::<module>", "lines": [219]}
    ]
   }
  ]
