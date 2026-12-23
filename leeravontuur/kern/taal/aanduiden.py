@@ -35,20 +35,21 @@ class Aanduiden:
     def gemerkt(tekst):
         return tekst
 
-    def aangeduid_tekst(self, v, getypt):
+    def gegeven_tekst(self, v, getypt):
         """De aangeduide woorden (zo staan ze in het rapport)."""
         return ", ".join(v.model.woorden[i].tekst for i in sorted(SP.hl_posities(getypt)) if i < len(v.model.woorden))
 
-    @staticmethod
-    def lees_aangeduid(v, tekst):
+    def diagnose_stap(self, v, stap, antwoord):
+        return self.diagnose(v, antwoord)
+
+    def lees_vraag(self, v, tekst):
         """De posities, of de woorden zelf (de verwachte tekst, het rapport)."""
         t = (tekst or "").strip()
         if t and not all(c.isdigit() or c.isspace() for c in t):
             return posities(v.model.tekst, t.replace(",", " ").split()) or None
         return t or None
 
-    @staticmethod
-    def is_juist_aangeduid(v, getal):
+    def nakijken(self, v, getal):
         return bool(getal) and SP.hl_posities(getal) == SP.hl_posities(v.antwoord)
 
     @staticmethod

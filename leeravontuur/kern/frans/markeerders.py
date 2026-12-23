@@ -88,22 +88,10 @@ class Markeerders(Aanduiden, FransKaartjes):
         return [Stap("markeerders", "woorden", nl, juist=v.antwoord, tips=tuple(self.TIPS[soort]), kop=self.KOP[soort],
                      vraag_fr=fr)]
 
-    def diagnose_stap(self, v, stap, antwoord):
-        return self.diagnose(v, antwoord)
-
     def juiste_zin(self, v):
         """[(woord, is het een markeerder?)] van de hele zin."""
         k = self.k(v)
         return [(t, not lt and t in k["juist"]) for t, lt in SP.stukken(k["zin"])]
-
-    def gegeven_tekst(self, v, getypt):
-        return self.aangeduid_tekst(v, getypt)
-
-    def lees_vraag(self, v, tekst):
-        return self.lees_aangeduid(v, tekst)
-
-    def nakijken(self, v, getal):
-        return self.is_juist_aangeduid(v, getal)
 
     def diagnose(self, v, getal):
         if self.nakijken(v, getal):

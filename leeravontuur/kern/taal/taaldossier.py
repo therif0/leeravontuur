@@ -126,15 +126,9 @@ class Taaldossier(Aanduiden, TekstenLezen):
         return [Stap(soort, "woorden", f"{t['titel']}, zin {q['zin'] + 1} van {len(t['zinnen'])}. {OPDRACHT[soort]}", juist=v.antwoord,
                      tips=tuple(self.TIPS[soort]), kop=self.KOP[soort])]
 
-    def diagnose_stap(self, v, stap, antwoord):
-        return self.diagnose(v, antwoord)
-
     def juiste_zin(self, v):
         juist = SP.hl_posities(v.antwoord)
         return [(w.tekst, i in juist) for i, w in enumerate(v.model.woorden)]
-
-    def gegeven_tekst(self, v, getypt):
-        return self.aangeduid_tekst(v, getypt)
 
     # ---- nakijken ------------------------------------------------------------------
     def lees_vraag(self, v, tekst):
@@ -142,12 +136,12 @@ class Taaldossier(Aanduiden, TekstenLezen):
             return SP.normaal(tekst) or None
         if v.data["soort"] == "o" and (tekst or "").strip() == v.verwacht_tekst:
             return v.antwoord
-        return self.lees_aangeduid(v, tekst)
+        return super().lees_vraag(v, tekst)
 
     def nakijken(self, v, getal):
         if v.data["soort"] == "vt":
             return SP.normaal(getal) == SP.normaal(v.antwoord)
-        return self.is_juist_aangeduid(v, getal)
+        return super().nakijken(v, getal)
 
     def diagnose(self, v, getal):
         if not getal or self.nakijken(v, getal):
