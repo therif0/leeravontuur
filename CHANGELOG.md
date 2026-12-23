@@ -2,6 +2,10 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.34.1 — Met de pijltjes naar elk vakje
+- Bij een tabel met meer dan 2 rijen, zoals de spin bij Getallenkennis, sprong ↓ na de tweede rij terug naar de eerste. Nu ga je
+  met ↑ en ↓ rij per rij naar elk vakje.
+
 ## 1.34.0 — Een toets die zichzelf samenstelt
 De negende stap van overhoring, toets en examen: weinig tijd? Kies bij *Waarover gaat de toets?* voor **Automatisch**. Jij geeft een vak en een aantal minuten,
 het programma kiest de onderwerpen.
