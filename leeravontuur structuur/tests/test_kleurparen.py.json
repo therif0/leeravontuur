@@ -3,8 +3,8 @@
  "path": "tests/test_kleurparen.py",
  "kind": "test",
  "layer": "tests",
- "lines": 65,
- "source_sha256": "e6751e958c530be47d22489dd52740dde96e9ca305b8d58cdf0cd2e63203238e",
+ "lines": 80,
+ "source_sha256": "c17638dca2fc697d6be5364a5fd432e3c86c7e223542180fa78ae6fef603e336",
  "purpose": "Tests that the pixel colour pairs never run out (1.9.0: a background needs many), without a real terminal.",
  "details": "Fakes curses.COLORS, COLOR_PAIRS, init_pair and color_pair, then draws every combination of background, pet and colour.",
  "module_docstring": "De kleurparen van de pixels raken nooit op (1.9.0: een achtergrond vraagt er veel). Zonder echte terminal.",
@@ -47,7 +47,7 @@
   {
    "name": "TestKleurparen",
    "qualname": "TestKleurparen",
-   "lines": [18, 61],
+   "lines": [18, 76],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -113,7 +113,11 @@
       {"caller": "tests/test_kleurparen.py::TestKleurparen.setUp", "lines": [22]},
       {
        "caller": "tests/test_kleurparen.py::TestKleurparen.test_een_oude_terminal_toont_de_avatar_zonder_achtergrond",
-       "lines": [56, 57, 60]
+       "lines": [71, 72, 75]
+      },
+      {
+       "caller": "tests/test_kleurparen.py::TestKleurparen.test_na_andere_schermkleuren_houdt_de_avatar_zijn_kleuren",
+       "lines": [57, 58, 59]
       }
      ]
     },
@@ -141,6 +145,10 @@
       {
        "caller": "tests/test_kleurparen.py::TestKleurparen.test_heel_de_winkel_bekijken_met_256_paren",
        "lines": [51]
+      },
+      {
+       "caller": "tests/test_kleurparen.py::TestKleurparen.test_na_andere_schermkleuren_houdt_de_avatar_zijn_kleuren",
+       "lines": [64]
       }
      ]
     },
@@ -187,10 +195,35 @@
      "called_by": []
     },
     {
+     "name": "test_na_andere_schermkleuren_houdt_de_avatar_zijn_kleuren",
+     "qualname": "TestKleurparen.test_na_andere_schermkleuren_houdt_de_avatar_zijn_kleuren",
+     "kind": "method",
+     "lines": [55, 68],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Op Windows wist start_color() alle kleurparen (PDCurses): de avatar werd wit na Mijn avatar › Schermkleuren.",
+     "explanation": "Test: after choosing other screen colours the avatar's colour pairs are made again (start_color wipes them on Windows).",
+     "calls": [
+      {"target": "leeravontuur/terminal/thema.py::_naar_256", "lines": [67]},
+      {"target": "leeravontuur/terminal/thema.py::maak", "lines": [63]},
+      {"target": "leeravontuur/terminal/thema.py::pixel", "lines": [66]},
+      {"target": "tests/test_kleurparen.py::TestKleurparen.teken", "lines": [64]},
+      {"target": "tests/test_kleurparen.py::TestKleurparen.zet", "lines": [57, 58, 59]},
+      {"target": "tests/test_kleurparen.py::paren_van", "lines": [65]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".subTest"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_een_oude_terminal_toont_de_avatar_zonder_achtergrond",
      "qualname": "TestKleurparen.test_een_oude_terminal_toont_de_avatar_zonder_achtergrond",
      "kind": "method",
-     "lines": [55, 61],
+     "lines": [70, 76],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -199,9 +232,9 @@
      "docstring": "",
      "explanation": "With 64 pairs the background is left out.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::teken", "lines": [59, 61]},
-      {"target": "leeravontuur/terminal/avatar.py::_raster", "lines": [59, 61]},
-      {"target": "tests/test_kleurparen.py::TestKleurparen.zet", "lines": [56, 57, 60]}
+      {"target": "leeravontuur/kern/avatar.py::teken", "lines": [74, 76]},
+      {"target": "leeravontuur/terminal/avatar.py::_raster", "lines": [74, 76]},
+      {"target": "tests/test_kleurparen.py::TestKleurparen.zet", "lines": [71, 72, 75]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -231,7 +264,11 @@
    "external_calls": ["range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_kleurparen.py::TestKleurparen.teken", "lines": [38]}
+    {"caller": "tests/test_kleurparen.py::TestKleurparen.teken", "lines": [38]},
+    {
+     "caller": "tests/test_kleurparen.py::TestKleurparen.test_na_andere_schermkleuren_houdt_de_avatar_zijn_kleuren",
+     "lines": [65]
+    }
    ]
   }
  ]
