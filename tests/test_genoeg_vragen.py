@@ -1,4 +1,4 @@
-"""Genoeg verschillende vragen per leerjaar in de lijsten van Taal (#158, werk/afgewerkt/taal/kaartjesmaker.md)."""
+"""Genoeg verschillende vragen per leerjaar: Taal (#158, werk/afgewerkt/taal/kaartjesmaker.md) en Frans (#226)."""
 
 import random
 import unittest
@@ -13,6 +13,11 @@ MINSTENS = 60   # zes reeksen van 10 zonder herhaling (30 in ronde 1; sinds 1.2.
 # kaartjes; Soorten zinnen: tests/test_kaartjesmaker.py
 AANGEVULD = (ZINNEN_VERBINDEN, TAAL_EN_MENSEN, TEKST_ORDENEN, UITDRUKKINGEN, SYNONIEMEN, WOORDEN_MAKEN)
 JAREN = ("3", "4", "5", "6", "m1")
+# Frans, aangevuld in 1.8 (werk/frans/aanvullen.md, A1 en A2). A3 en A4 zetten er hun onderwerpen bij.
+FRANS = tuple(f"frans.{x}" for x in (
+    "lidwoorden.deel", "lidwoorden.samen", "lidwoorden.structuren", "zinnen.antwoorden", "zinnen.verbinden",
+    "lezen.naar_nl", "lezen.naar_fr", "lezen.raden", "cultuur.waar", "cultuur.belgie", "cultuur.weetjes"))
+FRANS_JAREN = ("5", "6")   # in het 4de begint Frans pas: kortere lijsten
 
 
 class TestGenoegVragen(unittest.TestCase):
@@ -26,8 +31,14 @@ class TestGenoegVragen(unittest.TestCase):
         """Wat het kind echt krijgt (maak_met), voor elk onderwerp van Taal, ook een nieuw (#158)."""
         taal = [o for id_, o in ONDERWERPEN.items() if id_.startswith("taal.")]
         self.assertGreater(len(taal), 20)
-        for o in taal:
-            for jaar in JAREN:
+        self._genoeg(taal, JAREN)
+
+    def test_frans_heeft_genoeg_vragen_per_leerjaar(self):
+        self._genoeg([ONDERWERPEN[id_] for id_ in FRANS], FRANS_JAREN)
+
+    def _genoeg(self, onderwerpen, jaren):
+        for o in onderwerpen:
+            for jaar in jaren:
                 p, rng, vragen = leerlijnen.parameters(o.id, jaar), random.Random(1), set()
                 for _ in range(3000):
                     v = o.maak_met(p, rng)

@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.8.0 — Meer Frans
+- **Elf onderwerpen van Frans hebben nu minstens 60 verschillende vragen** in het 5de en in het 6de; vroeger waren er dat soms maar 16. Een kind herkent
+  ze dus niet meer na twee reeksen. Het gaat om *du, de la, des*, *au en du*, de vaste zinnetjes, Antwoorden, Zinnen verbinden, Naar het Nederlands, Naar
+  het Frans, Raad het woord, en de drie van Cultuur.
+- **Cultuur vertelt meer:** 122 nieuwe weetjes, van de tunnel onder de zee tot de haan die *cocorico* zegt. Ze staan in het Frans (behalve op *Makkelijk*); `F4` toont het Nederlands.
+- **De uitleg na een fout noemt het vraagwoord** bij *Avec qui?*, *À quelle heure?*, *De quelle couleur?* en *Quel jour?*.
+- Bij Zinnen verbinden waren er enkele zinnen waar twee woorden pasten; nu is er telkens één juist antwoord.
+
 ## 1.7.1 — Opgeruimd
 - Je merkt er bijna niets van: de code is nagekeken en opgeruimd. Wat niemand nog gebruikte, is weg, en wat op 17 plaatsen hetzelfde stond, staat nu op
   één plaats. 18 000 vragen van vóór en na zijn vergeleken: ze zijn gelijk.

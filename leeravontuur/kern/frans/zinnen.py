@@ -250,6 +250,9 @@ REDEN = (("Où", "Où = waar: een plaats."), ("Quand", "Quand = wanneer: een tij
          ("Combien", "Combien = hoeveel: een getal of een prijs."), ("Pourquoi", "Pourquoi = waarom: parce que …"),
          ("Quel âge", "Quel âge = hoe oud: … ans."), ("Quelle heure", "Quelle heure = hoe laat: Il est … heures."),
          ("Quel temps", "Quel temps = welk weer: Il pleut, il fait beau, il fait froid."),
+         ("Avec qui", "Avec qui = met wie: een persoon."),
+         ("À quelle heure", "À quelle heure = om hoe laat: à … heures."),
+         ("De quelle couleur", "De quelle couleur = welke kleur."), ("Quel jour", "Quel jour = welke dag: lundi, mardi …"),
          ("Qu'est-ce que", "Qu'est-ce que = wat: een ding."))
 
 

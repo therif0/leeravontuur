@@ -1,6 +1,6 @@
 # Frans: de dunne onderwerpen aanvullen
 
-**Status:** in overleg (22/12/2026). Wacht op de keuzes hieronder; daarna "actie". Issue: therif0/leeravontuur#226. Eerst gepland voor
+**Status:** in aanbouw ("actie" 22/12/2026, met de aanbevelingen). Issue: therif0/leeravontuur#226. **Nu:** A1 en A2 zijn klaar (1.8.0); dan A3 (1.11). Eerst gepland voor
 januari 2027; de ontwikkelaar trok het naar voren (22/12).
 
 ## Waarom
@@ -43,13 +43,19 @@ Genoeg: de werkwoorden, getallen, *ce/cette*. *Van buiten leren* is met opzet ee
   liggen vast). Cultuur, vertalen en dialogen worden één voor één geschreven.
 - **Nakijken:** dezelfde rondes met andere AI's: klopt het Frans, één juist antwoord, past het bij het leerjaar?
 
-## Keuzes voor de ontwikkelaar (aanbeveling tussen haakjes)
+## Gekozen (telkens de aanbeveling, tussen haakjes)
 1. Het doel per onderwerp en leerjaar: 40 of 60? (60)
 2. De volgorde? (de 11 dunste eerst, dan de teksten, dan de rest)
 3. Woordenschat nu al, of wachten op de officiële lijst (`Frans_Bijlage_1-woordenlijst.pdf`)? (wachten, de rest kan door)
 
-## Fasen (pas na "actie")
-- **A1:** Zinnen verbinden, *au/du*, structuren, *du/de la/des*, Antwoorden.
-- **A2:** Naar het Frans, Naar het Nederlands, Raad het woord, de drie van Cultuur.
-- **A3:** Korte teksten.
-- **A4:** voornaamwoorden, vragen, ontkennen, bouwen, bijvoeglijk, woordveld. **A5:** Woordenschat, na #161.
+## Fasen
+- [x] **A1** (1.8.0)**:** Zinnen verbinden, *au/du*, structuren, *du/de la/des*, Antwoorden.
+- [x] **A2** (1.8.0)**:** Naar het Frans, Naar het Nederlands, Raad het woord, de drie van Cultuur.
+- [ ] **A3:** Korte teksten.
+- [ ] **A4:** voornaamwoorden, vragen, ontkennen, bouwen, bijvoeglijk, woordveld.
+- [ ] **A5:** Woordenschat, na #161.
+
+## Na A1 en A2 (verschillende vragen, 5de / 6de)
+*du, de la, des* 64 / 85 · *au, du* 67 / 87 · structuren 64 / 79 · Antwoorden 62 / 81 · Zinnen verbinden 60 / 60 · Naar het Nederlands 61 / 71 ·
+Naar het Frans 62 / 77 · Raad het woord 61 / 69 · Cultuur: waar 62 / 69, België 61 / 67, weetjes 61 / 69.
+`tests/test_genoeg_vragen.py` bewaakt het minimum van 60. De nieuwe kaartjes zijn nog niet door andere AI's nagelezen.

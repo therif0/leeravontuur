@@ -3,7 +3,12 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.6.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.8.0.
+
+## 0j. Nieuw in 1.8.0 (± 10 minuten, met het kind)
+- [ ] **Frans › Cultuur:** doe een reeks van elk van de drie. Klopt elk weetje? Vanaf *Normaal* is alles in het Frans; `F4` toont het Nederlands.
+- [ ] **Frans › Lezen › Naar het Frans** en **Raad het woord:** is er telkens maar één antwoord dat past?
+- [ ] **Frans › Zinnen › Zinnen verbinden** op *Moeilijk* (zonder de Nederlandse zin): past er maar één woord?
 
 ## 0i. Nieuw in 1.7.0 (± 10 minuten)
 - [ ] **De demo:** start met `--demo` en kies *Een democlas*. Oefen als een van de kinderen, bekijk een rapport bij Ouder/leraar en sluit af. Start

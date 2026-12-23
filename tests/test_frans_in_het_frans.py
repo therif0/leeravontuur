@@ -298,7 +298,7 @@ class TestCultuur(unittest.TestCase):
                 self.assertLessEqual(set(k.get("keuzes_fr", {})), opties)   # alleen bestaande keuzes vertalen
                 fr = [k.get("keuzes_fr", {}).get(x, x) for x in opties]
                 self.assertEqual(len(set(fr)), len(fr))   # twee keuzes worden nooit dezelfde
-        self.assertEqual(n, 83)
+        self.assertEqual(n, 205)
 
     def test_franse_keuzes_zonder_nederlands(self):
         """Een keuze in het Frans: zonder Nederlandse woorden (een stad die in de vraag in het Nederlands gevraagd
