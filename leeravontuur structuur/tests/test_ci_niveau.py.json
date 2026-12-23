@@ -1,0 +1,530 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_ci_niveau.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 148,
+ "source_sha256": "d984f7957a03250c9289e6c756d038a1a1180250255abec9b37178de2a071256",
+ "purpose": "Tests of the CI levels and the final check.",
+ "details": "The rules, the comparison on a small rebuilt repo, the final check and the workflow file.",
+ "module_docstring": "De CI in vier niveaus (tests/ci_niveau.py): welk bestand welk niveau krijgt, en wat de eindcontrole tegenhoudt.",
+ "imports": [
+  {"module": "contextlib", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "io", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "os", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "re", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {"module": "subprocess", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "tempfile", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 10, "resolves_to": [], "internal": false},
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 11, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 12, "resolves_to": [], "internal": false},
+  {
+   "module": "tests",
+   "names": ["ci_niveau"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["tests/__init__.py", "tests/ci_niveau.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".resolve", "pathlib.Path", "unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "REPO",
+   "line": 16,
+   "value_type": "Attribute",
+   "value_preview": "Path(__file__).resolve().parent.parent",
+   "explanation": "The root of the repo."
+  },
+  {
+   "name": "WORKFLOW",
+   "line": 17,
+   "value_type": "BinOp",
+   "value_preview": "REPO / '.github' / 'workflows' / 'tests.yml'",
+   "explanation": "tests.yml."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestNiveau",
+   "qualname": "TestNiveau",
+   "lines": [20, 54],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The rules.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elk_soort_bestand",
+     "qualname": "TestNiveau.test_elk_soort_bestand",
+     "kind": "method",
+     "lines": [21, 33],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: each kind of file gets its level.",
+     "calls": [
+      {"target": "tests/ci_niveau.py::niveau_van", "lines": [33]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".subTest"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_hoogste_telt",
+     "qualname": "TestNiveau.test_het_hoogste_telt",
+     "kind": "method",
+     "lines": [35, 40],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: the highest level counts.",
+     "calls": [
+      {"target": "tests/ci_niveau.py::kies", "lines": [36, 37, 38]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_grote_verandering_is_maximum",
+     "qualname": "TestNiveau.test_een_grote_verandering_is_maximum",
+     "kind": "method",
+     "lines": [42, 46],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: 20 program files is maximum.",
+     "calls": [
+      {"target": "tests/ci_niveau.py::kies", "lines": [44, 45, 46]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_niets_gevonden_is_maximum",
+     "qualname": "TestNiveau.test_niets_gevonden_is_maximum",
+     "kind": "method",
+     "lines": [48, 49],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: no files found is maximum.",
+     "calls": [
+      {"target": "tests/ci_niveau.py::kies", "lines": [49]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_lijst_wijst_naar_bestanden_die_bestaan",
+     "qualname": "TestNiveau.test_de_lijst_wijst_naar_bestanden_die_bestaan",
+     "kind": "method",
+     "lines": [51, 54],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: every listed path exists.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".exists", ".subTest"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestVergelijken",
+   "qualname": "TestVergelijken",
+   "lines": [57, 107],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "main() op een nagebouwde repo.",
+   "explanation": "Comparing two commits.",
+   "attributes": [
+    {"name": "map", "line": 61, "scope": "instance", "value_preview": null},
+    {"name": "basis", "line": 66, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "setUp",
+     "qualname": "TestVergelijken.setUp",
+     "kind": "method",
+     "lines": [60, 66],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A small repo with one commit.",
+     "calls": [
+      {"target": "tests/test_ci_niveau.py::TestVergelijken.commit", "lines": [66]},
+      {"target": "tests/test_ci_niveau.py::TestVergelijken.git", "lines": [65]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".addCleanup", "os.chdir", "os.getcwd", "tempfile.TemporaryDirectory"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "git",
+     "qualname": "TestVergelijken.git",
+     "kind": "method",
+     "lines": [68, 71],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "args", "kind": "vararg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Runs git in it.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["subprocess.run"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_ci_niveau.py::TestVergelijken.commit", "lines": [77, 78, 79]},
+      {"caller": "tests/test_ci_niveau.py::TestVergelijken.setUp", "lines": [65]},
+      {
+       "caller": "tests/test_ci_niveau.py::TestVergelijken.test_een_hernoemd_bestand_telt_op_zijn_oude_plaats",
+       "lines": [95, 96]
+      }
+     ]
+    },
+    {
+     "name": "commit",
+     "qualname": "TestVergelijken.commit",
+     "kind": "method",
+     "lines": [73, 79],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "bestanden", "kind": "vararg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Writes files and commits them.",
+     "calls": [
+      {"target": "tests/test_ci_niveau.py::TestVergelijken.git", "lines": [77, 78, 79]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".mkdir", ".write_text", "pathlib.Path"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_ci_niveau.py::TestVergelijken.setUp", "lines": [66]},
+      {"caller": "tests/test_ci_niveau.py::TestVergelijken.test_een_vast_niveau", "lines": [105]},
+      {
+       "caller": "tests/test_ci_niveau.py::TestVergelijken.test_een_werkbestand_met_vreemde_tekens",
+       "lines": [91]
+      }
+     ]
+    },
+    {
+     "name": "niveau",
+     "qualname": "TestVergelijken.niveau",
+     "kind": "method",
+     "lines": [81, 88],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "args", "kind": "vararg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The level main() writes for GitHub.",
+     "calls": [
+      {"target": "tests/ci_niveau.py::main", "lines": [87]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertEqual",
+      ".read_text",
+      ".unlink",
+      "contextlib.redirect_stderr",
+      "contextlib.redirect_stdout",
+      "io.StringIO",
+      "list",
+      "os.environ.pop",
+      "pathlib.Path",
+      "re.fullmatch",
+      "str",
+      "unittest.mock.patch.dict"
+     ],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_ci_niveau.py::TestVergelijken.test_een_hernoemd_bestand_telt_op_zijn_oude_plaats",
+       "lines": [97]
+      },
+      {"caller": "tests/test_ci_niveau.py::TestVergelijken.test_een_vast_niveau", "lines": [106, 107]},
+      {
+       "caller": "tests/test_ci_niveau.py::TestVergelijken.test_een_werkbestand_met_vreemde_tekens",
+       "lines": [92]
+      },
+      {
+       "caller": "tests/test_ci_niveau.py::TestVergelijken.test_vergelijken_lukt_niet_is_maximum",
+       "lines": [102]
+      }
+     ]
+    },
+    {
+     "name": "test_een_werkbestand_met_vreemde_tekens",
+     "qualname": "TestVergelijken.test_een_werkbestand_met_vreemde_tekens",
+     "kind": "method",
+     "lines": [90, 92],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: names with spaces and accents work.",
+     "calls": [
+      {"target": "tests/test_ci_niveau.py::TestVergelijken.commit", "lines": [91]},
+      {"target": "tests/test_ci_niveau.py::TestVergelijken.niveau", "lines": [92]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_hernoemd_bestand_telt_op_zijn_oude_plaats",
+     "qualname": "TestVergelijken.test_een_hernoemd_bestand_telt_op_zijn_oude_plaats",
+     "kind": "method",
+     "lines": [94, 97],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: a renamed file counts on its old path.",
+     "calls": [
+      {"target": "tests/test_ci_niveau.py::TestVergelijken.git", "lines": [95, 96]},
+      {"target": "tests/test_ci_niveau.py::TestVergelijken.niveau", "lines": [97]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vergelijken_lukt_niet_is_maximum",
+     "qualname": "TestVergelijken.test_vergelijken_lukt_niet_is_maximum",
+     "kind": "method",
+     "lines": [99, 102],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: a failed comparison is maximum.",
+     "calls": [
+      {"target": "tests/test_ci_niveau.py::TestVergelijken.niveau", "lines": [102]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".subTest"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_vast_niveau",
+     "qualname": "TestVergelijken.test_een_vast_niveau",
+     "kind": "method",
+     "lines": [104, 107],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: a forced level wins.",
+     "calls": [
+      {"target": "tests/test_ci_niveau.py::TestVergelijken.commit", "lines": [105]},
+      {"target": "tests/test_ci_niveau.py::TestVergelijken.niveau", "lines": [106, 107]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestKlaar",
+   "qualname": "TestKlaar",
+   "lines": [110, 135],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The final check.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "klaar",
+     "qualname": "TestKlaar.klaar",
+     "kind": "method",
+     "lines": [111, 117],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "gekozen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslagen", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Is the final check green for these job results?",
+     "calls": [
+      {"target": "tests/ci_niveau.py::main", "lines": [117]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["contextlib.redirect_stdout", "io.StringIO", "json.dumps", "os.environ.pop", "unittest.mock.patch.dict"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_ci_niveau.py::TestKlaar.test_groen_als_alles_van_het_niveau_slaagde",
+       "lines": [120, 121, 122, 123]
+      },
+      {
+       "caller": "tests/test_ci_niveau.py::TestKlaar.test_rood_bij_een_fout_of_een_overgeslagen_test",
+       "lines": [128, 129, 130, 131]
+      },
+      {"caller": "tests/test_ci_niveau.py::TestKlaar.test_rood_zonder_niveau", "lines": [134, 135]}
+     ]
+    },
+    {
+     "name": "test_groen_als_alles_van_het_niveau_slaagde",
+     "qualname": "TestKlaar.test_groen_als_alles_van_het_niveau_slaagde",
+     "kind": "method",
+     "lines": [119, 123],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: green when all jobs of the level succeeded.",
+     "calls": [
+      {"target": "tests/test_ci_niveau.py::TestKlaar.klaar", "lines": [120, 121, 122, 123]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_rood_bij_een_fout_of_een_overgeslagen_test",
+     "qualname": "TestKlaar.test_rood_bij_een_fout_of_een_overgeslagen_test",
+     "kind": "method",
+     "lines": [125, 131],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: red on a failed, cancelled or skipped job.",
+     "calls": [
+      {"target": "tests/test_ci_niveau.py::TestKlaar.klaar", "lines": [128, 129, 130, 131]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".subTest"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_rood_zonder_niveau",
+     "qualname": "TestKlaar.test_rood_zonder_niveau",
+     "kind": "method",
+     "lines": [133, 135],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: red without a level.",
+     "calls": [
+      {"target": "tests/test_ci_niveau.py::TestKlaar.klaar", "lines": [134, 135]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestWorkflow",
+   "qualname": "TestWorkflow",
+   "lines": [138, 144],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The workflow file.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_de_eindcontrole_wacht_op_elke_job",
+     "qualname": "TestWorkflow.test_de_eindcontrole_wacht_op_elke_job",
+     "kind": "method",
+     "lines": [139, 144],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: the final check waits for every job of tests.yml.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".read_text", "re.findall", "re.search", "set"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

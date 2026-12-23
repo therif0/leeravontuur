@@ -626,3 +626,21 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - Instellingen: het kind kiest in Mijn avatar › **Schermkleuren** (L); de rest staat per kind bij de ouder
   (Ouder/leraar › Kinderen › kind › **Weergave**). Er is geen menu Opties meer.
 - Over de indeling van de menu's beslist de ontwikkelaar: eerst een voorstel, dan bouwen.
+
+## CI: vier niveaus (werk/afgewerkt/ci-niveaus.md)
+`tests/ci_niveau.py` kiest bij elke pull request, en na het samenvoegen op `main`, hoeveel er getest wordt. Het hoogste
+niveau van alle veranderde bestanden telt:
+
+| Niveau | Door | Wat draait |
+|---|---|---|
+| Geen | `werk/`, de kaart van de code | alleen de keuze |
+| Documenten | `docs/`, README, CHANGELOG, CLAUDE.md, LICENSE | `test_handleiding`, `test_release_notes`, de releasetekst |
+| Normaal | al de rest | de volledige suite op 4 combinaties, en de Windows-build |
+| Maximum | `ALTIJD_MAXIMUM` (opslag, wachtwoord, licentie, starten, CI, `tools/`), 20 of meer programmabestanden, een uitgave | Normaal, de suite ook in de Windows-build, en de lange aapjestest |
+
+- Bij twijfel hoger. Met de hand alleen hoger: het label `ci-maximum` op de pull request.
+- **CI klaar** is de enige controle die telt om samen te voegen: groen als alles van het niveau echt draaide en slaagde.
+- Leest een nieuwe test een document of een bestand in `werk/`? Pas dan het niveau in `ci_niveau.py` aan. Een nieuw
+  bestand met gegevens, een wachtwoord of een sleutel hoort in `ALTIJD_MAXIMUM`.
+- Workflows: `tests.yml` (de niveaus), `windows-bouwen.yml` (de Windows-versie bouwen), `windows-release.yml` (een tag:
+  Maximum op die versie, dan pas de release).

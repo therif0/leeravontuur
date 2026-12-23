@@ -1,6 +1,7 @@
 # CI op maat: vier niveaus
 
-**Status:** in overleg (de ontwikkelaar, 23/12/2026). Er is nog niets gebouwd: eerst de keuzes hieronder, dan "actie".
+**Status:** afgewerkt: gebouwd op 23/12/2026 (zonder versienummer: het kind merkt er niets van). Zo werkt het nu:
+[architectuur.md](../../docs/architectuur.md), CI.
 
 ## Waarom
 De ontwikkelaar (23/12) vroeg of de controle op GitHub kan meegroeien met wat er veranderde: niets bij alleen een
@@ -13,7 +14,7 @@ document, veel bij een grote verandering. Nu krijgt bijna alles hetzelfde:
 - Ook een pull request met alleen een werkbestand draait 8 keer de volledige suite.
 
 ## Gekozen (de ontwikkelaar)
-- 23/12: niveaus voor de CI, eerst uitgeschreven in dit bestand.
+- 23/12: niveaus voor de CI, eerst uitgeschreven in dit bestand. Daarna "actie", met alle 6 aanbevelingen.
 - Eerder: tests naast elkaar laten draaien in de CI komt er niet (geen risico). Dit plan raakt daar niet aan.
 
 ## De vier niveaus
@@ -66,7 +67,7 @@ ongeveer een uur. Er zijn dan wel minder tests die op elkaar wachten.
    `tools/uitgave.sh` en `tools/uitgave.ps1` blijven zoals ze zijn.
 6. Er verdwijnt geen enkele test, en geen enkele wordt korter.
 
-## Open vragen (met de aanbeveling van Claude)
+## De 6 keuzes (allemaal volgens de aanbeveling)
 1. **De vier niveaus en de lijst "Altijd Maximum":** goed zo? (Ja.)
 2. **20 programmabestanden = Maximum?** Dat waren 5 van de laatste 60. (Ja.)
 3. **Na het samenvoegen, op `main`:** opnieuw testen volgens hetzelfde niveau, of niet meer? (Opnieuw: het kost niets
@@ -87,3 +88,9 @@ Eén branch en één pull request, zonder nieuw versienummer: het kind merkt er 
 | C4 | `docs/architectuur.md` (Testen), `CLAUDE.md` (wanneer Claude mag samenvoegen), de kaart van de code | links en kaart zonder fouten |
 
 Wat vooraf niet te testen is: de echte uitgave met een tag. De eerste uitgave erna kijkt Claude daarom stap voor stap mee.
+
+## Gebouwd
+- `tests/ci_niveau.py` kiest het niveau en doet de eindcontrole; `tests/test_ci_niveau.py` bewaakt beide.
+- `tests.yml` bevat alle niveaus. De Windows-build staat in `windows-bouwen.yml`, zodat een pull request en een uitgave
+  dezelfde gebruiken. `windows-release.yml` roept bij een tag `tests.yml` op met niveau Maximum en publiceert daarna.
+- **Anders dan gepland:** de proef (C3) kan pas als dit in `main` zit; ze gebeurt meteen daarna.

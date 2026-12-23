@@ -54,7 +54,8 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
 `oefeningen.py` is de oude naam en start `leeravontuur.py`.
 
 ## Testen
-- `python3 -m unittest discover -s tests` (of `python3 leeravontuur.py --test`). Draait ook in CI op Linux en Windows.
+- `python3 -m unittest discover -s tests` (of `python3 leeravontuur.py --test`). Draait ook in CI op Linux en Windows,
+  zoveel als nodig is (`tests/ci_niveau.py`: Geen, Documenten, Normaal, Maximum; `docs/architectuur.md`, CI).
 - Schermen testen zonder terminal met `terminal/nepscherm.py` (toetsen, ("klik_op", actie), ("wiel", ±1)). Klik via
   de zone van een actie, niet via ("klik", y, x), zodat een test juist blijft als een vak verschuift.
 - Echte terminaltest: tmux 120×30, gestart met `TERM=xterm-256color` (anders leest ncurses muiscodes als Esc + tekens).
@@ -97,7 +98,7 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
 - `main` is de versie die het kind gebruikt. Er wordt nooit rechtstreeks op `main` gewerkt en de geschiedenis van
   `main` wordt nooit herschreven.
 - Elke fase of verbetering op een eigen branch vanaf `main` (bv. `fase-13-werkwoorden`), met een pull request.
-- Claude doet het releasebeheer: samenvoegen in `main` zodra de CI groen is en de ontwikkelaar akkoord geeft (merge-commit,
+- Claude doet het releasebeheer: samenvoegen in `main` zodra *CI klaar* groen is en de ontwikkelaar akkoord geeft (merge-commit,
   geen squash).
 - Elke versie: `VERSIE` in `leeravontuur/__init__.py`, een stukje in `CHANGELOG.md` in gewone taal, README bijwerken.
 - Een release alleen bij een hoofd- of tussenversie (`X.0.0`, `X.Y.0`), niet bij een herstelversie (`1.3.1`). De ontwikkelaar start daarvoor

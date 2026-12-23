@@ -48,7 +48,6 @@ bouwen, op hun gewone plaats.
 | [windows-scholen.md](windows-scholen.md) | in overleg (15/12): Windows voor scholen: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen; eerst de test van de ontwikkelaar |
 | [zelfstandig.md](zelfstandig.md) | in aanbouw (22/12): de volgorde van alles wat gepland en geparkeerd is, tot hoogstens 1.99; **begin hier na een pauze** |
 | [toetsen.md](toetsen.md) | in overleg (23/12): overhoring, toets en examen; wat erin hoort, doorgespeeld, met 8 keuzes |
-| [ci-niveaus.md](ci-niveaus.md) | in overleg (23/12): de controle op GitHub in vier niveaus, volgens wat er veranderde; met 6 keuzes |
 | [licentie.md](licentie.md) | gebouwd en uitgeschakeld (0.28.1–0.29.1): tijdslicenties en de demo; **open:** aanzetten en gebouwde versies per systeem |
 | [licentietekst.md](licentietekst.md) | de uitgewerkte licentietekst (de ontwikkelaar, 7/12); staat nog niet in `LICENSE` |
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de ontwikkelaar) |
@@ -68,6 +67,7 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 | [pdca.md](afgewerkt/pdca.md) | 0.99.1–0.99.7: elke module nagekeken, de handleiding herschreven; het voorstel 1.0.0 werd [naar-1.0.md](afgewerkt/naar-1.0.md) |
 | [autonoom.md](afgewerkt/autonoom.md) | 12–16/12: het zelfstandige plan (heel Taal, heel Frans, de PDCA) terwijl de ontwikkelaar weg was |
 | [verkoopklaar.md](afgewerkt/verkoopklaar.md) | 1.2.0 (1.0.1–1.0.11): de eerste start, F12, Voor jou, de instaptoets, voorstellen, opmerkingen versturen, `--demo` |
+| [ci-niveaus.md](afgewerkt/ci-niveaus.md) | 23/12: de controle op GitHub in vier niveaus, volgens wat er veranderde |
 | [motivatie.md](afgewerkt/motivatie.md) | 1.4.0, 1.6.0 en 1.9.0: het dagdoel, de badges, achtergronden en huisdieren in de winkel |
 | [avatar-ouders.md](afgewerkt/avatar-ouders.md) | 1.4.0 en 1.19.0: de winkel na het dagdoel of dicht, en de klasstand voor alle kinderen |
 | [bladeren.md](afgewerkt/bladeren.md) | 1.4.2: overal per pagina lezen in plaats van scrollen |

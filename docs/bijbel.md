@@ -126,7 +126,8 @@ Na elke drie versies komt een ronde die alleen nakijkt en opruimt: één werkwij
 [werk/zelfstandig.md](../werk/zelfstandig.md).
 
 - `main` is wat het kind gebruikt. Er wordt nooit rechtstreeks op gewerkt en de geschiedenis wordt nooit herschreven.
-- Elke versie heeft een eigen branch en een pull request, en gaat pas in `main` als de CI groen is.
+- Elke versie heeft een eigen branch en een pull request, en gaat pas in `main` als *CI klaar* groen is. Hoeveel er
+  getest wordt, hangt af van wat er veranderde ([architectuur.md](architectuur.md), CI).
 - Een release komt er bij een hoofd- of tussenversie, met `tools/uitgave.sh` of `tools/uitgave.ps1`.
 - Geheime sleutels, prijzen en klanten staan nooit in de repo.
 
