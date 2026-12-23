@@ -54,6 +54,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     nagekeken is (`_goed`: heel, en minstens één kind); de nieuwste is die met het hoogste volgnummer (`user_version`), niet met de laatste datum.
   - Lukt bewaren niet, dan weet `Opslag` dat (`bewaart`, `net_mislukt`, `iets_kwijt`). `Scherm` waarschuwt dan bovenaan elk scherm en houdt in `lezer` een
     eerste regel met "✔" en regels met "★" tegen (`Scherm.eerlijk`). Een nieuwe bevestiging begint dus met "✔ ", een beloning met "★ ".
+  - Een kind wissen (`Opslag.verwijder_kind`): elke tabel met een `kind_id` en elke sleutel in `algemeen` met het id van het kind, ook in de reservekopieën.
+    Nieuwe gegevens van een kind krijgen dus altijd zijn id in de sleutel. Een nieuw bestand buiten de databank krijgt een eigen `wis`; `tests/test_echt_gewist.py`
+    zoekt de naam in alle bestanden.
   - `Onderwerp.maak` gebruikt `jaar_voor` (nooit parameters `None`); `maak_herhaling` mag nooit crashen.
     `onderwerp_van_sleutel` moet elke eigen sleutel aankunnen (let op ':' in de sleutel).
   - Toetsen: getypte tekens met een code van een curses-toets (257–511, bv. œ) komen als `("teken", ch)`.

@@ -12,6 +12,7 @@ Afspraken:
 """
 
 import json
+import os
 import shutil
 import sqlite3
 import uuid
@@ -221,6 +222,38 @@ def _ruim_op(map_, patroon, bewaar):
             oud.unlink()
     except OSError:
         pass
+
+
+def _wis_opdrachten(con, kind_id):
+    """[(opdracht, waarden)] die alles van dit kind wissen, in elke versie van de databank: elke tabel met een kind_id, en in `algemeen` elke
+    sleutel met zijn id. Zo is ook wat er later bij komt, vanzelf mee gewist."""
+    tabellen = [r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'")]
+    uit = [(f"DELETE FROM {t} WHERE kind_id = ?", (kind_id,)) for t in tabellen
+           if any(k[1] == "kind_id" for k in con.execute(f"PRAGMA table_info({t})"))]
+    uit.sort(key=lambda o: "antwoorden" not in o[0])   # antwoorden verwijzen naar sessies
+    if "algemeen" in tabellen:
+        uit.append(("DELETE FROM algemeen WHERE instr(sleutel, ?) OR (sleutel = 'laatste_kind' AND waarde = ?)", (kind_id, kind_id)))
+    return [*uit, ("DELETE FROM kinderen WHERE id = ?", (kind_id,))]
+
+
+def _wis_in_kopie(pad, kind_id):
+    """Wist dit kind uit een reservekopie. De kopie blijft even oud (volgnummer en tijdstip). False als het niet lukte."""
+    try:
+        tijden = pad.stat()
+        con = sqlite3.connect(str(pad), timeout=5)
+        try:
+            con.execute("PRAGMA foreign_keys = ON")
+            if con.execute("SELECT 1 FROM kinderen WHERE id = ?", (kind_id,)).fetchone():
+                with con:
+                    for opdracht, waarden in _wis_opdrachten(con, kind_id):
+                        con.execute(opdracht, waarden)
+            con.execute("VACUUM")   # ook als het kind er al uit was: een vorige keer lukte dit misschien niet
+        finally:
+            con.close()
+        os.utime(pad, (tijden.st_atime, tijden.st_mtime))
+        return True
+    except (OSError, sqlite3.Error):
+        return not pad.exists() or not pad.stat().st_size
 
 
 def _json(tekst, standaard):
@@ -885,17 +918,24 @@ class Opslag:
         self._schrijf("UPDATE kinderen SET pincode = ?, gewijzigd = ? WHERE id = ?", (opgeslagen, klok.iso(), kind_id))
 
     def verwijder_kind(self, kind_id):
-        """Wist een kind met al zijn gegevens (instellingen, sessies, antwoorden, opmerkingen)."""
-        self._schrijf("DELETE FROM opmerkingen WHERE kind_id = ?", (kind_id,))
-        self.verwijder_algemeen(f"laatste_oefening:{kind_id}")
-        self.verwijder_algemeen(f"gast:{kind_id}")
-        for stuk in ("reeks", "stand", "vervallen", "badge", "teller", "schrijven", "winkeltijd",
-                     "afname", "toetsvraag", "toetsresultaat", "toetspost"):   # lopend.py, badges.py, taal/zelf_schrijven.py, winkeltijd.py, toetsen/
-            for sleutel, _ in self.algemeen_met(f"{stuk}:{kind_id}:"):
-                self.verwijder_algemeen(sleutel)
-        self._schrijf("DELETE FROM kinderen WHERE id = ?", (kind_id,))
-        if self.algemeen("laatste_kind") == kind_id:
-            self._schrijf("DELETE FROM algemeen WHERE sleutel = 'laatste_kind'")
+        """Wist een kind met al zijn gegevens, ook uit elke reservekopie, en echt uit de bestanden (VACUUM: anders blijven de letters staan tot de
+        ruimte weer nodig is). Geeft de bestanden waar het niet lukte, of None als er niets gewist is (bewaren lukt nu niet)."""
+        with self.samen():
+            for opdracht, waarden in _wis_opdrachten(self.con, kind_id):
+                self._schrijf(opdracht, waarden)
+        if self.kind(kind_id):
+            return None
+        if self.pad == ":memory:":
+            return []
+        pad, blijft = Path(self.pad), []
+        try:
+            self.con.execute("VACUUM")
+        except sqlite3.Error:
+            blijft.append(pad)
+        for kopie in sorted(self.reserve_map().glob("leeravontuur-*.db")):
+            if not _wis_in_kopie(kopie, kind_id):
+                blijft.append(kopie)
+        return blijft + sorted(pad.parent.glob(f"{pad.name}.beschadigd-*"))   # onleesbaar: daar kan het programma niets in wissen
 
     def sessies(self, kind_id):
         rijen = self._lees("SELECT * FROM sessies WHERE kind_id = ? ORDER BY start", (kind_id,))
