@@ -3,7 +3,7 @@
 **Status:** in aanbouw ("actie" voor alles wat gepland of geparkeerd is, de ontwikkelaar, 22/12/2026).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 1.12 (20 leesteksten voor het 6de, met een tweede reeks vragen). Daarna de rij hieronder, van boven naar onder.
+- **Nu:** 1.13 (20 leesteksten voor het 4de, met een tweede reeks vragen). Daarna de rij hieronder, van boven naar onder.
 - **Wat klaar is**, staat afgevinkt in de rij, met het nummer van de pull request.
 
 ## Waarvoor we het doen
@@ -42,7 +42,8 @@ Na elke 3 versies komt een ronde die alleen nakijkt en opruimt.
 | [x] | 🧒 | **1.10** lange leesteksten van 5 à 6 pagina's | [leesteksten](taal/leesteksten.md) |
 | [x] | | **nakijkronde 2** · 1.10.1: kopieën in de code samen op één plaats, met een test die het bewaakt | |
 | [x] | 🌍 | **1.11** Frans: korte teksten van 6 naar 15 (A3) | [aanvullen](frans/aanvullen.md) |
-| [ ] | 🌍 | **1.12** 20 leesteksten voor het 6de · **1.13** 20 voor het 4de | [leesteksten](taal/leesteksten.md) |
+| [x] | 🌍 | **1.12** 20 leesteksten voor het 6de, met reeks B | [leesteksten](taal/leesteksten.md) |
+| [ ] | 🌍 | **1.13** 20 leesteksten voor het 4de, met reeks B | [leesteksten](taal/leesteksten.md) |
 | [ ] | 🌍 | **1.14** Frans: de rest (A4), de markeerders met de muis (#179) | [aanvullen](frans/aanvullen.md) |
 | [ ] | | **nakijkronde 3** | |
 | [ ] | 🌍 | **1.15** schermen: een kader rond ouder/leraar, kinderkeuze en winkel (#95) | |

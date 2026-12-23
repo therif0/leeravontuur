@@ -56,9 +56,9 @@ class TestTeksten(unittest.TestCase):
                 if q["soort"] in ("verwijs", "signaal"):
                     self.assertTrue(q.get("licht"), naam)   # "in de gekleurde zin": er moet een zin oplichten
 
-    def test_elke_tekst_van_het_5de_heeft_een_tweede_reeks(self):
+    def test_elke_tekst_van_het_5de_en_het_6de_heeft_een_tweede_reeks(self):
         for t in LZ.teksten():
-            if t["leerjaar"] == "5":
+            if t["leerjaar"] in "56":
                 self.assertGreaterEqual(len(t["vragen_b"]), 5, t["id"])
 
     def test_de_denkfouten_zijn_kort_en_geregistreerd(self):
