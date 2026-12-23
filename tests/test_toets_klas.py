@@ -195,11 +195,11 @@ class DeKlas(Klas):
     def test_niemand_leest_het_zomaar(self):
         """Geen antwoord, vraag, naam of wachtwoord in gewone tekst; het wachtwoord staat er alleen gehasht in."""
         p = self.klastoets()
-        a, aya = self.computer("Aya")
-        self.werkt(a, p, aya)
+        a, kind = self.computer("Alexandrine")      # lang: een kort woord staat ooit toevallig in de onleesbare tekst
+        self.werkt(a, p, kind)
         for pad in self.bestanden():
             tekst = pad.read_text(encoding="ascii")
-            for geheim in ("Aya", "blauwe", p.toets.vragen[0][1][1].tekst, "Proef"):
+            for geheim in ("Alexandrine", "drie blauwe", p.toets.vragen[0][1][1].tekst):
                 self.assertNotIn(geheim, tekst + pad.name)
         klas = TM._ontcijfer(self.bestanden("klas")[0].read_bytes())
         self.assertNotIn(WW, json.dumps(klas))
