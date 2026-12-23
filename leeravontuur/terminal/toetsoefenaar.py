@@ -228,17 +228,8 @@ class ToetsOefenaar(Oefenaar):
     def teken_reeks(self, ind, ses, nr, resultaten, vrij, goed):
         """Bovenaan: de titel van de toets, het kind, en de balk met een teken per vraag (een klik = naar die vraag)."""
         s, r, af = self.s, ind.reeks, self.afname
-        vak.teken(s, r.y, r.x, r.h, r.w, self.kruimel[0])
-        waar = "overzicht" if nr is None else f"vraag {nr + 1} van {af.aantal}"
-        s.put(r.y + 1, r.x + 3, self.app.kind.naam[:20], "bold")
-        s.put(r.y + 1, r.rechts - 3 - len(waar), waar, "")
-        tussen = 2 if 2 * af.aantal <= r.w - 50 else 1
-        x = r.x + (r.w - tussen * af.aantal) // 2
-        for i, stand in enumerate(af.standen()):
-            hier = i == nr
-            s.put(r.y + 1, x, "▶" if hier else TEKEN[stand], "accent" if hier else "")
-            s.zones.voeg(r.y + 1, x, 1, tussen, ("vraag", i))
-            x += tussen
+        teken_balk(s, r, self.kruimel[0], self.app.kind.naam[:20], "overzicht" if nr is None else f"vraag {nr + 1} van {af.aantal}",
+                   [TEKEN[stand] for stand in af.standen()], nr)
         if self.klok.bijna_om:
             vak.label(s, r.onder - 1, r.x + 3, f"nog {MELDING_BIJ} minuten: werk rustig verder", "accent")
 
@@ -288,6 +279,19 @@ class ToetsOefenaar(Oefenaar):
                 return af.ga(af.aantal - 1)
             if k == ord("2"):
                 return af.lever_in()
+
+
+def teken_balk(s, r, titel, links, rechts, tekens, nr):
+    """Het vak bovenaan een toets: een teken per vraag, ▶ = hier (nr, of None). Een klik op een teken = ("vraag", plaats)."""
+    vak.teken(s, r.y, r.x, r.h, r.w, titel)
+    s.put(r.y + 1, r.x + 3, links, "bold")
+    s.put(r.y + 1, r.rechts - 3 - len(rechts), rechts, "")
+    tussen = 2 if len(links) + len(rechts) + 2 * len(tekens) <= r.w - 20 else 1
+    x = r.x + max(len(links) + 5, (r.w - tussen * len(tekens)) // 2)
+    for i, teken in enumerate(tekens):
+        s.put(r.y + 1, x, "▶" if i == nr else teken, "accent" if i == nr else "")
+        s.zones.voeg(r.y + 1, x, 1, tussen, ("vraag", i))
+        x += tussen
 
 
 NA = "Daarna kan je niets meer veranderen."

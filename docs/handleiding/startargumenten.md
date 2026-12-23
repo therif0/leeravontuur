@@ -26,15 +26,26 @@ python3 leeravontuur.py --help
 | `--geen-muis` | muis uitzetten (tekst selecteren werkt dan gewoon) |
 | `--zonder-klokvenster` | de wijzerklok in de terminal tekenen, niet in een eigen venster |
 | `--ouder` | meteen naar het deel ouder/leraar (rapporten, kinderen, Stoppen op slot openen) |
+| `--toets` | de toetsen, los van het oefenen: een toets maken met een ID, of als leraar toetsen klaarzetten |
+| `--toetsid` | meteen de toets met dit ID openen (bv. K7M4P) |
 | `--demo` | de demo: alles is open en er wordt niets bewaard (met een demokind of een democlas om te tonen) |
 | `--wachtwoord-vergeten` | het wachtwoord van ouder/leraar ontgrendelen met een code van Solve It Now |
 | `--licentie` | een licentiesleutel uit dit bestand invoeren en tonen of ze geldig is |
-| `--snelkoppeling` | menu-snelkoppeling maken (Linux) |
+| `--snelkoppeling` | snelkoppelingen in het menu maken: Leeravontuur en Leeravontuur Toetsen (Linux) |
 | `--fouten` | de laatste fouten uit het foutenlogboek tonen |
 | `--debug` | bij een fout meteen stoppen met de volledige melding |
 | `--test` | de automatische tests uitvoeren |
 | `--versie` | versie tonen |
 <!-- /auto -->
+
+## Toetsen: `--toets` en `--toetsid`
+
+`--toets` opent **Leeravontuur Toetsen**, los van het oefenen. Dat doet ook een dubbelklik op `leeravontuur-toetsen-win.bat` (Windows) of
+`leeravontuur-toetsen-linux.sh` (Linux). Het kind typt het ID van zijn toets; de leraar of ouder typt zijn wachtwoord en maakt een toets. Met
+`--toetsid K7M4P` staat het kind meteen bij die toets.
+
+- **Pauze tijdens een toets:** `F9`, en dan het wachtwoord van de leraar. Die toets staat niet op het scherm.
+- **Wat het programma niet kan:** een ander venster of de browser blokkeren. Tijdens een toets houdt de leraar dat zelf in het oog.
 
 ## Weergave: voor één keer
 

@@ -122,6 +122,11 @@ def _leerstof(regel, jaar):
     return E.leerlijnen.parameters(regel.vaardigheid, jaar), _maten(regel, jaar)
 
 
+def bestaat(regel, leerjaar):
+    """Leert het kind dit in dit leerjaar?"""
+    return doet_mee(regel) and _leerstof(regel, leerjaar) is not None
+
+
 def niveaus(regel, leerjaar):
     """De niveaus die voor dit onderwerp echt bestaan in dit leerjaar. Een niveau met precies dezelfde leerstof als het
     niveau ernaast is geen ander niveau, behalve bij Frans: daar verandert de taal van de vraag mee."""

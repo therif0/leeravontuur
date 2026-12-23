@@ -213,17 +213,18 @@ class App:
 
     # ---- schermen ------------------------------------------------------------
 
-    def start(self, ouder=False):
-        """Speelt tot het programma sluit. Geeft True als er zonder licentie voor de demo gekozen werd: wie dit aanroept, begint
+    def start(self, ouder=False, toets=None):
+        """Speelt tot het programma sluit. toets = de deur naar de toetsen in plaats van het oefenen ("" of een ID). Geeft True als er zonder licentie voor de demo gekozen werd: wie dit aanroept, begint
         dan opnieuw met een lege opslag in het geheugen (__main__.speel)."""
         if not self.demo and not self.lic.geldig:
             self.venster_maat()
             if zonder_licentie(self):
                 return True
         # Stoppen op slot (de ouder koos het kind al): meteen naar dat kind, zonder titelscherm of "Wie ben jij?"
-        vast = None if ouder else stopslot.vergrendeld_kind(self.opslag)
+        vast = None if ouder or toets is not None else stopslot.vergrendeld_kind(self.opslag)
         if vast is None:
             self.venster_maat()
+        if vast is None and toets is None:
             self.startscherm()
         if self.opslag.probleem:  # bv. een teruggezette reservekopie: meteen zeggen, niet pas in het hoofdmenu
             self.voor_het_menu(lambda app: app.s.lezer(
@@ -231,6 +232,10 @@ class App:
                 [("Enter", "verder", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))}))
         if self.demo:
             self.voor_het_menu(demo_begin)
+        if toets is not None:
+            from .schermen.toetsdeur import open_deur
+            self.voor_het_menu(lambda app: open_deur(app, toets))
+            return False
         if ouder:
             from .schermen.ouder import Ouderdeel
             Ouderdeel(self).open()

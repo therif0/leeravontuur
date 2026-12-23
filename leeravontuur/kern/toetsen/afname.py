@@ -278,3 +278,8 @@ class Afname:
         """Het kind verbergt of toont de tijd."""
         self.keuzes["tijd"] = not self.toon_tijd
         self.bewaar()
+
+
+def van_toets(opslag, id_):
+    """De ids van de kinderen die deze toets begonnen."""
+    return {k.split(":")[1] for k, _ in opslag.algemeen_met(f"{AFNAME}:") if k.split(":")[2] == id_}
