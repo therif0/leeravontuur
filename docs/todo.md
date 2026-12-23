@@ -6,8 +6,8 @@ periode = in de rij; al de rest = geparkeerd als GitHub-issue of hieronder.
 
 ## Voor de ontwikkelaar
 - [ ] De nieuwe versies testen met [testlijst.md](testlijst.md) (op een kopie, `LEERAVONTUUR_DATA`).
-- [ ] Na het samenvoegen `tools/uitgave.sh --takken` (Linux) of `tools/uitgave.ps1 --takken` (Windows): de tags, en de
-      samengevoegde branches weg.
+- [ ] Na het samenvoegen `tools/uitgave.sh --alles` (Linux) of `tools/uitgave.ps1 --alles` (Windows): de tags, de releases
+      nakijken en de oude branches weg.
 - [ ] Als de CI in vier niveaus een paar keer goed gewerkt heeft: op GitHub *CI klaar* verplicht maken voor `main`
       (Settings › Branches).
 - [ ] De 8 keuzes in [werk/toetsen.md](../werk/toetsen.md) (overhoring, toets en examen).

@@ -64,8 +64,8 @@ Een fout die het kind merkt, gaat altijd voor.
 
 ## Voor de ontwikkelaar
 - **Vaardigheidspunten:** `python3 tools/vaardigheidspunten.py` op echte gegevens. Kloppen de getallen met wat je ziet? Dan kan fase 2.
-- **Releases:** in het weekend `bash tools/uitgave.sh --takken` (Linux), in de week
-  `powershell -ExecutionPolicy Bypass -File tools\uitgave.ps1 --takken` (Windows). Met `--proef` erbij zie je eerst wat er gebeurt.
+- **Releases:** in het weekend `bash tools/uitgave.sh --alles` (Linux), in de week
+  `powershell -ExecutionPolicy Bypass -File tools\uitgave.ps1 --alles` (Windows). Met `--proef` erbij zie je eerst wat er gebeurt.
 - Nakijken wat alleen op een echte computer kan: `docs/testlijst.md`.
 - **Windows voor scholen:** de test in [windows-scholen](windows-scholen.md) op een echte Windows-computer, en de keuzes daar. Daarna "actie".
 - De officiële Franse woordenlijst (Bijlage 1, #161): zonder die lijst blijven de woordthema's zoals ze zijn.
