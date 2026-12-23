@@ -5,8 +5,10 @@ Afspraken:
 - Antwoorden worden alleen toegevoegd, nooit aangepast (een trigger bewaakt dat).
 - Elk record heeft een UUID en tijdstempels; het schema groeit via MIGRATIES.
 - Lukt bewaren of lezen niet, dan werkt het programma gewoon verder (en meldt het één keer een probleem).
-- Elke dag een reservekopie (map 'reserve', ververst bij het afsluiten), en altijd een kopie vóór een migratie. Een beschadigd bestand wordt
-  opzij gezet en de nieuwste goede kopie teruggezet.
+- Elke dag een reservekopie (map 'reserve', ververst bij het afsluiten), en altijd een kopie vóór een migratie. Is het bestand beschadigd, leeg of weg,
+  dan komt de nieuwste goede kopie terug (een beschadigd bestand gaat opzij).
+- Een kopie komt pas in de plaats van de vorige als ze nagekeken is, en nooit van een databank zonder kinderen. Elke kopie heeft een volgnummer: de
+  klok van de computer kan fout staan.
 """
 
 import json
@@ -25,6 +27,7 @@ from .paden import data_map
 
 BESTAND = "leeravontuur.db"
 RESERVE = "reserve"   # map naast de databank met reservekopieën
+BEZIG = "bezig.tmp"   # een kopie die nog niet nagekeken is
 DAGKOPIEEN = 7        # zoveel dagelijkse kopieën blijven bewaard
 MIGRATIEKOPIEEN = 3   # en zoveel kopieën van vóór een migratie
 
@@ -183,22 +186,38 @@ def _beschadigd(fout):
 
 
 def _goed(pad):
-    """Is dit databankbestand leesbaar en heel?"""
+    """Is dit een databank die heel is en waar iets in staat (minstens één kind)? Dan is ze het bewaren en terugzetten waard."""
     try:
+        if not pad.stat().st_size:
+            return False
         con = sqlite3.connect(str(pad))
         try:
-            return con.execute("PRAGMA quick_check").fetchone()[0] == "ok"
+            return con.execute("PRAGMA quick_check").fetchone()[0] == "ok" and \
+                con.execute("SELECT versie FROM schema").fetchone()[0] <= len(MIGRATIES) and \
+                con.execute("SELECT 1 FROM kinderen LIMIT 1").fetchone() is not None
         finally:
             con.close()
-    except sqlite3.Error:
+    except (OSError, TypeError, sqlite3.Error):
         return False
+
+
+def _nummer(pad):
+    """Het volgnummer van een reservekopie (de user_version, bytes 60-63 van een SQLite-bestand); 0 = van vóór 1.37.4, of onleesbaar."""
+    try:
+        with open(pad, "rb") as f:
+            return int.from_bytes(f.read(64)[60:], "big")
+    except OSError:
+        return 0
+
+
+def _oud_naar_nieuw(map_, patroon="leeravontuur-*.db"):
+    return sorted(map_.glob(patroon), key=lambda k: (_nummer(k), k.stat().st_mtime))
 
 
 def _ruim_op(map_, patroon, bewaar):
     """Houd alleen de nieuwste `bewaar` bestanden die op het patroon passen."""
     try:
-        bestanden = sorted(map_.glob(patroon), key=lambda k: k.stat().st_mtime)
-        for oud in bestanden[:-bewaar]:
+        for oud in _oud_naar_nieuw(map_, patroon)[:-bewaar]:
             oud.unlink()
     except OSError:
         pass
@@ -234,14 +253,17 @@ class Opslag:
     def open(cls, pad=None):
         """Opent de databank in de datamap en maakt (één keer per dag) een reservekopie.
 
-        Is het bestand beschadigd, dan wordt het opzij gezet en de nieuwste goede reservekopie teruggezet.
+        Is het bestand beschadigd, leeg of weg, dan komt de nieuwste goede reservekopie terug.
         Lukt openen helemaal niet: een databank in het geheugen + een melding."""
         pad = Path(pad) if pad else data_map() / BESTAND
         try:
             pad.parent.mkdir(parents=True, exist_ok=True)
             try:
-                opslag = cls(pad)
-                opslag.controleer()
+                if not pad.exists() or not pad.stat().st_size:
+                    opslag = cls._herstel(pad, "weg")
+                else:
+                    opslag = cls(pad)
+                    opslag.controleer()
             except sqlite3.DatabaseError as e:
                 if not _beschadigd(e):
                     raise
@@ -267,18 +289,25 @@ class Opslag:
         return Path(self.pad).parent / RESERVE
 
     def _kopie(self, naam):
-        """Een veilige kopie (sqlite-backup, ook terwijl de databank open is). Mag nooit crashen."""
+        """Een veilige kopie (sqlite-backup, ook terwijl de databank open is), of None. Mag nooit crashen. De vorige kopie met deze naam verdwijnt
+        pas als de nieuwe er heel staat."""
         if self.pad == ":memory:":
             return None
         try:
             map_ = self.reserve_map()
             map_.mkdir(parents=True, exist_ok=True)
-            doel = map_ / naam
-            kopie = sqlite3.connect(str(doel))
+            doel, bezig = map_ / naam, map_ / BEZIG
+            bezig.unlink(missing_ok=True)
+            kopie = sqlite3.connect(str(bezig))
             try:
                 self.con.backup(kopie)
+                kopie.execute(f"PRAGMA user_version = {max(map(_nummer, map_.glob('leeravontuur-*.db')), default=0) + 1}")
             finally:
                 kopie.close()
+            if not _goed(bezig):   # ook: nog geen enkel kind
+                bezig.unlink()
+                return None
+            bezig.replace(doel)
             return doel
         except (OSError, sqlite3.Error):
             return None
@@ -287,28 +316,30 @@ class Opslag:
         """Eén reservekopie per dag; de oudste verdwijnen (er blijven er DAGKOPIEEN)."""
         if self.pad == ":memory:":
             return
-        if not (self.reserve_map() / f"leeravontuur-{klok.dag()}.db").exists():
+        if not _goed(self.reserve_map() / f"leeravontuur-{klok.dag()}.db"):
             self._kopie(f"leeravontuur-{klok.dag()}.db")
         _ruim_op(self.reserve_map(), "leeravontuur-????-??-??.db", DAGKOPIEEN)
 
     @classmethod
-    def _herstel(cls, pad):
-        """Het bestand is beschadigd: zet het opzij en zet de nieuwste goede reservekopie terug."""
-        opzij = pad.with_name(f"{pad.name}.beschadigd-{klok.nu():%Y%m%d-%H%M%S}")
-        pad.replace(opzij)
-        kopieen = sorted((pad.parent / RESERVE).glob("leeravontuur-*.db"), key=lambda k: k.stat().st_mtime,
-                         reverse=True)
-        for kopie in kopieen:
-            if _goed(kopie):
-                shutil.copy2(kopie, pad)
-                opslag = cls(pad)
-                datum = klok.nu().fromtimestamp(kopie.stat().st_mtime).strftime("%d/%m/%Y %H:%M")
-                opslag.probleem = (f"De databank was beschadigd. De reservekopie van {datum} is teruggezet "
-                                   f"(het beschadigde bestand: {opzij.name}).")
-                return opslag
+    def _herstel(cls, pad, wat="beschadigd"):
+        """Het bestand is beschadigd of weg: zet de nieuwste goede reservekopie terug. Een beschadigd bestand blijft opzij bewaard."""
+        kopie = next((k for k in reversed(_oud_naar_nieuw(pad.parent / RESERVE)) if _goed(k)), None)
+        klaar = pad.with_name(BEZIG)
+        if kopie:   # eerst de kopie klaarzetten: lukt dat niet (volle schijf), dan is er nog niets veranderd
+            shutil.copy2(kopie, klaar)
+        opzij = None
+        if wat == "beschadigd":
+            opzij = pad.with_name(f"{pad.name}.beschadigd-{klok.nu():%Y%m%d-%H%M%S}")
+            pad.replace(opzij)
+        pad.with_name(f"{pad.name}-journal").unlink(missing_ok=True)   # hoort bij het oude bestand
+        if kopie:
+            klaar.replace(pad)
         opslag = cls(pad)
-        opslag.probleem = (f"De databank was beschadigd en er was geen reservekopie. Er is een nieuwe gestart "
-                           f"(het beschadigde bestand: {opzij.name}).")
+        bewaard = f" (het beschadigde bestand: {opzij.name})" if opzij else ""
+        if kopie:
+            opslag.probleem = (f"De databank was {wat}. De reservekopie van {klok.van_bestand(kopie):%d/%m/%Y %H:%M} is teruggezet{bewaard}.")
+        elif opzij:
+            opslag.probleem = f"De databank was beschadigd en er was geen reservekopie. Er is een nieuwe gestart{bewaard}."
         return opslag
 
     # ---- schema --------------------------------------------------------------
@@ -327,7 +358,10 @@ class Opslag:
         if huidig > len(MIGRATIES):
             raise OpslagFout("de databank is van een nieuwere versie van het programma")
         if 0 < huidig < len(MIGRATIES):  # een bestaande databank wordt omgezet: eerst een kopie
-            self._kopie(f"leeravontuur-voor-v{len(MIGRATIES)}.db")
+            if self.con.execute("SELECT 1 FROM kinderen LIMIT 1").fetchone() and \
+                    self.pad != ":memory:" and not self._kopie(f"leeravontuur-voor-v{len(MIGRATIES)}.db"):
+                self.controleer()   # beschadigd? Dan zet open() een reservekopie terug
+                raise OpslagFout("een reservekopie maken lukte niet; er is niets veranderd")
             _ruim_op(self.reserve_map(), "leeravontuur-voor-v*.db", MIGRATIEKOPIEEN)
         for nr in range(huidig + 1, len(MIGRATIES) + 1):
             try:
@@ -398,8 +432,7 @@ class Opslag:
         """Sluit de databank en ververst de reservekopie van vandaag (zo is een teruggezette kopie zo recent
         mogelijk: van de laatste keer dat het programma gewoon afgesloten werd)."""
         try:
-            if self.pad != ":memory:" and self.probleem is None:
-                self._kopie(f"leeravontuur-{klok.dag()}.db")
+            self._kopie(f"leeravontuur-{klok.dag()}.db")
         finally:
             self.con.close()
 

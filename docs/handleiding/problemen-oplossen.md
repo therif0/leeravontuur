@@ -35,9 +35,10 @@ programma gesloten is).
 - Elke dag wordt er een reservekopie gemaakt in `reserve/` (ververst als je het programma sluit). De kopieën van de
   laatste **7 dagen** blijven bewaard; de oudste verdwijnen vanzelf.
 - Vóór elke nieuwe versie van de databank (na een update) komt er ook een kopie (de laatste 3 blijven).
-- Is de databank **beschadigd** (bv. na een stroompanne), dan zet het programma het kapotte bestand opzij
-  (`leeravontuur.db.beschadigd-…`) en zet het **vanzelf** de nieuwste goede reservekopie terug. Bij het starten
+- Is de databank **beschadigd** (bv. na een stroompanne), **leeg of weg**, dan zet het programma **vanzelf** de nieuwste
+  goede reservekopie terug. Een beschadigd bestand blijft opzij bewaard (`leeravontuur.db.beschadigd-…`). Bij het starten
   meldt het dat. Je verliest dan hoogstens wat er na die kopie geoefend werd.
+- Wil je echt helemaal opnieuw beginnen? Verplaats dan de hele gegevensmap, ook `reserve/`.
 - Lukt bewaren helemaal niet (bv. een volle schijf), dan blijft het programma werken en meldt het in het hoofdmenu:
   "Je vooruitgang wordt nu niet bewaard".
 

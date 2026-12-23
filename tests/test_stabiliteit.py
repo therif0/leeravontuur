@@ -141,6 +141,8 @@ class TestDatabank(TempData):
         for dag in range(10):
             klok.zet(begin + timedelta(days=dag))
             o = Opslag.open(self.pad())
+            if not dag:
+                o.nieuw_kind("Mila", "5")
             o.sluit()
         kopieen = sorted(p.name for p in (Path(self.tmp.name) / "reserve").glob("leeravontuur-????-??-??.db"))
         self.assertEqual(len(kopieen), 7)
@@ -158,13 +160,105 @@ class TestDatabank(TempData):
         self.assertTrue(list(Path(self.tmp.name).glob("leeravontuur.db.beschadigd-*")))
         o.sluit()
 
-    def test_kopie_voor_migratie(self):
+    def met_mila(self):
+        o = Opslag.open(self.pad())
+        o.nieuw_kind("Mila", "5")
+        o.sluit()
+
+    def namen(self):
+        """Openen en sluiten: (de kinderen, de melding)."""
+        o = Opslag.open(self.pad())
+        uit = [k.naam for k in o.kinderen()], o.probleem
+        o.sluit()
+        return uit
+
+    def test_een_lege_of_verdwenen_databank_komt_terug(self):
+        """1.37.4: ze begon stil opnieuw, en bij het sluiten werd ook de goede kopie leeg."""
+        self.met_mila()
+        for weg in (lambda: self.pad().write_bytes(b""), self.pad().unlink):
+            weg()
+            namen, melding = self.namen()
+            self.assertEqual(namen, ["Mila"])
+            self.assertIn("De databank was weg. De reservekopie van", melding)
+        self.assertEqual(self.namen(), (["Mila"], None))
+
+    def test_een_nieuwe_installatie_zegt_niets(self):
+        self.assertEqual(self.namen(), ([], None))
+        self.assertEqual(list((Path(self.tmp.name) / "reserve").glob("*.db")), [])   # niets om te bewaren
+
+    def test_een_lege_databank_verdringt_geen_goede_kopie(self):
+        self.met_mila()
+        o = Opslag(self.pad())
+        o.verwijder_kind(o.kinderen()[0].id)
+        with mock.patch("leeravontuur.kern.opslag.DAGKOPIEEN", 2):
+            for dag in range(5):
+                klok.zet(datetime(2027, 1, 1 + dag, 9).astimezone())
+                o.dagkopie()
+        o.sluit()
+        self.pad().unlink()
+        self.assertEqual(self.namen()[0], ["Mila"])
+
+    def test_een_mislukte_kopie_laat_de_vorige_staan(self):
+        """De schijf loopt vol, of de computer valt uit tijdens het kopiëren."""
+        self.met_mila()
+        kopie = Path(self.tmp.name) / "reserve" / f"leeravontuur-{klok.dag()}.db"
+        eerst = kopie.read_bytes()
+        o = Opslag(self.pad())
+        with mock.patch("leeravontuur.kern.opslag._goed", return_value=False):
+            o.sluit()
+        self.assertEqual(kopie.read_bytes(), eerst)
+
+    def test_een_lege_kopie_telt_niet(self):
+        self.met_mila()
+        (Path(self.tmp.name) / "reserve" / "leeravontuur-2099-01-01.db").write_bytes(b"")
+        self.pad().write_bytes(b"kapot" * 100)
+        self.assertEqual(self.namen()[0], ["Mila"])
+
+    def test_de_klok_stond_fout(self):
+        """Een kopie met een datum in 2031 is niet voor altijd de nieuwste, en verdringt de andere niet."""
+        for jaar, naam in ((2031, "Mila"), (2026, "Anna"), (2025, "Bram")):
+            moment = datetime(jaar, 10, 1, 9).astimezone()
+            klok.zet(moment)
+            o = Opslag.open(self.pad())
+            o.nieuw_kind(naam, "5")
+            o.sluit()
+            os.utime(Path(self.tmp.name) / "reserve" / f"leeravontuur-{klok.dag()}.db", (moment.timestamp(),) * 2)
+        self.pad().write_bytes(b"kapot" * 100)
+        self.assertEqual(sorted(self.namen()[0]), ["Anna", "Bram", "Mila"])
+
+    def test_terugzetten_lukt_niet(self):
+        """Geen plaats voor de kopie: het beschadigde bestand blijft staan, zodat het de volgende keer wel kan."""
+        self.met_mila()
+        self.pad().write_bytes(b"kapot" * 100)
+        with mock.patch("shutil.copy2", side_effect=OSError("de schijf is vol")):
+            o = Opslag.open(self.pad())
+        self.assertIn("niet bewaard", o.probleem)
+        o.sluit()
+        self.assertEqual(self.pad().read_bytes(), b"kapot" * 100)
+        self.assertEqual(self.namen()[0], ["Mila"])
+
+    def oude_versie(self, *kinderen):
+        """Een databank van het eerste schema, met deze kinderen."""
         con = sqlite3.connect(str(self.pad()))
         con.execute("CREATE TABLE schema (versie INTEGER NOT NULL)")
         con.execute("INSERT INTO schema VALUES (1)")
         con.executescript(MIGRATIES[0])
+        con.executemany("INSERT INTO kinderen (id, naam, leerjaar, aangemaakt, gewijzigd) VALUES (?, ?, '5', '', '')", [(n, n) for n in kinderen])
         con.commit()
         con.close()
+
+    def test_geen_kopie_dan_geen_migratie(self):
+        self.oude_versie("Mila")
+        eerst = self.pad().read_bytes()
+        with mock.patch.object(Opslag, "_kopie", return_value=None):
+            o = Opslag.open(self.pad())
+        self.assertIn("er is niets veranderd", o.probleem)
+        o.sluit()
+        self.assertEqual(self.pad().read_bytes(), eerst)
+        self.assertEqual(self.namen(), (["Mila"], None))
+
+    def test_kopie_voor_migratie(self):
+        self.oude_versie("Mila")
         o = Opslag(self.pad())
         self.assertEqual(o.versie, len(MIGRATIES))
         self.assertTrue((Path(self.tmp.name) / "reserve" / f"leeravontuur-voor-v{len(MIGRATIES)}.db").exists())
