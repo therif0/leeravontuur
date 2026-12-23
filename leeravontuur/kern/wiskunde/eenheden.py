@@ -548,3 +548,5 @@ class Maten:
     @staticmethod
     def klad_voor(v):
         return None
+
+    oplossing_of_niets = klad_voor   # zonder klad ook geen uitwerking in stappen
