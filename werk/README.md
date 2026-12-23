@@ -90,3 +90,4 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 | [schermgrootte.md](afgewerkt/schermgrootte.md) | 0.44.0–0.44.1: het scherm Venster bij het opstarten; de meldingen van Oplossen in het vak Klad (#102) |
 | [datum-invoer.md](afgewerkt/datum-invoer.md) | 0.45.0: een datum kiezen in het ouderdeel, met een kalender (#105) |
 | [hint-vraagstukken.md](afgewerkt/hint-vraagstukken.md) | 0.45.1: de hint van Vraagstukken past helemaal, de teksten in de kern |
+<!-- proef CI -->
