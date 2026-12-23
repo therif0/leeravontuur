@@ -262,9 +262,25 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     `curriculum.gemengd_onderwerp(domein_id, label, id_=None)` (label `curriculum.GEMENGD`); sinds 0.99.8 ook onderaan
     elk domein van Wiskunde. Is `<domein>.gemengd` al bezet (Hoofdrekenen: dat is Snel gemengd, snelrekenen), dan
     krijgt het item een eigen id (`wiskunde.hoofdrekenen.door_elkaar`) en onthoudt Verder dat item via `menu`;
-  - **een examen bouwen** = de ouder kiest thema's/onderwerpen en het aantal, een `Reeksplan` met `Hulp.EXAMEN`,
-    dezelfde speler, en de `Uitslag` bewaren (dan pas een migratie). "Fris houden" (`herhaling.FRIS_HOUDEN`, na
-    `FRIS_DAGEN`) staat ook in het rapport.
+  - "fris houden" (`herhaling.FRIS_HOUDEN`, na `FRIS_DAGEN`) staat ook in het rapport.
+
+## Overhoring, toets en examen (de kern: `kern/toetsen/`, 1.26.0)
+Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md). Er zijn nog geen schermen: alleen de motor.
+- **Een toets hangt nooit af van wat een kind deed.** Alle toeval komt uit een startgetal: `matrijs.maak(regel, leerjaar, niveau, zaad)` geeft altijd
+  dezelfde vraag. Een onderwerp gebruikt dus altijd de `rng` die het krijgt, nooit `random` zelf, en geen verzameling (`set`) waarvan de volgorde telt.
+- **`matrijs.py`**: een `Regel` = onderwerp (+ maat), aantal per niveau, punten, menu-id en domein; de kern krijgt die 2 laatste van wie het leerplan
+  kent. `niveaus` zegt welke niveaus echt bestaan (dezelfde leerstof als het niveau ernaast telt niet, behalve bij Frans: daar verandert de taal),
+  `tekort` of er genoeg verschillende vragen zijn (`keer=2` = ook voor een variant B), `oordeel` wat een aantal vragen zegt.
+- **`voorstel.py`** maakt de eerste matrijs, **`raming.py`** de duur en de tijdslimiet, **`controles.py`** de meldingen voor de leraar. Alleen een
+  dubbele titel van een nieuwe toets is een `STOP`.
+- **`recept.py`**: `maak` (getypte vragen eerst, nooit 2 keer dezelfde), `naar_recept` en `van_recept` (precies dezelfde toets, of `AndereVragen` met
+  de nummers), `volgorde` per kind en `Toets.id`. Wat van buiten komt, wordt nagekeken: onzin = `ReceptFout`.
+- **`afdruk.py`**: de vingerafdruk telt alleen wat het kind ziet en wat juist is, zonder lege velden. Een nieuw veld in `Vraag` hoort er dus niet
+  vanzelf bij: ziet het kind het, zet het dan in `_zichtbaar`.
+- **Een nieuw onderwerp doet vanzelf mee.** Is het een andere manier van meten (van buiten leren), zet dan `in_toets = False`.
+- **Verandert een versie een vraag**, dan wordt `test_oude_recepten` rood (`tests/oude_recepten.json`). Dat mag: zet het in de CHANGELOG en vul bij dat
+  recept `anders_vanaf` in.
+- **Het grote bewijs** (1000 toetsen per leerjaar): `LEERAVONTUUR_TOETSEN=1000 python3 -m unittest tests.test_toets_kern`.
 
 ## Taal
 - **Teksten lezen** (`kern/taal/lezen.py`): een reeks = één tekst. Sinds 1.3.1 kiest het kind eerst zelf (`keuze`: 3 teksten die het

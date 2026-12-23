@@ -5,7 +5,7 @@
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** E1, de kern zonder schermen (1.26.0, branch `toetsen-e1`). Daarna stoppen met een pull request.
 - **Wacht op de ontwikkelaar:** "actie" voor E2.
-- **Bewijs:** `python3 -m unittest tests.test_toets_kern`, en 1000 toetsen per leerjaar met `python3 tools/toetsen_proef.py`.
+- **Bewijs:** `python3 -m unittest tests.test_toets_kern`, en 1000 toetsen per leerjaar met `LEERAVONTUUR_TOETSEN=1000` ervoor.
 - **Valkuilen:** een toets hangt nooit af van wat een kind deed; het toeval komt altijd uit het startgetal, nooit uit `random` zelf.
 
 ## Waarom
@@ -144,9 +144,9 @@ Het scherm na het wachtwoord: **Nieuwe toets · Mijn toetsen · Toets openen met
 Alleen een dubbele titel van een **nieuwe** toets houdt je tegen; bij al de rest beslist de leraar. Wat hij negeerde, staat in het overzicht. Een
 geïmporteerde toets houdt altijd zijn titel en ID, ook als die titel hier al bestaat: de lijst toont dan het ID ernaast.
 
-**Zonder Makkelijk.** *Makkelijk* is de leerstof van een jaar lager. In het 3de bestaat het dus voor geen enkel onderwerp, in het 4de niet voor 10. Is de
-leerstof van een jaar lager precies dezelfde (bv. *Teksten lezen* in het 4de), dan bestaat het ook niet echt; Frans heeft het dan wel, want daar staat
-de vraag op Makkelijk in het Nederlands. Zonder Makkelijk zijn alle vragen Normaal en begint de toets met de 2 kortste vragen.
+**Zonder Makkelijk.** *Makkelijk* is de leerstof van een jaar lager. In het 3de bestaat het dus voor geen enkel onderwerp. Is de leerstof van een jaar lager
+precies dezelfde (bv. *Teksten lezen* in het 4de), dan bestaat het ook niet echt; Frans heeft het dan wel, want daar staat de vraag op Makkelijk in het
+Nederlands. Geteld in 1.26.0: in het 4de hebben 22 van de 116 onderwerpen geen Makkelijk, in het 5de 6 van de 121 en in het 6de 6 van de 123. Zonder Makkelijk zijn alle vragen Normaal en begint de toets met de 2 kortste vragen.
 
 ### Hoe lang duurt een vraag?
 Eerst een vaste waarde per soort, zodat de raming er altijd is. Dit zijn **schattingen**, nog niet gemeten:

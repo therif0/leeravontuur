@@ -1,0 +1,184 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/toetsen/voorstel.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 56,
+ "source_sha256": "6bbe7b2d6a2b53c450150485155b2afb0f2d46d783c4ab1029c44ccdec1be8a8",
+ "purpose": "The matrix proposed for the chosen topics, per kind of test. The teacher may change everything.",
+ "details": "Uses the matrix, the stock of different questions and the estimate.",
+ "module_docstring": "De matrijs die een soort toets voorstelt voor de gekozen onderwerpen. De leraar mag alles veranderen.",
+ "imports": [
+  {
+   "module": "dataclasses",
+   "names": ["replace"],
+   "alias": null,
+   "line": 3,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["matrijs"],
+   "alias": null,
+   "line": 5,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/matrijs.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["raming"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/raming.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["tests/test_toets_kern.py"],
+ "module_calls": [],
+ "constants": [],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "voorstel",
+   "qualname": "voorstel",
+   "kind": "function",
+   "lines": [9, 26],
+   "params": [
+    {"name": "soort", "kind": "positional", "default": null, "annotation": null},
+    {"name": "titel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "regels", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kinderen", "kind": "positional", "default": "()", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "regels = de gekozen onderwerpen (Regel zonder aantal). Een toets geeft elk onderwerp minstens 5 vragen, een examen verdeelt zijn vragen eerlijk over de domeinen. Van een leestekst of een verhaal komt er één. MatrijsFout als een onderwerp i…",
+   "explanation": "A test gives each topic at least 5 questions, an exam divides over the domains, a text comes once; with a time limit where the kind has one.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::Matrijs", "lines": [14, 25]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_tekst", "lines": [15]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::kijk_na", "lines": [14]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::vragen_per_tekst", "lines": [18]},
+    {"target": "leeravontuur/kern/toetsen/raming.py::tijdslimiet", "lines": [26]},
+    {"target": "leeravontuur/kern/toetsen/raming.py::van_matrijs", "lines": [26]},
+    {"target": "leeravontuur/kern/toetsen/voorstel.py::_eerlijk", "lines": [23]},
+    {"target": "leeravontuur/kern/toetsen/voorstel.py::_past", "lines": [24]},
+    {"target": "leeravontuur/kern/toetsen/voorstel.py::_per_domein", "lines": [20]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.replace", "enumerate", "len", "max", "min", "round", "sum", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_toets_kern.py::DeControles.test_de_titel", "lines": [374]},
+    {"caller": "tests/test_toets_kern.py::DeControles.test_een_goede_toets", "lines": [330]},
+    {"caller": "tests/test_toets_kern.py::DeControles.test_niets_nagekeken_is_niet_goed", "lines": [335]},
+    {"caller": "tests/test_toets_kern.py::DeControles.test_wat_een_kind_deed", "lines": [389]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_begint_makkelijk_of_kort", "lines": [225, 227]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_het_voorstel", "lines": [239, 242]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_te_weinig_vragen", "lines": [266]},
+    {"caller": "tests/test_toets_kern.py::EenAnderRecept.setUpClass", "lines": [117]},
+    {"caller": "tests/test_toets_kern.py::HetId.setUp", "lines": [181]},
+    {"caller": "tests/test_toets_kern.py::willekeurig", "lines": [49]}
+   ]
+  },
+  {
+   "name": "verdeel",
+   "qualname": "verdeel",
+   "kind": "function",
+   "lines": [29, 32],
+   "params": [
+    {"name": "n", "kind": "positional", "default": null, "annotation": null},
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "n vragen over de niveaus: ongeveer 1 op 4 Makkelijk en de rest Normaal; zonder Makkelijk alles Normaal.",
+   "explanation": "n questions over the levels: about 1 in 4 Makkelijk.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::een_op_vier", "lines": [31]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::niveaus", "lines": [31]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/voorstel.py::_past", "lines": [37, 39]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_makkelijk", "lines": [220, 221]}
+   ]
+  },
+  {
+   "name": "_past",
+   "qualname": "_past",
+   "kind": "function",
+   "lines": [35, 39],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "n", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Zoveel vragen als gevraagd, of minder als het onderwerp er niet zoveel verschillende heeft.",
+   "explanation": "As many as asked, or fewer when the topic has too few different questions.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::tekort", "lines": [37]},
+    {"target": "leeravontuur/kern/toetsen/voorstel.py::verdeel", "lines": [37, 39]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.replace"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [24]}
+   ]
+  },
+  {
+   "name": "_eerlijk",
+   "qualname": "_eerlijk",
+   "kind": "function",
+   "lines": [42, 44],
+   "params": [
+    {"name": "totaal", "kind": "positional", "default": null, "annotation": null},
+    {"name": "delen", "kind": "positional", "default": null, "annotation": null},
+    {"name": "plaats", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Wat deel nummer plaats krijgt als je totaal eerlijk verdeelt (de eerste krijgen de rest).",
+   "explanation": "The share of one part in a fair division.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/voorstel.py::_per_domein", "lines": [54, 55]},
+    {"caller": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [23]}
+   ]
+  },
+  {
+   "name": "_per_domein",
+   "qualname": "_per_domein",
+   "kind": "function",
+   "lines": [47, 56],
+   "params": [
+    {"name": "regels", "kind": "positional", "default": null, "annotation": null},
+    {"name": "totaal", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Elk domein evenveel vragen, en binnen een domein elk onderwerp; nooit minder dan 1 per onderwerp.",
+   "explanation": "Every domain the same number, and within it every topic.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/voorstel.py::_eerlijk", "lines": [54, 55]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["enumerate", "len", "max"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [20]}
+   ]
+  }
+ ]
+}

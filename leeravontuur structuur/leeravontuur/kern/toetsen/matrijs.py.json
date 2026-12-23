@@ -1,0 +1,1054 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/toetsen/matrijs.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 257,
+ "source_sha256": "5478d00325f16c42b33b3d64a8b6b791632ccc6d9f87513503fe649c35a524e8",
+ "purpose": "The matrix of a test: per topic how many questions, at which level, for how many points; and what each topic can give.",
+ "details": "The core does not know the curriculum: the caller gives the menu id and the domain name with each row. For reading texts the count is the number of texts.",
+ "module_docstring": "De matrijs: per onderwerp hoeveel vragen, op welk niveau en voor hoeveel punten. En wat elk onderwerp kan geven.",
+ "imports": [
+  {
+   "module": "collections",
+   "names": ["namedtuple"],
+   "alias": null,
+   "line": 5,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "dataclasses",
+   "names": ["dataclass", "replace"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "fractions",
+   "names": ["Fraction"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "functools",
+   "names": ["lru_cache"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "itertools",
+   "names": ["chain", "combinations", "count"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "random", "names": [], "alias": null, "line": 10, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["catalogus", "leerjaren"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py", "leeravontuur/kern/leerjaren.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans",
+   "names": ["taalniveau"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/taalniveau.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["ONDERWERPEN"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["eenheden"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/eenheden.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["afdruk"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/afdruk.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/toetsen/controles.py",
+  "leeravontuur/kern/toetsen/raming.py",
+  "leeravontuur/kern/toetsen/recept.py",
+  "leeravontuur/kern/toetsen/voorstel.py",
+  "tests/test_toets_kern.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [
+    {"expr": "Soort", "lines": [28, 29, 30], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": ["collections.namedtuple", "dataclasses.dataclass", "functools.lru_cache"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "MAKKELIJK",
+   "line": 18,
+   "value_type": "Tuple",
+   "value_preview": "(0, 1)",
+   "explanation": "Place in leerjaren.NIVEAUS."
+  },
+  {
+   "name": "NORMAAL",
+   "line": 18,
+   "value_type": "Tuple",
+   "value_preview": "(0, 1)",
+   "explanation": "Place in leerjaren.NIVEAUS."
+  },
+  {
+   "name": "AANWIJZING_VANAF",
+   "line": 19,
+   "value_type": "Tuple",
+   "value_preview": "(5, 10)",
+   "explanation": "From 5 questions a hint."
+  },
+  {
+   "name": "OORDEEL_VANAF",
+   "line": 19,
+   "value_type": "Tuple",
+   "value_preview": "(5, 10)",
+   "explanation": "From 10 questions a judgement."
+  },
+  {
+   "name": "TEKST_TELT",
+   "line": 20,
+   "value_type": "Constant",
+   "value_preview": "5",
+   "explanation": "One text counts for at most this many questions."
+  },
+  {
+   "name": "GEEN",
+   "line": 21,
+   "value_type": "Tuple",
+   "value_preview": "('geen oordeel', 'aanwijzing', 'oordeel')",
+   "explanation": "No judgement."
+  },
+  {
+   "name": "AANWIJZING",
+   "line": 21,
+   "value_type": "Tuple",
+   "value_preview": "('geen oordeel', 'aanwijzing', 'oordeel')",
+   "explanation": "A hint."
+  },
+  {
+   "name": "OORDEEL",
+   "line": 21,
+   "value_type": "Tuple",
+   "value_preview": "('geen oordeel', 'aanwijzing', 'oordeel')",
+   "explanation": "A judgement."
+  },
+  {
+   "name": "PROEF",
+   "line": 22,
+   "value_type": "Constant",
+   "value_preview": "60",
+   "explanation": "Size of the fixed sample."
+  },
+  {
+   "name": "MEERKEUZE",
+   "line": 23,
+   "value_type": "Tuple",
+   "value_preview": "('meerkeuze', 'keuze', 'leestekst')",
+   "explanation": "Kinds of input where the child chooses."
+  },
+  {
+   "name": "Soort",
+   "line": 25,
+   "value_type": "Call",
+   "value_preview": "namedtuple('Soort', 'id naam vragen meest delen limiet')",
+   "explanation": "A kind of test and its proposal."
+  },
+  {
+   "name": "SOORTEN",
+   "line": 26,
+   "value_type": "DictComp",
+   "value_preview": "{s.id: s for s in (Soort('overhoring', 'Overhoring', 10, 10, 1, False…",
+   "explanation": "Quiz, test and exam."
+  },
+  {
+   "name": "Kenmerk",
+   "line": 32,
+   "value_type": "Call",
+   "value_preview": "namedtuple('Kenmerk', 'sleutel afdruk vraag')",
+   "explanation": "Key, fingerprint and question."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "MatrijsFout",
+   "qualname": "MatrijsFout",
+   "lines": [35, 36],
+   "bases": ["ValueError"],
+   "decorators": [],
+   "docstring": "Deze regel kan niet: het onderwerp doet niet mee, of dit niveau bestaat er niet.",
+   "explanation": "This row is not possible.",
+   "attributes": [],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::Matrijs.__post_init__", "lines": [65]},
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::kijk_na", "lines": [71, 76]}
+   ],
+   "methods": []
+  },
+  {
+   "name": "Regel",
+   "qualname": "Regel",
+   "lines": [40, 51],
+   "bases": [],
+   "decorators": ["dataclass(frozen=True)"],
+   "docstring": "Eén onderwerp in de matrijs. aantal = ((niveau, hoeveel), ...); bij een leestekst telt hoeveel de teksten.",
+   "explanation": "One topic in the matrix.",
+   "attributes": [
+    {"name": "vaardigheid", "line": 42, "scope": "class", "value_preview": null},
+    {"name": "aantal", "line": 43, "scope": "class", "value_preview": "()"},
+    {"name": "punten", "line": 44, "scope": "class", "value_preview": "1"},
+    {"name": "maat", "line": 45, "scope": "class", "value_preview": "''"},
+    {"name": "menu", "line": 46, "scope": "class", "value_preview": "''"},
+    {"name": "domein", "line": 47, "scope": "class", "value_preview": "''"}
+   ],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_kenmerken", "lines": [180]},
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_verschillend", "lines": [224]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [251]},
+    {"caller": "tests/test_toets_kern.py::<module>", "lines": [31, 32, 33, 34]},
+    {"caller": "tests/test_toets_kern.py::DeControles.test_variant_b", "lines": [363]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_begint_makkelijk_of_kort", "lines": [227]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_net_genoeg_vragen", "lines": [272]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_te_weinig_vragen", "lines": [259]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_wat_niet_meedoet", "lines": [212]},
+    {"caller": "tests/test_toets_kern.py::DeRaming.test_vaste_waarden.van", "lines": [299]},
+    {
+     "caller": "tests/test_toets_kern.py::HetLeerplan.test_elk_onderwerp_van_het_menu_kan_of_doet_bewust_niet_mee",
+     "lines": [414]
+    },
+    {"caller": "tests/test_toets_kern.py::alle_regels", "lines": [39, 40]}
+   ],
+   "methods": [
+    {
+     "name": "totaal",
+     "qualname": "Regel.totaal",
+     "kind": "property",
+     "lines": [50, 51],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "All questions (or texts) of this row.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["sum"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Matrijs",
+   "qualname": "Matrijs",
+   "lines": [55, 65],
+   "bases": [],
+   "decorators": ["dataclass(frozen=True)"],
+   "docstring": "",
+   "explanation": "Title, kind, grade, rows, time limit and number of parts.",
+   "attributes": [
+    {"name": "titel", "line": 56, "scope": "class", "value_preview": null},
+    {"name": "soort", "line": 57, "scope": "class", "value_preview": null},
+    {"name": "leerjaar", "line": 58, "scope": "class", "value_preview": null},
+    {"name": "regels", "line": 59, "scope": "class", "value_preview": "()"},
+    {"name": "limiet", "line": 60, "scope": "class", "value_preview": "None"},
+    {"name": "delen", "line": 61, "scope": "class", "value_preview": "1"}
+   ],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [268]},
+    {"caller": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [14, 25]},
+    {"caller": "tests/test_toets_kern.py::DeControles.test_elke_melding.m", "lines": [340]},
+    {"caller": "tests/test_toets_kern.py::DeControles.test_examen_per_domein", "lines": [359]},
+    {"caller": "tests/test_toets_kern.py::DeControles.test_variant_b", "lines": [364, 369]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_eerst_getypt", "lines": [252]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_lengte_en_alle_maten_samen", "lines": [284]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_makkelijk", "lines": [222]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_net_genoeg_vragen", "lines": [277]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_te_weinig_vragen", "lines": [260]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_vermijdt_wat_het_kind_pas_kreeg", "lines": [290]},
+    {"caller": "tests/test_toets_kern.py::willekeurig", "lines": [56]}
+   ],
+   "methods": [
+    {
+     "name": "__post_init__",
+     "qualname": "Matrijs.__post_init__",
+     "kind": "method",
+     "lines": [63, 65],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Refuses an unknown kind or grade.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::MatrijsFout", "lines": [65]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "kijk_na",
+   "qualname": "kijk_na",
+   "kind": "function",
+   "lines": [68, 76],
+   "params": [
+    {"name": "matrijs", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "MatrijsFout als een regel vraagt wat er niet is. Alleen bij een nieuwe toets: bij een recept tellen de vragen.",
+   "explanation": "MatrijsFout when a row asks for a level that does not exist; only for a new test.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::MatrijsFout", "lines": [71, 76]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::naam", "lines": [76]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::niveaus", "lines": [73]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [94]},
+    {"caller": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [14]}
+   ]
+  },
+  {
+   "name": "opsomming",
+   "qualname": "opsomming",
+   "kind": "function",
+   "lines": [81, 84],
+   "params": [
+    {"name": "stukken", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "[\"a\", \"b\", \"c\"] -> \"a, b en c\".",
+   "explanation": "\"a, b en c\".",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["str"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_makkelijk", "lines": [136]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_wie", "lines": [71]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::AndereVragen.__init__", "lines": [44]}
+   ]
+  },
+  {
+   "name": "naam",
+   "qualname": "naam",
+   "kind": "function",
+   "lines": [87, 88],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The name of the topic of a row; for a measure the measure.",
+   "calls": [
+    {"target": "leeravontuur/kern/catalogus.py::naam", "lines": [88]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_getypt", "lines": [148]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_makkelijk", "lines": [132]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_per_onderwerp", "lines": [81]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_verschillend", "lines": [168]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [101]},
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::kijk_na", "lines": [76]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::TeWeinigVragen.__init__", "lines": [31]}
+   ]
+  },
+  {
+   "name": "is_maten",
+   "qualname": "is_maten",
+   "kind": "function",
+   "lines": [91, 92],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Is this converting units?",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_andere_taal", "lines": [147]},
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_leerstof", "lines": [113]},
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::doet_mee", "lines": [102]},
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::maak", "lines": [156]}
+   ]
+  },
+  {
+   "name": "is_tekst",
+   "qualname": "is_tekst",
+   "kind": "function",
+   "lines": [95, 97],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een onderwerp waar een tekst altijd met al zijn vragen komt (Teksten lezen, Korte teksten, Taaldossier).",
+   "explanation": "Does a text always come with all its questions here?",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["bool", "getattr", "leeravontuur.kern.onderwerp.ONDERWERPEN.get"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_makkelijk", "lines": [132]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_verdeling", "lines": [122]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_verschillend", "lines": [168]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [107]},
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_verschillend", "lines": [225]},
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::heeft_getypt", "lines": [198]},
+    {"caller": "leeravontuur/kern/toetsen/raming.py::van_regel", "lines": [62]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [98]},
+    {"caller": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [15]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_eerst_getypt", "lines": [250]},
+    {"caller": "tests/test_toets_kern.py::ElkeToetsKlopt.klopt_met_de_matrijs", "lines": [92]},
+    {"caller": "tests/test_toets_kern.py::willekeurig", "lines": [53]}
+   ]
+  },
+  {
+   "name": "doet_mee",
+   "qualname": "doet_mee",
+   "kind": "function",
+   "lines": [100, 102],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Can this topic be in a test?",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_maten", "lines": [102]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["bool", "leeravontuur.kern.onderwerp.ONDERWERPEN.get"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_niveaus", "lines": [129]}
+   ]
+  },
+  {
+   "name": "_maten",
+   "qualname": "_maten",
+   "kind": "function",
+   "lines": [105, 108],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "jaar", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De eenheden van deze maat in dit leerjaar.",
+   "explanation": "The units of this measure in a grade.",
+   "calls": [
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::eenheden_voor", "lines": [107]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_leerstof", "lines": [117]},
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::maak", "lines": [157]}
+   ]
+  },
+  {
+   "name": "_leerstof",
+   "qualname": "_leerstof",
+   "kind": "function",
+   "lines": [111, 117],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "jaar", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Wat het kind in dit leerjaar bij dit onderwerp leert (om te vergelijken), of None als het er niet bestaat.",
+   "explanation": "What a grade learns for this topic, to compare levels; None if absent.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::_maten", "lines": [117]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_maten", "lines": [113]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "E.leerlijnen.parameters",
+     "lines": [115, 117],
+     "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "ONDERWERPEN[regel.vaardigheid].parameters",
+     "lines": [114],
+     "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_niveaus", "lines": [132]}
+   ]
+  },
+  {
+   "name": "niveaus",
+   "qualname": "niveaus",
+   "kind": "function",
+   "lines": [120, 124],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De niveaus die voor dit onderwerp echt bestaan in dit leerjaar. Een niveau met precies dezelfde leerstof als het niveau ernaast is geen ander niveau, behalve bij Frans: daar verandert de taal van de vraag mee.",
+   "explanation": "The levels that really exist for this topic in this grade.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::_niveaus", "lines": [124]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.replace"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_makkelijk", "lines": [132]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_verdeling", "lines": [122]},
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::kijk_na", "lines": [73]},
+    {"caller": "leeravontuur/kern/toetsen/voorstel.py::verdeel", "lines": [31]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_makkelijk", "lines": [216, 218, 219]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_net_genoeg_vragen", "lines": [273]},
+    {
+     "caller": "tests/test_toets_kern.py::HetLeerplan.test_elk_onderwerp_van_het_menu_kan_of_doet_bewust_niet_mee",
+     "lines": [415]
+    },
+    {"caller": "tests/test_toets_kern.py::alle_regels", "lines": [41]},
+    {"caller": "tests/test_toets_kern.py::willekeurig", "lines": [53]}
+   ]
+  },
+  {
+   "name": "_niveaus",
+   "qualname": "_niveaus",
+   "kind": "function",
+   "lines": [128, 141],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["lru_cache(maxsize=None)"],
+   "docstring": "",
+   "explanation": "The cached work of niveaus.",
+   "calls": [
+    {"target": "leeravontuur/kern/leerjaren.py::leerjaar_voor_niveau", "lines": [131]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::_andere_taal", "lines": [138]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::_leerstof", "lines": [132]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::doet_mee", "lines": [129]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["enumerate", "len", "range", "tuple", "zip"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::niveaus", "lines": [124]}
+   ]
+  },
+  {
+   "name": "_andere_taal",
+   "qualname": "_andere_taal",
+   "kind": "function",
+   "lines": [144, 148],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "niveau", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Staat de vraag op dit niveau in een andere taal dan op het niveau ernaast (Frans)?",
+   "explanation": "Is the question in another language than at the neighbouring level (French)?",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/taalniveau.py::taal_van", "lines": [147]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_maten", "lines": [147]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::kenmerken", "lines": [148]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["any"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_niveaus", "lines": [138]}
+   ]
+  },
+  {
+   "name": "maak",
+   "qualname": "maak",
+   "kind": "function",
+   "lines": [153, 158],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "niveau", "kind": "positional", "default": null, "annotation": null},
+    {"name": "zaad", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Eén losse vraag. Hetzelfde startgetal geeft altijd dezelfde vraag.",
+   "explanation": "One question; the same start number always gives the same question.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/taalniveau.py::pas_toe", "lines": [158]},
+    {"target": "leeravontuur/kern/leerjaren.py::leerjaar_voor_niveau", "lines": [155]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::_maten", "lines": [157]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_maten", "lines": [156]},
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::als_vraag", "lines": [157]},
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag", "lines": [157]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "ONDERWERPEN[regel.vaardigheid].maak",
+     "lines": [158],
+     "candidates": [
+      "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+      "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+      "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+     ],
+     "candidates_count": 3
+    }
+   ],
+   "external_calls": ["random.Random"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_kenmerk", "lines": [184]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [182]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_losse", "lines": [140]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_opnieuw", "lines": [304]},
+    {"caller": "tests/test_toets_kern.py::DeControles.test_wat_een_kind_deed", "lines": [390]},
+    {"caller": "tests/test_toets_kern.py::DeRaming.test_vaste_waarden.van", "lines": [299]}
+   ]
+  },
+  {
+   "name": "teksten",
+   "qualname": "teksten",
+   "kind": "function",
+   "lines": [161, 165],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "niveau", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "[(tekst-id, reeks)] waaruit een toets kan kiezen; reeks = \"vragen\" of \"vragen_b\".",
+   "explanation": "The (text, question set) pairs a test can choose from.",
+   "calls": [
+    {"target": "leeravontuur/kern/leerjaren.py::leerjaar_voor_niveau", "lines": [164]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "o.parameters",
+     "lines": [164],
+     "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "o.teksten_voor",
+     "lines": [164],
+     "candidates": [
+      "leeravontuur/kern/taal/lezen.py::TekstenLezen.teksten_voor",
+      "leeravontuur/kern/taal/taaldossier.py::Taaldossier.teksten_voor"
+     ],
+     "candidates_count": 2
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_verschillend", "lines": [226]},
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::vragen_per_tekst", "lines": [242]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_teksten", "lines": [112]},
+    {"caller": "tests/test_toets_kern.py::DeControles.test_variant_b", "lines": [367]}
+   ]
+  },
+  {
+   "name": "maak_tekst",
+   "qualname": "maak_tekst",
+   "kind": "function",
+   "lines": [168, 175],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "niveau", "kind": "positional", "default": null, "annotation": null},
+    {"name": "zaad", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
+    {"name": "reeks", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een tekst met al zijn vragen, of [] als die tekst niet (meer) bestaat.",
+   "explanation": "A text with all its questions, or [] if it no longer exists.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/taalniveau.py::pas_toe", "lines": [175]},
+    {"target": "leeravontuur/kern/leerjaren.py::leerjaar_voor_niveau", "lines": [174]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "o.vragen_van",
+     "lines": [174],
+     "candidates": ["leeravontuur/kern/taal/lezen.py::TekstenLezen.vragen_van"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "o.zoek_tekst",
+     "lines": [171],
+     "candidates": [
+      "leeravontuur/kern/taal/lezen.py::TekstenLezen.zoek_tekst",
+      "leeravontuur/kern/taal/taaldossier.py::Taaldossier.zoek_tekst"
+     ],
+     "candidates_count": 2
+    }
+   ],
+   "external_calls": ["random.Random"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::vragen_per_tekst", "lines": [242]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_opnieuw", "lines": [303]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_teksten", "lines": [118]}
+   ]
+  },
+  {
+   "name": "_kenmerken",
+   "qualname": "_kenmerken",
+   "kind": "function",
+   "lines": [179, 180],
+   "params": [
+    {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null},
+    {"name": "maat", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "niveau", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["lru_cache(maxsize=None)"],
+   "docstring": "",
+   "explanation": "The cached work of kenmerken.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::Regel", "lines": [180]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::_kenmerk", "lines": [180]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["range", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::kenmerken", "lines": [190]}
+   ]
+  },
+  {
+   "name": "_kenmerk",
+   "qualname": "_kenmerk",
+   "kind": "function",
+   "lines": [183, 185],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "niveau", "kind": "positional", "default": null, "annotation": null},
+    {"name": "zaad", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Key, fingerprint and question for one start number.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/afdruk.py::van_vraag", "lines": [185]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::maak", "lines": [184]}
+   ],
+   "unresolved_calls": [
+    {"expr": "Kenmerk", "lines": [185], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_kenmerken", "lines": [180]},
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_verschillend", "lines": [228]}
+   ]
+  },
+  {
+   "name": "kenmerken",
+   "qualname": "kenmerken",
+   "kind": "function",
+   "lines": [188, 190],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "niveau", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een vaste proef van PROEF vragen: genoeg om de duur en de soorten invoer van een onderwerp te kennen.",
+   "explanation": "A fixed sample of questions, to know duration and kinds of input.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::_kenmerken", "lines": [190]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_andere_taal", "lines": [148]},
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_verschillend", "lines": [228]},
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::heeft_getypt", "lines": [198]},
+    {"caller": "leeravontuur/kern/toetsen/raming.py::van_regel", "lines": [65]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_eerst_getypt", "lines": [250]}
+   ]
+  },
+  {
+   "name": "is_meerkeuze",
+   "qualname": "is_meerkeuze",
+   "kind": "function",
+   "lines": [193, 194],
+   "params": [
+    {"name": "v", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Choosing instead of typing?",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_getypt", "lines": [147]},
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::heeft_getypt", "lines": [198]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_losse", "lines": [143, 154]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_eerst_getypt", "lines": [250, 255]}
+   ]
+  },
+  {
+   "name": "heeft_getypt",
+   "qualname": "heeft_getypt",
+   "kind": "function",
+   "lines": [197, 198],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "niveau", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Does this topic also have typed questions?",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_meerkeuze", "lines": [198]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_tekst", "lines": [198]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::kenmerken", "lines": [198]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["any"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_getypt", "lines": [146]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_losse", "lines": [135]}
+   ]
+  },
+  {
+   "name": "tekort",
+   "qualname": "tekort",
+   "kind": "function",
+   "lines": [201, 212],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "keer", "kind": "positional", "default": "1", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Hoeveel verschillende vragen (of teksten) er zijn, als dat te weinig is voor `keer` toetsen met deze regel zonder herhaling. Genoeg = None. Niveaus delen soms vragen: elke groep niveaus moet er samen genoeg hebben.",
+   "explanation": "How many different questions there are when that is too few for `keer` tests, else None; checks every group of levels, since levels share questions.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::verschillend", "lines": [206]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["itertools.combinations", "len", "range", "set", "sum"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_verschillend", "lines": [166]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [177]},
+    {"caller": "leeravontuur/kern/toetsen/voorstel.py::_past", "lines": [37]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_eerst_getypt", "lines": [253]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_net_genoeg_vragen", "lines": [275]},
+    {"caller": "tests/test_toets_kern.py::DeMatrijs.test_te_weinig_vragen", "lines": [261]},
+    {"caller": "tests/test_toets_kern.py::willekeurig", "lines": [57]}
+   ]
+  },
+  {
+   "name": "verschillend",
+   "qualname": "verschillend",
+   "kind": "function",
+   "lines": [215, 218],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "niveau", "kind": "positional", "default": null, "annotation": null},
+    {"name": "genoeg", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "{sleutel: zaad} van minstens `genoeg` verschillende vragen, of van alle als er minder zijn (bij een tekst: zonder zaad).",
+   "explanation": "Different questions of a topic at a level, with their start numbers.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::_verschillend", "lines": [218]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::tekort", "lines": [206]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [163]}
+   ]
+  },
+  {
+   "name": "_verschillend",
+   "qualname": "_verschillend",
+   "kind": "function",
+   "lines": [222, 237],
+   "params": [
+    {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null},
+    {"name": "maat", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "niveau", "kind": "positional", "default": null, "annotation": null},
+    {"name": "genoeg", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["lru_cache(maxsize=None)"],
+   "docstring": "Lang niets nieuws = dat zijn ze allemaal.",
+   "explanation": "The cached work: keeps drawing until enough, or until nothing new comes for a long time.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::Regel", "lines": [224]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::_kenmerk", "lines": [228]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_tekst", "lines": [225]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::kenmerken", "lines": [228]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::teksten", "lines": [226]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["enumerate", "itertools.chain", "itertools.count", "len", "set"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::verschillend", "lines": [218]}
+   ]
+  },
+  {
+   "name": "vragen_per_tekst",
+   "qualname": "vragen_per_tekst",
+   "kind": "function",
+   "lines": [240, 243],
+   "params": [
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "niveau", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(minst, meest, gemiddeld) vragen die bij één tekst horen, voor naast de keuze van de leraar.",
+   "explanation": "Fewest, most and average questions per text.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::maak_tekst", "lines": [242]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::teksten", "lines": [242]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["fractions.Fraction", "len", "max", "min", "sum"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [109]},
+    {"caller": "leeravontuur/kern/toetsen/raming.py::van_regel", "lines": [63]},
+    {"caller": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [18]}
+   ]
+  },
+  {
+   "name": "een_op_vier",
+   "qualname": "een_op_vier",
+   "kind": "function",
+   "lines": [246, 248],
+   "params": [
+    {"name": "n", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Zoveel van de n vragen zijn best Makkelijk.",
+   "explanation": "How many of n questions are best Makkelijk.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_verdeling", "lines": [124]},
+    {"caller": "leeravontuur/kern/toetsen/voorstel.py::verdeel", "lines": [31]}
+   ]
+  },
+  {
+   "name": "oordeel",
+   "qualname": "oordeel",
+   "kind": "function",
+   "lines": [253, 257],
+   "params": [
+    {"name": "los", "kind": "positional", "default": null, "annotation": null},
+    {"name": "per_tekst", "kind": "positional", "default": "()", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Wat zoveel vragen over een onderwerp (of een domein) zeggen. los = het aantal losse vragen, per_tekst = van elke tekst het aantal vragen. Eén tekst telt voor hoogstens TEKST_TELT: wie die niet begrijpt, mist alles samen.",
+   "explanation": "What so many questions say: nothing, a hint or a judgement; one text counts for at most 5.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["min", "sum"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_genoeg", "lines": [117]},
+    {"caller": "tests/test_toets_kern.py::DeRaming.test_het_oordeel", "lines": [319, 320, 321, 322]}
+   ]
+  }
+ ]
+}
