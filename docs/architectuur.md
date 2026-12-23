@@ -69,7 +69,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - Avatar: pixel-art als data in `inhoud/avatar/onderdelen.json`, samengesteld door `kern/avatar.py` (raster van
   '#rrggbb'/None), getekend door `terminal/avatar.py` (▀-halfblokken; kleurparen via `thema.pixel`).
   Het oefenmaatje (`terminal/maatje.py`) gebruikt de pixel-avatar waar plaats is, anders een tekstgezichtje.
-  De optionele lagen gezicht, kleding, handvoorwerp en aura staan ook in avatarconfiguratie en outfits; oude
+  Een achtergrond (16×16, achter alles) en een huisdier (5 breed, onderaan links) hebben een eigen palet. Een terminal
+  met minder dan 256 kleurparen toont geen achtergrond; `thema.nieuw_beeld` maakt paren vrij bij elk nieuw scherm.
+  De optionele lagen gezicht, kleding, handvoorwerp, aura, achtergrond en huisdier staan ook in avatarconfiguratie en outfits; oude
   configuraties krijgen voor nieuwe lagen automatisch `None`, zonder databankmigratie.
   Nieuwe onderdelen: tests controleren het raster, het gezicht, de ankers en combinaties van de lagen.
 

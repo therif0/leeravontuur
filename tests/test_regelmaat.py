@@ -1,4 +1,4 @@
-"""1.4.0 (werk/motivatie.md): het dagdoel, de week in het hoofdmenu, het rapport en de winkel (kern/regelmaat.py)."""
+"""1.4.0 (werk/afgewerkt/motivatie.md): het dagdoel, de week in het hoofdmenu, het rapport en de winkel (kern/regelmaat.py)."""
 
 import curses
 import unittest

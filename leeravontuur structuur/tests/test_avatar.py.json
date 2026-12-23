@@ -3,8 +3,8 @@
  "path": "tests/test_avatar.py",
  "kind": "test",
  "layer": "tests",
- "lines": 163,
- "source_sha256": "87dbc32b65db5de4e335f67e74dee6ea32d596996a55091e71f4ff15c8bd5035",
+ "lines": 179,
+ "source_sha256": "d281f3a62c674a45f601f1e232a1415e129eb331d55d09b51757c05b3b4e5193",
  "purpose": "Tests the avatar parts, the points rules and the avatar screens.",
  "details": "TestAvatar checks every combination of parts draws, face anchors lie on the body, expressions differ, invalid configs are repaired and the buddy reactions; TestPunten checks the points rules (kern/punten) and the effect of a Sessie on the balance; TestSchermen plays a perfect series and the avatar hub on the fake screen.",
  "module_docstring": "",
@@ -62,7 +62,7 @@
    "resolves_to": ["tests/test_schermen.py"],
    "internal": true
   },
-  {"module": "curses", "names": [], "alias": null, "line": 158, "resolves_to": [], "internal": false},
+  {"module": "curses", "names": [], "alias": null, "line": 174, "resolves_to": [], "internal": false},
   {
    "module": "test_schermen",
    "names": ["ESC", "OK", "Basis", "hm", "naar"],
@@ -96,7 +96,7 @@
   {
    "name": "TestAvatar",
    "qualname": "TestAvatar",
-   "lines": [21, 100],
+   "lines": [21, 116],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -146,10 +146,31 @@
      "called_by": []
     },
     {
+     "name": "test_een_achtergrond_vult_alles_en_een_huisdier_past_in_de_hoek",
+     "qualname": "TestAvatar.test_een_achtergrond_vult_alles_en_een_huisdier_past_in_de_hoek",
+     "kind": "method",
+     "lines": [54, 68],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A background covers all 256 pixels; a pet stays in the 5x6 corner; each palette letter is used.",
+     "calls": [
+      {"target": "leeravontuur/kern/avatar.py::onderdelen", "lines": [55]},
+      {"target": "leeravontuur/kern/avatar.py::teken", "lines": [58, 59, 63]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertLessEqual", ".assertTrue", "any", "len", "max", "range", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_zeldzame_en_combineerbare_lagen_samen",
      "qualname": "TestAvatar.test_zeldzame_en_combineerbare_lagen_samen",
      "kind": "method",
-     "lines": [54, 59],
+     "lines": [70, 75],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -158,8 +179,8 @@
      "docstring": "",
      "explanation": "Rare and combinable layers together.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::onderdelen", "lines": [57]},
-      {"target": "leeravontuur/kern/avatar.py::teken", "lines": [58]}
+      {"target": "leeravontuur/kern/avatar.py::onderdelen", "lines": [73]},
+      {"target": "leeravontuur/kern/avatar.py::teken", "lines": [74]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", "len"],
@@ -170,7 +191,7 @@
      "name": "test_haar_en_hoeden_vullen_de_breedte",
      "qualname": "TestAvatar.test_haar_en_hoeden_vullen_de_breedte",
      "kind": "method",
-     "lines": [61, 66],
+     "lines": [77, 82],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -179,7 +200,7 @@
      "docstring": "",
      "explanation": "Hair and hats fill the width.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::onderdelen", "lines": [62]}
+      {"target": "leeravontuur/kern/avatar.py::onderdelen", "lines": [78]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", "len"],
@@ -190,7 +211,7 @@
      "name": "test_gezicht_op_het_lijf",
      "qualname": "TestAvatar.test_gezicht_op_het_lijf",
      "kind": "method",
-     "lines": [68, 82],
+     "lines": [84, 98],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -199,7 +220,7 @@
      "docstring": "Ogen, neus en mond moeten bij elke vorm op het lijf staan (de ankers kloppen).",
      "explanation": "For every body shape the eye, nose and mouth anchors fall on body pixels.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::onderdelen", "lines": [70]}
+      {"target": "leeravontuur/kern/avatar.py::onderdelen", "lines": [86]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", "enumerate"],
@@ -210,7 +231,7 @@
      "name": "test_uitdrukkingen_verschillen",
      "qualname": "TestAvatar.test_uitdrukkingen_verschillen",
      "kind": "method",
-     "lines": [84, 89],
+     "lines": [100, 105],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -219,8 +240,8 @@
      "docstring": "",
      "explanation": "Different expressions draw different pictures.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::onderdelen", "lines": [85]},
-      {"target": "leeravontuur/kern/avatar.py::teken", "lines": [85]}
+      {"target": "leeravontuur/kern/avatar.py::onderdelen", "lines": [101]},
+      {"target": "leeravontuur/kern/avatar.py::teken", "lines": [101]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertNotEqual"],
@@ -231,7 +252,7 @@
      "name": "test_geldig",
      "qualname": "TestAvatar.test_geldig",
      "kind": "method",
-     "lines": [91, 94],
+     "lines": [107, 110],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -240,7 +261,7 @@
      "docstring": "",
      "explanation": "A config with unknown parts is repaired to the defaults for those layers; None gives the default config.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [92, 94]}
+      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [108, 110]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -251,7 +272,7 @@
      "name": "test_reactie",
      "qualname": "TestAvatar.test_reactie",
      "kind": "method",
-     "lines": [96, 100],
+     "lines": [112, 116],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -260,7 +281,7 @@
      "docstring": "",
      "explanation": "The buddy reaction: proud after a streak, happy after one correct, and a hint about columns for the 'factor_10' thinking error.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::reactie", "lines": [97, 98, 99, 100]}
+      {"target": "leeravontuur/kern/avatar.py::reactie", "lines": [113, 114, 115, 116]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn"],
@@ -272,7 +293,7 @@
   {
    "name": "TestPunten",
    "qualname": "TestPunten",
-   "lines": [103, 124],
+   "lines": [119, 140],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -284,7 +305,7 @@
      "name": "test_regels",
      "qualname": "TestPunten.test_regels",
      "kind": "method",
-     "lines": [104, 112],
+     "lines": [120, 128],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -293,7 +314,7 @@
      "docstring": "",
      "explanation": "voor_antwoord awards 10 points for a correct answer, 5 for a correct one after a second chance, and 20 for a harder level.",
      "calls": [
-      {"target": "leeravontuur/kern/punten.py::voor_antwoord", "lines": [105, 106, 107, 108, 109, 110, 111]}
+      {"target": "leeravontuur/kern/punten.py::voor_antwoord", "lines": [121, 122, 123, 124, 125, 126, 127]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -304,7 +325,7 @@
      "name": "test_sessie_en_op_rij",
      "qualname": "TestPunten.test_sessie_en_op_rij",
      "kind": "method",
-     "lines": [114, 124],
+     "lines": [130, 140],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -313,31 +334,31 @@
      "docstring": "",
      "explanation": "A Sessie stores points per correct answer, tracks the streak and awards bonuses; the balance in storage matches.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [115]},
-      {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [117]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [131]},
+      {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [133]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.nieuw_kind",
-       "lines": [116],
+       "lines": [132],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       },
       {
        "expr": "o.punten_log",
-       "lines": [124],
+       "lines": [140],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_log"],
        "candidates_count": 1
       },
       {
        "expr": "o.punten_saldo",
-       "lines": [123],
+       "lines": [139],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
        "candidates_count": 1
       },
       {
        "expr": "ses.antwoord",
-       "lines": [119, 121],
+       "lines": [135, 137],
        "candidates": [
         "leeravontuur/kern/frans/tijden.py::TijdZin.antwoord",
         "leeravontuur/kern/frans/werkwoorden.py::FrZin.antwoord",
@@ -358,7 +379,7 @@
   {
    "name": "TestSchermen",
    "qualname": "TestSchermen",
-   "lines": [127, 154],
+   "lines": [143, 170],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -370,7 +391,7 @@
      "name": "test_perfecte_reeks_met_punten",
      "qualname": "TestSchermen.test_perfecte_reeks_met_punten",
      "kind": "method",
-     "lines": [128, 141],
+     "lines": [144, 157],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -379,18 +400,18 @@
      "docstring": "",
      "explanation": "Plays a series of ten unit-conversion questions all correct and checks the perfect-series bonus and the points text.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::Omzetting", "lines": [130]}
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::Omzetting", "lines": [146]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.punten_saldo",
-       "lines": [138],
+       "lines": [154],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [135],
+       "lines": [151],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -417,7 +438,7 @@
      "name": "test_mijn_avatar",
      "qualname": "TestSchermen.test_mijn_avatar",
      "kind": "method",
-     "lines": [143, 148],
+     "lines": [159, 164],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -426,12 +447,12 @@
      "docstring": "",
      "explanation": "The 'Mijn avatar' hub shows the shop entry and the points.",
      "calls": [
-      {"target": "tests/test_avatar.py::curses_rechts", "lines": [144]}
+      {"target": "tests/test_avatar.py::curses_rechts", "lines": [160]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [144],
+       "lines": [160],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -448,7 +469,7 @@
      "name": "test_avatar_uit",
      "qualname": "TestSchermen.test_avatar_uit",
      "kind": "method",
-     "lines": [150, 154],
+     "lines": [166, 170],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -460,7 +481,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [152],
+       "lines": [168],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -481,7 +502,7 @@
    "name": "curses_rechts",
    "qualname": "curses_rechts",
    "kind": "function",
-   "lines": [157, 159],
+   "lines": [173, 175],
    "params": [],
    "returns": null,
    "decorators": [],
@@ -492,7 +513,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_avatar.py::TestSchermen.test_mijn_avatar", "lines": [144]}
+    {"caller": "tests/test_avatar.py::TestSchermen.test_mijn_avatar", "lines": [160]}
    ]
   }
  ]

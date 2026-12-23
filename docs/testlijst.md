@@ -3,7 +3,12 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.8.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.9.0.
+
+## 0k. Nieuw in 1.9.0 (± 5 minuten, met het kind)
+- [ ] **Winkel › Achtergronden** en **Huisdieren:** loop door de lijst; rechts verandert de avatar mee. Zie je wat het moet voorstellen?
+- [ ] **Koop er een en trek hem aan:** hij staat in het hoofdmenu en naast elke oefening. In de kast kan hij weer uit.
+- [ ] **De prijzen:** vindt het kind ze haalbaar, of te ver weg?
 
 ## 0j. Nieuw in 1.8.0 (± 10 minuten, met het kind)
 - [ ] **Frans › Cultuur:** doe een reeks van elk van de drie. Klopt elk weetje? Vanaf *Normaal* is alles in het Frans; `F4` toont het Nederlands.

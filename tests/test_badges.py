@@ -1,4 +1,4 @@
-"""1.6.0 (werk/motivatie.md): de badges, de trofeeënbalk in het hoofdmenu en de items die erbij horen (kern/badges.py)."""
+"""1.6.0 (werk/afgewerkt/motivatie.md): de badges, de trofeeënbalk in het hoofdmenu en de items die erbij horen (kern/badges.py)."""
 
 import random
 import unittest

@@ -14,12 +14,18 @@ def kan_pixels(scherm):
             and thema.pixels_mogelijk())
 
 
+def _raster(config, uitdrukking):
+    if (config or {}).get("achtergrond") and not thema.achtergrond_mogelijk():
+        config = dict(config, achtergrond=None)
+    return A.teken(config, uitdrukking)
+
+
 def teken(scherm, y, x, config, uitdrukking="normaal"):
     """Tekent de avatar met de linkerbovenhoek op (y, x). Geeft de hoogte in regels terug."""
     if not kan_pixels(scherm):
         scherm.put(y, x, A.TEKSTGEZICHT.get(uitdrukking, A.TEKSTGEZICHT["normaal"]), "accent")
         return 1
-    raster = A.teken(config, uitdrukking)
+    raster = _raster(config, uitdrukking)
     for r in range(0, A.GROOTTE, 2):
         for c in range(A.GROOTTE):
             boven, onder = raster[r][c], raster[r + 1][c]
@@ -37,7 +43,7 @@ def teken_groot(scherm, y, x, config, uitdrukking="normaal"):
     if not kan_pixels(scherm):
         scherm.put(y, x, A.TEKSTGEZICHT.get(uitdrukking, A.TEKSTGEZICHT["normaal"]), "accent")
         return 1
-    raster = A.teken(config, uitdrukking)
+    raster = _raster(config, uitdrukking)
     for r, rij in enumerate(raster):
         for c, kleur in enumerate(rij):
             if kleur:

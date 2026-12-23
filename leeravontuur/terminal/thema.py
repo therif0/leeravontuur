@@ -6,6 +6,7 @@ nooit de enige aanwijzing is.
 """
 
 import curses
+from functools import lru_cache
 
 # de zinsdelen (Taal, docs/taal.md): één vaste kleur per label, altijd met de afkorting erbij. Als een markeerstift
 # (de ontwikkelaar, 8/11: de kleuren van de stiften thuis): zwarte tekst op een lichte achtergrond. pv geel, o blauw,
@@ -175,6 +176,7 @@ def _rgb(hexkleur):
     return tuple(int(hexkleur[i:i + 2], 16) for i in (1, 3, 5))
 
 
+@lru_cache(maxsize=None)
 def _naar_256(hexkleur):
     r, g, b = _rgb(hexkleur)
     stap = lambda c: 0 if c < 48 else 1 if c < 115 else (c - 35) // 40
@@ -189,6 +191,7 @@ def _naar_256(hexkleur):
     return 232 + gi_ if fout_grijs < fout_kubus else kubus
 
 
+@lru_cache(maxsize=None)
 def _naar_8(hexkleur):
     r, g, b = _rgb(hexkleur)
     beste = min(_ACHT_RGB, key=lambda n: sum((a - c) ** 2 for a, c in zip((r, g, b), _ACHT_RGB[n])))
@@ -215,37 +218,50 @@ def _pixelkleur(rol, thema_naam, veel):
     return _kleur(spec, veel, -1)
 
 
+def _paar(voor, achter):
+    """Het kleurpaar voor deze twee kleurnummers, gemaakt als het nog niet bestaat. 0 als de paren op zijn."""
+    if (voor, achter) not in _paren:
+        nummer = _EERSTE + len(_paren)
+        try:
+            if nummer >= curses.COLOR_PAIRS:
+                return 0
+            curses.init_pair(nummer, voor, achter)
+            _paren[voor, achter] = curses.color_pair(nummer)
+        except curses.error:
+            return 0
+    return _paren[voor, achter]
+
+
+def nieuw_beeld():
+    """Bij het begin van een scherm: zijn meer dan de helft van de paren op, begin dan opnieuw. Alles wordt toch
+    opnieuw getekend, dus geen enkele pixel houdt een oude kleur."""
+    if _paren and len(_paren) > (curses.COLOR_PAIRS - _EERSTE) // 2:
+        _paren.clear()
+
+
+def achtergrond_mogelijk():
+    """Een achtergrond achter de avatar vraagt veel kleurparen: een oude terminal (8 kleuren, 64 paren) heeft er te
+    weinig, en toont de avatar dan zonder."""
+    try:
+        return curses.COLOR_PAIRS >= 256
+    except (curses.error, AttributeError):
+        return False
+
+
 def rol_pixel(boven, onder=None, thema_naam="standaard"):
     """Curses-attribuut voor een halfblok met de kleuren van twee pixelrollen ("vulling", "rand", "lijn" of None)
     in dit thema. 0 als het niet kan (bv. de kleurparen zijn op)."""
-    sleutel = ("rol", thema_naam, boven, onder)
-    if sleutel in _paren:
-        return _paren[sleutel]
     try:
         veel = curses.COLORS >= 256
-        nummer = _EERSTE + len(_paren)
-        if nummer >= curses.COLOR_PAIRS:
-            return 0
-        curses.init_pair(nummer, _pixelkleur(boven, thema_naam, veel), _pixelkleur(onder, thema_naam, veel))
-        _paren[sleutel] = curses.color_pair(nummer)
+        return _paar(_pixelkleur(boven, thema_naam, veel), _pixelkleur(onder, thema_naam, veel))
     except curses.error:
-        _paren[sleutel] = 0
-    return _paren[sleutel]
+        return 0
 
 
 def pixel(voor, achter=None):
     """Curses-attribuut voor een halfblok met deze voorgrond- en achtergrondkleur ('#rrggbb' of None)."""
-    sleutel = (voor, achter)
-    if sleutel in _paren:
-        return _paren[sleutel]
     try:
-        veel = curses.COLORS >= 256
-        omzet = _naar_256 if veel else _naar_8
-        nummer = _EERSTE + len(_paren)
-        if nummer >= curses.COLOR_PAIRS:
-            return 0
-        curses.init_pair(nummer, omzet(voor), omzet(achter) if achter else -1)
-        _paren[sleutel] = curses.color_pair(nummer)
+        omzet = _naar_256 if curses.COLORS >= 256 else _naar_8
+        return _paar(omzet(voor), omzet(achter) if achter else -1)
     except curses.error:
-        _paren[sleutel] = 0
-    return _paren[sleutel]
+        return 0

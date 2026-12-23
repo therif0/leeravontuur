@@ -3,9 +3,9 @@
  "based_on_commit": "9dc2d3f",
  "note": "Every tracked file of the repository (except this folder). 'explained: false' = generated or legal text, listed only.",
  "counts": {
-  "files": 821,
-  "explained": 644,
-  "not_explained": 177
+  "files": 823,
+  "explained": 645,
+  "not_explained": 178
  },
  "files": [
   {
@@ -48,7 +48,7 @@
    "path": "CHANGELOG.md",
    "kind": "markdown",
    "layer": "root",
-   "lines": 1803,
+   "lines": 1809,
    "explained": true,
    "purpose": "The changelog in plain language: what changed per version for the child and the parent, newest first (0.28.0 down to 0.11).",
    "counterpart": "leeravontuur structuur/CHANGELOG.md.json",
@@ -63,7 +63,7 @@
     "tools/uitgave.py",
     "werk/afgewerkt/schermen-inventaris.md"
    ],
-   "words": 25136
+   "words": 25220
   },
   {
    "path": "CLAUDE.md",
@@ -247,7 +247,7 @@
    "path": "docs/architectuur.md",
    "kind": "markdown",
    "layer": "docs",
-   "lines": 608,
+   "lines": 610,
    "explained": true,
    "purpose": "The architecture in detail: the long-form rules that CLAUDE.md summarises.",
    "counterpart": "leeravontuur structuur/docs/architectuur.md.json",
@@ -266,7 +266,7 @@
     "werk/afgewerkt/schermen.md",
     "werk/afgewerkt/schermgrootte.md"
    ],
-   "words": 8647
+   "words": 8683
   },
   {
    "path": "docs/bijbel.md",
@@ -309,7 +309,7 @@
    "path": "docs/handleiding/avatar-en-winkel.md",
    "kind": "markdown",
    "layer": "docs",
-   "lines": 95,
+   "lines": 104,
    "explained": true,
    "purpose": "Handbook page about the avatar, the shop and the wardrobe.",
    "counterpart": "leeravontuur structuur/docs/handleiding/avatar-en-winkel.md.json",
@@ -318,7 +318,7 @@
     "docs/handleiding/opties.md",
     "docs/handleiding/ouderdeel.md"
    ],
-   "words": 846
+   "words": 934
   },
   {
    "path": "docs/handleiding/beelden/avatar-badges.svg",
@@ -366,10 +366,19 @@
    "counterpart": null
   },
   {
+   "path": "docs/handleiding/beelden/avatar-huisdier.svg",
+   "kind": "image",
+   "layer": "docs",
+   "lines": 553,
+   "explained": false,
+   "purpose": "A generated handbook screenshot (made by docs/tools/schermafdrukken.py or klokvenster_foto.py), not explained.",
+   "counterpart": null
+  },
+  {
    "path": "docs/handleiding/beelden/avatar-kast.svg",
    "kind": "image",
    "layer": "docs",
-   "lines": 358,
+   "lines": 364,
    "explained": false,
    "purpose": "A generated handbook screenshot (made by docs/tools/schermafdrukken.py or klokvenster_foto.py), not explained.",
    "counterpart": null
@@ -387,7 +396,7 @@
    "path": "docs/handleiding/beelden/avatar-winkel.svg",
    "kind": "image",
    "layer": "docs",
-   "lines": 37,
+   "lines": 41,
    "explained": false,
    "purpose": "A generated handbook screenshot (made by docs/tools/schermafdrukken.py or klokvenster_foto.py), not explained.",
    "counterpart": null
@@ -2459,7 +2468,7 @@
    "path": "docs/testlijst.md",
    "kind": "markdown",
    "layer": "docs",
-   "lines": 353,
+   "lines": 358,
    "explained": true,
    "purpose": "The parent's test list (about 15 minutes) to go through after each new version: a checklist per area.",
    "counterpart": "leeravontuur structuur/docs/testlijst.md.json",
@@ -2477,7 +2486,7 @@
     "werk/afgewerkt/schermgrootte.md",
     "werk/zelfstandig.md"
    ],
-   "words": 5632
+   "words": 5703
   },
   {
    "path": "docs/todo.md",
@@ -2539,7 +2548,7 @@
    "path": "docs/tools/scenarios.py",
    "kind": "python",
    "layer": "docs",
-   "lines": 1494,
+   "lines": 1517,
    "explained": true,
    "purpose": "The list of screenshots for the handbook: per image the keys the program receives and when to photograph.",
    "counterpart": "leeravontuur structuur/docs/tools/scenarios.py.json",
@@ -2555,7 +2564,7 @@
     "leeravontuur/venster/klokbeeld.py"
    ],
    "imported_by": [],
-   "functions": 139,
+   "functions": 140,
    "classes": 0
   },
   {
@@ -2727,7 +2736,7 @@
    "path": "leeravontuur/inhoud/avatar/onderdelen.json",
    "kind": "json",
    "layer": "inhoud",
-   "lines": 905,
+   "lines": 1107,
    "explained": true,
    "purpose": "The avatar parts as pixel art: palette, body colours, body shapes with anchors, eyes, ears, nose, expressions, hair, hats and accessories.",
    "counterpart": "leeravontuur structuur/leeravontuur/inhoud/avatar/onderdelen.json.json",
@@ -2739,7 +2748,7 @@
    "path": "leeravontuur/inhoud/avatar/winkel.json",
    "kind": "json",
    "layer": "inhoud",
-   "lines": 112,
+   "lines": 133,
    "explained": true,
    "purpose": "Shop data: which avatar parts are free and what the others cost in points.",
    "counterpart": "leeravontuur structuur/leeravontuur/inhoud/avatar/winkel.json.json",
@@ -4890,6 +4899,7 @@
     "tests/test_instaptoets.py",
     "tests/test_inzicht.py",
     "tests/test_kaartjesmaker.py",
+    "tests/test_kleurparen.py",
     "tests/test_leerlijnen.py",
     "tests/test_licentie.py",
     "tests/test_licentie_demo.py",
@@ -4955,7 +4965,7 @@
    "path": "leeravontuur/kern/avatar.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 162,
+   "lines": 169,
    "explained": true,
    "purpose": "Builds the avatar: a 16x16 pixel face from layered parts, and the small reactions of the practice buddy.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/avatar.py.json",
@@ -4972,6 +4982,7 @@
     "leeravontuur/terminal/schermen/winkel.py",
     "tests/test_avatar.py",
     "tests/test_badges.py",
+    "tests/test_kleurparen.py",
     "tests/test_pdca_wiskunde.py",
     "tests/test_winkel.py"
    ],
@@ -7359,7 +7370,7 @@
    "path": "leeravontuur/kern/winkel.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 186,
+   "lines": 189,
    "explained": true,
    "purpose": "The shop: buying avatar items with points, with a small sum at each purchase, plus delivery of 'packages' and wearing items.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/winkel.py.json",
@@ -7988,6 +7999,7 @@
     "tests/test_getallenkennis.py",
     "tests/test_instaptoets.py",
     "tests/test_invoer_objecten.py",
+    "tests/test_kleurparen.py",
     "tests/test_klok.py",
     "tests/test_lopend.py",
     "tests/test_meetkunde.py",
@@ -8121,7 +8133,7 @@
    "path": "leeravontuur/terminal/avatar.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 49,
+   "lines": 55,
    "explained": true,
    "purpose": "Draws the avatar in the terminal: two pixels per character with half blocks (16 wide, 8 high), or large (32 x 16), or a text face.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/avatar.py.json",
@@ -8136,9 +8148,10 @@
     "leeravontuur/terminal/maatje.py",
     "leeravontuur/terminal/oefenscherm.py",
     "leeravontuur/terminal/schermen/winkel.py",
+    "tests/test_kleurparen.py",
     "tests/test_schermen.py"
    ],
-   "functions": 4,
+   "functions": 5,
    "classes": 0
   },
   {
@@ -8837,7 +8850,7 @@
    "path": "leeravontuur/terminal/scherm.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 889,
+   "lines": 891,
    "explained": true,
    "purpose": "The base of every screen: drawing with roles, the title bar with breadcrumb, footer buttons, mouse and keyboard input, and the general screens (menu, tick list, reader, confirm box, text input).",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/scherm.py.json",
@@ -9402,7 +9415,7 @@
    "path": "leeravontuur/terminal/thema.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 251,
+   "lines": 267,
    "explained": true,
    "purpose": "The colour themes: screens ask for a ROLE (good, wrong, accent ...), never a colour; this file maps roles to curses attributes per theme, and builds avatar pixel colour pairs.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/thema.py.json",
@@ -9413,9 +9426,10 @@
     "leeravontuur/terminal/scherm.py",
     "tests/test_architectuur.py",
     "tests/test_f1_frans.py",
+    "tests/test_kleurparen.py",
     "tests/test_t1_woordsoorten.py"
    ],
-   "functions": 10,
+   "functions": 13,
    "classes": 0
   },
   {
@@ -9911,7 +9925,7 @@
    "path": "tests/test_avatar.py",
    "kind": "test",
    "layer": "tests",
-   "lines": 163,
+   "lines": 179,
    "explained": true,
    "purpose": "Tests the avatar parts, the points rules and the avatar screens.",
    "counterpart": "leeravontuur structuur/tests/test_avatar.py.json",
@@ -9926,7 +9940,7 @@
     "tests/test_schermen.py"
    ],
    "imported_by": [],
-   "functions": 14,
+   "functions": 15,
    "classes": 3
   },
   {
@@ -10766,6 +10780,25 @@
    "imported_by": [],
    "functions": 18,
    "classes": 2
+  },
+  {
+   "path": "tests/test_kleurparen.py",
+   "kind": "test",
+   "layer": "tests",
+   "lines": 65,
+   "explained": true,
+   "purpose": "Tests that the pixel colour pairs never run out (1.9.0: a background needs many), without a real terminal.",
+   "counterpart": "leeravontuur structuur/tests/test_kleurparen.py.json",
+   "imports": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/avatar.py",
+    "leeravontuur/terminal/__init__.py",
+    "leeravontuur/terminal/avatar.py",
+    "leeravontuur/terminal/thema.py"
+   ],
+   "imported_by": [],
+   "functions": 7,
+   "classes": 1
   },
   {
    "path": "tests/test_klok.py",
@@ -12439,7 +12472,7 @@
    "path": "tests/test_winkel.py",
    "kind": "test",
    "layer": "tests",
-   "lines": 223,
+   "lines": 247,
    "explained": true,
    "purpose": "Tests the shop: catalogue, the buying challenge, buying with penalties and the shop screens.",
    "counterpart": "leeravontuur structuur/tests/test_winkel.py.json",
@@ -12453,7 +12486,7 @@
     "tests/test_schermen.py"
    ],
    "imported_by": [],
-   "functions": 25,
+   "functions": 28,
    "classes": 4
   },
   {
@@ -12600,7 +12633,7 @@
     "werk/overzicht.md",
     "werk/structuur.md"
    ],
-   "words": 1224
+   "words": 1222
   },
   {
    "path": "werk/afgewerkt/autonoom.md",
@@ -12872,6 +12905,7 @@
    "counterpart": "leeravontuur structuur/werk/afgewerkt/hervatten.md.json",
    "referenced_by": [
     "docs/koers.md",
+    "werk/afgewerkt/motivatie.md",
     "werk/afgewerkt/naar-1.0.md"
    ],
    "words": 878
@@ -12899,6 +12933,23 @@
     "werk/afgewerkt/wiskunde/staartdeling.md"
    ],
    "words": 631
+  },
+  {
+   "path": "werk/afgewerkt/motivatie.md",
+   "kind": "markdown",
+   "layer": "werk",
+   "lines": 118,
+   "explained": true,
+   "purpose": "Work file (choices made 22/12/2026, waits for the go-ahead): motivation through daily practice, badges and new things in the shop.",
+   "counterpart": "leeravontuur structuur/werk/afgewerkt/motivatie.md.json",
+   "referenced_by": [
+    "leeravontuur/kern/badges.py",
+    "leeravontuur/kern/regelmaat.py",
+    "tests/test_badges.py",
+    "tests/test_regelmaat.py",
+    "tests/test_winkel.py"
+   ],
+   "words": 1303
   },
   {
    "path": "werk/afgewerkt/naar-1.0.md",
@@ -13868,8 +13919,7 @@
    "purpose": "Idea file: the parent (or teacher) decides about the avatar and the shop.",
    "counterpart": "leeravontuur structuur/werk/avatar-ouders.md.json",
    "referenced_by": [
-    "werk/README.md",
-    "werk/motivatie.md"
+    "werk/README.md"
    ],
    "words": 626
   },
@@ -13925,24 +13975,6 @@
     "werk/licentie.md"
    ],
    "words": 305
-  },
-  {
-   "path": "werk/motivatie.md",
-   "kind": "markdown",
-   "layer": "werk",
-   "lines": 116,
-   "explained": true,
-   "purpose": "Work file (choices made 22/12/2026, waits for the go-ahead): motivation through daily practice, badges and new things in the shop.",
-   "counterpart": "leeravontuur structuur/werk/motivatie.md.json",
-   "referenced_by": [
-    "leeravontuur/kern/badges.py",
-    "leeravontuur/kern/regelmaat.py",
-    "tests/test_badges.py",
-    "tests/test_regelmaat.py",
-    "werk/README.md",
-    "werk/zelfstandig.md"
-   ],
-   "words": 1263
   },
   {
    "path": "werk/overzicht.md",
@@ -14201,10 +14233,9 @@
     "docs/koers.md",
     "docs/todo.md",
     "werk/README.md",
-    "werk/motivatie.md",
     "werk/taal/leesteksten.md"
    ],
-   "words": 714
+   "words": 715
   }
  ]
 }

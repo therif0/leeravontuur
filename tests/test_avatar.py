@@ -51,9 +51,25 @@ class TestAvatar(unittest.TestCase):
                 for rij in item["pixels"]:
                     self.assertLessEqual(len(rij), A.GROOTTE, f"{groep}.{sleutel}: {rij}")
 
+    def test_een_achtergrond_vult_alles_en_een_huisdier_past_in_de_hoek(self):
+        d = A.onderdelen()
+        for sleutel, item in d["achtergrond"].items():
+            self.assertEqual([len(rij) for rij in item["pixels"]], [A.GROOTTE] * A.GROOTTE, sleutel)
+            self.assertFalse(any(k is None for rij in A.teken({"achtergrond": sleutel}) for k in rij), sleutel)
+        zonder = A.teken({})
+        for sleutel, item in d["huisdier"].items():
+            self.assertLessEqual(len(item["pixels"]), 6, sleutel)    # onder de ogen
+            self.assertEqual({len(rij) for rij in item["pixels"]}, {5}, sleutel)    # naast de mond
+            met = A.teken({"huisdier": sleutel})
+            anders = {x for y in range(A.GROOTTE) for x in range(A.GROOTTE) if met[y][x] != zonder[y][x]}
+            self.assertTrue(anders and max(anders) < 5, sleutel)
+        for laag in ("achtergrond", "huisdier"):
+            for sleutel, item in d[laag].items():
+                self.assertEqual(set("".join(item["pixels"])) - {"."}, set(item["palet"]), sleutel)
+
     def test_zeldzame_en_combineerbare_lagen_samen(self):
         config = {**A.STANDAARD, "hoed": "komeetkroon", "accessoire": "bril", "gezicht": "sterrenbeeld",
-                  "kleding": "sjaal", "hand": "boek", "aura": "aurora"}
+                  "kleding": "sjaal", "hand": "boek", "aura": "aurora", "achtergrond": "ruimte", "huisdier": "draak"}
         for uitdrukking in A.onderdelen()["uitdrukkingen"]:
             raster = A.teken(config, uitdrukking)
             self.assertEqual((len(raster), {len(rij) for rij in raster}), (16, {16}))

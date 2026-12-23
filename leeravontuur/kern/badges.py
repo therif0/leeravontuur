@@ -1,4 +1,4 @@
-"""Badges (1.6.0, werk/motivatie.md): iets wat het kind verdient, niet koopt, en nooit verliest. Zonder curses.
+"""Badges (1.6.0, werk/afgewerkt/motivatie.md): iets wat het kind verdient, niet koopt, en nooit verliest. Zonder curses.
 
 - De lijst staat in inhoud/badges.json. Bijna alles telt het programma uit wat er al bewaard is (de antwoorden, de dagdoelen), dus wat
   het kind vroeger deed, telt ook. Enkel wat daar niet in staat, krijgt een teller (`tel`): afgemaakte reeksen en uitdagingen.

@@ -1,7 +1,7 @@
 # Motivatie: regelmaat, badges en de winkel
 
-**Status:** R1 (1.4.0) en R2 (1.6.0) zijn gebouwd. R3, de winkel, komt in 1.9 (`werk/zelfstandig.md`).
-**Hoort bij:** [hervatten.md](afgewerkt/hervatten.md) (de pot en de bonus "in één keer") en [avatar-ouders.md](avatar-ouders.md) (de winkel pas
+**Status:** afgewerkt: R1 (1.4.0), R2 (1.6.0) en R3 (1.9.0) zijn gebouwd.
+**Hoort bij:** [hervatten.md](hervatten.md) (de pot en de bonus "in één keer") en [avatar-ouders.md](../avatar-ouders.md) (de winkel pas
 open na het doel van vandaag).
 
 ## Waarom
@@ -78,7 +78,7 @@ volgende is.
 - Niet: verrassingsdozen, "alleen vandaag" of punten kopen. Dat is gokken en druk, en het past niet bij "zonder afleiding".
 - De prijzen van wat er nu is, veranderen niet.
 
-**Leerkrachten** vinden de winkel soms een afleiding. [avatar-ouders.md](avatar-ouders.md) stelt daarom voor: de winkel gaat open als het
+**Leerkrachten** vinden de winkel soms een afleiding. [avatar-ouders.md](../avatar-ouders.md) stelt daarom voor: de winkel gaat open als het
 doel van vandaag gehaald is. Dat dagdoel is hetzelfde als in deel 1, dus het past er bijna vanzelf bij.
 
 ## Voorbeeldscherm: het hoofdmenu (goedgekeurd, 22/12)
@@ -112,5 +112,7 @@ De week komt op de lege regel onder "Hallo": het menu schuift niet op en er komt
 - **R1 · 1.4.0 Regelmaat** (gebouwd): de kern (minuten, dag, week, bonus), de keuze in Ouder/leraar, de week in het hoofdmenu en in het
   rapport, de winkel na het dagdoel.
 - **R2 · Badges** (gebouwd): de kern, het scherm, de melding na een oefening, de speciale items.
-- **R3 · De winkel:** achtergronden en maatjes, getekend in 16×16 zoals de rest; de prijzen nagerekend met de meting hierboven.
+- **R3 · 1.9.0 De winkel** (gebouwd): 8 achtergronden (600 tot 4000 punten) en 9 huisdieren (800 tot 3800). De hele winkel kost nu 60.028 punten.
+  Een maatje heet in het programma "huisdier": "maatje" is al de naam van het vak naast een oefening. Eén goedkoop item per soort, zodat een kind snel
+  een eerste heeft. Nieuwe items per tussenversie blijven een gewoonte, geen plan.
 - **Let op:** de regel met de week verandert het hoofdmenu; het voorbeeldscherm gaat eerst langs de ontwikkelaar.

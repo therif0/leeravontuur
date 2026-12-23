@@ -3,8 +3,8 @@
  "path": "tests/test_winkel.py",
  "kind": "test",
  "layer": "tests",
- "lines": 223,
- "source_sha256": "95d7f7d45d4ff18696de0706153f0d6309993ec231f225290b5e5fc509153320",
+ "lines": 247,
+ "source_sha256": "3c1c81be754b4b46a7b22332d807f589da505f86a634749b29b3d69e564ba032",
  "purpose": "Tests the shop: catalogue, the buying challenge, buying with penalties and the shop screens.",
  "details": "TestCatalogus and TestChallenge test kern/winkel data and question generation; TestKopen tests purchase outcomes against storage (instant, package on its way, package after practice time, shipping costs); TestWinkelSchermen plays the shop screens with a patched challenge.",
  "module_docstring": "",
@@ -58,7 +58,7 @@
    "module": "leeravontuur.terminal.schermen",
    "names": ["winkel"],
    "alias": null,
-   "line": 151,
+   "line": 163,
    "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/winkel.py"],
    "internal": true
   }
@@ -73,7 +73,7 @@
   {
    "name": "TestCatalogus",
    "qualname": "TestCatalogus",
-   "lines": [17, 31],
+   "lines": [17, 43],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -85,7 +85,7 @@
      "name": "test_alles_bestaat",
      "qualname": "TestCatalogus.test_alles_bestaat",
      "kind": "method",
-     "lines": [18, 31],
+     "lines": [18, 30],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -95,11 +95,51 @@
      "explanation": "The catalogue has at least 25 priced items and every item exists as an avatar part.",
      "calls": [
       {"target": "leeravontuur/kern/avatar.py::opties", "lines": [22]},
-      {"target": "leeravontuur/kern/winkel.py::catalogus", "lines": [19, 31]},
+      {"target": "leeravontuur/kern/winkel.py::catalogus", "lines": [19]},
       {"target": "leeravontuur/kern/winkel.py::zoek", "lines": [23, 24, 25, 26, 27, 28, 29, 30]}
      ],
      "unresolved_calls": [],
-     "external_calls": [".assertEqual", ".assertGreaterEqual", ".assertIn", ".assertTrue", "all", "len"],
+     "external_calls": [".assertEqual", ".assertGreaterEqual", ".assertIn", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_winkel_is_groot_genoeg_voor_een_schooljaar",
+     "qualname": "TestCatalogus.test_de_winkel_is_groot_genoeg_voor_een_schooljaar",
+     "kind": "method",
+     "lines": [32, 36],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Samen ongeveer 60 000 punten (werk/afgewerkt/motivatie.md); geen item kost meer dan de komeetkroon.",
+     "explanation": "The whole shop costs at least 60,000 points; nothing costs more than 5000.",
+     "calls": [
+      {"target": "leeravontuur/kern/winkel.py::catalogus", "lines": [34]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertGreaterEqual", "max", "sum"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elke_laag_staat_in_precies_een_categorie_en_in_een_menu_van_10",
+     "qualname": "TestCatalogus.test_elke_laag_staat_in_precies_een_categorie_en_in_een_menu_van_10",
+     "kind": "method",
+     "lines": [38, 43],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every avatar layer is in exactly one shop category, at most 10 categories.",
+     "calls": [
+      {"target": "leeravontuur/kern/winkel.py::catalogus", "lines": [43]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertLessEqual", ".assertTrue", "all", "len", "sorted"],
      "dynamic": [],
      "called_by": []
     }
@@ -108,7 +148,7 @@
   {
    "name": "TestChallenge",
    "qualname": "TestChallenge",
-   "lines": [34, 69],
+   "lines": [46, 81],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -120,7 +160,7 @@
      "name": "test_aftrekken_in_het_4de",
      "qualname": "TestChallenge.test_aftrekken_in_het_4de",
      "kind": "method",
-     "lines": [35, 40],
+     "lines": [47, 52],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -129,7 +169,7 @@
      "docstring": "",
      "explanation": "In the 4th year the challenge is a plain subtraction.",
      "calls": [
-      {"target": "leeravontuur/kern/winkel.py::challenge", "lines": [38]}
+      {"target": "leeravontuur/kern/winkel.py::challenge", "lines": [50]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", "random.Random", "range"],
@@ -140,7 +180,7 @@
      "name": "test_korting_vanaf_het_5de",
      "qualname": "TestChallenge.test_korting_vanaf_het_5de",
      "kind": "method",
-     "lines": [42, 53],
+     "lines": [54, 65],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -149,7 +189,7 @@
      "docstring": "",
      "explanation": "From the 5th year discount questions also occur.",
      "calls": [
-      {"target": "leeravontuur/kern/winkel.py::challenge", "lines": [46]}
+      {"target": "leeravontuur/kern/winkel.py::challenge", "lines": [58]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertLessEqual", ".assertTrue", "any", "random.Random", "range", "set"],
@@ -160,7 +200,7 @@
      "name": "test_onregelmatige_ruimtehelmprijs_blijft_hele_punten",
      "qualname": "TestChallenge.test_onregelmatige_ruimtehelmprijs_blijft_hele_punten",
      "kind": "method",
-     "lines": [55, 58],
+     "lines": [67, 70],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -169,8 +209,8 @@
      "docstring": "",
      "explanation": "An irregular price stays whole points.",
      "calls": [
-      {"target": "leeravontuur/kern/winkel.py::challenge", "lines": [56]},
-      {"target": "leeravontuur/kern/winkel.py::zoek", "lines": [56]}
+      {"target": "leeravontuur/kern/winkel.py::challenge", "lines": [68]},
+      {"target": "leeravontuur/kern/winkel.py::zoek", "lines": [68]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertNotIn", "random.Random"],
@@ -181,7 +221,7 @@
      "name": "test_zeldzame_prijzen_kunnen_korting_vragen",
      "qualname": "TestChallenge.test_zeldzame_prijzen_kunnen_korting_vragen",
      "kind": "method",
-     "lines": [60, 65],
+     "lines": [72, 77],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -190,7 +230,7 @@
      "docstring": "",
      "explanation": "Rare prices can ask for a discount.",
      "calls": [
-      {"target": "leeravontuur/kern/winkel.py::challenge", "lines": [62]}
+      {"target": "leeravontuur/kern/winkel.py::challenge", "lines": [74]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertLess", "random.Random"],
@@ -201,7 +241,7 @@
      "name": "test_sparen",
      "qualname": "TestChallenge.test_sparen",
      "kind": "method",
-     "lines": [67, 69],
+     "lines": [79, 81],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -210,7 +250,7 @@
      "docstring": "",
      "explanation": "The saving question computes how many points are still needed.",
      "calls": [
-      {"target": "leeravontuur/kern/winkel.py::spaar_vraag", "lines": [68]}
+      {"target": "leeravontuur/kern/winkel.py::spaar_vraag", "lines": [80]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -222,15 +262,15 @@
   {
    "name": "TestKopen",
    "qualname": "TestKopen",
-   "lines": [72, 133],
+   "lines": [84, 145],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
    "explanation": "Purchase logic tests.",
    "attributes": [
-    {"name": "o", "line": 74, "scope": "instance", "value_preview": null},
-    {"name": "kind", "line": 75, "scope": "instance", "value_preview": null},
-    {"name": "kroon", "line": 77, "scope": "instance", "value_preview": null}
+    {"name": "o", "line": 86, "scope": "instance", "value_preview": null},
+    {"name": "kind", "line": 87, "scope": "instance", "value_preview": null},
+    {"name": "kroon", "line": 89, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -238,7 +278,7 @@
      "name": "setUp",
      "qualname": "TestKopen.setUp",
      "kind": "method",
-     "lines": [73, 77],
+     "lines": [85, 89],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -247,19 +287,19 @@
      "docstring": "",
      "explanation": "Creates storage, a child with 500 points and an item.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [74]},
-      {"target": "leeravontuur/kern/winkel.py::zoek", "lines": [77]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [86]},
+      {"target": "leeravontuur/kern/winkel.py::zoek", "lines": [89]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.nieuw_kind",
-       "lines": [75],
+       "lines": [87],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.punten_bij",
-       "lines": [76],
+       "lines": [88],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_bij"],
        "candidates_count": 1
       }
@@ -272,7 +312,7 @@
      "name": "juist_antwoorden",
      "qualname": "TestKopen.juist_antwoorden",
      "kind": "method",
-     "lines": [79, 82],
+     "lines": [91, 94],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "n", "kind": "positional", "default": null, "annotation": null},
@@ -286,7 +326,7 @@
      "unresolved_calls": [
       {
        "expr": "self.o.bewaar_antwoord",
-       "lines": [82],
+       "lines": [94],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.bewaar_antwoord",
         "leeravontuur/terminal/oefenaar.py::Oefenaar.bewaar_antwoord"
@@ -295,7 +335,7 @@
       },
       {
        "expr": "self.o.start_sessie",
-       "lines": [80],
+       "lines": [92],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.start_sessie"],
        "candidates_count": 1
       }
@@ -303,15 +343,15 @@
      "external_calls": ["range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_winkel.py::TestKopen.test_pakje_na_oefentijd", "lines": [105, 107]},
-      {"caller": "tests/test_winkel.py::TestKopen.test_pakje_onderweg", "lines": [97, 99]}
+      {"caller": "tests/test_winkel.py::TestKopen.test_pakje_na_oefentijd", "lines": [117, 119]},
+      {"caller": "tests/test_winkel.py::TestKopen.test_pakje_onderweg", "lines": [109, 111]}
      ]
     },
     {
      "name": "test_juist_meteen_in_de_kast",
      "qualname": "TestKopen.test_juist_meteen_in_de_kast",
      "kind": "method",
-     "lines": [84, 90],
+     "lines": [96, 102],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -320,21 +360,21 @@
      "docstring": "",
      "explanation": "A correct purchase costs the points and the item is in the wardrobe at once.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [89]},
-      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [88, 90]},
-      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [87]},
-      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [85]}
+      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [101]},
+      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [100, 102]},
+      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [99]},
+      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [97]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.avatar",
-       "lines": [89],
+       "lines": [101],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.avatar"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.punten_saldo",
-       "lines": [86],
+       "lines": [98],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
        "candidates_count": 1
       }
@@ -347,7 +387,7 @@
      "name": "test_pakje_onderweg",
      "qualname": "TestKopen.test_pakje_onderweg",
      "kind": "method",
-     "lines": [92, 101],
+     "lines": [104, 113],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -356,11 +396,11 @@
      "docstring": "",
      "explanation": "A wrong purchase with the 'pakje' penalty delays delivery until enough correct answers.",
      "calls": [
-      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [96]},
-      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [95, 101]},
-      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [93]},
-      {"target": "leeravontuur/kern/winkel.py::lever_pakjes", "lines": [98, 100]},
-      {"target": "tests/test_winkel.py::TestKopen.juist_antwoorden", "lines": [97, 99]}
+      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [108]},
+      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [107, 113]},
+      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [105]},
+      {"target": "leeravontuur/kern/winkel.py::lever_pakjes", "lines": [110, 112]},
+      {"target": "tests/test_winkel.py::TestKopen.juist_antwoorden", "lines": [109, 111]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertFalse", ".assertIn", ".assertNotIn"],
@@ -371,7 +411,7 @@
      "name": "test_pakje_na_oefentijd",
      "qualname": "TestKopen.test_pakje_na_oefentijd",
      "kind": "method",
-     "lines": [103, 108],
+     "lines": [115, 120],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -380,9 +420,9 @@
      "docstring": "",
      "explanation": "With the 'tijd' penalty the package arrives after enough practice minutes.",
      "calls": [
-      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [104]},
-      {"target": "leeravontuur/kern/winkel.py::lever_pakjes", "lines": [106, 108]},
-      {"target": "tests/test_winkel.py::TestKopen.juist_antwoorden", "lines": [105, 107]}
+      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [116]},
+      {"target": "leeravontuur/kern/winkel.py::lever_pakjes", "lines": [118, 120]},
+      {"target": "tests/test_winkel.py::TestKopen.juist_antwoorden", "lines": [117, 119]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -393,7 +433,7 @@
      "name": "test_verzendkosten",
      "qualname": "TestKopen.test_verzendkosten",
      "kind": "method",
-     "lines": [110, 113],
+     "lines": [122, 125],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -402,13 +442,13 @@
      "docstring": "",
      "explanation": "With the 'kosten' penalty the item arrives at once but costs extra shipping points.",
      "calls": [
-      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [113]},
-      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [111]}
+      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [125]},
+      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [123]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.punten_saldo",
-       "lines": [112],
+       "lines": [124],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
        "candidates_count": 1
       }
@@ -421,7 +461,7 @@
      "name": "test_combineerbare_lagen_bewaren_in_avatar_en_outfit",
      "qualname": "TestKopen.test_combineerbare_lagen_bewaren_in_avatar_en_outfit",
      "kind": "method",
-     "lines": [115, 126],
+     "lines": [127, 138],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -430,27 +470,27 @@
      "docstring": "",
      "explanation": "Combinable layers save in avatar and outfit.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [121, 126]},
-      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [120]},
-      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [119]},
-      {"target": "leeravontuur/kern/winkel.py::zoek", "lines": [118]}
+      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [133, 138]},
+      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [132]},
+      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [131]},
+      {"target": "leeravontuur/kern/winkel.py::zoek", "lines": [130]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.avatar",
-       "lines": [121],
+       "lines": [133],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.avatar"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.bewaar_outfit",
-       "lines": [124],
+       "lines": [136],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_outfit"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.outfits",
-       "lines": [125],
+       "lines": [137],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.outfits"],
        "candidates_count": 1
       }
@@ -463,7 +503,7 @@
      "name": "test_oude_avatarconfig_krijgt_standaard_voor_nieuwe_lagen",
      "qualname": "TestKopen.test_oude_avatarconfig_krijgt_standaard_voor_nieuwe_lagen",
      "kind": "method",
-     "lines": [128, 133],
+     "lines": [140, 145],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -472,7 +512,7 @@
      "docstring": "",
      "explanation": "An old avatar config gets defaults for new layers.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [131]}
+      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [143]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -484,7 +524,7 @@
   {
    "name": "TestWinkelSchermen",
    "qualname": "TestWinkelSchermen",
-   "lines": [135, 219],
+   "lines": [147, 243],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -496,7 +536,7 @@
      "name": "met_punten",
      "qualname": "TestWinkelSchermen.met_punten",
      "kind": "method",
-     "lines": [136, 139],
+     "lines": [148, 151],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "punten", "kind": "positional", "default": null, "annotation": null},
@@ -510,7 +550,7 @@
      "unresolved_calls": [
       {
        "expr": "o.kinderen",
-       "lines": [138],
+       "lines": [150],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -519,7 +559,7 @@
       },
       {
        "expr": "o.punten_bij",
-       "lines": [138],
+       "lines": [150],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_bij"],
        "candidates_count": 1
       }
@@ -527,21 +567,25 @@
      "external_calls": [".opslag"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_ben_je_zeker_en_pakje", "lines": [193]},
-      {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_kast_en_combinatie", "lines": [212]},
-      {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_kopen_met_juiste_som", "lines": [184]},
+      {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_ben_je_zeker_en_pakje", "lines": [217]},
+      {
+       "caller": "tests/test_winkel.py::TestWinkelSchermen.test_een_huisdier_kopen_aantrekken_en_weer_thuislaten",
+       "lines": [186]
+      },
+      {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_kast_en_combinatie", "lines": [236]},
+      {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_kopen_met_juiste_som", "lines": [208]},
       {
        "caller": "tests/test_winkel.py::TestWinkelSchermen.test_oude_outfit_trekt_nieuwe_lagen_uit",
-       "lines": [172]
+       "lines": [196]
       },
-      {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_te_weinig_punten", "lines": [205]}
+      {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_te_weinig_punten", "lines": [229]}
      ]
     },
     {
      "name": "naar_kleuren",
      "qualname": "TestWinkelSchermen.naar_kleuren",
      "kind": "method",
-     "lines": [141, 143],
+     "lines": [153, 155],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -554,16 +598,16 @@
      "external_calls": ["test_schermen.hm"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_ben_je_zeker_en_pakje", "lines": [196]},
-      {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_kopen_met_juiste_som", "lines": [187]},
-      {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_te_weinig_punten", "lines": [206]}
+      {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_ben_je_zeker_en_pakje", "lines": [220]},
+      {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_kopen_met_juiste_som", "lines": [211]},
+      {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_te_weinig_punten", "lines": [230]}
      ]
     },
     {
      "name": "test_versieringen_zijn_per_soort_te_bekijken",
      "qualname": "TestWinkelSchermen.test_versieringen_zijn_per_soort_te_bekijken",
      "kind": "method",
-     "lines": [145, 147],
+     "lines": [157, 159],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -575,7 +619,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [146],
+       "lines": [158],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -592,7 +636,7 @@
      "name": "test_lange_namen_volledig_zichtbaar",
      "qualname": "TestWinkelSchermen.test_lange_namen_volledig_zichtbaar",
      "kind": "method",
-     "lines": [149, 156],
+     "lines": [161, 168],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -601,12 +645,12 @@
      "docstring": "#175: geen naam in het rek wordt afgekapt (Vergrootglas (Speurneus) is de langste).",
      "explanation": "#175: no name is cut off.",
      "calls": [
-      {"target": "leeravontuur/kern/winkel.py::catalogus", "lines": [152]}
+      {"target": "leeravontuur/kern/winkel.py::catalogus", "lines": [164]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [154],
+       "lines": [166],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -623,7 +667,7 @@
      "name": "test_aura_heeft_eigen_winkelcategorie",
      "qualname": "TestWinkelSchermen.test_aura_heeft_eigen_winkelcategorie",
      "kind": "method",
-     "lines": [158, 163],
+     "lines": [170, 175],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -635,7 +679,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [159],
+       "lines": [171],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -652,7 +696,7 @@
      "name": "test_kast_toont_alle_nieuwe_lagen",
      "qualname": "TestWinkelSchermen.test_kast_toont_alle_nieuwe_lagen",
      "kind": "method",
-     "lines": [165, 169],
+     "lines": [177, 183],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -664,7 +708,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [166],
+       "lines": [178],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -678,10 +722,57 @@
      "called_by": []
     },
     {
+     "name": "test_een_huisdier_kopen_aantrekken_en_weer_thuislaten",
+     "qualname": "TestWinkelSchermen.test_een_huisdier_kopen_aantrekken_en_weer_thuislaten",
+     "kind": "method",
+     "lines": [185, 193],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Buy a pet from the main menu, wear it, take it off.",
+     "calls": [
+      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [191, 193]},
+      {"target": "leeravontuur/kern/winkel.py::Challenge", "lines": [187]},
+      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [192]},
+      {"target": "tests/test_winkel.py::TestWinkelSchermen.met_punten", "lines": [186]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.avatar",
+       "lines": [191, 193],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.avatar"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [189],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIsNone",
+      ".assertTrue",
+      ".ergens",
+      "test_schermen.hm",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_oude_outfit_trekt_nieuwe_lagen_uit",
      "qualname": "TestWinkelSchermen.test_oude_outfit_trekt_nieuwe_lagen_uit",
      "kind": "method",
-     "lines": [171, 181],
+     "lines": [195, 205],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -690,28 +781,28 @@
      "docstring": "",
      "explanation": "An old outfit takes off the new layers.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [181]},
-      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [179]},
-      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [178]},
-      {"target": "leeravontuur/kern/winkel.py::zoek", "lines": [177]},
-      {"target": "tests/test_winkel.py::TestWinkelSchermen.met_punten", "lines": [172]}
+      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [205]},
+      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [203]},
+      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [202]},
+      {"target": "leeravontuur/kern/winkel.py::zoek", "lines": [201]},
+      {"target": "tests/test_winkel.py::TestWinkelSchermen.met_punten", "lines": [196]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.avatar",
-       "lines": [181],
+       "lines": [205],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.avatar"],
        "candidates_count": 1
       },
       {
        "expr": "o.bewaar_outfit",
-       "lines": [176],
+       "lines": [200],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_outfit"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [173],
+       "lines": [197],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -720,7 +811,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [180],
+       "lines": [204],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -737,7 +828,7 @@
      "name": "test_kopen_met_juiste_som",
      "qualname": "TestWinkelSchermen.test_kopen_met_juiste_som",
      "kind": "method",
-     "lines": [183, 190],
+     "lines": [207, 214],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -746,27 +837,27 @@
      "docstring": "",
      "explanation": "Buying with the right answer puts the item in the wardrobe and offers to wear it.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [189]},
-      {"target": "leeravontuur/kern/winkel.py::Challenge", "lines": [185]},
-      {"target": "tests/test_winkel.py::TestWinkelSchermen.met_punten", "lines": [184]},
-      {"target": "tests/test_winkel.py::TestWinkelSchermen.naar_kleuren", "lines": [187]}
+      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [213]},
+      {"target": "leeravontuur/kern/winkel.py::Challenge", "lines": [209]},
+      {"target": "tests/test_winkel.py::TestWinkelSchermen.met_punten", "lines": [208]},
+      {"target": "tests/test_winkel.py::TestWinkelSchermen.naar_kleuren", "lines": [211]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.avatar",
-       "lines": [189],
+       "lines": [213],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.avatar"],
        "candidates_count": 1
       },
       {
        "expr": "o.punten_saldo",
-       "lines": [188],
+       "lines": [212],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [187],
+       "lines": [211],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -783,7 +874,7 @@
      "name": "test_ben_je_zeker_en_pakje",
      "qualname": "TestWinkelSchermen.test_ben_je_zeker_en_pakje",
      "kind": "method",
-     "lines": [192, 202],
+     "lines": [216, 226],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -792,22 +883,22 @@
      "docstring": "",
      "explanation": "A wrong answer asks 'are you sure'; a second wrong answer gives the package lesson.",
      "calls": [
-      {"target": "leeravontuur/kern/winkel.py::Challenge", "lines": [194]},
-      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [200]},
-      {"target": "leeravontuur/kern/winkel.py::onderweg", "lines": [201]},
-      {"target": "tests/test_winkel.py::TestWinkelSchermen.met_punten", "lines": [193]},
-      {"target": "tests/test_winkel.py::TestWinkelSchermen.naar_kleuren", "lines": [196]}
+      {"target": "leeravontuur/kern/winkel.py::Challenge", "lines": [218]},
+      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [224]},
+      {"target": "leeravontuur/kern/winkel.py::onderweg", "lines": [225]},
+      {"target": "tests/test_winkel.py::TestWinkelSchermen.met_punten", "lines": [217]},
+      {"target": "tests/test_winkel.py::TestWinkelSchermen.naar_kleuren", "lines": [220]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.punten_saldo",
-       "lines": [202],
+       "lines": [226],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [196],
+       "lines": [220],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -824,7 +915,7 @@
      "name": "test_te_weinig_punten",
      "qualname": "TestWinkelSchermen.test_te_weinig_punten",
      "kind": "method",
-     "lines": [204, 209],
+     "lines": [228, 233],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -833,19 +924,19 @@
      "docstring": "",
      "explanation": "Too few points shows 'Dat is nog te duur' with a saving question.",
      "calls": [
-      {"target": "tests/test_winkel.py::TestWinkelSchermen.met_punten", "lines": [205]},
-      {"target": "tests/test_winkel.py::TestWinkelSchermen.naar_kleuren", "lines": [206]}
+      {"target": "tests/test_winkel.py::TestWinkelSchermen.met_punten", "lines": [229]},
+      {"target": "tests/test_winkel.py::TestWinkelSchermen.naar_kleuren", "lines": [230]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.punten_saldo",
-       "lines": [209],
+       "lines": [233],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [206],
+       "lines": [230],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -862,7 +953,7 @@
      "name": "test_kast_en_combinatie",
      "qualname": "TestWinkelSchermen.test_kast_en_combinatie",
      "kind": "method",
-     "lines": [211, 219],
+     "lines": [235, 243],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -871,21 +962,21 @@
      "docstring": "",
      "explanation": "Wardrobe: wearing items and saving/loading an outfit.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [218]},
-      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [214]},
-      {"target": "leeravontuur/kern/winkel.py::zoek", "lines": [214]},
-      {"target": "tests/test_winkel.py::TestWinkelSchermen.met_punten", "lines": [212]}
+      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [242]},
+      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [238]},
+      {"target": "leeravontuur/kern/winkel.py::zoek", "lines": [238]},
+      {"target": "tests/test_winkel.py::TestWinkelSchermen.met_punten", "lines": [236]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.avatar",
-       "lines": [218],
+       "lines": [242],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.avatar"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [213],
+       "lines": [237],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -894,13 +985,13 @@
       },
       {
        "expr": "o.outfits",
-       "lines": [219],
+       "lines": [243],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.outfits"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [216],
+       "lines": [240],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
