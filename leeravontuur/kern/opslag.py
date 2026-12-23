@@ -788,7 +788,7 @@ class Opslag:
         """Wist een kind met al zijn gegevens (instellingen, sessies, antwoorden, opmerkingen)."""
         self._schrijf("DELETE FROM opmerkingen WHERE kind_id = ?", (kind_id,))
         self.verwijder_algemeen(f"laatste_oefening:{kind_id}")
-        for stuk in ("reeks", "stand", "vervallen", "badge", "teller", "schrijven"):   # lopend.py, badges.py, taal/zelf_schrijven.py
+        for stuk in ("reeks", "stand", "vervallen", "badge", "teller", "schrijven", "winkeltijd"):   # lopend.py, badges.py, taal/zelf_schrijven.py, winkeltijd.py
             for sleutel, _ in self.algemeen_met(f"{stuk}:{kind_id}:"):
                 self.verwijder_algemeen(sleutel)
         self._schrijf("DELETE FROM kinderen WHERE id = ?", (kind_id,))

@@ -111,6 +111,7 @@ Kies een kind. Met `↑` `↓` en Enter wijzig je een instelling:
 | **Stoppen op slot** | ja / nee. Ja: bij de volgende start opent Leeravontuur meteen bij dit kind, en **Stoppen** kan alleen met de **pin van ouder/leraar**. Voor een klas of als het kind niet zomaar mag stoppen. De eerste keer kies je een pin voor ouder/leraar (4 cijfers). |
 | **Gemengd oefenen** | Wie de thema's van [Gemengd oefenen](herhalen.md#gemengd-oefenen) kiest: *het kind* (standaard), *vast* (altijd de thema's die jij aanvinkt) of *één keer* (alleen de volgende reeks). |
 | **Dagdoel en winkel** | Het dagdoel (10, 20, 30, 40 minuten of uit) en wanneer de winkel open is: *altijd open*, *open na het dagdoel* of *dicht, de kast ook*. De punten tellen altijd verder. |
+| **Dagdoel en winkel › Tijd in de winkel en de kast** | Hoelang de winkel en de kast samen open zijn per dag: 3, 5 (standaard), 10 of 15 minuten, of geen grens. |
 | **Dagdoel en winkel › Winkel: 2x een foute som** | Wat er gebeurt als het kind bij het kopen 2 keer een foute som maakt: pakje na 10 juiste antwoorden, pakje na 15 minuten oefenen, 5 punten verzendkosten of geen straf. Zie [de winkel](avatar-en-winkel.md#kopen-eerst-even-rekenen). |
 | **Gegevens exporteren** | Alle antwoorden ooit, als `.csv` en `.json` (in Documenten/Leeravontuur). |
 | **Alles van dit kind wissen** | Het account, de instellingen, alle antwoorden en opmerkingen, en zijn regels in het gebruikslog. Typ ter controle de naam van het kind. Dit kan niet ongedaan gemaakt worden: exporteer eerst. |

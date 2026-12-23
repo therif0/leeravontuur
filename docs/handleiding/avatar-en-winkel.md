@@ -67,6 +67,9 @@ je over?" Vanaf het 5de leerjaar is er soms **korting** (10 %, 20 %, 25 %, 50 %;
 
 De punten zijn altijd betaald, ook als het pakje later komt.
 
+De winkel en de kast zijn samen **5 minuten per dag** open; rechts in de titelbalk staat hoeveel tijd je nog hebt. Een aankoop mag je altijd
+afmaken. Is de tijd op, dan gaan ze morgen weer open. Ouder/leraar kan de tijd [veranderen](ouderdeel.md#kinderen).
+
 Ouder/leraar kan de winkel [dichtdoen](ouderdeel.md#kinderen), altijd of tot het dagdoel gehaald is. Je punten blijven dan staan.
 
 ## De kast

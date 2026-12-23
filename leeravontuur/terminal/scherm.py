@@ -89,6 +89,10 @@ class Vergrendeld(Exception):
     """Te lang niets gedaan in een beveiligd deel (bv. het ouderdeel)."""
 
 
+class TijdOp(Exception):
+    """De wekker loopt af (Scherm.met_wekker): de tijd in de winkel en de kast is op voor vandaag."""
+
+
 @dataclass
 class Bewaker:
     """Een oefenscherm met iets dat nog niet nagekeken is (zie Scherm.bewaak)."""
@@ -127,6 +131,7 @@ class Scherm:
         self.status = ""       # rechts in de titelbalk
         self.status_kort = ""  # als er weinig plaats is
         self.slot = None       # seconden zonder toets waarna Vergrendeld volgt (None = nooit)
+        self.wekker = None     # een deel met een tijdslimiet (met_wekker): kern/winkeltijd.Winkeltijd, of None
         self.klokvenster = None  # terminal/venster.Klokvenster, of None (dan tekent de terminal de klok)
         self._laatste_toets = time.monotonic()
         self._bewakers = []    # Scherm.bewaak: de oefenschermen die nu lopen
@@ -221,7 +226,8 @@ class Scherm:
             if i < len(delen) - 1:
                 self.zones.voeg(0, x, 1, len(deel), ("kruimel", i))
             x += len(deel)
-        for status in (self.status, self.status_kort):
+        self._wekkertekst = self.wekker.tekst() if self.wekker else ""
+        for status in (self._wekkertekst,) if self.wekker else (self.status, self.status_kort):
             if status and x + 3 + len(status) < w:
                 self.put(0, w - len(status) - 1, status, "titel")
                 break
@@ -277,6 +283,29 @@ class Scherm:
         finally:
             self._bewakers.pop()
 
+    @contextlib.contextmanager
+    def met_wekker(self, wekker):
+        """Een deel met een tijdslimiet: de titelbalk toont wat er nog is, en is de tijd op, dan geeft toets() TijdOp.
+        Elke minuut en bij het weggaan wordt de tijd bewaard."""
+        self.wekker = wekker
+        try:
+            yield
+        finally:
+            self.wekker = None
+            wekker.bewaar()
+
+    @contextlib.contextmanager
+    def wekker_stil(self):
+        """Wat hierbinnen gebeurt, telt niet mee en wordt niet afgebroken (een aankoop, het berichtvak)."""
+        wekker, self.wekker = self.wekker, None
+        begin = time.monotonic()
+        try:
+            yield
+        finally:
+            self.wekker = wekker
+            if wekker:
+                wekker.sla_over(time.monotonic() - begin)
+
     def scherm_regels(self):
         """Wat er nu op het scherm staat, regel per regel (voor de context van een melding)."""
         h, w = self.win.getmaxyx()
@@ -294,7 +323,8 @@ class Scherm:
         self._meldt = True
         begin = time.monotonic()
         try:
-            self.melder(regels, kruimel)
+            with self.wekker_stil():
+                self.melder(regels, kruimel)
         except (TerugNaar, Vergrendeld):
             raise
         except Exception:  # noqa: BLE001 (melden mag een oefening nooit stoppen)
@@ -351,6 +381,8 @@ class Scherm:
 
     def _toets(self, wacht_ms=None):
         self.win.refresh()
+        if self.wekker and self.wekker.op:
+            raise TijdOp()
         venster = self.klokvenster
         if venster:
             venster.beeld_klaar()
@@ -358,7 +390,7 @@ class Scherm:
         tik = 100 if venster else None  # met een klokvenster: kort wachten en dan het venster nakijken
         wacht = [w for w in (wacht_ms, tik) if w]
         try:
-            self.win.timeout(min(wacht) if wacht else 1000 if self.slot else -1)
+            self.win.timeout(min(wacht) if wacht else 1000 if self.slot or self.wekker else -1)
         except (curses.error, AttributeError):
             pass
         stap = (tik or wacht_ms or 1000) / 1000
@@ -378,6 +410,11 @@ class Scherm:
                     return NIETS
                 if self.slot and stil >= self.slot:
                     raise Vergrendeld()
+                if self.wekker and self.wekker.op:
+                    raise TijdOp()
+                if self.wekker and self.wekker.tekst() != self._wekkertekst:  # een minuut verder
+                    self.wekker.bewaar()
+                    return curses.KEY_RESIZE  # opnieuw tekenen
                 continue
             k = vertaal_klavier(k)
             if k == MELDEN and self.melder and not self._meldt:

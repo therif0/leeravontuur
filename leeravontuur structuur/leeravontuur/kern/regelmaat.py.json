@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/regelmaat.py",
  "kind": "python",
  "layer": "kern",
- "lines": 159,
- "source_sha256": "070cdcfbe544130da3811ace0093928e9ef7993cd1ac38933a3057ec2b48602a",
+ "lines": 161,
+ "source_sha256": "a556b89c3b52190f44aabf36a8ad4407ee2aba5b7bd8a1ad9ea019e209da3107",
  "purpose": "Regular practice (1.4.0): a day goal in minutes, the week, and their bonuses.",
  "details": "Minutes are the answer times, at most 3 per question. The points line ('dagdoel:<day>', 'weekdoel:<monday>') is also the proof that a day was reached, so there is no migration, no double bonus, and a changed goal never takes a day away. Staying away costs nothing.",
  "module_docstring": "Regelmaat (1.4.0, werk/afgewerkt/motivatie.md): een dagdoel in minuten en de week. Zonder curses.",
@@ -27,10 +27,10 @@
   },
   {
    "module": "leeravontuur.kern",
-   "names": ["klok"],
+   "names": ["klok", "winkeltijd"],
    "alias": null,
    "line": 13,
-   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py"],
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py", "leeravontuur/kern/winkeltijd.py"],
    "internal": true
   },
   {
@@ -49,7 +49,8 @@
   "leeravontuur/terminal/app.py",
   "leeravontuur/terminal/schermen/ouder.py",
   "leeravontuur/terminal/schermen/winkel.py",
-  "tests/test_regelmaat.py"
+  "tests/test_regelmaat.py",
+  "tests/test_winkeltijd.py"
  ],
  "module_calls": [
   {
@@ -192,7 +193,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.dagdoel_en_winkel", "lines": [807, 814]}
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.dagdoel_en_winkel", "lines": [808, 816]}
    ]
   },
   {
@@ -213,7 +214,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/regelmaat.py::na_antwoord", "lines": [65]},
-    {"caller": "leeravontuur/kern/regelmaat.py::rapport_weken", "lines": [155, 157]},
+    {"caller": "leeravontuur/kern/regelmaat.py::rapport_weken", "lines": [157, 159]},
     {"caller": "leeravontuur/kern/regelmaat.py::week", "lines": [98]}
    ]
   },
@@ -303,7 +304,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.dagdoel_en_winkel", "lines": [817]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.dagdoel_en_winkel", "lines": [819]},
     {
      "caller": "tests/test_regelmaat.py::TestKern.test_dagen_voor_het_begin_zijn_niet_gemist",
      "lines": [107, 109]
@@ -403,7 +404,7 @@
    "external_calls": [".isoformat", "bool", "datetime.date.fromisoformat", "datetime.timedelta", "enumerate", "max"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/regelmaat.py::winkel_dicht", "lines": [143]},
+    {"caller": "leeravontuur/kern/regelmaat.py::winkel_dicht", "lines": [145]},
     {"caller": "leeravontuur/terminal/app.py::App.teken_hoofdmenu", "lines": [454]},
     {"caller": "tests/test_regelmaat.py::Dagen.regel", "lines": [48]},
     {
@@ -444,7 +445,7 @@
    "name": "winkel_dicht",
    "qualname": "winkel_dicht",
    "kind": "function",
-   "lines": [136, 148],
+   "lines": [136, 150],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -452,25 +453,27 @@
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "Waarom de winkel nu dicht is: (kort voor het hoofdmenu, [regels in de winkel]), of None als ze open is. Ouder/ leraar kiest: altijd open, pas na het dagdoel, of dicht.",
+   "docstring": "Waarom de winkel nu dicht is: (kort voor het hoofdmenu, [regels in de winkel]), of None als ze open is. Ouder/ leraar kiest: altijd open, pas na het dagdoel, of dicht; en hoelang per dag (winkeltijd.py).",
    "explanation": "Why the shop is closed now (a short text for the main menu and the lines in the shop), or None when it is open.",
    "calls": [
-    {"target": "leeravontuur/kern/regelmaat.py::week", "lines": [143]}
+    {"target": "leeravontuur/kern/regelmaat.py::week", "lines": [145]},
+    {"target": "leeravontuur/kern/winkeltijd.py::is_op", "lines": [141]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/app.py::App.winkel_uitleg", "lines": [498]},
-    {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.winkel", "lines": [130]},
-    {"caller": "tests/test_regelmaat.py::TestSchermen.test_zonder_dagdoel_is_de_winkel_open", "lines": [191]}
+    {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.winkel", "lines": [147]},
+    {"caller": "tests/test_regelmaat.py::TestSchermen.test_zonder_dagdoel_is_de_winkel_open", "lines": [191]},
+    {"caller": "tests/test_winkeltijd.py::TestKern.test_op_is_dicht_tot_morgen", "lines": [54, 56, 58]}
    ]
   },
   {
    "name": "rapport_weken",
    "qualname": "rapport_weken",
    "kind": "function",
-   "lines": [151, 159],
+   "lines": [153, 161],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -482,12 +485,12 @@
    "docstring": "[(maandag, gehaalde dagen, weekdoel?)] in een periode, alleen de weken met een gehaalde dag.",
    "explanation": "Reached days per week for the report.",
    "calls": [
-    {"target": "leeravontuur/kern/regelmaat.py::maandag", "lines": [155, 157]}
+    {"target": "leeravontuur/kern/regelmaat.py::maandag", "lines": [157, 159]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.punten_dagen",
-     "lines": [154, 158],
+     "lines": [156, 160],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_dagen"],
      "candidates_count": 1
     }

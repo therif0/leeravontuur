@@ -5,7 +5,7 @@ import textwrap
 from datetime import date
 
 from ...kern import (feedback, foutlog, instellingen, klok, leerjaren, licentie, rapporten, reeks, regelmaat, stopslot,
-                     wachtwoord)
+                     wachtwoord, winkeltijd)
 from ...kern import gebruikslog as GL
 from ...kern import voor_jou as VJ
 from ...kern import voorstel as VS
@@ -800,12 +800,14 @@ class Ouderdeel:
         uitleg = [f"Dagdoel gehaald = {regelmaat.PUNTEN_DAG} punten, {regelmaat.DAGEN_PER_WEEK} dagen in een week = nog eens "
                   f"{regelmaat.PUNTEN_WEEK}. Wegblijven kost niets.",
                   "Enkel de tijd van de antwoorden telt, hoogstens 3 minuten per vraag.",
+                  "De winkel en de kast samen, per dag. Een aankoop mag altijd af; de punten blijven staan.",
                   "Wat er gebeurt als je kind 2 keer een foute som maakt bij het kopen."]
         sel = 0
         while True:
             inst = self.o.instellingen_van(kind.id)
             items = [("Dagdoel", regelmaat.keuze_tekst(inst.dagdoel)),
                      ("De winkel", instellingen.WINKEL[inst.winkel]),
+                     ("Tijd in de winkel en de kast", winkeltijd.keuze_tekst(inst.winkeltijd)),
                      ("Winkel: 2x een foute som", STRAFFEN[inst.winkel_straf])]
             sel = self.lijst(kr, f"Dagdoel en winkel van {kind.naam}", items, sel, uitleg[0 if sel is None else sel])
             if sel is None:
@@ -817,6 +819,12 @@ class Ouderdeel:
                     regelmaat.zet_doel(inst, regelmaat.KEUZES[k])
             elif sel == 1:
                 inst.winkel = volgende(instellingen.WINKEL, inst.winkel)
+            elif sel == 2:
+                k = self.s.menu(kr, "Hoelang mag je kind in de winkel en de kast blijven?",
+                                [(winkeltijd.keuze_tekst(m), "") for m in winkeltijd.KEUZES],
+                                start=winkeltijd.KEUZES.index(inst.winkeltijd), info=[uitleg[2]])
+                if k is not None:
+                    inst.winkeltijd = winkeltijd.KEUZES[k]
             else:
                 inst.winkel_straf = volgende(STRAFFEN, inst.winkel_straf)
             self.o.bewaar_instellingen(kind.id, inst)

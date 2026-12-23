@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/schermen/winkel.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 378,
- "source_sha256": "93d8743a9343fd97746f331f3b09104c0d7d91b2f1c2c9b67ac15724bbca40e8",
+ "lines": 410,
+ "source_sha256": "3eee0c9f8c14cd8cf064ba087dcd1a4f450d90682c34dee08a66bb8966599ed6",
  "purpose": "The 'Mijn avatar' screens: avatar hub, screen colours, the shop (buy items with points after a small calculation), and the wardrobe with saved outfits.",
  "details": "AvatarSchermen groups four screens that share the app, storage and the child's avatar config. The shop logic (catalogue, prices, delivery 'pakje', penalties, the maths challenge) is in kern/winkel.py (imported as W) and the avatar parts in kern/avatar.py; this file asks, shows and calls those functions. Buying always asks the child to compute the points left (a challenge at the child's school year) with one extra try; a wrong second answer triggers the configured penalty (a delayed package, a time-based delivery, shipping costs or nothing, set in the parent area). Too expensive items give a saving question instead.",
  "module_docstring": "Mijn avatar, de winkel en de kast (paskamer).",
@@ -29,10 +29,15 @@
   },
   {
    "module": "leeravontuur.kern",
-   "names": ["instellingen", "regelmaat"],
+   "names": ["instellingen", "regelmaat", "winkeltijd"],
    "alias": null,
    "line": 8,
-   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/instellingen.py", "leeravontuur/kern/regelmaat.py"],
+   "resolves_to": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/instellingen.py",
+    "leeravontuur/kern/regelmaat.py",
+    "leeravontuur/kern/winkeltijd.py"
+   ],
    "internal": true
   },
   {
@@ -45,14 +50,14 @@
   },
   {
    "module": "leeravontuur.terminal.scherm",
-   "names": ["BACKSPACE", "ENTER", "ENTER_TOETS", "ESC"],
+   "names": ["BACKSPACE", "ENTER", "ENTER_TOETS", "ESC", "TerugNaar", "TijdOp"],
    "alias": null,
    "line": 10,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/app.py", "tests/test_winkel.py"],
+ "imported_by": ["leeravontuur/terminal/app.py", "tests/test_winkel.py", "tests/test_winkeltijd.py"],
  "module_calls": [],
  "constants": [
   {
@@ -69,7 +74,7 @@
   {
    "name": "AvatarSchermen",
    "qualname": "AvatarSchermen",
-   "lines": [24, 378],
+   "lines": [24, 410],
    "bases": [],
    "decorators": [],
    "docstring": "",
@@ -148,11 +153,11 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen._koop", "lines": [268]},
       {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.hub", "lines": [63]},
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.koop", "lines": [243]},
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.rek", "lines": [168]},
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.status", "lines": [154]},
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.winkel", "lines": [135]}
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.rek", "lines": [188]},
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.status", "lines": [174]},
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.toonzaal", "lines": [155]}
      ]
     },
     {
@@ -180,9 +185,9 @@
      "dynamic": [],
      "called_by": [
       {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.hub", "lines": [59]},
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.kast", "lines": [306]},
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.rek", "lines": [176]},
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.vraag", "lines": [207]}
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.paskamer", "lines": [337]},
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.rek", "lines": [196]},
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.vraag", "lines": [227]}
      ]
     },
     {
@@ -212,11 +217,11 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.combinaties", "lines": [362]},
       {
-       "caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.koop",
-       "lines": [236, 240, 250, 253, 287]
-      }
+       "caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen._koop",
+       "lines": [261, 265, 275, 278, 312]
+      },
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.combinaties", "lines": [394]}
      ]
     },
     {
@@ -314,11 +319,12 @@
        "lines": [123],
        "candidates": [
         "leeravontuur/kern/lopend.py::Stand.bewaar",
+        "leeravontuur/kern/winkeltijd.py::Winkeltijd.bewaar",
         "leeravontuur/terminal/app.py::App.bewaar",
         "leeravontuur/terminal/schermen/schrijven.py::Schrijven.bewaar",
         "leeravontuur/terminal/vraagstuk.py::_MetTip.bewaar"
        ],
-       "candidates_count": 4
+       "candidates_count": 5
       },
       {
        "expr": "s.menu",
@@ -376,10 +382,80 @@
      "called_by": []
     },
     {
+     "name": "met_tijd",
+     "qualname": "AvatarSchermen.met_tijd",
+     "kind": "method",
+     "lines": [127, 137],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kr", "kind": "positional", "default": null, "annotation": null},
+      {"name": "scherm", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De winkel of de kast, met de tijdslimiet van ouder/leraar. Is de tijd op, dan zegt het scherm dat en gaat het kind naar het hoofdmenu, waar Verder wacht.",
+     "explanation": "Runs the shop or the wardrobe within the time limit; when it is up, says so and goes to the main menu.",
+     "calls": [
+      {"target": "leeravontuur/kern/winkeltijd.py::Winkeltijd.__init__", "lines": [133]},
+      {"target": "leeravontuur/terminal/scherm.py::TerugNaar.__init__", "lines": [137]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.dicht", "lines": [136]}
+     ],
+     "unresolved_calls": [
+      {"expr": "scherm", "lines": [131, 134], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "self.s.met_wekker",
+       "lines": [133],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.met_wekker"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.kast", "lines": [325]},
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.winkel", "lines": [150]}
+     ]
+    },
+    {
+     "name": "dicht",
+     "qualname": "AvatarSchermen.dicht",
+     "kind": "method",
+     "lines": [139, 140],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kr", "kind": "positional", "default": null, "annotation": null},
+      {"name": "titel", "kind": "positional", "default": null, "annotation": null},
+      {"name": "regels", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The screen that says why the shop or wardrobe is closed.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.s.menu",
+       "lines": [140],
+       "candidates": [
+        "leeravontuur/terminal/scherm.py::Scherm.menu",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.kast", "lines": [319, 323]},
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.met_tijd", "lines": [136]},
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.winkel", "lines": [148]}
+     ]
+    },
+    {
      "name": "winkel",
      "qualname": "AvatarSchermen.winkel",
      "kind": "method",
-     "lines": [127, 147],
+     "lines": [144, 150],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": "None", "annotation": null}
@@ -389,16 +465,40 @@
      "docstring": "De winkel; ook rechtstreeks vanuit het hoofdmenu (dan met kr = [Leeravontuur, Winkel]).",
      "explanation": "Menu of the shop layers (with item counts), each opening its shelf (rek). Also reachable from the main menu with another breadcrumb.",
      "calls": [
-      {"target": "leeravontuur/kern/regelmaat.py::winkel_dicht", "lines": [130]},
-      {"target": "leeravontuur/kern/winkel.py::catalogus", "lines": [136, 145]},
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.rek", "lines": [142, 147]},
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.saldo", "lines": [135]},
-      {"target": "leeravontuur/terminal/schermen/winkel.py::_items", "lines": [136, 145]}
+      {"target": "leeravontuur/kern/regelmaat.py::winkel_dicht", "lines": [147]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.dicht", "lines": [148]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.met_tijd", "lines": [150]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.hub", "lines": [89]}
+     ]
+    },
+    {
+     "name": "toonzaal",
+     "qualname": "AvatarSchermen.toonzaal",
+     "kind": "method",
+     "lines": [152, 167],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kr", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The shop itself: choose a category and a shelf.",
+     "calls": [
+      {"target": "leeravontuur/kern/winkel.py::catalogus", "lines": [156, 165]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.rek", "lines": [162, 167]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.saldo", "lines": [155]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::_items", "lines": [156, 165]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.s.menu",
-       "lines": [131, 135, 144],
+       "lines": [155, 164],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -408,15 +508,13 @@
      ],
      "external_calls": ["len", "list", "sum"],
      "dynamic": [],
-     "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.hub", "lines": [89]}
-     ]
+     "called_by": []
     },
     {
      "name": "status",
      "qualname": "AvatarSchermen.status",
      "kind": "method",
-     "lines": [149, 154],
+     "lines": [169, 174],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "item", "kind": "positional", "default": null, "annotation": null},
@@ -428,20 +526,20 @@
      "docstring": "",
      "explanation": "Status text and role of an item for the shelf: '✔ in je kast', 'pakje onderweg' or the price (accent when affordable).",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.saldo", "lines": [154]}
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.saldo", "lines": [174]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.rek", "lines": [171]}
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.rek", "lines": [191]}
      ]
     },
     {
      "name": "rek",
      "qualname": "AvatarSchermen.rek",
      "kind": "method",
-     "lines": [156, 195],
+     "lines": [176, 215],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -452,19 +550,19 @@
      "docstring": "",
      "explanation": "One shelf: list of items with status and a preview of the avatar wearing the selected item; ↑↓/jk/Tab/wheel move; Enter or a second click buys or puts on.",
      "calls": [
-      {"target": "leeravontuur/kern/winkel.py::catalogus", "lines": [158]},
-      {"target": "leeravontuur/kern/winkel.py::gekocht", "lines": [164]},
-      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [164]},
-      {"target": "leeravontuur/terminal/avatar.py::teken", "lines": [177]},
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.config", "lines": [176]},
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.koop", "lines": [183, 193]},
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.saldo", "lines": [168]},
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.status", "lines": [171]}
+      {"target": "leeravontuur/kern/winkel.py::catalogus", "lines": [178]},
+      {"target": "leeravontuur/kern/winkel.py::gekocht", "lines": [184]},
+      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [184]},
+      {"target": "leeravontuur/terminal/avatar.py::teken", "lines": [197]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.config", "lines": [196]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.koop", "lines": [203, 213]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.saldo", "lines": [188]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.status", "lines": [191]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.cursor",
-       "lines": [165],
+       "lines": [185],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -474,7 +572,7 @@
       },
       {
        "expr": "s.maat",
-       "lines": [167],
+       "lines": [187],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
         "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -484,26 +582,26 @@
       },
       {
        "expr": "s.nieuw",
-       "lines": [166],
+       "lines": [186],
        "candidates": ["leeravontuur/kern/lopend.py::Lopend.nieuw", "leeravontuur/terminal/scherm.py::Scherm.nieuw"],
        "candidates_count": 2
       },
       {
        "expr": "s.put",
-       "lines": [168, 173, 174, 178],
+       "lines": [188, 193, 194, 198],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.te_klein",
-       "lines": [162],
+       "lines": [182],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.te_klein"],
        "candidates_count": 1
       },
-      {"expr": "s.toets", "lines": [179], "candidates": [], "candidates_count": 27},
+      {"expr": "s.toets", "lines": [199], "candidates": [], "candidates_count": 27},
       {
        "expr": "s.zones.voeg",
-       "lines": [175],
+       "lines": [195],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -516,14 +614,14 @@
      "external_calls": ["dict", "enumerate", "isinstance", "len", "ord"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.winkel", "lines": [142, 147]}
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.toonzaal", "lines": [162, 167]}
      ]
     },
     {
      "name": "vraag",
      "qualname": "AvatarSchermen.vraag",
      "kind": "method",
-     "lines": [197, 230],
+     "lines": [217, 250],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -536,13 +634,13 @@
      "docstring": "Een rekenvraag met een antwoordvak (alleen cijfers). Geeft het getal of None (Esc).",
      "explanation": "A calculation question with a digits-only answer box beside the avatar, optional lines above. Returns the number or None on Esc.",
      "calls": [
-      {"target": "leeravontuur/terminal/avatar.py::teken", "lines": [207]},
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.config", "lines": [207]}
+      {"target": "leeravontuur/terminal/avatar.py::teken", "lines": [227]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.config", "lines": [227]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.cursor",
-       "lines": [218, 221, 224],
+       "lines": [238, 241, 244],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -552,7 +650,7 @@
       },
       {
        "expr": "s.maat",
-       "lines": [206],
+       "lines": [226],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
         "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -562,44 +660,75 @@
       },
       {
        "expr": "s.nieuw",
-       "lines": [205],
+       "lines": [225],
        "candidates": ["leeravontuur/kern/lopend.py::Lopend.nieuw", "leeravontuur/terminal/scherm.py::Scherm.nieuw"],
        "candidates_count": 2
       },
       {
        "expr": "s.put",
-       "lines": [210, 214, 216],
+       "lines": [230, 234, 236],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.te_klein",
-       "lines": [203],
+       "lines": [223],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.te_klein"],
        "candidates_count": 1
       },
       {
        "expr": "s.tekstvak",
-       "lines": [217],
+       "lines": [237],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.tekstvak",
         "leeravontuur/terminal/scherm.py::Scherm.tekstvak"
        ],
        "candidates_count": 2
       },
-      {"expr": "s.toets", "lines": [219], "candidates": [], "candidates_count": 27}
+      {"expr": "s.toets", "lines": [239], "candidates": [], "candidates_count": 27}
      ],
      "external_calls": ["chr", "int", "isinstance", "len", "ord", "textwrap.wrap"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.koop", "lines": [246, 256, 261]}
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen._koop", "lines": [271, 281, 286]}
      ]
     },
     {
      "name": "koop",
      "qualname": "AvatarSchermen.koop",
      "kind": "method",
-     "lines": [232, 287],
+     "lines": [252, 255],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kr", "kind": "positional", "default": null, "annotation": null},
+      {"name": "item", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Kopen, sparen of aantrekken. Een aankoop mag altijd af, en telt niet mee in de tijd.",
+     "explanation": "A purchase, with the time standing still.",
+     "calls": [
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen._koop", "lines": [255]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.s.wekker_stil",
+       "lines": [254],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.wekker_stil"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.rek", "lines": [203, 213]}
+     ]
+    },
+    {
+     "name": "_koop",
+     "qualname": "AvatarSchermen._koop",
+     "kind": "method",
+     "lines": [257, 312],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -608,26 +737,26 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Buy flow: an owned item is put on; an item on its way shows the remaining progress; too expensive gives a saving question with a lesson; otherwise a challenge about the remaining points (a second chance after a wrong answer), then W.koop with the penalty setting, and the result screen (put it on now, or the lesson and the delivery or cost consequence).",
+     "explanation": "The purchase itself, with its sum.",
      "calls": [
-      {"target": "leeravontuur/kern/winkel.py::challenge", "lines": [255]},
-      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [235, 273]},
-      {"target": "leeravontuur/kern/winkel.py::gekocht", "lines": [233]},
-      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [233]},
-      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [266]},
-      {"target": "leeravontuur/kern/winkel.py::spaar_vraag", "lines": [245]},
-      {"target": "leeravontuur/kern/winkel.py::voortgang", "lines": [239]},
+      {"target": "leeravontuur/kern/winkel.py::challenge", "lines": [280]},
+      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [260, 298]},
+      {"target": "leeravontuur/kern/winkel.py::gekocht", "lines": [258]},
+      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [258]},
+      {"target": "leeravontuur/kern/winkel.py::koop", "lines": [291]},
+      {"target": "leeravontuur/kern/winkel.py::spaar_vraag", "lines": [270]},
+      {"target": "leeravontuur/kern/winkel.py::voortgang", "lines": [264]},
       {
        "target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.melding",
-       "lines": [236, 240, 250, 253, 287]
+       "lines": [261, 265, 275, 278, 312]
       },
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.saldo", "lines": [243]},
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.vraag", "lines": [246, 256, 261]}
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.saldo", "lines": [268]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.vraag", "lines": [271, 281, 286]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.app.inst.leerjaar_voor",
-       "lines": [255],
+       "lines": [280],
        "candidates": [
         "leeravontuur/kern/instellingen.py::Instellingen.leerjaar_voor",
         "leeravontuur/terminal/app.py::App.leerjaar_voor"
@@ -636,7 +765,7 @@
       },
       {
        "expr": "self.s.menu",
-       "lines": [270],
+       "lines": [295],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -647,34 +776,59 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.rek", "lines": [183, 193]}
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.koop", "lines": [255]}
      ]
     },
     {
      "name": "kast",
      "qualname": "AvatarSchermen.kast",
      "kind": "method",
-     "lines": [291, 350],
+     "lines": [316, 325],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "The wardrobe: one row per avatar layer with ◀ item ▶ and the number of choices, a big avatar; arrows or clicks change items, B saves the combination under a name, C opens saved combinations.",
+     "explanation": "Opens the wardrobe, unless it is closed or the time is up.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::opties", "lines": [312]},
-      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [350]},
-      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [305]},
-      {"target": "leeravontuur/terminal/avatar.py::teken_groot", "lines": [320]},
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.combinaties", "lines": [343]},
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.config", "lines": [306]},
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.keuzes", "lines": [313, 348]}
+      {"target": "leeravontuur/kern/winkeltijd.py::is_op", "lines": [322]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.dicht", "lines": [319, 323]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.met_tijd", "lines": [325]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.hub", "lines": [91]}
+     ]
+    },
+    {
+     "name": "paskamer",
+     "qualname": "AvatarSchermen.paskamer",
+     "kind": "method",
+     "lines": [327, 382],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kr", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The wardrobe itself: change what the avatar wears.",
+     "calls": [
+      {"target": "leeravontuur/kern/avatar.py::opties", "lines": [343]},
+      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [382]},
+      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [336]},
+      {"target": "leeravontuur/terminal/avatar.py::teken_groot", "lines": [351]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.combinaties", "lines": [375]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.config", "lines": [337]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.keuzes", "lines": [344, 380]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.cursor",
-       "lines": [307],
+       "lines": [338],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -684,41 +838,38 @@
       },
       {
        "expr": "s.invoer",
-       "lines": [339],
+       "lines": [371],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.invoer"],
        "candidates_count": 1
       },
       {
-       "expr": "s.menu",
-       "lines": [295],
-       "candidates": [
-        "leeravontuur/terminal/scherm.py::Scherm.menu",
-        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
-       ],
-       "candidates_count": 2
-      },
-      {
        "expr": "s.nieuw",
-       "lines": [308],
+       "lines": [339],
        "candidates": ["leeravontuur/kern/lopend.py::Lopend.nieuw", "leeravontuur/terminal/scherm.py::Scherm.nieuw"],
        "candidates_count": 2
       },
       {
        "expr": "s.put",
-       "lines": [309, 314, 315, 316],
+       "lines": [340, 345, 346, 347],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.te_klein",
-       "lines": [303],
+       "lines": [334],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.te_klein"],
        "candidates_count": 1
       },
-      {"expr": "s.toets", "lines": [321], "candidates": [], "candidates_count": 27},
+      {"expr": "s.toets", "lines": [352], "candidates": [], "candidates_count": 27},
+      {
+       "expr": "s.wekker_stil",
+       "lines": [370],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.wekker_stil"],
+       "candidates_count": 1
+      },
       {
        "expr": "s.zones.voeg",
-       "lines": [317, 318, 319],
+       "lines": [348, 349, 350],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -729,22 +880,20 @@
       },
       {
        "expr": "self.o.bewaar_outfit",
-       "lines": [341],
+       "lines": [373],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_outfit"],
        "candidates_count": 1
       }
      ],
      "external_calls": ["enumerate", "isinstance", "len", "list", "ord"],
      "dynamic": [],
-     "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.hub", "lines": [91]}
-     ]
+     "called_by": []
     },
     {
      "name": "keuzes",
      "qualname": "AvatarSchermen.keuzes",
      "kind": "staticmethod",
-     "lines": [353, 357],
+     "lines": [385, 389],
      "params": [
       {"name": "laag", "kind": "positional", "default": null, "annotation": null},
       {"name": "kast", "kind": "positional", "default": null, "annotation": null}
@@ -758,14 +907,14 @@
      "external_calls": ["sorted"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.kast", "lines": [313, 348]}
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.paskamer", "lines": [344, 380]}
      ]
     },
     {
      "name": "combinaties",
      "qualname": "AvatarSchermen.combinaties",
      "kind": "method",
-     "lines": [359, 378],
+     "lines": [391, 410],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null}
@@ -775,27 +924,27 @@
      "docstring": "",
      "explanation": "Menu of saved outfits: choose one to wear (only items still owned), or throw one away.",
      "calls": [
-      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [375]},
-      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [378]},
-      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [374]},
-      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.melding", "lines": [362]}
+      {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [407]},
+      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [410]},
+      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [406]},
+      {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.melding", "lines": [394]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.outfits",
-       "lines": [360],
+       "lines": [392],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.outfits"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.verwijder_outfit",
-       "lines": [372],
+       "lines": [404],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.verwijder_outfit"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.menu",
-       "lines": [365, 370],
+       "lines": [397, 402],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -806,7 +955,7 @@
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.kast", "lines": [343]}
+      {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.paskamer", "lines": [375]}
      ]
     }
    ]
@@ -830,7 +979,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.winkel", "lines": [136, 145]}
+    {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.toonzaal", "lines": [156, 165]}
    ]
   }
  ]
