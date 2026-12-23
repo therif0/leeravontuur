@@ -719,7 +719,6 @@ class Scherm:
             elif k in (ESC, ord("q")):
                 return None
 
-    @deelscherm
     def eerlijk(self, regels):
         """Lukte het bewaren net niet, dan geen "✔ … is bewaard" (de eerste regel), en geen beloning ("★ Je verdiende …")."""
         if not self.opslag or self.opslag.bewaart and not self.opslag.net_mislukt:
@@ -733,6 +732,7 @@ class Scherm:
         self.lezer(kruimel, [(t, "" if i else "fout") for i, t in enumerate(W.NIET_BEWAARD)], [("Enter", "ok", ("ok",))],
                    {k: None for k in (*ENTER, ESC, ("ok",))})
 
+    @deelscherm
     def lezer(self, kruimel, regels, knoppen, toetsen, begin=None):
         """Lezen op pagina's (kern/bladeren.py): PgDn, PgUp, ↑↓, spatie, het wieltje of een klik op ◀ ▶.
         regels = [(tekst, rol)]; toetsen = {toets of actie: terugwaarde}; begin = de tekst van een regel (bv. een
