@@ -1,7 +1,6 @@
 # Toetsen: overhoring, toets en examen
 
-**Status:** in overleg (23/12/2026, ronde 2: de wensen van de ontwikkelaar verwerkt en nagemeten). Nog niets gebouwd; wacht op de
-8 keuzes onder "Nog te kiezen", dan "actie".
+**Status:** klaar voor actie (23/12/2026: alle keuzes gemaakt, ronde 3 verwerkt in de tekst). Nog niets gebouwd; wacht op "actie" voor E1.
 
 ## Waarom
 De ontwikkelaar (23/12): het programma is vrij volledig; tijd voor een echt plan voor de examens, zo volledig mogelijk. Een ouder of leraar moet geen
@@ -22,6 +21,16 @@ programma houdt alles bij. **Het verslag is dus minstens zo belangrijk als de to
 11. **Delen met een deelcode**, met één klik op het klembord. Alleen als de andere versie hem precies zo begrijpt.
 12. **De leraar kan de toets zelf proberen** (proefrit).
 13. **Een rustig scherm:** geen avatar, de vraag in het midden. Overslaan mag, bladeren met `PgUp` en `PgDn`.
+
+De 8 keuzes van ronde 2 en 3 (de ontwikkelaar, 23/12: akkoord met de aanbevelingen):
+14. **Het slot op de deelcode is de vingerafdruk**, niet het versienummer.
+15. **De toetsmap** brengt toetsen en resultaten van een klas samen, vóór de demo. Niet wachten op de Servermodus.
+16. **Dezelfde vragen voor iedereen, in een andere volgorde per kind.** Voor wie ziek was of ernaast zit: variant B.
+17. **De toetstijd staat stil** tijdens een pauze of onderbreking. Onderbrekingen staan daarom bovenaan in het verslag.
+18. **Overhoring zonder tijdslimiet;** toets en examen standaard met.
+19. **Het gewone programma toont niet dat er een toets klaarstaat.** Eén weg naar de toets, voor thuis en school.
+20. **50 punten voor het inleveren,** nooit voor de score, en alleen als minstens de helft is ingevuld. In de klasstand geen.
+21. **Eerst deze aanpassingen:** meer tijd, in delen, spelfout telt niet, en de vinkjes. Rekenhulp later: die vraagt nieuwe schermen.
 
 Dit vervangt uit ronde 1: de toets bij *▶ Verder*, zelf verdergaan na een onderbreking, standaard geen tijdslimiet, andere vragen per kind, en
 "een antwoord veranderen komt later" en "de laatste vraag mag nog af". Wie vrij mag bladeren, wil een antwoord ook verbeteren: dat kan tot het inleveren.
@@ -67,7 +76,7 @@ per kind:   wacht (aftelklok) ─▶ bezig ─▶ ingeleverd ─▶ nagekeken �
 Het scherm na het wachtwoord: **Nieuwe toets · Mijn toetsen · Toets openen met een code · Resultaten**.
 
 1. **Zelf of automatisch?** Soort, leerjaar, titel.
-2. **De stof:** vak, dan onderwerpen aanvinken; ernaast *geoefend*, *beheerst* of *nog niet gezien* (als het kind op deze computer oefent).
+2. **De stof:** vak, dan onderwerpen aanvinken; ernaast *geoefend*, *beheerst*, *nog niet gezien* of *nog niet geleerd* (als het kind op deze computer oefent).
 3. **De matrijs:** per onderwerp het aantal vragen (+ en −), het niveau en de punten. De raming telt meteen mee.
 4. **Nakijken:** elke vraag met haar oplossing. Een vraag die je niet wil, wissel je of haal je weg.
 5. **Opties:** wanneer, tijdslimiet, wanneer het kind zijn score ziet.
@@ -109,6 +118,7 @@ Het scherm na het wachtwoord: **Nieuwe toets · Mijn toetsen · Toets openen met
 ### De controles
 | Controle | Als het niet klopt |
 |---|---|
+| Elk onderwerp is al geleerd (de lijst *Nog niet geleerd*, 1.24.0) | "Mila leerde *Procenten* nog niet in de klas." |
 | Elk onderwerp is al geoefend | "Mila oefende *Procenten* nog niet." |
 | Minstens 5 vragen per onderwerp | "Met 3 vragen weet je nog niets over *Breuken vergelijken*." |
 | ± 1 op 4 *Makkelijk*, de rest *Normaal*; de eerste 2 vragen makkelijk | stelt de verdeling voor |
@@ -137,11 +147,12 @@ Eerst een vaste waarde per soort, zodat de raming er altijd is. Dit zijn **schat
 
 ### Automatisch
 De leraar geeft een vak en een duur ("Wiskunde, 30 minuten"); het programma vult de matrijs in en gaat naar stap 3. Alles blijft te veranderen.
-- **Alleen wat geoefend is.** Ongeveer de helft *bezig*, een kwart *fris houden* (lang niet geoefend), een kwart *beheerst*. De standen
+- **Alleen wat geoefend is, en nooit wat bij *Nog niet geleerd* staat.** Ongeveer de helft *bezig*, een kwart *fris houden* (lang niet geoefend), een kwart *beheerst*. De standen
   bestaan al (`reeks.stand`).
 - **Voor meer kinderen:** onderwerpen die minstens 3 op de 4 kinderen oefenden.
-- **Grens:** het programma kent alleen wat op deze computer geoefend werd. Bij een ouder of coach klopt dat; in een klas met 20 computers weet de
-  computer van de leraar niets. Dan start "automatisch" vanaf het leerjaar.
+- **Grens:** wat geoefend en geleerd is, staat per kind op deze computer. Bij een ouder of coach klopt dat; in een klas met 20 computers weet de
+  computer van de leraar niets, tenzij de kinderen er ook op staan. Anders start "automatisch" vanaf het leerjaar, en zegt het overzicht dat
+  *geleerd* en *geoefend* niet nagekeken zijn.
 - In de deelcode zit nooit een naam of een resultaat van een kind.
 
 ### Proefrit
@@ -167,9 +178,10 @@ Gemeten op 1.23.2, alle 126 onderwerpen, 5de leerjaar:
 | 1.10 | 107 van 120 |
 | 1.4 | 95 van 120 |
 
-De zorg van de ontwikkelaar klopt dus: een andere versie kan stil andere vragen maken. Maar het versienummer is een te grof slot (keuze 1).
+De zorg van de ontwikkelaar klopt dus: een andere versie kan stil andere vragen maken. Maar het versienummer is een te grof slot: dan werkt een
+code na elke kleine update niet meer.
 
-**Voorstel: een vingerafdruk.** In de code zit een controlegetal van alle vragen, keuzes en oplossingen. De andere computer maakt de vragen en
+**Daarom een vingerafdruk.** In de code zit een controlegetal van alle vragen, keuzes en oplossingen. De andere computer maakt de vragen en
 rekent het na. Klopt het: identieke toets. Klopt het niet: weigeren, met "Deze toets is gemaakt met 1.24.0. Jij hebt 1.31.0, en die maakt vraag 3 en 9
 anders. Werk bij, of vraag het toetsbestand."
 
@@ -181,6 +193,19 @@ cijfers: bij 50 toetsen is de kans op 2 dezelfde nummers met 4 cijfers al 12 %, 
 
 **De code is de oplossingensleutel.** Wie ze opent in het deel van de leraar, ziet alle antwoorden, en thuis heeft een ouder zijn eigen wachtwoord.
 Kinderen krijgen alleen het ID. Dat staat bij de knop.
+
+## Volgorde en variant B
+- **De volgorde verschilt per kind**, binnen grenzen: de eerste 2 vragen blijven makkelijk, en een leestekst blijft samen met al zijn vragen.
+- **Elke vraag heeft een vast nummer**, dat van de oplossingensleutel. Het kind ziet zijn eigen telling ("vraag 7 van 20"); het verslag, de klaslijst en het
+  bespreken met de klas gebruiken het vaste nummer.
+- **Variant B:** zelfde matrijs, andere vragen. De leraar kijkt ze apart na. Ze heeft een eigen ID en staat in de lijst onder dezelfde titel, met een B.
+
+## Het toetswachtwoord
+- **Thuis** volstaat het wachtwoord van ouder/leraar.
+- **In een klas** kiest de leraar een apart toetswachtwoord, **minstens 10 tekens**, nooit dat van ouder/leraar (dat mag 4 tekens zijn). Het zit
+  gehasht in het toetsbestand, dus op 20 computers. Wie dat bestand heeft, kan het proberen te kraken; lukt dat, dan liggen alleen de toetsen open.
+- Overal waar hieronder "wachtwoord" staat, werkt het toetswachtwoord van die toets, of op die computer dat van ouder/leraar.
+- Het zit nooit in de deelcode: leraar B kiest zijn eigen.
 
 ## De toets starten
 | Wanneer | Wat er gebeurt |
@@ -215,7 +240,7 @@ Kinderen krijgen alleen het ID. Dat staat bij de knop.
 ```
 - **De vraag in het midden**, ook horizontaal; het klad gaat rechts open als de vraag er een heeft. Dit bouwt verder op *Rustig* (`F3`), dat al
   alleen vraag, antwoord en klad toont. Leestekst, tabel en cijferen houden hun eigen plaats: die hebben de breedte nodig.
-- **Uit tijdens de toets:** avatar, beweging, winkel, punten, badges, tips, leerstof, ✔ en ✘ in het klad. De eigen instellingen van het kind veranderen
+- **Uit tijdens de toets:** avatar, beweging, winkel, punten, badges, tips, leerstof, `F5` (*nog niet geleerd*), ✔ en ✘ in het klad. De eigen instellingen van het kind veranderen
   niet.
 - **De balk:** ● ingevuld, ○ overgeslagen, · nog niet gezien, ▶ hier. Geen kleur voor juist of fout. Klikken mag.
 - **De tijd** in minuten, zonder seconden. Bij 5 minuten één rustige melding. Het kind kan de tijd verbergen.
@@ -234,13 +259,17 @@ Kinderen krijgen alleen het ID. Dat staat bij de knop.
 - **De tijd is om:** wat getypt is, telt, ook zonder Enter. De rest is *niet gemaakt*, niet *fout*.
 
 ## Toezicht: pauze, stoppen, hervatten
-- **Pauzetoets: `F9`.** `Ctrl+Alt+Pause` komt niet aan in een terminal, `F11` is daar meestal volledig scherm, en `F1` tot `F4` en `F12` zijn al bezet. Geheim
+- **Pauzetoets: `F9`.** `Ctrl+Alt+Pause` komt niet aan in een terminal, `F11` is daar meestal volledig scherm, en `F1` tot `F5` en `F12` zijn al bezet. Geheim
   hoeft niet: zonder wachtwoord gebeurt er niets. `F9` staat niet op het scherm, wel in de handleiding.
 - **Pauze:** `F9`, wachtwoord, reden (*toilet · even rust · andere*). Leeg scherm met alleen de pauzetijd. Verder ook met het wachtwoord.
 - **Stoppen** (`Esc`): "Als je stopt, kan alleen je leraar je weer laten beginnen." Standaard staat op *Verder werken*.
 - **Kruisje, crash of stroom weg:** elke 5 seconden wordt "nog bezig" bewaard. Tijd eruit = het laatste teken van leven, dus hoogstens 5 seconden ernaast.
 - **Hervatten:** wachtwoord en reden, dan verder bij dezelfde vraag met alle antwoorden en het klad.
+- **De toetstijd staat stil** tijdens een pauze of onderbreking.
 - **Zolang een toets onderbroken is**, zijn *Leerstof* en de onderwerpen van die toets dicht in het gewone programma op die computer.
+  Daar staat dan: "Je toets is nog niet klaar. Vraag je leraar om verder te doen." Dat is de enige plaats waar het gewone programma een toets noemt.
+- **Nooit voor altijd dicht:** de leraar kan een onderbroken toets **afsluiten** (inleveren zoals hij is, met een reden). Doet niemand iets, dan gaan die
+  onderwerpen na 7 dagen vanzelf open; de toets blijft onderbroken en het verslag zegt het.
 - **`F12`** (melden) zet de tijd van een vraag stil. In een toets niet, anders is het een gratis pauze. Het toont er ook geen oplossing.
 - **Een 2de venster:** nu mag "toch starten". Loopt er een toets, dan niet.
 
@@ -263,7 +292,7 @@ heeft geen vaste lijst van wat redelijk is.
 | **Spelfout telt niet** | dyslexie | buiten Spelling en Werkwoordspelling: bijna juist gaat naar de leraar, niet naar *fout* |
 | **Meer lucht** | dyslexie | een leestekst met een lege regel tussen de zinnen |
 | **Voorgelezen** | dyslexie | alleen een vinkje voor het verslag: het programma heeft geen geluid |
-| **Rekenhulp** | dyscalculie | tafelkaart, maattabel, E T H boven de kolommen (bestaat al bij Cijferen) |
+| **Rekenhulp** | dyscalculie | later: tafelkaart, maattabel, E T H boven de kolommen (bestaat al bij Cijferen) |
 | **Rekenmachine mag** | dyscalculie | alleen een vinkje voor het verslag |
 
 - **De hulp mag niet meten wat de toets meet.** Een tafelkaart bij *Tafels*: het programma waarschuwt en zet ze bij die vragen uit, tenzij de leraar
@@ -274,7 +303,8 @@ heeft geen vaste lijst van wat redelijk is.
 ## Het verslag
 ```
 ┌─ Toetsen › Breuken hoofdstuk 4 (K7M4P) › Mila ───────────────────────────────────────┐
-│ 16 op 20 · 32 van 35 min gewerkt · 1 pauze · 1 onderbreking                          │
+│ 16 op 20 · 32 van 35 min gewerkt                                                     │
+│ ! 1 onderbreking, 3 min · 1 pauze, 4 min                                             │
 │                                                                                      │
 │ Breuken herkennen         5/5    aanwijzing: zit goed                                │
 │ Breuken vergelijken       4/5    aanwijzing: zit goed                                │
@@ -288,6 +318,8 @@ heeft geen vaste lijst van wat redelijk is.
 └──────────────────────────────────────────────────────────────────────────────────────┘
 ```
 - **Rapporten › Toetsen:** een lijst per titel, met datum, ID en hoeveel kinderen klaar zijn. Open je er een, dan zie je de kinderen; daarna één kind.
+- **Onderbrekingen en pauzes bovenaan,** met hoe vaak en hoe lang. De toetstijd staat dan stil, dus wie de stekker uittrekt, wint denktijd. De leraar
+  moet dat meteen zien.
 - **Per kind:** score, oordeel per onderwerp, denkfouten, elk antwoord met het klad, de tijd per vraag, veranderde antwoorden, de tijdlijn met alle redenen,
   de aanpassingen, de versie van het programma.
 - **Per klas:** welke vraag ging bij bijna iedereen fout? Dat zegt meer over de les of de vraag dan over het kind.
@@ -295,24 +327,30 @@ heeft geen vaste lijst van wat redelijk is.
   het verslag toont allebei.
 - **Kind:** ziet zijn resultaat na het vrijgeven, als "16 op 20" en per onderwerp *zit goed · bijna · nog oefenen*. Daarna **bespreken**: de foute vragen
   met uitleg, en ze gaan in de herhaalbak.
+- **Vrijgeven = meetellen.** Tot dan weten het niveau, *★ Voor jou* en de herhaalvragen niets van de toets: anders ziet het kind daar al hoe het ging. Bij
+  het vrijgeven tellen de antwoorden mee zoals de leraar ze verbeterde.
 - **Export** zoals het rapport (CSV en JSON), plus een verslag om af te drukken.
 
 ## In een klas: 20 computers
 Dit is het grootste gat. Alles staat op de computer waar het gebeurt: de leraar maakt de toets op de zijne, de kinderen werken op 20 andere, en
 de resultaten blijven daar.
 
-**Voorstel: een toetsmap** (een gedeelde map van de school, of een USB-stick), één keer ingesteld.
+**De oplossing: een toetsmap** (een gedeelde map van de school, of een USB-stick), één keer ingesteld.
 1. Publiceren zet het toetsbestand in de map. `--toetsid K7M4P` zoekt eerst op de computer, dan in de map. Niemand plakt 20 keer een code.
-2. In het bestand zit het gehashte toetswachtwoord van de leraar. Zo werkt zijn wachtwoord op elke computer.
+2. In het bestand zit het gehashte toetswachtwoord. Zo werkt zijn wachtwoord op elke computer.
 3. Inleveren schrijft een **resultaatbestand** in de map. Lukt dat niet, dan blijft het op de computer staan en probeert het programma later opnieuw.
 4. *Resultaten* bij de leraar leest de map: één lijst, wie klaar is en wie niet.
+5. Vrijgeven schrijft het verbeterde resultaat terug in de map. De computer van het kind haalt het op bij de volgende start; pas dan telt het daar mee.
 
 Een kind dat op die computer niet bestaat, typt voornaam en klasnummer. In een map die kinderen kunnen lezen, mogen geen oplossingen of resultaten
 zichtbaar staan: ICT stelt de rechten in, het programma maakt de inhoud onleesbaar voor wie het bestand gewoon opent. Een echte kluis is dat
 niet. De *Servermodus* (docs/koers.md) lost dit later helemaal op; de toetsmap is de weg tot dan.
 
 ## Zo bouwen we het, tenzij de ontwikkelaar nee zegt
-- Alles in `algemeen`: **geen migratie**. Bij het inleveren gaan de antwoorden naar `antwoorden`, met modus `toets`.
+- Alles in `algemeen`: **geen migratie**. Tot het vrijgeven staan de antwoorden daar, bij de toets.
+- **Pas bij het vrijgeven gaan ze naar `antwoorden`,** met modus `toets`, de verbetering van de leraar en de dag van de toets zelf. Nooit vroeger: het
+  niveau en *★ Voor jou* lezen die tabel, en een rij erin kan niet meer veranderen. `bewaar_antwoord` neemt nu altijd het uur van nu; daar komt een
+  uur bij. *Half goed* telt daar als *niet juist* (de tabel kent alleen juist of fout); het verslag toont de halve punten.
 - Nieuw in `kern/lopend.py`: een reeks onthoudt nu alleen de vraag van nu. Vrij bladeren vraagt antwoord, klad en tijd **per vraag**. Dit is het
   zwaarste stuk.
 - Vragen in een toets hangen niet af van wat een kind eerder deed (nu wel: gewichten en *recent gezien*). Anders maakt een recept op 2 computers iets
@@ -324,31 +362,20 @@ niet. De *Servermodus* (docs/koers.md) lost dit later helemaal op; de toetsmap i
 - Windows: een 2de snelkoppeling **Leeravontuur Toetsen**. Een leraar typt geen argumenten.
 - Een toets heet nooit een voorspelling van de [Vlaamse toetsen](https://www.vlaanderen.be/onderwijs-en-vorming/vlaamse-toetsen).
 
-## Nog te kiezen (met de aanbeveling van Claude)
-1. **Het slot op de deelcode: exact dezelfde versie, of dezelfde vingerafdruk?** *Aanbeveling:* de vingerafdruk. Even veilig, en 1.23.1 en 1.23.2 kunnen
-   gewoon delen. Met exact dezelfde versie werkt een code na elke kleine update niet meer.
-2. **Resultaten van een klas: de toetsmap nu, of wachten op de Servermodus?** *Aanbeveling:* de toetsmap, vóór de demo in augustus. Een leraar vraagt
-   dit in de eerste 5 minuten.
-3. **Dezelfde vragen voor iedereen?** *Aanbeveling:* ja, in een andere volgorde per kind. De leraar kijkt één toets na, niet 20. Voor wie ziek was of
-   ernaast zit: **variant B**, zelfde matrijs, andere vragen, apart na te kijken.
-4. **Loopt de toetstijd door tijdens een pauze of onderbreking?** *Aanbeveling:* nee. Het verslag toont de duur; de leraar beslist of het te lang was.
-5. **De overhoring zonder tijdslimiet?** *Aanbeveling:* ja. Toets en examen standaard met.
-6. **Thuis: ziet het kind in het gewone programma dat er een toets klaarstaat?** *Aanbeveling:* nee. Eén weg naar de toets, voor thuis en school.
-7. **Punten voor de winkel?** *Aanbeveling:* 50 voor het inleveren, nooit voor de score. In de klasstand geen.
-8. **Welke aanpassingen eerst?** *Aanbeveling:* meer tijd, in delen, spelfout telt niet, en de vinkjes. Rekenhulp daarna: die vraagt nieuwe schermen.
-
 ## Fasen (na "actie")
 | Fase | Wat | Klaar als |
 |---|---|---|
-| E1 | de kern: matrijs, controles, raming, recept, vingerafdruk, ID | 1000 toetsen per leerjaar kloppen met hun matrijs; elk recept geeft 2 keer dezelfde vragen |
+| E1 | de kern: matrijs, controles, raming, recept, vingerafdruk, ID, volgorde per kind | 1000 toetsen per leerjaar kloppen met hun matrijs; elk recept geeft 2 keer dezelfde vragen |
 | E2 | het kind maakt een toets: midden, bladeren, overslaan, verbeteren, inleveren | de lange aapjestest, met het venster dicht bij elke vraag |
 | E3 | tijd en toezicht: limiet, venster, aftelklok, pauze, stoppen, hervatten, redenen | elke rij uit "De toets starten" en "Toezicht" heeft een test |
-| E4 | de leraar: `--toets`, matrijs, nakijken met klad, overzicht, proefrit | een leraar zonder uitleg heeft een toets in 5 minuten |
+| E4 | de leraar: `--toets`, matrijs, nakijken met klad, variant B, overzicht, proefrit | een leraar zonder uitleg heeft een toets in 5 minuten |
 | E5 | het verslag: lijst, tijdlijn, alsnog goed, vrijgeven, bespreken, export | de ontwikkelaar vindt elke pauze en reden terug |
 | E6 | delen: deelcode, klembord, toetsbestand | een toets van Linux opent op Windows met hetzelfde ID |
-| E7 | aanpassingen per kind | keuze 8 |
-| E8 | automatisch samenstellen | het voorstel voor het testkind klopt volgens de ontwikkelaar |
-| E9 | de klas: toetsmap, toetswachtwoord, resultaatbestanden | 3 computers, één map, één lijst met resultaten |
+| E7 | de klas: toetsmap, toetswachtwoord, resultaatbestanden, vrijgeven terug naar het kind, **meer tijd** per kind | 3 computers, één map, één lijst; daarna getest op echte schoolcomputers |
+| E8 | de andere aanpassingen: in delen, spelfout telt niet, meer lucht, de vinkjes | elke maatregel staat in het verslag, nergens een diagnose |
+| E9 | automatisch samenstellen | het voorstel voor het testkind klopt volgens de ontwikkelaar |
 | E10 | nakijkronde met echte kinderen | de raming zit er hoogstens 20 % naast, anders nieuwe waarden |
+| later | rekenhulp: tafelkaart en maattabel | |
 
-Na E5 kan een kind thuis een echte toets maken. Na E9 kan een klas het. De demo is rond half augustus 2027.
+Na E5 kan een kind thuis een echte toets maken. Na E7 kan een klas het. E7 staat daarom vóór E8 en E9 en moet ruim vóór augustus klaar zijn.
+De demo is rond half augustus 2027.
