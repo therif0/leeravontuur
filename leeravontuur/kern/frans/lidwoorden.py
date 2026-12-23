@@ -1,20 +1,22 @@
 """Frans › Lidwoorden en naamwoorden (F2, 0.67; werk/afgewerkt/frans/lidwoorden-naamwoorden.md). Zonder curses.
 
-Vijf onderwerpen uit nagekeken lijsten van kaartjes (inhoud/frans/, gemaakt met de woorden van de woordenlijst: het
+Zes onderwerpen uit nagekeken lijsten van kaartjes (inhoud/frans/, gemaakt met de woorden van de woordenlijst: het
 geslacht komt altijd uit de lijst, het kind moet nooit raden):
 - Le, la, un, une (`lw`, lidwoord.json): het bepaald en het onbepaald lidwoord, enkelvoud en meervoud;
 - Du, de la, des (`dl`, deelaanduidend.json): het delend lidwoord; in het 6de ook pas de, beaucoup de en aimer le;
 - Au, à la, du, de la (`sa`, samentrekking.json): à en de met le, la, l' en les;
 - Petit, petite (`bn`, bijvoeglijk.json): de overeenkomst van het bijvoeglijk naamwoord (kiezen, in het 6de ook
   typen) en zijn plaats (vóór of ná het woord);
-- À vélo, en été (`st`, structuren.json): vaste structuren (vervoer, tijd, avoir, het weer, plaats).
-Altijd kiezen met één klik (behalve typen bij Petit, petite); elke foute keuze is een denkfout met haar eigen uitleg.
+- À vélo, en été (`st`, structuren.json): vaste structuren (vervoer, tijd, avoir, het weer, plaats);
+- De -e en de -s (`mk`, markeerders.json): de markeerders aanduiden in een zin (markeerders.py).
+Altijd kiezen met één klik (behalve typen bij Petit, petite en aanduiden bij De -e en de -s); elke foute keuze is een denkfout met haar eigen uitleg.
 """
 
 from ..kaartjes import juiste
 from . import consignes as C
 from . import taalniveau as T
 from .kaartjes import FransKaartjes, invullen, met_lidwoord
+from .markeerders import MARKEERDERS
 from .woordenschat import DENKFOUTEN as DENKFOUTEN_WOORDEN
 
 DENKFOUTEN = {
@@ -395,4 +397,4 @@ DEEL = Deelaanduidend()
 SAMEN = Samentrekking()
 BIJVOEGLIJK = Bijvoeglijk()
 STRUCTUREN = Structuren()
-ONDERWERPEN = (LIDWOORD, DEEL, SAMEN, BIJVOEGLIJK, STRUCTUREN)
+ONDERWERPEN = (LIDWOORD, DEEL, SAMEN, BIJVOEGLIJK, STRUCTUREN, MARKEERDERS)

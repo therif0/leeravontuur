@@ -2,6 +2,7 @@
 à vélo/en été) en Woordenschat (2) (kern/frans/getallen.py: de getallen tot 100 zoals in België; kern/frans/woordveld.py:
 wat hoort er niet bij?). De kaartjes staan in inhoud/frans/ en zijn gemaakt met de woorden van de woordenlijst."""
 
+import curses
 import random
 import unittest
 from unittest import mock
@@ -9,6 +10,7 @@ from unittest import mock
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern.frans import getallen as G
 from leeravontuur.kern.frans import lidwoorden as L
+from leeravontuur.kern.frans import markeerders as M
 from leeravontuur.kern.frans import woordenschat as W
 from leeravontuur.kern.frans import woordveld as WV
 from leeravontuur.kern.kaartjes import juiste, opties, vorm
@@ -19,6 +21,8 @@ try:
 except ImportError:
     from test_schermen import OK, Basis
 
+MK = M.MARKEERDERS
+SPATIE = ord(" ")
 JAREN = ("3", "4", "5", "6", "m1")
 KAARTJES = L.ONDERWERPEN + (WV.WOORDVELD,)
 ALLE = KAARTJES + (G.GETALLEN,)
@@ -77,6 +81,20 @@ class TestLijsten(unittest.TestCase):
             self.assertNotIn(k["juist"], k["woorden"])
             self.assertNotEqual(k["groep"], k["andere_groep"])
             self.assertEqual(len(opties(k)), 4)
+
+    def test_elke_markeerder_of_valkuil_is_gekend(self):
+        """#179: elk woord dat op de letter eindigt, is een markeerder of een valkuil (en nooit allebei), en zonder
+        de markeerder klopt de vorm ernaast (petite → petit)."""
+        for k in MK.alle():
+            letter = "e" if k["soort"] == "vrouwelijk" else "s"
+            woorden = [t for t, lt in SP.stukken(k["zin"]) if not lt and t.lower().endswith(letter)]
+            with self.subTest(k=k["id"]):
+                self.assertEqual(sorted(woorden), sorted([*k["juist"], *k["valkuil"]]))
+                self.assertEqual(list(M.zonder(k)), k["juist"])
+                self.assertTrue(set(k["valkuil"].values()) <= {"woord", "ww"})
+                for w, kaal in M.zonder(k).items():
+                    if w.lower() not in ("les", "des", "mes", "tes", "ses"):
+                        self.assertEqual(w.lower()[:-1], kaal)
 
     def test_elke_vraag_op_elk_niveau(self):
         for o in ALLE:
@@ -168,6 +186,17 @@ class TestNakijken(unittest.TestCase):
         v = L.BIJVOEGLIJK.vraag(k, random.Random(0))
         self.assertEqual(L.BIJVOEGLIJK.diagnose(v, "petit")[0], "fr_bn_vrouwelijk")
         self.assertEqual(L.BIJVOEGLIJK.diagnose(v, "petits")[0], "fr_bn_beide")
+
+    def test_markeerders(self):
+        v = kaartje(MK, "v05")                       # Léa porte une jupe noire.
+        self.assertEqual(v.antwoord, "2 4")
+        self.assertTrue(MK.nakijken(v, MK.lees_vraag(v, v.verwacht_tekst)))
+        self.assertIsNone(MK.diagnose(v, "4 2"))
+        for posities, code in (("4", "fr_mark_vergeten"), ("2 3 4", "fr_mark_eigen"), ("1 2 4", "fr_mark_ww"),
+                               ("0 2 4", "fr_mark_letter"), ("", "fr_mark_vergeten")):
+            self.assertFalse(MK.nakijken(v, posities))
+            self.assertEqual(MK.diagnose(v, posities)[0], code, posities)
+        self.assertIn("une (un), noire (noir)", MK.uitleg(v)[0])
 
     def test_ascii_geen_keuzes_die_gelijk_lijken(self):
         from leeravontuur.kern.frans import accenten as A
@@ -275,6 +304,22 @@ class TestScherm(Basis):
         scherm, a = self.speel_vast(L.BIJVOEGLIJK, lambda: L.BIJVOEGLIJK.vraag(k, random.Random(0)), [*tekst, OK])
         self.assertTrue(self.ergens(scherm, "Klik:"))
         self.assertTrue(a and a[0]["juist"], a)
+
+    def test_markeerders_met_de_muis_en_de_toetsen(self):
+        """Een klik en ←→ + Spatie doen hetzelfde; een fout geeft een tweede kans."""
+        maak = lambda: kaartje(MK, "v05")            # noqa: E731
+        klik = [("klik_op", ("woord", 2)), ("klik_op", ("woord", 4)), OK]
+        scherm, a = self.speel_vast(MK, maak, klik)
+        self.assertTrue(a and a[0]["juist"], a)
+        self.assertTrue(self.ergens(scherm, "Quels mots ont le -e du féminin?"))
+        rechts = curses.KEY_RIGHT
+        scherm, a = self.speel_vast(MK, maak, [rechts, rechts, SPATIE, OK, rechts, rechts, SPATIE, OK])
+        self.assertTrue(self.ergens(scherm, "Je mist er nog een"))
+        self.assertTrue(a and a[0]["juist"], a)
+        scherm, a = self.speel_vast(MK, maak, [rechts, SPATIE, OK, OK])
+        self.assertTrue(a and not a[0]["juist"], a)
+        self.assertTrue(self.ergens(scherm, "Geen markeerder"))
+        self.assertEqual(a[0]["gegeven"], "porte")   # leesbaar in het rapport, geen posities
 
     def test_woordveld_geen_leerstof_naast_de_vraag(self):
         k = WV.WOORDVELD.alle()[0]

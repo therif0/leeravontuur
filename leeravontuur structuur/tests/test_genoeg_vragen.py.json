@@ -3,8 +3,8 @@
  "path": "tests/test_genoeg_vragen.py",
  "kind": "test",
  "layer": "tests",
- "lines": 89,
- "source_sha256": "ab386d64c652e228566da09efd40ed09e13230ee124745fad8819a0821a342a2",
+ "lines": 91,
+ "source_sha256": "ada10a6aab6c05752ba8ba008d05c3add2302ab51fde12040fe78fcab87ede13",
  "purpose": "Guards that the Taal card lists have enough different questions per grade (#158, 1.2.2).",
  "details": "For the lists filled in by phase: at least 60 different questions in every grade, no gaps in the grade 3 matrix, 'en' never a wrong choice where it also fits, and a mistake returns as the same question.",
  "module_docstring": "Genoeg verschillende vragen per leerjaar: Taal (#158, werk/afgewerkt/taal/kaartjesmaker.md) en Frans (#226).",
@@ -87,7 +87,7 @@
   },
   {
    "name": "FRANS_JAREN",
-   "line": 20,
+   "line": 22,
    "value_type": "Tuple",
    "value_preview": "('5', '6')",
    "explanation": "5th and 6th year; French only starts in the 4th."
@@ -98,7 +98,7 @@
   {
    "name": "TestGenoegVragen",
    "qualname": "TestGenoegVragen",
-   "lines": [23, 85],
+   "lines": [25, 87],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -110,7 +110,7 @@
      "name": "test_genoeg_verschillende_kaartjes_per_leerjaar",
      "qualname": "TestGenoegVragen.test_genoeg_verschillende_kaartjes_per_leerjaar",
      "kind": "method",
-     "lines": [24, 28],
+     "lines": [26, 30],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -119,12 +119,12 @@
      "docstring": "",
      "explanation": "At least 60 different questions in every grade for the lists that were filled in.",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [27]}
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [29]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kaartjes",
-       "lines": [27],
+       "lines": [29],
        "candidates": [
         "leeravontuur/kern/frans/cultuur.py::_Cultuur.kaartjes",
         "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes",
@@ -132,7 +132,7 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "o.tekst", "lines": [27], "candidates": [], "candidates_count": 40}
+      {"expr": "o.tekst", "lines": [29], "candidates": [], "candidates_count": 41}
      ],
      "external_calls": [".assertGreaterEqual", "len", "str"],
      "dynamic": [],
@@ -142,7 +142,7 @@
      "name": "test_heel_taal_heeft_genoeg_vragen_per_leerjaar",
      "qualname": "TestGenoegVragen.test_heel_taal_heeft_genoeg_vragen_per_leerjaar",
      "kind": "method",
-     "lines": [30, 34],
+     "lines": [32, 36],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -151,7 +151,7 @@
      "docstring": "Wat het kind echt krijgt (maak_met), voor elk onderwerp van Taal, ook een nieuw (#158).",
      "explanation": "Every Taal topic in the registry, per grade: maak_met gives at least 60 different questions (since 1.2.5), so a new topic with a short list fails here (#158).",
      "calls": [
-      {"target": "tests/test_genoeg_vragen.py::TestGenoegVragen._genoeg", "lines": [34]}
+      {"target": "tests/test_genoeg_vragen.py::TestGenoegVragen._genoeg", "lines": [36]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertGreater", "leeravontuur.kern.onderwerp.ONDERWERPEN.items", "len"],
@@ -162,7 +162,7 @@
      "name": "test_frans_heeft_genoeg_vragen_per_leerjaar",
      "qualname": "TestGenoegVragen.test_frans_heeft_genoeg_vragen_per_leerjaar",
      "kind": "method",
-     "lines": [36, 37],
+     "lines": [38, 39],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -171,7 +171,7 @@
      "docstring": "",
      "explanation": "The French topics filled up in 1.8 give 60 different questions in the 5th and 6th year (#226).",
      "calls": [
-      {"target": "tests/test_genoeg_vragen.py::TestGenoegVragen._genoeg", "lines": [37]}
+      {"target": "tests/test_genoeg_vragen.py::TestGenoegVragen._genoeg", "lines": [39]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -182,7 +182,7 @@
      "name": "_genoeg",
      "qualname": "TestGenoegVragen._genoeg",
      "kind": "method",
-     "lines": [39, 48],
+     "lines": [41, 50],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "onderwerpen", "kind": "positional", "default": null, "annotation": null},
@@ -193,21 +193,21 @@
      "docstring": "",
      "explanation": "Shared loop: each topic and grade must give at least MINSTENS different questions through maak_met.",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [42]}
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [44]}
      ],
      "unresolved_calls": [
-      {"expr": "o.maak_met", "lines": [44], "candidates": [], "candidates_count": 55}
+      {"expr": "o.maak_met", "lines": [46], "candidates": [], "candidates_count": 55}
      ],
      "external_calls": [".assertGreaterEqual", "len", "random.Random", "range", "set", "str"],
      "dynamic": [],
      "called_by": [
       {
        "caller": "tests/test_genoeg_vragen.py::TestGenoegVragen.test_frans_heeft_genoeg_vragen_per_leerjaar",
-       "lines": [37]
+       "lines": [39]
       },
       {
        "caller": "tests/test_genoeg_vragen.py::TestGenoegVragen.test_heel_taal_heeft_genoeg_vragen_per_leerjaar",
-       "lines": [34]
+       "lines": [36]
       }
      ]
     },
@@ -215,7 +215,7 @@
      "name": "test_begin_midden_en_slot_in_evenwicht",
      "qualname": "TestGenoegVragen.test_begin_midden_en_slot_in_evenwicht",
      "kind": "method",
-     "lines": [50, 54],
+     "lines": [52, 56],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -224,7 +224,7 @@
      "docstring": "Leerjaar 3: geen van de drie antwoorden komt veel vaker voor, zodat gokken niet loont.",
      "explanation": "Tekst ordenen, grade 3: beginning, middle and end are the right answer about equally often.",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [52]}
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [54]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertLessEqual", "leeravontuur.kern.taal.schrijven.TEKST_ORDENEN.kaartjes", "max", "min", "sum"],
@@ -235,7 +235,7 @@
      "name": "test_elk_soort_vraag_en_voegwoord_komt_genoeg_voor",
      "qualname": "TestGenoegVragen.test_elk_soort_vraag_en_voegwoord_komt_genoeg_voor",
      "kind": "method",
-     "lines": [56, 63],
+     "lines": [58, 65],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -244,7 +244,7 @@
      "docstring": "De matrix van leerjaar 3 heeft geen gaten: elk voegwoord is minstens 6 keer juist, elke soort 10 keer.",
      "explanation": "Grade 3: every conjunction is right at least 6 times, every kind of question comes at least 10 times.",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [58, 61]}
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [60, 63]}
      ],
      "unresolved_calls": [],
      "external_calls": [
@@ -260,7 +260,7 @@
      "name": "test_en_is_nooit_een_foute_keuze_waar_het_ook_kan",
      "qualname": "TestGenoegVragen.test_en_is_nooit_een_foute_keuze_waar_het_ook_kan",
      "kind": "method",
-     "lines": [65, 69],
+     "lines": [67, 71],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -278,7 +278,7 @@
      "name": "test_een_juist_voegwoord_is_ook_vaak_een_foute_keuze",
      "qualname": "TestGenoegVragen.test_een_juist_voegwoord_is_ook_vaak_een_foute_keuze",
      "kind": "method",
-     "lines": [71, 75],
+     "lines": [73, 77],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -287,7 +287,7 @@
      "docstring": "Anders leert een kind: staat 'en' erbij, dan is het altijd juist (de ontwikkelaar, 22/12/2026).",
      "explanation": "Grade 3: every conjunction that is a right answer is also a wrong choice at least 5 times, so no word gives itself away.",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [73]}
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [75]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertGreaterEqual", "leeravontuur.kern.taal.schrijven.ZINNEN_VERBINDEN.kaartjes", "map", "sum"],
@@ -298,7 +298,7 @@
      "name": "test_een_fout_komt_terug_als_dezelfde_vraag",
      "qualname": "TestGenoegVragen.test_een_fout_komt_terug_als_dezelfde_vraag",
      "kind": "method",
-     "lines": [77, 85],
+     "lines": [79, 87],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -307,12 +307,12 @@
      "docstring": "",
      "explanation": "Every card returns from the repeat box as the same question.",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [80]}
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [82]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.herhaal_data",
-       "lines": [84],
+       "lines": [86],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.herhaal_data",
@@ -322,7 +322,7 @@
       },
       {
        "expr": "o.kaartjes",
-       "lines": [81],
+       "lines": [83],
        "candidates": [
         "leeravontuur/kern/frans/cultuur.py::_Cultuur.kaartjes",
         "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes",
@@ -330,8 +330,8 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "o.maak_met", "lines": [82, 84], "candidates": [], "candidates_count": 55},
-      {"expr": "o.onderwerp_van_sleutel", "lines": [83], "candidates": [], "candidates_count": 24}
+      {"expr": "o.maak_met", "lines": [84, 86], "candidates": [], "candidates_count": 55},
+      {"expr": "o.onderwerp_van_sleutel", "lines": [85], "candidates": [], "candidates_count": 24}
      ],
      "external_calls": [".assertEqual", "random.Random"],
      "dynamic": [],

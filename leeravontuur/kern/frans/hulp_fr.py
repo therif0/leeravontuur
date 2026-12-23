@@ -647,6 +647,22 @@ HULP_FR.update({
         "Participes spéciaux: été (être), eu (avoir), fait (faire), allé (aller).",
     "Nog niet juist. Probeer nog eens (F1 = tip).": "Pas encore juste. Essaie encore (F1 = indice).",
     "Meteen juist!": "Juste du premier coup!",
+    # De -e en de -s (1.14.0)
+    "Zo is het juist:": "Voici la bonne réponse:",
+    "Kijk naar de laatste letter van elk woord dat je aanduidde.":
+        "Regarde la dernière lettre de chaque mot que tu as marqué.",
+    "Bij een van je woorden hoort die letter bij het woord zelf. Haal ze weg: wat blijft er over?":
+        "Dans un de tes mots, cette lettre fait partie du mot. Enlève-la: que reste-t-il?",
+    "Een van je woorden is een werkwoord: die letter is de uitgang van het werkwoord.":
+        "Un de tes mots est un verbe: cette lettre est la terminaison du verbe.",
+    "Je mist er nog een. Kijk ook naar de kleine woorden vooraan.":
+        "Il en manque encore. Regarde aussi les petits mots au début.",
+    "Zoek eerst alle woorden die op een -e eindigen.": "Cherche d'abord tous les mots qui finissent par -e.",
+    "Haal de -e weg. Blijft er een goed mannelijk woord over (grande → grand)? Dan is het een markeerder.":
+        "Enlève le -e. Il reste un bon mot masculin (grande → grand)? Alors c'est un marqueur.",
+    "Zoek eerst alle woorden die op een -s eindigen.": "Cherche d'abord tous les mots qui finissent par -s.",
+    "Staat die -s er omdat er meer dan één is? Dan is het een markeerder. Kijk ook naar les, des en mes.":
+        "Le -s est là parce qu'il y en a plus d'un? Alors c'est un marqueur. Regarde aussi les, des et mes.",
     "Zo kan het:": "Voilà comment:",
     # de vakken en de kop na het nakijken (kern/werkwijze.py: kop_goed, kop_fout; terminal/oefenscherm.py)
     "F1 = de leerstof": "F1 = la leçon", "Goed!": "Bien!", "Wat ging er mis?": "Où est l'erreur?", "Uitleg": "Explication",

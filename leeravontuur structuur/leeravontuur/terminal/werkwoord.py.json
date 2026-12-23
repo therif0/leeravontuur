@@ -181,8 +181,18 @@
      "calls": [
       {"target": "leeravontuur/terminal/stappenhulp.py::StappenHulp.begin_hulp", "lines": [43]}
      ],
-     "unresolved_calls": [],
-     "external_calls": [".stappen", "getattr", "len"],
+     "unresolved_calls": [
+      {
+       "expr": "self.W.stappen",
+       "lines": [35, 38],
+       "candidates": [
+        "leeravontuur/kern/frans/markeerders.py::Markeerders.stappen",
+        "leeravontuur/kern/taal/spelling.py::Spelling.stappen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["getattr", "len"],
      "dynamic": [],
      "called_by": [
       {"caller": "tests/test_taal_werkwoorden.py::TestZonderHulp.test_een_fout_is_fout", "lines": [642]}
@@ -271,7 +281,7 @@
      "explanation": "Whether what was typed is right.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "self.W.nakijken", "lines": [75], "candidates": [], "candidates_count": 21}
+      {"expr": "self.W.nakijken", "lines": [75], "candidates": [], "candidates_count": 22}
      ],
      "external_calls": ["bool"],
      "dynamic": [],
@@ -518,8 +528,18 @@
      "docstring": "Tab: van de stappen naar meteen typen en terug. Wat al gevonden was, blijft staan.",
      "explanation": "Tab: switches between the step scheme and typing the form directly; steps already done stay done; clears tip state.",
      "calls": [],
-     "unresolved_calls": [],
-     "external_calls": [".stappen", "enumerate", "len", "next"],
+     "unresolved_calls": [
+      {
+       "expr": "self.W.stappen",
+       "lines": [299],
+       "candidates": [
+        "leeravontuur/kern/frans/markeerders.py::Markeerders.stappen",
+        "leeravontuur/kern/taal/spelling.py::Spelling.stappen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["enumerate", "len", "next"],
      "dynamic": [],
      "called_by": [
       {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.toets", "lines": [245]}
@@ -543,9 +563,18 @@
       {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.volgende", "lines": [316, 332]}
      ],
      "unresolved_calls": [
-      {"expr": "self.W.nakijken", "lines": [311], "candidates": [], "candidates_count": 21}
+      {
+       "expr": "self.W.diagnose_stap",
+       "lines": [317],
+       "candidates": [
+        "leeravontuur/kern/frans/markeerders.py::Markeerders.diagnose_stap",
+        "leeravontuur/kern/taal/spelling.py::Spelling.diagnose_stap"
+       ],
+       "candidates_count": 2
+      },
+      {"expr": "self.W.nakijken", "lines": [311], "candidates": [], "candidates_count": 22}
      ],
-     "external_calls": [".diagnose_stap", ".kort", ".nakijken_stap"],
+     "external_calls": [".kort", ".nakijken_stap"],
      "dynamic": [],
      "called_by": [
       {
@@ -613,7 +642,7 @@
       {"target": "leeravontuur/kern/frans/taalniveau.py::tweetalig", "lines": [355]}
      ],
      "unresolved_calls": [
-      {"expr": "self.W.nakijken", "lines": [347], "candidates": [], "candidates_count": 21},
+      {"expr": "self.W.nakijken", "lines": [347], "candidates": [], "candidates_count": 22},
       {"expr": "self.W.uitleg", "lines": [359], "candidates": [], "candidates_count": 65}
      ],
      "external_calls": ["list"],

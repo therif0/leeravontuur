@@ -345,9 +345,12 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - **Kaartjes voor Frans** (0.67, `kern/frans/kaartjes.py`, `FransKaartjes`): de Taal-kaartjes (`kern/kaartjes.py`)
   met typen in de invoer `frans`, `fr_accent` als "Bijna!", en in ASCII alleen de kaartjes weg waarvan twee keuzes
   zonder accent gelijk zijn. Lidwoorden en naamwoorden (`kern/frans/lidwoorden.py`: `lidwoord`, `deel`, `samen`,
-  `bijvoeglijk`, `structuren`) en Wat hoort er niet bij? (`kern/frans/woordveld.py`). De lijsten in `inhoud/frans/`
+  `bijvoeglijk`, `structuren`, `markeerders`) en Wat hoort er niet bij? (`kern/frans/woordveld.py`). De lijsten in `inhoud/frans/`
   worden gemaakt met een script uit de woordenlijst (het geslacht komt altijd uit de lijst) en met de hand geschreven
   lijsten, en dan nagekeken; ids nooit hernoemen.
+- **Woorden aanduiden in een zin** (invoer `spellingstappen`, stap `woorden`): *Hoofdletters* (Taal) en *De -e en de -s*
+  (Frans, `kern/frans/markeerders.py`) delen `terminal/spellingstappen.py`. Het onderwerp geeft `alleen_zin`, `stappen`,
+  `diagnose_stap`, `juiste_zin`, `gemerkt`, `na_kop` en `gegeven_tekst` (wat bewaard wordt: leesbaar, geen posities).
 - **De getallen** (`kern/frans/getallen.py`): `belgisch(n)` en `frankrijk(n)`; nakijken met `sleutel` (spatie =
   streepje). Juist met een opmerking: `Onderwerp.bij_juist(v, antwoord)` (regels onder "Goed!", in vraag_gewoon).
 - **`noot`** in de woordenlijst: een opmerking na het nakijken (België en Frankrijk: le dîner, le souper).

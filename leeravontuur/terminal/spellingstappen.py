@@ -10,16 +10,19 @@ invoer-object voor de schermen met vakken (terminal/taalvakken.py), zoals de wer
 - Hoofdletters en leestekens (T4, de ontwikkelaar 12/12): de zin staat in kleine letters; duid de woorden aan die een
   hoofdletter krijgen (←→ en Spatie, of een klik = aan/uit; Enter = klaar). De foutenjager daar is één stap: wijs het
   woord aan met een hoofdletter te veel of te weinig.
+- De -e en de -s (Frans, 1.14.0): hetzelfde aanduiden, voor de markeerders van het vrouwelijk en het meervoud.
 - Tab = meteen typen (en terug). Per stap één tweede kans, daarna de uitleg en de volgende stap.
-De stappen, het nakijken en de denkfouten komen uit de kern (kern/taal/spelling.py).
+De stappen, het nakijken en de denkfouten komen uit de kern, van het onderwerp zelf (stappen, diagnose_stap,
+juiste_zin, gemerkt; kern/taal/spelling.py en kern/frans/markeerders.py).
 """
 
 import curses
 import textwrap
 
+from ..kern.frans import taalniveau as FT
 from ..kern.taal import spelling as S
 from ..kern.taal.zinnen import LT
-from ..kern.werkwijze import HINTS, hoofdletter
+from ..kern.werkwijze import HINTS
 from .scherm import BACKSPACE, ENTER, HULP, TAB, teken_van
 from .stappenhulp import SPATIE, StapVoorStap
 
@@ -27,10 +30,11 @@ MAX_WOORD = 20         # zoveel letters kan je typen (zoals het gewone vak, VAK[
 
 # hoe een stap heet in het vak Stappen
 STAP_NAAM = {"woord": "fout woord", "splits": "splitsen", "verleng": "verlengen", "vorm": "schrijven",
-             "hoofdletters": "hoofdletters"}
+             "hoofdletters": "hoofdletters", "markeerders": "markeerders"}
 # hoe een stap heet in "Juist, met een tweede kans bij: …"
 NAAM = {"woord": "het foute woord", "splits": "het splitsen", "verleng": "het verlengen", "vorm": "het woord",
-        "hoofdletters": "de hoofdletters"}
+        "hoofdletters": "de hoofdletters", "markeerders": "de markeerders"}
+NAAM_FR = {"markeerders": "les marqueurs"}
 
 
 class SpellingInvoer(StapVoorStap):
@@ -38,10 +42,10 @@ class SpellingInvoer(StapVoorStap):
     def __init__(self, v, o):
         self.v, self.o, self.zin = v, o, v.model
         self.foutenjager = v.data.get("vorm") == "foutenjager"
-        self.hl = v.data.get("soort") == "hl"                     # Hoofdletters en leestekens: alleen de zin
-        self.met_zin = self.foutenjager or v.data.get("vorm") == "hoofdletters"
-        self.gemerkt = set()                                      # de woorden die een hoofdletter krijgen
-        self.alle = S.stappen(v)
+        self.alleen_zin = o.alleen_zin                            # één stap: woorden aanwijzen in de zin
+        self.met_zin = self.foutenjager or self.alleen_zin
+        self.gemerkt = set()                                      # de aangeduide woorden
+        self.alle = o.stappen(v)
         self.kan_wisselen = len(self.alle) > 1
         self.direct = False
         self.stappen = self.alle
@@ -59,7 +63,8 @@ class SpellingInvoer(StapVoorStap):
 
     def opdracht_regels(self, breed):
         stap = self.nu
-        kop = stap.vraag if len(self.stappen) == 1 else f"Stap {self.stap + 1} van {len(self.stappen)}: {stap.vraag}"
+        vraag = FT.in_taal(self.v, stap.vraag, stap.vraag_fr)
+        kop = vraag if len(self.stappen) == 1 else f"Stap {self.stap + 1} van {len(self.stappen)}: {vraag}"
         uit = [(r, "bold") for r in textwrap.wrap(kop, breed)]
         if stap.sub and not self.foutenjager and stap.soort != "woorden":
             uit += [(r, "dim") for r in textwrap.wrap(stap.sub, breed)]
@@ -75,25 +80,24 @@ class SpellingInvoer(StapVoorStap):
         return bool(self.getypt) and self.o.nakijken(self.v, self.getypt)
 
     def na_regels(self, examen):
-        if self.hl:
-            return [] if examen else [("", ""), ("Zo schrijf je het:", "bold")]
+        if self.alleen_zin:
+            return [] if examen else [("", ""), (FT.toon(self.o.na_kop, self.v), "bold")]
         uit = [(f"Jij schreef: ‘{self.getypt}’", "")] if self.getypt and (examen or not self.juist_getypt()) else []
         if not examen:
-            uit += [("", ""), ("Zo schrijf je het:", "bold")]
+            uit += [("", ""), (self.o.na_kop, "bold")]
         return uit
 
     def teken_vak(self, s, y, x, breed, uitslag=None, examen=False):
         """Het werk in Vraag: de zin (foutenjager) of de keuzes en het woord met het gat. Nagekeken: de zin of het
         woord zoals het hoort. Geeft het aantal rijen; met s = None wordt er alleen gemeten."""
         y0 = y
-        w = self.o.w(self.v)
         if uitslag is not None:
             if examen:
                 return 0
             if self.met_zin:
                 return self.leg_zin(s, y, x, breed, juist=True)
             if s:
-                s.put(y, x, self.juist_met_hulp(w)[:breed], "goed")
+                s.put(y, x, self.juist_met_hulp(self.o.w(self.v))[:breed], "goed")
             return 1
         stap = self.nu
         if self.met_zin:
@@ -131,28 +135,22 @@ class SpellingInvoer(StapVoorStap):
         met een streep eronder; daarna staat het foute woord in de kleur van fout. Geeft het aantal rijen."""
         zoeken = not juist and self.nu.soort in ("woord", "woorden")
         plek = self.v.data.get("plek")
-        hl_juist = S.hl_juiste_woorden(self.o.w(self.v)) if self.hl else None
-        goed = None if self.hl else S.juist(self.o.w(self.v))
+        zoals_het_hoort = self.o.juiste_zin(self.v) if juist else None
         cx, rij, stap = x, 0, 2 if zoeken else 1
         for i, wd in enumerate(self.zin.woorden):
-            t = wd.tekst
-            veranderd = False
-            if juist and hl_juist is not None:      # hoofdletters: de zin zoals hij hoort
-                t, veranderd = hl_juist[i], hl_juist[i] != wd.tekst
-            elif juist and i == plek:
-                t = hoofdletter(goed) if t[:1].isupper() else goed
-            elif i in self.gemerkt:
-                t = hoofdletter(t)
+            t, veranderd = zoals_het_hoort[i] if juist else (wd.tekst, False)
+            if i in self.gemerkt and not juist:
+                t = self.o.gemerkt(t)
             lt = wd.soort == LT
             spatie = 0 if lt or cx == x else 1
             if cx > x and cx + spatie + len(t) > x + breed:
                 cx, rij, spatie = x, rij + stap, 0
             cx += spatie
-            if juist and (veranderd or (hl_juist is None and i == plek)):
+            if veranderd:
                 rol = "goed"
             elif not juist and i == plek and "woord" in self.gedaan:
                 rol = "fout"
-            elif i in self.gemerkt:
+            elif i in self.gemerkt and not juist:
                 rol = "accent"
             elif zoeken and i == self.keuze:
                 rol = "bold"
@@ -162,8 +160,11 @@ class SpellingInvoer(StapVoorStap):
                 s.put(y + rij, cx, t[:breed], rol)
                 if zoeken and not lt:
                     s.zones.voeg(y + rij, cx, 1, len(t), ("woord", i))
-                    if i == self.keuze:
-                        s.put(y + rij + 1, cx, "▀" * len(t), "accent")
+                    # ▀ = hier sta je, ─ = aangeduid, █ = allebei (dus nooit alleen met een kleur)
+                    streep = {(True, False): "▀", (False, True): "─", (True, True): "█"}.get(
+                        (i == self.keuze, i in self.gemerkt))
+                    if streep:
+                        s.put(y + rij + 1, cx, streep * len(t), "accent")
             cx += len(t)
         return rij + stap
 
@@ -268,7 +269,7 @@ class SpellingInvoer(StapVoorStap):
         """Tab: van de stappen naar meteen typen en terug. Wat al gevonden was, blijft staan."""
         self.direct = not self.direct
         if self.direct:
-            self.stappen, self.stap = S.stappen(self.v, direct=True), 0
+            self.stappen, self.stap = self.o.stappen(self.v, direct=True), 0
         else:
             self.stappen = self.alle
             self.stap = next((i for i, st in enumerate(self.alle) if st.naam not in self.gedaan), len(self.alle) - 1)
@@ -281,14 +282,14 @@ class SpellingInvoer(StapVoorStap):
     # ---- een stap nakijken --------------------------------------------------------------------------
     def kies(self, antwoord):
         stap = self.nu
-        laatste = stap.naam == "vorm" or self.hl      # Hoofdletters en leestekens heeft één stap
+        laatste = stap.naam == "vorm" or self.alleen_zin
         if S.nakijken_stap(stap, antwoord):
             if laatste:
                 return self.klaar(str(antwoord))
             self.gedaan[stap.naam] = S.kort(stap, self.v)
             self.melding, self.melding_rol = "✔ " + stap.uitleg, "goed"
             return self.volgende()
-        d = S.diagnose_stap(self.v, stap, antwoord)
+        d = self.o.diagnose_stap(self.v, stap, antwoord)
         self.pogingen[stap.naam] = self.pogingen.get(stap.naam, 0) + 1
         if self.eerste_fout is None:
             self.eerste_fout = stap.naam
@@ -322,8 +323,10 @@ class SpellingInvoer(StapVoorStap):
         if juist and self.eerste_fout is None:
             kop = "Meteen juist!"
         elif juist:
-            kop = f"Juist, met een tweede kans bij: {namen}."
+            fr = ", ".join(dict.fromkeys(NAAM_FR[n] for n in self.pogingen if n in NAAM_FR))
+            kop = FT.tweetalig(f"Juist, met een tweede kans bij: {namen}.",
+                               f"Juste, avec une deuxième chance pour: {fr}." if fr else "")
         else:
-            kop = "Zo schrijf je het:"
+            kop = self.o.na_kop
         self.uitleg_na = [kop, *self.o.uitleg(self.v)]
-        return self.getypt, self.getypt
+        return self.o.gegeven_tekst(self.v, self.getypt), self.getypt   # (wat bewaard wordt, wat nagekeken wordt)

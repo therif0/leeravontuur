@@ -1,0 +1,43 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/frans/markeerders.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 1516,
+ "source_sha256": "a7ddf1c7b587a828d246aa74f1fd17450560f01e540f1888d722fb6d6525da3b",
+ "purpose": "Sentences for marking the feminine -e and the plural -s in French.",
+ "details": "Read by kern/frans/markeerders.py. Every word that ends in the letter is either a marker or a trap; tests/test_f2_frans.py checks that.",
+ "keys": ["lijst", "kaartjes"],
+ "shape": {
+  "lijst": "string",
+  "kaartjes": {"$list": 75, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/frans/lidwoorden.py", "leeravontuur/kern/frans/markeerders.py"],
+ "field_notes": [
+  {
+   "key": "lijst",
+   "explanation": "Name of the list as shown in the handbook and the parent's 'Eigen inhoud' view."
+  },
+  {"key": "kaartjes", "explanation": "The cards; each card is one question."},
+  {
+   "key": "kaartjes[].id",
+   "explanation": "Stable id of the card; it is part of the stored question key, so it is never renamed."
+  },
+  {
+   "key": "kaartjes[].leerjaar",
+   "explanation": "First school year the card may be asked; the cards of the highest allowed year come twice as often."
+  },
+  {"key": "kaartjes[].soort", "explanation": "vrouwelijk (the feminine -e) or meervoud (the plural -s)."},
+  {"key": "kaartjes[].vorm", "explanation": "The input form: always aanduiden (mark words in the sentence)."},
+  {"key": "kaartjes[].zin", "explanation": "The French sentence."},
+  {"key": "kaartjes[].zin_nl", "explanation": "The Dutch meaning."},
+  {"key": "kaartjes[].juist", "explanation": "The words to mark."},
+  {"key": "kaartjes[].fout", "explanation": "Always empty: there are no choices."},
+  {"key": "kaartjes[].mannelijk", "explanation": "For vrouwelijk: each marked word with its masculine form."},
+  {"key": "kaartjes[].enkelvoud", "explanation": "For meervoud: each marked word with its singular form."},
+  {
+   "key": "kaartjes[].valkuil",
+   "explanation": "The words that end in the same letter without being a marker: 'woord' = the letter belongs to the word, 'ww' = a verb ending."
+  }
+ ]
+}

@@ -105,6 +105,7 @@
   "docs/tools/schermafdrukken.py",
   "leeravontuur/kern/catalogus.py",
   "leeravontuur/kern/frans/getallen.py",
+  "leeravontuur/kern/frans/markeerders.py",
   "leeravontuur/kern/frans/tijden.py",
   "leeravontuur/kern/frans/uit_het_hoofd.py",
   "leeravontuur/kern/frans/werkwoorden.py",
@@ -223,6 +224,7 @@
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/frans/getallen.py::Getallen._vraag", "lines": [171, 173, 177, 179]},
+    {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.vraag", "lines": [83]},
     {"caller": "leeravontuur/kern/frans/tijden.py::WelkeTijd.maak_met", "lines": [661]},
     {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.stel", "lines": [576, 582]},
     {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.maak_met", "lines": [195]},
@@ -235,9 +237,9 @@
     {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.vraag", "lines": [392, 397]},
     {
      "caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag",
-     "lines": [1261, 1268, 1271]
+     "lines": [1296, 1303, 1306]
     },
-    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1060, 1065, 1075, 1076, 1078]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1057, 1062, 1072, 1073, 1075]},
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.maak_met", "lines": [834]},
     {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.orden", "lines": [174]},
     {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.tussen", "lines": [185]},
@@ -496,7 +498,8 @@
     {"caller": "leeravontuur/kern/frans/cultuur.py::<module>", "lines": [148]},
     {"caller": "leeravontuur/kern/frans/getallen.py::<module>", "lines": [290]},
     {"caller": "leeravontuur/kern/frans/lezen.py::<module>", "lines": [347]},
-    {"caller": "leeravontuur/kern/frans/lidwoorden.py::<module>", "lines": [393, 394, 395, 396, 397]},
+    {"caller": "leeravontuur/kern/frans/lidwoorden.py::<module>", "lines": [395, 396, 397, 398, 399]},
+    {"caller": "leeravontuur/kern/frans/markeerders.py::<module>", "lines": [149]},
     {"caller": "leeravontuur/kern/frans/tijden.py::<module>", "lines": [706]},
     {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::<module>", "lines": [292]},
     {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::VanBuiten.__init__", "lines": [255]},
@@ -510,7 +513,7 @@
     {"caller": "leeravontuur/kern/taal/schrijven.py::<module>", "lines": [102, 204]},
     {
      "caller": "leeravontuur/kern/taal/spelling.py::<module>",
-     "lines": [1194, 1195, 1196, 1197, 1198, 1221, 1222, 1223, 1309]
+     "lines": [1213, 1214, 1215, 1216, 1217, 1240, 1241, 1242, 1344]
     },
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::<module>", "lines": [998, 999, 1000, 1001, 1002]},
     {"caller": "leeravontuur/kern/taal/woordenboek.py::<module>", "lines": [245]},
@@ -557,7 +560,8 @@
       {"caller": "leeravontuur/kern/frans/cultuur.py::<module>", "lines": [148]},
       {"caller": "leeravontuur/kern/frans/getallen.py::<module>", "lines": [290]},
       {"caller": "leeravontuur/kern/frans/lezen.py::<module>", "lines": [347]},
-      {"caller": "leeravontuur/kern/frans/lidwoorden.py::<module>", "lines": [393, 394, 395, 396, 397]},
+      {"caller": "leeravontuur/kern/frans/lidwoorden.py::<module>", "lines": [395, 396, 397, 398, 399]},
+      {"caller": "leeravontuur/kern/frans/markeerders.py::<module>", "lines": [149]},
       {"caller": "leeravontuur/kern/frans/tijden.py::<module>", "lines": [706]},
       {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::<module>", "lines": [292]},
       {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::VanBuiten.__init__", "lines": [255]},
@@ -571,7 +575,7 @@
       {"caller": "leeravontuur/kern/taal/schrijven.py::<module>", "lines": [102, 204]},
       {
        "caller": "leeravontuur/kern/taal/spelling.py::<module>",
-       "lines": [1194, 1195, 1196, 1197, 1198, 1221, 1222, 1223, 1309]
+       "lines": [1213, 1214, 1215, 1216, 1217, 1240, 1241, 1242, 1344]
       },
       {"caller": "leeravontuur/kern/taal/werkwoorden.py::<module>", "lines": [998, 999, 1000, 1001, 1002]},
       {"caller": "leeravontuur/kern/taal/woordenboek.py::<module>", "lines": [245]},
@@ -1286,7 +1290,7 @@
       {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.lees_vraag", "lines": [343]},
       {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.lees_vraag", "lines": [155]},
       {"caller": "leeravontuur/kern/taal/alle_tijden.py::AlleTijden.lees_vraag", "lines": [358]},
-      {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.lees_vraag", "lines": [1089]},
+      {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.lees_vraag", "lines": [1108]},
       {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.lees_vraag", "lines": [305]},
       {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.lees_vraag", "lines": [276]},
       {"caller": "leeravontuur/kern/wiskunde/grootheden.py::Tijd.lees_vraag", "lines": [186]},
