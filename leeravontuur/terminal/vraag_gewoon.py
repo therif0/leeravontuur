@@ -26,7 +26,7 @@ from .accentbalk import accentbalk
 from .invoer import _Meetvlak
 from .kladblad import LEEG_ENTER, Kladblad, kort
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
-from .tekst import hint_regels, melding_regels, regels, uitleg_regels
+from .tekst import hint_regels, melding_regels, regels, uitleg_regels, vraag_regels
 from .werkwijze import ANTWOORD, EXTRA_TEKENS, GEEN_TWEEDE_KANS, INVOER, KLAD, KLAD_BREED, vak_lengte
 
 RUSTIG = curses.KEY_F3  # Rustig: alleen Vraag, Antwoord en Klad (de keuze van het kind wordt onthouden)
@@ -276,7 +276,7 @@ class GewoneVraag:
         if len(tekst) + achter > ruimte:  # met lucht past het vak er niet achter: dan zonder lucht
             tekst = tekens.markeer(getoond, v.nadruk)
         op_band = len(tekst) + achter <= ruimte
-        lijnen = [tekst] if op_band else regels(tekst, ruimte)
+        lijnen = [tekst] if op_band else vraag_regels(tekst, ruimte)
         if stapelen:  # een regel met een breuk wordt 3 rijen (nooit breder)
             lijnen = BR.stapel_regels(lijnen)
         top = links.y + 1

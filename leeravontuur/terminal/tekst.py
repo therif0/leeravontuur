@@ -28,6 +28,13 @@ def regels(tekst, breed, inspring=""):
     return [r.replace(_VAST, " ") for r in textwrap.wrap(vast, breed, subsequent_indent=inspring)] or [""]
 
 
+def vraag_regels(tekst, breed):
+    """Een vraag die niet op één regel past. Een opdracht met een zin erachter ("Wat betekent:   J'ai un chat noir.")
+    breekt eerst na de dubbele punt, zodat de zin aan een nieuwe regel begint."""
+    opdracht, dubbelpunt, zin = tekst.partition(":   ")
+    return regels(opdracht + ":", breed) + regels(zin, breed) if dubbelpunt and zin.strip() else regels(tekst, breed)
+
+
 def melding_regels(tekst, breed, hoogstens):
     """Een melding in hoogstens zoveel regels. Past ze niet, dan valt eerst " Probeer nog eens." weg (het Maatje zegt
     het ook), zodat de uitleg zelf nooit halverwege stopt (F6: "Probeer nog" bleef staan)."""

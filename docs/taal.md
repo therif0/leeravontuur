@@ -25,7 +25,7 @@ bouwen in fasen (telkens melden en wachten op de go van de ontwikkelaar). De ric
 | Kleuren | **de markeerstiften blijven** (pv geel, o blauw …). Op papier gebruikt de leerkracht andere kleuren (rood = o, groen = pv, blauw = bn); dat is bewust niet overgenomen |
 | Zinnen met 2 pv's | een hoofdzin + een bijzin (*Grootvader vertelt dat de kist onder de grond ligt.*): in T1.3b, eerst op Moeilijk |
 | Volgorde | **eerst de verleden tijd**: T3 Werkwoordspelling komt vóór T2 Woordsoorten (school is er nu mee bezig) |
-| Tekstoefening | later (T6): een kort verhaal zoals het taaldossier: o, pv en bn per zin aanduiden, dan elke pv in de verleden tijd |
+| Tekstoefening | T6, gebouwd in 1.18.0 (Taaldossier): een kort verhaal zoals het taaldossier: o, pv en bn per zin aanduiden, dan elke pv in de verleden tijd |
 
 ## Wat Vlaanderen verwacht
 **De nieuwe minimumdoelen Nederlands** voor het basisonderwijs gelden sinds 1 september 2025. Ze worden stap voor stap
@@ -275,7 +275,7 @@ terminal/curriculum/taal.py     Vak Taal › 6 domeinen (wat nog niet gebouwd is
 | **T2** | 0.27.0 | Woordsoorten |
 | **T2.1** | 0.27.1 | eigen zinnen van de ouder |
 | **T4, T5** | later | Spelling, woordenschat en lezen |
-| **T6** | later | Tekstoefening ("het taaldossier"): een kort verhaal, per zin o, pv en bn aanduiden, dan de pv's in de verleden tijd typen (bouwt op T1, T2 en T3) |
+| ✔ **T6** | 1.18.0 | Tekstoefening ("het taaldossier"): een kort verhaal, per zin o, pv en bn aanduiden, dan de pv's in de verleden tijd typen (bouwt op T1, T2 en T3) |
 
 ## Wat anders werd dan gepland (T1.1–T1.3a)
 - **Tip 2 zegt het antwoord niet**: het kind doet het proefje zelf ("Vraag het met de pv: Wie of wat geeft?"). Het

@@ -11,6 +11,7 @@ invoer-object voor de schermen met vakken (terminal/taalvakken.py), zoals de wer
   hoofdletter krijgen (←→ en Spatie, of een klik = aan/uit; Enter = klaar). De foutenjager daar is één stap: wijs het
   woord aan met een hoofdletter te veel of te weinig.
 - De -e en de -s (Frans, 1.14.0): hetzelfde aanduiden, voor de markeerders van het vrouwelijk en het meervoud.
+- Het taaldossier (1.18): hetzelfde aanduiden, voor het onderwerp, de persoonsvorm of de bijvoeglijke naamwoorden.
 - Tab = meteen typen (en terug). Per stap één tweede kans, daarna de uitleg en de volgende stap.
 De stappen, het nakijken en de denkfouten komen uit de kern, van het onderwerp zelf (stappen, diagnose_stap,
 juiste_zin, gemerkt; kern/taal/spelling.py en kern/frans/markeerders.py).
@@ -30,10 +31,12 @@ MAX_WOORD = 20         # zoveel letters kan je typen (zoals het gewone vak, VAK[
 
 # hoe een stap heet in het vak Stappen
 STAP_NAAM = {"woord": "fout woord", "splits": "splitsen", "verleng": "verlengen", "vorm": "schrijven",
-             "hoofdletters": "hoofdletters", "markeerders": "markeerders"}
+             "hoofdletters": "hoofdletters", "markeerders": "markeerders",
+             "o": "onderwerp", "pv": "persoonsvorm", "bn": "bijvoeglijk nw"}
 # hoe een stap heet in "Juist, met een tweede kans bij: …"
 NAAM = {"woord": "het foute woord", "splits": "het splitsen", "verleng": "het verlengen", "vorm": "het woord",
-        "hoofdletters": "de hoofdletters", "markeerders": "de markeerders"}
+        "hoofdletters": "de hoofdletters", "markeerders": "de markeerders",
+        "o": "het onderwerp", "pv": "de persoonsvorm", "bn": "de bijvoeglijke naamwoorden"}
 NAAM_FR = {"markeerders": "les marqueurs"}
 
 
