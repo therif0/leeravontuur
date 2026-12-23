@@ -3,8 +3,8 @@
  "path": "tests/test_starten.py",
  "kind": "test",
  "layer": "tests",
- "lines": 65,
- "source_sha256": "88c01be870df9d7b2ebe2c7a41d84030607de12949975e4ad767386c70ee8823",
+ "lines": 74,
+ "source_sha256": "ca48854548e36ebf9606ea79ef5871e489376a1668f8f6571201718ff06a2f97",
  "purpose": "Tests starting the program: leeravontuur.py, the old name oefeningen.py and the double-click file per system.",
  "details": "Runs `<command> --versie` in a subprocess from another folder (as a shortcut would) and checks the output; checks the start files exist, point at leeravontuur.py, have the right line endings (CRLF for .bat, LF for the shell scripts) and are executable; runs the start file of the current system when it can.",
  "module_docstring": "Starten: leeravontuur.py, de oude naam oefeningen.py en een dubbelklik-bestand per systeem.",
@@ -54,6 +54,13 @@
    "value_type": "Dict",
    "value_preview": "{'win32': 'leeravontuur-win.bat', 'linux': 'leeravontuur-linux.sh'}",
    "explanation": ""
+  },
+  {
+   "name": "TOETSEN",
+   "line": 13,
+   "value_type": "DictComp",
+   "value_preview": "{s: naam.replace('leeravontuur-', 'leeravontuur-toetsen-') for s, naa…",
+   "explanation": ""
   }
  ],
  "registries": [],
@@ -61,7 +68,7 @@
   {
    "name": "TestStarten",
    "qualname": "TestStarten",
-   "lines": [23, 61],
+   "lines": [24, 70],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -73,7 +80,7 @@
      "name": "test_leeravontuur_py",
      "qualname": "TestStarten.test_leeravontuur_py",
      "kind": "method",
-     "lines": [24, 25],
+     "lines": [25, 26],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -82,7 +89,7 @@
      "docstring": "",
      "explanation": "python leeravontuur.py --versie prints the program name and version.",
      "calls": [
-      {"target": "tests/test_starten.py::versie", "lines": [25]}
+      {"target": "tests/test_starten.py::versie", "lines": [26]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", "str"],
@@ -93,7 +100,7 @@
      "name": "test_oude_naam_werkt_nog",
      "qualname": "TestStarten.test_oude_naam_werkt_nog",
      "kind": "method",
-     "lines": [27, 28],
+     "lines": [28, 29],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -102,7 +109,7 @@
      "docstring": "",
      "explanation": "python oefeningen.py (the old name) prints the same version line.",
      "calls": [
-      {"target": "tests/test_starten.py::versie", "lines": [28]}
+      {"target": "tests/test_starten.py::versie", "lines": [29]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", "str"],
@@ -113,7 +120,7 @@
      "name": "test_elk_startbestand_bestaat_en_start_leeravontuur_py",
      "qualname": "TestStarten.test_elk_startbestand_bestaat_en_start_leeravontuur_py",
      "kind": "method",
-     "lines": [30, 33],
+     "lines": [31, 34],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -131,7 +138,7 @@
      "name": "test_regeleinden",
      "qualname": "TestStarten.test_regeleinden",
      "kind": "method",
-     "lines": [35, 43],
+     "lines": [36, 45],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -149,7 +156,7 @@
      "name": "test_uitvoerbaar",
      "qualname": "TestStarten.test_uitvoerbaar",
      "kind": "method",
-     "lines": [46, 49],
+     "lines": [48, 51],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -164,10 +171,28 @@
      "called_by": []
     },
     {
+     "name": "test_leeravontuur_toetsen",
+     "qualname": "TestStarten.test_leeravontuur_toetsen",
+     "kind": "method",
+     "lines": [53, 58],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De 2de snelkoppeling start hetzelfde bestand, met --toets.",
+     "explanation": "Test: the second start file passes --toets.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".read_text"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_startbestand_van_dit_systeem",
      "qualname": "TestStarten.test_startbestand_van_dit_systeem",
      "kind": "method",
-     "lines": [51, 61],
+     "lines": [60, 70],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -176,7 +201,7 @@
      "docstring": "",
      "explanation": "Runs the start file of the current platform with --versie (skipped when there is none).",
      "calls": [
-      {"target": "tests/test_starten.py::versie", "lines": [57]}
+      {"target": "tests/test_starten.py::versie", "lines": [66]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".skipTest", "str", "sys.platform.startswith"],
@@ -191,7 +216,7 @@
    "name": "versie",
    "qualname": "versie",
    "kind": "function",
-   "lines": [15, 20],
+   "lines": [16, 21],
    "params": [
     {"name": "opdracht", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -204,9 +229,9 @@
    "external_calls": ["pathlib.Path.home", "subprocess.run"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_starten.py::TestStarten.test_leeravontuur_py", "lines": [25]},
-    {"caller": "tests/test_starten.py::TestStarten.test_oude_naam_werkt_nog", "lines": [28]},
-    {"caller": "tests/test_starten.py::TestStarten.test_startbestand_van_dit_systeem", "lines": [57]}
+    {"caller": "tests/test_starten.py::TestStarten.test_leeravontuur_py", "lines": [26]},
+    {"caller": "tests/test_starten.py::TestStarten.test_oude_naam_werkt_nog", "lines": [29]},
+    {"caller": "tests/test_starten.py::TestStarten.test_startbestand_van_dit_systeem", "lines": [66]}
    ]
   }
  ]

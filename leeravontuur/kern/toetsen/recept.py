@@ -88,25 +88,92 @@ class Toets:
 
 # ---- maken ---------------------------------------------------------------------------------------------------
 
-def maak(matrijs, zaad, vermijd=()):
-    """Een toets volgens deze matrijs. vermijd = sleutels van vragen die de kinderen pas nog kregen: die komen er alleen
-    in als er geen andere zijn. Nooit 2 keer dezelfde vraag of tekst; kan dat niet, dan TeWeinigVragen."""
+def maak(matrijs, zaad, vermijd=(), houd=None):
+    """Een toets volgens deze matrijs. vermijd = sleutels van vragen die er liever niet in komen (de kinderen kregen ze pas
+    nog): alleen als er geen andere zijn. houd = de vorige versie van deze toets: haar vragen blijven, voor zover ze in de
+    matrijs passen. Nooit 2 keer dezelfde vraag of tekst; kan dat niet, dan TeWeinigVragen."""
     M.kijk_na(matrijs)
     rng, vermijd = random.Random(zaad), frozenset(vermijd)
-    sleutels, gezien, stukken = set(), set(), []
+    blijft = _blijft(matrijs, houd)
+    vast = [s for rij in blijft for s in rij if not s.tekst]
+    sleutels, gezien, stukken = {s.vragen[0].sleutel for s in vast}, {A.van_vraag(s.vragen[0]) for s in vast}, []
     for i, r in enumerate(matrijs.regels):
+        m = _nog(matrijs, i, blijft[i])
         if M.is_tekst(r):
-            stukken += _teksten(matrijs, i, rng, vermijd)
-        else:
-            los = _losse(matrijs, i, rng, vermijd, sleutels, gezien) or _krap(matrijs, i, rng, vermijd, sleutels)
-            sleutels |= {s.vragen[0].sleutel for s in los}
-            gezien |= {A.van_vraag(s.vragen[0]) for s in los}
-            stukken += los
+            stukken += blijft[i] + _teksten(m, i, rng, vermijd, {s.tekst for s in blijft[i]})
+            continue
+        los = _losse(m, i, rng, vermijd, sleutels, gezien)
+        if los is None:      # te krap: dan begint dit onderwerp opnieuw
+            sleutels -= {s.vragen[0].sleutel for s in blijft[i]}
+            blijft[i], los = [], _krap(matrijs, i, rng, vermijd, sleutels)
+        sleutels |= {s.vragen[0].sleutel for s in los}
+        gezien |= {A.van_vraag(s.vragen[0]) for s in los}
+        stukken += blijft[i] + los
     return Toets(matrijs, tuple(_makkelijk_eerst(stukken)))
 
 
-def _teksten(m, i, rng, vermijd):
-    r, uit, al = m.regels[i], [], set()
+def _blijft(matrijs, houd):
+    """Per regel de stukken van de vorige versie die nog passen."""
+    uit = [[] for _ in matrijs.regels]
+    if houd is None or houd.matrijs.leerjaar != matrijs.leerjaar:
+        return uit
+    waar = {(r.vaardigheid, r.maat): i for i, r in enumerate(matrijs.regels)}
+    for s in houd.stukken:
+        r = houd.matrijs.regels[s.regel]
+        i = waar.get((r.vaardigheid, r.maat))
+        if i is not None and sum(x.niveau == s.niveau for x in uit[i]) < dict(matrijs.regels[i].aantal).get(s.niveau, 0):
+            uit[i].append(dataclasses.replace(s, regel=i))
+    return uit
+
+
+def _nog(matrijs, i, stukken):
+    """De matrijs met in regel i alleen wat er nog bij moet."""
+    r = matrijs.regels[i]
+    aantal = tuple((n, k - sum(s.niveau == n for s in stukken)) for n, k in r.aantal)
+    return _met_regel(matrijs, i, dataclasses.replace(r, aantal=aantal))
+
+
+def _met_regel(matrijs, i, regel):
+    """De matrijs met deze regel op plaats i, of zonder die regel (None)."""
+    rij = list(matrijs.regels)
+    rij[i:i + 1] = [regel] if regel else []
+    return dataclasses.replace(matrijs, regels=tuple(rij))
+
+
+def vervang(toets, plaats, zaad, vermijd=()):
+    """De toets met een andere vraag (of tekst) op deze plaats van de stukken, van hetzelfde onderwerp en niveau. None als er geen
+    andere is. vermijd = de sleutels van wat er liever niet komt (al weggedaan, of pas gezien)."""
+    oud, rest = toets.stukken[plaats], [s for p, s in enumerate(toets.stukken) if p != plaats]
+    i, rng = oud.regel, random.Random(zaad)
+    r = toets.matrijs.regels[i]
+    m = _met_regel(toets.matrijs, i, dataclasses.replace(r, aantal=((oud.niveau, 1),)))
+    los = [s for s in [oud, *rest] if not s.tekst]
+    try:
+        nieuw = (_teksten(m, i, rng, frozenset(vermijd), {s.tekst for s in [oud, *rest] if s.regel == i}) if oud.tekst else
+                 _losse(m, i, rng, frozenset(vermijd), {s.vragen[0].sleutel for s in los},
+                        {A.van_vraag(s.vragen[0]) for s in los}))
+    except TeWeinigVragen:
+        nieuw = None
+    if not nieuw:
+        return None
+    return Toets(toets.matrijs, toets.stukken[:plaats] + (nieuw[0],) + toets.stukken[plaats + 1:])
+
+
+def zonder(toets, plaats):
+    """De toets zonder dit stuk; was het het laatste van zijn onderwerp, dan ook zonder dat onderwerp. None = dan is ze leeg."""
+    weg = toets.stukken[plaats]
+    r = toets.matrijs.regels[weg.regel]
+    aantal = tuple((n, k - (n == weg.niveau)) for n, k in r.aantal if k - (n == weg.niveau))
+    m = _met_regel(toets.matrijs, weg.regel, dataclasses.replace(r, aantal=aantal) if aantal else None)
+    schuif = 0 if aantal else 1
+    stukken = tuple(dataclasses.replace(s, regel=s.regel - (schuif if s.regel > weg.regel else 0))
+                    for p, s in enumerate(toets.stukken) if p != plaats)
+    return Toets(m, stukken) if stukken else None
+
+
+def _teksten(m, i, rng, vermijd, al=()):
+    """al = de teksten van dit onderwerp die er al in staan."""
+    r, uit, al = m.regels[i], [], set(al)
     for niveau, n in r.aantal:
         for _ in range(n):
             kan = [k for k in M.teksten(r, m.leerjaar, niveau) if k[0] not in al]
@@ -127,8 +194,8 @@ def _teksten(m, i, rng, vermijd):
 
 
 def _losse(m, i, rng, vermijd, sleutels, gezien):
-    """De losse vragen van regel i: eerst getypte, tot minstens de helft getypt is (als het onderwerp typen heeft). []
-    als de vragen op raken."""
+    """De losse vragen van regel i: eerst getypte, tot minstens de helft getypt is (als het onderwerp typen heeft).
+    None als de vragen op raken."""
     r, uit, getypt = m.regels[i], [], 0
     sleutels, gezien = set(sleutels), set(gezien)
     for niveau, n in r.aantal:
@@ -146,7 +213,7 @@ def _losse(m, i, rng, vermijd, sleutels, gezien):
                 if reserve[0] == (False, False) or poging >= ZOEK_BETER:
                     break
             if reserve is None:
-                return []
+                return None
             stuk = reserve[1]
             uit.append(stuk)
             sleutels.add(stuk.vragen[0].sleutel)

@@ -59,6 +59,7 @@ BEWAARD = {
     ("kern/opslag.py", "f'vervallen:{kind_id}:{sessie_id}'"),
     ("kern/taal/zelf_schrijven.py", "_sleutel(kind_id, t.opdracht)"),
     ("kern/winkeltijd.py", "_sleutel(self.kind_id)"),
+    ("kern/toetsen/ontwerp.py", "f'{ONTWERP}:{self.id}'"),
     ("kern/toetsen/publicatie.py", "f'{TOETS}:{publicatie.id}'"),
     ("kern/toetsen/afname.py", "self._sleutel(AFNAME)"),
     ("kern/toetsen/afname.py", "self._sleutel(VRAAG, self.nummer(self.nu))"),

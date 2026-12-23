@@ -295,6 +295,14 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   - `App.toets_dicht()` geeft de onderwerpen van een toets die niet af is. Wie een nieuwe weg naar een oefening maakt, kijkt dat na (`navigatie.start`,
     `App.niet_geleerd` en `reeksen.open_van` doen het al).
   - In een toets staat `Scherm.in_toets` aan: `F12` is geen pauze en toont geen oplossing.
+- **De leraar maakt een toets** (1.29.0): `kern/toetsen/ontwerp.py` (het `Ontwerp`, na elke stap bewaard als `toetsontwerp:<id>`),
+  `terminal/schermen/toetsbouwer.py` (de 6 stappen) en `terminal/schermen/toetsdeur.py` (`--toets`, `--toetsid`, *Mijn toetsen*).
+  - Verandert de matrijs, dan houdt `recept.maak(…, houd=)` alle vragen die er nog in passen: wat nagekeken is, blijft nagekeken.
+    `recept.vervang` en `recept.zonder` veranderen één vraag (of één hele tekst).
+  - `terminal/nakijkoefenaar.py` tekent elke vraag met de code van het kind, in een smaller venster, met de uitwerking ernaast. Een nieuwe soort vraag
+    werkt daar dus vanzelf; `tests/test_toets_bouwer.py` toont ze allemaal.
+  - `kern/toetsen/nakijken.py` zoekt de denkfouten: het probeert foute antwoorden en houdt wat `Onderwerp.diagnose` herkent.
+  - Een proefrit speelt op een `Opslag` in het geheugen.
 - **Het grote bewijs** (1000 toetsen per leerjaar): `LEERAVONTUUR_TOETSEN=1000 python3 -m unittest tests.test_toets_kern`.
 
 ## Taal

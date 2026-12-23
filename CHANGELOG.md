@@ -2,6 +2,19 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.29.0 — De leraar maakt een toets
+De vierde stap van overhoring, toets en examen: nu kan je er zelf een maken, en kan een kind ze openen.
+- **Leeravontuur Toetsen** is een aparte start, los van het oefenen: dubbelklik op `leeravontuur-toetsen-win.bat` (Windows) of
+  `leeravontuur-toetsen-linux.sh` (Linux). Het kind typt het ID van zijn toets, de leraar zijn wachtwoord.
+- **In 6 stappen naar een toets:** soort, stof, aantal vragen, nakijken, opties en overzicht. Het programma stelt alles voor; jij verandert wat je wil. Bij
+  elk onderwerp zie je of het kind het al oefende of leerde, en de duur telt meteen mee.
+- **Nakijken:** links de vraag zoals het kind ze ziet, rechts het juiste antwoord, de uitwerking en de fouten die het programma herkent. Een vraag die
+  je niet wil, wissel je of haal je weg.
+- **Het overzicht** zegt wat er nog scheelt. Daarna krijgt de toets haar ID, bijvoorbeeld K7M4P, en verandert ze niet meer.
+- **Een proefrit** toont precies wat het kind ziet. Er wordt niets bewaard.
+- **Variant B** heeft dezelfde onderwerpen maar andere vragen, voor wie ziek was of ernaast zit. Een **kopie** maak je om iets te veranderen.
+- **Halfweg stoppen mag:** je ontwerp staat bij *Mijn toetsen*. Een verslag en de punten komen in de volgende stap.
+
 ## 1.28.0 — De tijd en het toezicht bij een toets
 De derde stap van overhoring, toets en examen. Een toets maken kan nog niet: dat is de volgende stap.
 - **Starten:** binnen het afgesproken uur begint het kind zelf. Vroeger of later kan alleen met het wachtwoord van de leraar en een reden. Te vroeg klaargezet?

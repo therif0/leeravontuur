@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/toetsen/recept.py",
  "kind": "python",
  "layer": "kern",
- "lines": 306,
- "source_sha256": "ef57606fecca611e0f6965fc5c919f8777a2fb49650856bf53c2bd75c7f30305",
+ "lines": 373,
+ "source_sha256": "38cb7b62e95660fc47428e827cf4d9e945d6758658cb8348bb212e69ca556814",
  "purpose": "Makes a test, and makes exactly the same test again from its recipe on another computer.",
  "details": "The recipe has a start number per question and a short check, so a mismatch names the questions. Input from outside is checked.",
  "module_docstring": "Een toets maken, en haar op een andere computer precies zo opnieuw maken.",
@@ -63,8 +63,12 @@
  ],
  "imported_by": [
   "leeravontuur/kern/toetsen/afname.py",
+  "leeravontuur/kern/toetsen/ontwerp.py",
   "leeravontuur/kern/toetsen/publicatie.py",
+  "leeravontuur/terminal/schermen/toetsbouwer.py",
+  "leeravontuur/terminal/schermen/toetsdeur.py",
   "tests/test_toets_afname.py",
+  "tests/test_toets_bouwer.py",
   "tests/test_toets_kern.py",
   "tests/test_toets_toezicht.py"
  ],
@@ -154,8 +158,8 @@
    "explanation": "Not enough different questions.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [177]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_teksten", "lines": [114]}
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [244]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_teksten", "lines": [181]}
    ],
    "methods": [
     {
@@ -179,8 +183,8 @@
      "external_calls": ["super"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [177]},
-      {"caller": "leeravontuur/kern/toetsen/recept.py::_teksten", "lines": [114]}
+      {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [244]},
+      {"caller": "leeravontuur/kern/toetsen/recept.py::_teksten", "lines": [181]}
      ]
     }
    ]
@@ -195,9 +199,9 @@
    "explanation": "Not a readable recipe.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_instellingen", "lines": [290]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_opnieuw", "lines": [300]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [248, 255, 276]}
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_instellingen", "lines": [357]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_opnieuw", "lines": [367]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [315, 322, 343]}
    ],
    "methods": []
   },
@@ -211,7 +215,7 @@
    "explanation": "This version makes other questions.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [266, 271]}
+    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [333, 338]}
    ],
    "methods": [
     {
@@ -236,7 +240,7 @@
      "external_calls": ["super"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [266, 271]}
+      {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [333, 338]}
      ]
     }
    ]
@@ -258,10 +262,10 @@
     {"name": "reeks", "line": 62, "scope": "class", "value_preview": "''"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [182]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_losse", "lines": [145]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_opnieuw", "lines": [303, 304, 306]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_teksten", "lines": [121]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [249]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_losse", "lines": [212]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_opnieuw", "lines": [370, 371, 373]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_teksten", "lines": [188]},
     {"caller": "tests/test_toets_afname.py::TestAapjes.proef", "lines": [331]},
     {"caller": "tests/test_toets_afname.py::per_soort", "lines": [56, 58, 63]}
    ],
@@ -280,9 +284,13 @@
     {"name": "stukken", "line": 69, "scope": "class", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [105]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [268]},
-    {"caller": "tests/test_toets_afname.py::TestAapjes.proef", "lines": [332]}
+    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [112]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [335]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::vervang", "lines": [159]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::zonder", "lines": [171]},
+    {"caller": "tests/test_toets_afname.py::TestAapjes.proef", "lines": [332]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_nakijken_toont_elke_soort_vraag", "lines": [442]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_veel_toetsen", "lines": [416]}
    ],
    "methods": [
     {
@@ -397,30 +405,34 @@
    "name": "maak",
    "qualname": "maak",
    "kind": "function",
-   "lines": [91, 105],
+   "lines": [91, 112],
    "params": [
     {"name": "matrijs", "kind": "positional", "default": null, "annotation": null},
     {"name": "zaad", "kind": "positional", "default": null, "annotation": null},
-    {"name": "vermijd", "kind": "positional", "default": "()", "annotation": null}
+    {"name": "vermijd", "kind": "positional", "default": "()", "annotation": null},
+    {"name": "houd", "kind": "positional", "default": "None", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "Een toets volgens deze matrijs. vermijd = sleutels van vragen die de kinderen pas nog kregen: die komen er alleen in als er geen andere zijn. Nooit 2 keer dezelfde vraag of tekst; kan dat niet, dan TeWeinigVragen.",
+   "docstring": "Een toets volgens deze matrijs. vermijd = sleutels van vragen die er liever niet in komen (de kinderen kregen ze pas nog): alleen als er geen andere zijn. houd = de vorige versie van deze toets: haar vragen blijven, voor zover ze in de mat…",
    "explanation": "A test for this matrix; avoids what the children just had, never twice the same question.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/afdruk.py::van_vraag", "lines": [103]},
-    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_tekst", "lines": [98]},
-    {"target": "leeravontuur/kern/toetsen/matrijs.py::kijk_na", "lines": [94]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::Toets", "lines": [105]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [101]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::_losse", "lines": [101]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::_makkelijk_eerst", "lines": [105]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::_teksten", "lines": [99]}
+    {"target": "leeravontuur/kern/toetsen/afdruk.py::van_vraag", "lines": [99, 110]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_tekst", "lines": [102]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::kijk_na", "lines": [95]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::Toets", "lines": [112]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_blijft", "lines": [97]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [108]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_losse", "lines": [105]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_makkelijk_eerst", "lines": [112]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_nog", "lines": [101]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_teksten", "lines": [103]}
    ],
    "unresolved_calls": [],
-   "external_calls": ["enumerate", "frozenset", "random.Random", "set", "tuple"],
+   "external_calls": ["enumerate", "frozenset", "random.Random", "tuple"],
    "dynamic": [],
    "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.stel_samen", "lines": [132]},
     {"caller": "tests/test_toets_afname.py::TestLeestekst.test_cursor_is_nog_geen_keuze", "lines": [316]},
     {
      "caller": "tests/test_toets_afname.py::TestLeestekst.test_tab_wisselt_tussen_tekst_en_vragen",
@@ -447,38 +459,162 @@
    ]
   },
   {
+   "name": "_blijft",
+   "qualname": "_blijft",
+   "kind": "function",
+   "lines": [115, 126],
+   "params": [
+    {"name": "matrijs", "kind": "positional", "default": null, "annotation": null},
+    {"name": "houd", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Per regel de stukken van de vorige versie die nog passen.",
+   "explanation": "Per rule the pieces of the previous version that still fit.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.replace", "dict", "enumerate", "sum"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [97]}
+   ]
+  },
+  {
+   "name": "_nog",
+   "qualname": "_nog",
+   "kind": "function",
+   "lines": [129, 133],
+   "params": [
+    {"name": "matrijs", "kind": "positional", "default": null, "annotation": null},
+    {"name": "i", "kind": "positional", "default": null, "annotation": null},
+    {"name": "stukken", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De matrijs met in regel i alleen wat er nog bij moet.",
+   "explanation": "The matrix with only what is still needed.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/recept.py::_met_regel", "lines": [133]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.replace", "sum", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [101]}
+   ]
+  },
+  {
+   "name": "_met_regel",
+   "qualname": "_met_regel",
+   "kind": "function",
+   "lines": [136, 140],
+   "params": [
+    {"name": "matrijs", "kind": "positional", "default": null, "annotation": null},
+    {"name": "i", "kind": "positional", "default": null, "annotation": null},
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De matrijs met deze regel op plaats i, of zonder die regel (None).",
+   "explanation": "The matrix with another rule at i.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.replace", "list", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_nog", "lines": [133]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::vervang", "lines": [149]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::zonder", "lines": [167]}
+   ]
+  },
+  {
+   "name": "vervang",
+   "qualname": "vervang",
+   "kind": "function",
+   "lines": [143, 159],
+   "params": [
+    {"name": "toets", "kind": "positional", "default": null, "annotation": null},
+    {"name": "plaats", "kind": "positional", "default": null, "annotation": null},
+    {"name": "zaad", "kind": "positional", "default": null, "annotation": null},
+    {"name": "vermijd", "kind": "positional", "default": "()", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De toets met een andere vraag (of tekst) op deze plaats van de stukken, van hetzelfde onderwerp en niveau. None als er geen andere is. vermijd = de sleutels van wat er liever niet komt (al weggedaan, of pas gezien).",
+   "explanation": "The test with another question in one place, or None.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/afdruk.py::van_vraag", "lines": [154]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::Toets", "lines": [159]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_losse", "lines": [153]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_met_regel", "lines": [149]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_teksten", "lines": [152]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.replace", "enumerate", "frozenset", "random.Random"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.andere", "lines": [152]}
+   ]
+  },
+  {
+   "name": "zonder",
+   "qualname": "zonder",
+   "kind": "function",
+   "lines": [162, 171],
+   "params": [
+    {"name": "toets", "kind": "positional", "default": null, "annotation": null},
+    {"name": "plaats", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De toets zonder dit stuk; was het het laatste van zijn onderwerp, dan ook zonder dat onderwerp. None = dan is ze leeg.",
+   "explanation": "The test without one piece, or None.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/recept.py::Toets", "lines": [171]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_met_regel", "lines": [167]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.replace", "enumerate", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.haal_weg", "lines": [162]}
+   ]
+  },
+  {
    "name": "_teksten",
    "qualname": "_teksten",
    "kind": "function",
-   "lines": [108, 126],
+   "lines": [174, 193],
    "params": [
     {"name": "m", "kind": "positional", "default": null, "annotation": null},
     {"name": "i", "kind": "positional", "default": null, "annotation": null},
     {"name": "rng", "kind": "positional", "default": null, "annotation": null},
-    {"name": "vermijd", "kind": "positional", "default": null, "annotation": null}
+    {"name": "vermijd", "kind": "positional", "default": null, "annotation": null},
+    {"name": "al", "kind": "positional", "default": "()", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "",
+   "docstring": "al = de teksten van dit onderwerp die er al in staan.",
    "explanation": "The texts of a row, preferably unread.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/matrijs.py::maak_tekst", "lines": [118]},
-    {"target": "leeravontuur/kern/toetsen/matrijs.py::teksten", "lines": [112]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::Stuk", "lines": [121]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::TeWeinigVragen.__init__", "lines": [114]}
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::maak_tekst", "lines": [185]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::teksten", "lines": [179]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::Stuk", "lines": [188]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::TeWeinigVragen.__init__", "lines": [181]}
    ],
    "unresolved_calls": [],
    "external_calls": [".getrandbits", ".shuffle", "len", "range", "set", "sum", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [99]}
+    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [103]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::vervang", "lines": [152]}
    ]
   },
   {
    "name": "_losse",
    "qualname": "_losse",
    "kind": "function",
-   "lines": [129, 155],
+   "lines": [196, 222],
    "params": [
     {"name": "m", "kind": "positional", "default": null, "annotation": null},
     {"name": "i", "kind": "positional", "default": null, "annotation": null},
@@ -489,27 +625,28 @@
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "De losse vragen van regel i: eerst getypte, tot minstens de helft getypt is (als het onderwerp typen heeft). [] als de vragen op raken.",
+   "docstring": "De losse vragen van regel i: eerst getypte, tot minstens de helft getypt is (als het onderwerp typen heeft). None als de vragen op raken.",
    "explanation": "The single questions of a row, typed ones first until half is typed; [] when they run out.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/afdruk.py::van_vraag", "lines": [141, 153]},
-    {"target": "leeravontuur/kern/toetsen/matrijs.py::heeft_getypt", "lines": [135]},
-    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_meerkeuze", "lines": [143, 154]},
-    {"target": "leeravontuur/kern/toetsen/matrijs.py::maak", "lines": [140]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::Stuk", "lines": [145]}
+    {"target": "leeravontuur/kern/toetsen/afdruk.py::van_vraag", "lines": [208, 220]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::heeft_getypt", "lines": [202]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_meerkeuze", "lines": [210, 221]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::maak", "lines": [207]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::Stuk", "lines": [212]}
    ],
    "unresolved_calls": [],
    "external_calls": [".getrandbits", "bool", "range", "set"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [101]}
+    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [105]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::vervang", "lines": [153]}
    ]
   },
   {
    "name": "_krap",
    "qualname": "_krap",
    "kind": "function",
-   "lines": [158, 183],
+   "lines": [225, 250],
    "params": [
     {"name": "m", "kind": "positional", "default": null, "annotation": null},
     {"name": "i", "kind": "positional", "default": null, "annotation": null},
@@ -522,25 +659,25 @@
    "docstring": "Een onderwerp met maar net genoeg vragen. Niveaus delen soms vragen: neemt het ene niveau er een die het andere niet kan missen, dan schuift ze op (een koppeling, dus het lukt altijd als het kan).",
    "explanation": "A topic with just enough questions: a matching over the levels.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/matrijs.py::maak", "lines": [182]},
-    {"target": "leeravontuur/kern/toetsen/matrijs.py::tekort", "lines": [177]},
-    {"target": "leeravontuur/kern/toetsen/matrijs.py::verschillend", "lines": [163]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::Stuk", "lines": [182]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::TeWeinigVragen.__init__", "lines": [177]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::_krap.zet", "lines": [176]}
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::maak", "lines": [249]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::tekort", "lines": [244]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::verschillend", "lines": [230]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::Stuk", "lines": [249]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::TeWeinigVragen.__init__", "lines": [244]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_krap.zet", "lines": [243]}
    ],
    "unresolved_calls": [],
    "external_calls": [".random", "len", "range", "set", "sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [101]}
+    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [108]}
    ]
   },
   {
    "name": "zet",
    "qualname": "_krap.zet",
    "kind": "nested",
-   "lines": [167, 174],
+   "lines": [234, 241],
    "params": [
     {"name": "plaats", "kind": "positional", "default": null, "annotation": null},
     {"name": "geprobeerd", "kind": "positional", "default": null, "annotation": null}
@@ -550,21 +687,21 @@
    "docstring": "",
    "explanation": "Gives a place a question, moving another place if needed.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/recept.py::_krap.zet", "lines": [171]}
+    {"target": "leeravontuur/kern/toetsen/recept.py::_krap.zet", "lines": [238]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [176]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap.zet", "lines": [171]}
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [243]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap.zet", "lines": [238]}
    ]
   },
   {
    "name": "_vooraan",
    "qualname": "_vooraan",
    "kind": "function",
-   "lines": [188, 193],
+   "lines": [255, 260],
    "params": [
     {"name": "stukken", "kind": "positional", "default": null, "annotation": null},
     {"name": "rng", "kind": "positional", "default": "None", "annotation": null}
@@ -574,21 +711,21 @@
    "docstring": "De plaatsen van de 2 stukken waarmee het begint: losse makkelijke vragen, of anders de kortste losse.",
    "explanation": "The 2 pieces to start with: easy, or else the shortest.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/raming.py::per_vraag", "lines": [193]}
+    {"target": "leeravontuur/kern/toetsen/raming.py::per_vraag", "lines": [260]}
    ],
    "unresolved_calls": [],
    "external_calls": [".shuffle", "enumerate", "sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_makkelijk_eerst", "lines": [197]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::volgorde", "lines": [223]}
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_makkelijk_eerst", "lines": [264]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::volgorde", "lines": [290]}
    ]
   },
   {
    "name": "_makkelijk_eerst",
    "qualname": "_makkelijk_eerst",
    "kind": "function",
-   "lines": [196, 198],
+   "lines": [263, 265],
    "params": [
     {"name": "stukken", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -597,20 +734,20 @@
    "docstring": "",
    "explanation": "The pieces with those 2 in front.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/recept.py::_vooraan", "lines": [197]}
+    {"target": "leeravontuur/kern/toetsen/recept.py::_vooraan", "lines": [264]}
    ],
    "unresolved_calls": [],
    "external_calls": ["enumerate"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [105]}
+    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [112]}
    ]
   },
   {
    "name": "delen",
    "qualname": "delen",
    "kind": "function",
-   "lines": [201, 211],
+   "lines": [268, 278],
    "params": [
     {"name": "toets", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -619,21 +756,21 @@
    "docstring": "De stukken per deel, voor iedereen dezelfde. Elk deel duurt ongeveer even lang; een tekst wordt nooit geknipt.",
    "explanation": "The pieces per part, about equally long.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/raming.py::van_stuk", "lines": [206]},
-    {"target": "leeravontuur/kern/toetsen/raming.py::van_toets", "lines": [204]}
+    {"target": "leeravontuur/kern/toetsen/raming.py::van_stuk", "lines": [273]},
+    {"target": "leeravontuur/kern/toetsen/raming.py::van_toets", "lines": [271]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::volgorde", "lines": [218]}
+    {"caller": "leeravontuur/kern/toetsen/recept.py::volgorde", "lines": [285]}
    ]
   },
   {
    "name": "volgorde",
    "qualname": "volgorde",
    "kind": "function",
-   "lines": [214, 228],
+   "lines": [281, 295],
    "params": [
     {"name": "toets", "kind": "positional", "default": null, "annotation": null},
     {"name": "zaad", "kind": "positional", "default": null, "annotation": null}
@@ -643,8 +780,8 @@
    "docstring": "Per deel de vaste nummers in de volgorde voor één kind (zaad = bv. het ID en het kind). De eerste 2 blijven makkelijk (of kort), en een tekst blijft samen met zijn vragen, in hun eigen volgorde.",
    "explanation": "The question order for one child, per part.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/recept.py::_vooraan", "lines": [223]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::delen", "lines": [218]}
+    {"target": "leeravontuur/kern/toetsen/recept.py::_vooraan", "lines": [290]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::delen", "lines": [285]}
    ],
    "unresolved_calls": [],
    "external_calls": [".shuffle", "len", "random.Random", "range", "tuple"],
@@ -659,7 +796,7 @@
    "name": "naar_recept",
    "qualname": "naar_recept",
    "kind": "function",
-   "lines": [233, 241],
+   "lines": [300, 308],
    "params": [
     {"name": "toets", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -668,14 +805,14 @@
    "docstring": "De toets als gewone gegevens (JSON), zonder de vragen zelf. Er staat nooit iets in over een kind.",
    "explanation": "The test as plain JSON data.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/afdruk.py::letters", "lines": [240]},
-    {"target": "leeravontuur/kern/toetsen/afdruk.py::nette_titel", "lines": [236]},
-    {"target": "leeravontuur/kern/toetsen/afdruk.py::van_vraag", "lines": [240]}
+    {"target": "leeravontuur/kern/toetsen/afdruk.py::letters", "lines": [307]},
+    {"target": "leeravontuur/kern/toetsen/afdruk.py::nette_titel", "lines": [303]},
+    {"target": "leeravontuur/kern/toetsen/afdruk.py::van_vraag", "lines": [307]}
    ],
    "unresolved_calls": [
     {
      "expr": "toets.vingerafdruk",
-     "lines": [241],
+     "lines": [308],
      "candidates": ["leeravontuur/kern/toetsen/recept.py::Toets.vingerafdruk"],
      "candidates_count": 1
     }
@@ -701,7 +838,7 @@
    "name": "van_recept",
    "qualname": "van_recept",
    "kind": "function",
-   "lines": [244, 276],
+   "lines": [311, 343],
    "params": [
     {"name": "recept", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -710,21 +847,21 @@
    "docstring": "De toets opnieuw maken. Precies dezelfde vragen, of een fout: ReceptFout (geen recept) of AndereVragen.",
    "explanation": "The test again: the same questions, or ReceptFout or AndereVragen.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/afdruk.py::letters", "lines": [258]},
-    {"target": "leeravontuur/kern/toetsen/afdruk.py::van_vraag", "lines": [258]},
-    {"target": "leeravontuur/kern/toetsen/matrijs.py::Matrijs", "lines": [268]},
-    {"target": "leeravontuur/kern/toetsen/matrijs.py::Regel", "lines": [251]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::AndereVragen.__init__", "lines": [266, 271]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::ReceptFout", "lines": [248, 255, 276]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::Toets", "lines": [268]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::_instellingen", "lines": [249]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::_opnieuw", "lines": [257]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::_tussen", "lines": [254]}
+    {"target": "leeravontuur/kern/toetsen/afdruk.py::letters", "lines": [325]},
+    {"target": "leeravontuur/kern/toetsen/afdruk.py::van_vraag", "lines": [325]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::Matrijs", "lines": [335]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::Regel", "lines": [318]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::AndereVragen.__init__", "lines": [333, 338]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::ReceptFout", "lines": [315, 322, 343]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::Toets", "lines": [335]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_instellingen", "lines": [316]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_opnieuw", "lines": [324]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_tussen", "lines": [321]}
    ],
    "unresolved_calls": [
     {
      "expr": "toets.vingerafdruk",
-     "lines": [270],
+     "lines": [337],
      "candidates": ["leeravontuur/kern/toetsen/recept.py::Toets.vingerafdruk"],
      "candidates_count": 1
     }
@@ -741,7 +878,7 @@
    "name": "_instellingen",
    "qualname": "_instellingen",
    "kind": "function",
-   "lines": [279, 290],
+   "lines": [346, 357],
    "params": [
     {"name": "recept", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -750,21 +887,21 @@
    "docstring": "Een deelcode komt van buiten: alleen gewone waarden mogen erin.",
    "explanation": "Refuses strange values from outside.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/recept.py::ReceptFout", "lines": [290]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::_tussen", "lines": [287, 288]}
+    {"target": "leeravontuur/kern/toetsen/recept.py::ReceptFout", "lines": [357]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_tussen", "lines": [354, 355]}
    ],
    "unresolved_calls": [],
    "external_calls": ["all", "isinstance", "len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [249]}
+    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [316]}
    ]
   },
   {
    "name": "_tussen",
    "qualname": "_tussen",
    "kind": "function",
-   "lines": [293, 294],
+   "lines": [360, 361],
    "params": [
     {"name": "x", "kind": "positional", "default": null, "annotation": null},
     {"name": "laag", "kind": "positional", "default": null, "annotation": null},
@@ -779,16 +916,16 @@
    "external_calls": ["type"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_instellingen", "lines": [287, 288]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_opnieuw", "lines": [299]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [254]}
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_instellingen", "lines": [354, 355]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_opnieuw", "lines": [366]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [321]}
    ]
   },
   {
    "name": "_opnieuw",
    "qualname": "_opnieuw",
    "kind": "function",
-   "lines": [297, 306],
+   "lines": [364, 373],
    "params": [
     {"name": "regel", "kind": "positional", "default": null, "annotation": null},
     {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
@@ -802,17 +939,17 @@
    "docstring": "Eén stuk uit het recept. Kan deze versie het niet meer maken, dan een stuk zonder vragen.",
    "explanation": "One piece from the recipe; without questions when this version cannot make it.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/matrijs.py::maak", "lines": [304]},
-    {"target": "leeravontuur/kern/toetsen/matrijs.py::maak_tekst", "lines": [303]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::ReceptFout", "lines": [300]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::Stuk", "lines": [303, 304, 306]},
-    {"target": "leeravontuur/kern/toetsen/recept.py::_tussen", "lines": [299]}
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::maak", "lines": [371]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::maak_tekst", "lines": [370]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::ReceptFout", "lines": [367]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::Stuk", "lines": [370, 371, 373]},
+    {"target": "leeravontuur/kern/toetsen/recept.py::_tussen", "lines": [366]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [257]}
+    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [324]}
    ]
   }
  ]

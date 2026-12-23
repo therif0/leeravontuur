@@ -94,12 +94,18 @@
  "imported_by": [
   "leeravontuur/kern/toetsen/afname.py",
   "leeravontuur/kern/toetsen/controles.py",
+  "leeravontuur/kern/toetsen/ontwerp.py",
   "leeravontuur/kern/toetsen/raming.py",
   "leeravontuur/kern/toetsen/recept.py",
   "leeravontuur/kern/toetsen/voorstel.py",
+  "leeravontuur/terminal/curriculum/__init__.py",
+  "leeravontuur/terminal/nakijkoefenaar.py",
+  "leeravontuur/terminal/schermen/toetsbouwer.py",
+  "leeravontuur/terminal/schermen/toetsdeur.py",
   "leeravontuur/terminal/schermen/toetsstart.py",
   "leeravontuur/terminal/toetsoefenaar.py",
   "tests/test_toets_afname.py",
+  "tests/test_toets_bouwer.py",
   "tests/test_toets_kern.py",
   "tests/test_toets_toezicht.py"
  ],
@@ -243,7 +249,8 @@
    "instantiated_by": [
     {"caller": "leeravontuur/kern/toetsen/matrijs.py::_kenmerken", "lines": [185]},
     {"caller": "leeravontuur/kern/toetsen/matrijs.py::_verschillend", "lines": [229]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [251]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [318]},
+    {"caller": "leeravontuur/terminal/curriculum/__init__.py::_toets_regels", "lines": [192]},
     {"caller": "tests/test_toets_afname.py::TestAapjes.proef", "lines": [331, 332]},
     {
      "caller": "tests/test_toets_afname.py::TestAfname.test_de_toets_blijft_bewaard_zoals_ze_is",
@@ -267,6 +274,10 @@
     },
     {"caller": "tests/test_toets_afname.py::per_soort", "lines": [48, 57, 58, 60]},
     {"caller": "tests/test_toets_afname.py::toets_van", "lines": [40]},
+    {"caller": "tests/test_toets_bouwer.py::Denkfouten.test_het_voorbeeld_van_het_plan", "lines": [274, 276]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_een_onderwerp_erbij_houdt_de_rest", "lines": [74]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_hoe_ver_de_kinderen_staan", "lines": [218]},
+    {"caller": "tests/test_toets_bouwer.py::ontwerp", "lines": [47]},
     {"caller": "tests/test_toets_kern.py::<module>", "lines": [31, 32, 33, 34]},
     {"caller": "tests/test_toets_kern.py::DeControles.test_variant_b", "lines": [363]},
     {"caller": "tests/test_toets_kern.py::DeMatrijs.test_begint_makkelijk_of_kort", "lines": [227]},
@@ -323,7 +334,8 @@
     {"name": "delen", "line": 61, "scope": "class", "value_preview": "1"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [268]},
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.matrijs", "lines": [64]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::van_recept", "lines": [335]},
     {"caller": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [14, 25]},
     {"caller": "tests/test_toets_afname.py::TestAapjes.proef", "lines": [332]},
     {"caller": "tests/test_toets_afname.py::TestLeestekst.test_cursor_is_nog_geen_keuze", "lines": [316]},
@@ -332,6 +344,7 @@
      "lines": [303]
     },
     {"caller": "tests/test_toets_afname.py::toets_van", "lines": [40]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_nakijken_toont_elke_soort_vraag", "lines": [442]},
     {"caller": "tests/test_toets_kern.py::DeControles.test_elke_melding.m", "lines": [340]},
     {"caller": "tests/test_toets_kern.py::DeControles.test_examen_per_domein", "lines": [359]},
     {"caller": "tests/test_toets_kern.py::DeControles.test_variant_b", "lines": [364, 369]},
@@ -390,7 +403,7 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [94]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [95]},
     {"caller": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [14]}
    ]
   },
@@ -411,10 +424,10 @@
    "external_calls": ["str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_makkelijk", "lines": [136]},
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_wie", "lines": [71]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_makkelijk", "lines": [151]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_wie", "lines": [86]},
     {"caller": "leeravontuur/kern/toetsen/recept.py::AndereVragen.__init__", "lines": [44]},
-    {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.overzicht", "lines": [267]}
+    {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.overzicht", "lines": [258]}
    ]
   },
   {
@@ -436,13 +449,19 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_getypt", "lines": [148]},
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_makkelijk", "lines": [132]},
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_per_onderwerp", "lines": [81]},
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_verschillend", "lines": [168]},
-    {"caller": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [101]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_getypt", "lines": [163]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_makkelijk", "lines": [147]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_per_onderwerp", "lines": [96]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_verschillend", "lines": [183]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [116]},
     {"caller": "leeravontuur/kern/toetsen/matrijs.py::kijk_na", "lines": [76]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::TeWeinigVragen.__init__", "lines": [31]}
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet", "lines": [111, 118]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::TeWeinigVragen.__init__", "lines": [31]},
+    {"caller": "leeravontuur/terminal/curriculum/__init__.py::_toets_regels", "lines": [195]},
+    {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_titel", "lines": [123]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.naam", "lines": [233, 235]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.regels", "lines": [368]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zegt", "lines": [254]}
    ]
   },
   {
@@ -486,15 +505,22 @@
    "external_calls": ["bool", "getattr", "leeravontuur.kern.onderwerp.ONDERWERPEN.get"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_makkelijk", "lines": [132]},
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_verdeling", "lines": [122]},
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_verschillend", "lines": [168]},
-    {"caller": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [107]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_makkelijk", "lines": [147]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_verdeling", "lines": [137]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_verschillend", "lines": [183]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [122]},
     {"caller": "leeravontuur/kern/toetsen/matrijs.py::_verschillend", "lines": [230]},
     {"caller": "leeravontuur/kern/toetsen/matrijs.py::heeft_getypt", "lines": [203]},
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp._erbij", "lines": [86]},
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.aantal", "lines": [138]},
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet", "lines": [104, 118]},
     {"caller": "leeravontuur/kern/toetsen/raming.py::van_regel", "lines": [62]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [98]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [102]},
     {"caller": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [15]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.cel", "lines": [241]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.naam", "lines": [232]},
+    {"caller": "tests/test_toets_bouwer.py::Denkfouten.test_nooit_het_juiste_antwoord", "lines": [286]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_te_weinig_verschillende_vragen", "lines": [115]},
     {"caller": "tests/test_toets_kern.py::DeMatrijs.test_eerst_getypt", "lines": [250]},
     {"caller": "tests/test_toets_kern.py::ElkeToetsKlopt.klopt_met_de_matrijs", "lines": [92]},
     {"caller": "tests/test_toets_kern.py::willekeurig", "lines": [53]}
@@ -519,7 +545,8 @@
    "external_calls": ["bool", "leeravontuur.kern.onderwerp.ONDERWERPEN.get"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_niveaus", "lines": [134]}
+    {"caller": "leeravontuur/kern/toetsen/matrijs.py::_niveaus", "lines": [134]},
+    {"caller": "leeravontuur/terminal/curriculum/__init__.py::_toets_regels", "lines": [194]}
    ]
   },
   {
@@ -569,7 +596,10 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.vraag", "lines": [139]}
+    {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.vraag", "lines": [139]},
+    {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.toon", "lines": [45]},
+    {"caller": "tests/test_toets_bouwer.py::Denkfouten.test_het_voorbeeld_van_het_plan", "lines": [274]},
+    {"caller": "tests/test_toets_bouwer.py::Denkfouten.test_nooit_het_juiste_antwoord", "lines": [288]}
    ]
   },
   {
@@ -629,10 +659,18 @@
    "external_calls": ["dataclasses.replace"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_makkelijk", "lines": [132]},
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_verdeling", "lines": [122]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_makkelijk", "lines": [147]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_verdeling", "lines": [137]},
     {"caller": "leeravontuur/kern/toetsen/matrijs.py::kijk_na", "lines": [73]},
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.kies_soort", "lines": [73]},
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet", "lines": [110]},
     {"caller": "leeravontuur/kern/toetsen/voorstel.py::verdeel", "lines": [31]},
+    {"caller": "leeravontuur/terminal/curriculum/__init__.py::toets_stof", "lines": [181]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.cel", "lines": [242]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.kolommen", "lines": [227]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_aap", "lines": [244]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_een_andere_soort_of_een_ander_leerjaar", "lines": [145]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_een_niveau_dat_er_niet_is", "lines": [122]},
     {"caller": "tests/test_toets_kern.py::DeMatrijs.test_makkelijk", "lines": [216, 218, 219]},
     {"caller": "tests/test_toets_kern.py::DeMatrijs.test_net_genoeg_vragen", "lines": [273]},
     {
@@ -735,11 +773,13 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/toetsen/matrijs.py::_kenmerk", "lines": [189]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [182]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_losse", "lines": [140]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_opnieuw", "lines": [304]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [249]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_losse", "lines": [207]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_opnieuw", "lines": [371]},
     {"caller": "tests/test_toets_afname.py::TestAapjes.proef", "lines": [331]},
     {"caller": "tests/test_toets_afname.py::per_soort", "lines": [53, 57]},
+    {"caller": "tests/test_toets_bouwer.py::Denkfouten.test_het_voorbeeld_van_het_plan", "lines": [276]},
+    {"caller": "tests/test_toets_bouwer.py::Denkfouten.test_nooit_het_juiste_antwoord", "lines": [290]},
     {"caller": "tests/test_toets_kern.py::DeControles.test_wat_een_kind_deed", "lines": [390]},
     {"caller": "tests/test_toets_kern.py::DeRaming.test_vaste_waarden.van", "lines": [299]},
     {
@@ -787,8 +827,9 @@
    "called_by": [
     {"caller": "leeravontuur/kern/toetsen/matrijs.py::_verschillend", "lines": [231]},
     {"caller": "leeravontuur/kern/toetsen/matrijs.py::vragen_per_tekst", "lines": [247]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_teksten", "lines": [112]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_teksten", "lines": [179]},
     {"caller": "tests/test_toets_afname.py::per_soort", "lines": [61]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_te_weinig_verschillende_vragen", "lines": [115]},
     {"caller": "tests/test_toets_kern.py::DeControles.test_variant_b", "lines": [367]}
    ]
   },
@@ -834,8 +875,8 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/toetsen/matrijs.py::vragen_per_tekst", "lines": [247]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_opnieuw", "lines": [303]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_teksten", "lines": [118]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_opnieuw", "lines": [370]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_teksten", "lines": [185]},
     {"caller": "tests/test_toets_afname.py::per_soort", "lines": [62]}
    ]
   },
@@ -939,9 +980,9 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_getypt", "lines": [147]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_getypt", "lines": [162]},
     {"caller": "leeravontuur/kern/toetsen/matrijs.py::heeft_getypt", "lines": [203]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_losse", "lines": [143, 154]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_losse", "lines": [210, 221]},
     {"caller": "tests/test_toets_kern.py::DeMatrijs.test_eerst_getypt", "lines": [250, 255]}
    ]
   },
@@ -968,8 +1009,8 @@
    "external_calls": ["any"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_getypt", "lines": [146]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_losse", "lines": [135]}
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_getypt", "lines": [161]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_losse", "lines": [202]}
    ]
   },
   {
@@ -993,8 +1034,10 @@
    "external_calls": ["itertools.combinations", "len", "range", "set", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_verschillend", "lines": [166]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [177]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_verschillend", "lines": [181]},
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp._zoveel", "lines": [91]},
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet", "lines": [117]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [244]},
     {"caller": "leeravontuur/kern/toetsen/voorstel.py::_past", "lines": [37]},
     {"caller": "tests/test_toets_kern.py::DeMatrijs.test_eerst_getypt", "lines": [253]},
     {"caller": "tests/test_toets_kern.py::DeMatrijs.test_net_genoeg_vragen", "lines": [275]},
@@ -1025,7 +1068,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/toetsen/matrijs.py::tekort", "lines": [211]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [163]}
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_krap", "lines": [230]}
    ]
   },
   {
@@ -1080,9 +1123,11 @@
    "external_calls": ["fractions.Fraction", "len", "max", "min", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [109]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [124]},
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.aantal", "lines": [138]},
     {"caller": "leeravontuur/kern/toetsen/raming.py::van_regel", "lines": [63]},
-    {"caller": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [18]}
+    {"caller": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [18]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.naam", "lines": [234]}
    ]
   },
   {
@@ -1102,7 +1147,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_verdeling", "lines": [124]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_verdeling", "lines": [139]},
     {"caller": "leeravontuur/kern/toetsen/voorstel.py::verdeel", "lines": [31]}
    ]
   },
@@ -1124,7 +1169,8 @@
    "external_calls": ["min", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_genoeg", "lines": [117]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_genoeg", "lines": [132]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zegt", "lines": [259]},
     {"caller": "tests/test_toets_kern.py::DeRaming.test_het_oordeel", "lines": [319, 320, 321, 322]}
    ]
   }

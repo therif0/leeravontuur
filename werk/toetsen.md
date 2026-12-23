@@ -3,10 +3,12 @@
 **Status:** in aanbouw ("actie" op 23/12/2026 voor E1, en daarna voor alle volgende fasen: na elkaar, elk een eigen versie en pull request).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Klaar:** E1 (1.26.0, de kern), E2 (1.27.0, branch `toetsen-e2`: het kind maakt een toets) en E3 (1.28.0, branch `toetsen-e3`: tijd en toezicht).
-- **Nu:** E4 (de leraar maakt een toets), branch `toetsen-e4` op `toetsen-e3`. Daarna E5 tot E9. E10 vraagt echte kinderen.
+- **Klaar:** E1 (1.26.0, de kern), E2 (1.27.0, branch `toetsen-e2`: het kind maakt een toets), E3 (1.28.0, branch `toetsen-e3`: tijd en toezicht) en
+  E4 (1.29.0, branch `toetsen-e4`: de leraar maakt een toets).
+- **Nu:** E5 (het verslag), branch `toetsen-e5` op `toetsen-e4`. Daarna E6 tot E9. E10 vraagt echte kinderen.
 - **Bewijs:** `python3 -m unittest tests.test_toets_kern`, en 1000 toetsen per leerjaar met `LEERAVONTUUR_TOETSEN=1000` ervoor. E2:
   `tests.test_toets_afname`, lang met `LEERAVONTUUR_AAP_RONDES=20` ervoor. E3: `tests.test_toets_toezicht`, een test per rij van de 2 tabellen.
+  E4: `tests.test_toets_bouwer`.
 - **Valkuilen:** een toets hangt nooit af van wat een kind deed; het toeval komt altijd uit het startgetal, nooit uit `random` zelf.
 
 ## Waarom

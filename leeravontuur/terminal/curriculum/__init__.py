@@ -8,6 +8,9 @@ Een modus en een spiekbrief zijn functies f(app, kruimel) die een bestaand scher
 from dataclasses import dataclass, field
 from typing import Callable
 
+from ...kern.toetsen import matrijs as MX
+from ...kern.wiskunde import eenheden as E
+
 # modus -> wat er op de knop in de voetregel staat
 MODI = {"reeks": "reeks", "vrij": "vrij", "60s": "60 s", "20sommen": "20 sommen", "tabel": "tabel-oefening",
         "schrijf": "schrijven"}
@@ -169,3 +172,24 @@ def gemengd_themas():
             if ids:
                 uit.append((v, d, ids))
     return uit
+
+
+def toets_stof(vak, leerjaar):
+    """[(domein, [(label, Regel)])]: wat er van dit vak in een toets kan in dit leerjaar (kern/toetsen/matrijs.py)."""
+    uit = []
+    for d in vak.domeinen:
+        rij = [(label, r) for o in d.onderwerpen for label, r in _toets_regels(o, d) if MX.NORMAAL in MX.niveaus(r, leerjaar)]
+        if rij:
+            uit.append((d, rij))
+    return uit
+
+
+def _toets_regels(o, domein):
+    """[(label, Regel)] voor dit onderwerp, leeg als het niet in een toets kan. De maten delen één bewaard id."""
+    if o.id == "wiskunde.meten.maten_zelf_kiezen":   # dat is Maten gemengd
+        return []
+    maat = o.id.rsplit(".", 1)[1]
+    regels = [MX.Regel(i, maat=maat if i == E.OMZETTEN.id and maat in E.EENHEDEN else "", menu=o.id, domein=domein.id)
+              for i in o.opslag]
+    mee = [r for r in regels if MX.doet_mee(r)]
+    return [(MX.naam(r) if n else o.label, r) for n, r in enumerate(mee)]

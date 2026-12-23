@@ -45,8 +45,12 @@
  ],
  "imported_by": [
   "leeravontuur/kern/toetsen/controles.py",
+  "leeravontuur/kern/toetsen/ontwerp.py",
   "leeravontuur/kern/toetsen/recept.py",
   "leeravontuur/kern/toetsen/voorstel.py",
+  "leeravontuur/terminal/nakijkoefenaar.py",
+  "leeravontuur/terminal/schermen/toetsbouwer.py",
+  "leeravontuur/terminal/schermen/toetsdeur.py",
   "tests/test_toets_kern.py"
  ],
  "module_calls": [
@@ -178,7 +182,7 @@
    "called_by": [
     {"caller": "leeravontuur/kern/toetsen/raming.py::van_regel", "lines": [66]},
     {"caller": "leeravontuur/kern/toetsen/raming.py::van_stuk", "lines": [77]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::_vooraan", "lines": [193]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::_vooraan", "lines": [260]},
     {"caller": "tests/test_toets_kern.py::DeRaming.test_vaste_waarden.van", "lines": [299]}
    ]
   },
@@ -201,6 +205,7 @@
    "called_by": [
     {"caller": "leeravontuur/kern/toetsen/raming.py::van_regel", "lines": [63]},
     {"caller": "leeravontuur/kern/toetsen/raming.py::van_stuk", "lines": [77]},
+    {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_titel", "lines": [121]},
     {"caller": "tests/test_toets_kern.py::DeRaming.test_vaste_waarden", "lines": [304]}
    ]
   },
@@ -221,7 +226,7 @@
    "external_calls": ["fractions.Fraction", "int", "len", "statistics.median"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/controles.py::kind_van", "lines": [38]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::kind_van", "lines": [45]},
     {"caller": "tests/test_toets_kern.py::DeRaming.test_eigen_tijd", "lines": [311, 312]}
    ]
   },
@@ -274,7 +279,9 @@
    "external_calls": ["fractions.Fraction", "len", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/raming.py::van_matrijs", "lines": [72]}
+    {"caller": "leeravontuur/kern/toetsen/raming.py::van_matrijs", "lines": [72]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.matrijs", "lines": [195]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.regels", "lines": [367]}
    ]
   },
   {
@@ -297,7 +304,8 @@
    "external_calls": ["fractions.Fraction", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_duur", "lines": [153]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_duur", "lines": [168]},
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.raming", "lines": [186]},
     {"caller": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [26]}
    ]
   },
@@ -322,7 +330,8 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/toetsen/raming.py::van_toets", "lines": [86]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::delen", "lines": [206]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::delen", "lines": [273]},
+    {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_titel", "lines": [121]},
     {"caller": "tests/test_toets_kern.py::DeMatrijs.test_begint_makkelijk_of_kort", "lines": [228]}
    ]
   },
@@ -347,8 +356,10 @@
    "external_calls": ["fractions.Fraction"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_duur", "lines": [153]},
-    {"caller": "leeravontuur/kern/toetsen/recept.py::delen", "lines": [204]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_duur", "lines": [168]},
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.raming", "lines": [185]},
+    {"caller": "leeravontuur/kern/toetsen/recept.py::delen", "lines": [271]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::proefrit", "lines": [187]},
     {"caller": "tests/test_toets_kern.py::DeControles.test_wat_een_kind_deed", "lines": [401]}
    ]
   },
@@ -369,6 +380,7 @@
    "external_calls": ["math.ceil"],
    "dynamic": [],
    "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.reken_limiet", "lines": [191]},
     {"caller": "leeravontuur/kern/toetsen/voorstel.py::voorstel", "lines": [26]},
     {"caller": "tests/test_toets_kern.py::DeRaming.test_tijdslimiet", "lines": [308]}
    ]
@@ -390,7 +402,13 @@
    "external_calls": ["math.ceil"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/controles.py::_duur", "lines": [159]}
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_duur", "lines": [174]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.matrijs", "lines": [195]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.opties", "lines": [297]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.overzicht", "lines": [340]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.regels", "lines": [360, 367]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.samen", "lines": [249]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::proefrit", "lines": [187]}
    ]
   }
  ]

@@ -4,7 +4,7 @@ Bewaard in `algemeen` als `toets:<ID>`, met de vragen zelf: een update van het p
 dag hoort (het venster en het wachtwoord), hoort niet bij het ID: een collega neemt dezelfde toets op een andere dag af."""
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 
 from ... import VERSIE
@@ -24,6 +24,7 @@ class Publicatie:
     wachtwoord: str = ""      # het toetswachtwoord, gehasht (kern/wachtwoord.py), of ""
     gemaakt: str = ""
     versie: str = VERSIE
+    variant_van: str = ""     # een variant B: het ID van de eerste toets
 
     @property
     def id(self):
@@ -58,7 +59,7 @@ def lees(tekst):
     """De Publicatie in deze tekst, of None als ze niet te lezen is."""
     try:
         d = json.loads(tekst or "null")
-        p = Publicatie(**{**{v: str(d[v]) for v in ("van", "tot", "wachtwoord", "gemaakt", "versie")}, "toets": pak_uit(d["toets"])})
+        p = Publicatie(**{**{v: str(d[v]) for v in ("van", "tot", "wachtwoord", "gemaakt", "versie", "variant_van")}, "toets": pak_uit(d["toets"])})
         goed = isinstance(p.toets, Toets) and (not p.van or moment(p.van) <= moment(p.tot))
         return p if goed else None
     except (Onleesbaar, ValueError, KeyError, TypeError):
@@ -68,3 +69,25 @@ def lees(tekst):
 def laad(opslag, id_):
     """De gepubliceerde toets, of None als ze hier niet staat of niet meer te lezen is."""
     return lees(opslag.algemeen(f"{TOETS}:{id_}"))
+
+
+def alle(opslag):
+    """Alle gepubliceerde toetsen op deze computer, de nieuwste eerst; wat niet te lezen is, staat er niet bij."""
+    lijst = [p for _, tekst in opslag.algemeen_met(f"{TOETS}:") if (p := lees(tekst))]
+    return sorted(lijst, key=lambda p: p.gemaakt, reverse=True)
+
+
+def naam(publicatie):
+    """De titel, met een B erbij voor de variant."""
+    return publicatie.toets.matrijs.titel + (" · B" if publicatie.variant_van else "")
+
+
+def met_venster(opslag, publicatie, van, tot):
+    """Dezelfde toets op een ander uur: het ID blijft."""
+    p = replace(publicatie, van=van, tot=tot)
+    bewaar(opslag, p)
+    return p
+
+
+def wis(opslag, id_):
+    opslag.verwijder_algemeen(f"{TOETS}:{id_}")

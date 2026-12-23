@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/toetsoefenaar.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 293,
- "source_sha256": "82a77cc7f5d21b34e31864e50b748aef948a4a59b7dc9224dd3900cc451a906d",
+ "lines": 297,
+ "source_sha256": "0d66ddd97fb1a9f88e22e083a8965b258260f600a9d9a3ac049a08cb1205bfda",
  "purpose": "The child takes a test: the same questions and panels as practice, but silent.",
  "details": "Free paging, a bar with a mark per question, an overview where handing in is possible. No buddy, tips, theory, points or sign of right and wrong.",
  "module_docstring": "Het kind maakt een toets (werk/toetsen.md, E2): dezelfde vragen en dezelfde vakken als bij het oefenen, maar stil.",
@@ -132,7 +132,12 @@
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/schermen/toetsstart.py", "tests/test_toets_afname.py"],
+ "imported_by": [
+  "leeravontuur/terminal/nakijkoefenaar.py",
+  "leeravontuur/terminal/schermen/toetsbouwer.py",
+  "leeravontuur/terminal/schermen/toetsstart.py",
+  "tests/test_toets_afname.py"
+ ],
  "module_calls": [],
  "constants": [
   {"name": "STIL_BREED", "line": 32, "value_type": "Constant", "value_preview": "60", "explanation": ""},
@@ -167,7 +172,7 @@
   {"name": "STOP", "line": 37, "value_type": "Constant", "value_preview": "'stop'", "explanation": ""},
   {
    "name": "NA",
-   "line": 293,
+   "line": 297,
    "value_type": "Constant",
    "value_preview": "'Daarna kan je niets meer veranderen.'",
    "explanation": ""
@@ -178,7 +183,7 @@
   {
    "name": "ToetsOefenaar",
    "qualname": "ToetsOefenaar",
-   "lines": [40, 290],
+   "lines": [40, 281],
    "bases": ["Oefenaar"],
    "decorators": [],
    "docstring": "",
@@ -195,6 +200,7 @@
     {"name": "blad_zicht", "line": 132, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::proefrit", "lines": [458]},
     {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [33]},
     {"caller": "tests/test_toets_afname.py::Kind.maak", "lines": [90]}
    ],
@@ -222,6 +228,7 @@
      "external_calls": ["super"],
      "dynamic": [],
      "called_by": [
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::proefrit", "lines": [458]},
       {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [33]},
       {"caller": "tests/test_toets_afname.py::Kind.maak", "lines": [90]}
      ]
@@ -243,6 +250,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::proefrit", "lines": [456]},
       {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.begin", "lines": [59]},
       {"caller": "tests/test_toets_afname.py::Kind.maak", "lines": [88]}
      ]
@@ -562,7 +570,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.overzicht", "lines": [279]},
+      {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.overzicht", "lines": [270]},
       {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.vraag_lus", "lines": [139]}
      ]
     },
@@ -583,7 +591,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.overzicht", "lines": [257]},
+      {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.overzicht", "lines": [248]},
       {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.toets_knoppen", "lines": [217]}
      ]
     },
@@ -750,14 +758,14 @@
      "external_calls": ["max", "min"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.overzicht", "lines": [262]}
+      {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.overzicht", "lines": [253]}
      ]
     },
     {
      "name": "teken_reeks",
      "qualname": "ToetsOefenaar.teken_reeks",
      "kind": "method",
-     "lines": [228, 243],
+     "lines": [228, 234],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "ind", "kind": "positional", "default": null, "annotation": null},
@@ -772,45 +780,31 @@
      "docstring": "Bovenaan: de titel van de toets, het kind, en de balk met een teken per vraag (een klik = naar die vraag).",
      "explanation": "Title, child and the bar.",
      "calls": [
-      {"target": "leeravontuur/terminal/vak.py::label", "lines": [243]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [231]}
+      {"target": "leeravontuur/terminal/toetsoefenaar.py::teken_balk", "lines": [231]},
+      {"target": "leeravontuur/terminal/vak.py::label", "lines": [234]}
      ],
      "unresolved_calls": [
       {
        "expr": "af.standen",
-       "lines": [237],
-       "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.standen"],
-       "candidates_count": 1
-      },
-      {
-       "expr": "s.put",
-       "lines": [233, 234, 239],
-       "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
-       "candidates_count": 2
-      },
-      {
-       "expr": "s.zones.voeg",
-       "lines": [240],
+       "lines": [232],
        "candidates": [
-        "leeravontuur/kern/lopend.py::Lopend.voeg",
-        "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
-        "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
-        "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
+        "leeravontuur/kern/toetsen/afname.py::Afname.standen",
+        "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.standen"
        ],
-       "candidates_count": 4
+       "candidates_count": 2
       }
      ],
-     "external_calls": ["enumerate", "len"],
+     "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.overzicht", "lines": [261]}
+      {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.overzicht", "lines": [252]}
      ]
     },
     {
      "name": "overzicht",
      "qualname": "ToetsOefenaar.overzicht",
      "kind": "method",
-     "lines": [247, 290],
+     "lines": [238, 281],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -819,19 +813,19 @@
      "docstring": "Na de laatste vraag: wat nog leeg is, en inleveren. Geeft STOP als het kind stopt.",
      "explanation": "What is empty, and handing in.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/matrijs.py::opsomming", "lines": [267]},
-      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [263]},
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [260]},
-      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.midden", "lines": [262]},
-      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.teken_reeks", "lines": [261]},
-      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.tijd_knop", "lines": [257]},
-      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.voor_de_toets", "lines": [279]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [264]}
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::opsomming", "lines": [258]},
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [254]},
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [251]},
+      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.midden", "lines": [253]},
+      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.teken_reeks", "lines": [252]},
+      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.tijd_knop", "lines": [248]},
+      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.voor_de_toets", "lines": [270]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [255]}
      ],
      "unresolved_calls": [
       {
        "expr": "af.ga",
-       "lines": [284, 286, 288],
+       "lines": [275, 277, 279],
        "candidates": [
         "leeravontuur/kern/toetsen/afname.py::Afname.ga",
         "leeravontuur/terminal/rooster.py::StaartInvoer.ga",
@@ -841,7 +835,7 @@
       },
       {
        "expr": "af.leeg",
-       "lines": [253],
+       "lines": [244],
        "candidates": [
         "leeravontuur/kern/frans/werkwoorden.py::Tabel.leeg",
         "leeravontuur/kern/toetsen/afname.py::Afname.leeg"
@@ -850,19 +844,19 @@
       },
       {
        "expr": "af.lever_in",
-       "lines": [290],
+       "lines": [281],
        "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.lever_in"],
        "candidates_count": 1
       },
       {
        "expr": "s.bewaak",
-       "lines": [277],
+       "lines": [268],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.bewaak"],
        "candidates_count": 1
       },
       {
        "expr": "s.cursor",
-       "lines": [256],
+       "lines": [247],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -872,7 +866,7 @@
       },
       {
        "expr": "s.maat",
-       "lines": [259],
+       "lines": [250],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
         "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -882,7 +876,7 @@
       },
       {
        "expr": "s.nieuw",
-       "lines": [257],
+       "lines": [248],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.nieuw",
         "leeravontuur/kern/toetsen/afname.py::Afname.nieuw",
@@ -892,20 +886,20 @@
       },
       {
        "expr": "s.put",
-       "lines": [269, 270, 274],
+       "lines": [260, 261, 265],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.te_klein",
-       "lines": [251],
+       "lines": [242],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.te_klein"],
        "candidates_count": 1
       },
-      {"expr": "s.toets", "lines": [278], "candidates": [], "candidates_count": 27},
+      {"expr": "s.toets", "lines": [269], "candidates": [], "candidates_count": 27},
       {
        "expr": "s.zones.voeg",
-       "lines": [275],
+       "lines": [266],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -924,5 +918,53 @@
    ]
   }
  ],
- "functions": []
+ "functions": [
+  {
+   "name": "teken_balk",
+   "qualname": "teken_balk",
+   "kind": "function",
+   "lines": [284, 294],
+   "params": [
+    {"name": "s", "kind": "positional", "default": null, "annotation": null},
+    {"name": "r", "kind": "positional", "default": null, "annotation": null},
+    {"name": "titel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "links", "kind": "positional", "default": null, "annotation": null},
+    {"name": "rechts", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tekens", "kind": "positional", "default": null, "annotation": null},
+    {"name": "nr", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het vak bovenaan een toets: een teken per vraag, ▶ = hier (nr, of None). Een klik op een teken = (\"vraag\", plaats).",
+   "explanation": "The bar with one mark per question; shared with the review.",
+   "calls": [
+    {"target": "leeravontuur/terminal/vak.py::teken", "lines": [286]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "s.put",
+     "lines": [287, 288, 292],
+     "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+     "candidates_count": 2
+    },
+    {
+     "expr": "s.zones.voeg",
+     "lines": [293],
+     "candidates": [
+      "leeravontuur/kern/lopend.py::Lopend.voeg",
+      "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
+      "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
+      "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
+     ],
+     "candidates_count": 4
+    }
+   ],
+   "external_calls": ["enumerate", "len", "max"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_lus", "lines": [85]},
+    {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.teken_reeks", "lines": [231]}
+   ]
+  }
+ ]
 }

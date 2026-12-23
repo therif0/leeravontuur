@@ -19,6 +19,13 @@ MEEST_MINUTEN = 40     # per deel
 DEZE_WEEK = 7          # dagen
 MEEST_NAMEN = 3        # meer kinderen: hun aantal
 
+IN_ORDE = {    # wat er staat als een controle goed is
+    "geleerd": "alles is al geleerd in de klas", "geoefend": "alles is al geoefend",
+    "genoeg": "genoeg vragen om iets te weten", "verdeling": "ongeveer 1 op 4 vragen is makkelijk",
+    "makkelijk": "elk onderwerp heeft makkelijke vragen", "getypt": "niet alles is meerkeuze", "duur": "de duur past",
+    "voorraad": "nooit 2 keer dezelfde vraag", "variant_b": "genoeg andere vragen voor een variant B",
+    "gezien": "geen vragen van deze week", "titel": "de titel is nieuw", "nagekeken": "alle vragen nagekeken"}
+
 Controle = namedtuple("Controle", "id staat regels")          # regels = wat er scheelt, in gewone taal
 Kind = namedtuple("Kind", "naam tijden geoefend niet_geleerd gezien")
 
@@ -59,6 +66,14 @@ def controleer(matrijs, kinderen=(), toets=None, titels=(), nieuw=True):
             _verschillend("variant_b", matrijs, 2,
                           "Voor een variant B van {naam} zonder herhaling zijn er te weinig verschillende {wat}: {n}."),
             _gezien(toets, kinderen), _titel(matrijs, titels, nieuw)]
+
+
+def verslag(controles):
+    """[(staat, tekst)] voor het overzicht: eerst wat er scheelt, dan wat in orde is."""
+    fout = [(c.staat, r) for c in controles if c.staat in (STOP, LET_OP) for r in c.regels]
+    niet = [(NIET, "Niet nagekeken of alles al geleerd en geoefend is: je koos geen kinderen.")
+            ] if any(c.staat == NIET and c.id == "geleerd" for c in controles) else []
+    return fout + niet + [(GOED, IN_ORDE[c.id]) for c in controles if c.staat == GOED]
 
 
 def _staat(id_, fout):
