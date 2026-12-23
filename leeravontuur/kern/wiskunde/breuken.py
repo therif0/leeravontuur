@@ -103,7 +103,7 @@ SPIEKBRIEF = [
 ]
 
 
-RASTER_RIJEN, RASTER_KOLOMMEN = 6, 8  # breuk × breuk op het rasterveld (W9): de noemers, past in 80 × 24
+RASTER_RIJEN, RASTER_KOLOMMEN = 6, 8  # breuk × breuk op het rasterveld (W9): de noemers, past in het kleinste venster
 HERKEN_NIEUW = ("geheel", "getallenas", "onecht", "deling")
 GEHEEL_ZINNEN = ["{b} van de klas zijn {deel} kinderen. Hoeveel kinderen zitten er in de klas?",
                  "{b} van een strook is {deel} cm. Hoe lang is de hele strook (in cm)?",
@@ -119,13 +119,6 @@ class _Breuken(Onderwerp):
 
     def spiekbrief(self):
         return SPIEKBRIEF
-
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
-
-    def soort(self, p, rng, data):
-        return data["soort"] if data and "soort" in data else rng.choice(p["soorten"])
 
     def niet_vereenvoudigd(self, v, getal):
         if isinstance(getal, GetypteBreuk) and getal.waarde == v.antwoord and not getal.eenvoudigst:
@@ -437,7 +430,7 @@ class Vergelijken(_Breuken):
         if b == d:
             return [f"Zelfde noemer ({b}): vergelijk de tellers. {a} {v.antwoord} {c}, dus {a}/{b} {v.antwoord} {c}/{d}."]
         if a == c:
-            return [f"Zelfde teller: hoe groter de noemer, hoe kleiner de stukken.",
+            return ["Zelfde teller: hoe groter de noemer, hoe kleiner de stukken.",
                     f"1/{b} {'>' if b < d else '<'} 1/{d}, dus {a}/{b} {v.antwoord} {c}/{d}."]
         k = _kgv(b, d)
         tekst = " en ".join(f"{t}/{n} = {t * k // n}/{k}" for t, n in ((a, b), (c, d)) if n != k)

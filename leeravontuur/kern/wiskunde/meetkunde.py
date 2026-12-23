@@ -18,13 +18,6 @@ PI = D("3.14")
 class _Meetkunde(Onderwerp):
     vast = ("soort",)
 
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
-
-    def soort(self, p, rng, data):
-        return data["soort"] if data and "soort" in data else rng.choice(p["soorten"])
-
     def spiekbrief(self):
         return SPIEKBRIEF_MEETKUNDE
 

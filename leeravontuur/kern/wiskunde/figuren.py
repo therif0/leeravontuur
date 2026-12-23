@@ -62,7 +62,6 @@ TEKENINGEN = {
     "vijfhoek": [_vijfhoek(4)],
     "zeshoek": [_zeshoek(2)],
 }
-DRIEHOEKEN = ("rechthoekige driehoek", "gelijkbenige driehoek")
 
 # wie ben ik: de eigenschappen per figuur ("Ik heb ...")
 EIGENSCHAPPEN = {
@@ -182,14 +181,6 @@ class Figuren(Onderwerp):
                   "aanzicht_opgeteld": "bij een aanzicht de blokjes van een kolom opgeteld in plaats van de hoogste",
                   "aanzicht_voorste_rij": "bij een aanzicht alleen de voorste rij overgenomen"}
     vast = ("soort",)
-
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
-
-    def maak_met(self, p, rng, data=None):
-        soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
-        return getattr(self, "_" + soort)(p, rng)
 
     # ---- de vragen ---------------------------------------------------------------------------------------------
     def _benoemen(self, p, rng):

@@ -15,6 +15,7 @@ import functools
 import json
 import random
 
+from ..getal import rang
 from ..kaartjes import PAD, TEKEN, Kaartjes
 from ..modellen import Ordenlijst, meerkeuze, orden_tekst
 from ..onderwerp import Vraag
@@ -29,17 +30,12 @@ def groepen():
     return tuple(json.loads((PAD / LIJST).read_text(encoding="utf-8"))["groepen"])
 
 
-def rangtelwoord(n):
-    """1ste, 2de, 3de, … 8ste, … (zoals in Vlaanderen)."""
-    return f"{n}{'ste' if n in (1, 8) or n >= 20 else 'de'}"
-
-
 def waarom(a, b):
     """Waarom a vóór b komt in het alfabet (a < b)."""
     if b.startswith(a):
         return f"‘{a}’ is het begin van ‘{b}’: het kortste woord komt eerst."
     i = next(i for i, (x, y) in enumerate(zip(a, b)) if x != y)
-    return f"‘{a}’ voor ‘{b}’: de {rangtelwoord(i + 1)} letter beslist, {a[i]} komt voor {b[i]}."
+    return f"‘{a}’ voor ‘{b}’: de {rang(i + 1)} letter beslist, {a[i]} komt voor {b[i]}."
 
 
 def gedeeld(a, b):

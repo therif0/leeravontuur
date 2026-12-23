@@ -283,10 +283,6 @@ class PlusMin(Onderwerp):
         op, s = rng.choices(opties, weights=w, k=1)[0]
         return {"op": op, "strategie": s}
 
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
-
     def uitleg(self, v):
         d = v.data
         if d["strategie"] in I.PLUSMIN_SOORTEN:
@@ -483,10 +479,6 @@ class DubbelHelft(Onderwerp):
         tekst = f"Het dubbel van {fmt(getal)} =" if soort == "dubbel" else f"De helft van {fmt(getal)} ="
         return Vraag(self.id, f"{self.id}:{soort}:{fmt(getal)}", tekst, uit.normalize(), data=d)
 
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
-
     def uitleg(self, v):
         g = D(v.data["getal"])
         if v.data["soort"] == "dubbel":
@@ -577,10 +569,6 @@ class Splitsen(Onderwerp):
     def kies_onderwerp(self, gewichten, p, rng):
         w = [gewichten.get(s, 1.0) for s in p["soorten"]]
         return {"soort": rng.choices(p["soorten"], weights=w, k=1)[0]}
-
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
 
     @staticmethod
     def _getallen(v):

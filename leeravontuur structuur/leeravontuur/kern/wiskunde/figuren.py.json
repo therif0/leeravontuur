@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/wiskunde/figuren.py",
  "kind": "python",
  "layer": "kern",
- "lines": 367,
- "source_sha256": "da634f5b7653cd28b673c94add695a467aad31404623995ff6994e8640b09bce",
+ "lines": 358,
+ "source_sha256": "84f0959e61329f69b7f1cbb14ec26dd21a130496df8a5249dc313c551b949886",
  "purpose": "Meetkunde › Figuren (W6, 0.51): plane figures, properties, parallel/perpendicular, solids, ground plans, cube nets.",
  "details": "Name a plane figure in a drawing (building block B6), 'who am I' from properties, parallel and perpendicular, solids (edges, faces, vertices), a ground plan with numbers and its front view (W7) or right view (W8) in an input table, and the net of a cube on the grid field (B5). The nets are computed once: all 35 six-cell shapes, of which the 11 cube nets.",
  "module_docstring": "Meetkunde › Figuren (W6, 0.51): vlakke figuren benoemen bij een tekening (bouwsteen B6), wie ben ik (eigenschappen), evenwijdig en loodrecht, ruimtefiguren (ribben, zijvlakken, hoekpunten), een grondplan met getallen en de ontvouwing van e…",
@@ -38,7 +38,7 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [367]},
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [358]},
     {"target": "leeravontuur/kern/wiskunde/figuren.py::_driehoek_gelijkbenig", "lines": [58]},
     {"target": "leeravontuur/kern/wiskunde/figuren.py::_driehoek_recht", "lines": [57]},
     {"target": "leeravontuur/kern/wiskunde/figuren.py::_parallellogram", "lines": [59]},
@@ -47,8 +47,8 @@
     {"target": "leeravontuur/kern/wiskunde/figuren.py::_trapezium", "lines": [60]},
     {"target": "leeravontuur/kern/wiskunde/figuren.py::_vijfhoek", "lines": [62]},
     {"target": "leeravontuur/kern/wiskunde/figuren.py::_zeshoek", "lines": [63]},
-    {"target": "leeravontuur/kern/wiskunde/figuren.py::_zeshokjes", "lines": [364]},
-    {"target": "leeravontuur/kern/wiskunde/figuren.py::is_kubusnet", "lines": [365, 366]}
+    {"target": "leeravontuur/kern/wiskunde/figuren.py::_zeshokjes", "lines": [355]},
+    {"target": "leeravontuur/kern/wiskunde/figuren.py::is_kubusnet", "lines": [356, 357]}
    ],
    "unresolved_calls": [],
    "external_calls": ["set"],
@@ -65,106 +65,99 @@
    "explanation": "Figure name → its drawing function."
   },
   {
-   "name": "DRIEHOEKEN",
-   "line": 65,
-   "value_type": "Tuple",
-   "value_preview": "('rechthoekige driehoek', 'gelijkbenige driehoek')",
-   "explanation": "The triangle names."
-  },
-  {
    "name": "EIGENSCHAPPEN",
-   "line": 68,
+   "line": 67,
    "value_type": "Dict",
    "value_preview": "{'vierkant': '4 rechte hoeken en 4 even lange zijden', 'rechthoek': '…",
    "explanation": "Figure → its properties (for 'who am I')."
   },
   {
    "name": "NAMEN",
-   "line": 80,
+   "line": 79,
    "value_type": "List",
    "value_preview": "['vierkant', 'rechthoek', 'ruit', 'parallellogram', 'trapezium', 'rec…",
    "explanation": "The figure names to choose from."
   },
   {
    "name": "EVENWIJDIG",
-   "line": 84,
+   "line": 83,
    "value_type": "Tuple",
    "value_preview": "('evenwijdig (∥)', 'loodrecht (⊥)', 'geen van beide')",
    "explanation": ""
   },
   {
    "name": "LOODRECHT",
-   "line": 84,
+   "line": 83,
    "value_type": "Tuple",
    "value_preview": "('evenwijdig (∥)', 'loodrecht (⊥)', 'geen van beide')",
    "explanation": ""
   },
   {
    "name": "GEEN",
-   "line": 84,
+   "line": 83,
    "value_type": "Tuple",
    "value_preview": "('evenwijdig (∥)', 'loodrecht (⊥)', 'geen van beide')",
    "explanation": ""
   },
   {
    "name": "LIJNEN",
-   "line": 85,
+   "line": 84,
    "value_type": "Dict",
    "value_preview": "{EVENWIJDIG: [['──────────', '', '──────────'], ['│ │', '│ │', '│ │',…",
    "explanation": "Line pairs: parallel, perpendicular or neither."
   },
   {
    "name": "RUIMTE",
-   "line": 95,
+   "line": 94,
    "value_type": "Dict",
    "value_preview": "{'kubus': (12, 6, 8), 'balk': (12, 6, 8), 'piramide met een vierkant …",
    "explanation": "Solid → (edges, faces, vertices)."
   },
   {
    "name": "TELLEN",
-   "line": 97,
+   "line": 96,
    "value_type": "Tuple",
    "value_preview": "('ribben', 'zijvlakken', 'hoekpunten')",
    "explanation": "What can be counted on a solid."
   },
   {
    "name": "OOK",
-   "line": 100,
+   "line": 99,
    "value_type": "Dict",
    "value_preview": "{'vierkant': {'rechthoek', 'ruit', 'parallellogram', 'trapezium'}, 'r…",
    "explanation": "Figure → the other names that are also right (a square is also a rectangle …)."
   },
   {
    "name": "SPIEKBRIEF",
-   "line": 142,
+   "line": 141,
    "value_type": "List",
    "value_preview": "[('VLAKKE FIGUREN', 'accent'), (' vierkant: 4 rechte hoeken, 4 even l…",
    "explanation": "The cheat sheet lines."
   },
   {
    "name": "ZESHOKJES",
-   "line": 364,
+   "line": 355,
    "value_type": "Call",
    "value_preview": "_zeshokjes()",
    "explanation": "All 35 six-cell shapes."
   },
   {
    "name": "NETTEN",
-   "line": 365,
+   "line": 356,
    "value_type": "ListComp",
    "value_preview": "[v for v in ZESHOKJES if is_kubusnet(set(v))]",
    "explanation": "The 11 cube nets."
   },
   {
    "name": "GEEN_NETTEN",
-   "line": 366,
+   "line": 357,
    "value_type": "ListComp",
    "value_preview": "[v for v in ZESHOKJES if not is_kubusnet(set(v))]",
    "explanation": "The 24 that aren't."
   },
   {
    "name": "FIGUREN",
-   "line": 367,
+   "line": 358,
    "value_type": "Call",
    "value_preview": "Figuren()",
    "explanation": "The topic object."
@@ -175,78 +168,36 @@
   {
    "name": "Figuren",
    "qualname": "Figuren",
-   "lines": [175, 361],
+   "lines": [174, 352],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'Figuren' (wiskunde.meetkunde.figuren).",
    "attributes": [
-    {"name": "id", "line": 176, "scope": "class", "value_preview": "'wiskunde.meetkunde.figuren'"},
-    {"name": "naam", "line": 177, "scope": "class", "value_preview": "'Figuren'"},
-    {"name": "spiek_kop", "line": 178, "scope": "class", "value_preview": "'VLAKKE FIGUREN'"},
+    {"name": "id", "line": 175, "scope": "class", "value_preview": "'wiskunde.meetkunde.figuren'"},
+    {"name": "naam", "line": 176, "scope": "class", "value_preview": "'Figuren'"},
+    {"name": "spiek_kop", "line": 177, "scope": "class", "value_preview": "'VLAKKE FIGUREN'"},
     {
      "name": "omschrijving",
-     "line": 179,
+     "line": 178,
      "scope": "class",
      "value_preview": "'vlakke figuren, evenwijdig en loodrecht, ruimtefiguren'"
     },
     {
      "name": "denkfouten",
-     "line": 180,
+     "line": 179,
      "scope": "class",
      "value_preview": "{'fig_tellen_verwisseld': 'ribben, zijvlakken en hoekpunten…"
     },
-    {"name": "vast", "line": 184, "scope": "class", "value_preview": "('soort',)"}
+    {"name": "vast", "line": 183, "scope": "class", "value_preview": "('soort',)"}
    ],
    "instantiated_by": [],
    "methods": [
     {
-     "name": "onderwerp_van_sleutel",
-     "qualname": "Figuren.onderwerp_van_sleutel",
-     "kind": "method",
-     "lines": [186, 188],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null},
-      {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "The kind in a stored key.",
-     "calls": [],
-     "unresolved_calls": [],
-     "external_calls": ["len"],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
-     "name": "maak_met",
-     "qualname": "Figuren.maak_met",
-     "kind": "method",
-     "lines": [190, 192],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null},
-      {"name": "p", "kind": "positional", "default": null, "annotation": null},
-      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
-      {"name": "data", "kind": "positional", "default": "None", "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "Makes a question of a kind the level allows.",
-     "calls": [],
-     "unresolved_calls": [],
-     "external_calls": [".choice", "getattr"],
-     "dynamic": [
-      {"kind": "getattr", "line": 192, "expr": "getattr(self, '_' + soort)"}
-     ],
-     "called_by": []
-    },
-    {
      "name": "_benoemen",
      "qualname": "Figuren._benoemen",
      "kind": "method",
-     "lines": [195, 203],
+     "lines": [186, 194],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -257,8 +208,8 @@
      "docstring": "",
      "explanation": "Name the plane figure in the drawing (building block B6).",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [203]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [201]}
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [194]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [192]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice", ".sample", "len", "min", "sorted"],
@@ -269,7 +220,7 @@
      "name": "_wie",
      "qualname": "Figuren._wie",
      "kind": "method",
-     "lines": [205, 211],
+     "lines": [196, 202],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -280,8 +231,8 @@
      "docstring": "",
      "explanation": "Who am I? A figure from its properties.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [211]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [210]}
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [202]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [201]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice", ".sample", "sorted"],
@@ -292,7 +243,7 @@
      "name": "_lijnen",
      "qualname": "Figuren._lijnen",
      "kind": "method",
-     "lines": [213, 219],
+     "lines": [204, 210],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -303,8 +254,8 @@
      "docstring": "",
      "explanation": "Parallel or perpendicular?",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [219]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [217]}
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [210]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [208]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice"],
@@ -315,7 +266,7 @@
      "name": "_ruimte",
      "qualname": "Figuren._ruimte",
      "kind": "method",
-     "lines": [221, 227],
+     "lines": [212, 218],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -326,10 +277,10 @@
      "docstring": "",
      "explanation": "Count the edges, faces or vertices of a solid.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [226]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [217]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [227], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [218], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice"],
      "dynamic": [],
@@ -339,7 +290,7 @@
      "name": "_grondplan",
      "qualname": "Figuren._grondplan",
      "kind": "method",
-     "lines": [229, 239],
+     "lines": [220, 230],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -350,14 +301,14 @@
      "docstring": "",
      "explanation": "A ground plan with numbers: how many cubes?",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Grondplan", "lines": [234]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [237]}
+      {"target": "leeravontuur/kern/modellen.py::Grondplan", "lines": [225]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [228]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [239], "candidates": [], "candidates_count": 0},
+      {"expr": "D", "lines": [230], "candidates": [], "candidates_count": 0},
       {
        "expr": "plan.blokjes",
-       "lines": [239],
+       "lines": [230],
        "candidates": ["leeravontuur/kern/modellen.py::Grondplan.blokjes"],
        "candidates_count": 1
       }
@@ -370,7 +321,7 @@
      "name": "_aanzicht",
      "qualname": "Figuren._aanzicht",
      "kind": "method",
-     "lines": [241, 257],
+     "lines": [232, 248],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -381,9 +332,9 @@
      "docstring": "W7 (0.52): een grondplan met getallen; hoe hoog is elke kolom als je van voren kijkt? Het grondplan staat in een invultabel (B4): achteraan bovenaan, vooraan onderaan, en daaronder de rij die het kind invult.",
      "explanation": "W7: the front view of a ground plan (an Invultabel: fill in the height of each column).",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Invultabel", "lines": [252]},
-      {"target": "leeravontuur/kern/modellen.py::invul_tekst", "lines": [257]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [255]}
+      {"target": "leeravontuur/kern/modellen.py::Invultabel", "lines": [243]},
+      {"target": "leeravontuur/kern/modellen.py::invul_tekst", "lines": [248]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [246]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice", ".randint", "max", "min", "range", "str", "sum"],
@@ -394,7 +345,7 @@
      "name": "_aanzicht_rechts",
      "qualname": "Figuren._aanzicht_rechts",
      "kind": "method",
-     "lines": [259, 277],
+     "lines": [250, 268],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -405,9 +356,9 @@
      "docstring": "W8 (0.53): hetzelfde grondplan, maar van rechts gezien: hoe hoog is elke rij? Het kind vult de lege kolom rechts van het grondplan in (rij per rij, van boven naar onder).",
      "explanation": "W8: the view from the right (fill in the empty column, row by row).",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Invultabel", "lines": [271]},
-      {"target": "leeravontuur/kern/modellen.py::invul_tekst", "lines": [276]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [274]}
+      {"target": "leeravontuur/kern/modellen.py::Invultabel", "lines": [262]},
+      {"target": "leeravontuur/kern/modellen.py::invul_tekst", "lines": [267]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [265]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice", ".randint", "max", "min", "range", "str", "sum"],
@@ -418,7 +369,7 @@
      "name": "_ontvouwing",
      "qualname": "Figuren._ontvouwing",
      "kind": "method",
-     "lines": [279, 287],
+     "lines": [270, 278],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -429,9 +380,9 @@
      "docstring": "",
      "explanation": "Is this a net of a cube? (on the grid field, B5).",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Rasterveld", "lines": [283]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [286]},
-      {"target": "leeravontuur/kern/wiskunde/figuren.py::draai", "lines": [281]}
+      {"target": "leeravontuur/kern/modellen.py::Rasterveld", "lines": [274]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [277]},
+      {"target": "leeravontuur/kern/wiskunde/figuren.py::draai", "lines": [272]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice", ".random", "max", "set", "sorted"],
@@ -442,7 +393,7 @@
      "name": "diagnose",
      "qualname": "Figuren.diagnose",
      "kind": "method",
-     "lines": [290, 312],
+     "lines": [281, 303],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -453,10 +404,10 @@
      "docstring": "",
      "explanation": "The misconception (a square is also a rectangle, a non-net …).",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::invul_waarden", "lines": [299, 301, 305, 307]}
+      {"target": "leeravontuur/kern/modellen.py::invul_waarden", "lines": [290, 292, 296, 298]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [294, 295], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [285, 286], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["list", "str", "sum", "zip"],
      "dynamic": [],
@@ -466,7 +417,7 @@
      "name": "uitleg",
      "qualname": "Figuren.uitleg",
      "kind": "method",
-     "lines": [314, 337],
+     "lines": [305, 328],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -485,7 +436,7 @@
      "name": "tip",
      "qualname": "Figuren.tip",
      "kind": "method",
-     "lines": [339, 353],
+     "lines": [330, 344],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -504,7 +455,7 @@
      "name": "spiekbrief",
      "qualname": "Figuren.spiekbrief",
      "kind": "method",
-     "lines": [355, 356],
+     "lines": [346, 347],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -522,7 +473,7 @@
      "name": "kop_op_spiekbrief",
      "qualname": "Figuren.kop_op_spiekbrief",
      "kind": "method",
-     "lines": [358, 361],
+     "lines": [349, 352],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -708,7 +659,7 @@
    "name": "is_kubusnet",
    "qualname": "is_kubusnet",
    "kind": "function",
-   "lines": [106, 120],
+   "lines": [105, 119],
    "params": [
     {"name": "vakjes", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -721,7 +672,7 @@
    "external_calls": ["len", "min"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/figuren.py::<module>", "lines": [365, 366]},
+    {"caller": "leeravontuur/kern/wiskunde/figuren.py::<module>", "lines": [356, 357]},
     {"caller": "tests/test_w6_meetkunde.py::TestFiguren.test_kubusnetten", "lines": [140, 141, 145]}
    ]
   },
@@ -729,27 +680,27 @@
    "name": "_zeshokjes",
    "qualname": "_zeshokjes",
    "kind": "function",
-   "lines": [123, 139],
+   "lines": [122, 138],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "Alle 35 vormen van 6 vakjes (zonder draaiingen en spiegelingen): 11 zijn een ontvouwing van een kubus.",
    "explanation": "All 35 shapes of 6 cells (without rotations and reflections); 11 are nets of a cube.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/figuren.py::normaal", "lines": [127, 136]}
+    {"target": "leeravontuur/kern/wiskunde/figuren.py::normaal", "lines": [126, 135]}
    ],
    "unresolved_calls": [],
    "external_calls": ["frozenset", "min", "range", "set", "sorted", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/figuren.py::<module>", "lines": [364]}
+    {"caller": "leeravontuur/kern/wiskunde/figuren.py::<module>", "lines": [355]}
    ]
   },
   {
    "name": "normaal",
    "qualname": "normaal",
    "kind": "function",
-   "lines": [161, 163],
+   "lines": [160, 162],
    "params": [
     {"name": "vakjes", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -762,15 +713,15 @@
    "external_calls": ["min"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/figuren.py::_zeshokjes", "lines": [127, 136]},
-    {"caller": "leeravontuur/kern/wiskunde/figuren.py::draai", "lines": [172]}
+    {"caller": "leeravontuur/kern/wiskunde/figuren.py::_zeshokjes", "lines": [126, 135]},
+    {"caller": "leeravontuur/kern/wiskunde/figuren.py::draai", "lines": [171]}
    ]
   },
   {
    "name": "draai",
    "qualname": "draai",
    "kind": "function",
-   "lines": [166, 172],
+   "lines": [165, 171],
    "params": [
     {"name": "vakjes", "kind": "positional", "default": null, "annotation": null},
     {"name": "rng", "kind": "positional", "default": null, "annotation": null}
@@ -780,13 +731,13 @@
    "docstring": "Een willekeurige draaiing en spiegeling van een ontvouwing.",
    "explanation": "A random rotation and reflection of a net.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/figuren.py::normaal", "lines": [172]}
+    {"target": "leeravontuur/kern/wiskunde/figuren.py::normaal", "lines": [171]}
    ],
    "unresolved_calls": [],
    "external_calls": [".random", ".randrange", "range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/figuren.py::Figuren._ontvouwing", "lines": [281]}
+    {"caller": "leeravontuur/kern/wiskunde/figuren.py::Figuren._ontvouwing", "lines": [272]}
    ]
   }
  ]

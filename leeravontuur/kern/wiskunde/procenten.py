@@ -88,13 +88,6 @@ class _Procenten(Onderwerp):
     def spiekbrief(self):
         return SPIEKBRIEF
 
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
-
-    def soort(self, p, rng, data):
-        return data["soort"] if data and "soort" in data else rng.choice(p["soorten"])
-
     def lees(self, tekst):
         return lees_getal((tekst or "").replace("%", "").replace("€", ""))
 

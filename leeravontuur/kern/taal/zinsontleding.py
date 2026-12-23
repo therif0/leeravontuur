@@ -95,7 +95,7 @@ def diagnose(zin, label, gekozen):
         if len(keuze) > 1:
             return "zo_groep_te_groot", "De persoonsvorm is maar één woord."
         if w.soort != "ww" and min(keuze) == 0:
-            return "zo_pv_eerste", ("De pv is een werkwoord en staat niet altijd vooraan. "  # 2 regels op 80×24
+            return "zo_pv_eerste", ("De pv is een werkwoord en staat niet altijd vooraan. "  # 2 regels in het kleinste venster
                                     "Maak er een vraag van: welk werkwoord komt vooraan?")
         if w.soort != "ww":
             return "zo_pv_geen_ww", f"‘{w.tekst}’ is geen werkwoord. De pv is altijd een werkwoord."

@@ -392,12 +392,11 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - **Van buiten leren** (0.76, `kern/frans/uit_het_hoofd.py`, `inhoud/frans/van_buiten.json`): een tekstje met één gat
   `[?]`; de stap (hoeveel woorden weg, alleen eerste letters …) volgt uit de leerlijn. Het model `Tekstje`
   (`kern/modellen.py`, getekend in `terminal/modellen.teken_tekstje`) toont geen titel onder 30 rijen, zodat de hint
-  op 80×24 onder de tekst past; daarom ook `MAX_REGELS = 7`. Een juist antwoord heeft nooit een denkfout. Mijn eigen
+  in het kleinste venster onder de tekst past; daarom ook `MAX_REGELS = 7`. Een juist antwoord heeft nooit een denkfout. Mijn eigen
   tekst komt uit de instellingen van het kind (`eigen_titel`, `eigen_tekst`; geen migratie) en wordt ingevuld in
   **Ouder/leraar › Eigen inhoud** met `scherm.regels_invoer` (meer regels, plakken mag; te veel regels → een melding). De
   herhaalbak bewaart een vingerafdruk van de tekst: verandert de tekst, dan is het een nieuw gat.
-- **Gemengd en Door elkaar** (0.76): `Gemengd.vak(vak_id)` mengt alle domeinen van een vak (in de demo alleen de
-  demodomeinen); `Gemengd.domein(id, menu)` onthoudt met `menu` het item waarmee je begon, zodat Verder naar
+- **Gemengd en Door elkaar** (0.76): `Gemengd.vak(vak_id)` mengt alle domeinen van een vak; `Gemengd.domein(id, menu)` onthoudt met `menu` het item waarmee je begon, zodat Verder naar
   "Door elkaar › Alle woorden" terugkeert en niet naar een Gemengd dat niet in het menu staat.
 - **`_Meetvlak.maat`** (`terminal/invoer.py`) meet met de echte schermgrootte, zodat een model zijn hoogte juist
   berekent.

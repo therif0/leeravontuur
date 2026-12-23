@@ -105,3 +105,8 @@ def fmt_breuk(f, gemengd=False):
         geheel, rest = divmod(f.numerator, f.denominator)
         return f"{teken}{geheel} {rest}/{f.denominator}"
     return f"{teken}{f.numerator}/{f.denominator}"
+
+
+def rang(n):
+    """14 → '14de', 1 → '1ste', 8 → '8ste', 21 → '21ste' (zoals in Vlaanderen)."""
+    return f"{n}{'ste' if n in (1, 8) or n >= 20 else 'de'}"

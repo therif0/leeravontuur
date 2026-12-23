@@ -136,7 +136,7 @@ def diagnose_rest(d, gegeven):
     q, r = _rest_delen(gegeven)
     if q is None:
         return None
-    deler, n = d["tafel"], d["n"]
+    deler = d["tafel"]
     if r >= deler:
         return "rest_te_groot", f"De rest moet kleiner zijn dan {deler}: dan kan er nog een groepje bij."
     if r == 0 and q == d["q"]:

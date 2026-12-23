@@ -27,7 +27,7 @@ from .woordenschat import DENKFOUTEN as DENKFOUTEN_WOORDEN, JAAR_NAAM, accenten_
 
 PAD = Path(__file__).resolve().parent.parent.parent / "inhoud" / "frans" / "van_buiten.json"
 MAX_REGELS = 7      # zoveel regels heeft een tekst hoogstens (de ouder kan er niet meer klaarzetten): dan past de
-#                     hele hint (é = e' …) nog onder de tekst op 80×24
+#                     hele hint (é = e' …) nog onder de tekst in het kleinste venster
 MAX_LENGTE = 40     # zoveel tekens heeft een regel hoogstens
 STAPPEN = {1: 5, 2: 3, 3: 2}   # stap -> om de hoeveel woorden een gat
 GAT = "____"

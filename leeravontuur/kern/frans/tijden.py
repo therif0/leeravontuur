@@ -23,7 +23,7 @@ from . import accenten as A
 from . import consignes as C
 from . import taalniveau as T
 from . import werkwoorden as F
-from .werkwoorden import KORT, PERSONEN, hoofd, klinker, lijst, regelmatig, stam, ww
+from .werkwoorden import KORT, hoofd, klinker, lijst, regelmatig, ww
 
 LIJST = F.LIJST
 FRANS = True
@@ -241,16 +241,7 @@ def zin_van(v):
 
 
 # ---- nakijken ----------------------------------------------------------------------------------------------------------
-def _gelijk(a, b):
-    return F._gelijk(a, b)
-
-
-def _kaal(zin, g):
-    """Het getypte zonder onderwerp ervoor (j'ai mangé → ai mangé, léa est allée → est allée)."""
-    for voor in ("j'", "je ", f"{zin.vnw} ", f"{zin.o.lower()} "):
-        if g.startswith(voor) and len(g) > len(voor):
-            return g[len(voor):].strip()
-    return g
+_gelijk, _kaal = F._gelijk, F._kaal
 
 
 def nakijken(zin, getypt):

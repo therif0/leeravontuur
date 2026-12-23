@@ -7,7 +7,7 @@ antwoorden staan onder de eigen vaardigheid `wiskunde.meten.echt`, zodat herhale
 
 from decimal import Decimal
 
-from ..getal import fmt, lees_getal
+from ..getal import fmt
 from ..klad import oplossing_van
 from ..modellen import Meetschaal, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
@@ -101,14 +101,6 @@ class MetenEcht(Onderwerp):
                   "echt_bruto": "bruto, netto en tarra verwisseld"}
     klad = "ja"
     vast = ("soort",)
-
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
-
-    def maak_met(self, p, rng, data=None):
-        soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
-        return getattr(self, "_" + soort)(p, rng)
 
     # ---- de vragen ---------------------------------------------------------------------------------------------
     def _aflezen(self, p, rng):

@@ -2,12 +2,11 @@
 een figuur symmetrisch is, symmetrieassen tellen en draaien (een kwartslag, een halve draai).
 """
 
-from decimal import Decimal
 
 from ..modellen import Rasterveld, meerkeuze, raster_tekst
 from ..onderwerp import Onderwerp, Vraag
 
-RIJEN, KOLOMMEN = 8, 12  # het rasterveld: past in het vak Vraag bij 80 × 24, met de tekst ernaast
+RIJEN, KOLOMMEN = 8, 12  # het rasterveld: past in het vak Vraag in het kleinste venster, met de tekst ernaast
 
 # symmetrieassen: (figuur, aantal)
 ASSEN = [("een vierkant", "4"), ("een rechthoek (geen vierkant)", "2"), ("een gelijkzijdige driehoek", "3"),
@@ -80,14 +79,6 @@ class Spiegelen(Onderwerp):
                   "schuif_gespiegeld": "gespiegeld in plaats van verschoven",
                   "schuif_afstand": "verschoven, maar niet zo ver als gevraagd"}
     vast = ("soort",)
-
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
-
-    def maak_met(self, p, rng, data=None):
-        soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
-        return getattr(self, "_" + soort)(p, rng)
 
     # ---- de vragen ---------------------------------------------------------------------------------------------
     def _spiegel(self, p, rng, verticaal):

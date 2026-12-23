@@ -1,5 +1,4 @@
 import curses
-import os
 import random
 import unittest
 from decimal import ROUND_HALF_UP, Decimal

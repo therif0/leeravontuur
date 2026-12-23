@@ -24,7 +24,7 @@ from leeravontuur.kern.wiskunde import hoofdrekenen as H
 from leeravontuur.kern.wiskunde.echt import MatenMetEcht
 from leeravontuur.terminal import curriculum as CU
 from leeravontuur.terminal.oefenaar import Oefenaar
-from leeravontuur.terminal.scherm import HULP, TAB, TerugNaar
+from leeravontuur.terminal.scherm import HULP, TAB
 
 LINKS = curses.KEY_LEFT
 STOP = [ESC, LINKS, OK]   # Esc, "Ja, stoppen"

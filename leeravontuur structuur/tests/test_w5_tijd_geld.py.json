@@ -3,8 +3,8 @@
  "path": "tests/test_w5_tijd_geld.py",
  "kind": "test",
  "layer": "tests",
- "lines": 118,
- "source_sha256": "6246e745db4f1b0898d898ca2c544b3bab95511c2812384b18bf17cbecbd54af",
+ "lines": 119,
+ "source_sha256": "1b50d32b2d468ef4c7a74213728e3c06acb1f13411015ed240b1edfc4484338c",
  "purpose": "Tests W5 (0.50): Tijd, geld en snelheid: the clock (part of the day, the anchor step), time (weekday, calendar, century), money (fewest coins, profit).",
  "details": "Every new kind reads, marks and explains; the learning lines; the clock's part of the day and anchor step; the century and the calendar; money with the fewest pieces and profit.",
  "module_docstring": "W5 (0.50), Tijd, geld en snelheid: de klok (dagdeel, de ankerstap, tot op 1 minuut in het 3de), Tijd (de weekdag, de kalender, de eeuw), Geld (zo weinig mogelijk stukken met de invultabel, winst en verlies), Snelheid vanaf het 5de.",
@@ -29,10 +29,18 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.kern.getal",
+   "names": ["rang"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/getal.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.kern.wiskunde",
    "names": ["grootheden"],
    "alias": null,
-   "line": 10,
+   "line": 11,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/grootheden.py"],
    "internal": true
   },
@@ -40,7 +48,7 @@
    "module": "leeravontuur.kern.wiskunde",
    "names": ["klok"],
    "alias": null,
-   "line": 11,
+   "line": 12,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/klok.py"],
    "internal": true
   },
@@ -48,7 +56,7 @@
    "module": "leeravontuur.kern.modellen",
    "names": ["invul_tekst"],
    "alias": null,
-   "line": 105,
+   "line": 106,
    "resolves_to": ["leeravontuur/kern/modellen.py"],
    "internal": true
   }
@@ -58,10 +66,10 @@
   {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
  ],
  "constants": [
-  {"name": "D", "line": 13, "value_type": "Name", "value_preview": "Decimal", "explanation": "The domain."},
+  {"name": "D", "line": 14, "value_type": "Name", "value_preview": "Decimal", "explanation": "The domain."},
   {
    "name": "NIEUW",
-   "line": 14,
+   "line": 15,
    "value_type": "Dict",
    "value_preview": "{K.KLOK: ('dagdeel', 'anker'), T.TIJD: ('weekdag', 'kalender', 'eeuw'…",
    "explanation": "The new kinds."
@@ -72,7 +80,7 @@
   {
    "name": "TestAlleSoorten",
    "qualname": "TestAlleSoorten",
-   "lines": [21, 50],
+   "lines": [22, 51],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -84,7 +92,7 @@
      "name": "test_lezen_nakijken_uitleg",
      "qualname": "TestAlleSoorten.test_lezen_nakijken_uitleg",
      "kind": "method",
-     "lines": [22, 41],
+     "lines": [23, 42],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -93,13 +101,13 @@
      "docstring": "",
      "explanation": "Reading, marking and explanation for every kind.",
      "calls": [
-      {"target": "tests/test_w5_tijd_geld.py::vraag", "lines": [30]}
+      {"target": "tests/test_w5_tijd_geld.py::vraag", "lines": [31]}
      ],
      "unresolved_calls": [
-      {"expr": "o.diagnose", "lines": [35], "candidates": [], "candidates_count": 64},
+      {"expr": "o.diagnose", "lines": [36], "candidates": [], "candidates_count": 64},
       {
        "expr": "o.klad_voor",
-       "lines": [38],
+       "lines": [39],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.klad_voor",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.klad_voor",
@@ -108,19 +116,19 @@
        ],
        "candidates_count": 4
       },
-      {"expr": "o.kop_op_spiekbrief", "lines": [40], "candidates": [], "candidates_count": 27},
-      {"expr": "o.lees_vraag", "lines": [33], "candidates": [], "candidates_count": 25},
-      {"expr": "o.nakijken", "lines": [34], "candidates": [], "candidates_count": 22},
-      {"expr": "o.oplossing", "lines": [39], "candidates": [], "candidates_count": 18},
+      {"expr": "o.kop_op_spiekbrief", "lines": [41], "candidates": [], "candidates_count": 27},
+      {"expr": "o.lees_vraag", "lines": [34], "candidates": [], "candidates_count": 25},
+      {"expr": "o.nakijken", "lines": [35], "candidates": [], "candidates_count": 22},
+      {"expr": "o.oplossing", "lines": [40], "candidates": [], "candidates_count": 18},
       {
        "expr": "o.parameters",
-       "lines": [26],
+       "lines": [27],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       },
-      {"expr": "o.spiekbrief", "lines": [41], "candidates": [], "candidates_count": 43},
-      {"expr": "o.tip", "lines": [36], "candidates": [], "candidates_count": 56},
-      {"expr": "o.uitleg", "lines": [36], "candidates": [], "candidates_count": 66}
+      {"expr": "o.spiekbrief", "lines": [42], "candidates": [], "candidates_count": 43},
+      {"expr": "o.tip", "lines": [37], "candidates": [], "candidates_count": 56},
+      {"expr": "o.uitleg", "lines": [37], "candidates": [], "candidates_count": 66}
      ],
      "external_calls": [
       ".assertEqual",
@@ -140,7 +148,7 @@
      "name": "test_leerlijnen",
      "qualname": "TestAlleSoorten.test_leerlijnen",
      "kind": "method",
-     "lines": [43, 50],
+     "lines": [44, 51],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -152,25 +160,25 @@
      "unresolved_calls": [
       {
        "expr": "K.KLOK.parameters",
-       "lines": [44],
+       "lines": [45],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       },
       {
        "expr": "T.GELD.parameters",
-       "lines": [47],
+       "lines": [48],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       },
       {
        "expr": "T.SNELHEID.aangeboden",
-       "lines": [48],
+       "lines": [49],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
       {
        "expr": "T.SNELHEID.maak",
-       "lines": [50],
+       "lines": [51],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -180,7 +188,7 @@
       },
       {
        "expr": "T.TIJD.parameters",
-       "lines": [45, 46],
+       "lines": [46, 47],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       }
@@ -194,7 +202,7 @@
   {
    "name": "TestKlok",
    "qualname": "TestKlok",
-   "lines": [53, 68],
+   "lines": [54, 69],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -206,7 +214,7 @@
      "name": "test_dagdeel",
      "qualname": "TestKlok.test_dagdeel",
      "kind": "method",
-     "lines": [54, 58],
+     "lines": [55, 59],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -215,8 +223,8 @@
      "docstring": "",
      "explanation": "The part of the day.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/klok.py::dagdeel", "lines": [57]},
-      {"target": "tests/test_w5_tijd_geld.py::vraag", "lines": [55]}
+      {"target": "leeravontuur/kern/wiskunde/klok.py::dagdeel", "lines": [58]},
+      {"target": "tests/test_w5_tijd_geld.py::vraag", "lines": [56]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertNotIn"],
@@ -227,7 +235,7 @@
      "name": "test_ankerstap",
      "qualname": "TestKlok.test_ankerstap",
      "kind": "method",
-     "lines": [60, 68],
+     "lines": [61, 69],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -236,11 +244,11 @@
      "docstring": "",
      "explanation": "The anchor step.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [67]},
-      {"target": "tests/test_w5_tijd_geld.py::vraag", "lines": [62]}
+      {"target": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [68]},
+      {"target": "tests/test_w5_tijd_geld.py::vraag", "lines": [63]}
      ],
      "unresolved_calls": [
-      {"expr": "K.KLOK.diagnose", "lines": [68], "candidates": [], "candidates_count": 64}
+      {"expr": "K.KLOK.diagnose", "lines": [69], "candidates": [], "candidates_count": 64}
      ],
      "external_calls": [".assertEqual", ".assertLessEqual", "abs", "len", "range", "set"],
      "dynamic": [],
@@ -251,7 +259,7 @@
   {
    "name": "TestTijd",
    "qualname": "TestTijd",
-   "lines": [71, 90],
+   "lines": [72, 91],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -263,7 +271,7 @@
      "name": "test_eeuw",
      "qualname": "TestTijd.test_eeuw",
      "kind": "method",
-     "lines": [72, 80],
+     "lines": [73, 81],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -272,14 +280,14 @@
      "docstring": "",
      "explanation": "The century.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/grootheden.py::eeuw", "lines": [73]},
-      {"target": "leeravontuur/kern/wiskunde/grootheden.py::rang", "lines": [74]},
-      {"target": "tests/test_w5_tijd_geld.py::vraag", "lines": [75]}
+      {"target": "leeravontuur/kern/getal.py::rang", "lines": [75]},
+      {"target": "leeravontuur/kern/wiskunde/grootheden.py::eeuw", "lines": [74]},
+      {"target": "tests/test_w5_tijd_geld.py::vraag", "lines": [76]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [76, 78, 79, 80], "candidates": [], "candidates_count": 0},
-      {"expr": "T.TIJD.diagnose", "lines": [78, 80], "candidates": [], "candidates_count": 64},
-      {"expr": "T.TIJD.lees_vraag", "lines": [77], "candidates": [], "candidates_count": 25}
+      {"expr": "D", "lines": [77, 79, 80, 81], "candidates": [], "candidates_count": 0},
+      {"expr": "T.TIJD.diagnose", "lines": [79, 81], "candidates": [], "candidates_count": 64},
+      {"expr": "T.TIJD.lees_vraag", "lines": [78], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -289,7 +297,7 @@
      "name": "test_kalender_en_weekdag",
      "qualname": "TestTijd.test_kalender_en_weekdag",
      "kind": "method",
-     "lines": [82, 90],
+     "lines": [83, 91],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -298,11 +306,11 @@
      "docstring": "",
      "explanation": "The calendar and the weekday.",
      "calls": [
-      {"target": "tests/test_w5_tijd_geld.py::vraag", "lines": [83, 88]}
+      {"target": "tests/test_w5_tijd_geld.py::vraag", "lines": [84, 89]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [87], "candidates": [], "candidates_count": 0},
-      {"expr": "T.TIJD.diagnose", "lines": [87], "candidates": [], "candidates_count": 64}
+      {"expr": "D", "lines": [88], "candidates": [], "candidates_count": 0},
+      {"expr": "T.TIJD.diagnose", "lines": [88], "candidates": [], "candidates_count": 64}
      ],
      "external_calls": [".assertEqual", "len", "set"],
      "dynamic": [],
@@ -313,7 +321,7 @@
   {
    "name": "TestGeld",
    "qualname": "TestGeld",
-   "lines": [93, 114],
+   "lines": [94, 115],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -325,7 +333,7 @@
      "name": "test_zo_weinig_mogelijk_stukken",
      "qualname": "TestGeld.test_zo_weinig_mogelijk_stukken",
      "kind": "method",
-     "lines": [94, 106],
+     "lines": [95, 107],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -334,14 +342,14 @@
      "docstring": "",
      "explanation": "As few coins and notes as possible.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::invul_tekst", "lines": [106]},
-      {"target": "tests/test_w5_tijd_geld.py::vraag", "lines": [95]}
+      {"target": "leeravontuur/kern/modellen.py::invul_tekst", "lines": [107]},
+      {"target": "tests/test_w5_tijd_geld.py::vraag", "lines": [96]}
      ],
      "unresolved_calls": [
-      {"expr": "T.GELD.diagnose", "lines": [106], "candidates": [], "candidates_count": 64},
+      {"expr": "T.GELD.diagnose", "lines": [107], "candidates": [], "candidates_count": 64},
       {
        "expr": "v.model.lege",
-       "lines": [99],
+       "lines": [100],
        "candidates": ["leeravontuur/kern/modellen.py::Invultabel.lege"],
        "candidates_count": 1
       }
@@ -354,7 +362,7 @@
      "name": "test_winst",
      "qualname": "TestGeld.test_winst",
      "kind": "method",
-     "lines": [108, 114],
+     "lines": [109, 115],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -363,11 +371,11 @@
      "docstring": "",
      "explanation": "Profit.",
      "calls": [
-      {"target": "tests/test_w5_tijd_geld.py::vraag", "lines": [109]}
+      {"target": "tests/test_w5_tijd_geld.py::vraag", "lines": [110]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [113, 114], "candidates": [], "candidates_count": 0},
-      {"expr": "T.GELD.diagnose", "lines": [113, 114], "candidates": [], "candidates_count": 64}
+      {"expr": "D", "lines": [114, 115], "candidates": [], "candidates_count": 0},
+      {"expr": "T.GELD.diagnose", "lines": [114, 115], "candidates": [], "candidates_count": 64}
      ],
      "external_calls": [".assertEqual", "abs"],
      "dynamic": [],
@@ -381,7 +389,7 @@
    "name": "vraag",
    "qualname": "vraag",
    "kind": "function",
-   "lines": [17, 18],
+   "lines": [18, 19],
    "params": [
     {"name": "o", "kind": "positional", "default": null, "annotation": null},
     {"name": "soort", "kind": "positional", "default": null, "annotation": null},
@@ -394,10 +402,10 @@
    "explanation": "Makes a question of a kind.",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "o.maak_met", "lines": [18], "candidates": [], "candidates_count": 62},
+    {"expr": "o.maak_met", "lines": [19], "candidates": [], "candidates_count": 55},
     {
      "expr": "o.parameters",
-     "lines": [18],
+     "lines": [19],
      "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
      "candidates_count": 1
     }
@@ -405,13 +413,13 @@
    "external_calls": ["random.Random"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_w5_tijd_geld.py::TestAlleSoorten.test_lezen_nakijken_uitleg", "lines": [30]},
-    {"caller": "tests/test_w5_tijd_geld.py::TestGeld.test_winst", "lines": [109]},
-    {"caller": "tests/test_w5_tijd_geld.py::TestGeld.test_zo_weinig_mogelijk_stukken", "lines": [95]},
-    {"caller": "tests/test_w5_tijd_geld.py::TestKlok.test_ankerstap", "lines": [62]},
-    {"caller": "tests/test_w5_tijd_geld.py::TestKlok.test_dagdeel", "lines": [55]},
-    {"caller": "tests/test_w5_tijd_geld.py::TestTijd.test_eeuw", "lines": [75]},
-    {"caller": "tests/test_w5_tijd_geld.py::TestTijd.test_kalender_en_weekdag", "lines": [83, 88]}
+    {"caller": "tests/test_w5_tijd_geld.py::TestAlleSoorten.test_lezen_nakijken_uitleg", "lines": [31]},
+    {"caller": "tests/test_w5_tijd_geld.py::TestGeld.test_winst", "lines": [110]},
+    {"caller": "tests/test_w5_tijd_geld.py::TestGeld.test_zo_weinig_mogelijk_stukken", "lines": [96]},
+    {"caller": "tests/test_w5_tijd_geld.py::TestKlok.test_ankerstap", "lines": [63]},
+    {"caller": "tests/test_w5_tijd_geld.py::TestKlok.test_dagdeel", "lines": [56]},
+    {"caller": "tests/test_w5_tijd_geld.py::TestTijd.test_eeuw", "lines": [76]},
+    {"caller": "tests/test_w5_tijd_geld.py::TestTijd.test_kalender_en_weekdag", "lines": [84, 89]}
    ]
   }
  ]

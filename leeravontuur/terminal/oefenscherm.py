@@ -198,7 +198,7 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
 
     def verdeel_tip(self, links, vraag_h, spiek, tekst):
         """Tijdens de vraag: Vraag, Tip en Spiekbrief. Past een open tip niet in het vak, dan wijkt de Spiekbrief, net
-        als bij de uitleg: de tip waar het kind om vroeg, gaat voor (PDCA 1: bij cijferen was ze op 80×24 één rij)."""
+        als bij de uitleg: de tip waar het kind om vroeg, gaat voor (PDCA 1: bij cijferen was ze in het kleinste venster één rij)."""
         vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, True, spiek)
         if spiek_r and tekst and len(regels(tekst, tip_r.binnen.w)) > tip_r.h - 2:
             return I.verdeel(links, vraag_h, True, False)

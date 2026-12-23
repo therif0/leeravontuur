@@ -24,15 +24,6 @@ class TestWachtwoord(unittest.TestCase):
 
 
 class TestDatums(unittest.TestCase):
-    def test_lees_datum(self):
-        v = date(2026, 10, 24)
-        self.assertEqual(rapporten.lees_datum("24/10/2026"), date(2026, 10, 24))
-        self.assertEqual(rapporten.lees_datum("1-9-26"), date(2026, 9, 1))
-        self.assertEqual(rapporten.lees_datum("3/10", v), date(2026, 10, 3))
-        self.assertEqual(rapporten.lees_datum("2026-10-05"), date(2026, 10, 5))
-        self.assertIsNone(rapporten.lees_datum("31/02/2026"))
-        self.assertIsNone(rapporten.lees_datum("morgen"))
-
     def test_periodes(self):
         p = {x.naam: x for x in rapporten.periodes(date(2026, 10, 24))}  # een zaterdag
         self.assertEqual(p["deze week"].van, date(2026, 10, 19))

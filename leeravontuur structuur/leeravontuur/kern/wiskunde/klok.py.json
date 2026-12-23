@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/wiskunde/klok.py",
  "kind": "python",
  "layer": "kern",
- "lines": 375,
- "source_sha256": "2dd06011e4c46b112c14424c35bf773e6e478ce4e3ec16ee142f437396db44ef",
+ "lines": 371,
+ "source_sha256": "239b38af7a9b84b5743f9f6bf9a7368092bfe1bd1d00915ae779c3f64b39a202",
  "purpose": "The clock topic: reading and setting an analogue clock, times in Flemish words, the 24-hour notation, and later and earlier.",
  "details": "A time is everywhere a number of minutes after midnight (0 to 1439), as in grootheden.py; an analogue clock shows only 12 hours, so 3.15 and 15.15 count as equal there (nakijken compares modulo 720, except for 24-hour and later/earlier questions). Helpers write times as Flemish words (woorden, e.g. 'vijf voor half vier') and read them back (lees_woorden), name the part of the day (dagdeel), and describe how to read the long hand (lange_wijzer). The one topic Klok makes seven kinds: lezen (read the clock; clock window or drawn clock), woorden_naar and naar_woorden, zetten (set the hands; input kind 'wijzers'), 24uur, later and vroeger. The klad is on only for later, earlier and 24 hours. The window and drawing of the clock are in venster/klokbeeld.py, venster/klokvenster.py and terminal/modellen.py.",
  "module_docstring": "De klok: een wijzerklok lezen en zetten, tijden in Vlaamse woorden, de 24-uursnotatie, later en vroeger.",
@@ -57,7 +57,7 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [375]}
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [371]}
    ],
    "unresolved_calls": [],
    "external_calls": ["enumerate"],
@@ -116,7 +116,7 @@
   },
   {
    "name": "KLOK",
-   "line": 375,
+   "line": 371,
    "value_type": "Call",
    "value_preview": "Klok()",
    "explanation": "The one instance of the clock topic."
@@ -127,7 +127,7 @@
   {
    "name": "Klok",
    "qualname": "Klok",
-   "lines": [132, 372],
+   "lines": [132, 368],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "",
@@ -148,34 +148,15 @@
      "value_preview": "{'klok_wijzers': 'uurwijzer en minutenwijzer verwisseld', '…"
     },
     {"name": "vast", "line": 143, "scope": "class", "value_preview": "('soort',)"},
-    {"name": "klad", "line": 227, "scope": "class", "value_preview": "'ja'"}
+    {"name": "klad", "line": 223, "scope": "class", "value_preview": "'ja'"}
    ],
    "instantiated_by": [],
    "methods": [
     {
-     "name": "onderwerp_van_sleutel",
-     "qualname": "Klok.onderwerp_van_sleutel",
-     "kind": "method",
-     "lines": [145, 147],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null},
-      {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "The question kind from a stored key.",
-     "calls": [],
-     "unresolved_calls": [],
-     "external_calls": ["len"],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
      "name": "kies_onderwerp",
      "qualname": "Klok.kies_onderwerp",
      "kind": "method",
-     "lines": [149, 151],
+     "lines": [145, 147],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
@@ -196,7 +177,7 @@
      "name": "maak_met",
      "qualname": "Klok.maak_met",
      "kind": "method",
-     "lines": [153, 203],
+     "lines": [149, 199],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -208,18 +189,18 @@
      "docstring": "",
      "explanation": "Makes a question of one of the kinds: read the clock, words to digits, digits to words, set the hands, 24-hour notation, later or earlier (sometimes over midnight).",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Wijzerklok", "lines": [167, 176, 184, 192, 203]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [166, 171, 175, 183, 189, 201]},
-      {"target": "leeravontuur/kern/wiskunde/grootheden.py::duur_tekst", "lines": [202]},
-      {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_tekst", "lines": [192, 202, 203]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::Klok._anker", "lines": [160]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::Klok._dagdeel", "lines": [158]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::dagdeel", "lines": [188]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [167, 172, 175, 181, 184]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::woorden", "lines": [171, 176, 180]}
+      {"target": "leeravontuur/kern/modellen.py::Wijzerklok", "lines": [163, 172, 180, 188, 199]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [162, 167, 171, 179, 185, 197]},
+      {"target": "leeravontuur/kern/wiskunde/grootheden.py::duur_tekst", "lines": [198]},
+      {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_tekst", "lines": [188, 198, 199]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::Klok._anker", "lines": [156]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::Klok._dagdeel", "lines": [154]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::dagdeel", "lines": [184]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [163, 168, 171, 177, 180]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::woorden", "lines": [167, 172, 176]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [166, 172, 176, 183, 190, 202], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [162, 168, 172, 179, 186, 198], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", ".randint", ".random", ".randrange", "max"],
      "dynamic": [],
@@ -229,7 +210,7 @@
      "name": "_dagdeel",
      "qualname": "Klok._dagdeel",
      "kind": "method",
-     "lines": [205, 211],
+     "lines": [201, 207],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "rng", "kind": "positional", "default": null, "annotation": null},
@@ -241,23 +222,23 @@
      "docstring": "Welk dagdeel is het om 15.20 u? (Geen uur op de grens: 6, 12, 18 of 0 uur.)",
      "explanation": "Which part of the day is it (never on a boundary hour).",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [211]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [210]},
-      {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_tekst", "lines": [210]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::dagdeel", "lines": [211]}
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [207]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [206]},
+      {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_tekst", "lines": [206]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::dagdeel", "lines": [207]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice", ".randrange", "max"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.maak_met", "lines": [158]}
+      {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.maak_met", "lines": [154]}
      ]
     },
     {
      "name": "_anker",
      "qualname": "Klok._anker",
      "kind": "method",
-     "lines": [213, 224],
+     "lines": [209, 220],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "rng", "kind": "positional", "default": null, "annotation": null},
@@ -268,23 +249,23 @@
      "docstring": "De ankerstap: van welk vast punt tel je bij 'vijf over half vier'? (half vier = 3.30)",
      "explanation": "The anchor step: from which fixed point do you count.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [224]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [222]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [220, 224]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::woorden", "lines": [223]}
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [220]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [218]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [216, 220]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::woorden", "lines": [219]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice", ".randint", "divmod", "next", "set", "sorted"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.maak_met", "lines": [160]}
+      {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.maak_met", "lines": [156]}
      ]
     },
     {
      "name": "klad_voor",
      "qualname": "Klok.klad_voor",
      "kind": "method",
-     "lines": [229, 231],
+     "lines": [225, 227],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -303,7 +284,7 @@
      "name": "oplossing",
      "qualname": "Klok.oplossing",
      "kind": "method",
-     "lines": [233, 248],
+     "lines": [229, 244],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -313,12 +294,12 @@
      "docstring": "",
      "explanation": "The worked solution as klad lines (add 12 hours; or count in steps to the full hour for later and earlier).",
      "calls": [
-      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [236, 241, 243, 246, 248]},
+      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [232, 237, 239, 242, 244]},
       {
        "target": "leeravontuur/kern/wiskunde/grootheden.py::klok_tekst",
-       "lines": [236, 241, 242, 243, 246, 247, 248]
+       "lines": [232, 237, 238, 239, 242, 243, 244]
       },
-      {"target": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [236]}
+      {"target": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [232]}
      ],
      "unresolved_calls": [],
      "external_calls": ["int"],
@@ -329,7 +310,7 @@
      "name": "lees_vraag",
      "qualname": "Klok.lees_vraag",
      "kind": "method",
-     "lines": [250, 257],
+     "lines": [246, 253],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -340,9 +321,9 @@
      "docstring": "",
      "explanation": "Reads the answer as words, set hands (a number from the clock input) or a typed clock time.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [252]},
-      {"target": "leeravontuur/kern/wiskunde/grootheden.py::lees_klok", "lines": [256, 257]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::lees_woorden", "lines": [254]}
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [248]},
+      {"target": "leeravontuur/kern/wiskunde/grootheden.py::lees_klok", "lines": [252, 253]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::lees_woorden", "lines": [250]}
      ],
      "unresolved_calls": [],
      "external_calls": ["isinstance", "super"],
@@ -353,7 +334,7 @@
      "name": "nakijken",
      "qualname": "Klok.nakijken",
      "kind": "method",
-     "lines": [259, 269],
+     "lines": [255, 265],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -365,19 +346,19 @@
      "explanation": "Right when equal modulo 12 hours (an analogue clock shows 12 hours); exact for 24-hour questions; later and earlier also accept a before-13:00 answer written on the 12-hour clock.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "D", "lines": [268, 269], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [264, 265], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.diagnose", "lines": [272]}
+      {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.diagnose", "lines": [268]}
      ]
     },
     {
      "name": "diagnose",
      "qualname": "Klok.diagnose",
      "kind": "method",
-     "lines": [271, 320],
+     "lines": [267, 316],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -388,18 +369,18 @@
      "docstring": "",
      "explanation": "Recognises swapped hands, 'half four' read as 4.30, the next hour taken, 24-hour notation mistakes, later and earlier swapped, a forgotten extra hour and counting with 100 minutes per hour.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/grootheden.py::lees_klok", "lines": [276]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::Klok.nakijken", "lines": [272]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::dagdeel", "lines": [307]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [279, 292, 297]},
+      {"target": "leeravontuur/kern/wiskunde/grootheden.py::lees_klok", "lines": [272]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::Klok.nakijken", "lines": [268]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::dagdeel", "lines": [303]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [275, 288, 293]},
       {
        "target": "leeravontuur/kern/wiskunde/klok.py::uur12",
-       "lines": [278, 289, 294, 296, 301, 302, 303, 307]
+       "lines": [274, 285, 290, 292, 297, 298, 299, 303]
       },
-      {"target": "leeravontuur/kern/wiskunde/klok.py::woorden", "lines": [297]}
+      {"target": "leeravontuur/kern/wiskunde/klok.py::woorden", "lines": [293]}
      ],
      "unresolved_calls": [
-      {"expr": "kl", "lines": [315], "candidates": [], "candidates_count": 0}
+      {"expr": "kl", "lines": [311], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["divmod", "int"],
      "dynamic": [],
@@ -409,7 +390,7 @@
      "name": "uitleg",
      "qualname": "Klok.uitleg",
      "kind": "method",
-     "lines": [322, 352],
+     "lines": [318, 348],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -419,16 +400,16 @@
      "docstring": "",
      "explanation": "Per kind: reading the hands, the words, adding 12, or counting in steps to the full hour.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/grootheden.py::duur_tekst", "lines": [346, 347, 351, 352]},
+      {"target": "leeravontuur/kern/wiskunde/grootheden.py::duur_tekst", "lines": [342, 343, 347, 348]},
       {
        "target": "leeravontuur/kern/wiskunde/grootheden.py::klok_tekst",
-       "lines": [325, 340, 345, 346, 347, 350, 351, 352]
+       "lines": [321, 336, 341, 342, 343, 346, 347, 348]
       },
-      {"target": "leeravontuur/kern/wiskunde/klok.py::dagdeel", "lines": [325, 339]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [329, 330, 335, 337]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::lange_wijzer", "lines": [334]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::uur12", "lines": [334, 339]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::woorden", "lines": [329, 330, 335, 337]}
+      {"target": "leeravontuur/kern/wiskunde/klok.py::dagdeel", "lines": [321, 335]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [325, 326, 331, 333]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::lange_wijzer", "lines": [330]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::uur12", "lines": [330, 335]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::woorden", "lines": [325, 326, 331, 333]}
      ],
      "unresolved_calls": [],
      "external_calls": ["abs", "divmod", "int"],
@@ -439,7 +420,7 @@
      "name": "tip",
      "qualname": "Klok.tip",
      "kind": "method",
-     "lines": [354, 363],
+     "lines": [350, 359],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -458,7 +439,7 @@
      "name": "spiekbrief",
      "qualname": "Klok.spiekbrief",
      "kind": "method",
-     "lines": [365, 366],
+     "lines": [361, 362],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -476,7 +457,7 @@
      "name": "kop_op_spiekbrief",
      "qualname": "Klok.kop_op_spiekbrief",
      "kind": "method",
-     "lines": [368, 372],
+     "lines": [364, 368],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -514,9 +495,9 @@
    "called_by": [
     {
      "caller": "leeravontuur/kern/wiskunde/klok.py::Klok.diagnose",
-     "lines": [278, 289, 294, 296, 301, 302, 303, 307]
+     "lines": [274, 285, 290, 292, 297, 298, 299, 303]
     },
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.uitleg", "lines": [334, 339]},
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.uitleg", "lines": [330, 335]},
     {"caller": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [116]},
     {"caller": "leeravontuur/kern/wiskunde/klok.py::lees_woorden", "lines": [57, 59, 61, 63, 68]},
     {"caller": "leeravontuur/kern/wiskunde/klok.py::woorden", "lines": [30, 32]}
@@ -541,13 +522,13 @@
    "external_calls": ["divmod", "int"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok._anker", "lines": [223]},
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.diagnose", "lines": [297]},
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.maak_met", "lines": [171, 176, 180]},
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.uitleg", "lines": [329, 330, 335, 337]},
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok._anker", "lines": [219]},
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.diagnose", "lines": [293]},
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.maak_met", "lines": [167, 172, 176]},
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.uitleg", "lines": [325, 326, 331, 333]},
     {"caller": "tests/test_klok.py::TestWoorden.test_heen_en_terug", "lines": [28]},
     {"caller": "tests/test_klok.py::TestWoorden.test_vlaamse_woorden", "lines": [31, 32, 33, 34, 35]},
-    {"caller": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [586]}
+    {"caller": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [585]}
    ]
   },
   {
@@ -592,7 +573,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "docs/tools/scenarios.py::_", "lines": [611]},
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.lees_vraag", "lines": [254]},
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.lees_vraag", "lines": [250]},
     {"caller": "tests/test_klok.py::TestWoorden.test_andere_schrijfwijzen", "lines": [40, 42]},
     {"caller": "tests/test_klok.py::TestWoorden.test_heen_en_terug", "lines": [28]}
    ]
@@ -614,11 +595,11 @@
    "external_calls": ["int", "next"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok._dagdeel", "lines": [211]},
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.diagnose", "lines": [307]},
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.maak_met", "lines": [188]},
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.uitleg", "lines": [325, 339]},
-    {"caller": "tests/test_w5_tijd_geld.py::TestKlok.test_dagdeel", "lines": [57]}
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok._dagdeel", "lines": [207]},
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.diagnose", "lines": [303]},
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.maak_met", "lines": [184]},
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.uitleg", "lines": [321, 335]},
+    {"caller": "tests/test_w5_tijd_geld.py::TestKlok.test_dagdeel", "lines": [58]}
    ]
   },
   {
@@ -640,14 +621,14 @@
    "external_calls": ["divmod", "int"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok._anker", "lines": [220, 224]},
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.diagnose", "lines": [279, 292, 297]},
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.maak_met", "lines": [167, 172, 175, 181, 184]},
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.oplossing", "lines": [236]},
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.uitleg", "lines": [329, 330, 335, 337]},
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok._anker", "lines": [216, 220]},
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.diagnose", "lines": [275, 288, 293]},
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.maak_met", "lines": [163, 168, 171, 177, 180]},
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.oplossing", "lines": [232]},
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.uitleg", "lines": [325, 326, 331, 333]},
     {"caller": "tests/test_oefenscherm.py::klokvraag", "lines": [425]},
-    {"caller": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [586]},
-    {"caller": "tests/test_w5_tijd_geld.py::TestKlok.test_ankerstap", "lines": [67]}
+    {"caller": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [585]},
+    {"caller": "tests/test_w5_tijd_geld.py::TestKlok.test_ankerstap", "lines": [68]}
    ]
   },
   {
@@ -667,7 +648,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.uitleg", "lines": [334]}
+    {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.uitleg", "lines": [330]}
    ]
   }
  ]

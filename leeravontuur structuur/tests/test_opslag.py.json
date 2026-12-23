@@ -3,8 +3,8 @@
  "path": "tests/test_opslag.py",
  "kind": "test",
  "layer": "tests",
- "lines": 171,
- "source_sha256": "8f9b44c399d6cda2b6495c91a3379978dd506de1e38e68169fc3375ef4b9e0f6",
+ "lines": 170,
+ "source_sha256": "9b4b1cdd9d6361fdd64575741f3db12cf94e0146615c5833629c5f23f80fb669",
  "purpose": "Tests storage (kern/opslag.py): schema migrations, children and settings, append-only answers, sessions and opening/fallback.",
  "details": "Most tests use an in-memory Opslag; TestOpenen uses a temporary LEERAVONTUUR_DATA folder to check importing the phase-1 JSON settings, falling back to memory when the folder is read-only, and moving a corrupt file aside.",
  "module_docstring": "",
@@ -33,18 +33,10 @@
    "internal": true
   },
   {
-   "module": "leeravontuur.kern.instellingen",
-   "names": ["Instellingen"],
-   "alias": null,
-   "line": 11,
-   "resolves_to": ["leeravontuur/kern/instellingen.py"],
-   "internal": true
-  },
-  {
    "module": "leeravontuur.kern.opslag",
    "names": ["MIGRATIES", "Opslag"],
    "alias": null,
-   "line": 12,
+   "line": 11,
    "resolves_to": ["leeravontuur/kern/opslag.py"],
    "internal": true
   },
@@ -52,11 +44,11 @@
    "module": "leeravontuur.kern.sessie",
    "names": ["Sessie"],
    "alias": null,
-   "line": 13,
+   "line": 12,
    "resolves_to": ["leeravontuur/kern/sessie.py"],
    "internal": true
   },
-  {"module": "unittest", "names": ["mock"], "alias": null, "line": 105, "resolves_to": [], "internal": false}
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 104, "resolves_to": [], "internal": false}
  ],
  "imported_by": [],
  "module_calls": [
@@ -78,7 +70,7 @@
  "constants": [
   {
    "name": "CET",
-   "line": 15,
+   "line": 14,
    "value_type": "Call",
    "value_preview": "timezone(timedelta(hours=1))",
    "explanation": ""
@@ -89,7 +81,7 @@
   {
    "name": "TestSchema",
    "qualname": "TestSchema",
-   "lines": [18, 29],
+   "lines": [17, 28],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -101,7 +93,7 @@
      "name": "test_migraties",
      "qualname": "TestSchema.test_migraties",
      "kind": "method",
-     "lines": [19, 29],
+     "lines": [18, 28],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -110,24 +102,24 @@
      "docstring": "",
      "explanation": "A new database gets the current schema version and can be reopened.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [22, 26]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [21, 25]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.nieuw_kind",
-       "lines": [24],
+       "lines": [23],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       },
       {
        "expr": "o.sluit",
-       "lines": [25],
+       "lines": [24],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       },
       {
        "expr": "o2.kinderen",
-       "lines": [28],
+       "lines": [27],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -136,7 +128,7 @@
       },
       {
        "expr": "o2.sluit",
-       "lines": [29],
+       "lines": [28],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       }
@@ -150,13 +142,13 @@
   {
    "name": "TestKinderen",
    "qualname": "TestKinderen",
-   "lines": [32, 54],
+   "lines": [31, 53],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
    "explanation": "Children tests.",
    "attributes": [
-    {"name": "o", "line": 34, "scope": "instance", "value_preview": null}
+    {"name": "o", "line": 33, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -164,7 +156,7 @@
      "name": "setUp",
      "qualname": "TestKinderen.setUp",
      "kind": "method",
-     "lines": [33, 34],
+     "lines": [32, 33],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -173,7 +165,7 @@
      "docstring": "",
      "explanation": "In-memory storage.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [34]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [33]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -184,7 +176,7 @@
      "name": "test_nieuw_kind_en_instellingen",
      "qualname": "TestKinderen.test_nieuw_kind_en_instellingen",
      "kind": "method",
-     "lines": [36, 48],
+     "lines": [35, 47],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -196,19 +188,19 @@
      "unresolved_calls": [
       {
        "expr": "self.o.bewaar_instellingen",
-       "lines": [44],
+       "lines": [43],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.instellingen_van",
-       "lines": [41, 45, 48],
+       "lines": [40, 44, 47],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.kind",
-       "lines": [47],
+       "lines": [46],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kind",
         "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.kind"
@@ -217,7 +209,7 @@
       },
       {
        "expr": "self.o.kinderen",
-       "lines": [40],
+       "lines": [39],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -226,7 +218,7 @@
       },
       {
        "expr": "self.o.nieuw_kind",
-       "lines": [37, 38],
+       "lines": [36, 37],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       }
@@ -239,7 +231,7 @@
      "name": "test_algemeen",
      "qualname": "TestKinderen.test_algemeen",
      "kind": "method",
-     "lines": [50, 54],
+     "lines": [49, 53],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -251,13 +243,13 @@
      "unresolved_calls": [
       {
        "expr": "self.o.algemeen",
-       "lines": [51, 54],
+       "lines": [50, 53],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.zet_algemeen",
-       "lines": [52, 53],
+       "lines": [51, 52],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
        "candidates_count": 1
       }
@@ -271,14 +263,14 @@
   {
    "name": "TestAntwoorden",
    "qualname": "TestAntwoorden",
-   "lines": [57, 112],
+   "lines": [56, 111],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
    "explanation": "Answers and sessions.",
    "attributes": [
-    {"name": "o", "line": 59, "scope": "instance", "value_preview": null},
-    {"name": "kind", "line": 60, "scope": "instance", "value_preview": null}
+    {"name": "o", "line": 58, "scope": "instance", "value_preview": null},
+    {"name": "kind", "line": 59, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -286,7 +278,7 @@
      "name": "setUp",
      "qualname": "TestAntwoorden.setUp",
      "kind": "method",
-     "lines": [58, 60],
+     "lines": [57, 59],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -295,12 +287,12 @@
      "docstring": "",
      "explanation": "Storage with a child.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [59]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [58]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.nieuw_kind",
-       "lines": [60],
+       "lines": [59],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       }
@@ -313,7 +305,7 @@
      "name": "tearDown",
      "qualname": "TestAntwoorden.tearDown",
      "kind": "method",
-     "lines": [62, 63],
+     "lines": [61, 62],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -322,7 +314,7 @@
      "docstring": "",
      "explanation": "Resets the clock.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::zet", "lines": [63]}
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [62]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -333,7 +325,7 @@
      "name": "bewaar",
      "qualname": "TestAntwoorden.bewaar",
      "kind": "method",
-     "lines": [65, 68],
+     "lines": [64, 67],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "juist", "kind": "positional", "default": null, "annotation": null}
@@ -346,7 +338,7 @@
      "unresolved_calls": [
       {
        "expr": "self.o.bewaar_antwoord",
-       "lines": [67],
+       "lines": [66],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.bewaar_antwoord",
         "leeravontuur/terminal/oefenaar.py::Oefenaar.bewaar_antwoord"
@@ -355,7 +347,7 @@
       },
       {
        "expr": "self.o.start_sessie",
-       "lines": [66],
+       "lines": [65],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.start_sessie"],
        "candidates_count": 1
       }
@@ -363,15 +355,15 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_opslag.py::TestAntwoorden.test_alleen_toevoegen", "lines": [81]},
-      {"caller": "tests/test_opslag.py::TestAntwoorden.test_telling_per_dag", "lines": [72, 74, 75]}
+      {"caller": "tests/test_opslag.py::TestAntwoorden.test_alleen_toevoegen", "lines": [80]},
+      {"caller": "tests/test_opslag.py::TestAntwoorden.test_telling_per_dag", "lines": [71, 73, 74]}
      ]
     },
     {
      "name": "test_telling_per_dag",
      "qualname": "TestAntwoorden.test_telling_per_dag",
      "kind": "method",
-     "lines": [70, 78],
+     "lines": [69, 77],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -380,13 +372,13 @@
      "docstring": "",
      "explanation": "Today's count uses the local day (changes at midnight, not at UTC).",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::zet", "lines": [71, 73]},
-      {"target": "tests/test_opslag.py::TestAntwoorden.bewaar", "lines": [72, 74, 75]}
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [70, 72]},
+      {"target": "tests/test_opslag.py::TestAntwoorden.bewaar", "lines": [71, 73, 74]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.telling",
-       "lines": [76, 77, 78],
+       "lines": [75, 76, 77],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.telling"],
        "candidates_count": 1
       }
@@ -399,7 +391,7 @@
      "name": "test_alleen_toevoegen",
      "qualname": "TestAntwoorden.test_alleen_toevoegen",
      "kind": "method",
-     "lines": [80, 83],
+     "lines": [79, 82],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -408,7 +400,7 @@
      "docstring": "",
      "explanation": "UPDATE on answers is refused by the database (append only).",
      "calls": [
-      {"target": "tests/test_opslag.py::TestAntwoorden.bewaar", "lines": [81]}
+      {"target": "tests/test_opslag.py::TestAntwoorden.bewaar", "lines": [80]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertRaises", ".execute"],
@@ -419,7 +411,7 @@
      "name": "test_onbekend_kind_geweigerd",
      "qualname": "TestAntwoorden.test_onbekend_kind_geweigerd",
      "kind": "method",
-     "lines": [85, 88],
+     "lines": [84, 87],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -431,7 +423,7 @@
      "unresolved_calls": [
       {
        "expr": "self.o.bewaar_antwoord",
-       "lines": [88],
+       "lines": [87],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.bewaar_antwoord",
         "leeravontuur/terminal/oefenaar.py::Oefenaar.bewaar_antwoord"
@@ -440,7 +432,7 @@
       },
       {
        "expr": "self.o.start_sessie",
-       "lines": [86],
+       "lines": [85],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.start_sessie"],
        "candidates_count": 1
       }
@@ -453,7 +445,7 @@
      "name": "test_sessie",
      "qualname": "TestAntwoorden.test_sessie",
      "kind": "method",
-     "lines": [90, 101],
+     "lines": [89, 100],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -462,12 +454,12 @@
      "docstring": "",
      "explanation": "A Sessie stores answers, tracks time and closes with a summary row.",
      "calls": [
-      {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [91]}
+      {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [90]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.antwoorden",
-       "lines": [96],
+       "lines": [95],
        "candidates": [
         "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
@@ -477,13 +469,13 @@
       },
       {
        "expr": "self.o.sessies",
-       "lines": [101],
+       "lines": [100],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sessies"],
        "candidates_count": 1
       },
       {
        "expr": "ses.antwoord",
-       "lines": [93, 95],
+       "lines": [92, 94],
        "candidates": [
         "leeravontuur/kern/frans/tijden.py::TijdZin.antwoord",
         "leeravontuur/kern/frans/werkwoorden.py::FrZin.antwoord",
@@ -496,7 +488,7 @@
       },
       {
        "expr": "ses.vraag_getoond",
-       "lines": [92, 94],
+       "lines": [91, 93],
        "candidates": ["leeravontuur/kern/sessie.py::Sessie.vraag_getoond"],
        "candidates_count": 1
       }
@@ -509,7 +501,7 @@
      "name": "test_sessie_pauze_telt_niet",
      "qualname": "TestAntwoorden.test_sessie_pauze_telt_niet",
      "kind": "method",
-     "lines": [103, 112],
+     "lines": [102, 111],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -518,12 +510,12 @@
      "docstring": "#33: de tijd in het kader \"Wil je stoppen?\" telt niet mee voor de vraag.",
      "explanation": "Time in the 'Wil je stoppen?' dialog is not counted for the question (#33).",
      "calls": [
-      {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [108]}
+      {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [107]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.antwoorden",
-       "lines": [112],
+       "lines": [111],
        "candidates": [
         "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
@@ -533,7 +525,7 @@
       },
       {
        "expr": "ses.antwoord",
-       "lines": [111],
+       "lines": [110],
        "candidates": [
         "leeravontuur/kern/frans/tijden.py::TijdZin.antwoord",
         "leeravontuur/kern/frans/werkwoorden.py::FrZin.antwoord",
@@ -546,13 +538,13 @@
       },
       {
        "expr": "ses.pauze",
-       "lines": [110],
+       "lines": [109],
        "candidates": ["leeravontuur/kern/sessie.py::Sessie.pauze", "leeravontuur/terminal/scherm.py::Scherm.pauze"],
        "candidates_count": 2
       },
       {
        "expr": "ses.vraag_getoond",
-       "lines": [109],
+       "lines": [108],
        "candidates": ["leeravontuur/kern/sessie.py::Sessie.vraag_getoond"],
        "candidates_count": 1
       }
@@ -566,14 +558,14 @@
   {
    "name": "TestOpenen",
    "qualname": "TestOpenen",
-   "lines": [115, 167],
+   "lines": [114, 166],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
    "explanation": "Opening and fallback.",
    "attributes": [
-    {"name": "tmp", "line": 117, "scope": "instance", "value_preview": null},
-    {"name": "oud", "line": 118, "scope": "instance", "value_preview": null}
+    {"name": "tmp", "line": 116, "scope": "instance", "value_preview": null},
+    {"name": "oud", "line": 117, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -581,7 +573,7 @@
      "name": "setUp",
      "qualname": "TestOpenen.setUp",
      "kind": "method",
-     "lines": [116, 119],
+     "lines": [115, 118],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -599,7 +591,7 @@
      "name": "tearDown",
      "qualname": "TestOpenen.tearDown",
      "kind": "method",
-     "lines": [121, 126],
+     "lines": [120, 125],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -617,7 +609,7 @@
      "name": "test_overzetten_uit_fase_1",
      "qualname": "TestOpenen.test_overzetten_uit_fase_1",
      "kind": "method",
-     "lines": [128, 143],
+     "lines": [127, 142],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -626,25 +618,25 @@
      "docstring": "",
      "explanation": "Old phase-1 settings JSON is imported into the database.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::pad", "lines": [129]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [132, 141]}
+      {"target": "leeravontuur/kern/instellingen.py::pad", "lines": [128]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [131, 140]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.algemeen",
-       "lines": [137],
+       "lines": [136],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
        "candidates_count": 1
       },
       {
        "expr": "o.instellingen_van",
-       "lines": [135],
+       "lines": [134],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [133],
+       "lines": [132],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -653,13 +645,13 @@
       },
       {
        "expr": "o.sluit",
-       "lines": [140],
+       "lines": [139],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       },
       {
        "expr": "o2.kinderen",
-       "lines": [142],
+       "lines": [141],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -668,7 +660,7 @@
       },
       {
        "expr": "o2.sluit",
-       "lines": [143],
+       "lines": [142],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       }
@@ -690,7 +682,7 @@
      "name": "test_terugval_naar_geheugen",
      "qualname": "TestOpenen.test_terugval_naar_geheugen",
      "kind": "method",
-     "lines": [146, 158],
+     "lines": [145, 157],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -699,12 +691,12 @@
      "docstring": "",
      "explanation": "With an unwritable folder storage falls back to memory with a message (skipped as root).",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [153]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [152]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kinderen",
-       "lines": [156],
+       "lines": [155],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -713,7 +705,7 @@
       },
       {
        "expr": "o.nieuw_kind",
-       "lines": [155],
+       "lines": [154],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       }
@@ -735,7 +727,7 @@
      "name": "test_onbruikbaar_bestand_gaat_opzij",
      "qualname": "TestOpenen.test_onbruikbaar_bestand_gaat_opzij",
      "kind": "method",
-     "lines": [160, 167],
+     "lines": [159, 166],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -744,12 +736,12 @@
      "docstring": "",
      "explanation": "A file that is not a database is moved aside and a new one is made.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [163]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [162]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.sluit",
-       "lines": [167],
+       "lines": [166],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       }

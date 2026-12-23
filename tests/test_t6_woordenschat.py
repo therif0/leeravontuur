@@ -10,7 +10,6 @@ from leeravontuur.kern import kaartjes as KA
 from leeravontuur.kern import leerlijnen
 from leeravontuur.kern.modellen import LETTERS
 from leeravontuur.kern.taal import woordenschat as W
-from leeravontuur.terminal import curriculum as CU
 try:
     from .test_schermen import ESC, OK, Basis, naar
     from .test_t5_woordenschat import vast_kaartje

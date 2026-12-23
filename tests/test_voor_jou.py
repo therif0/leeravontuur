@@ -5,13 +5,11 @@ noemen nooit "zwak"; wat het programma als *oefenen* meet, komt eerst; ouder/ler
 duiding; het menu en het rapport breken nooit.
 """
 
-import curses
 import unittest
 
 from leeravontuur.kern import klok
 from leeravontuur.kern import voor_jou as VJ
 from leeravontuur.kern.opslag import Opslag
-from leeravontuur.kern.instellingen import Instellingen
 
 from tests.test_ouder import WW, OuderBasis
 from tests.test_schermen import ESC, OK, hm, hm_klik

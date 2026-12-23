@@ -7,7 +7,7 @@ Een tijdsduur typt het kind als '2 u 15 min', een tijdstip als '11.15 u'.
 import re
 from decimal import Decimal
 
-from ..getal import fmt, lees_getal
+from ..getal import fmt, lees_getal, rang
 from ..klad import oplossing_van
 from ..modellen import Invultabel, invul_tekst, invul_waarden, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
@@ -74,13 +74,6 @@ class _Grootheid(Onderwerp):
     vast = ("soort",)
     klad = "ja"
 
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
-
-    def soort(self, p, rng, data):
-        return data["soort"] if data and "soort" in data else rng.choice(p["soorten"])
-
     def spiekbrief(self):
         return SPIEKBRIEF
 
@@ -99,11 +92,6 @@ DAGEN = ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "
 MAANDEN = [("januari", 31), ("februari", 28), ("maart", 31), ("april", 30), ("mei", 31), ("juni", 30),
            ("juli", 31), ("augustus", 31), ("september", 30), ("oktober", 31), ("november", 30), ("december", 31)]
 KALENDER = ("weekdag", "kalender", "eeuw")  # geen klad bij weekdag en eeuw
-
-
-def rang(n):
-    """14 → '14de', 1 → '1ste', 8 → '8ste', 21 → '21ste'."""
-    return f"{n}{'ste' if n in (1, 8) or n >= 20 else 'de'}"
 
 
 def eeuw(jaar):

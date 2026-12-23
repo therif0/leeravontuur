@@ -190,17 +190,6 @@ def samen(*delen):
     return Tweetalig(nl, "".join(_fr_of_nl(d) for d in delen)) if any(frans_van(d) for d in delen) else nl
 
 
-def met_frans(tekst):
-    """Een vaste tekst als Tweetalig (zodat hij na plakken zijn Frans houdt)."""
-    fr = frans_van(tekst)
-    return Tweetalig(str(tekst), fr) if fr and not isinstance(tekst, Tweetalig) else tekst
-
-
-def diagnose_met_frans(d):
-    """(code, tekst) van o.diagnose met de Franse vorm erbij (of None)."""
-    return (d[0], met_frans(d[1]), *d[2:]) if d else d
-
-
 WEG = "\x00"   # de Franse vorm van een regel die in het Frans wegvalt (een Nederlandse vertaling alleen)
 GELIJK = re.compile(r"^(.*?\S)\s+=\s+(\S.*)$")
 HAAKJES = re.compile(r"^(.*\S)\s{2,}\((.+)\)$")

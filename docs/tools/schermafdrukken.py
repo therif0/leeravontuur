@@ -1,6 +1,6 @@
 """Maakt de schermafdrukken voor de handleiding (docs/handleiding/beelden/*.svg).
 
-Het echte programma draait in tmux (80 × 24) met een voorbeeldkind en een vast zaad (LEERAVONTUUR_ZAAD), zodat
+Het echte programma draait in tmux (120 × 30) met een voorbeeldkind en een vast zaad (LEERAVONTUUR_ZAAD), zodat
 elke keer dezelfde vragen verschijnen. Het scherm (tmux capture-pane -e) wordt een SVG-beeld: alleen tekst en
 rechthoeken, klein in git en GitHub toont het in Markdown.
 

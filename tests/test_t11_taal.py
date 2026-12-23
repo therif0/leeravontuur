@@ -126,8 +126,6 @@ class TestWoordenboek(unittest.TestCase):
     def test_waarom(self):
         self.assertEqual(W.waarom("bal", "bank"), "‘bal’ voor ‘bank’: de 3de letter beslist, l komt voor n.")
         self.assertEqual(W.waarom("bal", "balk"), "‘bal’ is het begin van ‘balk’: het kortste woord komt eerst.")
-        self.assertEqual(W.rangtelwoord(1), "1ste")
-        self.assertEqual(W.rangtelwoord(8), "8ste")
 
     def test_trefwoord(self):
         v = WB.maak_met(p("6"), random.Random(2), {"onderwerp": "wb/wb18"})

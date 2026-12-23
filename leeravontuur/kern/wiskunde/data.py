@@ -37,7 +37,7 @@ LIJNEN = [
     ("Bezoekers van het zwembad", DAGEN, "bezoekers", "Hoeveel bezoekers kwamen er op {a}?",
      "Op welke dag kwamen de meeste bezoekers?", "Hoeveel bezoekers meer kwamen er op {a} dan op {b}?"),
 ]
-MAKEN_RIJEN = 8  # zelf een staafdiagram (0.54): hoogstens 8 vakjes hoog, past in het vak Vraag bij 80 × 24
+MAKEN_RIJEN = 8  # zelf een staafdiagram (0.54): hoogstens 8 vakjes hoog, past in het vak Vraag in het kleinste venster
 KLASSEN = ["5A", "5B", "5C"]
 SPORTEN = ["lopen", "springen", "werpen"]
 VOLUIT = {"ma": "maandag", "di": "dinsdag", "wo": "woensdag", "do": "donderdag", "vr": "vrijdag"}
@@ -91,14 +91,6 @@ class Grafieken(Onderwerp):
                   "maken_boven": "zelf een staafdiagram: de staven van boven naar onder gekleurd"}
     vast = ("soort",)
 
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
-
-    def maak_met(self, p, rng, data=None):
-        soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
-        return getattr(self, "_" + soort)(p, rng)
-
     def _diagram(self, p, rng, soort):
         titel, labels, eenheid, t_waarde, t_meeste, t_verschil = rng.choice(STAVEN if soort == "staaf" else LIJNEN)
         stap = rng.choice(p["stappen"])
@@ -129,7 +121,7 @@ class Grafieken(Onderwerp):
         d = {"soort": soort, "onderwerp": f"{soort}_{vraag}", "vraag": vraag, "waarden": waarden, "labels": labels,
              "i": i, "j": j, "stap": stap}
         sleutel = f"{self.id}:{soort}_{vraag}:{'_'.join(map(str, waarden))}_{i}_{j}"
-        if vraag == "meeste":  # het diagram staat boven de opties (zonder titel: zo past alles in 80 × 24)
+        if vraag == "meeste":  # het diagram staat boven de opties (zonder titel: zo past alles in het kleinste venster)
             juist = labels[waarden.index(max(waarden))]
             andere = rng.sample([lab for lab in labels if lab != juist], min(3, n - 1))
             opties = [lab for lab in labels if lab in andere or lab == juist]
@@ -338,14 +330,6 @@ class Kans(Onderwerp):
                   "kans_experiment_omgekeerd": "bij een experiment de kleuren omgedraaid"}
     vast = ("soort",)
 
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
-
-    def maak_met(self, p, rng, data=None):
-        soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
-        return getattr(self, "_" + soort)(p, rng)
-
     def _zakje(self, rng, kleuren, mx):
         gekozen = rng.sample(KLEUREN, kleuren)
         return {k: rng.randint(1, mx) for k in KLEUREN if k in gekozen}
@@ -476,14 +460,6 @@ class Logica(Onderwerp):
     omschrijving = "Venndiagram, welk getal hoort er niet bij, redeneren"
     denkfouten = {"venn_een_kenmerk": "maar naar één kenmerk gekeken"}
     vast = ("soort",)
-
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
-
-    def maak_met(self, p, rng, data=None):
-        soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
-        return getattr(self, "_" + soort)(p, rng)
 
     def _venn(self, p, rng):
         while True:

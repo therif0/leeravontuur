@@ -7,6 +7,7 @@ from decimal import Decimal
 
 from leeravontuur.kern import catalogus  # noqa: F401
 from leeravontuur.kern import leerjaren
+from leeravontuur.kern.getal import rang
 from leeravontuur.kern.wiskunde import grootheden as T
 from leeravontuur.kern.wiskunde import klok as K
 
@@ -71,7 +72,7 @@ class TestKlok(unittest.TestCase):
 class TestTijd(unittest.TestCase):
     def test_eeuw(self):
         self.assertEqual([T.eeuw(j) for j in (1302, 1300, 1301, 100, 101, 2025)], [14, 13, 14, 1, 2, 21])
-        self.assertEqual([T.rang(n) for n in (1, 2, 8, 14, 20, 21)], ["1ste", "2de", "8ste", "14de", "20ste", "21ste"])
+        self.assertEqual([rang(n) for n in (1, 2, 8, 14, 20, 21)], ["1ste", "2de", "8ste", "14de", "20ste", "21ste"])
         v = vraag(T.TIJD, "eeuw")
         v.data["jaar"], v.antwoord = 1302, D(14)
         self.assertEqual([T.TIJD.lees_vraag(v, t) for t in ("14", "14de", "de 14de eeuw", "x")], [14, 14, 14, None])

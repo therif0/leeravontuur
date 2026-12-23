@@ -183,9 +183,6 @@ class Beklemtoond(_Voornaamwoorden):
 
 
 # ---- Mon, ma, mes ----------------------------------------------------------------------------------------------------
-BEZIT = (("mon", "ma", "mes", "mijn"), ("ton", "ta", "tes", "jouw"), ("son", "sa", "ses", "zijn, haar"),
-         ("notre", "notre", "nos", "ons, onze"), ("votre", "votre", "vos", "jullie"), ("leur", "leur", "leurs", "hun"))
-
 
 class Bezittelijk(_Voornaamwoorden):
     id = "frans.voornaamwoorden.bezittelijk"
