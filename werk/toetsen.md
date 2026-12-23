@@ -1,7 +1,7 @@
 # Toetsen: overhoring, toets en examen
 
-**Status:** in overleg (23/12/2026, ronde 2: de wensen van de ontwikkelaar verwerkt en nagemeten). Nog niets gebouwd; wacht op de
-8 keuzes onder "Nog te kiezen", dan "actie".
+**Status:** in overleg (23/12/2026, ronde 3: 7 aanvullingen van Claude na het nalezen). Nog niets gebouwd; wacht op de 8 keuzes onder
+"Nog te kiezen", dan "actie".
 
 ## Waarom
 De ontwikkelaar (23/12): het programma is vrij volledig; tijd voor een echt plan voor de examens, zo volledig mogelijk. Een ouder of leraar moet geen
@@ -324,7 +324,26 @@ niet. De *Servermodus* (docs/koers.md) lost dit later helemaal op; de toetsmap i
 - Windows: een 2de snelkoppeling **Leeravontuur Toetsen**. Een leraar typt geen argumenten.
 - Een toets heet nooit een voorspelling van de [Vlaamse toetsen](https://www.vlaanderen.be/onderwijs-en-vorming/vlaamse-toetsen).
 
+## Ronde 3: 7 aanvullingen (23/12)
+De tabellen (vragen per onderwerp, kans op hetzelfde ID) zijn nagerekend en kloppen. Zegt een stuk hierboven iets anders, dan geldt deze lijst.
+1. **Nog niet geleerd** (nieuw sinds 1.24.0 en 1.25.0). De controles en het automatisch samenstellen gebruiken die lijst: "Mila leerde *Procenten*
+   nog niet in de klas" zegt meer dan "oefende nog niet". De knop `F5` staat uit tijdens een toets. `F9` is nog altijd vrij voor de pauze.
+2. **Een andere volgorde per kind, binnen grenzen** (bij keuze 3). De eerste 2 vragen blijven makkelijk, en een leestekst blijft samen met al zijn
+   vragen. Alleen de rest wisselt van plaats.
+3. **Het toetswachtwoord is een apart wachtwoord,** nooit dat van ouder/leraar. Het staat onleesbaar in het toetsbestand op 20 computers, maar wie het
+   bestand heeft, kan het proberen te kraken. Lukt dat, dan liggen alleen de toetsen open, niet het deel van de leraar.
+4. **Zeg waarom iets dicht is** (bij *Toezicht*). Is een toets onderbroken, dan zijn de Leerstof en die onderwerpen dicht in het gewone programma. Daar
+   staat dan één regel bij, bv. "Je toets is nog niet klaar. Vraag je leraar om verder te doen."
+5. **50 punten alleen als minstens de helft is ingevuld** (bij keuze 7). Anders levert een lege toets ook punten op.
+6. **Tellen de antwoorden mee voor het niveau, ★ Voor jou en de herhaalvragen?** Ja, maar pas als de leraar het resultaat vrijgeeft. Anders ziet het
+   kind daar al hoe het ging.
+7. **Onderbrekingen bovenaan in het verslag,** met hoe vaak en hoe lang. De toetstijd staat dan stil (keuze 4), dus wie de stekker uittrekt, wint
+   denktijd. De leraar moet dat meteen zien.
+
+**Planning:** de fasen blijven, maar E9 (de klas) moet ruim vóór augustus klaar zijn. Ze moet getest worden op echte schoolcomputers.
+
 ## Nog te kiezen (met de aanbeveling van Claude)
+Bij keuze 3, 4, 6 en 7 hoort ook ronde 3 hierboven.
 1. **Het slot op de deelcode: exact dezelfde versie, of dezelfde vingerafdruk?** *Aanbeveling:* de vingerafdruk. Even veilig, en 1.23.1 en 1.23.2 kunnen
    gewoon delen. Met exact dezelfde versie werkt een code na elke kleine update niet meer.
 2. **Resultaten van een klas: de toetsmap nu, of wachten op de Servermodus?** *Aanbeveling:* de toetsmap, vóór de demo in augustus. Een leraar vraagt
