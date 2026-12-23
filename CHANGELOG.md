@@ -2,6 +2,10 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.23.3 — De avatar houdt zijn kleuren
+- **Op Windows werd de avatar een wit vlak** na het kiezen van andere schermkleuren (*Mijn avatar › Schermkleuren*). Nu houdt hij zijn kleuren.
+  Hetzelfde geldt voor de gekleurde roosters in de oefeningen.
+
 ## 1.23.2 — Niet te lang in de winkel
 - **De winkel en de kast zijn samen 5 minuten per dag open** (een idee van het testkind: "dan blijf je er niet te lang op"). De titelbalk toont
   hoeveel tijd er nog is. Is de tijd op, dan sluiten ze tot morgen en gaat het kind naar het hoofdmenu.

@@ -52,6 +52,21 @@ class TestKleurparen(unittest.TestCase):
                                 "hand": "bloem", "aura": "aurora"})
         self.assertLess(max(self.gemaakt), 256)
 
+    def test_na_andere_schermkleuren_houdt_de_avatar_zijn_kleuren(self):
+        """Op Windows wist start_color() alle kleurparen (PDCurses): de avatar werd wit na Mijn avatar › Schermkleuren."""
+        self.zet("has_colors", lambda: True)
+        self.zet("start_color", self.gemaakt.clear)
+        self.zet("use_default_colors", lambda: None)
+        config = {**A.STANDAARD, "kleur": "rood"}
+        for naam in ("standaard", "rood-groen", "standaard"):
+            with self.subTest(naam):
+                thema.maak(naam)
+                self.teken(config)
+                for boven, onder in paren_van(config):
+                    attr = thema.pixel(boven, onder) if boven else thema.pixel(onder)
+                    voor = thema._naar_256(boven or onder)
+                    self.assertEqual(self.gemaakt.get(attr >> 8, (None,))[0], voor, "dit kleurpaar bestaat niet meer")
+
     def test_een_oude_terminal_toont_de_avatar_zonder_achtergrond(self):
         self.zet("COLORS", 8)
         self.zet("COLOR_PAIRS", 64)

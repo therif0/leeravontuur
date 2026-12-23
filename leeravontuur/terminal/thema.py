@@ -147,6 +147,7 @@ def maak(naam, kleuren=True):
         if not curses.has_colors():
             return mono
         curses.start_color()
+        _paren.clear()  # op Windows wist start_color() alle kleurparen: de pixels maken de hunne opnieuw
         try:
             curses.use_default_colors()
             achter = -1
