@@ -90,12 +90,12 @@ def ww(inf):
 
 
 def bewaard_als(inf):
-    """De naam van dit werkwoord in de bewaarde groepen: diner heet sinds 1.36.0 diner, wat bewaard is blijft fw/diner/… heten."""
+    """De naam van dit werkwoord in de bewaarde groepen: dîner heet sinds 1.36.0 diner, wat bewaard is blijft fw/dîner/… heten."""
     return ww(inf).get("bewaard", inf)
 
 
 def van_groep(naam):
-    """Het werkwoord bij een naam uit een bewaarde groep (diner → diner), of None."""
+    """Het werkwoord bij een naam uit een bewaarde groep (dîner → diner), of None."""
     return _op_inf().get(naam, {}).get("inf")
 
 
