@@ -2,6 +2,10 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.22.0 — Vaardigheidspunten, een proef
+- Voor het kind en voor ouder/leraar verandert er niets. Uit de bewaarde antwoorden kan nu berekend worden hoe ver een kind staat, per vaardigheid.
+  De ontwikkelaar kijkt eerst na of die getallen kloppen (`tools/vaardigheidspunten.py`); later kunnen de oefeningen zich eraan aanpassen.
+
 ## 1.21.0 — Rekentaal
 - **Verdubbelen en halveren** kan meer: het drievoud, viervoud, vijfvoud en tienvoud, en de omgekeerde vraag: *118 is de helft van …* en *120 is het
   drievoud van …* (vanaf het 4de). Wie het kleine en het grote getal verwisselt, krijgt uitleg.

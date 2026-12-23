@@ -3,7 +3,7 @@
 **Status:** in aanbouw ("actie" voor alles wat gepland of geparkeerd is, de ontwikkelaar, 22/12/2026).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 1.22, daarna de rij hieronder, van boven naar onder. Windows voor scholen wacht op de test en de keuzes van de ontwikkelaar.
+- **Nu:** nakijkronde 5 (na 1.20 tot 1.22), daarna het verslag voor de ontwikkelaar. Windows voor scholen wacht op de test en de keuzes van de ontwikkelaar.
 - **Wat klaar is**, staat afgevinkt in de rij, met het nummer van de pull request.
 
 ## Waarvoor we het doen
@@ -56,11 +56,12 @@ Na elke 3 versies komt een ronde die alleen nakijkt en opruimt.
 | [x] | | **nakijkronde 4** (in 1.19.0): een databank van 1.4.1 speelt verder in 1.19, en het aanduiden van woorden zonder doorgeefregels | |
 | [x] | 🧒 | **1.20** Breuken zien: de breukenmuur, balken snijden en waarom? (deel C) | [breuken](afgewerkt/wiskunde/breuken.md) |
 | [x] | 🧒 | **1.21** Rekentaal: vóór en na bij getallen, drievoud tot tienvoud, "750 is de helft van …" | [rekentaal](afgewerkt/wiskunde/rekentaal.md) |
-| [ ] | 🌍 | **1.22** vaardigheidspunten, fase 1: meten uit de bewaarde antwoorden, alleen in het rapport | [vaardigheidspunten](vaardigheidspunten.md) |
+| [x] | 🌍 | **1.22** vaardigheidspunten, fase 1: meten uit de bewaarde antwoorden, alleen te zien met een hulpje voor de ontwikkelaar | [vaardigheidspunten](vaardigheidspunten.md) |
 
 Een fout die het kind merkt, gaat altijd voor.
 
 ## Voor de ontwikkelaar
+- **Vaardigheidspunten:** `python3 tools/vaardigheidspunten.py` op echte gegevens. Kloppen de getallen met wat je ziet? Dan kan fase 2.
 - **Releases:** in het weekend `bash tools/uitgave.sh --takken` (Linux), in de week
   `powershell -ExecutionPolicy Bypass -File tools\uitgave.ps1 --takken` (Windows). Met `--proef` erbij zie je eerst wat er gebeurt.
 - Nakijken wat alleen op een echte computer kan: `docs/testlijst.md`.

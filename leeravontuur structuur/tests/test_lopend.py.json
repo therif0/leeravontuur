@@ -3,8 +3,8 @@
  "path": "tests/test_lopend.py",
  "kind": "test",
  "layer": "tests",
- "lines": 546,
- "source_sha256": "0e263e3772b46bcc8fc574c00e1e6f3d4d293cb1316014090e1a73497666825d",
+ "lines": 548,
+ "source_sha256": "c87a51930e04a2fd5af43e2dba2934b470ee9ca89a5186cd52d29de566fb87ff",
  "purpose": "Tests of running series (1.3.0): storing, going on, the pot and the five places.",
  "details": "The programme is cut off by running out of keys, without any chance to save. TestAlles does this inside a question of every topic and compares the last screen with the resumed one; TestAfgebroken is a small monkey that stops at random moments and checks that every point is booked exactly once.",
  "module_docstring": "1.3.0 · Een reeks die nog niet af is: bewaren, verdergaan, de pot en de 5 plaatsen (kern/lopend.py).",
@@ -1041,7 +1041,7 @@
      "external_calls": ["list", "unittest.mock.patch.object"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_lopend.py::TestAlles.test_nog_een_reeks_na_het_hervatten", "lines": [504, 505]},
+      {"caller": "tests/test_lopend.py::TestAlles.test_nog_een_reeks_na_het_hervatten", "lines": [506, 507]},
       {"caller": "tests/test_lopend.py::TestVerder.test_broodkruimel", "lines": [325]},
       {
        "caller": "tests/test_lopend.py::TestVerder.test_de_tekst_ligt_open_op_dezelfde_pagina",
@@ -1102,15 +1102,15 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_lopend.py::TestAfgebroken.test_aap", "lines": [529, 539, 540]},
+      {"caller": "tests/test_lopend.py::TestAfgebroken.test_aap", "lines": [531, 541, 542]},
       {"caller": "tests/test_lopend.py::TestAlles.test_elk_scherm_komt_exact_terug", "lines": [441, 450]},
       {
        "caller": "tests/test_lopend.py::TestAlles.test_gemengd_met_het_resultaat_per_thema",
-       "lines": [477, 483]
+       "lines": [479, 485]
       },
-      {"caller": "tests/test_lopend.py::TestAlles.test_herhaalvragen", "lines": [494, 501]},
+      {"caller": "tests/test_lopend.py::TestAlles.test_herhaalvragen", "lines": [496, 503]},
       {"caller": "tests/test_lopend.py::TestAlles.test_maten_maakt_de_volgende_vragen", "lines": [460, 465]},
-      {"caller": "tests/test_lopend.py::TestAlles.test_nog_een_reeks_na_het_hervatten", "lines": [507]},
+      {"caller": "tests/test_lopend.py::TestAlles.test_nog_een_reeks_na_het_hervatten", "lines": [509]},
       {"caller": "tests/test_lopend.py::TestVerder.test_broodkruimel", "lines": [326]},
       {
        "caller": "tests/test_lopend.py::TestVerder.test_de_tijd_dat_het_programma_dicht_was_telt_niet",
@@ -1171,7 +1171,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_lopend.py::TestAfgebroken.test_aap", "lines": [539]},
+      {"caller": "tests/test_lopend.py::TestAfgebroken.test_aap", "lines": [541]},
       {"caller": "tests/test_lopend.py::TestVerder.test_kan_niet_meer_open", "lines": [360]},
       {"caller": "tests/test_lopend.py::TestVerder.test_na_een_onverwacht_einde", "lines": [260, 267]},
       {"caller": "tests/test_lopend.py::TestVerder.test_zelf_stoppen", "lines": [306]},
@@ -1764,7 +1764,7 @@
   {
    "name": "TestAlles",
    "qualname": "TestAlles",
-   "lines": [426, 507],
+   "lines": [426, 509],
    "bases": ["Scherm"],
    "decorators": [],
    "docstring": "Elk onderwerp: val weg midden in een vraag, en ze staat er weer precies zo.",
@@ -1916,7 +1916,7 @@
      "name": "test_gemengd_met_het_resultaat_per_thema",
      "qualname": "TestAlles.test_gemengd_met_het_resultaat_per_thema",
      "kind": "method",
-     "lines": [467, 486],
+     "lines": [467, 488],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1925,16 +1925,19 @@
      "docstring": "",
      "explanation": "Mixed practice keeps its themes; wrong ones again is a series too.",
      "calls": [
-      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [477, 483]}
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [479, 485]},
+      {
+       "target": "tests/test_lopend.py::TestAlles.test_gemengd_met_het_resultaat_per_thema.zonder_keuze",
+       "lines": [477]
+      }
      ],
      "unresolved_calls": [
       {
        "expr": "app.laatste_oefening",
-       "lines": [481],
+       "lines": [483],
        "candidates": ["leeravontuur/terminal/app.py::App.laatste_oefening"],
        "candidates_count": 1
       },
-      {"expr": "echt", "lines": [475], "candidates": [], "candidates_count": 0},
       {
        "expr": "self.o.bewaar_antwoord",
        "lines": [470],
@@ -1952,7 +1955,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [476, 479, 485],
+       "lines": [478, 481, 487],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -1961,23 +1964,37 @@
        "candidates_count": 3
       }
      ],
-     "external_calls": [
-      ".assertEqual",
-      ".assertTrue",
-      ".ergens",
-      "next",
-      "range",
-      "test_schermen.naar",
-      "unittest.mock.patch.object"
-     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "test_schermen.naar"],
      "dynamic": [],
      "called_by": []
+    },
+    {
+     "name": "zonder_keuze",
+     "qualname": "TestAlles.test_gemengd_met_het_resultaat_per_thema.zonder_keuze",
+     "kind": "nested",
+     "lines": [473, 476],
+     "params": [
+      {"name": "ond", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Never a multiple-choice question from this topic, so the keys always fit.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "echt", "lines": [476], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": ["next", "range", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_lopend.py::TestAlles.test_gemengd_met_het_resultaat_per_thema", "lines": [477]}
+     ]
     },
     {
      "name": "test_herhaalvragen",
      "qualname": "TestAlles.test_herhaalvragen",
      "kind": "method",
-     "lines": [488, 501],
+     "lines": [490, 503],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1986,12 +2003,12 @@
      "docstring": "",
      "explanation": "Repeat questions go on in the same series.",
      "calls": [
-      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [494, 501]}
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [496, 503]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.antwoorden",
-       "lines": [501],
+       "lines": [503],
        "candidates": [
         "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
@@ -2001,13 +2018,13 @@
       },
       {
        "expr": "self.o.herhaal_zet",
-       "lines": [490],
+       "lines": [492],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaal_zet"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [493, 497],
+       "lines": [495, 499],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -2024,7 +2041,7 @@
      "name": "test_nog_een_reeks_na_het_hervatten",
      "qualname": "TestAlles.test_nog_een_reeks_na_het_hervatten",
      "kind": "method",
-     "lines": [503, 507],
+     "lines": [505, 509],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2033,9 +2050,9 @@
      "docstring": "",
      "explanation": "Another series after a resumed one.",
      "calls": [
-      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [504, 505]},
-      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [507]},
-      {"target": "tests/test_lopend.py::antwoorden", "lines": [504, 505]}
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [506, 507]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [509]},
+      {"target": "tests/test_lopend.py::antwoorden", "lines": [506, 507]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
@@ -2047,7 +2064,7 @@
   {
    "name": "TestAfgebroken",
    "qualname": "TestAfgebroken",
-   "lines": [510, 542],
+   "lines": [512, 544],
    "bases": ["Scherm"],
    "decorators": [],
    "docstring": "De aap: het programma valt op willekeurige momenten weg. Nooit een crash, nooit een antwoord dubbel of kwijt, en elke pot wordt precies één keer uitbetaald.",
@@ -2059,7 +2076,7 @@
      "name": "test_aap",
      "qualname": "TestAfgebroken.test_aap",
      "kind": "method",
-     "lines": [514, 542],
+     "lines": [516, 544],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2068,15 +2085,15 @@
      "docstring": "",
      "explanation": "Random cut-offs: no crash, every point booked once.",
      "calls": [
-      {"target": "leeravontuur/kern/lopend.py::Lopend.laad", "lines": [541]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [516]},
-      {"target": "tests/test_lopend.py::Scherm.saldo", "lines": [539]},
-      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [529, 539, 540]}
+      {"target": "leeravontuur/kern/lopend.py::Lopend.laad", "lines": [543]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [518]},
+      {"target": "tests/test_lopend.py::Scherm.saldo", "lines": [541]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [531, 541, 542]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [538],
+       "lines": [540],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -2086,7 +2103,7 @@
       },
       {
        "expr": "st.laat_vallen",
-       "lines": [533],
+       "lines": [535],
        "candidates": ["leeravontuur/kern/lopend.py::Stand.laat_vallen"],
        "candidates_count": 1
       }
@@ -2116,7 +2133,7 @@
      "name": "boek",
      "qualname": "TestAfgebroken.test_aap.boek",
      "kind": "nested",
-     "lines": [521, 524],
+     "lines": [523, 526],
      "params": [
       {"name": "st", "kind": "positional", "default": null, "annotation": null},
       {"name": "punten", "kind": "positional", "default": null, "annotation": null},
@@ -2129,7 +2146,7 @@
      "explanation": "Counts every point put in a pot.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "echt", "lines": [524], "candidates": [], "candidates_count": 0}
+      {"expr": "echt", "lines": [526], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -2214,7 +2231,7 @@
    "external_calls": ["range", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_lopend.py::TestAlles.test_nog_een_reeks_na_het_hervatten", "lines": [504, 505]},
+    {"caller": "tests/test_lopend.py::TestAlles.test_nog_een_reeks_na_het_hervatten", "lines": [506, 507]},
     {"caller": "tests/test_lopend.py::TestVerder.test_broodkruimel", "lines": [325]},
     {
      "caller": "tests/test_lopend.py::TestVerder.test_enter_in_het_resultaat_gaat_meteen_verder",
