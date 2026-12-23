@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/leestekst.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 312,
- "source_sha256": "c9da6620ad69baef3c817c50f543bfc9d4dfd11c9f5aa284d1710ddfe158bd1b",
+ "lines": 317,
+ "source_sha256": "240842236844d1653c45ff8e10f46738f28d24f566aeb03c34e39182589783f0",
  "purpose": "Building block TB5: a reading text with questions (Begrijpend lezen, Frans Korte teksten), drawn in the Oefenaar's screen.",
  "details": "The screen: the series on top, the text in a scrolling box (title in the border, PgUp/PgDn, wheel or a click), the sentence the question is about highlighted with ▸; the Vraag box with the question and its options, or for 'Waar staat het?' only the question (then the child picks a sentence in the text); the Tip box (the second tip scrolls to the paragraph); after checking the explanation and the sentence with the answer. The buddy only shows when the question box stays wide enough. Logic (texts, checking, misconceptions, tips) is in kern/taal/lezen.py, the model in kern/modellen.Leestekst. Same loop and storage as every input object.",
  "module_docstring": "Bouwsteen TB5 (T8, 0.62): een leestekst met vragen (Taal › Begrijpend lezen; werk/afgewerkt/taal/begrijpend-lezen.md).",
@@ -70,7 +70,7 @@
    "module": "leeravontuur.terminal.vraag_object",
    "names": ["vraag_regels"],
    "alias": null,
-   "line": 204,
+   "line": 209,
    "resolves_to": ["leeravontuur/terminal/vraag_object.py"],
    "internal": true
   }
@@ -81,7 +81,8 @@
   "tests/test_bladeren.py",
   "tests/test_f9_frans.py",
   "tests/test_t8_lezen.py",
-  "tests/test_t9_lezen.py"
+  "tests/test_t9_lezen.py",
+  "tests/test_toets_aanpassing.py"
  ],
  "module_calls": [],
  "constants": [
@@ -108,7 +109,7 @@
   },
   {
    "name": "INVOER",
-   "line": 178,
+   "line": 181,
    "value_type": "Dict",
    "value_preview": "{'leestekst': LeestekstInvoer, 'leestekst_zin': WaarInvoer}",
    "explanation": "Input name → class (leestekst, leestekst_zin)."
@@ -119,26 +120,26 @@
   {
    "name": "LeestekstInvoer",
    "qualname": "LeestekstInvoer",
-   "lines": [70, 125],
+   "lines": [73, 128],
    "bases": ["MeerkeuzeInvoer"],
    "decorators": [],
    "docstring": "Een meerkeuzevraag bij de tekst (zoals B1: de letter, ↑↓ en Enter, of een klik; geen tweede kans). Het object onthoudt ook wat de tekst doet: welke zin oplicht, welke pagina open moet, de tips.",
    "explanation": "Multiple-choice question about the text (input 'leestekst'); no second chance.",
    "attributes": [
-    {"name": "leestekst", "line": 73, "scope": "class", "value_preview": "True"},
-    {"name": "geen_tweede_kans", "line": 74, "scope": "class", "value_preview": "True"},
-    {"name": "kies_zin", "line": 75, "scope": "class", "value_preview": "False"},
-    {"name": "hint", "line": 79, "scope": "instance", "value_preview": null},
-    {"name": "tips", "line": 80, "scope": "instance", "value_preview": null},
-    {"name": "naar", "line": 82, "scope": "instance", "value_preview": null},
-    {"name": "tip_alinea", "line": 83, "scope": "instance", "value_preview": null},
-    {"name": "naar_alinea", "line": 84, "scope": "instance", "value_preview": null},
-    {"name": "gekozen_zin", "line": 85, "scope": "instance", "value_preview": null},
-    {"name": "tip_nr", "line": 99, "scope": "instance", "value_preview": null},
-    {"name": "tiptekst", "line": 100, "scope": "instance", "value_preview": null}
+    {"name": "leestekst", "line": 76, "scope": "class", "value_preview": "True"},
+    {"name": "geen_tweede_kans", "line": 77, "scope": "class", "value_preview": "True"},
+    {"name": "kies_zin", "line": 78, "scope": "class", "value_preview": "False"},
+    {"name": "hint", "line": 82, "scope": "instance", "value_preview": null},
+    {"name": "tips", "line": 83, "scope": "instance", "value_preview": null},
+    {"name": "naar", "line": 85, "scope": "instance", "value_preview": null},
+    {"name": "tip_alinea", "line": 86, "scope": "instance", "value_preview": null},
+    {"name": "naar_alinea", "line": 87, "scope": "instance", "value_preview": null},
+    {"name": "gekozen_zin", "line": 88, "scope": "instance", "value_preview": null},
+    {"name": "tip_nr", "line": 102, "scope": "instance", "value_preview": null},
+    {"name": "tiptekst", "line": 103, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/leestekst.py::WaarInvoer.__init__", "lines": [135]},
+    {"caller": "leeravontuur/terminal/leestekst.py::WaarInvoer.__init__", "lines": [138]},
     {
      "caller": "tests/test_t8_lezen.py::TestScherm.test_na_de_reeks_de_echte_uitleg_en_de_zin",
      "lines": [362]
@@ -149,7 +150,7 @@
      "name": "__init__",
      "qualname": "LeestekstInvoer.__init__",
      "kind": "method",
-     "lines": [77, 85],
+     "lines": [80, 88],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -160,16 +161,16 @@
      "docstring": "",
      "explanation": "Multiple choice plus the reading state: tips, the sentence to bring into view (the highlighted one), the paragraph to scroll to after tip 2.",
      "calls": [
-      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.__init__", "lines": [78]},
-      {"target": "leeravontuur/terminal/leestekst.py::LeestekstInvoer.eerste_licht", "lines": [82]}
+      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.__init__", "lines": [81]},
+      {"target": "leeravontuur/terminal/leestekst.py::LeestekstInvoer.eerste_licht", "lines": [85]}
      ],
      "unresolved_calls": [
-      {"expr": "o.tips", "lines": [80], "candidates": [], "candidates_count": 18}
+      {"expr": "o.tips", "lines": [83], "candidates": [], "candidates_count": 18}
      ],
      "external_calls": ["list", "super"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/leestekst.py::WaarInvoer.__init__", "lines": [135]},
+      {"caller": "leeravontuur/terminal/leestekst.py::WaarInvoer.__init__", "lines": [138]},
       {
        "caller": "tests/test_t8_lezen.py::TestScherm.test_na_de_reeks_de_echte_uitleg_en_de_zin",
        "lines": [362]
@@ -180,7 +181,7 @@
      "name": "tips_op",
      "qualname": "LeestekstInvoer.tips_op",
      "kind": "property",
-     "lines": [88, 89],
+     "lines": [91, 92],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -198,7 +199,7 @@
      "name": "eerste_licht",
      "qualname": "LeestekstInvoer.eerste_licht",
      "kind": "method",
-     "lines": [91, 92],
+     "lines": [94, 95],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -211,14 +212,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/leestekst.py::LeestekstInvoer.__init__", "lines": [82]}
+      {"caller": "leeravontuur/terminal/leestekst.py::LeestekstInvoer.__init__", "lines": [85]}
      ]
     },
     {
      "name": "hulp",
      "qualname": "LeestekstInvoer.hulp",
      "kind": "method",
-     "lines": [94, 104],
+     "lines": [97, 107],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null}
@@ -229,10 +230,10 @@
      "explanation": "F1: the next tip (the last stays; one more F1 opens the Leerstof); tip 2 scrolls its paragraph to the top.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "o.tip", "lines": [98], "candidates": [], "candidates_count": 56},
+      {"expr": "o.tip", "lines": [101], "candidates": [], "candidates_count": 56},
       {
        "expr": "self.o.alinea",
-       "lines": [101],
+       "lines": [104],
        "candidates": ["leeravontuur/kern/taal/lezen.py::TekstenLezen.alinea"],
        "candidates_count": 1
       }
@@ -245,7 +246,7 @@
      "name": "knoppen",
      "qualname": "LeestekstInvoer.knoppen",
      "kind": "method",
-     "lines": [106, 108],
+     "lines": [109, 111],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -263,7 +264,7 @@
      "name": "zin_rol",
      "qualname": "LeestekstInvoer.zin_rol",
      "kind": "method",
-     "lines": [110, 118],
+     "lines": [113, 121],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "n", "kind": "positional", "default": null, "annotation": null},
@@ -275,20 +276,20 @@
      "docstring": "(rol, teken in de kantlijn) van zin n, of None (gewoon).",
      "explanation": "(role, margin mark) of a sentence: highlighted while answering; after checking the source sentence; None for a plain sentence.",
      "calls": [
-      {"target": "leeravontuur/terminal/leestekst.py::LeestekstInvoer.toon_bron", "lines": [114]}
+      {"target": "leeravontuur/terminal/leestekst.py::LeestekstInvoer.toon_bron", "lines": [117]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/leestekst.py::WaarInvoer.zin_rol", "lines": [151]}
+      {"caller": "leeravontuur/terminal/leestekst.py::WaarInvoer.zin_rol", "lines": [154]}
      ]
     },
     {
      "name": "toon_bron",
      "qualname": "LeestekstInvoer.toon_bron",
      "kind": "method",
-     "lines": [120, 122],
+     "lines": [123, 125],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -301,14 +302,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/leestekst.py::LeestekstInvoer.zin_rol", "lines": [114]}
+      {"caller": "leeravontuur/terminal/leestekst.py::LeestekstInvoer.zin_rol", "lines": [117]}
      ]
     },
     {
      "name": "zin_zone",
      "qualname": "LeestekstInvoer.zin_zone",
      "kind": "method",
-     "lines": [124, 125],
+     "lines": [127, 128],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "n", "kind": "positional", "default": null, "annotation": null}
@@ -328,19 +329,19 @@
   {
    "name": "WaarInvoer",
    "qualname": "WaarInvoer",
-   "lines": [128, 175],
+   "lines": [131, 178],
    "bases": ["LeestekstInvoer"],
    "decorators": [],
    "docstring": "Waar staat het? Kies de zin waar het antwoord staat: ↑↓ (de zin licht op en komt in beeld), Enter, of een klik op de zin. Hier wel een tweede kans (er zijn veel zinnen).",
    "explanation": "'Waar staat het?': choose the sentence (input 'leestekst_zin'); with a second chance.",
    "attributes": [
-    {"name": "geen_tweede_kans", "line": 131, "scope": "class", "value_preview": "False"},
-    {"name": "kies_zin", "line": 132, "scope": "class", "value_preview": "True"},
-    {"name": "zin", "line": 136, "scope": "instance", "value_preview": null},
-    {"name": "zichtbaar", "line": 137, "scope": "instance", "value_preview": null},
-    {"name": "aantal", "line": 138, "scope": "instance", "value_preview": null},
-    {"name": "naar", "line": 139, "scope": "instance", "value_preview": null},
-    {"name": "gekozen_zin", "line": 174, "scope": "instance", "value_preview": null}
+    {"name": "geen_tweede_kans", "line": 134, "scope": "class", "value_preview": "False"},
+    {"name": "kies_zin", "line": 135, "scope": "class", "value_preview": "True"},
+    {"name": "zin", "line": 139, "scope": "instance", "value_preview": null},
+    {"name": "zichtbaar", "line": 140, "scope": "instance", "value_preview": null},
+    {"name": "aantal", "line": 141, "scope": "instance", "value_preview": null},
+    {"name": "naar", "line": 142, "scope": "instance", "value_preview": null},
+    {"name": "gekozen_zin", "line": 177, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "tests/test_t8_lezen.py::TestScherm.test_de_cursor_volgt_het_bladeren", "lines": [373]}
@@ -350,7 +351,7 @@
      "name": "__init__",
      "qualname": "WaarInvoer.__init__",
      "kind": "method",
-     "lines": [134, 139],
+     "lines": [137, 142],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -361,7 +362,7 @@
      "docstring": "",
      "explanation": "Sentence choice: cursor on the first sentence, the number of sentences, the visible set filled in by the screen.",
      "calls": [
-      {"target": "leeravontuur/terminal/leestekst.py::LeestekstInvoer.__init__", "lines": [135]}
+      {"target": "leeravontuur/terminal/leestekst.py::LeestekstInvoer.__init__", "lines": [138]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len", "set", "sum", "super"],
@@ -374,7 +375,7 @@
      "name": "regels",
      "qualname": "WaarInvoer.regels",
      "kind": "method",
-     "lines": [141, 142],
+     "lines": [144, 145],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null}
@@ -393,7 +394,7 @@
      "name": "knoppen",
      "qualname": "WaarInvoer.knoppen",
      "kind": "method",
-     "lines": [144, 146],
+     "lines": [147, 149],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -411,7 +412,7 @@
      "name": "zin_rol",
      "qualname": "WaarInvoer.zin_rol",
      "kind": "method",
-     "lines": [148, 151],
+     "lines": [151, 154],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "n", "kind": "positional", "default": null, "annotation": null},
@@ -423,7 +424,7 @@
      "docstring": "",
      "explanation": "While answering the sentence under the cursor; after checking ✔ the source and ✘ the chosen sentence.",
      "calls": [
-      {"target": "leeravontuur/terminal/leestekst.py::LeestekstInvoer.zin_rol", "lines": [151]}
+      {"target": "leeravontuur/terminal/leestekst.py::LeestekstInvoer.zin_rol", "lines": [154]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
@@ -434,7 +435,7 @@
      "name": "zin_zone",
      "qualname": "WaarInvoer.zin_zone",
      "kind": "method",
-     "lines": [153, 154],
+     "lines": [156, 157],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "n", "kind": "positional", "default": null, "annotation": null}
@@ -453,7 +454,7 @@
      "name": "toets",
      "qualname": "WaarInvoer.toets",
      "kind": "method",
-     "lines": [156, 171],
+     "lines": [159, 174],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -463,7 +464,7 @@
      "docstring": "",
      "explanation": "A click answers with that sentence; ↑↓ move (from what is in view after scrolling) and bring it into view; Enter answers.",
      "calls": [
-      {"target": "leeravontuur/terminal/leestekst.py::WaarInvoer.klaar", "lines": [160, 170]}
+      {"target": "leeravontuur/terminal/leestekst.py::WaarInvoer.klaar", "lines": [163, 173]}
      ],
      "unresolved_calls": [],
      "external_calls": ["isinstance", "max", "min"],
@@ -474,7 +475,7 @@
      "name": "klaar",
      "qualname": "WaarInvoer.klaar",
      "kind": "method",
-     "lines": [173, 175],
+     "lines": [176, 178],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -487,7 +488,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/leestekst.py::WaarInvoer.toets", "lines": [160, 170]}
+      {"caller": "leeravontuur/terminal/leestekst.py::WaarInvoer.toets", "lines": [163, 173]}
      ]
     }
    ]
@@ -495,14 +496,15 @@
   {
    "name": "LeestekstScherm",
    "qualname": "LeestekstScherm",
-   "lines": [181, 312],
+   "lines": [184, 317],
    "bases": [],
    "decorators": [],
    "docstring": "Voor de Oefenaar (mengklasse van OefenScherm): het scherm van een leestekst.",
    "explanation": "Mixin of OefenScherm that draws the reading-text screen.",
    "attributes": [
-    {"name": "tekst_open", "line": 183, "scope": "class", "value_preview": "(None, 0)"},
-    {"name": "tekst_open", "line": 293, "scope": "instance", "value_preview": null}
+    {"name": "tekst_open", "line": 186, "scope": "class", "value_preview": "(None, 0)"},
+    {"name": "luchtig", "line": 188, "scope": "class", "value_preview": "False"},
+    {"name": "tekst_open", "line": 298, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -510,7 +512,7 @@
      "name": "indeling_leestekst",
      "qualname": "LeestekstScherm.indeling_leestekst",
      "kind": "method",
-     "lines": [185, 192],
+     "lines": [190, 197],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -519,18 +521,18 @@
      "docstring": "",
      "explanation": "The layout of the screen; without the buddy when the left part would get narrower than TEKST_MIN.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [189, 191]}
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [194, 196]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.klokvenster.toont",
-       "lines": [188],
+       "lines": [193],
        "candidates": ["leeravontuur/terminal/venster.py::Klokvenster.toont"],
        "candidates_count": 1
       },
       {
        "expr": "s.maat",
-       "lines": [187],
+       "lines": [192],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
         "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -542,14 +544,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [198]}
+      {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [203]}
      ]
     },
     {
      "name": "teken_leestekst",
      "qualname": "LeestekstScherm.teken_leestekst",
      "kind": "method",
-     "lines": [194, 269],
+     "lines": [199, 274],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -575,25 +577,25 @@
      "docstring": "",
      "explanation": "Draws the whole screen: measures the question box and the tip or explanation box, gives the text the rest (dropping the hint, then shortening the bottom box when needed), then draws text, question, message, tip or explanation and the buddy.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [235, 236, 237]},
-      {"target": "leeravontuur/terminal/leestekst.py::LeestekstScherm.indeling_leestekst", "lines": [198]},
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [240, 241, 242]},
+      {"target": "leeravontuur/terminal/leestekst.py::LeestekstScherm.indeling_leestekst", "lines": [203]},
       {
        "target": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst.rest",
-       "lines": [223, 225, 227, 229, 232, 233]
+       "lines": [228, 230, 232, 234, 237, 238]
       },
-      {"target": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_tekstvak", "lines": [266]},
-      {"target": "leeravontuur/terminal/tekst.py::hint_regels", "lines": [209]},
-      {"target": "leeravontuur/terminal/tekst.py::melding_regels", "lines": [208]},
-      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [212]},
-      {"target": "leeravontuur/terminal/tekst.py::uitleg_regels", "lines": [215]},
-      {"target": "leeravontuur/terminal/vak.py::melding_hint", "lines": [252]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [240]},
-      {"target": "leeravontuur/terminal/vraag_object.py::vraag_regels", "lines": [205]}
+      {"target": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_tekstvak", "lines": [271]},
+      {"target": "leeravontuur/terminal/tekst.py::hint_regels", "lines": [214]},
+      {"target": "leeravontuur/terminal/tekst.py::melding_regels", "lines": [213]},
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [217]},
+      {"target": "leeravontuur/terminal/tekst.py::uitleg_regels", "lines": [220]},
+      {"target": "leeravontuur/terminal/vak.py::melding_hint", "lines": [257]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [245]},
+      {"target": "leeravontuur/terminal/vraag_object.py::vraag_regels", "lines": [210]}
      ],
      "unresolved_calls": [
       {
        "expr": "obj.plaats",
-       "lines": [201],
+       "lines": [206],
        "candidates": [
         "leeravontuur/kern/modellen.py::Rooster.plaats",
         "leeravontuur/terminal/invoer.py::Plaats.plaats",
@@ -602,11 +604,11 @@
        ],
        "candidates_count": 4
       },
-      {"expr": "obj.regels", "lines": [206], "candidates": [], "candidates_count": 11},
-      {"expr": "obj.teken", "lines": [248], "candidates": [], "candidates_count": 17},
+      {"expr": "obj.regels", "lines": [211], "candidates": [], "candidates_count": 11},
+      {"expr": "obj.teken", "lines": [253], "candidates": [], "candidates_count": 17},
       {
        "expr": "s.cursor",
-       "lines": [269],
+       "lines": [274],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -616,25 +618,25 @@
       },
       {
        "expr": "s.put",
-       "lines": [243, 244],
+       "lines": [248, 249],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "self.taal",
-       "lines": [197, 207, 210, 214, 261],
+       "lines": [202, 212, 215, 219, 266],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.taal"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_maatje",
-       "lines": [268],
+       "lines": [273],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_reeks",
-       "lines": [202],
+       "lines": [207],
        "candidates": [
         "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.teken_reeks",
         "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_reeks",
@@ -644,19 +646,19 @@
       },
       {
        "expr": "self.teken_tipvak",
-       "lines": [259, 261, 264],
+       "lines": [264, 266, 269],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_uitleg",
-       "lines": [257],
+       "lines": [262],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg"],
        "candidates_count": 1
       },
       {
        "expr": "self.vraag_titel",
-       "lines": [239],
+       "lines": [244],
        "candidates": [
         "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_titel",
         "leeravontuur/terminal/oefenscherm.py::OefenScherm.vraag_titel",
@@ -675,7 +677,7 @@
      "name": "rest",
      "qualname": "LeestekstScherm.teken_leestekst.rest",
      "kind": "nested",
-     "lines": [220, 221],
+     "lines": [225, 226],
      "params": [],
      "returns": null,
      "decorators": [],
@@ -688,7 +690,7 @@
      "called_by": [
       {
        "caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst",
-       "lines": [223, 225, 227, 229, 232, 233]
+       "lines": [228, 230, 232, 234, 237, 238]
       }
      ]
     },
@@ -696,7 +698,7 @@
      "name": "teken_tekstvak",
      "qualname": "LeestekstScherm.teken_tekstvak",
      "kind": "method",
-     "lines": [271, 312],
+     "lines": [276, 317],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "obj", "kind": "positional", "default": null, "annotation": null},
@@ -709,19 +711,19 @@
      "docstring": "Eén pagina van de tekst in haar vak. Bij een volgende vraag over dezelfde tekst ligt ze nog open op de pagina waar het kind was, tenzij de vraag, tip 2, de cursor of de uitslag een andere pagina nodig heeft.",
      "explanation": "One page of the text; opens where the child was, or where the question, tip 2, the cursor or the result needs it.",
      "calls": [
-      {"target": "leeravontuur/terminal/leestekst.py::paginas_van", "lines": [275]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [294]}
+      {"target": "leeravontuur/terminal/leestekst.py::paginas_van", "lines": [280]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [299]}
      ],
      "unresolved_calls": [
       {
        "expr": "obj.toon_bron",
-       "lines": [281],
+       "lines": [286],
        "candidates": ["leeravontuur/terminal/leestekst.py::LeestekstInvoer.toon_bron"],
        "candidates_count": 1
       },
       {
        "expr": "obj.zin_rol",
-       "lines": [301],
+       "lines": [306],
        "candidates": [
         "leeravontuur/terminal/leestekst.py::LeestekstInvoer.zin_rol",
         "leeravontuur/terminal/leestekst.py::WaarInvoer.zin_rol"
@@ -730,23 +732,23 @@
       },
       {
        "expr": "obj.zin_zone",
-       "lines": [303],
+       "lines": [308],
        "candidates": [
         "leeravontuur/terminal/leestekst.py::LeestekstInvoer.zin_zone",
         "leeravontuur/terminal/leestekst.py::WaarInvoer.zin_zone"
        ],
        "candidates_count": 2
       },
-      {"expr": "rand", "lines": [312], "candidates": [], "candidates_count": 0},
+      {"expr": "rand", "lines": [317], "candidates": [], "candidates_count": 0},
       {
        "expr": "s.put",
-       "lines": [302, 311],
+       "lines": [307, 316],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.zones.voeg",
-       "lines": [304],
+       "lines": [309],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -757,7 +759,7 @@
       },
       {
        "expr": "self.pagina",
-       "lines": [292],
+       "lines": [297],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.pagina"],
        "candidates_count": 1
       }
@@ -765,7 +767,7 @@
      "external_calls": ["enumerate", "getattr", "len", "next"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [266]}
+      {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [271]}
      ]
     }
    ]
@@ -776,23 +778,24 @@
    "name": "regels_van",
    "qualname": "regels_van",
    "kind": "function",
-   "lines": [32, 61],
+   "lines": [32, 64],
    "params": [
     {"name": "model", "kind": "positional", "default": null, "annotation": null},
-    {"name": "breed", "kind": "positional", "default": null, "annotation": null}
+    {"name": "breed", "kind": "positional", "default": null, "annotation": null},
+    {"name": "luchtig", "kind": "positional", "default": "False", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
    "docstring": "De tekst als regels om te tekenen: [(stukken, alinea)] met stukken = [(tekst, zin-nummer)]; tussen twee alinea's een lege regel (stukken = []). Een gewone alinea loopt door (afgebroken op breed), een lijst (tabel, opsomming) houdt een rege…",
    "explanation": "The text as lines to draw [(pieces, paragraph)], each piece tagged with its sentence number; ordinary paragraphs wrap, a list keeps one line per sentence, a blank line between paragraphs.",
    "calls": [
-    {"target": "leeravontuur/terminal/tekst.py::leesbaar", "lines": [43, 48]}
+    {"target": "leeravontuur/terminal/tekst.py::leesbaar", "lines": [43, 51]}
    ],
    "unresolved_calls": [],
    "external_calls": ["enumerate", "len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/leestekst.py::paginas_van", "lines": [66]},
+    {"caller": "leeravontuur/terminal/leestekst.py::paginas_van", "lines": [69]},
     {"caller": "tests/test_f9_frans.py::TestAsciiOveral.test_leestekst", "lines": [121]},
     {
      "caller": "tests/test_t8_lezen.py::TestRegels.test_de_tekst_breekt_af_en_houdt_de_zinnen",
@@ -812,23 +815,24 @@
    "name": "paginas_van",
    "qualname": "paginas_van",
    "kind": "function",
-   "lines": [64, 67],
+   "lines": [67, 70],
    "params": [
-    {"name": "model", "kind": "positional", "default": null, "annotation": null}
+    {"name": "model", "kind": "positional", "default": null, "annotation": null},
+    {"name": "luchtig", "kind": "positional", "default": "False", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
    "docstring": "(de regels van `regels_van`, de pagina's [(van, tot)]): alleen hele alinea's op een pagina.",
    "explanation": "The lines of a text and its fixed pages (the same on every screen).",
    "calls": [
-    {"target": "leeravontuur/kern/bladeren.py::paginas", "lines": [67]},
-    {"target": "leeravontuur/terminal/leestekst.py::regels_van", "lines": [66]}
+    {"target": "leeravontuur/kern/bladeren.py::paginas", "lines": [70]},
+    {"target": "leeravontuur/terminal/leestekst.py::regels_van", "lines": [69]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_tekstvak", "lines": [275]},
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_tekstvak", "lines": [280]},
     {
      "caller": "tests/test_bladeren.py::TestLeesteksten.test_elke_tekst_heeft_alleen_hele_alineas_op_een_pagina",
      "lines": [67]
@@ -841,7 +845,9 @@
     {
      "caller": "tests/test_t8_lezen.py::TestScherm.test_tip_2_slaat_de_pagina_open_met_een_pijl",
      "lines": [295]
-    }
+    },
+    {"caller": "tests/test_toets_aanpassing.py::MeerLucht.controleer", "lines": [185, 186]},
+    {"caller": "tests/test_toets_aanpassing.py::MeerLucht.toont", "lines": [216]}
    ]
   }
  ]

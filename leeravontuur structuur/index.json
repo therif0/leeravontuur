@@ -3,8 +3,8 @@
  "based_on_commit": "b7592d2",
  "note": "Every tracked file of the repository (except this folder). 'explained: false' = generated or legal text, listed only.",
  "counts": {
-  "files": 910,
-  "explained": 725,
+  "files": 912,
+  "explained": 727,
   "not_explained": 185
  },
  "files": [
@@ -57,7 +57,7 @@
    "path": "CHANGELOG.md",
    "kind": "markdown",
    "layer": "root",
-   "lines": 1994,
+   "lines": 2004,
    "explained": true,
    "purpose": "The changelog in plain language: what changed per version for the child and the parent, newest first (0.28.0 down to 0.11).",
    "counterpart": "leeravontuur structuur/CHANGELOG.md.json",
@@ -75,7 +75,7 @@
     "werk/afgewerkt/ci-niveaus.md",
     "werk/afgewerkt/schermen-inventaris.md"
    ],
-   "words": 28056
+   "words": 28184
   },
   {
    "path": "CLAUDE.md",
@@ -265,7 +265,7 @@
    "path": "docs/architectuur.md",
    "kind": "markdown",
    "layer": "docs",
-   "lines": 712,
+   "lines": 716,
    "explained": true,
    "purpose": "The architecture in detail: the long-form rules that CLAUDE.md summarises.",
    "counterpart": "leeravontuur structuur/docs/architectuur.md.json",
@@ -286,7 +286,7 @@
     "werk/afgewerkt/schermen.md",
     "werk/afgewerkt/schermgrootte.md"
    ],
-   "words": 10339
+   "words": 10392
   },
   {
    "path": "docs/bijbel.md",
@@ -2152,7 +2152,7 @@
     "docs/handleiding/startargumenten.md",
     "docs/handleiding/zeg-het-ons.md"
    ],
-   "words": 2134
+   "words": 2147
   },
   {
    "path": "docs/handleiding/problemen-oplossen.md",
@@ -2568,7 +2568,7 @@
    "path": "docs/testlijst.md",
    "kind": "markdown",
    "layer": "docs",
-   "lines": 450,
+   "lines": 452,
    "explained": true,
    "purpose": "The parent's test list (about 15 minutes) to go through after each new version: a checklist per area.",
    "counterpart": "leeravontuur structuur/docs/testlijst.md.json",
@@ -2586,7 +2586,7 @@
     "werk/afgewerkt/schermgrootte.md",
     "werk/zelfstandig.md"
    ],
-   "words": 7164
+   "words": 7202
   },
   {
    "path": "docs/todo.md",
@@ -7363,6 +7363,7 @@
     "tests/test_taal_zinsontleding.py",
     "tests/test_taaldossier.py",
     "tests/test_taalvakken.py",
+    "tests/test_toets_aanpassing.py",
     "tests/test_toets_afname.py",
     "tests/test_zelf_schrijven.py",
     "tests/test_zinnenmachine_betekenis.py"
@@ -7458,7 +7459,8 @@
     "tests/test_frans_in_het_frans.py",
     "tests/test_lopend.py",
     "tests/test_t8_lezen.py",
-    "tests/test_t9_lezen.py"
+    "tests/test_t9_lezen.py",
+    "tests/test_toets_aanpassing.py"
    ],
    "functions": 37,
    "classes": 2
@@ -7843,6 +7845,7 @@
     "leeravontuur/terminal/schermen/toetsverslag.py",
     "leeravontuur/terminal/toetsoefenaar.py",
     "leeravontuur/terminal/toezicht.py",
+    "tests/test_toets_aanpassing.py",
     "tests/test_toets_afname.py",
     "tests/test_toets_bouwer.py",
     "tests/test_toets_delen.py",
@@ -7858,7 +7861,7 @@
    "path": "leeravontuur/kern/toetsen/aanpassing.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 67,
+   "lines": 76,
    "explained": true,
    "purpose": "What a child gets differently in a test: the measure, never the reason.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/toetsen/aanpassing.py.json",
@@ -7869,6 +7872,7 @@
     "leeravontuur/terminal/schermen/ouder.py",
     "leeravontuur/terminal/schermen/toetsklas.py",
     "leeravontuur/terminal/schermen/toetsstart.py",
+    "tests/test_toets_aanpassing.py",
     "tests/test_toets_klas.py"
    ],
    "functions": 10,
@@ -7901,7 +7905,7 @@
    "path": "leeravontuur/kern/toetsen/afname.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 319,
+   "lines": 327,
    "explained": true,
    "purpose": "A child takes a test: what is stored per child, test and question.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/toetsen/afname.py.json",
@@ -7926,13 +7930,14 @@
     "leeravontuur/terminal/schermen/toetsstart.py",
     "leeravontuur/terminal/schermen/toetsverslag.py",
     "leeravontuur/terminal/toetsoefenaar.py",
+    "tests/test_toets_aanpassing.py",
     "tests/test_toets_afname.py",
     "tests/test_toets_bouwer.py",
     "tests/test_toets_klas.py",
     "tests/test_toets_toezicht.py",
     "tests/test_toets_verslag.py"
    ],
-   "functions": 43,
+   "functions": 44,
    "classes": 2
   },
   {
@@ -8029,6 +8034,7 @@
     "leeravontuur/terminal/schermen/toetsdeur.py",
     "leeravontuur/terminal/schermen/toetsstart.py",
     "leeravontuur/terminal/toetsoefenaar.py",
+    "tests/test_toets_aanpassing.py",
     "tests/test_toets_afname.py",
     "tests/test_toets_bouwer.py",
     "tests/test_toets_kern.py",
@@ -8156,7 +8162,7 @@
    "path": "leeravontuur/kern/toetsen/recept.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 378,
+   "lines": 392,
    "explained": true,
    "purpose": "Makes a test, and makes exactly the same test again from its recipe on another computer.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/toetsen/recept.py.json",
@@ -8177,6 +8183,7 @@
     "leeravontuur/terminal/schermen/toetsbouwer.py",
     "leeravontuur/terminal/schermen/toetsdelen.py",
     "leeravontuur/terminal/schermen/toetsdeur.py",
+    "tests/test_toets_aanpassing.py",
     "tests/test_toets_afname.py",
     "tests/test_toets_bouwer.py",
     "tests/test_toets_delen.py",
@@ -8185,14 +8192,14 @@
     "tests/test_toets_toezicht.py",
     "tests/test_toets_verslag.py"
    ],
-   "functions": 27,
+   "functions": 28,
    "classes": 5
   },
   {
    "path": "leeravontuur/kern/toetsen/resultaat.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 238,
+   "lines": 250,
    "explained": true,
    "purpose": "What a handed-in test says: points, corrections, release.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/toetsen/resultaat.py.json",
@@ -8207,18 +8214,37 @@
     "leeravontuur/kern/toetsen/afname.py",
     "leeravontuur/kern/toetsen/controles.py",
     "leeravontuur/kern/toetsen/matrijs.py",
-    "leeravontuur/kern/toetsen/publicatie.py"
+    "leeravontuur/kern/toetsen/publicatie.py",
+    "leeravontuur/kern/toetsen/spelfout.py"
    ],
    "imported_by": [
     "leeravontuur/kern/toetsen/toetsmap.py",
     "leeravontuur/kern/toetsen/verslag.py",
+    "leeravontuur/terminal/resultaatoefenaar.py",
     "leeravontuur/terminal/schermen/toetsstart.py",
     "leeravontuur/terminal/schermen/toetsverslag.py",
+    "tests/test_toets_aanpassing.py",
     "tests/test_toets_klas.py",
     "tests/test_toets_verslag.py"
    ],
-   "functions": 22,
+   "functions": 24,
    "classes": 1
+  },
+  {
+   "path": "leeravontuur/kern/toetsen/spelfout.py",
+   "kind": "python",
+   "layer": "kern",
+   "lines": 30,
+   "explained": true,
+   "purpose": "Is a wrong answer perhaps only a spelling mistake?",
+   "counterpart": "leeravontuur structuur/leeravontuur/kern/toetsen/spelfout.py.json",
+   "imports": [],
+   "imported_by": [
+    "leeravontuur/kern/toetsen/resultaat.py",
+    "tests/test_toets_aanpassing.py"
+   ],
+   "functions": 2,
+   "classes": 0
   },
   {
    "path": "leeravontuur/kern/toetsen/toetsmap.py",
@@ -8277,7 +8303,7 @@
    "path": "leeravontuur/kern/toetsen/verslag.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 260,
+   "lines": 269,
    "explained": true,
    "purpose": "The report of a test in plain words: per child, per class, on screen and as files.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/toetsen/verslag.py.json",
@@ -8296,10 +8322,11 @@
     "leeravontuur/kern/toetsen/toetsmap.py",
     "leeravontuur/terminal/resultaatoefenaar.py",
     "leeravontuur/terminal/schermen/toetsverslag.py",
+    "tests/test_toets_aanpassing.py",
     "tests/test_toets_klas.py",
     "tests/test_toets_verslag.py"
    ],
-   "functions": 20,
+   "functions": 21,
    "classes": 0
   },
   {
@@ -9270,6 +9297,7 @@
     "tests/test_taal_scherm.py",
     "tests/test_taal_werkwoorden.py",
     "tests/test_taalvakken.py",
+    "tests/test_toets_aanpassing.py",
     "tests/test_toets_afname.py",
     "tests/test_toets_bouwer.py",
     "tests/test_toets_delen.py",
@@ -9862,7 +9890,7 @@
    "path": "leeravontuur/terminal/leestekst.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 312,
+   "lines": 317,
    "explained": true,
    "purpose": "Building block TB5: a reading text with questions (Begrijpend lezen, Frans Korte teksten), drawn in the Oefenaar's screen.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/leestekst.py.json",
@@ -9884,7 +9912,8 @@
     "tests/test_bladeren.py",
     "tests/test_f9_frans.py",
     "tests/test_t8_lezen.py",
-    "tests/test_t9_lezen.py"
+    "tests/test_t9_lezen.py",
+    "tests/test_toets_aanpassing.py"
    ],
    "functions": 21,
    "classes": 3
@@ -10184,12 +10213,13 @@
    "path": "leeravontuur/terminal/resultaatoefenaar.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 58,
+   "lines": 63,
    "explained": true,
    "purpose": "A handed-in test question by question.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/resultaatoefenaar.py.json",
    "imports": [
     "leeravontuur/kern/toetsen/__init__.py",
+    "leeravontuur/kern/toetsen/resultaat.py",
     "leeravontuur/kern/toetsen/verslag.py",
     "leeravontuur/terminal/nakijkoefenaar.py"
    ],
@@ -10197,7 +10227,7 @@
     "leeravontuur/terminal/schermen/toetsverslag.py",
     "tests/test_toets_verslag.py"
    ],
-   "functions": 10,
+   "functions": 11,
    "classes": 1
   },
   {
@@ -10323,6 +10353,7 @@
     "tests/test_pdca_wiskunde2.py",
     "tests/test_schermen.py",
     "tests/test_stabiliteit.py",
+    "tests/test_toets_aanpassing.py",
     "tests/test_toets_afname.py",
     "tests/test_toets_bouwer.py",
     "tests/test_toets_delen.py",
@@ -10606,7 +10637,7 @@
     "tests/test_ouder.py",
     "tests/test_zelf_schrijven.py"
    ],
-   "functions": 60,
+   "functions": 61,
    "classes": 1
   },
   {
@@ -10792,7 +10823,7 @@
    "path": "leeravontuur/terminal/schermen/toetsklas.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 190,
+   "lines": 214,
    "explained": true,
    "purpose": "The class: test folder, test password, measures, and a child without an account.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/schermen/toetsklas.py.json",
@@ -10811,16 +10842,17 @@
    ],
    "imported_by": [
     "leeravontuur/terminal/schermen/ouder.py",
-    "leeravontuur/terminal/schermen/toetsdeur.py"
+    "leeravontuur/terminal/schermen/toetsdeur.py",
+    "tests/test_toets_aanpassing.py"
    ],
-   "functions": 11,
+   "functions": 12,
    "classes": 0
   },
   {
    "path": "leeravontuur/terminal/schermen/toetsstart.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 194,
+   "lines": 195,
    "explained": true,
    "purpose": "A child opens a test: begin, prepare, go on, or hear that it is handed in.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/schermen/toetsstart.py.json",
@@ -10855,7 +10887,7 @@
    "path": "leeravontuur/terminal/schermen/toetsverslag.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 235,
+   "lines": 240,
    "explained": true,
    "purpose": "The results of tests: for the teacher, and for the child after release.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/schermen/toetsverslag.py.json",
@@ -11119,7 +11151,7 @@
    "path": "leeravontuur/terminal/toetsoefenaar.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 297,
+   "lines": 300,
    "explained": true,
    "purpose": "The child takes a test: the same questions and panels as practice, but silent.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/toetsoefenaar.py.json",
@@ -11156,7 +11188,7 @@
    "path": "leeravontuur/terminal/toezicht.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 113,
+   "lines": 129,
    "explained": true,
    "purpose": "Supervision screens: password, reason, pause and countdown.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/toezicht.py.json",
@@ -11178,7 +11210,7 @@
     "leeravontuur/terminal/schermen/toetsverslag.py",
     "tests/test_toets_afname.py"
    ],
-   "functions": 12,
+   "functions": 14,
    "classes": 1
   },
   {
@@ -11584,6 +11616,7 @@
     "tests/test_licentie_demo.py",
     "tests/test_nieuwe_schermen.py",
     "tests/test_stopslot.py",
+    "tests/test_toets_aanpassing.py",
     "tests/test_toets_klas.py"
    ],
    "functions": 0,
@@ -13975,6 +14008,38 @@
    "classes": 2
   },
   {
+   "path": "tests/test_toets_aanpassing.py",
+   "kind": "test",
+   "layer": "tests",
+   "lines": 238,
+   "explained": true,
+   "purpose": "Tests of the measures for a child in a test.",
+   "counterpart": "leeravontuur structuur/tests/test_toets_aanpassing.py.json",
+   "imports": [
+    "leeravontuur/kern/taal/__init__.py",
+    "leeravontuur/kern/taal/lezen.py",
+    "leeravontuur/kern/toetsen/__init__.py",
+    "leeravontuur/kern/toetsen/aanpassing.py",
+    "leeravontuur/kern/toetsen/afname.py",
+    "leeravontuur/kern/toetsen/matrijs.py",
+    "leeravontuur/kern/toetsen/recept.py",
+    "leeravontuur/kern/toetsen/resultaat.py",
+    "leeravontuur/kern/toetsen/spelfout.py",
+    "leeravontuur/kern/toetsen/verslag.py",
+    "leeravontuur/terminal/__init__.py",
+    "leeravontuur/terminal/leestekst.py",
+    "leeravontuur/terminal/scherm.py",
+    "leeravontuur/terminal/schermen/toetsklas.py",
+    "tests/__init__.py",
+    "tests/test_toets_afname.py",
+    "tests/test_toets_bouwer.py",
+    "tests/test_toets_verslag.py"
+   ],
+   "imported_by": [],
+   "functions": 27,
+   "classes": 6
+  },
+  {
    "path": "tests/test_toets_afname.py",
    "kind": "test",
    "layer": "tests",
@@ -14007,6 +14072,7 @@
     "leeravontuur/terminal/zinsdelen.py"
    ],
    "imported_by": [
+    "tests/test_toets_aanpassing.py",
     "tests/test_toets_bouwer.py",
     "tests/test_toets_delen.py",
     "tests/test_toets_klas.py",
@@ -14048,6 +14114,7 @@
     "tests/test_toets_kern.py"
    ],
    "imported_by": [
+    "tests/test_toets_aanpassing.py",
     "tests/test_toets_delen.py",
     "tests/test_toets_klas.py",
     "tests/test_toets_verslag.py"
@@ -14217,6 +14284,7 @@
     "tests/test_toets_bouwer.py"
    ],
    "imported_by": [
+    "tests/test_toets_aanpassing.py",
     "tests/test_toets_klas.py"
    ],
    "functions": 37,
@@ -16446,7 +16514,7 @@
    "path": "werk/toetsen.md",
    "kind": "markdown",
    "layer": "werk",
-   "lines": 412,
+   "lines": 413,
    "explained": true,
    "purpose": "Work file (under discussion, nothing built): tests in the program, from a short quiz to an exam.",
    "counterpart": "leeravontuur structuur/werk/toetsen.md.json",
@@ -16468,6 +16536,7 @@
     "tests/test_ci_niveau.py",
     "tests/test_opgeruimd.py",
     "tests/test_pr_lus.py",
+    "tests/test_toets_aanpassing.py",
     "tests/test_toets_afname.py",
     "tests/test_toets_bouwer.py",
     "tests/test_toets_delen.py",
@@ -16477,7 +16546,7 @@
     "tests/test_toets_verslag.py",
     "werk/README.md"
    ],
-   "words": 5109
+   "words": 5115
   },
   {
    "path": "werk/vaardigheidspunten.md",

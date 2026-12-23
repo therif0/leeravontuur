@@ -15,8 +15,9 @@ from . import afname as AF
 from . import matrijs as M
 from . import resultaat as RS
 
-TEKEN = {RS.GOED: ("✔", "goed"), RS.HALF: ("½", "accent"), RS.FOUT: ("✘", "fout"), RS.LEEG: ("○", "dim")}
-HOE = {RS.GOED: "alsnog goed", RS.HALF: "half goed"}
+TEKEN = {RS.GOED: ("✔", "goed"), RS.HALF: ("½", "accent"), RS.FOUT: ("✘", "fout"), RS.LEEG: ("○", "dim"),
+         RS.SPELFOUT: ("?", "accent")}
+HOE = {RS.GOED: "alsnog goed", RS.HALF: "half goed", RS.FOUT: "toch fout", RS.SPELFOUT: "bijna juist, misschien een spelfout"}
 GEBEURTENIS = {
     AF.GESTART: "gestart", AF.PAUZE: "pauze", AF.GESTOPT: "gestopt", AF.WEG: "venster gesloten", AF.HERVAT: "hervat",
     AF.TIJD_OP: "de tijd is om", AF.INGELEVERD_ZELF: "ingeleverd", AF.AFGESLOTEN: "afgesloten door de leraar",
@@ -57,6 +58,8 @@ def stand(resultaat):
     anders = " · aanpassing" if af.aanpassing else ""
     if not resultaat.ingeleverd:
         return ("bezig" if af.loopt else "onderbroken") + anders
+    if n := resultaat.na_te_kijken:
+        anders += f" · {n} na te kijken"
     return f"{score(resultaat)} · " + ("vrijgegeven" if resultaat.vrijgegeven else "nog niet vrijgegeven") + (
         " · mag opnieuw" if resultaat.opnieuw else "") + anders
 
@@ -69,6 +72,8 @@ def regels(resultaat):
     tijd = f"{duur(af.gebruikt)} gewerkt" if not limiet else f"{duur(af.gebruikt)} van {limiet} min gewerkt"
     uit = [(f"{score(r)}  ·  {tijd}" if r.ingeleverd else f"Nog niet ingeleverd  ·  {tijd}", "bold")]
     uit += [(t, "accent") for t in _let_op(r)]
+    if n := r.na_te_kijken:
+        uit.append((f"? {n} {'antwoord is' if n == 1 else 'antwoorden zijn'} bijna juist, misschien een spelfout: beslis jij?", "accent"))
     if af.aanpassing:
         uit.append((f"Aanpassingen: {af.aanpassing.tekst}", "accent"))
     if limiet != gewoon:
@@ -137,8 +142,12 @@ def _vraag(x):
         zin += f"  (juist: {x.vraag.verwacht})"
     uit.append((f"        {zin}  ·  {duur(x.staat.tijd)}" + (f"  ·  veranderd, eerst {_vorige(x.staat)}" if x.staat.vorige else ""), "dim"))
     if x.hoe != x.eerst:
-        uit.append((f"        {HOE[x.hoe]}: {x.reden}", "accent"))
+        uit.append((f"        {verbeterd(x)}", "accent"))
     return uit
+
+
+def verbeterd(x):
+    return HOE[x.hoe] + (f": {x.reden}" if x.reden else "")
 
 
 def _vorige(staat):
@@ -152,7 +161,7 @@ def antwoord(x, wie="Antwoord"):
     a, (teken, rol) = x.staat.antwoord, TEKEN[x.eerst]
     uit = [(f"{wie}: {a['gegeven']} {teken}" if a else f"{wie}: {teken} niets ingevuld", rol)]
     if x.hoe != x.eerst:
-        uit.append((f"{TEKEN[x.hoe][0]} {HOE[x.hoe]}: {x.reden}", "accent"))
+        uit.append((f"{TEKEN[x.hoe][0]} {verbeterd(x)}", "accent"))
     if a and a["diagnose"] and x.hoe == RS.FOUT:
         uit.append((f"Denkfout: {catalogus.denkfout(a['diagnose'])}", "accent"))
     return uit

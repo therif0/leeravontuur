@@ -210,7 +210,7 @@ def _neem_terug(r, d):
         vrij, opnieuw = d["vrijgegeven"], str(d["opnieuw"])
     except (KeyError, TypeError, ValueError, AttributeError):
         return
-    if any(n not in r.afname.staten or v["hoe"] not in (RS.GOED, RS.HALF) for n, v in verbeterd.items()):
+    if any(n not in r.afname.staten or v["hoe"] not in (RS.GOED, RS.HALF, RS.FOUT) for n, v in verbeterd.items()):
         return
     if vrij and not r.vrijgegeven:
         r.verbeterd = verbeterd
@@ -263,7 +263,7 @@ def haal_op(opslag, toetsen=None):
             m = _NAAM.fullmatch(naam)
             stuk += not (m and d and _neem_werk(opslag, p, m[2], int(m[3]), d))
         for r in RS.van_toets(opslag, p.toets)[0]:
-            if opslag.van_elders(r.kind.id) and (r.vrijgegeven and not p.meteen or r.opnieuw) and not verstuur(opslag, r):
+            if opslag.van_elders(r.kind.id) and (r.vrijgegeven or r.opnieuw) and not verstuur(opslag, r):
                 raise MapWeg(WEG)
     return stuk
 

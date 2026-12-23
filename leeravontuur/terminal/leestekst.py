@@ -29,10 +29,10 @@ PAGINA_H = 7      # zoveel regels heeft een pagina hoogstens; geen alinea is lan
 KANT = "▸"        # in de kantlijn: deze zin licht op, of (na tip 2) hier staat het
 
 
-def regels_van(model, breed):
+def regels_van(model, breed, luchtig=False):
     """De tekst als regels om te tekenen: [(stukken, alinea)] met stukken = [(tekst, zin-nummer)]; tussen twee alinea's
     een lege regel (stukken = []). Een gewone alinea loopt door (afgebroken op breed), een lijst (tabel, opsomming)
-    houdt een regel per zin (te lang: afgeknipt)."""
+    houdt een regel per zin (te lang: afgeknipt). luchtig = elke zin op een nieuwe regel, met een lege regel ertussen."""
     uit, n, na_kop = [], 0, False
     for a, (lijst, zinnen) in enumerate(model.alineas):
         if uit and not na_kop:  # een tussentitel staat direct boven zijn alinea
@@ -45,6 +45,9 @@ def regels_van(model, breed):
             continue
         regel, lang = [], 0
         for z in zinnen:
+            if luchtig and regel:
+                uit += [(regel, a), ([], a)]
+                regel, lang = [], 0
             for woord in leesbaar(z).split():   # ASCII: sœur als soeur, vóór het meten (#177)
                 extra = len(woord) + (1 if lang else 0)
                 if lang and lang + extra > breed:
@@ -61,9 +64,9 @@ def regels_van(model, breed):
     return uit
 
 
-def paginas_van(model):
+def paginas_van(model, luchtig=False):
     """(de regels van `regels_van`, de pagina's [(van, tot)]): alleen hele alinea's op een pagina."""
-    lijnen = regels_van(model, TEKST_B)
+    lijnen = regels_van(model, TEKST_B, luchtig)
     return lijnen, BL.paginas([not stukken for stukken, _ in lijnen], PAGINA_H)
 
 
@@ -182,6 +185,8 @@ class LeestekstScherm:
     """Voor de Oefenaar (mengklasse van OefenScherm): het scherm van een leestekst."""
     tekst_open = (None, 0)  # (de titel, de regel waar de pagina begint): de tekst die nog open ligt
 
+    luchtig = False           # een lege regel tussen de zinnen (een toets met die aanpassing)
+
     def indeling_leestekst(self):
         s = self.s
         h, w = s.maat()
@@ -272,7 +277,7 @@ class LeestekstScherm:
         """Eén pagina van de tekst in haar vak. Bij een volgende vraag over dezelfde tekst ligt ze nog open op de
         pagina waar het kind was, tenzij de vraag, tip 2, de cursor of de uitslag een andere pagina nodig heeft."""
         s, b = self.s, r.binnen
-        lijnen, bladen = paginas_van(obj.m)
+        lijnen, bladen = paginas_van(obj.m, self.luchtig)
         eerste = {}  # zin -> de eerste regel waar ze staat
         for i, (stukken, _) in enumerate(lijnen):
             for _, n in stukken:

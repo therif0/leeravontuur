@@ -156,7 +156,6 @@ class DeKlas(Klas):
         r.geef_vrij()
         TM.verstuur(a, r)
         self.assertTrue(self.lijst(p)[0].vrijgegeven)
-        self.assertEqual(self.bestanden("terug"), [])
 
     def test_een_ander_uur_of_wachtwoord(self):
         """De computer van een kind neemt altijd wat er nu in de map staat, ook als het de toets al eens opende."""
@@ -395,7 +394,8 @@ class Schermen(Klas):
 
     def test_aanpassingen_bij_de_toets(self):
         p = self.klastoets(limiet=20)
-        self.speel([*self.LERAAR, ord("2"), ord("1"), ord("4"), ord("1"), ord("2"), ENTER, ord("2"), *typ("7"), ENTER, ord("4"), *typ("30"), ENTER, ENTER])
+        self.speel([*self.LERAAR, ord("2"), ord("1"), ord("4"), ord("1"), ord("1"), ord("2"), ESC, ENTER, ord("2"), *typ("7"), ENTER, ord("1"), ord("5"),
+                    *typ("30"), ENTER, ESC, ENTER])
         self.assertEqual(PB.laad(self.leraar, p.id).aanpassingen, {self.mila.id: {"tijd": 25}, "7": {"tijd": 30}})
         o, = self.computer()
         self.assertEqual(TM.zoek(o, p.id).aanpassingen["7"], {"tijd": 30})

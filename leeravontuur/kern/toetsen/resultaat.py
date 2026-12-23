@@ -17,15 +17,17 @@ from . import afname as AF
 from . import controles
 from . import matrijs as M
 from . import publicatie as PB
+from . import spelfout
 
 RESULTAAT = "toetsresultaat"
 MODUS = "toets"                  # zo staan de antwoorden na het vrijgeven in de tabel `antwoorden`
 GOED, HALF, FOUT, LEEG = "goed", "half", "fout", "leeg"
-DEEL = {GOED: Fraction(1), HALF: Fraction(1, 2), FOUT: Fraction(0), LEEG: Fraction(0)}
+SPELFOUT = "spelfout?"           # bijna juist, bij een kind bij wie een spelfout niet telt: de leraar beslist
+DEEL = {GOED: Fraction(1), HALF: Fraction(1, 2), FOUT: Fraction(0), LEEG: Fraction(0), SPELFOUT: Fraction(0)}
 ZIT_GOED, BIJNA, NOG_OEFENEN, WEINIG = "zit goed", "bijna", "nog oefenen", "te weinig vragen om iets te zeggen"
 VANAF = ((Fraction(4, 5), ZIT_GOED), (Fraction(3, 5), BIJNA))    # anders NOG_OEFENEN
 
-# hoe: GOED, HALF, FOUT of LEEG, zoals de leraar het verbeterde; eerst = wat het programma zei
+# hoe: GOED, HALF, FOUT, LEEG of SPELFOUT, zoals de leraar het verbeterde; eerst = wat het programma zei
 Regel = namedtuple("Regel", "nummer stuk vraag staat hoe eerst reden punten meest")
 Groep = namedtuple("Groep", "naam gehaald meest aantal zekerheid woord denkfouten")
 Stop = namedtuple("Stop", "wat begin einde seconden reden")            # een pauze of onderbreking
@@ -70,9 +72,19 @@ class Resultaat:
             staat = self.afname.staten[nummer]
             eerst = LEEG if not staat.antwoord else GOED if staat.antwoord["goed"] else FOUT
             anders = self.verbeterd.get(nummer) or {}
-            hoe, meest = anders.get("hoe") or eerst, self.toets.matrijs.regels[stuk.regel].punten
+            hoe, meest = anders.get("hoe") or (SPELFOUT if self._misschien(stuk, v, staat) else eerst), self.toets.matrijs.regels[stuk.regel].punten
             uit.append(Regel(nummer, stuk, v, staat, hoe, eerst, anders.get("reden") or "", DEEL[hoe] * meest, meest))
         return uit
+
+    def _misschien(self, stuk, vraag, staat):
+        """Na het vrijgeven is wat de leraar niet verbeterde gewoon fout."""
+        return bool(self.afname.aanpassing.spelfout and not self.vrijgegeven and staat.antwoord) and spelfout.misschien(
+            vraag, self.toets.matrijs.regels[stuk.regel].vaardigheid, staat.antwoord)
+
+    @property
+    def na_te_kijken(self):
+        """Hoeveel antwoorden op de leraar wachten: misschien alleen een spelfout."""
+        return sum(r.hoe == SPELFOUT for r in self.regels) if self.ingeleverd else 0
 
     @property
     def score(self):
@@ -116,7 +128,7 @@ class Resultaat:
     # ---- wat de leraar doet ----
 
     def verbeter(self, nummer, hoe, reden):
-        """Alsnog goed of half goed, met een reden. hoe = "": terug naar wat het programma zei. Na het vrijgeven kan het niet meer."""
+        """Alsnog goed of half goed, met een reden; of toch fout, bij een mogelijke spelfout. hoe = "": terug naar wat het programma zei. Na het vrijgeven kan het niet meer."""
         if self.vrijgegeven:
             raise ValueError("al vrijgegeven")
         if hoe:

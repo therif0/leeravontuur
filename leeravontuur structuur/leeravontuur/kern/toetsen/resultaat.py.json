@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/toetsen/resultaat.py",
  "kind": "python",
  "layer": "kern",
- "lines": 238,
- "source_sha256": "c451ebb5005a8840ad43743dd77ac3b10f54fd0454eaa4f403939a2cf1a8ba91",
+ "lines": 250,
+ "source_sha256": "975fcfa40aa5baabdca89cf206f27e56e78d61900f23732887ea4e79a24ef677",
  "purpose": "What a handed-in test says: points, corrections, release.",
  "details": "Stored next to the attempt as toetsresultaat:<child>:<ID>:<attempt>. Releasing is the only way into the table antwoorden.",
  "module_docstring": "Wat een ingeleverde toets zegt, voor de leraar en daarna voor het kind (werk/toetsen.md, \"Het verslag\").",
@@ -87,13 +87,23 @@
    "line": 19,
    "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/publicatie.py"],
    "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["spelfout"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/spelfout.py"],
+   "internal": true
   }
  ],
  "imported_by": [
   "leeravontuur/kern/toetsen/toetsmap.py",
   "leeravontuur/kern/toetsen/verslag.py",
+  "leeravontuur/terminal/resultaatoefenaar.py",
   "leeravontuur/terminal/schermen/toetsstart.py",
   "leeravontuur/terminal/schermen/toetsverslag.py",
+  "tests/test_toets_aanpassing.py",
   "tests/test_toets_klas.py",
   "tests/test_toets_verslag.py"
  ],
@@ -109,106 +119,113 @@
  "constants": [
   {
    "name": "RESULTAAT",
-   "line": 21,
+   "line": 22,
    "value_type": "Constant",
    "value_preview": "'toetsresultaat'",
    "explanation": ""
   },
-  {"name": "MODUS", "line": 22, "value_type": "Constant", "value_preview": "'toets'", "explanation": ""},
+  {"name": "MODUS", "line": 23, "value_type": "Constant", "value_preview": "'toets'", "explanation": ""},
   {
    "name": "GOED",
-   "line": 23,
+   "line": 24,
    "value_type": "Tuple",
    "value_preview": "('goed', 'half', 'fout', 'leeg')",
    "explanation": ""
   },
   {
    "name": "HALF",
-   "line": 23,
+   "line": 24,
    "value_type": "Tuple",
    "value_preview": "('goed', 'half', 'fout', 'leeg')",
    "explanation": ""
   },
   {
    "name": "FOUT",
-   "line": 23,
+   "line": 24,
    "value_type": "Tuple",
    "value_preview": "('goed', 'half', 'fout', 'leeg')",
    "explanation": ""
   },
   {
    "name": "LEEG",
-   "line": 23,
+   "line": 24,
    "value_type": "Tuple",
    "value_preview": "('goed', 'half', 'fout', 'leeg')",
    "explanation": ""
   },
   {
+   "name": "SPELFOUT",
+   "line": 25,
+   "value_type": "Constant",
+   "value_preview": "'spelfout?'",
+   "explanation": ""
+  },
+  {
    "name": "DEEL",
-   "line": 24,
+   "line": 26,
    "value_type": "Dict",
    "value_preview": "{GOED: Fraction(1), HALF: Fraction(1, 2), FOUT: Fraction(0), LEEG: Fr…",
    "explanation": ""
   },
   {
    "name": "ZIT_GOED",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('zit goed', 'bijna', 'nog oefenen', 'te weinig vragen om iets te zeg…",
    "explanation": ""
   },
   {
    "name": "BIJNA",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('zit goed', 'bijna', 'nog oefenen', 'te weinig vragen om iets te zeg…",
    "explanation": ""
   },
   {
    "name": "NOG_OEFENEN",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('zit goed', 'bijna', 'nog oefenen', 'te weinig vragen om iets te zeg…",
    "explanation": ""
   },
   {
    "name": "WEINIG",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('zit goed', 'bijna', 'nog oefenen', 'te weinig vragen om iets te zeg…",
    "explanation": ""
   },
   {
    "name": "VANAF",
-   "line": 26,
+   "line": 28,
    "value_type": "Tuple",
    "value_preview": "((Fraction(4, 5), ZIT_GOED), (Fraction(3, 5), BIJNA))",
    "explanation": ""
   },
   {
    "name": "Regel",
-   "line": 29,
+   "line": 31,
    "value_type": "Call",
    "value_preview": "namedtuple('Regel', 'nummer stuk vraag staat hoe eerst reden punten m…",
    "explanation": ""
   },
   {
    "name": "Groep",
-   "line": 30,
+   "line": 32,
    "value_type": "Call",
    "value_preview": "namedtuple('Groep', 'naam gehaald meest aantal zekerheid woord denkfo…",
    "explanation": ""
   },
   {
    "name": "Stop",
-   "line": 31,
+   "line": 33,
    "value_type": "Call",
    "value_preview": "namedtuple('Stop', 'wat begin einde seconden reden')",
    "explanation": ""
   },
   {
    "name": "Moeilijk",
-   "line": 220,
+   "line": 232,
    "value_type": "Call",
    "value_preview": "namedtuple('Moeilijk', 'nummer vraag regel fout aantal antwoorden')",
    "explanation": ""
@@ -219,24 +236,25 @@
   {
    "name": "Resultaat",
    "qualname": "Resultaat",
-   "lines": [34, 157],
+   "lines": [36, 169],
    "bases": [],
    "decorators": [],
    "docstring": "",
    "explanation": "One attempt with what the teacher did.",
    "attributes": [
-    {"name": "kind", "line": 37, "scope": "instance", "value_preview": null},
-    {"name": "verbeterd", "line": 39, "scope": "instance", "value_preview": null},
-    {"name": "vrijgegeven", "line": 40, "scope": "instance", "value_preview": null},
-    {"name": "gezien", "line": 41, "scope": "instance", "value_preview": null},
-    {"name": "opnieuw", "line": 42, "scope": "instance", "value_preview": null}
+    {"name": "kind", "line": 39, "scope": "instance", "value_preview": null},
+    {"name": "verbeterd", "line": 41, "scope": "instance", "value_preview": null},
+    {"name": "vrijgegeven", "line": 42, "scope": "instance", "value_preview": null},
+    {"name": "gezien", "line": 43, "scope": "instance", "value_preview": null},
+    {"name": "opnieuw", "line": 44, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [184]},
+    {"caller": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [196]},
     {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.klaar", "lines": [171]},
     {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [38]},
     {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.verstuur", "lines": [65]},
-    {"caller": "tests/test_toets_klas.py::Aanpassingen.test_in_het_verslag_de_maatregel", "lines": [326]},
+    {"caller": "tests/test_toets_aanpassing.py::Basis.met_antwoorden", "lines": [47]},
+    {"caller": "tests/test_toets_klas.py::Aanpassingen.test_in_het_verslag_de_maatregel", "lines": [325]},
     {"caller": "tests/test_toets_klas.py::DeKlas.werkt_verder", "lines": [111]},
     {"caller": "tests/test_toets_verslag.py::Basis.maak", "lines": [75]},
     {"caller": "tests/test_toets_verslag.py::HetVerslag.test_elke_pauze_en_reden", "lines": [201]}
@@ -246,7 +264,7 @@
      "name": "__init__",
      "qualname": "Resultaat.__init__",
      "kind": "method",
-     "lines": [35, 42],
+     "lines": [37, 44],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
@@ -257,12 +275,12 @@
      "docstring": "",
      "explanation": "For one attempt.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat._lees", "lines": [38]}
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat._lees", "lines": [40]}
      ],
      "unresolved_calls": [
       {
        "expr": "opslag.kind",
-       "lines": [37],
+       "lines": [39],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kind",
         "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.kind"
@@ -273,11 +291,12 @@
      "external_calls": ["bool", "int"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [184]},
+      {"caller": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [196]},
       {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.klaar", "lines": [171]},
       {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [38]},
       {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.verstuur", "lines": [65]},
-      {"caller": "tests/test_toets_klas.py::Aanpassingen.test_in_het_verslag_de_maatregel", "lines": [326]},
+      {"caller": "tests/test_toets_aanpassing.py::Basis.met_antwoorden", "lines": [47]},
+      {"caller": "tests/test_toets_klas.py::Aanpassingen.test_in_het_verslag_de_maatregel", "lines": [325]},
       {"caller": "tests/test_toets_klas.py::DeKlas.werkt_verder", "lines": [111]},
       {"caller": "tests/test_toets_verslag.py::Basis.maak", "lines": [75]},
       {"caller": "tests/test_toets_verslag.py::HetVerslag.test_elke_pauze_en_reden", "lines": [201]}
@@ -287,7 +306,7 @@
      "name": "_sleutel",
      "qualname": "Resultaat._sleutel",
      "kind": "property",
-     "lines": [45, 46],
+     "lines": [47, 48],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -305,7 +324,7 @@
      "name": "_lees",
      "qualname": "Resultaat._lees",
      "kind": "method",
-     "lines": [48, 53],
+     "lines": [50, 55],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -317,7 +336,7 @@
      "unresolved_calls": [
       {
        "expr": "self.opslag.algemeen",
-       "lines": [50],
+       "lines": [52],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
        "candidates_count": 1
       }
@@ -325,14 +344,14 @@
      "external_calls": ["isinstance", "json.loads"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.__init__", "lines": [38]}
+      {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.__init__", "lines": [40]}
      ]
     },
     {
      "name": "bewaar",
      "qualname": "Resultaat.bewaar",
      "kind": "method",
-     "lines": [55, 57],
+     "lines": [57, 59],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -344,7 +363,7 @@
      "unresolved_calls": [
       {
        "expr": "self.opslag.zet_algemeen",
-       "lines": [56],
+       "lines": [58],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
        "candidates_count": 1
       }
@@ -352,17 +371,17 @@
      "external_calls": ["getattr", "json.dumps"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij", "lines": [147]},
-      {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.mag_opnieuw", "lines": [152]},
-      {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.verbeter", "lines": [126]},
-      {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.zag", "lines": [157]}
+      {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij", "lines": [159]},
+      {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.mag_opnieuw", "lines": [164]},
+      {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.verbeter", "lines": [138]},
+      {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.zag", "lines": [169]}
      ]
     },
     {
      "name": "ingeleverd",
      "qualname": "Resultaat.ingeleverd",
      "kind": "property",
-     "lines": [60, 61],
+     "lines": [62, 63],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -380,7 +399,7 @@
      "name": "regels",
      "qualname": "Resultaat.regels",
      "kind": "property",
-     "lines": [66, 75],
+     "lines": [68, 77],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -388,11 +407,56 @@
      "decorators": ["property"],
      "docstring": "Een Regel per vraag, volgens het vaste nummer.",
      "explanation": "One Regel per question.",
-     "calls": [],
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat._misschien", "lines": [75]}
+     ],
      "unresolved_calls": [
-      {"expr": "Regel", "lines": [74], "candidates": [], "candidates_count": 0}
+      {"expr": "Regel", "lines": [76], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_misschien",
+     "qualname": "Resultaat._misschien",
+     "kind": "method",
+     "lines": [79, 82],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "stuk", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vraag", "kind": "positional", "default": null, "annotation": null},
+      {"name": "staat", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Na het vrijgeven is wat de leraar niet verbeterde gewoon fout.",
+     "explanation": "Perhaps a spelling mistake, for a child where that does not count.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/spelfout.py::misschien", "lines": [81]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["bool"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.regels", "lines": [75]}
+     ]
+    },
+    {
+     "name": "na_te_kijken",
+     "qualname": "Resultaat.na_te_kijken",
+     "kind": "property",
+     "lines": [85, 87],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "Hoeveel antwoorden op de leraar wachten: misschien alleen een spelfout.",
+     "explanation": "Answers that wait for the teacher.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["sum"],
      "dynamic": [],
      "called_by": []
     },
@@ -400,7 +464,7 @@
      "name": "score",
      "qualname": "Resultaat.score",
      "kind": "property",
-     "lines": [78, 81],
+     "lines": [90, 93],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -418,7 +482,7 @@
      "name": "groepen",
      "qualname": "Resultaat.groepen",
      "kind": "property",
-     "lines": [84, 96],
+     "lines": [96, 108],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -427,14 +491,14 @@
      "docstring": "Een Groep per onderwerp (examen: per domein), in de volgorde van de matrijs.",
      "explanation": "One Groep per topic, or per domain in an exam.",
      "calls": [
-      {"target": "leeravontuur/kern/catalogus.py::denkfout", "lines": [95]},
-      {"target": "leeravontuur/kern/toetsen/controles.py::groep_van", "lines": [88]},
-      {"target": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [90]},
-      {"target": "leeravontuur/kern/toetsen/matrijs.py::oordeel", "lines": [91]},
-      {"target": "leeravontuur/kern/toetsen/resultaat.py::woord", "lines": [94]}
+      {"target": "leeravontuur/kern/catalogus.py::denkfout", "lines": [107]},
+      {"target": "leeravontuur/kern/toetsen/controles.py::groep_van", "lines": [100]},
+      {"target": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [102]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::oordeel", "lines": [103]},
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::woord", "lines": [106]}
      ],
      "unresolved_calls": [
-      {"expr": "Groep", "lines": [94], "candidates": [], "candidates_count": 0}
+      {"expr": "Groep", "lines": [106], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".most_common", "collections.Counter", "fractions.Fraction", "len", "sum"],
      "dynamic": [],
@@ -444,7 +508,7 @@
      "name": "stops",
      "qualname": "Resultaat.stops",
      "kind": "property",
-     "lines": [101, 114],
+     "lines": [113, 126],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -454,7 +518,7 @@
      "explanation": "Every pause and interruption.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "Stop", "lines": [107, 112, 114], "candidates": [], "candidates_count": 0}
+      {"expr": "Stop", "lines": [119, 124, 126], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".total_seconds", "datetime.datetime.fromisoformat", "max", "round"],
      "dynamic": [],
@@ -464,7 +528,7 @@
      "name": "verbeter",
      "qualname": "Resultaat.verbeter",
      "kind": "method",
-     "lines": [118, 126],
+     "lines": [130, 138],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nummer", "kind": "positional", "default": null, "annotation": null},
@@ -473,11 +537,11 @@
      ],
      "returns": null,
      "decorators": [],
-     "docstring": "Alsnog goed of half goed, met een reden. hoe = \"\": terug naar wat het programma zei. Na het vrijgeven kan het niet meer.",
+     "docstring": "Alsnog goed of half goed, met een reden; of toch fout, bij een mogelijke spelfout. hoe = \"\": terug naar wat het programma zei. Na het vrijgeven kan het niet meer.",
      "explanation": "Right or half right after all, with a reason.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [123]},
-      {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.bewaar", "lines": [126]}
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [135]},
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.bewaar", "lines": [138]}
      ],
      "unresolved_calls": [],
      "external_calls": ["ValueError"],
@@ -488,7 +552,7 @@
      "name": "geef_vrij",
      "qualname": "Resultaat.geef_vrij",
      "kind": "method",
-     "lines": [128, 147],
+     "lines": [140, 159],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -497,18 +561,18 @@
      "docstring": "Vanaf nu telt de toets mee en ziet het kind zijn resultaat. Een lege vraag zegt niets over wat het kind kan: die telt voor de punten, maar komt niet bij de antwoorden.",
      "explanation": "Releases: stores the answers and fills the repeat box, all or nothing.",
      "calls": [
-      {"target": "leeravontuur/kern/herhaling.py::fout", "lines": [144]},
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [146]},
-      {"target": "leeravontuur/kern/reeks.py::vaardigheid_van", "lines": [138]},
-      {"target": "leeravontuur/kern/reeks.py::vraagtekst", "lines": [140]},
-      {"target": "leeravontuur/kern/toetsen/matrijs.py::onderwerp", "lines": [137]},
-      {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.bewaar", "lines": [147]},
-      {"target": "leeravontuur/kern/toetsen/resultaat.py::extra", "lines": [142]}
+      {"target": "leeravontuur/kern/herhaling.py::fout", "lines": [156]},
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [158]},
+      {"target": "leeravontuur/kern/reeks.py::vaardigheid_van", "lines": [150]},
+      {"target": "leeravontuur/kern/reeks.py::vraagtekst", "lines": [152]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::onderwerp", "lines": [149]},
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.bewaar", "lines": [159]},
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::extra", "lines": [154]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.herhaal_data",
-       "lines": [144],
+       "lines": [156],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.herhaal_data",
@@ -518,7 +582,7 @@
       },
       {
        "expr": "o.onderwerp",
-       "lines": [144],
+       "lines": [156],
        "candidates": [
         "leeravontuur/kern/gebruikslog.py::Log.onderwerp",
         "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
@@ -529,7 +593,7 @@
       },
       {
        "expr": "opslag.bewaar_antwoord",
-       "lines": [140],
+       "lines": [152],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.bewaar_antwoord",
         "leeravontuur/terminal/oefenaar.py::Oefenaar.bewaar_antwoord",
@@ -539,7 +603,7 @@
       },
       {
        "expr": "opslag.samen",
-       "lines": [134],
+       "lines": [146],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.samen",
         "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.samen"
@@ -548,13 +612,13 @@
       },
       {
        "expr": "opslag.sluit_sessie",
-       "lines": [145],
+       "lines": [157],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit_sessie"],
        "candidates_count": 1
       },
       {
        "expr": "opslag.start_sessie",
-       "lines": [135],
+       "lines": [147],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.start_sessie"],
        "candidates_count": 1
       }
@@ -567,7 +631,7 @@
      "name": "mag_opnieuw",
      "qualname": "Resultaat.mag_opnieuw",
      "kind": "method",
-     "lines": [149, 152],
+     "lines": [161, 164],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "reden", "kind": "positional", "default": null, "annotation": null}
@@ -577,7 +641,7 @@
      "docstring": "Een nieuwe poging: alleen de leraar beslist dat, met een reden.",
      "explanation": "Allows a new attempt.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.bewaar", "lines": [152]}
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.bewaar", "lines": [164]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -588,7 +652,7 @@
      "name": "zag",
      "qualname": "Resultaat.zag",
      "kind": "method",
-     "lines": [154, 157],
+     "lines": [166, 169],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -597,7 +661,7 @@
      "docstring": "",
      "explanation": "The child saw the result.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.bewaar", "lines": [157]}
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.bewaar", "lines": [169]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -612,7 +676,7 @@
    "name": "woord",
    "qualname": "woord",
    "kind": "function",
-   "lines": [160, 163],
+   "lines": [172, 175],
    "params": [
     {"name": "gehaald", "kind": "positional", "default": null, "annotation": null},
     {"name": "meest", "kind": "positional", "default": null, "annotation": null},
@@ -627,7 +691,7 @@
    "external_calls": ["next"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.groepen", "lines": [94]},
+    {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.groepen", "lines": [106]},
     {"caller": "tests/test_toets_verslag.py::HetResultaat.test_de_score_en_het_woord", "lines": [86]}
    ]
   },
@@ -635,7 +699,7 @@
    "name": "extra",
    "qualname": "extra",
    "kind": "function",
-   "lines": [166, 171],
+   "lines": [178, 183],
    "params": [
     {"name": "antwoord", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -644,21 +708,21 @@
    "docstring": "Wat het scherm bij dit antwoord bewaarde (het klad, de tabel ...), of None.",
    "explanation": "What the screen stored with an answer.",
    "calls": [
-    {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [169]}
+    {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [181]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij", "lines": [142]},
-    {"caller": "leeravontuur/kern/toetsen/resultaat.py::klad", "lines": [175]}
+    {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij", "lines": [154]},
+    {"caller": "leeravontuur/kern/toetsen/resultaat.py::klad", "lines": [187]}
    ]
   },
   {
    "name": "klad",
    "qualname": "klad",
    "kind": "function",
-   "lines": [174, 176],
+   "lines": [186, 188],
    "params": [
     {"name": "antwoord", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -667,21 +731,21 @@
    "docstring": "",
    "explanation": "The scratch lines of an answer.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/resultaat.py::extra", "lines": [175]}
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::extra", "lines": [187]}
    ],
    "unresolved_calls": [],
    "external_calls": ["isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/verslag.py::_gegevens", "lines": [260]},
-    {"caller": "leeravontuur/kern/toetsen/verslag.py::bij_antwoord", "lines": [166]}
+    {"caller": "leeravontuur/kern/toetsen/verslag.py::_gegevens", "lines": [269]},
+    {"caller": "leeravontuur/kern/toetsen/verslag.py::bij_antwoord", "lines": [175]}
    ]
   },
   {
    "name": "laad",
    "qualname": "laad",
    "kind": "function",
-   "lines": [181, 184],
+   "lines": [193, 196],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -693,20 +757,27 @@
    "docstring": "Het Resultaat van dit kind (poging None = de laatste), of None. Onleesbaar als de afname niet te lezen is.",
    "explanation": "The result of one child.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/afname.py::Afname.laad", "lines": [183]},
-    {"target": "leeravontuur/kern/toetsen/afname.py::laatste_poging", "lines": [183]},
-    {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.__init__", "lines": [184]}
+    {"target": "leeravontuur/kern/toetsen/afname.py::Afname.laad", "lines": [195]},
+    {"target": "leeravontuur/kern/toetsen/afname.py::laatste_poging", "lines": [195]},
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.__init__", "lines": [196]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/resultaat.py::nieuw_voor", "lines": [210]},
-    {"caller": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [192]},
+    {"caller": "leeravontuur/kern/toetsen/resultaat.py::nieuw_voor", "lines": [222]},
+    {"caller": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [204]},
     {"caller": "leeravontuur/kern/toetsen/toetsmap.py::_neem_werk", "lines": [292]},
     {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [114]},
+    {
+     "caller": "tests/test_toets_aanpassing.py::InDelen.test_het_kind_rust_en_gaat_zelf_verder",
+     "lines": [102]
+    },
+    {"caller": "tests/test_toets_aanpassing.py::Spelfout.test_meteen_wacht_op_de_leraar", "lines": [174]},
+    {"caller": "tests/test_toets_aanpassing.py::Spelfout.test_op_het_scherm", "lines": [164]},
+    {"caller": "tests/test_toets_aanpassing.py::Spelfout.test_vrijgeven_zonder_beslissing", "lines": [154]},
     {"caller": "tests/test_toets_klas.py::DeKlas.test_een_nieuwe_poging", "lines": [146]},
-    {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemd_antwoord_van_de_leraar", "lines": [256]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemd_antwoord_van_de_leraar", "lines": [255]},
     {"caller": "tests/test_toets_klas.py::Schermen.test_aap", "lines": [424]},
     {"caller": "tests/test_toets_verslag.py::HetResultaat.test_alles_of_niets", "lines": [149]},
     {
@@ -720,7 +791,7 @@
    "name": "van_toets",
    "qualname": "van_toets",
    "kind": "function",
-   "lines": [187, 195],
+   "lines": [199, 207],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "toets", "kind": "positional", "default": null, "annotation": null}
@@ -730,8 +801,8 @@
    "docstring": "([Resultaat], hoeveel er niet te lezen zijn): elke poging van elk kind, per naam.",
    "explanation": "Every attempt of every child, and how many are unreadable.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/afname.py::pogingen", "lines": [190]},
-    {"target": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [192]}
+    {"target": "leeravontuur/kern/toetsen/afname.py::pogingen", "lines": [202]},
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [204]}
    ],
    "unresolved_calls": [],
    "external_calls": ["sorted"],
@@ -742,8 +813,8 @@
     {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [74]},
     {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::kinderen", "lines": [101]},
     {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toets_info", "lines": [64]},
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::verbeter", "lines": [156]},
-    {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemde_bestanden", "lines": [237, 241]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::verbeter", "lines": [159]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemde_bestanden", "lines": [236, 240]},
     {"caller": "tests/test_toets_klas.py::Klas.lijst", "lines": [79]},
     {"caller": "tests/test_toets_verslag.py::HetVerslag.test_de_klas", "lines": [249]},
     {"caller": "tests/test_toets_verslag.py::Schermen.test_een_nieuwe_poging", "lines": [363]},
@@ -755,7 +826,7 @@
    "name": "laatste",
    "qualname": "laatste",
    "kind": "function",
-   "lines": [198, 200],
+   "lines": [210, 212],
    "params": [
     {"name": "resultaten", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -768,7 +839,7 @@
    "external_calls": ["list"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/verslag.py::_tekst", "lines": [246]},
+    {"caller": "leeravontuur/kern/toetsen/verslag.py::_tekst", "lines": [255]},
     {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [75]},
     {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toets_info", "lines": [65]}
    ]
@@ -777,7 +848,7 @@
    "name": "nieuw_voor",
    "qualname": "nieuw_voor",
    "kind": "function",
-   "lines": [203, 215],
+   "lines": [215, 227],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
@@ -787,13 +858,13 @@
    "docstring": "[(Publicatie, Resultaat)] die de leraar vrijgaf en die het kind nog niet zag.",
    "explanation": "Released and not yet seen by this child.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [208]},
-    {"target": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [210]}
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [220]},
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [222]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.algemeen_met",
-     "lines": [206],
+     "lines": [218],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen_met"],
      "candidates_count": 1
     }
@@ -801,7 +872,7 @@
    "external_calls": ["int"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::nieuwe_resultaten", "lines": [230]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::nieuwe_resultaten", "lines": [235]},
     {"caller": "tests/test_toets_klas.py::DeKlas.test_3_computers_een_map_een_lijst", "lines": [103, 106]},
     {
      "caller": "tests/test_toets_verslag.py::HetResultaat.test_tot_het_vrijgeven_weet_niemand_iets",
@@ -814,7 +885,7 @@
    "name": "per_vraag",
    "qualname": "per_vraag",
    "kind": "function",
-   "lines": [223, 230],
+   "lines": [235, 242],
    "params": [
     {"name": "resultaten", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -824,12 +895,12 @@
    "explanation": "The hardest questions first.",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "Moeilijk", "lines": [229], "candidates": [], "candidates_count": 0}
+    {"expr": "Moeilijk", "lines": [241], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [".most_common", "collections.Counter", "len", "sorted", "zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/toetsen/verslag.py::klas", "lines": [202]},
+    {"caller": "leeravontuur/kern/toetsen/verslag.py::klas", "lines": [211]},
     {"caller": "tests/test_toets_verslag.py::HetVerslag.test_de_klas", "lines": [251]}
    ]
   },
@@ -837,7 +908,7 @@
    "name": "met_hetzelfde",
    "qualname": "met_hetzelfde",
    "kind": "function",
-   "lines": [233, 238],
+   "lines": [245, 250],
    "params": [
     {"name": "resultaten", "kind": "positional", "default": null, "annotation": null},
     {"name": "resultaat", "kind": "positional", "default": null, "annotation": null},
@@ -852,7 +923,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::verbeter", "lines": [156]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::verbeter", "lines": [159]},
     {"caller": "tests/test_toets_verslag.py::HetVerslag.test_de_klas", "lines": [257]}
    ]
   }

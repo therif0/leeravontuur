@@ -823,10 +823,10 @@ class Ouderdeel:
             elif sel == 2:
                 self.weergave(kr + [kind.naam], kind)
             elif sel == 3:
-                nieuw = kies_aanpassing(self.app, kr + [kind.naam, "Aanpassingen"], kind.naam, AP.lees(inst.aanpassing))
-                if nieuw is not None:
+                def bewaar(nieuw, inst=inst, kind=kind):
                     inst.aanpassing = nieuw.data()
                     self.o.bewaar_instellingen(kind.id, inst)
+                kies_aanpassing(self.app, kr + [kind.naam, "Aanpassingen"], kind.naam, AP.lees(inst.aanpassing), bewaar)
             elif sel == 4:
                 melding = self.pincode(kr + [kind.naam], kind, heeft_pin)
             elif sel == 5:

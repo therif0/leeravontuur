@@ -323,6 +323,10 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   - Wat uit de map komt, is vreemd: pas als er een verslag van te maken is, blijft het staan.
 - **Aanpassingen** (1.32.0): `kern/toetsen/aanpassing.py`. Bewaar de maatregel, nooit waarom. De toets (`Publicatie.aanpassingen`, per kind of klasnummer) gaat
   voor op het kind (`Instellingen.aanpassing`); de afname onthoudt wat er gold.
+  - In delen (1.33.0): `recept.rustpunten` kiest de plaatsen, `Afname.is_rust` geeft elke pauze één keer.
+  - Een spelfout telt niet: `spelfout.misschien` zegt alleen *bijna juist* (`RS.SPELFOUT`, een `?`); de leraar beslist. Na het vrijgeven is wat hij niet
+    verbeterde gewoon fout. Bij *meteen* wacht het vrijgeven dan op hem.
+  - Meer lucht: `leestekst.paginas_van(model, luchtig=True)`.
 - **Het grote bewijs** (1000 toetsen per leerjaar): `LEERAVONTUUR_TOETSEN=1000 python3 -m unittest tests.test_toets_kern`.
 
 ## Taal

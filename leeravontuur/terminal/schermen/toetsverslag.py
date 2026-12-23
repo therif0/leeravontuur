@@ -8,7 +8,7 @@ from ...kern.toetsen import publicatie as PB
 from ...kern.toetsen import resultaat as RS
 from ...kern.toetsen import toetsmap as TM
 from ...kern.toetsen import verslag as VS
-from ..resultaatoefenaar import GOED, HALF, TERUG_NAAR_FOUT, ResultaatOefenaar
+from ..resultaatoefenaar import FOUT, GOED, HALF, SPELFOUT, TERUG_NAAR_FOUT, ResultaatOefenaar
 from ..scherm import ENTER, ENTER_TOETS, ESC
 from ..toezicht import MAX_REDEN
 from . import toetsbouwer as TB
@@ -139,7 +139,10 @@ def vragen(app, kr, p, r):
     while True:
         wat, nr = scherm.toon(nr, melding)
         melding = ""
-        if wat in (GOED, HALF):
+        if wat == FOUT or wat == GOED and scherm.regels[nr].hoe == SPELFOUT:     # daar is geen reden meer nodig
+            r.verbeter(scherm.regels[nr].nummer, wat, "een spelfout" if wat == GOED else "")
+            melding = f"✔ {VS.HOE[wat]}"
+        elif wat in (GOED, HALF):
             melding = verbeter(app, kr, p, r, scherm.regels[nr].nummer, wat)
         elif wat == TERUG_NAAR_FOUT:
             r.verbeter(scherm.regels[nr].nummer, "", "")
@@ -177,7 +180,9 @@ def kies_reden(app, kr, vraag, redenen):
 
 def geef_vrij(app, resultaten):
     wie = resultaten[0].kind.naam if len(resultaten) == 1 else TB.hoeveel(len(resultaten), "kind", "kinderen")
-    if app.s.bevestig(f"Vrijgeven voor {wie}?", ["Het kind ziet dan zijn resultaat en bespreekt de foute vragen.",
+    n = sum(r.na_te_kijken for r in resultaten)
+    wacht = [f"! {TB.hoeveel(n, 'antwoord is', 'antwoorden zijn')} bijna juist en nog niet nagekeken. Dat telt dan als fout."] if n else []
+    if app.s.bevestig(f"Vrijgeven voor {wie}?", [*wacht, "Het kind ziet dan zijn resultaat en bespreekt de foute vragen.",
                                                  "De toets telt dan mee. Verbeteren kan daarna niet meer."], "Vrijgeven", "Nog niet"):
         for r in resultaten:
             r.geef_vrij()

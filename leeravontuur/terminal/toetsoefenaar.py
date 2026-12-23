@@ -47,6 +47,7 @@ class ToetsOefenaar(Oefenaar):
         self.hulp = reeks.Hulp.TOETS
         self.totaal = afname.aantal
         self.enter_bewaart = True
+        self.luchtig = afname.aanpassing.lucht
         self.in_tekst = False     # een leestekst: bladeren PgUp en PgDn de tekst (True) of de vragen?
 
     # ---- de keuzes van het kind zelf blijven zoals ze zijn ----
@@ -80,6 +81,8 @@ class ToetsOefenaar(Oefenaar):
         with self.bezig(), self.s.met_wekker(self.klok):
             try:
                 while af.staat == AF.BEZIG:
+                    if af.is_rust():
+                        self.toezicht.rust(af)
                     if (self.overzicht() if af.in_overzicht else self.een_vraag()) == STOP:
                         af.meld(AF.GESTOPT)
                         return False

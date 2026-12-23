@@ -283,6 +283,9 @@ def delen(toets):
     return tuple(tuple(d) for d in uit)
 
 
+DEEL, KORT = 10, 6      # vragen: zo lang is een deel hoogstens, en vanaf zo lang is er een pauze
+
+
 def volgorde(toets, zaad):
     """Per deel de vaste nummers in de volgorde voor één kind (zaad = bv. het ID en het kind). De eerste 2 blijven
     makkelijk (of kort), en een tekst blijft samen met zijn vragen, in hun eigen volgorde."""
@@ -298,6 +301,17 @@ def volgorde(toets, zaad):
         rng.shuffle(rest)
         uit.append(tuple(n for p in eerst + rest for n in nummers[p]))
     return tuple(uit)
+
+
+def rustpunten(toets, per_deel):
+    """Voor een kind dat in delen werkt: de plaatsen waar een pauze komt. per_deel = zijn volgorde. Een toets zonder delen krijgt er
+    van hoogstens DEEL vragen, minstens 2; een tekst wordt nooit geknipt. Een heel korte toets niet."""
+    nummers, vragen = [n for deel in per_deel for n in deel], dict(toets.vragen)
+    if len(per_deel) > 1:
+        return [sum(map(len, per_deel[:i])) for i in range(1, len(per_deel))]
+    delen_ = max(2, -(-len(nummers) // DEEL)) if len(nummers) >= KORT else 1
+    kan = [i for i in range(1, len(nummers)) if vragen[nummers[i - 1]][0] is not vragen[nummers[i]][0]]
+    return sorted({min(kan, key=lambda i: abs(i - len(nummers) * d / delen_)) for d in range(1, delen_)}) if kan else []
 
 
 # ---- het recept ----------------------------------------------------------------------------------------------------
