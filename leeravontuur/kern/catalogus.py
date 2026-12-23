@@ -4,7 +4,8 @@ from . import vaardigheden
 from .onderwerp import ONDERWERPEN  # noqa: F401
 from .wiskunde import (breuken, cijferen, data, echt, eenheden, figuren, getallen, grootheden, hoofdrekenen, klok,  # noqa: F401
                        meetkunde, procenten, spiegelen, verhoudingen, vraagstukken)  # (registreren zich bij het importeren)
-from .taal import (alle_tijden, lezen, schrijven, spelling, werkwoorden, woordenboek, woordenschat,  # noqa: F401
+from .taal import (alle_tijden, bijzondere_vormen, lezen, schrijven, spelling, werkwoorden,  # noqa: F401
+                   woordenboek, woordenschat,
                    woordsoorten, zinnen_bouwen, zinsontleding)
 from .frans import woordenschat as frans_woordenschat  # noqa: F401  (F1, 0.66)
 from .frans import getallen as frans_getallen, lidwoorden as frans_lidwoorden, woordveld as frans_woordveld  # noqa: F401  (F2)

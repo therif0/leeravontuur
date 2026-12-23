@@ -13,6 +13,7 @@ Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees
 | **Voltooid deelwoord** | *gewerkt, gespeeld, gelopen*. |
 | **Zet in de verleden tijd** | Een zin van nu naar gisteren: zwakke en sterke werkwoorden door elkaar. |
 | **Alle tijden** | Welke tijd is het (ott, ovt, vtt, vvt, en in het 6de de ottt), zet in een andere tijd, hebben of zijn, de gebiedende wijs. |
+| **Bijzondere vormen** | Scheidbare werkwoorden (*ruimt … op, opgeruimd, op te ruimen*) en het deelwoord vóór een naamwoord (*de gebakken taart*); vanaf het 6de leerjaar. |
 
 Kies een onderwerp met `↑` `↓` en dan de manier van oefenen, zoals bij [elk onderwerp](../README.md#een-onderwerp-kiezen):
 `Enter` = een reeks van 10, `V` = vrij oefenen en `S` = de leerstof. Daarna kies je het
@@ -217,6 +218,45 @@ Een zin van nu ("Mijn ouders doen de afwas.") moet naar gisteren. Eerst de perso
 - na zal geen heel werkwoord geschreven (zal fietst)
 - zal, zult en zullen verward (wij zal)
 - de toekomende tijd (zal + werkwoord) geschreven terwijl een andere tijd gevraagd was
+<!-- /auto -->
+
+## Bijzondere vormen
+
+Voor het 6de leerjaar, in vijf soorten vragen:
+- **Scheidbare werkwoorden** gaan open in de zin: "Papa ___ de keuken op. (opruimen)" → *ruimt*. Ook in de verleden
+  tijd, als voltooid deelwoord (*opgeruimd*) en met te (*op te ruimen*).
+- **Het voltooid deelwoord vóór een naamwoord:** "de ___ taart (bakken)" → *gebakken*, "het ___ hout (verbranden)" →
+  *verbrande*.
+
+**Per leerjaar**
+
+<!-- auto:leerlijn taal.werkwoordspelling.bijzonder -->
+|  | 6de leerjaar | 1ste middelbaar |
+|---|---|---|
+| **woorden en zinnen tot leerjaar** | 6 | idem |
+| **soorten vragen** | scheidbaar in de zin (ruimt … op), scheidbaar voltooid deelwoord (opgeruimd), scheidbaar in de verleden tijd, met te (op te ruimen), het deelwoord vóór een naamwoord | idem |
+<!-- /auto -->
+
+**Herkende denkfouten**
+
+<!-- auto:denkfouten taal.werkwoordspelling.bijzonder -->
+- een scheidbaar werkwoord in de zin aan elkaar geschreven (Papa opruimt)
+- het eerste stuk van een scheidbaar werkwoord vergeten (geruimd in plaats van opgeruimd)
+- het voltooid deelwoord van een scheidbaar werkwoord in twee woorden geschreven (op geruimd)
+- ge- op de verkeerde plaats gezet (geopruimd)
+- te vóór het hele werkwoord gezet (te opruimen)
+- te aan het werkwoord vastgeschreven (opteruimen)
+- een sterk werkwoord als een zwak geschreven vóór een naamwoord (de gebakte taart)
+- een extra e na een deelwoord op -en (de gebakkene taart)
+- een dubbele d of t waar één genoeg is (de verbrandde stoel)
+- het hele werkwoord geschreven vóór een naamwoord (het verbranden hout)
+- de t of d van het deelwoord vergeten vóór een naamwoord (de verplaatse stoel)
+- de lange of korte klank niet juist geschreven toen er een e bij kwam (de verlagde prijs)
+- een v of z in het deelwoord geschreven (de gevervde muur)
+- een e geschreven waar ze niet hoort (een gekookte ei)
+- de t na de stam vergeten (hij word, jij loop)
+- -te en -de verwisseld ('t kofschip)
+- het voltooid deelwoord met d in plaats van t geschreven, of omgekeerd (gewerkd, gespeelt)
 <!-- /auto -->
 
 ## Leerstof
@@ -446,5 +486,34 @@ DE GEBIEDENDE WIJS (een bevel)
   Een bevel is de stam (de ik-vorm), zonder t:
     sluiten → Sluit de deur!    lopen → Loop naar huis!
     wachten → Wacht even!       gaan → Ga naar school!
+```
+<!-- /auto -->
+
+**Bijzondere vormen**
+
+<!-- auto:spiekbrief taal.werkwoordspelling.bijzonder -->
+```text
+Bijzondere vormen van het werkwoord
+
+SCHEIDBARE WERKWOORDEN
+  Ze bestaan uit twee stukken: in + schenken.
+  In de zin gaan ze open, het eerste stuk staat
+  achteraan: Ik schenk de melk in.
+  Voltooid deelwoord: één woord, ge- in het midden:
+    Ik heb de melk ingeschonken.
+  Met te: drie woorden:
+    om de melk in te schenken
+
+VÓÓR EEN NAAMWOORD
+  Zeg eerst het voltooid deelwoord.
+  Op -en: er verandert niets.
+    geschonken → de geschonken melk
+  Op -d of -t: er komt een e bij.
+    gemaaid → het gemaaide gras
+    gemist → de gemiste bus
+  Schrijf het zo kort als het kan: één d of t.
+    besteed → het bestede geld
+  Na een, bij een het-woord: geen e.
+    een gemaaid veld (het veld)
 ```
 <!-- /auto -->

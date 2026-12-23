@@ -316,7 +316,7 @@ Eén voorstel voor T1.3b en heel T3, daarna bouwen zonder een stop per fase (zie
 - **Niets dat aan het voltooid deelwoord vast geschreven wordt** in de zinnen: "de deur open houden" wordt
   "opengehouden", dus houden kreeg "van chocolade", blijven "bij oma" in plaats van "thuis".
 - **Scheidbare werkwoorden** (opruimen, uitleggen) en het **bijvoeglijk gebruikte voltooid deelwoord** (de gebakken
-  taart) zitten er niet in: later.
+  taart) zaten er niet in; sinds 1.16.0 zijn ze een eigen onderwerp, **Bijzondere vormen** (#157).
 - **Voltooid deelwoord op Heel moeilijk** heeft geen eigen leerlijn (valt terug op Moeilijk).
 
 ## Wat anders werd dan gepland (T3 deel 1, 0.26.0)

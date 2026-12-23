@@ -3,7 +3,11 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.15.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.16.0.
+
+## 0r. Nieuw in 1.16.0 (± 5 minuten)
+- [ ] **Taal › Werkwoordspelling › Bijzondere vormen**, op *Moeilijk* (6de): doe een reeks. Is het duidelijk dat je alleen het stuk op het gat typt?
+- [ ] Typ eens *geopruimd* of *op geruimd*: helpt de melding, zonder het antwoord te verklappen?
 
 ## 0q. Nieuw in 1.15.0 (± 3 minuten)
 - [ ] Loop door het hoofdmenu, de winkel, de kast, *Leerstof* en *Ouder/leraar*: overal een kader, en geen tekst die tegen of door de rand loopt.

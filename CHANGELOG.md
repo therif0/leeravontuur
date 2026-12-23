@@ -2,6 +2,10 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.16.0 — Ruim op, opgeruimd, op te ruimen
+- **Nieuw bij Werkwoordspelling: Bijzondere vormen** (6de leerjaar). Werkwoorden die open gaan (*Papa ruimt de keuken op*, *opgeruimd*, *op te
+  ruimen*) en het voltooid deelwoord vóór een naamwoord (*de gebakken taart*, *het verbrande hout*, *een gekookt ei*). Meer dan 150 vragen.
+
 ## 1.15.0 — Elk scherm in een kader
 - **De menu's, de winkel, de kast, de leerstof en het deel ouder/leraar staan nu in een kader**, net als de oefeningen, met de naam van het scherm in de
   rand. Bladeren en *▼ meer* staan ook in de rand, overal op dezelfde plaats.

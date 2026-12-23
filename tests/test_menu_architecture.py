@@ -27,7 +27,7 @@ MENUMODULES = ["terminal/app.py", "terminal/navigatie.py", "terminal/scherm.py"]
 BEWAARD = {
     "taal.zinsontleding", "taal.werkwoordspelling.tt", "taal.werkwoordspelling.vt_zwak",
     "taal.werkwoordspelling.vt_sterk", "taal.werkwoordspelling.vd", "taal.werkwoordspelling.naar_vt",
-    "taal.werkwoordspelling.alle_tijden", "taal.woordsoorten.aanduiden",
+    "taal.werkwoordspelling.alle_tijden", "taal.werkwoordspelling.bijzonder", "taal.woordsoorten.aanduiden",
     "taal.spelling.meervoud", "taal.spelling.verkleinwoord", "taal.spelling.lettergreep",
     "taal.spelling.eindletters", "taal.spelling.ei_au", "taal.spelling.doffe_klank",
     "taal.spelling.hoofdletters", "taal.spelling.tekens", "taal.spelling.leenwoorden",
