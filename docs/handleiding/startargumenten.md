@@ -44,6 +44,8 @@ python3 leeravontuur.py --help
 `leeravontuur-toetsen-linux.sh` (Linux). Het kind typt het ID van zijn toets; de leraar of ouder typt zijn wachtwoord en maakt een toets. Met
 `--toetsid K7M4P` staat het kind meteen bij die toets.
 
+- **De resultaten** staan bij *Voor de leraar* › *Resultaten*, en ook bij *Ouder/leraar* › *Rapporten* › *Toetsen*. Het kind ziet zijn resultaat pas als je
+  het vrijgeeft, tenzij je bij het maken van de toets iets anders koos.
 - **Pauze tijdens een toets:** `F9`, en dan het wachtwoord van de leraar. Die toets staat niet op het scherm.
 - **Wat het programma niet kan:** een ander venster of de browser blokkeren. Tijdens een toets houdt de leraar dat zelf in het oog.
 

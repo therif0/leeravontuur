@@ -11,6 +11,7 @@ import unittest
 from types import SimpleNamespace
 from unittest import mock
 
+from leeravontuur.kern import punten as P
 from leeravontuur.kern import reeks
 from leeravontuur.kern.modellen import meerkeuze
 from leeravontuur.kern.onderwerp import ONDERWERPEN
@@ -120,12 +121,12 @@ class TestAfname(Kind):
         self.assertTrue(af.einde)
 
     def test_niets_bij_de_gewone_antwoorden(self):
-        """Tot het vrijgeven weet de rest van het programma niets van de toets: geen antwoord, geen punt, geen herhaalvraag."""
+        """Tot het vrijgeven weet de rest van het programma niets van de toets: geen antwoord en geen herhaalvraag. Alleen het inleveren geeft punten."""
         af, _ = self.maak(toets_van(TAFELS), ["1", "\n", "2", "\n", "3", "\n", "4", "\n", "2"])
         self.assertEqual(af.staat, AF.INGELEVERD)
         self.assertEqual(self.opslag.sessies(self.kind.id), [])
         self.assertEqual(self.opslag.recente_antwoorden(self.kind.id, TAFELS, 10), [])
-        self.assertEqual(self.opslag.punten_saldo(self.kind.id), 0)
+        self.assertEqual(self.opslag.punten_saldo(self.kind.id), P.BONUS_TOETS)
         self.assertEqual(self.opslag.herhaalbak(self.kind.id), [])
 
     def test_bladeren_overslaan_en_verbeteren(self):

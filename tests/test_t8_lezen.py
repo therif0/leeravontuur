@@ -362,7 +362,7 @@ class TestScherm(Basis):
         self.assertTrue(LT.LeestekstInvoer(v, O).toon_bron())   # zo stelt Fouten opnieuw de vraag opnieuw
 
     def test_in_het_resultaat_geen_vraagteken_achter_de_vraag(self):
-        from leeravontuur.terminal.werkwijze import vraagtekst
+        from leeravontuur.kern.reeks import vraagtekst
         _, w = self.eerste("l5_tent")
         self.assertTrue(vraagtekst(w).endswith("?)"), vraagtekst(w))
 

@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/punten.py",
  "kind": "python",
  "layer": "kern",
- "lines": 68,
- "source_sha256": "96a784e4dd13f31543845c00e69a930fb7ad08dfefe0bf66e8187414205e71ec",
+ "lines": 70,
+ "source_sha256": "903881d8ee6c6ef7b16b49704b9fc390c549266bc9360bfb9d28ce23d5bb0d01",
  "purpose": "The rules for earning points (and bonuses) for an answer.",
  "details": "Points depend on the level relative to the child's own year (5, 10, 15 or 20), halve for 'fouten opnieuw' and for a correct answer after a second chance, are zero for a question already answered correctly before, and carry small bonuses (full unit table, correct scratch pad (klad)) and costs per hint. Word problems pay double with their own tip cost and bonuses. Streak and series bonuses are added in Sessie, not here. Every point change is logged by Opslag.",
  "module_docstring": "Punten verdienen (en later uitgeven in de winkel). Elke wijziging staat in het puntenlogboek.",
@@ -13,7 +13,7 @@
    "module": "leeravontuur.kern.leerjaren",
    "names": ["LEERJAREN"],
    "alias": null,
-   "line": 19,
+   "line": 20,
    "resolves_to": ["leeravontuur/kern/leerjaren.py"],
    "internal": true
   }
@@ -22,9 +22,13 @@
   "leeravontuur/kern/lopend.py",
   "leeravontuur/kern/sessie.py",
   "leeravontuur/kern/taal/zelf_schrijven.py",
+  "leeravontuur/kern/toetsen/afname.py",
   "leeravontuur/terminal/oefenaar.py",
+  "leeravontuur/terminal/schermen/toetsstart.py",
   "tests/test_avatar.py",
   "tests/test_lopend.py",
+  "tests/test_toets_afname.py",
+  "tests/test_toets_verslag.py",
   "tests/test_vraagstukken.py",
   "tests/test_zelf_schrijven.py"
  ],
@@ -32,83 +36,84 @@
  "constants": [
   {
    "name": "PER_NIVEAU",
-   "line": 21,
+   "line": 22,
    "value_type": "Dict",
    "value_preview": "{-1: 5, 0: 10, 1: 15, 2: 20}",
    "explanation": "Base points per level offset (-1: 5, 0: 10, 1: 15, 2: 20)."
   },
   {
    "name": "OP_RIJ",
-   "line": 22,
+   "line": 23,
    "value_type": "Constant",
    "value_preview": "5",
    "explanation": "How many correct in a row earns the streak bonus."
   },
   {
    "name": "BONUS_OP_RIJ",
-   "line": 23,
+   "line": 24,
    "value_type": "Constant",
    "value_preview": "10",
    "explanation": "Streak bonus points."
   },
   {
    "name": "BONUS_PERFECT",
-   "line": 24,
+   "line": 25,
    "value_type": "Constant",
    "value_preview": "20",
    "explanation": "Bonus for a series of 10 without mistakes."
   },
   {
    "name": "BONUS_BEHEERST",
-   "line": 25,
+   "line": 26,
    "value_type": "Constant",
    "value_preview": "15",
    "explanation": "Bonus when a topic is mastered in the repeat bin."
   },
-  {"name": "BONUS_IN_EEN_KEER", "line": 26, "value_type": "Constant", "value_preview": "5", "explanation": ""},
+  {"name": "BONUS_IN_EEN_KEER", "line": 27, "value_type": "Constant", "value_preview": "5", "explanation": ""},
   {
    "name": "BONUS_TABEL",
-   "line": 27,
+   "line": 28,
    "value_type": "Constant",
    "value_preview": "5",
    "explanation": "Bonus for a unit table fully correct (digits and comma)."
   },
   {
    "name": "TIP_KOST",
-   "line": 28,
+   "line": 29,
    "value_type": "Constant",
    "value_preview": "3",
    "explanation": "Points lost per tip in a word problem."
   },
   {
    "name": "BONUS_ZONDER_TIP",
-   "line": 29,
+   "line": 30,
    "value_type": "Constant",
    "value_preview": "5",
    "explanation": "Word-problem bonus for no tips."
   },
   {
    "name": "BONUS_KLAD",
-   "line": 30,
+   "line": 31,
    "value_type": "Constant",
    "value_preview": "5",
    "explanation": "Word-problem bonus for a fully correct scratch pad."
   },
   {
    "name": "TIP_KOST_GEWOON",
-   "line": 31,
+   "line": 32,
    "value_type": "Constant",
    "value_preview": "2",
    "explanation": "Points lost per tip in an ordinary exercise."
   },
   {
    "name": "BONUS_KLAD_GEWOON",
-   "line": 32,
+   "line": 33,
    "value_type": "Constant",
    "value_preview": "2",
    "explanation": "Ordinary-exercise bonus for a fully correct scratch pad."
   },
-  {"name": "BONUS_TEKST", "line": 33, "value_type": "Constant", "value_preview": "50", "explanation": ""}
+  {"name": "BONUS_TOETS", "line": 34, "value_type": "Constant", "value_preview": "50", "explanation": ""},
+  {"name": "BONUS_TEKST", "line": 35, "value_type": "Constant", "value_preview": "50", "explanation": ""}
  ],
  "registries": [],
  "classes": [],
@@ -117,7 +122,7 @@
    "name": "niveau_verschil",
    "qualname": "niveau_verschil",
    "kind": "function",
-   "lines": [36, 40],
+   "lines": [38, 42],
    "params": [
     {"name": "eigen_leerjaar", "kind": "positional", "default": null, "annotation": null},
     {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null}
@@ -131,14 +136,14 @@
    "external_calls": ["leeravontuur.kern.leerjaren.LEERJAREN.index", "max", "min"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/punten.py::voor_antwoord", "lines": [47]}
+    {"caller": "leeravontuur/kern/punten.py::voor_antwoord", "lines": [49]}
    ]
   },
   {
    "name": "voor_antwoord",
    "qualname": "voor_antwoord",
    "kind": "function",
-   "lines": [43, 68],
+   "lines": [45, 70],
    "params": [
     {"name": "juist", "kind": "positional", "default": null, "annotation": null},
     {"name": "eigen_leerjaar", "kind": "positional", "default": null, "annotation": null},
@@ -152,7 +157,7 @@
    "docstring": "Punten voor één antwoord, met de reden. (0, None) als er niets te verdienen valt.",
    "explanation": "Points and reason for one answer: (0, None) when wrong or already correct earlier; otherwise the per-level base, halved for 'fouten opnieuw' mode, with table, word-problem (double, tip cost, bonuses) or ordinary-exercise (second chance halving, tip cost, scratch-pad bonus) adjustments.",
    "calls": [
-    {"target": "leeravontuur/kern/punten.py::niveau_verschil", "lines": [47]}
+    {"target": "leeravontuur/kern/punten.py::niveau_verschil", "lines": [49]}
    ],
    "unresolved_calls": [],
    "external_calls": ["max"],

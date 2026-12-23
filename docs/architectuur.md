@@ -303,6 +303,12 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
     werkt daar dus vanzelf; `tests/test_toets_bouwer.py` toont ze allemaal.
   - `kern/toetsen/nakijken.py` zoekt de denkfouten: het probeert foute antwoorden en houdt wat `Onderwerp.diagnose` herkent.
   - Een proefrit speelt op een `Opslag` in het geheugen.
+- **Het verslag** (1.30.0): `kern/toetsen/resultaat.py` (de punten, verbeteren, vrijgeven), `kern/toetsen/verslag.py` (alle tekst en de bestanden),
+  `terminal/schermen/toetsverslag.py` en `terminal/resultaatoefenaar.py` (vraag per vraag, bovenop de nakijker).
+  - Een afname verandert nooit meer na het inleveren. Wat de leraar doet, staat ernaast: `toetsresultaat:<kind>:<ID>:<poging>`.
+  - **Vrijgeven is de enige weg naar `antwoorden`** (`Resultaat.geef_vrij`, alles of niets): modus `toets`, met het uur van toen. Half goed is daar niet
+    juist; een lege vraag komt er niet bij, want ze zegt niets over wat het kind kan.
+  - `reeks.vraagtekst` is de vraag zoals ze in elk rapport staat; `HELE_VRAAG` zegt bij welke invoer er geen vraagteken bij komt.
 - **Het grote bewijs** (1000 toetsen per leerjaar): `LEERAVONTUUR_TOETSEN=1000 python3 -m unittest tests.test_toets_kern`.
 
 ## Taal

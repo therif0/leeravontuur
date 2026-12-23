@@ -25,7 +25,6 @@ class _Maat(Plaats):
     y0 = 0  # de bovenkant: de rijen van vroeger tellen vanaf hier (de voortgang staat erboven)
     eigen_scherm = True
     geen_tweede_kans = True
-    vraag_is_zin = True  # "3 km = ? m" eindigt niet op een vraagteken, maar is wel de hele vraag
     volgende = "volgende vraag"
     lof = springt = maatje_ruim = True
     eerste_rij = 6  # de eerste rij die het object tekent, vanaf y0 (in een vak: net onder de rand)

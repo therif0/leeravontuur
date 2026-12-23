@@ -25,6 +25,7 @@ class Publicatie:
     gemaakt: str = ""
     versie: str = VERSIE
     variant_van: str = ""     # een variant B: het ID van de eerste toets
+    meteen: bool = False      # ziet het kind zijn resultaat meteen na het inleveren? Anders pas als de leraar vrijgeeft
 
     @property
     def id(self):
@@ -59,7 +60,8 @@ def lees(tekst):
     """De Publicatie in deze tekst, of None als ze niet te lezen is."""
     try:
         d = json.loads(tekst or "null")
-        p = Publicatie(**{**{v: str(d[v]) for v in ("van", "tot", "wachtwoord", "gemaakt", "versie", "variant_van")}, "toets": pak_uit(d["toets"])})
+        p = Publicatie(**{**{v: str(d[v]) for v in ("van", "tot", "wachtwoord", "gemaakt", "versie", "variant_van")}, "meteen": bool(d.get("meteen")),
+                          "toets": pak_uit(d["toets"])})
         goed = isinstance(p.toets, Toets) and (not p.van or moment(p.van) <= moment(p.tot))
         return p if goed else None
     except (Onleesbaar, ValueError, KeyError, TypeError):

@@ -2,6 +2,19 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.30.0 — De resultaten van een toets
+De vijfde stap van overhoring, toets en examen: wat de leraar te weten komt, en wat het kind ziet.
+- **Het verslag per kind:** de punten, per onderwerp *zit goed*, *bijna* of *nog oefenen*, elke vraag met het antwoord en de tijd, en alles wat er gebeurde.
+  Pauzes en onderbrekingen staan bovenaan, met hun uur, duur en reden.
+- **Het verslag van de klas:** welke vragen gingen bij veel kinderen mis, en wat typten ze?
+- **Alsnog goed of half goed,** met een reden. Typte een ander kind hetzelfde, dan kan dat er in één keer bij.
+- **Vrijgeven:** pas dan ziet het kind zijn resultaat en telt de toets mee bij zijn oefeningen. Het bespreekt de vragen die nog niet juist waren, met de
+  uitleg ernaast, en ze komen terug bij *Herhalen*. Bij de opties kies je ook: meteen na het inleveren.
+- **Een nieuwe poging** kan alleen als jij het zegt. De eerste blijft bewaard.
+- **50 punten voor het inleveren,** nooit voor de score, en alleen als minstens de helft ingevuld is.
+- **Exporteren:** een verslag om af te drukken, en een bestand voor Excel.
+- Je vindt het bij *Leeravontuur Toetsen* › *Voor de leraar* › *Resultaten*, en bij *Ouder/leraar* › *Rapporten* › *Toetsen*.
+
 ## 1.29.0 — De leraar maakt een toets
 De vierde stap van overhoring, toets en examen: nu kan je er zelf een maken, en kan een kind ze openen.
 - **Leeravontuur Toetsen** is een aparte start, los van het oefenen: dubbelklik op `leeravontuur-toetsen-win.bat` (Windows) of
@@ -13,7 +26,7 @@ De vierde stap van overhoring, toets en examen: nu kan je er zelf een maken, en 
 - **Het overzicht** zegt wat er nog scheelt. Daarna krijgt de toets haar ID, bijvoorbeeld K7M4P, en verandert ze niet meer.
 - **Een proefrit** toont precies wat het kind ziet. Er wordt niets bewaard.
 - **Variant B** heeft dezelfde onderwerpen maar andere vragen, voor wie ziek was of ernaast zit. Een **kopie** maak je om iets te veranderen.
-- **Halfweg stoppen mag:** je ontwerp staat bij *Mijn toetsen*. Een verslag en de punten komen in de volgende stap.
+- **Halfweg stoppen mag:** je ontwerp staat bij *Mijn toetsen*. Een verslag komt in de volgende stap.
 
 ## 1.28.0 — De tijd en het toezicht bij een toets
 De derde stap van overhoring, toets en examen. Een toets maken kan nog niet: dat is de volgende stap.

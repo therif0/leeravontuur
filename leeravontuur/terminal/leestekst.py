@@ -73,7 +73,6 @@ class LeestekstInvoer(MeerkeuzeInvoer):
     leestekst = True
     geen_tweede_kans = True
     kies_zin = False
-    vraag_is_zin = True  # in het resultaat de vraag zoals ze is (geen " ?" erachter)
 
     def __init__(self, v, o):
         super().__init__(v, o)

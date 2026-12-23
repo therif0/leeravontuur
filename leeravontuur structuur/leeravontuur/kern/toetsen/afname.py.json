@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/toetsen/afname.py",
  "kind": "python",
  "layer": "kern",
- "lines": 285,
- "source_sha256": "66320f566b346485a617e6f21d98d442f4827e1ec0cac0e7888220d97cdc277e",
+ "lines": 315,
+ "source_sha256": "63504095b93d68284050a8f29be382011c9a5a8d66b999fdb866299e548ad5a2",
  "purpose": "A child takes a test: what is stored per child, test and question.",
  "details": "Everything lives in `algemeen` (toets:, afname:, toetsvraag:). The keys a child pressed are stored and replayed, so every kind of question comes back as it was. The Oefenaar uses Afname as its session.",
  "module_docstring": "Eén kind maakt één toets: vrij bladeren, overslaan, verbeteren en inleveren.",
@@ -29,10 +29,18 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.kern",
+   "names": ["punten"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/punten.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.kern.bewaarvorm",
    "names": ["Onleesbaar", "pak", "pak_uit"],
    "alias": null,
-   "line": 17,
+   "line": 18,
    "resolves_to": ["leeravontuur/kern/bewaarvorm.py"],
    "internal": true
   },
@@ -40,7 +48,7 @@
    "module": "leeravontuur.kern.toetsen",
    "names": ["matrijs"],
    "alias": null,
-   "line": 18,
+   "line": 19,
    "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/matrijs.py"],
    "internal": true
   },
@@ -48,172 +56,177 @@
    "module": "leeravontuur.kern.toetsen",
    "names": ["recept"],
    "alias": null,
-   "line": 19,
+   "line": 20,
    "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/recept.py"],
    "internal": true
   }
  ],
  "imported_by": [
+  "leeravontuur/kern/toetsen/resultaat.py",
   "leeravontuur/kern/toetsen/toezicht.py",
+  "leeravontuur/kern/toetsen/verslag.py",
   "leeravontuur/terminal/schermen/toetsbouwer.py",
   "leeravontuur/terminal/schermen/toetsdeur.py",
   "leeravontuur/terminal/schermen/toetsstart.py",
+  "leeravontuur/terminal/schermen/toetsverslag.py",
   "leeravontuur/terminal/toetsoefenaar.py",
   "tests/test_toets_afname.py",
   "tests/test_toets_bouwer.py",
-  "tests/test_toets_toezicht.py"
+  "tests/test_toets_toezicht.py",
+  "tests/test_toets_verslag.py"
  ],
  "module_calls": [],
  "constants": [
   {
    "name": "AFNAME",
-   "line": 21,
+   "line": 22,
    "value_type": "Tuple",
    "value_preview": "('afname', 'toetsvraag')",
    "explanation": ""
   },
   {
    "name": "VRAAG",
-   "line": 21,
+   "line": 22,
    "value_type": "Tuple",
    "value_preview": "('afname', 'toetsvraag')",
    "explanation": ""
   },
+  {"name": "TOETSPUNTEN", "line": 23, "value_type": "Constant", "value_preview": "'toets'", "explanation": ""},
   {
    "name": "BEZIG",
-   "line": 22,
+   "line": 24,
    "value_type": "Tuple",
    "value_preview": "('bezig', 'ingeleverd')",
    "explanation": ""
   },
   {
    "name": "INGELEVERD",
-   "line": 22,
+   "line": 24,
    "value_type": "Tuple",
    "value_preview": "('bezig', 'ingeleverd')",
    "explanation": ""
   },
   {
    "name": "INGEVULD",
-   "line": 23,
+   "line": 25,
    "value_type": "Tuple",
    "value_preview": "('ingevuld', 'overgeslagen', 'niet gezien')",
    "explanation": ""
   },
   {
    "name": "OVERGESLAGEN",
-   "line": 23,
+   "line": 25,
    "value_type": "Tuple",
    "value_preview": "('ingevuld', 'overgeslagen', 'niet gezien')",
    "explanation": ""
   },
   {
    "name": "NIET_GEZIEN",
-   "line": 23,
+   "line": 25,
    "value_type": "Tuple",
    "value_preview": "('ingevuld', 'overgeslagen', 'niet gezien')",
    "explanation": ""
   },
   {
    "name": "GESTART",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('gestart', 'pauze', 'verder', 'gestopt', 'weg', 'hervat', 'tijd op',…",
    "explanation": ""
   },
   {
    "name": "PAUZE",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('gestart', 'pauze', 'verder', 'gestopt', 'weg', 'hervat', 'tijd op',…",
    "explanation": ""
   },
   {
    "name": "VERDER",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('gestart', 'pauze', 'verder', 'gestopt', 'weg', 'hervat', 'tijd op',…",
    "explanation": ""
   },
   {
    "name": "GESTOPT",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('gestart', 'pauze', 'verder', 'gestopt', 'weg', 'hervat', 'tijd op',…",
    "explanation": ""
   },
   {
    "name": "WEG",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('gestart', 'pauze', 'verder', 'gestopt', 'weg', 'hervat', 'tijd op',…",
    "explanation": ""
   },
   {
    "name": "HERVAT",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('gestart', 'pauze', 'verder', 'gestopt', 'weg', 'hervat', 'tijd op',…",
    "explanation": ""
   },
   {
    "name": "TIJD_OP",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('gestart', 'pauze', 'verder', 'gestopt', 'weg', 'hervat', 'tijd op',…",
    "explanation": ""
   },
   {
    "name": "INGELEVERD_ZELF",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('gestart', 'pauze', 'verder', 'gestopt', 'weg', 'hervat', 'tijd op',…",
    "explanation": ""
   },
   {
    "name": "AFGESLOTEN",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('gestart', 'pauze', 'verder', 'gestopt', 'weg', 'hervat', 'tijd op',…",
    "explanation": ""
   },
   {
    "name": "SLIEP",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('gestart', 'pauze', 'verder', 'gestopt', 'weg', 'hervat', 'tijd op',…",
    "explanation": ""
   },
-  {"name": "HARTSLAG", "line": 27, "value_type": "Constant", "value_preview": "5.0", "explanation": ""},
-  {"name": "BEWAAR_NA", "line": 28, "value_type": "Constant", "value_preview": "1.0", "explanation": ""}
+  {"name": "HARTSLAG", "line": 29, "value_type": "Constant", "value_preview": "5.0", "explanation": ""},
+  {"name": "BEWAAR_NA", "line": 30, "value_type": "Constant", "value_preview": "1.0", "explanation": ""}
  ],
  "registries": [],
  "classes": [
   {
    "name": "Vraagstaat",
    "qualname": "Vraagstaat",
-   "lines": [33, 47],
+   "lines": [35, 49],
    "bases": [],
    "decorators": [],
    "docstring": "Wat het kind met één vraag deed.",
    "explanation": "State of one question for one child.",
    "attributes": [
-    {"name": "gezien", "line": 38, "scope": "instance", "value_preview": null},
-    {"name": "toetsen", "line": 39, "scope": "instance", "value_preview": null},
-    {"name": "vast", "line": 40, "scope": "instance", "value_preview": null},
-    {"name": "tijd", "line": 41, "scope": "instance", "value_preview": null},
-    {"name": "antwoord", "line": 42, "scope": "instance", "value_preview": null},
-    {"name": "vorige", "line": 43, "scope": "instance", "value_preview": null}
+    {"name": "gezien", "line": 40, "scope": "instance", "value_preview": null},
+    {"name": "toetsen", "line": 41, "scope": "instance", "value_preview": null},
+    {"name": "vast", "line": 42, "scope": "instance", "value_preview": null},
+    {"name": "tijd", "line": 43, "scope": "instance", "value_preview": null},
+    {"name": "antwoord", "line": 44, "scope": "instance", "value_preview": null},
+    {"name": "vorige", "line": 45, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/toetsen/afname.py::Afname._lees", "lines": [108]}
+    {"caller": "leeravontuur/kern/toetsen/afname.py::Afname._lees", "lines": [110]}
    ],
    "methods": [
     {
      "name": "__init__",
      "qualname": "Vraagstaat.__init__",
      "kind": "method",
-     "lines": [36, 43],
+     "lines": [38, 45],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "data", "kind": "positional", "default": "None", "annotation": null}
@@ -227,14 +240,14 @@
      "external_calls": ["bool", "float", "int", "list"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname._lees", "lines": [108]}
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname._lees", "lines": [110]}
      ]
     },
     {
      "name": "stand",
      "qualname": "Vraagstaat.stand",
      "kind": "property",
-     "lines": [46, 47],
+     "lines": [48, 49],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -253,29 +266,29 @@
   {
    "name": "Afname",
    "qualname": "Afname",
-   "lines": [52, 280],
+   "lines": [54, 299],
    "bases": [],
    "decorators": [],
    "docstring": "De Oefenaar gebruikt dit ook als zijn sessie: vraag_getoond, bezig en pauze meten de tijd per vraag.",
    "explanation": "One attempt of one child at one test.",
    "attributes": [
-    {"name": "poging", "line": 59, "scope": "instance", "value_preview": null},
-    {"name": "delen", "line": 60, "scope": "instance", "value_preview": null},
-    {"name": "nummers", "line": 61, "scope": "instance", "value_preview": null},
-    {"name": "nu", "line": 62, "scope": "instance", "value_preview": null},
-    {"name": "staat", "line": 63, "scope": "instance", "value_preview": null},
-    {"name": "keuzes", "line": 64, "scope": "instance", "value_preview": null},
-    {"name": "versie", "line": 66, "scope": "instance", "value_preview": null},
-    {"name": "limiet", "line": 67, "scope": "instance", "value_preview": null},
-    {"name": "gebruikt", "line": 68, "scope": "instance", "value_preview": null},
-    {"name": "gebeurd", "line": 69, "scope": "instance", "value_preview": null},
-    {"name": "leven", "line": 70, "scope": "instance", "value_preview": null},
-    {"name": "loopt", "line": 71, "scope": "instance", "value_preview": null},
-    {"name": "onderwerpen", "line": 72, "scope": "instance", "value_preview": null},
-    {"name": "_vragen", "line": 73, "scope": "instance", "value_preview": null},
-    {"name": "staten", "line": 76, "scope": "instance", "value_preview": null},
-    {"name": "_bewaard", "line": 118, "scope": "instance", "value_preview": null},
-    {"name": "_sinds", "line": 160, "scope": "instance", "value_preview": null}
+    {"name": "poging", "line": 61, "scope": "instance", "value_preview": null},
+    {"name": "delen", "line": 62, "scope": "instance", "value_preview": null},
+    {"name": "nummers", "line": 63, "scope": "instance", "value_preview": null},
+    {"name": "nu", "line": 64, "scope": "instance", "value_preview": null},
+    {"name": "staat", "line": 65, "scope": "instance", "value_preview": null},
+    {"name": "keuzes", "line": 66, "scope": "instance", "value_preview": null},
+    {"name": "versie", "line": 68, "scope": "instance", "value_preview": null},
+    {"name": "limiet", "line": 69, "scope": "instance", "value_preview": null},
+    {"name": "gebruikt", "line": 70, "scope": "instance", "value_preview": null},
+    {"name": "gebeurd", "line": 71, "scope": "instance", "value_preview": null},
+    {"name": "leven", "line": 72, "scope": "instance", "value_preview": null},
+    {"name": "loopt", "line": 73, "scope": "instance", "value_preview": null},
+    {"name": "onderwerpen", "line": 74, "scope": "instance", "value_preview": null},
+    {"name": "_vragen", "line": 75, "scope": "instance", "value_preview": null},
+    {"name": "staten", "line": 78, "scope": "instance", "value_preview": null},
+    {"name": "_bewaard", "line": 120, "scope": "instance", "value_preview": null},
+    {"name": "_sinds", "line": 162, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -283,7 +296,7 @@
      "name": "__init__",
      "qualname": "Afname.__init__",
      "kind": "method",
-     "lines": [57, 77],
+     "lines": [59, 79],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
@@ -296,8 +309,8 @@
      "docstring": "",
      "explanation": "Reads the stored data; Onleesbaar when it does not fit the test.",
      "calls": [
-      {"target": "leeravontuur/kern/bewaarvorm.py::Onleesbaar", "lines": [75]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._lees", "lines": [76]}
+      {"target": "leeravontuur/kern/bewaarvorm.py::Onleesbaar", "lines": [77]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._lees", "lines": [78]}
      ],
      "unresolved_calls": [],
      "external_calls": ["bool", "dict", "float", "int", "len", "list", "sorted", "str", "tuple"],
@@ -308,7 +321,7 @@
      "name": "nieuw",
      "qualname": "Afname.nieuw",
      "kind": "classmethod",
-     "lines": [80, 88],
+     "lines": [82, 90],
      "params": [
       {"name": "cls", "kind": "positional", "default": null, "annotation": null},
       {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
@@ -324,37 +337,39 @@
      "docstring": "Het kind begint. limiet = de minuten voor dit kind (None = zonder).",
      "explanation": "A new attempt, with the child's own order.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [84, 85]},
-      {"target": "leeravontuur/kern/toetsen/recept.py::volgorde", "lines": [82]}
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [86, 87]},
+      {"target": "leeravontuur/kern/toetsen/recept.py::volgorde", "lines": [84]}
      ],
      "unresolved_calls": [
       {
        "expr": "a.meld",
-       "lines": [87],
+       "lines": [89],
        "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.meld"],
        "candidates_count": 1
       },
-      {"expr": "cls", "lines": [83], "candidates": [], "candidates_count": 0}
+      {"expr": "cls", "lines": [85], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::proefrit", "lines": [456]},
-      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.begin", "lines": [59]},
-      {"caller": "tests/test_toets_afname.py::Kind.maak", "lines": [87]},
-      {"caller": "tests/test_toets_afname.py::TestAfname.test_de_tijd_telt_per_vraag", "lines": [176]},
-      {"caller": "tests/test_toets_afname.py::TestAfname.test_een_andere_volgorde_per_kind", "lines": [196]},
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::proefrit", "lines": [469]},
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.begin", "lines": [67]},
+      {"caller": "tests/test_toets_afname.py::Kind.maak", "lines": [88]},
+      {"caller": "tests/test_toets_afname.py::TestAfname.test_de_tijd_telt_per_vraag", "lines": [177]},
+      {"caller": "tests/test_toets_afname.py::TestAfname.test_een_andere_volgorde_per_kind", "lines": [197]},
       {
        "caller": "tests/test_toets_bouwer.py::Schermen.test_wissen_kan_niet_als_een_kind_begon",
        "lines": [400]
-      }
+      },
+      {"caller": "tests/test_toets_verslag.py::Basis.maak", "lines": [57]},
+      {"caller": "tests/test_toets_verslag.py::HetVerslag.test_elke_pauze_en_reden", "lines": [188]}
      ]
     },
     {
      "name": "laad",
      "qualname": "Afname.laad",
      "kind": "classmethod",
-     "lines": [91, 99],
+     "lines": [93, 101],
      "params": [
       {"name": "cls", "kind": "positional", "default": null, "annotation": null},
       {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
@@ -367,13 +382,13 @@
      "docstring": "De afname zoals ze bewaard is, of None als dit kind nog niet begon.",
      "explanation": "The stored attempt or None.",
      "calls": [
-      {"target": "leeravontuur/kern/bewaarvorm.py::Onleesbaar", "lines": [99]}
+      {"target": "leeravontuur/kern/bewaarvorm.py::Onleesbaar", "lines": [101]}
      ],
      "unresolved_calls": [
-      {"expr": "cls", "lines": [95], "candidates": [], "candidates_count": 0},
+      {"expr": "cls", "lines": [97], "candidates": [], "candidates_count": 0},
       {
        "expr": "opslag.algemeen",
-       "lines": [93],
+       "lines": [95],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
        "candidates_count": 1
       }
@@ -381,11 +396,12 @@
      "external_calls": ["json.loads", "str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [25]},
-      {"caller": "tests/test_toets_afname.py::Kind.maak", "lines": [87, 93]},
-      {"caller": "tests/test_toets_afname.py::TestAapjes.proef", "lines": [342]},
-      {"caller": "tests/test_toets_afname.py::TestAfname.test_de_tijd_telt_per_vraag", "lines": [183]},
-      {"caller": "tests/test_toets_afname.py::TestAfname.test_onleesbaar", "lines": [216]},
+      {"caller": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [183]},
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [28]},
+      {"caller": "tests/test_toets_afname.py::Kind.maak", "lines": [88, 94]},
+      {"caller": "tests/test_toets_afname.py::TestAapjes.proef", "lines": [343]},
+      {"caller": "tests/test_toets_afname.py::TestAfname.test_de_tijd_telt_per_vraag", "lines": [184]},
+      {"caller": "tests/test_toets_afname.py::TestAfname.test_onleesbaar", "lines": [217]},
       {"caller": "tests/test_toets_toezicht.py::Toezicht.afname", "lines": [100]}
      ]
     },
@@ -393,7 +409,7 @@
      "name": "_sleutel",
      "qualname": "Afname._sleutel",
      "kind": "method",
-     "lines": [103, 104],
+     "lines": [105, 106],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "stuk", "kind": "positional", "default": null, "annotation": null},
@@ -408,16 +424,16 @@
      "external_calls": ["str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname._lees", "lines": [108]},
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar", "lines": [115]},
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar_vraag", "lines": [119]}
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname._lees", "lines": [110]},
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar", "lines": [117]},
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar_vraag", "lines": [121]}
      ]
     },
     {
      "name": "_lees",
      "qualname": "Afname._lees",
      "kind": "method",
-     "lines": [106, 110],
+     "lines": [108, 112],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nummer", "kind": "positional", "default": null, "annotation": null}
@@ -427,14 +443,14 @@
      "docstring": "",
      "explanation": "The state of one question.",
      "calls": [
-      {"target": "leeravontuur/kern/bewaarvorm.py::Onleesbaar", "lines": [110]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._sleutel", "lines": [108]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Vraagstaat.__init__", "lines": [108]}
+      {"target": "leeravontuur/kern/bewaarvorm.py::Onleesbaar", "lines": [112]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._sleutel", "lines": [110]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Vraagstaat.__init__", "lines": [110]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.opslag.algemeen",
-       "lines": [108],
+       "lines": [110],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
        "candidates_count": 1
       }
@@ -442,14 +458,14 @@
      "external_calls": ["json.loads", "str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.__init__", "lines": [76]}
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.__init__", "lines": [78]}
      ]
     },
     {
      "name": "bewaar",
      "qualname": "Afname.bewaar",
      "kind": "method",
-     "lines": [112, 115],
+     "lines": [114, 117],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -458,12 +474,12 @@
      "docstring": "",
      "explanation": "Stores the attempt.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._sleutel", "lines": [115]}
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._sleutel", "lines": [117]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.opslag.zet_algemeen",
-       "lines": [115],
+       "lines": [117],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
        "candidates_count": 1
       }
@@ -471,17 +487,17 @@
      "external_calls": ["getattr", "json.dumps"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.ga", "lines": [155]},
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.leeft", "lines": [253]},
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.meld", "lines": [244]},
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.wissel_tijd", "lines": [280]}
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.ga", "lines": [157]},
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.leeft", "lines": [272]},
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.meld", "lines": [263]},
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.wissel_tijd", "lines": [299]}
      ]
     },
     {
      "name": "bewaar_vraag",
      "qualname": "Afname.bewaar_vraag",
      "kind": "method",
-     "lines": [117, 120],
+     "lines": [119, 122],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -490,13 +506,13 @@
      "docstring": "",
      "explanation": "Stores the question of now.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._sleutel", "lines": [119]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.nummer", "lines": [119]}
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._sleutel", "lines": [121]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.nummer", "lines": [121]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.opslag.zet_algemeen",
-       "lines": [119],
+       "lines": [121],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
        "candidates_count": 1
       }
@@ -504,17 +520,17 @@
      "external_calls": ["json.dumps", "time.monotonic", "vars"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.leeft", "lines": [256]},
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.sluit_vraag", "lines": [230]},
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.typ", "lines": [195]},
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.vraag_getoond", "lines": [163]}
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.leeft", "lines": [275]},
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.sluit_vraag", "lines": [232]},
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.typ", "lines": [197]},
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.vraag_getoond", "lines": [165]}
      ]
     },
     {
      "name": "aantal",
      "qualname": "Afname.aantal",
      "kind": "property",
-     "lines": [125, 126],
+     "lines": [127, 128],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -532,7 +548,7 @@
      "name": "in_overzicht",
      "qualname": "Afname.in_overzicht",
      "kind": "property",
-     "lines": [129, 130],
+     "lines": [131, 132],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -550,7 +566,7 @@
      "name": "nummer",
      "qualname": "Afname.nummer",
      "kind": "method",
-     "lines": [132, 133],
+     "lines": [134, 135],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "plaats", "kind": "positional", "default": null, "annotation": null}
@@ -564,16 +580,16 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar_vraag", "lines": [119]},
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.staat_nu", "lines": [143]},
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.vraag", "lines": [138]}
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar_vraag", "lines": [121]},
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.staat_nu", "lines": [145]},
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.vraag", "lines": [140]}
      ]
     },
     {
      "name": "vraag",
      "qualname": "Afname.vraag",
      "kind": "method",
-     "lines": [135, 139],
+     "lines": [137, 141],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "plaats", "kind": "positional", "default": null, "annotation": null}
@@ -583,8 +599,8 @@
      "docstring": "(onderwerp, vraag, niveau) op deze plaats. Een kopie: een scherm schrijft soms iets bij de vraag, en de toets (en haar ID) mag nooit veranderen.",
      "explanation": "Topic, a copy of the question, and level.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.nummer", "lines": [138]},
-      {"target": "leeravontuur/kern/toetsen/matrijs.py::onderwerp", "lines": [139]}
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.nummer", "lines": [140]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::onderwerp", "lines": [141]}
      ],
      "unresolved_calls": [],
      "external_calls": ["copy.deepcopy"],
@@ -595,7 +611,7 @@
      "name": "staat_nu",
      "qualname": "Afname.staat_nu",
      "kind": "property",
-     "lines": [142, 143],
+     "lines": [144, 145],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -604,7 +620,7 @@
      "docstring": "",
      "explanation": "The state of the question of now.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.nummer", "lines": [143]}
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.nummer", "lines": [145]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -615,7 +631,7 @@
      "name": "standen",
      "qualname": "Afname.standen",
      "kind": "method",
-     "lines": [145, 146],
+     "lines": [147, 148],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -628,14 +644,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.leeg", "lines": [150]}
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.leeg", "lines": [152]}
      ]
     },
     {
      "name": "leeg",
      "qualname": "Afname.leeg",
      "kind": "method",
-     "lines": [148, 150],
+     "lines": [150, 152],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -644,18 +660,20 @@
      "docstring": "De plaatsen waar nog geen antwoord staat.",
      "explanation": "Places without an answer.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.standen", "lines": [150]}
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.standen", "lines": [152]}
      ],
      "unresolved_calls": [],
      "external_calls": ["enumerate"],
      "dynamic": [],
-     "called_by": []
+     "called_by": [
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.verdient_punten", "lines": [251]}
+     ]
     },
     {
      "name": "ga",
      "qualname": "Afname.ga",
      "kind": "method",
-     "lines": [152, 155],
+     "lines": [154, 157],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "plaats", "kind": "positional", "default": null, "annotation": null}
@@ -665,7 +683,7 @@
      "docstring": "Naar een andere vraag (of, met plaats = aantal, naar het overzicht).",
      "explanation": "To another question or the overview.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar", "lines": [155]}
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar", "lines": [157]}
      ],
      "unresolved_calls": [],
      "external_calls": ["max", "min"],
@@ -676,7 +694,7 @@
      "name": "vraag_getoond",
      "qualname": "Afname.vraag_getoond",
      "kind": "method",
-     "lines": [159, 163],
+     "lines": [161, 165],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -685,7 +703,7 @@
      "docstring": "",
      "explanation": "Starts the time of a question.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar_vraag", "lines": [163]}
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar_vraag", "lines": [165]}
      ],
      "unresolved_calls": [],
      "external_calls": ["time.monotonic"],
@@ -696,7 +714,7 @@
      "name": "bezig",
      "qualname": "Afname.bezig",
      "kind": "method",
-     "lines": [165, 167],
+     "lines": [167, 169],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -709,14 +727,14 @@
      "external_calls": ["time.monotonic"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname._meet", "lines": [175]}
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname._meet", "lines": [177]}
      ]
     },
     {
      "name": "pauze",
      "qualname": "Afname.pauze",
      "kind": "method",
-     "lines": [169, 172],
+     "lines": [171, 174],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "seconden", "kind": "positional", "default": null, "annotation": null}
@@ -730,14 +748,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.sliep", "lines": [260]}
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.sliep", "lines": [279]}
      ]
     },
     {
      "name": "_meet",
      "qualname": "Afname._meet",
      "kind": "method",
-     "lines": [174, 176],
+     "lines": [176, 178],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -746,22 +764,22 @@
      "docstring": "",
      "explanation": "Adds the time so far.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bezig", "lines": [175]}
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bezig", "lines": [177]}
      ],
      "unresolved_calls": [],
      "external_calls": ["time.monotonic"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.leeft", "lines": [255]},
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.sluit_vraag", "lines": [228]},
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.typ", "lines": [193]}
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.leeft", "lines": [274]},
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.sluit_vraag", "lines": [230]},
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.typ", "lines": [195]}
      ]
     },
     {
      "name": "begin_vraag",
      "qualname": "Afname.begin_vraag",
      "kind": "method",
-     "lines": [180, 186],
+     "lines": [182, 188],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -770,8 +788,8 @@
      "docstring": "De toetsen van de vraag van nu, om opnieuw af te spelen.",
      "explanation": "The keys to replay.",
      "calls": [
-      {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [183]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.opnieuw", "lines": [185]}
+      {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [185]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.opnieuw", "lines": [187]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -782,7 +800,7 @@
      "name": "typ",
      "qualname": "Afname.typ",
      "kind": "method",
-     "lines": [188, 195],
+     "lines": [190, 197],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -794,9 +812,9 @@
      "docstring": "Een toets in de vraag van nu. meteen = niet alleen een letter of cijfer: nu bewaren. bladert = de toets bladert alleen door de tekst: dat verandert het antwoord niet.",
      "explanation": "Records a key.",
      "calls": [
-      {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [192]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._meet", "lines": [193]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar_vraag", "lines": [195]}
+      {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [194]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._meet", "lines": [195]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar_vraag", "lines": [197]}
      ],
      "unresolved_calls": [],
      "external_calls": ["time.monotonic"],
@@ -807,7 +825,7 @@
      "name": "gewijzigd",
      "qualname": "Afname.gewijzigd",
      "kind": "property",
-     "lines": [198, 200],
+     "lines": [200, 202],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -825,7 +843,7 @@
      "name": "antwoord",
      "qualname": "Afname.antwoord",
      "kind": "method",
-     "lines": [202, 208],
+     "lines": [204, 210],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "gegeven", "kind": "positional", "default": null, "annotation": null},
@@ -838,9 +856,9 @@
      "docstring": "",
      "explanation": "Stores an answer; a different earlier one is kept.",
      "calls": [
-      {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [204]},
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [204]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.sluit_vraag", "lines": [208]}
+      {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [206]},
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [206]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.sluit_vraag", "lines": [210]}
      ],
      "unresolved_calls": [],
      "external_calls": ["bool", "len"],
@@ -851,7 +869,7 @@
      "name": "geen_antwoord",
      "qualname": "Afname.geen_antwoord",
      "kind": "method",
-     "lines": [210, 216],
+     "lines": [212, 218],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -869,7 +887,7 @@
      "name": "terug_naar_antwoord",
      "qualname": "Afname.terug_naar_antwoord",
      "kind": "method",
-     "lines": [218, 220],
+     "lines": [220, 222],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -887,7 +905,7 @@
      "name": "opnieuw",
      "qualname": "Afname.opnieuw",
      "kind": "method",
-     "lines": [222, 224],
+     "lines": [224, 226],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -900,14 +918,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.begin_vraag", "lines": [185]}
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.begin_vraag", "lines": [187]}
      ]
     },
     {
      "name": "sluit_vraag",
      "qualname": "Afname.sluit_vraag",
      "kind": "method",
-     "lines": [226, 230],
+     "lines": [228, 232],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -916,21 +934,21 @@
      "docstring": "Het kind gaat weg van deze vraag.",
      "explanation": "Leaves the question.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._meet", "lines": [228]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar_vraag", "lines": [230]}
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._meet", "lines": [230]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar_vraag", "lines": [232]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.antwoord", "lines": [208]}
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.antwoord", "lines": [210]}
      ]
     },
     {
      "name": "lever_in",
      "qualname": "Afname.lever_in",
      "kind": "method",
-     "lines": [232, 236],
+     "lines": [234, 242],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "wat", "kind": "positional", "default": "INGELEVERD_ZELF", "annotation": null},
@@ -941,12 +959,91 @@
      "docstring": "Klaar: het kind levert in, de tijd is om, of de leraar sluit af.",
      "explanation": "Hands in.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [235]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._viel_stil", "lines": [234]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.meld", "lines": [236]}
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [239]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._viel_stil", "lines": [238]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.meld", "lines": [240]}
      ],
+     "unresolved_calls": [
+      {
+       "expr": "self.opslag.punten_bij",
+       "lines": [242],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_bij"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.opslag.samen",
+       "lines": [236],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.samen",
+        "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.samen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_beloning",
+     "qualname": "Afname._beloning",
+     "kind": "property",
+     "lines": [245, 246],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "The key in the points log.",
+     "calls": [],
      "unresolved_calls": [],
      "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "verdient_punten",
+     "qualname": "Afname.verdient_punten",
+     "kind": "property",
+     "lines": [249, 251],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "Punten voor het inleveren, nooit voor de score: minstens de helft is ingevuld, en één keer per toets.",
+     "explanation": "At least half filled in, and once per test.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.leeg", "lines": [251]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kreeg_punten",
+     "qualname": "Afname.kreeg_punten",
+     "kind": "property",
+     "lines": [254, 255],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "Were the points given?",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.opslag.punten_dagen",
+       "lines": [255],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_dagen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["bool"],
      "dynamic": [],
      "called_by": []
     },
@@ -954,7 +1051,7 @@
      "name": "meld",
      "qualname": "Afname.meld",
      "kind": "method",
-     "lines": [240, 244],
+     "lines": [259, 263],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "wat", "kind": "positional", "default": null, "annotation": null},
@@ -967,24 +1064,24 @@
      "docstring": "",
      "explanation": "Adds an event to the timeline and stores the attempt.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [241, 242]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar", "lines": [244]}
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [260, 261]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar", "lines": [263]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname._viel_stil", "lines": [266]},
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.hervat", "lines": [270, 271]},
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.lever_in", "lines": [236]},
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.sliep", "lines": [261]}
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname._viel_stil", "lines": [285]},
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.hervat", "lines": [289, 290]},
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.lever_in", "lines": [240]},
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.sliep", "lines": [280]}
      ]
     },
     {
      "name": "leeft",
      "qualname": "Afname.leeft",
      "kind": "method",
-     "lines": [246, 256],
+     "lines": [265, 275],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "seconden", "kind": "positional", "default": null, "annotation": null},
@@ -995,10 +1092,10 @@
      "docstring": "Zoveel seconden toetstijd erbij, en af en toe bewaren dat het kind nog bezig is.",
      "explanation": "Adds test time and stores a sign of life every 5 seconds.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [252]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._meet", "lines": [255]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar", "lines": [253]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar_vraag", "lines": [256]}
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [271]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname._meet", "lines": [274]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar", "lines": [272]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar_vraag", "lines": [275]}
      ],
      "unresolved_calls": [],
      "external_calls": ["time.monotonic"],
@@ -1009,7 +1106,7 @@
      "name": "sliep",
      "qualname": "Afname.sliep",
      "kind": "method",
-     "lines": [258, 261],
+     "lines": [277, 280],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "seconden", "kind": "positional", "default": null, "annotation": null}
@@ -1019,8 +1116,8 @@
      "docstring": "Het programma liep een tijd niet (bv. de laptop was dicht): dat is geen toetstijd, maar het verslag zegt het.",
      "explanation": "The program did not run for a while: no test time, but in the report.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.meld", "lines": [261]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.pauze", "lines": [260]}
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.meld", "lines": [280]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.pauze", "lines": [279]}
      ],
      "unresolved_calls": [],
      "external_calls": ["round"],
@@ -1031,7 +1128,7 @@
      "name": "_viel_stil",
      "qualname": "Afname._viel_stil",
      "kind": "method",
-     "lines": [263, 266],
+     "lines": [282, 285],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1040,21 +1137,21 @@
      "docstring": "Het venster ging dicht zonder dat het kind stopte of inleverde: het laatste teken van leven telt.",
      "explanation": "The window closed without stopping: the last sign of life counts.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [265]},
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.meld", "lines": [266]}
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [284]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.meld", "lines": [285]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.lever_in", "lines": [234]}
+      {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.lever_in", "lines": [238]}
      ]
     },
     {
      "name": "hervat",
      "qualname": "Afname.hervat",
      "kind": "method",
-     "lines": [268, 271],
+     "lines": [287, 290],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "reden", "kind": "positional", "default": null, "annotation": null}
@@ -1064,7 +1161,7 @@
      "docstring": "",
      "explanation": "The teacher lets the child go on.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.meld", "lines": [270, 271]}
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.meld", "lines": [289, 290]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1075,7 +1172,7 @@
      "name": "toon_tijd",
      "qualname": "Afname.toon_tijd",
      "kind": "property",
-     "lines": [274, 275],
+     "lines": [293, 294],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1093,7 +1190,7 @@
      "name": "wissel_tijd",
      "qualname": "Afname.wissel_tijd",
      "kind": "method",
-     "lines": [277, 280],
+     "lines": [296, 299],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1102,7 +1199,7 @@
      "docstring": "Het kind verbergt of toont de tijd.",
      "explanation": "Shows or hides the time.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar", "lines": [280]}
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.bewaar", "lines": [299]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1114,10 +1211,39 @@
  ],
  "functions": [
   {
+   "name": "pogingen",
+   "qualname": "pogingen",
+   "kind": "function",
+   "lines": [302, 305],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "id_", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "[(kind-id, poging)] van elk kind dat deze toets begon.",
+   "explanation": "(child, attempt) of a test.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.algemeen_met",
+     "lines": [304],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen_met"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["int"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/afname.py::van_toets", "lines": [310]},
+    {"caller": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [190]}
+   ]
+  },
+  {
    "name": "van_toets",
    "qualname": "van_toets",
    "kind": "function",
-   "lines": [283, 285],
+   "lines": [308, 310],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "id_", "kind": "positional", "default": null, "annotation": null}
@@ -1126,22 +1252,49 @@
    "decorators": [],
    "docstring": "De ids van de kinderen die deze toets begonnen.",
    "explanation": "The children who began this test.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/afname.py::pogingen", "lines": [310]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::een_toets", "lines": [143]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::info", "lines": [126]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toetsen", "lines": [42]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_de_proefrit_bewaart_niets", "lines": [387]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_van_begin_tot_id", "lines": [339]}
+   ]
+  },
+  {
+   "name": "laatste_poging",
+   "qualname": "laatste_poging",
+   "kind": "function",
+   "lines": [313, 315],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
+    {"name": "id_", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De hoogste poging van dit kind (1 als het nog niet begon).",
+   "explanation": "The highest attempt of a child.",
    "calls": [],
    "unresolved_calls": [
     {
      "expr": "opslag.algemeen_met",
-     "lines": [285],
+     "lines": [315],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen_met"],
      "candidates_count": 1
     }
    ],
-   "external_calls": [],
+   "external_calls": ["int", "max"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::een_toets", "lines": [149]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::info", "lines": [132]},
-    {"caller": "tests/test_toets_bouwer.py::Schermen.test_de_proefrit_bewaart_niets", "lines": [387]},
-    {"caller": "tests/test_toets_bouwer.py::Schermen.test_van_begin_tot_id", "lines": [339]}
+    {"caller": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [183]},
+    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [29]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [102]}
    ]
   }
  ]

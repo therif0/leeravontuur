@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/schermen/toetsbouwer.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 465,
- "source_sha256": "680f2256a5f3be05ace40f1d795b4d85b335908c454ab4bf6925cd165677da3a",
+ "lines": 478,
+ "source_sha256": "15738fd6195a749bb4875d33947a7ff969d18e89f0f5912668a79a66ceb8a8ca",
  "purpose": "Making a test in 6 steps.",
  "details": "The logic is in kern/toetsen/ontwerp.py. Esc goes one step back; every step is stored.",
  "module_docstring": "De leraar maakt een toets, in 6 stappen (werk/toetsen.md, \"De leraar maakt een toets\"): soort, stof, matrijs, nakijken, opties en overzicht. Esc = een stap terug. Alles staat meteen in het ontwerp (kern/toetsen/ontwerp.py): wie het venster…",
@@ -148,7 +148,7 @@
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/schermen/toetsdeur.py"],
+ "imported_by": ["leeravontuur/terminal/schermen/toetsdeur.py", "leeravontuur/terminal/schermen/toetsverslag.py"],
  "module_calls": [],
  "constants": [
   {"name": "HOOFD", "line": 26, "value_type": "Constant", "value_preview": "'Toetsen'", "explanation": ""},
@@ -177,32 +177,46 @@
   {"name": "NAAM_B", "line": 33, "value_type": "Tuple", "value_preview": "(36, 12)", "explanation": ""},
   {"name": "KOLOM_B", "line": 33, "value_type": "Tuple", "value_preview": "(36, 12)", "explanation": ""},
   {"name": "RAMING_B", "line": 34, "value_type": "Constant", "value_preview": "6", "explanation": ""},
-  {"name": "RIJ", "line": 35, "value_type": "Constant", "value_preview": "6", "explanation": ""}
+  {"name": "RIJ", "line": 35, "value_type": "Constant", "value_preview": "6", "explanation": ""},
+  {
+   "name": "VRIJGEVEN",
+   "line": 37,
+   "value_type": "Tuple",
+   "value_preview": "('het kind ziet het als jij het vrijgeeft', 'het kind ziet het meteen…",
+   "explanation": ""
+  },
+  {
+   "name": "METEEN",
+   "line": 37,
+   "value_type": "Tuple",
+   "value_preview": "('het kind ziet het als jij het vrijgeeft', 'het kind ziet het meteen…",
+   "explanation": ""
+  }
  ],
  "registries": [],
  "classes": [
   {
    "name": "Bouwer",
    "qualname": "Bouwer",
-   "lines": [46, 376],
+   "lines": [48, 389],
    "bases": [],
    "decorators": [],
    "docstring": "",
    "explanation": "The 6 steps.",
    "attributes": [
-    {"name": "eerste", "line": 49, "scope": "instance", "value_preview": null},
-    {"name": "kinderen", "line": 54, "scope": "instance", "value_preview": null},
-    {"name": "weet", "line": 55, "scope": "instance", "value_preview": null}
+    {"name": "eerste", "line": 51, "scope": "instance", "value_preview": null},
+    {"name": "kinderen", "line": 56, "scope": "instance", "value_preview": null},
+    {"name": "weet", "line": 57, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::bouw", "lines": [93]}
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::bouw", "lines": [96]}
    ],
    "methods": [
     {
      "name": "__init__",
      "qualname": "Bouwer.__init__",
      "kind": "method",
-     "lines": [47, 50],
+     "lines": [49, 52],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "app", "kind": "positional", "default": null, "annotation": null},
@@ -213,20 +227,20 @@
      "docstring": "",
      "explanation": "For one draft.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.ververs", "lines": [50]}
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.ververs", "lines": [52]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::bouw", "lines": [93]}
+      {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::bouw", "lines": [96]}
      ]
     },
     {
      "name": "ververs",
      "qualname": "Bouwer.ververs",
      "kind": "method",
-     "lines": [52, 55],
+     "lines": [54, 57],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -235,12 +249,12 @@
      "docstring": "Wat de controles over de gekozen kinderen moeten weten.",
      "explanation": "What the checks must know about the children.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/controles.py::kind_van", "lines": [55]}
+      {"target": "leeravontuur/kern/toetsen/controles.py::kind_van", "lines": [57]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.opslag.kinderen",
-       "lines": [54],
+       "lines": [56],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -251,17 +265,17 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.__init__", "lines": [50]},
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.kies_onderwerpen", "lines": [162]},
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.nakijken", "lines": [281]},
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.soort", "lines": [96]}
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.__init__", "lines": [52]},
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.kies_onderwerpen", "lines": [164]},
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.nakijken", "lines": [283]},
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.soort", "lines": [98]}
      ]
     },
     {
      "name": "kr",
      "qualname": "Bouwer.kr",
      "kind": "property",
-     "lines": [58, 59],
+     "lines": [60, 61],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -279,7 +293,7 @@
      "name": "open",
      "qualname": "Bouwer.open",
      "kind": "method",
-     "lines": [61, 71],
+     "lines": [63, 73],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -288,12 +302,12 @@
      "docstring": "Tot de toets gepubliceerd is (de Publicatie), of tot de leraar weggaat (None).",
      "explanation": "Until published or left.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.bewaar", "lines": [71]}
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.bewaar", "lines": [73]}
      ],
      "unresolved_calls": [],
      "external_calls": ["isinstance"],
      "dynamic": [
-      {"kind": "subscript-call", "line": 65, "expr": "doen[self.o.stap]"}
+      {"kind": "subscript-call", "line": 67, "expr": "doen[self.o.stap]"}
      ],
      "called_by": []
     },
@@ -301,7 +315,7 @@
      "name": "bewaar",
      "qualname": "Bouwer.bewaar",
      "kind": "method",
-     "lines": [73, 75],
+     "lines": [75, 77],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -311,24 +325,24 @@
      "explanation": "Stores the draft.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "self.o.bewaar", "lines": [75], "candidates": [], "candidates_count": 9}
+      {"expr": "self.o.bewaar", "lines": [77], "candidates": [], "candidates_count": 10}
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.kies_onderwerpen", "lines": [163]},
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.matrijs", "lines": [222]},
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.open", "lines": [71]},
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.opties", "lines": [313]},
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.overzicht", "lines": [346]},
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zag", "lines": [290]}
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.kies_onderwerpen", "lines": [165]},
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.matrijs", "lines": [224]},
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.open", "lines": [73]},
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.opties", "lines": [318]},
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.overzicht", "lines": [358]},
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zag", "lines": [292]}
      ]
     },
     {
      "name": "soort",
      "qualname": "Bouwer.soort",
      "kind": "method",
-     "lines": [79, 97],
+     "lines": [81, 99],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -337,18 +351,18 @@
      "docstring": "",
      "explanation": "Step 1.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.ververs", "lines": [96]}
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.ververs", "lines": [98]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kies_soort",
-       "lines": [95],
+       "lines": [97],
        "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.kies_soort"],
        "candidates_count": 1
       },
       {
        "expr": "s.cursor",
-       "lines": [93],
+       "lines": [95],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -358,7 +372,7 @@
       },
       {
        "expr": "self.opslag.kinderen",
-       "lines": [83],
+       "lines": [85],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -368,7 +382,7 @@
      ],
      "external_calls": ["len"],
      "dynamic": [
-      {"kind": "subscript-call", "line": 87, "expr": "vragen[i]"}
+      {"kind": "subscript-call", "line": 89, "expr": "vragen[i]"}
      ],
      "called_by": []
     },
@@ -376,7 +390,7 @@
      "name": "vraag_soort",
      "qualname": "Bouwer.vraag_soort",
      "kind": "method",
-     "lines": [99, 105],
+     "lines": [101, 107],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "a", "kind": "positional", "default": null, "annotation": null}
@@ -389,7 +403,7 @@
      "unresolved_calls": [
       {
        "expr": "self.s.menu",
-       "lines": [101],
+       "lines": [103],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -405,7 +419,7 @@
      "name": "vraag_kinderen",
      "qualname": "Bouwer.vraag_kinderen",
      "kind": "method",
-     "lines": [107, 117],
+     "lines": [109, 119],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "a", "kind": "positional", "default": null, "annotation": null}
@@ -418,7 +432,7 @@
      "unresolved_calls": [
       {
        "expr": "self.opslag.kinderen",
-       "lines": [108],
+       "lines": [110],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -427,7 +441,7 @@
       },
       {
        "expr": "self.s.afvink",
-       "lines": [110],
+       "lines": [112],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.afvink"],
        "candidates_count": 1
       }
@@ -440,7 +454,7 @@
      "name": "vraag_leerjaar",
      "qualname": "Bouwer.vraag_leerjaar",
      "kind": "method",
-     "lines": [119, 124],
+     "lines": [121, 126],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "a", "kind": "positional", "default": null, "annotation": null}
@@ -453,7 +467,7 @@
      "unresolved_calls": [
       {
        "expr": "self.s.menu",
-       "lines": [120],
+       "lines": [122],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -469,7 +483,7 @@
      "name": "vraag_titel",
      "qualname": "Bouwer.vraag_titel",
      "kind": "method",
-     "lines": [126, 128],
+     "lines": [128, 130],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "a", "kind": "positional", "default": null, "annotation": null}
@@ -479,7 +493,7 @@
      "docstring": "",
      "explanation": "The title.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::titel_vragen", "lines": [127]}
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::titel_vragen", "lines": [129]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -490,7 +504,7 @@
      "name": "stof",
      "qualname": "Bouwer.stof",
      "kind": "method",
-     "lines": [132, 146],
+     "lines": [134, 148],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -499,14 +513,14 @@
      "docstring": "",
      "explanation": "Step 2.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::toets_stof", "lines": [134]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.kies_onderwerpen", "lines": [146]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [137]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::toets_stof", "lines": [136]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.kies_onderwerpen", "lines": [148]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [139]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.menu",
-       "lines": [140],
+       "lines": [142],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -522,7 +536,7 @@
      "name": "kies_onderwerpen",
      "qualname": "Bouwer.kies_onderwerpen",
      "kind": "method",
-     "lines": [148, 163],
+     "lines": [150, 165],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "vak", "kind": "positional", "default": null, "annotation": null},
@@ -533,20 +547,20 @@
      "docstring": "",
      "explanation": "Tick topics of one subject.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/ontwerp.py::stand", "lines": [155]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.bewaar", "lines": [163]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.ververs", "lines": [162]}
+      {"target": "leeravontuur/kern/toetsen/ontwerp.py::stand", "lines": [157]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.bewaar", "lines": [165]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.ververs", "lines": [164]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kies_stof",
-       "lines": [161],
+       "lines": [163],
        "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.kies_stof"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.afvink",
-       "lines": [156],
+       "lines": [158],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.afvink"],
        "candidates_count": 1
       }
@@ -554,14 +568,14 @@
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.stof", "lines": [146]}
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.stof", "lines": [148]}
      ]
     },
     {
      "name": "matrijs",
      "qualname": "Bouwer.matrijs",
      "kind": "method",
-     "lines": [167, 222],
+     "lines": [169, 224],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -570,33 +584,33 @@
      "docstring": "",
      "explanation": "Step 3: how many of what.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/raming.py::minuten", "lines": [195]},
-      {"target": "leeravontuur/kern/toetsen/raming.py::van_regel", "lines": [195]},
-      {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [190]},
-      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [220]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.bewaar", "lines": [222]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.cel", "lines": [193]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.kolommen", "lines": [174]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.naam", "lines": [190]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.samen", "lines": [200]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zegt", "lines": [201]}
+      {"target": "leeravontuur/kern/toetsen/raming.py::minuten", "lines": [197]},
+      {"target": "leeravontuur/kern/toetsen/raming.py::van_regel", "lines": [197]},
+      {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [192]},
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [222]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.bewaar", "lines": [224]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.cel", "lines": [195]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.kolommen", "lines": [176]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.naam", "lines": [192]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.samen", "lines": [202]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zegt", "lines": [203]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.reken_limiet",
-       "lines": [175],
+       "lines": [177],
        "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.reken_limiet"],
        "candidates_count": 1
       },
       {
        "expr": "o.zet",
-       "lines": [221],
+       "lines": [223],
        "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet"],
        "candidates_count": 1
       },
       {
        "expr": "s.cursor",
-       "lines": [176],
+       "lines": [178],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -606,13 +620,13 @@
       },
       {
        "expr": "s.in_de_rand",
-       "lines": [197, 199, 203],
+       "lines": [199, 201, 205],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.in_de_rand"],
        "candidates_count": 1
       },
       {
        "expr": "s.maat",
-       "lines": [179],
+       "lines": [181],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
         "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -622,7 +636,7 @@
       },
       {
        "expr": "s.nieuw",
-       "lines": [177],
+       "lines": [179],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.nieuw",
         "leeravontuur/kern/toetsen/afname.py::Afname.nieuw",
@@ -632,20 +646,20 @@
       },
       {
        "expr": "s.put",
-       "lines": [182, 185, 187, 190, 193, 195, 200, 201],
+       "lines": [184, 187, 189, 192, 195, 197, 202, 203],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.te_klein",
-       "lines": [172],
+       "lines": [174],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.te_klein"],
        "candidates_count": 1
       },
-      {"expr": "s.toets", "lines": [204], "candidates": [], "candidates_count": 27},
+      {"expr": "s.toets", "lines": [206], "candidates": [], "candidates_count": 27},
       {
        "expr": "s.zones.voeg",
-       "lines": [194],
+       "lines": [196],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -663,7 +677,7 @@
      "name": "kolommen",
      "qualname": "Bouwer.kolommen",
      "kind": "method",
-     "lines": [224, 229],
+     "lines": [226, 231],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -672,20 +686,20 @@
      "docstring": "[(wat, kop)]: het aantal vragen, elk niveau dat er is, en de punten.",
      "explanation": "The columns.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/matrijs.py::niveaus", "lines": [227]}
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::niveaus", "lines": [229]}
      ],
      "unresolved_calls": [],
      "external_calls": ["enumerate"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.matrijs", "lines": [174]}
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.matrijs", "lines": [176]}
      ]
     },
     {
      "name": "naam",
      "qualname": "Bouwer.naam",
      "kind": "method",
-     "lines": [231, 235],
+     "lines": [233, 237],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "r", "kind": "positional", "default": null, "annotation": null}
@@ -695,22 +709,22 @@
      "docstring": "",
      "explanation": "The name of a row.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/matrijs.py::is_tekst", "lines": [232]},
-      {"target": "leeravontuur/kern/toetsen/matrijs.py::naam", "lines": [233, 235]},
-      {"target": "leeravontuur/kern/toetsen/matrijs.py::vragen_per_tekst", "lines": [234]}
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::is_tekst", "lines": [234]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::naam", "lines": [235, 237]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::vragen_per_tekst", "lines": [236]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.matrijs", "lines": [190]}
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.matrijs", "lines": [192]}
      ]
     },
     {
      "name": "cel",
      "qualname": "Bouwer.cel",
      "kind": "method",
-     "lines": [237, 242],
+     "lines": [239, 244],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "r", "kind": "positional", "default": null, "annotation": null},
@@ -721,22 +735,22 @@
      "docstring": "",
      "explanation": "One cell.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/matrijs.py::is_tekst", "lines": [241]},
-      {"target": "leeravontuur/kern/toetsen/matrijs.py::niveaus", "lines": [242]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [239, 241]}
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::is_tekst", "lines": [243]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::niveaus", "lines": [244]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [241, 243]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict", "str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.matrijs", "lines": [193]}
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.matrijs", "lines": [195]}
      ]
     },
     {
      "name": "samen",
      "qualname": "Bouwer.samen",
      "kind": "method",
-     "lines": [244, 249],
+     "lines": [246, 251],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -745,13 +759,13 @@
      "docstring": "",
      "explanation": "The total line.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/raming.py::minuten", "lines": [249]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [248]}
+      {"target": "leeravontuur/kern/toetsen/raming.py::minuten", "lines": [251]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [250]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.aantal",
-       "lines": [246],
+       "lines": [248],
        "candidates": [
         "leeravontuur/kern/toetsen/afname.py::Afname.aantal",
         "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.aantal",
@@ -761,7 +775,7 @@
       },
       {
        "expr": "o.raming",
-       "lines": [249],
+       "lines": [251],
        "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.raming"],
        "candidates_count": 1
       }
@@ -769,14 +783,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.matrijs", "lines": [200]}
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.matrijs", "lines": [202]}
      ]
     },
     {
      "name": "zegt",
      "qualname": "Bouwer.zegt",
      "kind": "method",
-     "lines": [251, 260],
+     "lines": [253, 262],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "r", "kind": "positional", "default": null, "annotation": null}
@@ -786,24 +800,24 @@
      "docstring": "Wat het resultaat van dit onderwerp (examen: van het hele domein) zal zeggen.",
      "explanation": "What the result will tell.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [255]},
-      {"target": "leeravontuur/kern/toetsen/matrijs.py::naam", "lines": [254]},
-      {"target": "leeravontuur/kern/toetsen/matrijs.py::oordeel", "lines": [259]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [256]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::domeinen", "lines": [256]}
+      {"target": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [257]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::naam", "lines": [256]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::oordeel", "lines": [261]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [258]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domeinen", "lines": [258]}
      ],
      "unresolved_calls": [],
      "external_calls": ["next"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.matrijs", "lines": [201]}
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.matrijs", "lines": [203]}
      ]
     },
     {
      "name": "nakijken",
      "qualname": "Bouwer.nakijken",
      "kind": "method",
-     "lines": [264, 285],
+     "lines": [266, 287],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -812,24 +826,25 @@
      "docstring": "",
      "explanation": "Step 4.",
      "calls": [
-      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.__init__", "lines": [273]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.ververs", "lines": [281]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zeg", "lines": [269]}
+      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.__init__", "lines": [275]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.ververs", "lines": [283]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zeg", "lines": [271]}
      ],
      "unresolved_calls": [
       {
        "expr": "NO.NakijkOefenaar(self.app, self.kr[:2], o.toets, o.standen…",
-       "lines": [273],
+       "lines": [275],
        "candidates": [
         "leeravontuur/kern/taal/taaldossier.py::Taaldossier.toon",
         "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.toon",
+        "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.toon",
         "leeravontuur/terminal/venster.py::Klokvenster.toon"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       },
       {
        "expr": "o.andere",
-       "lines": [276],
+       "lines": [278],
        "candidates": [
         "leeravontuur/kern/frans/getallen.py::Getallen.andere",
         "leeravontuur/kern/frans/woordenschat.py::Woorden.andere",
@@ -839,19 +854,19 @@
       },
       {
        "expr": "o.haal_weg",
-       "lines": [279],
+       "lines": [281],
        "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.haal_weg"],
        "candidates_count": 1
       },
       {
        "expr": "o.reken_limiet",
-       "lines": [284],
+       "lines": [286],
        "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.reken_limiet"],
        "candidates_count": 1
       },
       {
        "expr": "o.stel_samen",
-       "lines": [267],
+       "lines": [269],
        "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.stel_samen"],
        "candidates_count": 1
       }
@@ -864,7 +879,7 @@
      "name": "zag",
      "qualname": "Bouwer.zag",
      "kind": "method",
-     "lines": [287, 290],
+     "lines": [289, 292],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nr", "kind": "positional", "default": null, "annotation": null}
@@ -874,17 +889,18 @@
      "docstring": "",
      "explanation": "Stores that a question was seen.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.bewaar", "lines": [290]}
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.bewaar", "lines": [292]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.zag",
-       "lines": [289],
+       "lines": [291],
        "candidates": [
         "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zag",
+        "leeravontuur/kern/toetsen/resultaat.py::Resultaat.zag",
         "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zag"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [],
@@ -895,7 +911,7 @@
      "name": "opties",
      "qualname": "Bouwer.opties",
      "kind": "method",
-     "lines": [294, 313],
+     "lines": [296, 318],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -904,23 +920,24 @@
      "docstring": "",
      "explanation": "Step 5.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/raming.py::minuten", "lines": [297]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.bewaar", "lines": [313]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.kies_limiet", "lines": [312]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::kies_venster", "lines": [309]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::minuten", "lines": [299]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::venster", "lines": [298]}
+      {"target": "leeravontuur/kern/toetsen/raming.py::minuten", "lines": [299]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.bewaar", "lines": [318]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.kies_limiet", "lines": [317]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.kies_meteen", "lines": [315]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::kies_venster", "lines": [312]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::minuten", "lines": [301]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::venster", "lines": [300]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.raming",
-       "lines": [297],
+       "lines": [299],
        "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.raming"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.menu",
-       "lines": [302],
+       "lines": [305],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -933,10 +950,40 @@
      "called_by": []
     },
     {
+     "name": "kies_meteen",
+     "qualname": "Bouwer.kies_meteen",
+     "kind": "method",
+     "lines": [320, 325],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "When the child sees the result.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.s.menu",
+       "lines": [321],
+       "candidates": [
+        "leeravontuur/terminal/scherm.py::Scherm.menu",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.opties", "lines": [315]}
+     ]
+    },
+    {
      "name": "kies_limiet",
      "qualname": "Bouwer.kies_limiet",
      "kind": "method",
-     "lines": [315, 325],
+     "lines": [327, 337],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -948,13 +995,13 @@
      "unresolved_calls": [
       {
        "expr": "o.reken_limiet",
-       "lines": [325],
+       "lines": [337],
        "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.reken_limiet"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.invoer",
-       "lines": [317],
+       "lines": [329],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.invoer"],
        "candidates_count": 1
       }
@@ -962,14 +1009,14 @@
      "external_calls": ["bool", "int", "min", "str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.opties", "lines": [312]}
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.opties", "lines": [317]}
      ]
     },
     {
      "name": "overzicht",
      "qualname": "Bouwer.overzicht",
      "kind": "method",
-     "lines": [329, 350],
+     "lines": [341, 362],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -978,22 +1025,22 @@
      "docstring": "",
      "explanation": "Step 6.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/raming.py::minuten", "lines": [340]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.bewaar", "lines": [346]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.regels", "lines": [333]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::proefrit", "lines": [340]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::titel_vragen", "lines": [343]}
+      {"target": "leeravontuur/kern/toetsen/raming.py::minuten", "lines": [352]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.bewaar", "lines": [358]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.regels", "lines": [345]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::proefrit", "lines": [352]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::titel_vragen", "lines": [355]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.af",
-       "lines": [340],
+       "lines": [352],
        "candidates": ["leeravontuur/kern/lopend.py::Stand.af", "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.af"],
        "candidates_count": 2
       },
       {
        "expr": "o.controleer",
-       "lines": [332],
+       "lines": [344],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.controleer",
         "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.controleer",
@@ -1003,25 +1050,25 @@
       },
       {
        "expr": "o.publiceer",
-       "lines": [350],
+       "lines": [362],
        "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.publiceer"],
        "candidates_count": 1
       },
       {
        "expr": "o.raming",
-       "lines": [340],
+       "lines": [352],
        "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.raming"],
        "candidates_count": 1
       },
       {
        "expr": "s.bevestig",
-       "lines": [348],
+       "lines": [360],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.bevestig"],
        "candidates_count": 1
       },
       {
        "expr": "s.lijst_lezer",
-       "lines": [333],
+       "lines": [345],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lijst_lezer"],
        "candidates_count": 1
       }
@@ -1034,7 +1081,7 @@
      "name": "regels",
      "qualname": "Bouwer.regels",
      "kind": "method",
-     "lines": [352, 373],
+     "lines": [364, 386],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "controles", "kind": "positional", "default": null, "annotation": null}
@@ -1044,25 +1091,25 @@
      "docstring": "",
      "explanation": "The lines of the overview.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/controles.py::verslag", "lines": [370]},
-      {"target": "leeravontuur/kern/toetsen/matrijs.py::naam", "lines": [368]},
-      {"target": "leeravontuur/kern/toetsen/raming.py::minuten", "lines": [360, 367]},
-      {"target": "leeravontuur/kern/toetsen/raming.py::van_regel", "lines": [367]},
-      {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [368]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [358, 359]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::minuten", "lines": [356]},
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::venster", "lines": [361]}
+      {"target": "leeravontuur/kern/toetsen/controles.py::verslag", "lines": [383]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::naam", "lines": [381]},
+      {"target": "leeravontuur/kern/toetsen/raming.py::minuten", "lines": [372, 380]},
+      {"target": "leeravontuur/kern/toetsen/raming.py::van_regel", "lines": [380]},
+      {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [381]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::hoeveel", "lines": [370, 371]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::minuten", "lines": [368]},
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::venster", "lines": [373]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.af",
-       "lines": [355],
+       "lines": [367],
        "candidates": ["leeravontuur/kern/lopend.py::Stand.af", "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.af"],
        "candidates_count": 2
       },
       {
        "expr": "o.af().punten",
-       "lines": [355],
+       "lines": [367],
        "candidates": [
         "leeravontuur/kern/toetsen/recept.py::Toets.punten",
         "leeravontuur/kern/vaardigheidspunten.py::Stand.punten",
@@ -1072,7 +1119,7 @@
       },
       {
        "expr": "o.raming",
-       "lines": [360],
+       "lines": [372],
        "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.raming"],
        "candidates_count": 1
       }
@@ -1080,14 +1127,14 @@
      "external_calls": ["enumerate", "len", "sum"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.overzicht", "lines": [333]}
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.overzicht", "lines": [345]}
      ]
     },
     {
      "name": "zeg",
      "qualname": "Bouwer.zeg",
      "kind": "method",
-     "lines": [375, 376],
+     "lines": [388, 389],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "regels", "kind": "positional", "default": null, "annotation": null}
@@ -1097,13 +1144,13 @@
      "docstring": "",
      "explanation": "A short message.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [376]}
+      {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [389]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.nakijken", "lines": [269]}
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.nakijken", "lines": [271]}
      ]
     }
    ]
@@ -1114,7 +1161,7 @@
    "name": "minuten",
    "qualname": "minuten",
    "kind": "function",
-   "lines": [38, 39],
+   "lines": [40, 41],
    "params": [
     {"name": "aantal", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1127,16 +1174,16 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.opties", "lines": [299]},
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.regels", "lines": [356]},
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::proefrit", "lines": [462]}
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.opties", "lines": [301]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.regels", "lines": [368]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::proefrit", "lines": [475]}
    ]
   },
   {
    "name": "hoeveel",
    "qualname": "hoeveel",
    "kind": "function",
-   "lines": [42, 43],
+   "lines": [44, 45],
    "params": [
     {"name": "aantal", "kind": "positional", "default": null, "annotation": null},
     {"name": "een", "kind": "positional", "default": null, "annotation": null},
@@ -1151,19 +1198,23 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.cel", "lines": [239, 241]},
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.regels", "lines": [358, 359]},
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.samen", "lines": [248]},
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.stof", "lines": [137]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::info", "lines": [133, 134]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::leraar", "lines": [77]}
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.cel", "lines": [241, 243]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.regels", "lines": [370, 371]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.samen", "lines": [250]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.stof", "lines": [139]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::info", "lines": [127, 128]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::leraar", "lines": [77]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [65, 69]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::geef_vrij", "lines": [166]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toets_info", "lines": [55]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::verbeter", "lines": [145]}
    ]
   },
   {
    "name": "zeg",
    "qualname": "zeg",
    "kind": "function",
-   "lines": [381, 383],
+   "lines": [394, 396],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -1177,7 +1228,7 @@
    "unresolved_calls": [
     {
      "expr": "app.s.lezer",
-     "lines": [382],
+     "lines": [395],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
      "candidates_count": 1
     }
@@ -1185,17 +1236,20 @@
    "external_calls": ["enumerate"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zeg", "lines": [376]},
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::kies_venster", "lines": [433]},
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::proefrit", "lines": [460]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::bouw", "lines": [95]}
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zeg", "lines": [389]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::kies_venster", "lines": [446]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::proefrit", "lines": [473]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::bouw", "lines": [98]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::exporteer", "lines": [184, 188, 189]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::opnieuw", "lines": [178]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toetsen", "lines": [44]}
    ]
   },
   {
    "name": "titel_vragen",
    "qualname": "titel_vragen",
    "kind": "function",
-   "lines": [386, 400],
+   "lines": [399, 413],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -1206,13 +1260,13 @@
    "docstring": "Een titel die hier nog niet bestaat, of None bij Esc.",
    "explanation": "A new title, or None.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/afdruk.py::nette_titel", "lines": [388, 394]},
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::alle", "lines": [388]}
+    {"target": "leeravontuur/kern/toetsen/afdruk.py::nette_titel", "lines": [401, 407]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::alle", "lines": [401]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.invoer",
-     "lines": [391],
+     "lines": [404],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.invoer"],
      "candidates_count": 1
     }
@@ -1220,8 +1274,8 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.overzicht", "lines": [343]},
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.vraag_titel", "lines": [127]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.overzicht", "lines": [355]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.vraag_titel", "lines": [129]},
     {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::kopie", "lines": [196]}
    ]
   },
@@ -1229,7 +1283,7 @@
    "name": "venster",
    "qualname": "venster",
    "kind": "function",
-   "lines": [403, 408],
+   "lines": [416, 421],
    "params": [
     {"name": "van", "kind": "positional", "default": null, "annotation": null},
     {"name": "tot", "kind": "positional", "default": null, "annotation": null}
@@ -1239,25 +1293,25 @@
    "docstring": "Wanneer het kind mag starten, voor de leraar.",
    "explanation": "When a child may start, in words.",
    "calls": [
-    {"target": "leeravontuur/kern/klok.py::datum", "lines": [408]},
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::moment", "lines": [407, 408]},
-    {"target": "leeravontuur/terminal/toezicht.py::uur", "lines": [408]}
+    {"target": "leeravontuur/kern/klok.py::datum", "lines": [421]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::moment", "lines": [420, 421]},
+    {"target": "leeravontuur/terminal/toezicht.py::uur", "lines": [421]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.opties", "lines": [298]},
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.regels", "lines": [361]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::bouw", "lines": [98]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::een_toets", "lines": [151]}
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.opties", "lines": [300]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.regels", "lines": [373]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::bouw", "lines": [101]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::een_toets", "lines": [146]}
    ]
   },
   {
    "name": "kies_venster",
    "qualname": "kies_venster",
    "kind": "function",
-   "lines": [411, 434],
+   "lines": [424, 447],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -1269,17 +1323,17 @@
    "docstring": "(\"\", \"\") = geen vast uur, of (van, tot); None bij Esc.",
    "explanation": "Asks the window.",
    "calls": [
-    {"target": "leeravontuur/kern/klok.py::nu", "lines": [419]},
-    {"target": "leeravontuur/kern/toetsen/ontwerp.py::moment", "lines": [432]},
-    {"target": "leeravontuur/kern/toetsen/publicatie.py::moment", "lines": [420, 423, 427]},
-    {"target": "leeravontuur/terminal/schermen/datumkeuze.py::kies_datum", "lines": [420]},
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::_vraag_uur", "lines": [423, 427]},
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [433]}
+    {"target": "leeravontuur/kern/klok.py::nu", "lines": [432]},
+    {"target": "leeravontuur/kern/toetsen/ontwerp.py::moment", "lines": [445]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::moment", "lines": [433, 436, 440]},
+    {"target": "leeravontuur/terminal/schermen/datumkeuze.py::kies_datum", "lines": [433]},
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::_vraag_uur", "lines": [436, 440]},
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [446]}
    ],
    "unresolved_calls": [
     {
      "expr": "s.menu",
-     "lines": [414],
+     "lines": [427],
      "candidates": [
       "leeravontuur/terminal/scherm.py::Scherm.menu",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -1290,7 +1344,7 @@
    "external_calls": [".date", ".strftime", "min"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.opties", "lines": [309]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.opties", "lines": [312]},
     {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::wanneer", "lines": [180]}
    ]
   },
@@ -1298,7 +1352,7 @@
    "name": "_vraag_uur",
    "qualname": "_vraag_uur",
    "kind": "function",
-   "lines": [437, 445],
+   "lines": [450, 458],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -1311,12 +1365,12 @@
    "docstring": "",
    "explanation": "Asks an hour.",
    "calls": [
-    {"target": "leeravontuur/kern/toetsen/ontwerp.py::uur", "lines": [443]}
+    {"target": "leeravontuur/kern/toetsen/ontwerp.py::uur", "lines": [456]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.invoer",
-     "lines": [440],
+     "lines": [453],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.invoer"],
      "candidates_count": 1
     }
@@ -1324,14 +1378,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::kies_venster", "lines": [423, 427]}
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::kies_venster", "lines": [436, 440]}
    ]
   },
   {
    "name": "proefrit",
    "qualname": "proefrit",
    "kind": "function",
-   "lines": [450, 465],
+   "lines": [463, 478],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "toets", "kind": "positional", "default": null, "annotation": null},
@@ -1342,18 +1396,18 @@
    "docstring": "Precies wat het kind ziet, met de tijd en het inleveren, maar niets wordt bewaard.",
    "explanation": "Exactly what the child sees; nothing is stored.",
    "calls": [
-    {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [453]},
-    {"target": "leeravontuur/kern/toetsen/afname.py::Afname.nieuw", "lines": [456]},
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::minuten", "lines": [462]},
-    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [460]},
-    {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.__init__", "lines": [458]},
-    {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.keuzes", "lines": [456]},
-    {"target": "leeravontuur/terminal/toezicht.py::Toezicht.__init__", "lines": [458]}
+    {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [466]},
+    {"target": "leeravontuur/kern/toetsen/afname.py::Afname.nieuw", "lines": [469]},
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::minuten", "lines": [475]},
+    {"target": "leeravontuur/terminal/schermen/toetsbouwer.py::zeg", "lines": [473]},
+    {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.__init__", "lines": [471]},
+    {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.keuzes", "lines": [469]},
+    {"target": "leeravontuur/terminal/toezicht.py::Toezicht.__init__", "lines": [471]}
    ],
    "unresolved_calls": [
     {
      "expr": "ToetsOefenaar(proef, af, Toezicht(proef, kr, app.opslag.oud…",
-     "lines": [458],
+     "lines": [471],
      "candidates": [
       "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
       "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -1364,7 +1418,7 @@
     },
     {
      "expr": "af.leeg",
-     "lines": [461],
+     "lines": [474],
      "candidates": [
       "leeravontuur/kern/frans/werkwoorden.py::Tabel.leeg",
       "leeravontuur/kern/toetsen/afname.py::Afname.leeg"
@@ -1373,19 +1427,19 @@
     },
     {
      "expr": "app.opslag.ouder_wachtwoord",
-     "lines": [458],
+     "lines": [471],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.ouder_wachtwoord"],
      "candidates_count": 1
     },
     {
      "expr": "proef.opslag.nieuw_kind",
-     "lines": [455],
+     "lines": [468],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
      "candidates_count": 1
     },
     {
      "expr": "proef.opslag.sluit",
-     "lines": [465],
+     "lines": [478],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
      "candidates_count": 2
     }
@@ -1393,7 +1447,7 @@
    "external_calls": ["bool", "copy.copy", "len", "max", "round", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.overzicht", "lines": [340]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.overzicht", "lines": [352]},
     {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::proefrit", "lines": [187]}
    ]
   }

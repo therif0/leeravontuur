@@ -11,7 +11,6 @@ SPATIE = ord(" ")
 class StappenHulp(Plaats):
     x0 = 4                    # de linkerkant: de opdracht; de zin staat 3 verder
     geen_tweede_kans = True   # het object kijkt zelf stap voor stap na (met een eigen tweede kans)
-    vraag_is_zin = True       # in het rapport is de vraag de zin zelf (geen " ?" erachter)
 
     def begin_hulp(self):
         self.tips, self.tip_nr, self.tiptekst = 0, 0, ""

@@ -1,13 +1,16 @@
 """Een kind opent een toets (werk/toetsen.md, "De toets starten" en "Toezicht"): beginnen, klaarzetten, verdergaan, inleveren."""
 
+from ...kern import punten as P
 from ...kern.bewaarvorm import Onleesbaar
 from ...kern.toetsen import afname as AF
 from ...kern.toetsen import matrijs as M
 from ...kern.toetsen import publicatie as PB
+from ...kern.toetsen import resultaat as RS
 from .. import digitaal, vak
 from ..scherm import ENTER, ENTER_TOETS, ESC
 from ..toezicht import Toezicht, grote_klok, uur
 from ..toetsoefenaar import ToetsOefenaar
+from .toetsverslag import voor_het_kind
 
 BREED = 66
 
@@ -22,12 +25,17 @@ class ToetsStart:
     def open(self):
         """True als de toets nu ingeleverd is."""
         try:
-            af = AF.Afname.laad(self.app.opslag, self.app.kind.id, self.p.toets)
+            af = AF.Afname.laad(self.app.opslag, self.app.kind.id, self.p.toets,
+                                AF.laatste_poging(self.app.opslag, self.app.kind.id, self.p.id))
         except Onleesbaar:   # nooit een crash, en nooit stil opnieuw beginnen
             return self.melding(["! Je toets is niet meer te lezen.", "", "Zeg het aan je leraar."])
         if af and af.staat == AF.INGELEVERD:
-            return self.melding(["Je hebt deze toets al ingeleverd."])
-        af = self.verder(af) if af else self.begin()
+            r = RS.Resultaat(self.app.opslag, af)
+            if not r.opnieuw:
+                return self.ingeleverd(r)
+            af = self.begin(af.poging + 1, r.opnieuw)
+        else:
+            af = self.verder(af) if af else self.begin()
         if af is None:
             return False
         if af.staat == AF.BEZIG and not ToetsOefenaar(self.app, af, self.toezicht).maak():
@@ -42,8 +50,8 @@ class ToetsStart:
 
     # ---- beginnen ----
 
-    def begin(self):
-        """Het startscherm. Geeft de nieuwe Afname, of None bij Esc."""
+    def begin(self, poging=1, waarom=""):
+        """Het startscherm. Geeft de nieuwe Afname, of None bij Esc. waarom = de reden van een nieuwe poging."""
         stand = self.p.start()
         if not self.startscherm(stand):
             return None
@@ -57,7 +65,7 @@ class ToetsStart:
                 return None
             limiet, reden = keuze
         return AF.Afname.nieuw(self.app.opslag, self.app.kind.id, self.p.toets, ToetsOefenaar.keuzes(self.app.inst),
-                               limiet=limiet, reden=reden)
+                               poging=poging, limiet=limiet, reden=" · ".join(x for x in (waarom, reden) if x))
 
     def startscherm(self, stand):
         s = self.s
@@ -142,8 +150,23 @@ class ToetsStart:
     def klaar(self, af):
         eerst = ["De tijd is om. Wat je al maakte, is ingeleverd."] if af.gebeurd[-1]["wat"] == AF.TIJD_OP else \
             ["✔ Je toets is ingeleverd."]
-        self.melding([*eerst, "", "Zeg het aan je leraar."])
+        if af.kreeg_punten:
+            eerst.append(f"+{P.BONUS_TOETS} punten voor het inleveren")
+        if self.p.meteen:
+            r = RS.Resultaat(self.app.opslag, af)
+            r.geef_vrij()
+            self.melding(eerst)
+            voor_het_kind(self.app, self.kr, r)
+        else:
+            self.melding([*eerst, "", "Zeg het aan je leraar."])
         return True
+
+    def ingeleverd(self, r):
+        """De toets nog eens openen: het resultaat, als de leraar het vrijgaf."""
+        if not r.vrijgegeven:
+            return self.melding(["Je hebt deze toets al ingeleverd.", "", "Je ziet je resultaat als je leraar alles nagekeken heeft."])
+        voor_het_kind(self.app, self.kr, r)
+        return False
 
     def melding(self, regels):
         self.s.lezer(self.kr, [(r, "bold" if not i else "") for i, r in enumerate(regels)],
