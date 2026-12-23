@@ -98,6 +98,7 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
 - `main` is de versie die het kind gebruikt. Er wordt nooit rechtstreeks op `main` gewerkt en de geschiedenis van
   `main` wordt nooit herschreven.
 - Elke fase of verbetering op een eigen branch vanaf `main` (bv. `fase-13-werkwoorden`), met een pull request.
+- Vóór je een pull request opent die een `.py`-bestand verandert: doorloop `docs/pr-loop.md`.
 - Claude doet het releasebeheer: samenvoegen in `main` zodra *CI klaar* groen is en de ontwikkelaar akkoord geeft (merge-commit,
   geen squash).
 - Elke versie: `VERSIE` in `leeravontuur/__init__.py`, een stukje in `CHANGELOG.md` in gewone taal, README bijwerken.
