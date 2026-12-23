@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/modellen.py",
  "kind": "python",
  "layer": "kern",
- "lines": 795,
- "source_sha256": "ecd222d145ff164d2831991d5e54c6a0970d93624761f54abaafaafcb3a1b9c3",
+ "lines": 809,
+ "source_sha256": "0a1a93597cf928160abb3325acbfef4dac500f70df21adf13768dfc11efe8f97",
  "purpose": "Plain-data descriptions of the visual models and word-problem structures that the terminal draws (number line, grid, long division, fraction bars, clock, ...).",
  "details": "No drawing happens here (golden rule 1): each dataclass only holds what is needed to draw and check a visual, plus small helper methods for the geometry (for example Figuur.omtrek, Rooster.plaats, Staartdeling.beeld). terminal/modellen.py, terminal/rooster.py, terminal/balk.py and others turn them into characters. The second half holds the data structures of word problems (Stuk, Gegeven, Rekenstap, Oplossing, Verhaal, Speur, Keuze) shared by kern/verhaal.py, kern/klad.py and kern/wiskunde/vraagstukken.py.",
  "module_docstring": "Visuele modellen als gewone data. De terminal (of later een GUI) tekent ze.",
@@ -24,7 +24,7 @@
    "module": "leeravontuur.kern.getal",
    "names": ["fmt", "lees_getal"],
    "alias": null,
-   "line": 779,
+   "line": 793,
    "resolves_to": ["leeravontuur/kern/getal.py"],
    "internal": true
   }
@@ -46,6 +46,7 @@
   "leeravontuur/kern/taal/zinnen_bouwen.py",
   "leeravontuur/kern/verhaal.py",
   "leeravontuur/kern/wiskunde/breuken.py",
+  "leeravontuur/kern/wiskunde/breuken_zien.py",
   "leeravontuur/kern/wiskunde/cijferen.py",
   "leeravontuur/kern/wiskunde/data.py",
   "leeravontuur/kern/wiskunde/echt.py",
@@ -195,12 +196,12 @@
   },
   {
    "name": "KOLOMLETTERS",
-   "line": 457,
+   "line": 469,
    "value_type": "Constant",
    "value_preview": "'ABCDEFGHIJ'",
    "explanation": "Column letters A-J of a treasure map."
   },
-  {"name": "LETTERS", "line": 585, "value_type": "Constant", "value_preview": "'abcd'", "explanation": ""}
+  {"name": "LETTERS", "line": 599, "value_type": "Constant", "value_preview": "'abcd'", "explanation": ""}
  ],
  "registries": [],
  "classes": [
@@ -224,7 +225,7 @@
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/modellen.py::lijn_rond", "lines": [46]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen._getallenas", "lines": [183]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen._getallenas", "lines": [188]},
     {
      "caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.maak_met",
      "lines": [907, 932, 940]
@@ -888,9 +889,10 @@
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/modellen.py::Breukbalk.vereenvoudig", "lines": [402]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.maak_met", "lines": [341]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen.maak_met", "lines": [155, 160]},
-    {"caller": "leeravontuur/terminal/balk.py::BalkInvoer.toets", "lines": [85]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.maak_met", "lines": [346]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen.maak_met", "lines": [160, 165]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien._muur", "lines": [48]},
+    {"caller": "leeravontuur/terminal/balk.py::BalkInvoer.toets", "lines": [86]},
     {"caller": "tests/test_breuken.py::arceer_vraag", "lines": [161]},
     {"caller": "tests/test_breuken.py::toon_vraag", "lines": [167]}
    ],
@@ -917,11 +919,15 @@
      "external_calls": ["range", "set"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.maak_met", "lines": [323]},
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen._geheel", "lines": [175, 176]},
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen._onecht", "lines": [199]},
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Vergelijken.maak_met", "lines": [425]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.maak_met", "lines": [328]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen._geheel", "lines": [180, 181]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen._onecht", "lines": [204]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Vergelijken.maak_met", "lines": [430]},
       {"caller": "leeravontuur/kern/wiskunde/breuken.py::balken_gelijknamig", "lines": [78]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien._muur", "lines": [49, 50]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien._snijden", "lines": [66]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien._som", "lines": [79, 80]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien._waarom", "lines": [163]},
       {"caller": "tests/test_breuken.py::TestModel.test_vereenvoudig", "lines": [148, 150]}
      ]
     },
@@ -968,50 +974,73 @@
   {
    "name": "Breukbalken",
    "qualname": "Breukbalken",
-   "lines": [406, 408],
+   "lines": [406, 410],
    "bases": [],
    "decorators": ["dataclass"],
-   "docstring": "Balken onder elkaar, even breed (vergelijken, gelijknamig maken).",
+   "docstring": "Balken onder elkaar, even breed (vergelijken, gelijknamig maken). dicht = zonder witte rij ertussen, zoals een breukenmuur (1.20).",
    "explanation": "Several fraction bars of equal width under each other (comparing, common denominators).",
    "attributes": [
-    {"name": "balken", "line": 408, "scope": "class", "value_preview": null}
+    {"name": "balken", "line": 409, "scope": "class", "value_preview": null},
+    {"name": "dicht", "line": 410, "scope": "class", "value_preview": "False"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.maak_met", "lines": [324]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen._onecht", "lines": [199]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Vergelijken.maak_met", "lines": [425]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::balken_gelijknamig", "lines": [78]}
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.maak_met", "lines": [329]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen._onecht", "lines": [204]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Vergelijken.maak_met", "lines": [430]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::balken_gelijknamig", "lines": [78]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien._muur", "lines": [49, 50]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien._waarom", "lines": [163]}
+   ],
+   "methods": []
+  },
+  {
+   "name": "Snijbalken",
+   "qualname": "Snijbalken",
+   "lines": [414, 420],
+   "bases": [],
+   "decorators": ["dataclass"],
+   "docstring": "Balken waarvan het kind elk stuk in kleinere stukken snijdt (Breuken zien, 1.20). los = de nummers van de balken die gesneden mogen worden; op = + of − tussen twee balken; uitkomst = de balk die na het nakijken verschijnt.",
+   "explanation": "Bars that the child cuts into smaller pieces; which bars may be cut, the sign between two bars and the result bar shown afterwards.",
+   "attributes": [
+    {"name": "balken", "line": 417, "scope": "class", "value_preview": null},
+    {"name": "los", "line": 418, "scope": "class", "value_preview": null},
+    {"name": "op", "line": 419, "scope": "class", "value_preview": "''"},
+    {"name": "uitkomst", "line": 420, "scope": "class", "value_preview": "None"}
+   ],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien._snijden", "lines": [66]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien._som", "lines": [79]}
    ],
    "methods": []
   },
   {
    "name": "Groepjes",
    "qualname": "Groepjes",
-   "lines": [412, 416],
+   "lines": [424, 428],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een breuk van een getal: `totaal` bolletjes in `groepen` groepjes; de eerste `gekleurd` groepjes gekleurd.",
    "explanation": "A fraction of a number as dots in groups, the first groups coloured.",
    "attributes": [
-    {"name": "totaal", "line": 414, "scope": "class", "value_preview": null},
-    {"name": "groepen", "line": 415, "scope": "class", "value_preview": null},
-    {"name": "gekleurd", "line": 416, "scope": "class", "value_preview": "0"}
+    {"name": "totaal", "line": 426, "scope": "class", "value_preview": null},
+    {"name": "groepen", "line": 427, "scope": "class", "value_preview": null},
+    {"name": "gekleurd", "line": 428, "scope": "class", "value_preview": "0"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.maak_met", "lines": [611]}
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.maak_met", "lines": [616]}
    ],
    "methods": []
   },
   {
    "name": "Honderdveld",
    "qualname": "Honderdveld",
-   "lines": [420, 422],
+   "lines": [432, 434],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "10 × 10 vakjes; `gekleurd` = de nummers 0–99 (rij × 10 + kolom).",
    "explanation": "A 10 x 10 field with a set of coloured squares (numbers 0-99).",
    "attributes": [
-    {"name": "gekleurd", "line": 422, "scope": "class", "value_preview": "field(default_factory=set)"}
+    {"name": "gekleurd", "line": 434, "scope": "class", "value_preview": "field(default_factory=set)"}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/wiskunde/procenten.py::Veld.maak_met", "lines": [114, 119, 121]},
@@ -1022,16 +1051,16 @@
   {
    "name": "Procentstrook",
    "qualname": "Procentstrook",
-   "lines": [426, 431],
+   "lines": [438, 443],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een strook met 0 % … 100 % bovenaan en 0 … totaal onderaan; `procent` wordt aangeduid.",
    "explanation": "A strip with 0-100 percent above and 0-total below; a percentage is pointed out.",
    "attributes": [
-    {"name": "totaal", "line": 428, "scope": "class", "value_preview": null},
-    {"name": "procent", "line": 429, "scope": "class", "value_preview": null},
-    {"name": "eenheid", "line": 430, "scope": "class", "value_preview": "''"},
-    {"name": "toon_deel", "line": 431, "scope": "class", "value_preview": "False"}
+    {"name": "totaal", "line": 440, "scope": "class", "value_preview": null},
+    {"name": "procent", "line": 441, "scope": "class", "value_preview": null},
+    {"name": "eenheid", "line": 442, "scope": "class", "value_preview": "''"},
+    {"name": "toon_deel", "line": 443, "scope": "class", "value_preview": "False"}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.maak_met", "lines": [367]},
@@ -1043,17 +1072,17 @@
   {
    "name": "Figuur",
    "qualname": "Figuur",
-   "lines": [435, 454],
+   "lines": [447, 466],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een figuur op een rooster van vakjes van 1 cm². `vakjes` = {(rij, kolom)} helemaal gekleurd, `halve` = {(rij, kolom)} half gekleurd (de schuine kant van een driehoek, linksonder gekleurd).",
    "explanation": "A figure on a 1 cm2 square grid with full and half squares; computes area, perimeter and inner edges.",
    "attributes": [
-    {"name": "rijen", "line": 438, "scope": "class", "value_preview": null},
-    {"name": "kolommen", "line": 439, "scope": "class", "value_preview": null},
-    {"name": "vakjes", "line": 440, "scope": "class", "value_preview": "field(default_factory=set)"},
-    {"name": "halve", "line": 441, "scope": "class", "value_preview": "field(default_factory=set)"},
-    {"name": "rand", "line": 442, "scope": "class", "value_preview": "False"}
+    {"name": "rijen", "line": 450, "scope": "class", "value_preview": null},
+    {"name": "kolommen", "line": 451, "scope": "class", "value_preview": null},
+    {"name": "vakjes", "line": 452, "scope": "class", "value_preview": "field(default_factory=set)"},
+    {"name": "halve", "line": 453, "scope": "class", "value_preview": "field(default_factory=set)"},
+    {"name": "rand", "line": 454, "scope": "class", "value_preview": "False"}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Rooster.maak_met", "lines": [83]},
@@ -1069,7 +1098,7 @@
      "name": "oppervlakte",
      "qualname": "Figuur.oppervlakte",
      "kind": "method",
-     "lines": [444, 445],
+     "lines": [456, 457],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1087,7 +1116,7 @@
      "name": "omtrek",
      "qualname": "Figuur.omtrek",
      "kind": "method",
-     "lines": [447, 450],
+     "lines": [459, 462],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1100,14 +1129,14 @@
      "external_calls": ["sum"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/modellen.py::Figuur.binnenranden", "lines": [454]}
+      {"caller": "leeravontuur/kern/modellen.py::Figuur.binnenranden", "lines": [466]}
      ]
     },
     {
      "name": "binnenranden",
      "qualname": "Figuur.binnenranden",
      "kind": "method",
-     "lines": [452, 454],
+     "lines": [464, 466],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1116,7 +1145,7 @@
      "docstring": "De randjes tussen twee gekleurde vakjes (die tellen niet mee bij de omtrek).",
      "explanation": "Number of edges between two coloured squares (these do not count for the perimeter).",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Figuur.omtrek", "lines": [454]}
+      {"target": "leeravontuur/kern/modellen.py::Figuur.omtrek", "lines": [466]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
@@ -1128,16 +1157,16 @@
   {
    "name": "Kaart",
    "qualname": "Kaart",
-   "lines": [461, 480],
+   "lines": [473, 492],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een schatkaart: een rooster met kolommen A, B, C … en rijen 1, 2, 3 … (rij 1 onderaan), of een assenstelsel van −n tot n (`assen`). `punten` = {(x, y): teken of (teken, rol)}; x en y zijn kolom- en rijnummers (vanaf 1) of coördinaten.",
    "explanation": "A treasure map grid (columns A-J, rows 1-10) or an axes system, with points to show.",
    "attributes": [
-    {"name": "kolommen", "line": 465, "scope": "class", "value_preview": "10"},
-    {"name": "rijen", "line": 466, "scope": "class", "value_preview": "10"},
-    {"name": "assen", "line": 467, "scope": "class", "value_preview": "0"},
-    {"name": "punten", "line": 468, "scope": "class", "value_preview": "field(default_factory=dict)"}
+    {"name": "kolommen", "line": 477, "scope": "class", "value_preview": "10"},
+    {"name": "rijen", "line": 478, "scope": "class", "value_preview": "10"},
+    {"name": "assen", "line": 479, "scope": "class", "value_preview": "0"},
+    {"name": "punten", "line": 480, "scope": "class", "value_preview": "field(default_factory=dict)"}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Coordinaten.maak_kaart", "lines": [585, 586]},
@@ -1150,7 +1179,7 @@
      "name": "xs",
      "qualname": "Kaart.xs",
      "kind": "method",
-     "lines": [470, 471],
+     "lines": [482, 483],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1168,7 +1197,7 @@
      "name": "ys",
      "qualname": "Kaart.ys",
      "kind": "method",
-     "lines": [473, 474],
+     "lines": [485, 486],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1186,7 +1215,7 @@
      "name": "naam",
      "qualname": "Kaart.naam",
      "kind": "method",
-     "lines": [476, 480],
+     "lines": [488, 492],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "x", "kind": "positional", "default": null, "annotation": null},
@@ -1197,7 +1226,7 @@
      "docstring": "C4 op een schatkaart, (3, −2) in een assenstelsel.",
      "explanation": "The name of a point: 'C4' on a treasure map, '(3, -2)' on an axes system.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::fmt_geheel", "lines": [479]}
+      {"target": "leeravontuur/kern/modellen.py::fmt_geheel", "lines": [491]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1209,13 +1238,13 @@
   {
    "name": "Hoek",
    "qualname": "Hoek",
-   "lines": [488, 490],
+   "lines": [500, 502],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een hoek van `graden` (0–180): het ene been naar rechts, het andere draait tegen de klok in.",
    "explanation": "An angle of 0-180 degrees to name or measure.",
    "attributes": [
-    {"name": "graden", "line": 490, "scope": "class", "value_preview": null}
+    {"name": "graden", "line": 502, "scope": "class", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Hoeken._vergelijk", "lines": [439]},
@@ -1226,15 +1255,15 @@
   {
    "name": "Stuk",
    "qualname": "Stuk",
-   "lines": [496, 500],
+   "lines": [508, 512],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een stukje van een zin in een vraagstuk: tekst, een aanduidbaar gegeven of een sleutelwoord.",
    "explanation": "A piece of a word-problem sentence: text, optionally the id of a markable datum, and a key-word flag.",
    "attributes": [
-    {"name": "tekst", "line": 498, "scope": "class", "value_preview": null},
-    {"name": "gegeven", "line": 499, "scope": "class", "value_preview": "None"},
-    {"name": "sleutel", "line": 500, "scope": "class", "value_preview": "False"}
+    {"name": "tekst", "line": 510, "scope": "class", "value_preview": null},
+    {"name": "gegeven", "line": 511, "scope": "class", "value_preview": "None"},
+    {"name": "sleutel", "line": 512, "scope": "class", "value_preview": "False"}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/verhaal.py::hoofdletter", "lines": [97]},
@@ -1245,18 +1274,18 @@
   {
    "name": "Gegeven",
    "qualname": "Gegeven",
-   "lines": [504, 510],
+   "lines": [516, 522],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "",
    "explanation": "A datum in a word problem: id, value, text as written in the story, what it stands for, unit, and whether it is needed.",
    "attributes": [
-    {"name": "id", "line": 505, "scope": "class", "value_preview": null},
-    {"name": "waarde", "line": 506, "scope": "class", "value_preview": null},
-    {"name": "tekst", "line": 507, "scope": "class", "value_preview": null},
-    {"name": "naam", "line": 508, "scope": "class", "value_preview": null},
-    {"name": "eenheid", "line": 509, "scope": "class", "value_preview": "''"},
-    {"name": "nodig", "line": 510, "scope": "class", "value_preview": "True"}
+    {"name": "id", "line": 517, "scope": "class", "value_preview": null},
+    {"name": "waarde", "line": 518, "scope": "class", "value_preview": null},
+    {"name": "tekst", "line": 519, "scope": "class", "value_preview": null},
+    {"name": "naam", "line": 520, "scope": "class", "value_preview": null},
+    {"name": "eenheid", "line": 521, "scope": "class", "value_preview": "''"},
+    {"name": "nodig", "line": 522, "scope": "class", "value_preview": "True"}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg", "lines": [137]},
@@ -1268,21 +1297,21 @@
   {
    "name": "Rekenstap",
    "qualname": "Rekenstap",
-   "lines": [514, 524],
+   "lines": [526, 536],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Eén stap van de oplossing. De operanden zijn ids van gegevens of eerdere stappen, of vaste getallen.",
    "explanation": "One step of the solution of a word problem: operation, operands (ids or constants), result id and value, name, a hint without numbers, an explanation with numbers and the line as written in the klad.",
    "attributes": [
-    {"name": "op", "line": 516, "scope": "class", "value_preview": null},
-    {"name": "operanden", "line": 517, "scope": "class", "value_preview": null},
-    {"name": "id", "line": 518, "scope": "class", "value_preview": null},
-    {"name": "uitkomst", "line": 519, "scope": "class", "value_preview": null},
-    {"name": "naam", "line": 520, "scope": "class", "value_preview": null},
-    {"name": "hint", "line": 521, "scope": "class", "value_preview": null},
-    {"name": "waarom", "line": 522, "scope": "class", "value_preview": null},
-    {"name": "reken", "line": 523, "scope": "class", "value_preview": "''"},
-    {"name": "eenheid", "line": 524, "scope": "class", "value_preview": "''"}
+    {"name": "op", "line": 528, "scope": "class", "value_preview": null},
+    {"name": "operanden", "line": 529, "scope": "class", "value_preview": null},
+    {"name": "id", "line": 530, "scope": "class", "value_preview": null},
+    {"name": "uitkomst", "line": 531, "scope": "class", "value_preview": null},
+    {"name": "naam", "line": 532, "scope": "class", "value_preview": null},
+    {"name": "hint", "line": 533, "scope": "class", "value_preview": null},
+    {"name": "waarom", "line": 534, "scope": "class", "value_preview": null},
+    {"name": "reken", "line": 535, "scope": "class", "value_preview": "''"},
+    {"name": "eenheid", "line": 536, "scope": "class", "value_preview": "''"}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/klad.py::stap", "lines": [495]},
@@ -1293,14 +1322,14 @@
   {
    "name": "Oplossing",
    "qualname": "Oplossing",
-   "lines": [528, 532],
+   "lines": [540, 544],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Hoe een oefening opgelost kan worden, in klad-regels: de stappen (Rekenstap, met `reken` = de regel zoals het kind ze typt) en de bekende foute paden (code, tekst, uitkomst, waarden, handtekeningen). Zie kern/klad.py.",
    "explanation": "How an exercise can be solved as scratch-pad lines: the steps plus the known wrong paths.",
    "attributes": [
-    {"name": "stappen", "line": 531, "scope": "class", "value_preview": null},
-    {"name": "paden", "line": 532, "scope": "class", "value_preview": "field(default_factory=list)"}
+    {"name": "stappen", "line": 543, "scope": "class", "value_preview": null},
+    {"name": "paden", "line": 544, "scope": "class", "value_preview": "field(default_factory=list)"}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/klad.py::oplossing_van", "lines": [502]},
@@ -1311,23 +1340,23 @@
   {
    "name": "Verhaal",
    "qualname": "Verhaal",
-   "lines": [536, 548],
+   "lines": [548, 560],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een vraagstuk als data: zinnen (lijsten van Stukken; de laatste is de vraag), gegevens en de oplossing.",
    "explanation": "A word problem as data: sentences, data, solution steps, what is asked, answer options, the answer sentence around the box, unit, plausibility range, wrong paths and the answer kind (number, clock time, duration).",
    "attributes": [
-    {"name": "zinnen", "line": 538, "scope": "class", "value_preview": null},
-    {"name": "gegevens", "line": 539, "scope": "class", "value_preview": null},
-    {"name": "stappen", "line": 540, "scope": "class", "value_preview": null},
-    {"name": "gevraagd", "line": 541, "scope": "class", "value_preview": null},
-    {"name": "opties", "line": 542, "scope": "class", "value_preview": null},
-    {"name": "antwoordzin", "line": 543, "scope": "class", "value_preview": null},
-    {"name": "eenheid", "line": 544, "scope": "class", "value_preview": "''"},
-    {"name": "controle", "line": 545, "scope": "class", "value_preview": "None"},
-    {"name": "paden", "line": 546, "scope": "class", "value_preview": "field(default_factory=list)"},
-    {"name": "soort", "line": 547, "scope": "class", "value_preview": "'getal'"},
-    {"name": "tekening", "line": 548, "scope": "class", "value_preview": "''"}
+    {"name": "zinnen", "line": 550, "scope": "class", "value_preview": null},
+    {"name": "gegevens", "line": 551, "scope": "class", "value_preview": null},
+    {"name": "stappen", "line": 552, "scope": "class", "value_preview": null},
+    {"name": "gevraagd", "line": 553, "scope": "class", "value_preview": null},
+    {"name": "opties", "line": 554, "scope": "class", "value_preview": null},
+    {"name": "antwoordzin", "line": 555, "scope": "class", "value_preview": null},
+    {"name": "eenheid", "line": 556, "scope": "class", "value_preview": "''"},
+    {"name": "controle", "line": 557, "scope": "class", "value_preview": "None"},
+    {"name": "paden", "line": 558, "scope": "class", "value_preview": "field(default_factory=list)"},
+    {"name": "soort", "line": 559, "scope": "class", "value_preview": "'getal'"},
+    {"name": "tekening", "line": 560, "scope": "class", "value_preview": "''"}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [1164]}
@@ -1337,19 +1366,19 @@
   {
    "name": "Speur",
    "qualname": "Speur",
-   "lines": [552, 560],
+   "lines": [564, 572],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "De Speurneus: het klad van een ander kind bij een vraagstuk, met één fout (of geen).",
    "explanation": "The 'Speurneus' exercise: another child's scratch pad for a word problem, with one wrong line (or none), three possible reasons and the explanation.",
    "attributes": [
-    {"name": "verhaal", "line": 554, "scope": "class", "value_preview": null},
-    {"name": "wie", "line": 555, "scope": "class", "value_preview": null},
-    {"name": "regels", "line": 556, "scope": "class", "value_preview": null},
-    {"name": "fout", "line": 557, "scope": "class", "value_preview": null},
-    {"name": "redenen", "line": 558, "scope": "class", "value_preview": null},
-    {"name": "reden", "line": 559, "scope": "class", "value_preview": null},
-    {"name": "uitleg", "line": 560, "scope": "class", "value_preview": null}
+    {"name": "verhaal", "line": 566, "scope": "class", "value_preview": null},
+    {"name": "wie", "line": 567, "scope": "class", "value_preview": null},
+    {"name": "regels", "line": 568, "scope": "class", "value_preview": null},
+    {"name": "fout", "line": 569, "scope": "class", "value_preview": null},
+    {"name": "redenen", "line": 570, "scope": "class", "value_preview": null},
+    {"name": "reden", "line": 571, "scope": "class", "value_preview": null},
+    {"name": "uitleg", "line": 572, "scope": "class", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus.maak_met", "lines": [1403]}
@@ -1359,17 +1388,17 @@
   {
    "name": "Keuze",
    "qualname": "Keuze",
-   "lines": [564, 570],
+   "lines": [576, 582],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een vraag bij een vraagstuk met 2 of 3 keuzes (schatten, kan dat kloppen?).",
    "explanation": "A multiple-choice question about a word problem (estimating, can this be right).",
    "attributes": [
-    {"name": "verhaal", "line": 566, "scope": "class", "value_preview": null},
-    {"name": "vraag", "line": 567, "scope": "class", "value_preview": null},
-    {"name": "opties", "line": 568, "scope": "class", "value_preview": null},
-    {"name": "juist", "line": 569, "scope": "class", "value_preview": null},
-    {"name": "uitleg", "line": 570, "scope": "class", "value_preview": null}
+    {"name": "verhaal", "line": 578, "scope": "class", "value_preview": null},
+    {"name": "vraag", "line": 579, "scope": "class", "value_preview": null},
+    {"name": "opties", "line": 580, "scope": "class", "value_preview": null},
+    {"name": "juist", "line": 581, "scope": "class", "value_preview": null},
+    {"name": "uitleg", "line": 582, "scope": "class", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._met_verhaal", "lines": [1555]}
@@ -1379,40 +1408,42 @@
   {
    "name": "Meerkeuze",
    "qualname": "Meerkeuze",
-   "lines": [574, 582],
+   "lines": [586, 596],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een gewone meerkeuzevraag bij elk onderwerp (bouwsteen B1, 0.46): 2 tot 4 opties (a, b, c, d), juist = de index van de juiste. De vraag heeft invoer \"meerkeuze\"; maak ze met meerkeuze() hieronder.",
    "explanation": "Building block B1 (0.46): a multiple-choice question with 2 to 4 options.",
    "attributes": [
-    {"name": "opties", "line": 577, "scope": "class", "value_preview": null},
-    {"name": "juist", "line": 578, "scope": "class", "value_preview": null},
-    {"name": "boven", "line": 579, "scope": "class", "value_preview": "field(default_factory=list)"},
-    {"name": "stippen", "line": 580, "scope": "class", "value_preview": "field(default_factory=list)"},
-    {"name": "verdwijn_na", "line": 581, "scope": "class", "value_preview": "0"},
-    {"name": "ook", "line": 582, "scope": "class", "value_preview": "()"}
+    {"name": "opties", "line": 589, "scope": "class", "value_preview": null},
+    {"name": "juist", "line": 590, "scope": "class", "value_preview": null},
+    {"name": "boven", "line": 591, "scope": "class", "value_preview": "field(default_factory=list)"},
+    {"name": "stippen", "line": 592, "scope": "class", "value_preview": "field(default_factory=list)"},
+    {"name": "verdwijn_na", "line": 593, "scope": "class", "value_preview": "0"},
+    {"name": "ook", "line": 594, "scope": "class", "value_preview": "()"},
+    {"name": "balken", "line": 595, "scope": "class", "value_preview": "None"},
+    {"name": "balken_na", "line": 596, "scope": "class", "value_preview": "None"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [597]}
+    {"caller": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [611]}
    ],
    "methods": []
   },
   {
    "name": "Leestekst",
    "qualname": "Leestekst",
-   "lines": [607, 619],
+   "lines": [621, 633],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een leestekst met een vraag (bouwsteen TB5, T8; kern/taal/lezen.py). alineas = [(lijst?, [zin, ...])]: een gewone alinea (de zinnen lopen door) of een lijst (een tabel of opsomming: elke regel apart). De zinnen zijn genummerd vanaf 0 over …",
    "explanation": "Building block TB5 (T8): a reading text with a question; paragraphs or lists.",
    "attributes": [
-    {"name": "titel", "line": 613, "scope": "class", "value_preview": null},
-    {"name": "alineas", "line": 614, "scope": "class", "value_preview": null},
-    {"name": "opties", "line": 615, "scope": "class", "value_preview": "field(default_factory=list)"},
-    {"name": "juist", "line": 616, "scope": "class", "value_preview": "-1"},
-    {"name": "licht", "line": 617, "scope": "class", "value_preview": "()"},
-    {"name": "bron", "line": 618, "scope": "class", "value_preview": "()"},
-    {"name": "koppen", "line": 619, "scope": "class", "value_preview": "()"}
+    {"name": "titel", "line": 627, "scope": "class", "value_preview": null},
+    {"name": "alineas", "line": 628, "scope": "class", "value_preview": null},
+    {"name": "opties", "line": 629, "scope": "class", "value_preview": "field(default_factory=list)"},
+    {"name": "juist", "line": 630, "scope": "class", "value_preview": "-1"},
+    {"name": "licht", "line": 631, "scope": "class", "value_preview": "()"},
+    {"name": "bron", "line": 632, "scope": "class", "value_preview": "()"},
+    {"name": "koppen", "line": 633, "scope": "class", "value_preview": "()"}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/taal/lezen.py::model_van", "lines": [263]}
@@ -1422,16 +1453,16 @@
   {
    "name": "Ordenlijst",
    "qualname": "Ordenlijst",
-   "lines": [623, 633],
+   "lines": [637, 647],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Getallen (als tekst) om in volgorde te zetten (bouwsteen B2, 0.46): de terminal laat ze verschuiven met de pijltjes of de muis. items = de beginvolgorde; teken \"<\" = van klein naar groot, \">\" = van groot naar klein. De vraag heeft invoer \"…",
    "explanation": "Building block B2 (0.46): numbers to put in order with arrows or the mouse.",
    "attributes": [
-    {"name": "items", "line": 630, "scope": "class", "value_preview": null},
-    {"name": "teken", "line": 631, "scope": "class", "value_preview": "'<'"},
-    {"name": "kolom", "line": 632, "scope": "class", "value_preview": "False"},
-    {"name": "toon_juist", "line": 633, "scope": "class", "value_preview": "False"}
+    {"name": "items", "line": 644, "scope": "class", "value_preview": null},
+    {"name": "teken", "line": 645, "scope": "class", "value_preview": "'<'"},
+    {"name": "kolom", "line": 646, "scope": "class", "value_preview": "False"},
+    {"name": "toon_juist", "line": 647, "scope": "class", "value_preview": "False"}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.vraag", "lines": [137]},
@@ -1450,14 +1481,14 @@
   {
    "name": "Invultabel",
    "qualname": "Invultabel",
-   "lines": [642, 651],
+   "lines": [656, 665],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een tabel om aan te vullen (bouwsteen B4, 0.49), bv. een verhoudingstabel: 2 rijen met elk een kop; een cel met None vult het kind in. De vraag heeft invoer \"invultabel\"; het antwoord is invul_tekst() van de lege cellen (rij per rij, van l…",
    "explanation": "Building block B4 (0.49): a two-row table to fill in, e.g. a ratio table.",
    "attributes": [
-    {"name": "koppen", "line": 646, "scope": "class", "value_preview": null},
-    {"name": "rijen", "line": 647, "scope": "class", "value_preview": null}
+    {"name": "koppen", "line": 660, "scope": "class", "value_preview": null},
+    {"name": "rijen", "line": 661, "scope": "class", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/frans/werkwoorden.py::Tabel.maak_met", "lines": [666]},
@@ -1473,7 +1504,7 @@
      "name": "lege",
      "qualname": "Invultabel.lege",
      "kind": "method",
-     "lines": [649, 651],
+     "lines": [663, 665],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1492,19 +1523,19 @@
   {
    "name": "Meetschaal",
    "qualname": "Meetschaal",
-   "lines": [655, 676],
+   "lines": [669, 690],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een verticale schaal om af te lezen (bouwsteen B6, 0.50): een thermometer, een maatbeker of een weegschaal. Streepjes van `van` tot `tot` per `stap`, een getal bij elke `label_elke`; `waarde` = wat het toestel aanwijst (op een streepje). D…",
    "explanation": "Building block B6 (0.50): an upright scale to read (thermometer, measuring jug, scales).",
    "attributes": [
-    {"name": "toestel", "line": 659, "scope": "class", "value_preview": null},
-    {"name": "van", "line": 660, "scope": "class", "value_preview": null},
-    {"name": "tot", "line": 661, "scope": "class", "value_preview": null},
-    {"name": "stap", "line": 662, "scope": "class", "value_preview": null},
-    {"name": "label_elke", "line": 663, "scope": "class", "value_preview": null},
-    {"name": "waarde", "line": 664, "scope": "class", "value_preview": null},
-    {"name": "eenheid", "line": 665, "scope": "class", "value_preview": null}
+    {"name": "toestel", "line": 673, "scope": "class", "value_preview": null},
+    {"name": "van", "line": 674, "scope": "class", "value_preview": null},
+    {"name": "tot", "line": 675, "scope": "class", "value_preview": null},
+    {"name": "stap", "line": 676, "scope": "class", "value_preview": null},
+    {"name": "label_elke", "line": 677, "scope": "class", "value_preview": null},
+    {"name": "waarde", "line": 678, "scope": "class", "value_preview": null},
+    {"name": "eenheid", "line": 679, "scope": "class", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/wiskunde/echt.py::MetenEcht._aflezen", "lines": [110]},
@@ -1516,7 +1547,7 @@
      "name": "streepjes",
      "qualname": "Meetschaal.streepjes",
      "kind": "method",
-     "lines": [667, 673],
+     "lines": [681, 687],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1534,7 +1565,7 @@
      "name": "heeft_label",
      "qualname": "Meetschaal.heeft_label",
      "kind": "method",
-     "lines": [675, 676],
+     "lines": [689, 690],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -1554,22 +1585,22 @@
   {
    "name": "Rasterveld",
    "qualname": "Rasterveld",
-   "lines": [680, 691],
+   "lines": [694, 705],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een rooster van vakjes om te kleuren (bouwsteen B5, 0.51), zoals het honderdveld: `vast` = de gegeven figuur (niet aan te klikken), `gekleurd` = wat het kind kleurt. Een spiegelas staat tussen twee kolommen (`as_kolom` = de eerste kolom re…",
    "explanation": "Building block B5 (0.51): a grid of cells to colour, with an optional mirror axis.",
    "attributes": [
-    {"name": "rijen", "line": 685, "scope": "class", "value_preview": null},
-    {"name": "kolommen", "line": 686, "scope": "class", "value_preview": null},
-    {"name": "vast", "line": 687, "scope": "class", "value_preview": "field(default_factory=set)"},
-    {"name": "as_kolom", "line": 688, "scope": "class", "value_preview": "None"},
-    {"name": "as_rij", "line": 689, "scope": "class", "value_preview": "None"},
-    {"name": "gekleurd", "line": 690, "scope": "class", "value_preview": "field(default_factory=set)"},
-    {"name": "onder", "line": 691, "scope": "class", "value_preview": "field(default_factory=list)"}
+    {"name": "rijen", "line": 699, "scope": "class", "value_preview": null},
+    {"name": "kolommen", "line": 700, "scope": "class", "value_preview": null},
+    {"name": "vast", "line": 701, "scope": "class", "value_preview": "field(default_factory=set)"},
+    {"name": "as_kolom", "line": 702, "scope": "class", "value_preview": "None"},
+    {"name": "as_rij", "line": 703, "scope": "class", "value_preview": "None"},
+    {"name": "gekleurd", "line": 704, "scope": "class", "value_preview": "field(default_factory=set)"},
+    {"name": "onder", "line": 705, "scope": "class", "value_preview": "field(default_factory=list)"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan._maal_raster", "lines": [650]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan._maal_raster", "lines": [655]},
     {"caller": "leeravontuur/kern/wiskunde/data.py::Grafieken._maken", "lines": [165]},
     {"caller": "leeravontuur/kern/wiskunde/figuren.py::Figuren._ontvouwing", "lines": [274]},
     {"caller": "leeravontuur/kern/wiskunde/figuurpatronen.py::maak", "lines": [45]},
@@ -1584,13 +1615,13 @@
   {
    "name": "Grondplan",
    "qualname": "Grondplan",
-   "lines": [695, 700],
+   "lines": [709, 714],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een grondplan (0.51): per vakje hoeveel blokjes er op elkaar staan (rij per rij, 0 = leeg).",
    "explanation": "A floor plan (0.51): blocks stacked per cell.",
    "attributes": [
-    {"name": "getallen", "line": 697, "scope": "class", "value_preview": null}
+    {"name": "getallen", "line": 711, "scope": "class", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/wiskunde/figuren.py::Figuren._grondplan", "lines": [225]},
@@ -1601,7 +1632,7 @@
      "name": "blokjes",
      "qualname": "Grondplan.blokjes",
      "kind": "method",
-     "lines": [699, 700],
+     "lines": [713, 714],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1620,18 +1651,18 @@
   {
    "name": "Diagram",
    "qualname": "Diagram",
-   "lines": [704, 737],
+   "lines": [718, 751],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een staafdiagram of een lijndiagram (0.51, Data, kans en logica): een waarde per label (bv. per dag), een streepje per `stap` op de as, een getal bij elk `label_elke`-de streepje. soort \"staaf\" of \"lijn\".",
    "explanation": "A bar or line chart (0.51): a value per label.",
    "attributes": [
-    {"name": "soort", "line": 707, "scope": "class", "value_preview": null},
-    {"name": "labels", "line": 708, "scope": "class", "value_preview": null},
-    {"name": "waarden", "line": 709, "scope": "class", "value_preview": null},
-    {"name": "stap", "line": 710, "scope": "class", "value_preview": null},
-    {"name": "label_elke", "line": 711, "scope": "class", "value_preview": "1"},
-    {"name": "titel", "line": 712, "scope": "class", "value_preview": "''"}
+    {"name": "soort", "line": 721, "scope": "class", "value_preview": null},
+    {"name": "labels", "line": 722, "scope": "class", "value_preview": null},
+    {"name": "waarden", "line": 723, "scope": "class", "value_preview": null},
+    {"name": "stap", "line": 724, "scope": "class", "value_preview": null},
+    {"name": "label_elke", "line": 725, "scope": "class", "value_preview": "1"},
+    {"name": "titel", "line": 726, "scope": "class", "value_preview": "''"}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/wiskunde/data.py::Grafieken._diagram", "lines": [111]},
@@ -1643,7 +1674,7 @@
      "name": "top",
      "qualname": "Diagram.top",
      "kind": "method",
-     "lines": [714, 717],
+     "lines": [728, 731],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1656,14 +1687,14 @@
      "external_calls": ["max"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/modellen.py::Diagram.regels", "lines": [722]}
+      {"caller": "leeravontuur/kern/modellen.py::Diagram.regels", "lines": [736]}
      ]
     },
     {
      "name": "regels",
      "qualname": "Diagram.regels",
      "kind": "method",
-     "lines": [719, 737],
+     "lines": [733, 751],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "met_titel", "kind": "positional", "default": "True", "annotation": null}
@@ -1673,7 +1704,7 @@
      "docstring": "Het diagram als tekst, regel per regel (de terminal kleurt de staven en de punten): de as links met een getal bij elk label_elke-de streepje en daar een stippellijn, de labels onderaan.",
      "explanation": "The diagram as text lines: the axis with numbers and dotted lines, the bars or points, the labels below.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Diagram.top", "lines": [722]}
+      {"target": "leeravontuur/kern/modellen.py::Diagram.top", "lines": [736]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len", "list", "max", "range", "str"],
@@ -1685,14 +1716,14 @@
   {
    "name": "Tekstje",
    "qualname": "Tekstje",
-   "lines": [741, 745],
+   "lines": [755, 759],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een tekstje om van buiten te leren (F8, kern/frans/uit_het_hoofd.py): de titel en per regel stukken (tekst, soort), met soort \"\" (gewoon), \"gat\" (een woord dat weg is) of \"vraag\" (het gat dat aan de beurt is).",
    "explanation": "A text to learn by heart (F8): title and lines with gaps.",
    "attributes": [
-    {"name": "titel", "line": 744, "scope": "class", "value_preview": null},
-    {"name": "regels", "line": 745, "scope": "class", "value_preview": null}
+    {"name": "titel", "line": 758, "scope": "class", "value_preview": null},
+    {"name": "regels", "line": 759, "scope": "class", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.maak_met", "lines": [196, 197]}
@@ -1702,14 +1733,14 @@
   {
    "name": "Tabel",
    "qualname": "Tabel",
-   "lines": [749, 752],
+   "lines": [763, 766],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een tabel om af te lezen (0.51): koppen bovenaan, dan de rijen (tekst of getallen).",
    "explanation": "A table to read (0.51): headings and rows.",
    "attributes": [
-    {"name": "koppen", "line": 751, "scope": "class", "value_preview": null},
-    {"name": "rijen", "line": 752, "scope": "class", "value_preview": null}
+    {"name": "koppen", "line": 765, "scope": "class", "value_preview": null},
+    {"name": "rijen", "line": 766, "scope": "class", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/wiskunde/data.py::Grafieken._tabel", "lines": [177]},
@@ -1720,18 +1751,18 @@
   {
    "name": "Wijzerklok",
    "qualname": "Wijzerklok",
-   "lines": [787, 795],
+   "lines": [801, 809],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een wijzerklok die `minuten` (na middernacht) aanwijst. De terminal tekent ze rond, met 2 wijzers.",
    "explanation": "A clock showing a time (minutes after midnight), with or without hands.",
    "attributes": [
-    {"name": "minuten", "line": 789, "scope": "class", "value_preview": null},
-    {"name": "wijzers", "line": 790, "scope": "class", "value_preview": "True"}
+    {"name": "minuten", "line": 803, "scope": "class", "value_preview": null},
+    {"name": "wijzers", "line": 804, "scope": "class", "value_preview": "True"}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/wiskunde/klok.py::Klok.maak_met", "lines": [163, 172, 180, 188, 199]},
-    {"caller": "leeravontuur/terminal/balk.py::KlokInvoer.teken", "lines": [256]},
+    {"caller": "leeravontuur/terminal/balk.py::KlokInvoer.teken", "lines": [330]},
     {"caller": "tests/test_klok.py::TestTekenen.test_past_en_ascii", "lines": [113]},
     {"caller": "tests/test_klok.py::TestTekenen.test_wijzers_op_de_juiste_plek", "lines": [98, 99]},
     {"caller": "tests/test_oefenscherm.py::klokvraag", "lines": [427]},
@@ -1742,7 +1773,7 @@
      "name": "hoeken",
      "qualname": "Wijzerklok.hoeken",
      "kind": "method",
-     "lines": [792, 795],
+     "lines": [806, 809],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1792,7 +1823,7 @@
    "name": "fmt_geheel",
    "qualname": "fmt_geheel",
    "kind": "function",
-   "lines": [483, 484],
+   "lines": [495, 496],
    "params": [
     {"name": "n", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1805,7 +1836,7 @@
    "external_calls": ["str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/modellen.py::Kaart.naam", "lines": [479]},
+    {"caller": "leeravontuur/kern/modellen.py::Kaart.naam", "lines": [491]},
     {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Coordinaten.uitleg", "lines": [635, 636]}
    ]
   },
@@ -1813,7 +1844,7 @@
    "name": "meerkeuze",
    "qualname": "meerkeuze",
    "kind": "function",
-   "lines": [588, 598],
+   "lines": [602, 612],
    "params": [
     {"name": "opties", "kind": "positional", "default": null, "annotation": null},
     {"name": "juist", "kind": "positional", "default": null, "annotation": null},
@@ -1828,7 +1859,7 @@
    "docstring": "De velden voor een Vraag met invoer \"meerkeuze\": {model, antwoord, verwacht_tekst}. juist = de juiste optie (tekst); met rng komen de opties door elkaar. Het antwoord is de tekst van de juiste optie. boven = regels die boven de opties staa…",
    "explanation": "The fields of a multiple-choice Vraag: model, answer and expected text; with rng the options are shuffled.",
    "calls": [
-    {"target": "leeravontuur/kern/modellen.py::Meerkeuze", "lines": [597]}
+    {"target": "leeravontuur/kern/modellen.py::Meerkeuze", "lines": [611]}
    ],
    "unresolved_calls": [],
    "external_calls": [".shuffle", "list", "tuple"],
@@ -1847,6 +1878,8 @@
     {"caller": "leeravontuur/kern/taal/spelling.py::Spelling.vraag", "lines": [1058]},
     {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.tussen", "lines": [186]},
     {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.verplaatsen", "lines": [294]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien._muur", "lines": [47]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien._waarom", "lines": [162]},
     {"caller": "leeravontuur/kern/wiskunde/cijferen.py::maak_foutenjager", "lines": [107]},
     {"caller": "leeravontuur/kern/wiskunde/cijferen.py::maak_foutenjager_stappen", "lines": [131]},
     {"caller": "leeravontuur/kern/wiskunde/data.py::Grafieken._diagram", "lines": [130]},
@@ -1890,7 +1923,7 @@
    "name": "juiste_opties",
    "qualname": "juiste_opties",
    "kind": "function",
-   "lines": [601, 603],
+   "lines": [615, 617],
    "params": [
     {"name": "model", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1905,14 +1938,14 @@
    "called_by": [
     {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.bij_juist", "lines": [143]},
     {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.nakijken", "lines": [162]},
-    {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.regels", "lines": [54]}
+    {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.regels", "lines": [55]}
    ]
   },
   {
    "name": "orden_tekst",
    "qualname": "orden_tekst",
    "kind": "function",
-   "lines": [636, 638],
+   "lines": [650, 652],
    "params": [
     {"name": "items", "kind": "positional", "default": null, "annotation": null},
     {"name": "teken", "kind": "positional", "default": "'<'", "annotation": null}
@@ -1937,7 +1970,7 @@
     {"caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.maak_vergelijk", "lines": [777]},
     {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Hoeken._ordenen", "lines": [455]},
     {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Hoeken.diagnose", "lines": [532]},
-    {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.toets", "lines": [225]},
+    {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.toets", "lines": [239]},
     {"caller": "tests/test_bouwstenen.py::TestKern.test_denkfouten", "lines": [97, 98]},
     {"caller": "tests/test_bouwstenen.py::orden_vraag", "lines": [39]},
     {"caller": "tests/test_t7_zinsontleding.py::TestZinBouwen.test_diagnose_bij_ordenen", "lines": [173, 174]},
@@ -1948,7 +1981,7 @@
    "name": "raster_tekst",
    "qualname": "raster_tekst",
    "kind": "function",
-   "lines": [755, 757],
+   "lines": [769, 771],
    "params": [
     {"name": "vakjes", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1961,9 +1994,9 @@
    "external_calls": ["sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/modellen.py::lees_raster", "lines": [763]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan._maal_raster", "lines": [649, 651]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan._raster_diagnose", "lines": [757, 759, 760]},
+    {"caller": "leeravontuur/kern/modellen.py::lees_raster", "lines": [777]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan._maal_raster", "lines": [654, 656]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan._raster_diagnose", "lines": [762, 764, 765]},
     {"caller": "leeravontuur/kern/wiskunde/data.py::Grafieken._maken", "lines": [164, 166]},
     {"caller": "leeravontuur/kern/wiskunde/data.py::Grafieken.diagnose", "lines": [216, 218]},
     {"caller": "leeravontuur/kern/wiskunde/figuurpatronen.py::diagnose", "lines": [64]},
@@ -1987,7 +2020,7 @@
    "name": "lees_raster",
    "qualname": "lees_raster",
    "kind": "function",
-   "lines": [760, 763],
+   "lines": [774, 777],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1996,7 +2029,7 @@
    "docstring": "Leest de vakjes (\"0,3 1,3\", ook midden in een zin) terug als raster_tekst, of None.",
    "explanation": "Reads grid cells back from text (also mid-sentence), or None.",
    "calls": [
-    {"target": "leeravontuur/kern/modellen.py::raster_tekst", "lines": [763]}
+    {"target": "leeravontuur/kern/modellen.py::raster_tekst", "lines": [777]}
    ],
    "unresolved_calls": [],
    "external_calls": ["int", "re.findall"],
@@ -2014,7 +2047,7 @@
    "name": "invul_tekst",
    "qualname": "invul_tekst",
    "kind": "function",
-   "lines": [766, 769],
+   "lines": [780, 783],
    "params": [
     {"name": "waarden", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2027,7 +2060,7 @@
    "external_calls": ["len", "list"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/modellen.py::lees_invul", "lines": [783]},
+    {"caller": "leeravontuur/kern/modellen.py::lees_invul", "lines": [797]},
     {"caller": "leeravontuur/kern/wiskunde/figuren.py::Figuren._aanzicht", "lines": [248]},
     {"caller": "leeravontuur/kern/wiskunde/figuren.py::Figuren._aanzicht_rechts", "lines": [267]},
     {"caller": "leeravontuur/kern/wiskunde/grootheden.py::Geld._stukken", "lines": [392]},
@@ -2048,7 +2081,7 @@
    "name": "invul_waarden",
    "qualname": "invul_waarden",
    "kind": "function",
-   "lines": [772, 774],
+   "lines": [786, 788],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2061,7 +2094,7 @@
    "external_calls": ["re.split"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/modellen.py::lees_invul", "lines": [780]},
+    {"caller": "leeravontuur/kern/modellen.py::lees_invul", "lines": [794]},
     {"caller": "leeravontuur/kern/wiskunde/figuren.py::Figuren.diagnose", "lines": [290, 292, 296, 298]},
     {"caller": "leeravontuur/kern/wiskunde/grootheden.py::Geld.diagnose", "lines": [466]},
     {"caller": "leeravontuur/kern/wiskunde/relaties.py::diagnose", "lines": [257]},
@@ -2080,7 +2113,7 @@
    "name": "lees_invul",
    "qualname": "lees_invul",
    "kind": "function",
-   "lines": [777, 783],
+   "lines": [791, 797],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
     {"name": "aantal", "kind": "positional", "default": "None", "annotation": null}
@@ -2090,10 +2123,10 @@
    "docstring": "Leest \"6 en 9\" of \"6; 9\" (zoals de invultabel het geeft): de getallen als invul_tekst, of None.",
    "explanation": "Reads a fill-in answer back as invul_tekst, or None.",
    "calls": [
-    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [783]},
-    {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [780]},
-    {"target": "leeravontuur/kern/modellen.py::invul_tekst", "lines": [783]},
-    {"target": "leeravontuur/kern/modellen.py::invul_waarden", "lines": [780]}
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [797]},
+    {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [794]},
+    {"target": "leeravontuur/kern/modellen.py::invul_tekst", "lines": [797]},
+    {"target": "leeravontuur/kern/modellen.py::invul_waarden", "lines": [794]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len"],

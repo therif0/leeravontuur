@@ -227,7 +227,7 @@ minuten eerst om in uren (30 min = 0,5 u).
 | **soorten vragen** | — | — | afstand, tijd, snelheid | idem | + km/u ↔ m/s |
 | **tijden (minuten)** | — | — | 60, 120, 180 | + 30, 90 | + 15, 45, 150 |
 
-— = komt nog niet aan bod in het 3de leerjaar en 4de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar en 4de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**

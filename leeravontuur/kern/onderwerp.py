@@ -58,7 +58,7 @@ class Vraag:
     leerjaar: str = "5"
     invoer: str = "getal"  # "getal", "janee" (typ ja of nee), "lijn" (aanduiden op de getallenlijn),
     #                        "rooster" (cijferen onder elkaar), "staart" (staartdeling stap voor stap),
-    #                        "breuk" (typ een breuk), "vergelijk" (<, > of =), "balk" (arceren op de breukbalk)
+    #                        "breuk" (typ een breuk), "vergelijk" (<, > of =), "balk" (arceren op de breukbalk), "snij" (balken snijden)
     #                        "veld" (kleuren in het honderdveld), "duur" (typ 2 u 15 min), "klok" (typ 11.15),
     #                        "woord" (een hoek benoemen), "plek" (typ C4) of "coord" (kruisje op de schatkaart),
     #                        "meerkeuze" (a, b, c of d kiezen: modellen.meerkeuze) en "orden" (getallen in

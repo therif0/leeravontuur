@@ -32,6 +32,8 @@ HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -
          "meerkeuze": "Typ de letter (of ↑↓ en Enter, of klik) = kies",
          "leestekst": "Letter (of ↑↓ en Enter, of klik) = kies · PgUp PgDn of wieltje = bladeren",
          "leestekst_zin": "↑↓ = een andere zin · Enter of klik op een zin = kies · PgUp PgDn = bladeren",
+         "snij": "↑↓ (of klik op de balk) = elk stuk in meer of minder stukken snijden · Enter = klaar",
+         "snij_twee": "↑↓ (of klik) = elk stuk snijden · ←→ = de andere balk · Enter = klaar",
          "orden": "←→ = naar een getal · spatie of klik = oppakken en neerleggen · Enter = klaar",
          "orden_kolom": "↑↓ = naar een stuk · spatie of klik = oppakken en neerleggen · Enter = klaar",
          "invultabel": "Typ het getal in het lege vakje · pijltjes, Tab of klik = ander vakje · Enter = klaar",

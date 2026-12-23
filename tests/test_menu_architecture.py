@@ -56,7 +56,7 @@ BEWAARD = {
     "wiskunde.hoofdrekenen.dubbelhelft", "wiskunde.hoofdrekenen.splitsen",
     "wiskunde.cijferen.optellen", "wiskunde.cijferen.aftrekken", "wiskunde.cijferen.vermenigvuldigen",
     "wiskunde.cijferen.delen",
-    "wiskunde.breuken.herkennen", "wiskunde.breuken.gelijkwaardig", "wiskunde.breuken.vergelijken",
+    "wiskunde.breuken.herkennen", "wiskunde.breuken.zien", "wiskunde.breuken.gelijkwaardig", "wiskunde.breuken.vergelijken",
     "wiskunde.breuken.optellen", "wiskunde.breuken.van", "wiskunde.breuken.kommagetal",
     "wiskunde.procenten.honderdveld", "wiskunde.procenten.omzetten", "wiskunde.procenten.van",
     "wiskunde.procenten.korting",

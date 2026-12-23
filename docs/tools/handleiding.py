@@ -57,6 +57,8 @@ PARAMETERS = {  # parameter → wat het betekent (vaardigheid.parameter gaat voo
     "deler_cijfers": "cijfers van de deler",
     "rest": "ook met een rest",
     "noemers": "noemers",
+    "muur": "stukken op de breukenmuur",
+    "beide": "soms beide balken snijden",
     "noemer_max": "noemers tot",
     "factor_max": "vermenigvuldigen met hoogstens",
     "kgv": "gelijknamig maken met het kgv",
@@ -174,6 +176,8 @@ SOORTEN = {  # de interne namen van soorten vragen → leesbaar
     "aflezen": "aflezen", "aanduiden": "aanduiden", "sprong": "sprongen", "temperatuur": "thermometer",
     # breuken
     "arceren": "arceren", "aanvullen": "aanvullen (3/4 = ?/8)", "balk": "op de breukbalk",
+    "muur": "de breukenmuur", "snijden": "een balk snijden", "som": "snijden om op te tellen of af te trekken",
+    "waarom": "waarom?",
     "vereenvoudigen": "vereenvoudigen", "gelijknamig": "gelijknamig", "ongelijknamig": "ongelijknamig",
     "gelijke_teller": "gelijke teller", "gemengd": "gemengde getallen", "negatief": "met negatieve uitkomst",
     "van": "breuk van een getal", "maal_nat": "breuk × getal", "deel_nat": "breuk : getal",
@@ -470,8 +474,7 @@ def leerlijn_tabel(vaardigheid):
     niet = [naam_jaar(j) for j in jaren if data["leerlijn"].get(j) is None]
     if niet:
         lijst = niet[0] if len(niet) == 1 else ", ".join(niet[:-1]) + " en " + niet[-1]
-        regels += ["", f"— = komt nog niet aan bod in het {lijst}: dat niveau kun je dan niet kiezen "
-                   "(er staat \"nog niet in dit leerjaar\")."]
+        regels += ["", f"— = komt niet aan bod in het {lijst}: dat niveau kun je dan niet kiezen."]
     return regels
 
 

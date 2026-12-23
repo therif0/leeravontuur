@@ -253,7 +253,7 @@ de ideeën die nog open zijn (vooral L1–L2). De demo schoof op naar rond half 
   Hier blijven de bestanden met een open stuk: tabellen-grafieken, kans, spiegelen-symmetrie, patronen en
   bewerkingen-breuken (#128, af in W9); getallen-lezen-schrijven, cijferen, afronden-schatten en vraagstukken (af in W8);
   tafels (de tafelkaart in het rapport, na de demo);
-  getallen-tot-100 en optellen-aftrekken-tot-100 (L1–L2, na de demo); breuken.md (breuken leren zien, geparkeerd) en
+  getallen-tot-100 en optellen-aftrekken-tot-100 (L1–L2, na de demo); breuken.md (af: breuken leren zien kwam in 1.20.0) en
   rekentaal.md (een idee, ruimer dan wat gebouwd is). De L1–L2-stukken van de afgewerkte bestanden komen na de demo.
 - **W7, nakijken door de ontwikkelaar:** de stoffen en hun massa per cm³ (`kern/wiskunde/vraagstukken.py`, `STOFFEN`) en de
   hoeken samenstellen zonder graden (`kern/wiskunde/meetkunde.py`, `SAMEN_ZONDER_GRADEN`).
@@ -400,7 +400,7 @@ Komt: kale bewerkingen schatten (keuze), "genoeg geld?", **Foutenjager** in Cijf
 ### C4 Breuken en procenten
 Komt: onechte breuken, breuk als deling, breuken op de getallenlijn, het geheel zoeken (B8), paraat (60 s),
 groeipercentage in L6, procent als factor, breuk × breuk met het rasterveld (B5), breuken gestapeld zoals op papier
-([breuken.md](breuken.md), al gekozen 12/11).
+([breuken.md](../afgewerkt/wiskunde/breuken.md), al gekozen 12/11).
 | Vraag (bron) | Aanbeveling |
 |---|---|
 | Eerst de keuzes van breuken.md? ([breuken-begrip](../afgewerkt/wiskunde/breuken-begrip.md)) | ja, gestapeld komt mee in deze versie |

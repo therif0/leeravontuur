@@ -2,6 +2,7 @@
 
 from ...kern import snelrekenen as SR
 from ...kern.wiskunde import breuken as BR
+from ...kern.wiskunde import breuken_zien as BZ
 from ...kern.wiskunde import cijferen as C
 from ...kern.wiskunde import data as DT
 from ...kern.wiskunde import eenheden as E
@@ -90,6 +91,7 @@ WISKUNDE = Vak("wiskunde", "Wiskunde", (
     ), "onder elkaar: + − × en de staartdeling"),
     Domein("wiskunde.breuken", BREUKEN, (
         oefenaar("breuken.herkennen", "Herkennen", BR.HERKENNEN, BREUKEN, "Breuken"),
+        oefenaar("breuken.zien", "Breuken zien", BZ.ZIEN, BREUKEN, "Breuken"),
         oefenaar("breuken.vergelijken", "Vergelijken", BR.VERGELIJKEN, BREUKEN, "Breuken"),
         oefenaar("breuken.vereenvoudigen", "Vereenvoudigen", BR.GELIJKWAARDIG, BREUKEN, "Breuken"),
         oefenaar("breuken.breuk_van_getal", "Breuk van een getal", BR.BREUK_VAN, BREUKEN, "Breuken"),

@@ -1,7 +1,7 @@
 # Breuken: zoals op papier, en begrijpen in plaats van een truc
 
-**Status:** A en B gebouwd in W4 · 0.49.0 (therif0/leeravontuur#125). Open: C (breuken leren zien), een brainstorm
-zonder keuze, geparkeerd (zie [de kaart](README.md)).
+**Status:** afgewerkt: A en B gebouwd in W4 · 0.49.0 (therif0/leeravontuur#125), C (breuken leren zien) in 1.20.0 ("actie" voor alles wat geparkeerd
+was, 22/12/2026, met de aanbevelingen). Zie [de kaart](../../wiskunde/README.md).
 
 ## Waarom (12/11/2026)
 - **Een werkblad van school** (ongelijknamige breuken gelijknamig maken, dan optellen of aftrekken): 21 van de 22 juist.
@@ -37,7 +37,7 @@ gelijknamige met ongelijknamige breuken waarbij de ene noemer een veelvoud is va
 - Draait hij de breuken alleen in zijn hoofd om en typt hij toch het juiste antwoord, dan kan het programma dat niet
   zien.
 
-## C. Breuken leren zien (brainstorm, niets gekozen)
+## C. Breuken leren zien (gebouwd in 1.20.0)
 Doel: dat hij een breuk **ziet** als een deel van een geheel, en zelf ontdekt waarom gelijknamig maken werkt, zodat hij
 de truc niet meer nodig heeft. Zoals de klok: iets dat je kan zetten en bekijken.
 
@@ -61,11 +61,14 @@ honderdveld (procenten).
 8. **De truc ontmaskeren:** een vraag waar de truc niet werkt of een fout geeft, zodat hij merkt dat begrijpen nodig
    is. (Welke truc leerde de ontwikkelaar hem? Dan kan het programma die herkennen.)
 
-**Open vragen voor de ontwikkelaar**
-- Welke truc gebruikt hij nu? Dan kan het programma die herkennen en er een uitleg op geven.
-- Wordt dit een eigen onderwerp in Breuken en procenten ("Breuken zien"), of een hulp in de bestaande oefeningen
-  (een toets die de balken toont)?
-- Eerst alleen kijken en verdelen (zonder punten), of meteen met vragen?
-- Balk (aanbevolen: makkelijk te verdelen en te vergelijken), taart, of allebei?
+**Gekozen en gebouwd (1.20.0):** een eigen onderwerp, *Breuken › Breuken zien*, vlak na *Herkennen*, meteen met vragen en alleen met balken.
+| Vraag | Idee | Vanaf |
+|---|---|---|
+| Kijk naar de muur: welke breuk is even lang? | 1, 4 | 3de |
+| Snijd 1/3 in twaalfden | 2 | 3de |
+| 1/3 + 2/9 of 2/3 − 1/9: snijd tot alle stukken even groot zijn; dan verschijnt de uitkomst | 3, 6 | 5de (beide balken snijden: 6de) |
+| Waarom? Twee balken en 3 of 4 redenen; de foute redenen zijn trucs en misverstanden | 4, 7, 8 | 4de |
 
-
+- **Taart of pizza** (idee 5) niet: een balk is in een terminal scherper.
+- **Een truc herkennen** (idee 8) zit in de foute keuzes: "er komt boven en onder evenveel bij" en "grotere getallen, dus een grotere breuk". Beide
+  krijgen hun eigen uitleg en staan in het rapport.

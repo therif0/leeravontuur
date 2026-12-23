@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/keuzes.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 236,
- "source_sha256": "2ef6808d43328a52b274041d6f61c79aa6daa70927d88300c04285860268f0e3",
+ "lines": 250,
+ "source_sha256": "e497431a5ef04bd08ac3c70928b236a63912ad70addf2897e85407a619a042b3",
  "purpose": "Building blocks B1 and B2: the ordinary multiple-choice question and the ordering list, as input objects in the Vraag box.",
  "details": "The options and the items come from the kern (kern/modellen.py: Meerkeuze, Ordenlijst); these classes draw them and handle keys and clicks. Multiple choice has no second chance (guessing would be too easy); after checking only the right and the chosen option stay, to make room for the explanation. The ordering list works horizontally (numbers) or one piece per row (sentences, T7/T10), and can show the right order after checking. _Object is also the base of other input objects (rasterveld, invultabel).",
  "module_docstring": "Twee bouwstenen voor elk onderwerp (werk/wiskunde/README.md, 0.46): de gewone meerkeuzevraag (B1: a, b, c of d) en de ordenlijst (B2: getallen in volgorde zetten). Invoer-objecten in het vak Vraag (vraag_object.py), zoals het honderdveld; …",
@@ -36,10 +36,18 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.terminal",
+   "names": ["modellen"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/modellen.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.terminal.invoer",
    "names": ["Plaats"],
    "alias": null,
-   "line": 11,
+   "line": 12,
    "resolves_to": ["leeravontuur/terminal/invoer.py"],
    "internal": true
   },
@@ -47,7 +55,7 @@
    "module": "leeravontuur.terminal.scherm",
    "names": ["ENTER", "ENTER_TOETS", "ESC", "HULP", "teken_van"],
    "alias": null,
-   "line": 12,
+   "line": 13,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   },
@@ -55,7 +63,7 @@
    "module": "leeravontuur.terminal.tekst",
    "names": ["leesbaar"],
    "alias": null,
-   "line": 13,
+   "line": 14,
    "resolves_to": ["leeravontuur/terminal/tekst.py"],
    "internal": true
   }
@@ -72,14 +80,14 @@
  "constants": [
   {
    "name": "BREED",
-   "line": 15,
+   "line": 16,
    "value_type": "Constant",
    "value_preview": "60",
    "explanation": "Largest width without a box."
   },
   {
    "name": "INVOER",
-   "line": 236,
+   "line": 250,
    "value_type": "Dict",
    "value_preview": "{'meerkeuze': MeerkeuzeInvoer, 'orden': OrdenInvoer}",
    "explanation": "Input name → class, collected by the input registry."
@@ -90,18 +98,18 @@
   {
    "name": "_Object",
    "qualname": "_Object",
-   "lines": [18, 33],
+   "lines": [19, 34],
    "bases": ["Plaats"],
    "decorators": [],
    "docstring": "",
    "explanation": "Base of the input objects in the Vraag box (position, message, mistakes).",
    "attributes": [
-    {"name": "x0", "line": 19, "scope": "class", "value_preview": "8"}
+    {"name": "x0", "line": 20, "scope": "class", "value_preview": "8"}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.__init__", "lines": [25]},
-    {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.__init__", "lines": [41]},
-    {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.__init__", "lines": [132]},
+    {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.__init__", "lines": [42]},
+    {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.__init__", "lines": [146]},
     {"caller": "leeravontuur/terminal/rasterveld.py::RasterInvoer.__init__", "lines": [22]}
    ],
    "methods": [
@@ -109,7 +117,7 @@
      "name": "__init__",
      "qualname": "_Object.__init__",
      "kind": "method",
-     "lines": [21, 24],
+     "lines": [22, 25],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -125,8 +133,8 @@
      "dynamic": [],
      "called_by": [
       {"caller": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.__init__", "lines": [25]},
-      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.__init__", "lines": [41]},
-      {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.__init__", "lines": [132]},
+      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.__init__", "lines": [42]},
+      {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.__init__", "lines": [146]},
       {"caller": "leeravontuur/terminal/rasterveld.py::RasterInvoer.__init__", "lines": [22]}
      ]
     },
@@ -134,7 +142,7 @@
      "name": "breed_tekst",
      "qualname": "_Object.breed_tekst",
      "kind": "method",
-     "lines": [26, 27],
+     "lines": [27, 28],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -147,16 +155,16 @@
      "external_calls": ["max"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.regels", "lines": [64]},
-      {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.teken_kolom", "lines": [167]},
-      {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.vakken", "lines": [147]}
+      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.regels", "lines": [65]},
+      {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.teken_kolom", "lines": [181]},
+      {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.vakken", "lines": [161]}
      ]
     },
     {
      "name": "hulp",
      "qualname": "_Object.hulp",
      "kind": "method",
-     "lines": [29, 30],
+     "lines": [30, 31],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null}
@@ -167,7 +175,7 @@
      "explanation": "The tip of the topic for this question (F1).",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "o.tip", "lines": [30], "candidates": [], "candidates_count": 55}
+      {"expr": "o.tip", "lines": [31], "candidates": [], "candidates_count": 56}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -177,7 +185,7 @@
      "name": "rijen",
      "qualname": "_Object.rijen",
      "kind": "method",
-     "lines": [32, 33],
+     "lines": [33, 34],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -196,17 +204,17 @@
   {
    "name": "MeerkeuzeInvoer",
    "qualname": "MeerkeuzeInvoer",
-   "lines": [36, 124],
+   "lines": [37, 138],
    "bases": ["_Object"],
    "decorators": [],
    "docstring": "B1: een gewone meerkeuzevraag: de letter typen, ↑↓ en Enter, of klikken op een optie.",
    "explanation": "B1: the multiple-choice input ('meerkeuze').",
    "attributes": [
-    {"name": "geen_tweede_kans", "line": 38, "scope": "class", "value_preview": "True"},
-    {"name": "hint", "line": 43, "scope": "instance", "value_preview": null},
-    {"name": "begin", "line": 44, "scope": "instance", "value_preview": null},
-    {"name": "sel", "line": 113, "scope": "instance", "value_preview": null},
-    {"name": "gekozen", "line": 122, "scope": "instance", "value_preview": null}
+    {"name": "geen_tweede_kans", "line": 39, "scope": "class", "value_preview": "True"},
+    {"name": "hint", "line": 44, "scope": "instance", "value_preview": null},
+    {"name": "begin", "line": 45, "scope": "instance", "value_preview": null},
+    {"name": "sel", "line": 127, "scope": "instance", "value_preview": null},
+    {"name": "gekozen", "line": 136, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/terminal/leestekst.py::LeestekstInvoer.__init__", "lines": [79]},
@@ -217,7 +225,7 @@
      "name": "__init__",
      "qualname": "MeerkeuzeInvoer.__init__",
      "kind": "method",
-     "lines": [40, 44],
+     "lines": [41, 45],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -228,7 +236,7 @@
      "docstring": "",
      "explanation": "No option chosen; the hint line; the time the dot field was first shown is not set yet.",
      "calls": [
-      {"target": "leeravontuur/terminal/keuzes.py::_Object.__init__", "lines": [41]}
+      {"target": "leeravontuur/terminal/keuzes.py::_Object.__init__", "lines": [42]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
@@ -245,7 +253,7 @@
      "name": "letters",
      "qualname": "MeerkeuzeInvoer.letters",
      "kind": "method",
-     "lines": [46, 47],
+     "lines": [47, 48],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -258,14 +266,14 @@
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.toets", "lines": [114, 115]}
+      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.toets", "lines": [128, 129]}
      ]
     },
     {
      "name": "regels",
      "qualname": "MeerkeuzeInvoer.regels",
      "kind": "method",
-     "lines": [49, 67],
+     "lines": [50, 68],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null}
@@ -275,24 +283,24 @@
      "docstring": "[(tekst, rol, actie)] per rij: elke optie met haar letter, lange opties afgebroken.",
      "explanation": "The rows to draw: lines above, the dot field, then each option with its letter (wrapped); after checking only ✔ the right one and ✘ the chosen one.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::juiste_opties", "lines": [54]},
-      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.stippenveld", "lines": [53]},
-      {"target": "leeravontuur/terminal/keuzes.py::_Object.breed_tekst", "lines": [64]},
-      {"target": "leeravontuur/terminal/tekst.py::leesbaar", "lines": [64]}
+      {"target": "leeravontuur/kern/modellen.py::juiste_opties", "lines": [55]},
+      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.stippenveld", "lines": [54]},
+      {"target": "leeravontuur/terminal/keuzes.py::_Object.breed_tekst", "lines": [65]},
+      {"target": "leeravontuur/terminal/tekst.py::leesbaar", "lines": [65]}
      ],
      "unresolved_calls": [],
      "external_calls": ["enumerate", "getattr", "textwrap.wrap"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.hoogte", "lines": [92]},
-      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.teken", "lines": [100]}
+      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.hoogte", "lines": [103]},
+      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.teken", "lines": [114]}
      ]
     },
     {
      "name": "stippenveld",
      "qualname": "MeerkeuzeInvoer.stippenveld",
      "kind": "method",
-     "lines": [69, 81],
+     "lines": [70, 82],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "bezig", "kind": "positional", "default": null, "annotation": null}
@@ -302,20 +310,20 @@
      "docstring": "De rijen van het stippenveld (aantal schatten, 0.53): na verdwijn_na seconden leeg (dan kiezen); na het nakijken weer te zien. Altijd even hoog, zodat de opties niet verspringen.",
      "explanation": "The rows of the dot field for estimating a quantity: hidden after verdwijn_na seconds while answering, shown again after checking, always the same height.",
      "calls": [
-      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.verborgen", "lines": [76]}
+      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.verborgen", "lines": [77]}
      ],
      "unresolved_calls": [],
      "external_calls": ["getattr", "max", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.regels", "lines": [53]}
+      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.regels", "lines": [54]}
      ]
     },
     {
      "name": "verborgen",
      "qualname": "MeerkeuzeInvoer.verborgen",
      "kind": "method",
-     "lines": [83, 85],
+     "lines": [84, 86],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -324,21 +332,21 @@
      "docstring": "",
      "explanation": "Whether the dots have disappeared.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::nu", "lines": [85]}
+      {"target": "leeravontuur/kern/klok.py::nu", "lines": [86]}
      ],
      "unresolved_calls": [],
      "external_calls": [".total_seconds", "bool", "getattr"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.stippenveld", "lines": [76]},
-      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.wacht_ms", "lines": [89]}
+      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.stippenveld", "lines": [77]},
+      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.wacht_ms", "lines": [90]}
      ]
     },
     {
      "name": "wacht_ms",
      "qualname": "MeerkeuzeInvoer.wacht_ms",
      "kind": "method",
-     "lines": [87, 89],
+     "lines": [88, 90],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -347,7 +355,7 @@
      "docstring": "Zolang de stippen nog te zien zijn: zo lang hoogstens op een toets wachten, dan opnieuw tekenen.",
      "explanation": "While the dots are visible: redraw every 250 ms so they disappear on time.",
      "calls": [
-      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.verborgen", "lines": [89]}
+      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.verborgen", "lines": [90]}
      ],
      "unresolved_calls": [],
      "external_calls": ["getattr"],
@@ -355,10 +363,57 @@
      "called_by": []
     },
     {
+     "name": "balken",
+     "qualname": "MeerkeuzeInvoer.balken",
+     "kind": "method",
+     "lines": [92, 95],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De balken boven de opties (Breuken zien, 1.20), of None.",
+     "explanation": "The bars above the options (Breuken zien), after checking the ones that show what is equally long.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["getattr"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.boven_hoogte", "lines": [98]},
+      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.teken", "lines": [111, 112]}
+     ]
+    },
+    {
+     "name": "boven_hoogte",
+     "qualname": "MeerkeuzeInvoer.boven_hoogte",
+     "kind": "method",
+     "lines": [97, 99],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Rows taken by those bars.",
+     "calls": [
+      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.balken", "lines": [98]},
+      {"target": "leeravontuur/terminal/modellen.py::balken_hoogte", "lines": [99]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.hoogte", "lines": [103]},
+      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.teken", "lines": [113]}
+     ]
+    },
+    {
      "name": "hoogte",
      "qualname": "MeerkeuzeInvoer.hoogte",
      "kind": "method",
-     "lines": [91, 92],
+     "lines": [101, 103],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nagekeken", "kind": "positional", "default": "False", "annotation": null}
@@ -368,7 +423,8 @@
      "docstring": "",
      "explanation": "Rows needed (the number of rows of regels).",
      "calls": [
-      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.regels", "lines": [92]}
+      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.boven_hoogte", "lines": [103]},
+      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.regels", "lines": [103]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
@@ -379,7 +435,7 @@
      "name": "knoppen",
      "qualname": "MeerkeuzeInvoer.knoppen",
      "kind": "method",
-     "lines": [94, 95],
+     "lines": [105, 106],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -397,7 +453,7 @@
      "name": "teken",
      "qualname": "MeerkeuzeInvoer.teken",
      "kind": "method",
-     "lines": [97, 103],
+     "lines": [108, 117],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -410,19 +466,22 @@
      "docstring": "",
      "explanation": "Draws the rows with a click zone per option; starts the dot-field clock.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::nu", "lines": [99]},
-      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.regels", "lines": [100]}
+      {"target": "leeravontuur/kern/klok.py::nu", "lines": [110]},
+      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.balken", "lines": [111, 112]},
+      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.boven_hoogte", "lines": [113]},
+      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.regels", "lines": [114]},
+      {"target": "leeravontuur/terminal/modellen.py::teken_model", "lines": [112]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.put",
-       "lines": [101],
+       "lines": [115],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.zones.voeg",
-       "lines": [103],
+       "lines": [117],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -440,7 +499,7 @@
      "name": "toets",
      "qualname": "MeerkeuzeInvoer.toets",
      "kind": "method",
-     "lines": [105, 119],
+     "lines": [119, 133],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -450,9 +509,9 @@
      "docstring": "",
      "explanation": "A click on an option or its letter answers at once; ↑↓ move; Enter answers the selected option.",
      "calls": [
-      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.klaar", "lines": [109, 116, 118]},
-      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.letters", "lines": [114, 115]},
-      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [111]}
+      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.klaar", "lines": [123, 130, 132]},
+      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.letters", "lines": [128, 129]},
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [125]}
      ],
      "unresolved_calls": [],
      "external_calls": ["isinstance", "len"],
@@ -463,7 +522,7 @@
      "name": "klaar",
      "qualname": "MeerkeuzeInvoer.klaar",
      "kind": "method",
-     "lines": [121, 124],
+     "lines": [135, 138],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -476,7 +535,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.toets", "lines": [109, 116, 118]}
+      {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.toets", "lines": [123, 130, 132]}
      ]
     }
    ]
@@ -484,17 +543,17 @@
   {
    "name": "OrdenInvoer",
    "qualname": "OrdenInvoer",
-   "lines": [127, 233],
+   "lines": [141, 247],
    "bases": ["_Object"],
    "decorators": [],
    "docstring": "B2: getallen in volgorde zetten. ←→ = naar een getal; spatie (of een klik) = het getal oppakken, ←→ schuift het dan mee, spatie (of een klik op de nieuwe plek) = neerleggen; Enter = klaar.",
    "explanation": "B2: the ordering list input ('orden').",
    "attributes": [
-    {"name": "items", "line": 133, "scope": "instance", "value_preview": null},
-    {"name": "kolom", "line": 135, "scope": "instance", "value_preview": null},
-    {"name": "hint", "line": 136, "scope": "instance", "value_preview": null},
-    {"name": "cursor", "line": 220, "scope": "instance", "value_preview": null},
-    {"name": "vast", "line": 222, "scope": "instance", "value_preview": null}
+    {"name": "items", "line": 147, "scope": "instance", "value_preview": null},
+    {"name": "kolom", "line": 149, "scope": "instance", "value_preview": null},
+    {"name": "hint", "line": 150, "scope": "instance", "value_preview": null},
+    {"name": "cursor", "line": 234, "scope": "instance", "value_preview": null},
+    {"name": "vast", "line": 236, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "tests/test_w7_aanvullingen.py::TestHoeken.test_ordenen_op_het_scherm", "lines": [65]}
@@ -504,7 +563,7 @@
      "name": "__init__",
      "qualname": "OrdenInvoer.__init__",
      "kind": "method",
-     "lines": [131, 136],
+     "lines": [145, 150],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -515,7 +574,7 @@
      "docstring": "",
      "explanation": "Copies the items, cursor on the first, nothing picked up; vertical when the model says kolom.",
      "calls": [
-      {"target": "leeravontuur/terminal/keuzes.py::_Object.__init__", "lines": [132]}
+      {"target": "leeravontuur/terminal/keuzes.py::_Object.__init__", "lines": [146]}
      ],
      "unresolved_calls": [],
      "external_calls": ["getattr", "list", "super"],
@@ -528,7 +587,7 @@
      "name": "vakken",
      "qualname": "OrdenInvoer.vakken",
      "kind": "method",
-     "lines": [138, 153],
+     "lines": [152, 167],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -537,21 +596,21 @@
      "docstring": "De vakjes: [(x, tekst)] vanaf x0, allemaal even breed (zo verschuift er niets bij het wisselen). Past het niet met randjes (\"[ 1 205 ] < \"), dan zonder randjes, en pas als laatste zonder lucht rond het teken.",
      "explanation": "The horizontal boxes [(x, text)] of equal width; drops the brackets and then the spaces around the sign when it does not fit.",
      "calls": [
-      {"target": "leeravontuur/terminal/keuzes.py::_Object.breed_tekst", "lines": [147]},
-      {"target": "leeravontuur/terminal/tekst.py::leesbaar", "lines": [141]}
+      {"target": "leeravontuur/terminal/keuzes.py::_Object.breed_tekst", "lines": [161]},
+      {"target": "leeravontuur/terminal/tekst.py::leesbaar", "lines": [155]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len", "max"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.teken", "lines": [189]}
+      {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.teken", "lines": [203]}
      ]
     },
     {
      "name": "hoogte",
      "qualname": "OrdenInvoer.hoogte",
      "kind": "method",
-     "lines": [155, 156],
+     "lines": [169, 170],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nagekeken", "kind": "positional", "default": "False", "annotation": null}
@@ -570,7 +629,7 @@
      "name": "knoppen",
      "qualname": "OrdenInvoer.knoppen",
      "kind": "method",
-     "lines": [158, 160],
+     "lines": [172, 174],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -588,7 +647,7 @@
      "name": "teken_kolom",
      "qualname": "OrdenInvoer.teken_kolom",
      "kind": "method",
-     "lines": [162, 183],
+     "lines": [176, 197],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -600,19 +659,19 @@
      "docstring": "Eén stuk per rij: \"1 [ de juf ]\". Het opgepakte stuk schuift twee plaatsen naar rechts (accent). Na het nakijken ✔ of ✘ per rij, tegen de juiste volgorde; met toon_juist (T10) staan de rijen dan in de juiste volgorde (✔ = het kind had dat …",
      "explanation": "Vertical: one numbered piece per row, the picked-up piece moved right; after checking ✔/✘ per row (in the right order with toon_juist).",
      "calls": [
-      {"target": "leeravontuur/terminal/keuzes.py::_Object.breed_tekst", "lines": [167]},
-      {"target": "leeravontuur/terminal/tekst.py::leesbaar", "lines": [167, 170]}
+      {"target": "leeravontuur/terminal/keuzes.py::_Object.breed_tekst", "lines": [181]},
+      {"target": "leeravontuur/terminal/tekst.py::leesbaar", "lines": [181, 184]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.put",
-       "lines": [177, 179, 183],
+       "lines": [191, 193, 197],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.zones.voeg",
-       "lines": [181],
+       "lines": [195],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -625,14 +684,14 @@
      "external_calls": ["enumerate", "getattr", "len", "max", "min"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.teken", "lines": [188]}
+      {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.teken", "lines": [202]}
      ]
     },
     {
      "name": "teken",
      "qualname": "OrdenInvoer.teken",
      "kind": "method",
-     "lines": [185, 204],
+     "lines": [199, 218],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -645,19 +704,19 @@
      "docstring": "",
      "explanation": "Horizontal: the boxes with the sign between them, the picked-up item one row higher, ▲ under the cursor; after checking ✘ under wrong places.",
      "calls": [
-      {"target": "leeravontuur/terminal/keuzes.py::OrdenInvoer.teken_kolom", "lines": [188]},
-      {"target": "leeravontuur/terminal/keuzes.py::OrdenInvoer.vakken", "lines": [189]}
+      {"target": "leeravontuur/terminal/keuzes.py::OrdenInvoer.teken_kolom", "lines": [202]},
+      {"target": "leeravontuur/terminal/keuzes.py::OrdenInvoer.vakken", "lines": [203]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.put",
-       "lines": [193, 199, 201, 204],
+       "lines": [207, 213, 215, 218],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.zones.voeg",
-       "lines": [202],
+       "lines": [216],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -675,7 +734,7 @@
      "name": "toets",
      "qualname": "OrdenInvoer.toets",
      "kind": "method",
-     "lines": [206, 227],
+     "lines": [220, 241],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -685,8 +744,8 @@
      "docstring": "",
      "explanation": "Clicks pick up and put down; arrows move (moving the picked-up item along); space picks up or puts down; Enter returns the order as text.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [225]},
-      {"target": "leeravontuur/terminal/keuzes.py::OrdenInvoer.schuif", "lines": [212, 219]}
+      {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [239]},
+      {"target": "leeravontuur/terminal/keuzes.py::OrdenInvoer.schuif", "lines": [226, 233]}
      ],
      "unresolved_calls": [],
      "external_calls": ["isinstance", "len", "max", "min", "ord"],
@@ -697,7 +756,7 @@
      "name": "schuif",
      "qualname": "OrdenInvoer.schuif",
      "kind": "method",
-     "lines": [229, 233],
+     "lines": [243, 247],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "naar", "kind": "positional", "default": null, "annotation": null}
@@ -711,7 +770,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.toets", "lines": [212, 219]}
+      {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.toets", "lines": [226, 233]}
      ]
     }
    ]

@@ -404,8 +404,20 @@ class Breukbalk:
 
 @dataclass
 class Breukbalken:
-    """Balken onder elkaar, even breed (vergelijken, gelijknamig maken)."""
+    """Balken onder elkaar, even breed (vergelijken, gelijknamig maken). dicht = zonder witte rij ertussen, zoals een
+    breukenmuur (1.20)."""
     balken: list
+    dicht: bool = False
+
+
+@dataclass
+class Snijbalken:
+    """Balken waarvan het kind elk stuk in kleinere stukken snijdt (Breuken zien, 1.20). los = de nummers van de balken
+    die gesneden mogen worden; op = + of − tussen twee balken; uitkomst = de balk die na het nakijken verschijnt."""
+    balken: list
+    los: list
+    op: str = ""
+    uitkomst: object = None
 
 
 @dataclass
@@ -580,6 +592,8 @@ class Meerkeuze:
     stippen: list = field(default_factory=list)  # (rij, kolom) van elke stip in een stippenveld boven de opties (0.53)
     verdwijn_na: int = 0  # na zoveel seconden verdwijnen de stippen (aantal schatten, 0.53); 0 = ze blijven
     ook: tuple = ()  # opties die ook juist zijn (1.2.1, kern/kaartjes.py)
+    balken: object = None  # Breukbalken boven de opties (Breuken zien, 1.20)
+    balken_na: object = None  # andere balken na het nakijken (met wat even lang is); None = dezelfde
 
 
 LETTERS = "abcd"

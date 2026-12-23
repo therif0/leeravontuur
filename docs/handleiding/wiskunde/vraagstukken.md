@@ -229,7 +229,7 @@ Enter, het nummer typen of klikken), of **0 · Alles is juist!** Daarna kiest he
 | **kans op een overbodig gegeven** | — | 25 % | 35 % | 45 % | 50 % |
 | **kans op een inleidende zin** | — | 30 % | 25 % | 20 % | idem |
 
-— = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -307,7 +307,7 @@ Kies met a, b of c (of ↑↓ en Enter, of klik). Met `F1` komt er een tip.
 | **ook afmetingen met ,5** | — | 0 | 0,3 | 0,4 | idem |
 | **terug** | — | nee | ja | idem | idem |
 
-— = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->
 
 **Herkende denkfouten**
