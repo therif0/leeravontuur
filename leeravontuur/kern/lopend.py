@@ -79,6 +79,7 @@ class Stand:
         self.toetsen = list(data.get("toetsen") or [])             # van de vraag van nu (al ingepakt)
         self.tijd = float(data.get("tijd") or 0)                   # zoveel seconden al bezig met die vraag
         self.plaatswaarden = data.get("plaatswaarden")             # de keuze van het kind toen de vraag begon (#18)
+        self.blad = data.get("blad")                               # waar de leestekst openlag toen de vraag begon
         self.fouten = int(data.get("fouten") or 0)                 # zo vaak liep het programma vast in deze vraag
         self.gewijzigd = str(data.get("gewijzigd") or "")
         self.open = True
@@ -109,7 +110,7 @@ class Stand:
     def bewaar(self):
         self.gewijzigd = klok.iso()
         velden = ("naam", "modus", "totaal", "begin", "volledig", "in_een_keer", "antwoorden", "boekingen", "op_rij",
-                  "sessies", "toetsen", "tijd", "plaatswaarden", "fouten", "gewijzigd")
+                  "sessies", "toetsen", "tijd", "plaatswaarden", "blad", "fouten", "gewijzigd")
         self.opslag.zet_algemeen(self.sleutel(STAND), json.dumps({v: getattr(self, v) for v in velden},
                                                                  ensure_ascii=False))
 
@@ -216,10 +217,11 @@ class Lopend(Stand):
         """Punten in de pot (kern/sessie.py)."""
         self.boekingen.append((int(punten), reden, sleutel))
 
-    def begin_vraag(self, plaatswaarden):
-        """De vraag van nu wordt getoond. Geeft de toetsen om opnieuw af te spelen."""
+    def begin_vraag(self, plaatswaarden, blad=None):
+        """De vraag van nu wordt getoond (blad = waar de leestekst nu openligt). Geeft de toetsen om opnieuw af te
+        spelen."""
         if not self.toetsen:
-            self.plaatswaarden = plaatswaarden
+            self.plaatswaarden, self.blad = plaatswaarden, blad
         return [pak_uit(k) for k in self.toetsen]
 
     def toets(self, k, tijd, meteen):

@@ -3,7 +3,13 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.9.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.10.0.
+
+## 0l. Nieuw in 1.10.0 (± 15 minuten, met het kind)
+- [ ] Taal › Begrijpend lezen › Teksten lezen: bij een lange tekst staat *lang, 6 pagina's*. (Zie je er geen, ga dan terug en open de keuze opnieuw.)
+- [ ] Kies er een. Bladeren met `PgDn` en `PgUp`, het wieltje en een klik; elke pagina is een afgerond stuk.
+- [ ] Beantwoord 2 vragen, stop, en kies ▶ Verder: de tekst ligt open op dezelfde pagina.
+- [ ] Vraag het kind: te lang, te moeilijk, of net goed? Welk onderwerp wil het nog?
 
 ## 0k. Nieuw in 1.9.0 (± 5 minuten, met het kind)
 - [ ] **Winkel › Achtergronden** en **Huisdieren:** loop door de lijst; rechts verandert de avatar mee. Zie je wat het moet voorstellen?

@@ -48,8 +48,9 @@ class TestTeksten(unittest.TestCase):
                 self.assertTrue(set(q["fout"].values()) <= set(LZ.DENKFOUT_TEKST), naam)
                 self.assertTrue(q.get("uitleg"), naam)
                 for veld in ("bron", "licht"):
-                    if q.get(veld):  # het stukje staat in precies één zin
-                        self.assertEqual(sum(q[veld] in z for z in zinnen), 1, f"{naam} {veld}")
+                    stukjes = q.get(veld) or []
+                    for stuk in [stukjes] if isinstance(stukjes, str) else stukjes:  # elk staat in precies één zin
+                        self.assertEqual(sum(stuk in z for z in zinnen), 1, f"{naam} {veld}")
                 if q.get("waar"):
                     self.assertTrue(q.get("bron"), naam)
                 if q["soort"] in ("verwijs", "signaal"):
@@ -412,6 +413,53 @@ class TestScherm(Basis):
         self.assertNotIn(O.id, [i for _, _, ids in C.gemengd_themas() for i in ids])
         scherm, _ = self.speel([*naar(O.id, "Enter", niveau=None), ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "Teksten lezen"))
+
+
+class TestLangeTeksten(Basis):
+    """1.10.0 (werk/taal/leesteksten.md, idee B): 5 à 6 pagina's, elke alinea een pagina, vragen door elkaar."""
+    lang = [t for t in LZ.teksten() if t.get("paginas")]
+
+    def test_drie_per_leerjaar_met_twee_reeksen(self):
+        for jaar in "56":
+            self.assertGreaterEqual(sum(t["leerjaar"] == jaar for t in self.lang), 3, jaar)
+        for t in self.lang:
+            self.assertGreaterEqual(len(t["vragen_b"]), 5, t["id"])
+
+    def test_elke_alinea_is_een_pagina(self):
+        """Zo loopt een zin nooit door op de volgende pagina, en klopt het aantal bij de keuze."""
+        for t in LZ.teksten():
+            lijnen, bladen = LT.paginas_van(LZ.model_van(t))
+            if not t.get("paginas"):
+                self.assertLess(len(bladen), 6, t["id"])   # een gewone tekst die even lang is, hoort het veld te hebben
+                continue
+            self.assertEqual(len(bladen), t["paginas"], t["id"])
+            self.assertIn(t["paginas"], (5, 6), t["id"])
+            for van, tot in bladen:
+                self.assertEqual(len({a for st, a in lijnen[van:tot] if st}), 1, t["id"])
+                self.assertGreaterEqual(tot - van, 4, t["id"])
+
+    def test_de_vragen_gaan_door_elkaar_over_de_paginas(self):
+        for t in self.lang:
+            for reeks in ("vragen", "vragen_b"):
+                waar = [LZ.eenheden(t)[LZ.zoek(t, q["bron"])[0]][0] for q in t[reeks]]
+                self.assertGreaterEqual(len(set(waar)), 4, (t["id"], reeks))
+                self.assertNotEqual(waar, sorted(waar), (t["id"], reeks))   # niet gewoon van voor naar achter
+
+    def test_altijd_ook_een_gewone_tekst_te_kiezen(self):
+        """Wie alle gewone teksten al las, krijgt niet alleen lange: de derde is de gewone van het langst geleden."""
+        gewoon = [t["id"] for t in LZ.teksten() if t["leerjaar"] == "5" and not t.get("paginas")]
+        gezien = {f"{O.id}:lt/{id_}/x": f"2026-10-{1 + i // 2:02d}" for i, id_ in enumerate(gewoon[1:])}
+        gezien[f"{O.id}:lt/{gewoon[0]}/x"] = "2026-09-01"
+        for zaad in range(10):
+            rij = O.keuze("5", gezien, random.Random(zaad))
+            self.assertEqual([bool(t.get("paginas")) for t, _ in rij], [True, True, False])
+            self.assertEqual((rij[2][0]["id"], rij[2][1]), (gewoon[0], LZ.ANDERE))
+
+    def test_de_keuze_zegt_dat_ze_lang_is(self):
+        gewoon, lang = LZ.tekst("l5_mummies"), LZ.tekst("l5_kabels")
+        opties, _ = O.keuze_tekst([(gewoon, LZ.NIEUW), (lang, LZ.NIEUW), (lang, LZ.ANDERE)])
+        self.assertEqual([u for _, u in opties], ["oude volken", "techniek · lang, 6 pagina's",
+                                                  "techniek · lang, 6 pagina's · las je al, nieuwe vragen"])
 
 
 class TestZelfKiezen(Basis):

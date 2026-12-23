@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.10.0 — Lange teksten
+- **Zes lange leesteksten van 6 pagina's**, bij Teksten lezen. Voor het 5de: het graf van Toetanchamon, de nacht van de Titanic, en het internet op de
+  zeebodem (met haaien!). Voor het 6de: de Belgica in het ijs, de landing op de maan, en de pokken, de ziekte die niet meer bestaat.
+- **Echt zoeken, zoals in een boek:** de vragen gaan door elkaar over alle pagina's. Bij de keuze staat er *lang, 6 pagina's* bij, en er is
+  altijd ook een gewone tekst te kiezen. Elke tekst heeft twee reeksen vragen.
+- **Het hoeft niet in één keer:** stop je, dan ligt de tekst later open op de pagina waar je was. Dat geldt nu voor elke leestekst.
+
 ## 1.9.0 — Een grotere winkel
 - **Achtergronden:** acht plaatsen voor je avatar, van een blauwe lucht (600 punten) tot de ruimte (4000).
 - **Huisdieren:** een slak, konijn, egel, pinguïn, poes, hond, uil, robotje of draakje zit naast je en gaat overal mee, ook tijdens het oefenen.
