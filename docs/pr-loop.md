@@ -16,6 +16,7 @@ De lagen staan in [`architectuur.md`](architectuur.md) (Lagen, De vaste werkwijz
 
 ## 2. Controle
 Overal is **ja** in orde. Een zoekopdracht toont verdachte regels: geen uitvoer = in orde, anders zelf kijken.
+`tests/test_pr_lus.py` bewaakt punt 1 helemaal, en punt 2 en 4 voor een deel. Punt 3 moet je altijd zelf lezen.
 Eerst committen, dan:
 ```
 BASIS=origin/main   # of de branch waarop deze pull request verder bouwt
