@@ -268,7 +268,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   nog niet las, liefst elk een ander thema; `Oefenaar.kies_tekst`), en volgt na de laatste vraag het `weetje`. Wat al gelezen is,
   komt uit de antwoorden (`opslag.laatst_gezien`); is alles gelezen, dan eerst wat het langst geleden is. Sinds 1.5.0 kan een tekst
   een tweede reeks vragen hebben (`vragen_b`, eigen ids): eerst A, dan B, daarna om beurten (`reeks_van`). Een nieuwe weettekst heeft
-  `thema`, `weetje` en `bron_feiten` (minstens 2 bronnen). `zelf_kiezen = False` voor Tekstsoorten en Frans › Korte teksten.
+  `thema`, `weetje` en `bron_feiten` (minstens 2 bronnen). Een **lange tekst** (1.10.0) heeft het veld `paginas`: elke alinea is
+  precies een pagina (dat bewaakt `tests/test_t8_lezen.py`) en de vragen gaan door elkaar over de pagina's. Waar de tekst openligt als een vraag
+  begint, staat in de stand van de lopende reeks (`Stand.blad`). `zelf_kiezen = False` voor Tekstsoorten en Frans › Korte teksten.
 - Een object met eigen stappen (Zinsdelen, Werkwoordspelling, later Woordsoorten) erft van
   `terminal/stappenhulp.StappenHulp` (tips per stap, spiekbrief, de schakelaars van de `Hulp`).
 - **Taal** (0.25, het plan in `docs/taal.md`; de ontwikkelaar: thuis het katholieke leerplan):

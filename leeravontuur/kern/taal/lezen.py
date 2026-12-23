@@ -327,7 +327,8 @@ class TekstenLezen(Onderwerp):
 
     def keuze(self, leerjaar, gezien=None, rng=None, aantal=3):
         """De teksten waaruit het kind kiest, [(tekst, stand)]: nieuwe teksten eerst, en liefst elk een ander
-        thema (nooit een oude tekst om een ander thema te hebben)."""
+        thema (nooit een oude tekst om een ander thema te hebben). Er is altijd een gewone tekst bij, desnoods een die
+        het al las: niet elk kind heeft tijd of zin voor een lange."""
         rij = self.op_volgorde(leerjaar, gezien, rng)
         nieuw = [x for x in rij if x[1] == NIEUW]
         uit = []
@@ -335,6 +336,9 @@ class TekstenLezen(Onderwerp):
             if x[0].get("thema") not in {t.get("thema") for t, _ in uit}:
                 uit.append(x)
         uit += [x for x in nieuw if x not in uit] + rij[len(nieuw):]
+        gewoon = next((i for i, (t, _) in enumerate(uit) if not t.get("paginas")), 0)
+        if gewoon >= aantal:
+            uit.insert(aantal - 1, uit.pop(gewoon))
         return uit[:aantal]
 
     def keuze_tekst(self, rij):

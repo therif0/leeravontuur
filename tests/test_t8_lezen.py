@@ -445,6 +445,16 @@ class TestLangeTeksten(Basis):
                 self.assertGreaterEqual(len(set(waar)), 4, (t["id"], reeks))
                 self.assertNotEqual(waar, sorted(waar), (t["id"], reeks))   # niet gewoon van voor naar achter
 
+    def test_altijd_ook_een_gewone_tekst_te_kiezen(self):
+        """Wie alle gewone teksten al las, krijgt niet alleen lange: de derde is de gewone van het langst geleden."""
+        gewoon = [t["id"] for t in LZ.teksten() if t["leerjaar"] == "5" and not t.get("paginas")]
+        gezien = {f"{O.id}:lt/{id_}/x": f"2026-10-{1 + i // 2:02d}" for i, id_ in enumerate(gewoon[1:])}
+        gezien[f"{O.id}:lt/{gewoon[0]}/x"] = "2026-09-01"
+        for zaad in range(10):
+            rij = O.keuze("5", gezien, random.Random(zaad))
+            self.assertEqual([bool(t.get("paginas")) for t, _ in rij], [True, True, False])
+            self.assertEqual((rij[2][0]["id"], rij[2][1]), (gewoon[0], LZ.ANDERE))
+
     def test_de_keuze_zegt_dat_ze_lang_is(self):
         gewoon, lang = LZ.tekst("l5_mummies"), LZ.tekst("l5_kabels")
         opties, _ = O.keuze_tekst([(gewoon, LZ.NIEUW), (lang, LZ.NIEUW), (lang, LZ.ANDERE)])
