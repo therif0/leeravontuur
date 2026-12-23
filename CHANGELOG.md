@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.35.0 — De leerstof om zelf te proberen
+In *Leerstof* kan je nu meer dan lezen. We beginnen met één onderwerp: *Hoofdrekenen* › *Slim × en : (splitsen)*.
+- **Kijk:** een voorbeeld komt regel per regel, met ernaast wat er gebeurt. Jij kiest wanneer de volgende regel komt.
+- **Probeer:** hetzelfde voorbeeld met gaten. Je vult ze zelf in, en je ziet meteen of het klopt. Weet je het niet? Vraag het getal.
+- **Andere getallen** maakt een nieuw voorbeeld, zo vaak je wil. **Nu oefenen** start een reeks.
+- Het is geen oefening: geen punten, en een fout telt nergens mee.
+- Alles op 1 blad staat er nog, onderaan. Naast een vraag verandert er niets.
+
 ## 1.34.1 — Met de pijltjes naar elk vakje
 - Bij een tabel met meer dan 2 rijen, zoals de spin bij Getallenkennis, sprong ↓ na de tweede rij terug naar de eerste. Nu ga je
   met ↑ en ↓ rij per rij naar elk vakje.

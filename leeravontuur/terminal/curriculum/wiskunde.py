@@ -29,7 +29,7 @@ def oefenaar(id_, label, kern, domein, spiek, snel=None):
         modi |= {"60s": M.snel(snel, "snel60"), "20sommen": M.snel(snel, "snel20")}
         opslag += (SR.vaardigheid(snel),)
     return Onderwerp(f"wiskunde.{id_}", label, modi, Spiekbrief(spiek, M.spiek_oefenaar(kern.id)), opslag,
-                     kern.omschrijving)
+                     kern.omschrijving, les=M.les(kern))
 
 
 EENHEDEN_SPIEK = Spiekbrief("Eenheden omzetten", M.spiek_eenheden)

@@ -64,6 +64,11 @@ def _spiek_oefenaar(vid, app, kr):
     Oefenaar(app, kr, [o], "").spiekbrief(kr, o)
 
 
+def _les(vid, app, kr):
+    from ..schermen.les import Les
+    return Les(app, catalogus.ONDERWERPEN[vid]).kies(kr)
+
+
 def zelf_schrijven(app, kr):
     from ..schermen.schrijven import Schrijven
     Schrijven(app, kr).kies()
@@ -108,6 +113,11 @@ def met_eigen_tekst(starter):
 
 def spiek_oefenaar(vid):
     return partial(_spiek_oefenaar, vid)
+
+
+def les(kern):
+    """Kijk en Probeer voor een onderwerp van de kern, of None als het dat niet heeft."""
+    return partial(_les, kern.id) if kern.les else None
 
 
 spiek_eenheden = _spiek_eenheden

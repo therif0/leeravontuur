@@ -569,6 +569,11 @@ class Splitsen(Onderwerp):
                   **_fouten("handig_deling_vergeten", "maal_klein_omgekeerd", "welke_manier_fout")}
     klad = "verplicht"
     vast = ("soort",)
+    les = {"maal_splitsen": ("Splitsen bij ×", "14 × 7"),
+           "deel_splitsen": ("Splitsen bij :", "91 : 7"),
+           "maal_compenseren": ("Een getal dat bijna rond is", "99 × 6"),
+           "maal_handig": ("Handig vermenigvuldigen", "18 × 5"),
+           "schakelen": ("Drie getallen: eerst een rond getal", "4 × 17 × 25")}
 
     def maak_met(self, p, rng, data=None):
         soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])

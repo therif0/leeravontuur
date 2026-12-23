@@ -37,9 +37,12 @@ nieuw() { git diff -U0 "$BASIS...HEAD" -- "$@" | grep -E '^\+([^+]|$)'; }
    `nieuw leeravontuur | grep -E 'zet_algemeen|json.dumps|INSERT|UPDATE'`
 
 ## 3. De lus
+- **Echt uitvoeren, elke keer** (de ontwikkelaar, 23/12): draai de 4 zoekopdrachten op de gecommitte wijzigingen en lees zelf punt 3. Uit het hoofd
+  "in orde" schrijven telt niet. Komt er na de lus nog code bij, dan draai je ze opnieuw.
 - Alleen voor een pull request die een `.py`-bestand verandert. Alleen documenten: overslaan.
 - Kijk alleen naar de regels die deze pull request toevoegt of verandert, niet naar de hele code.
 - Iets niet in orde: oplossen en de verschillen opnieuw nakijken, tot alles in orde is, of tot blijkt dat het niet of niet
   eenvoudig op te lossen is.
 - Oude code die tegen een punt ingaat, blijft zoals ze is. Los ze niet onderweg op.
-- Zet 1 regel in de beschrijving van de pull request: "PR-lus: in orde", of wat nog openstaat en waarom.
+- Zet in de beschrijving van de pull request "PR-lus: in orde" of wat nog openstaat en waarom, met de commit waarop je ze draaide en per punt wat
+  de zoekopdracht gaf: "PR-lus (abc1234): 1 geen · 2 geen · 3 twee regels, alleen tekenen · 4 geen. In orde."
