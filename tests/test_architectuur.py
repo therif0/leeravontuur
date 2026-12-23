@@ -1,4 +1,4 @@
-"""Bewaakt de afspraken uit CLAUDE.md: kern zonder curses, kleuren alleen via het thema."""
+"""Bewaakt de afspraken uit CLAUDE.md: kleuren alleen via het thema, tkinter alleen in venster/. De kern: test_pr_lus.py."""
 
 import re
 import unittest
@@ -10,14 +10,8 @@ PAKKET = Path(__file__).resolve().parent.parent / "leeravontuur"
 
 
 class TestArchitectuur(unittest.TestCase):
-    def test_kern_zonder_curses(self):
-        for pad in (PAKKET / "kern").rglob("*.py"):
-            with self.subTest(pad.name):
-                self.assertNotRegex(pad.read_text(encoding="utf-8"), r"^\s*(import|from)\s+curses",
-                                    "de kern mag curses niet gebruiken")
-
     def test_tkinter_alleen_in_een_eigen_venster(self):
-        """tkinter draait in een eigen proces (venster/); de terminal start het alleen, de kern kent het niet."""
+        """tkinter draait in een eigen proces (venster/); de terminal start het alleen."""
         for pad in PAKKET.rglob("*.py"):
             tekst = pad.read_text(encoding="utf-8")
             with self.subTest(pad.name):
@@ -25,8 +19,6 @@ class TestArchitectuur(unittest.TestCase):
                     self.assertNotRegex(tekst, r"^\s*(import|from)\s+tkinter", "tkinter alleen in venster/")
                 else:
                     self.assertNotRegex(tekst, r"^\s*(import|from)\s+(curses|\.\.terminal)", "venster/ zonder curses")
-                if pad.parent.name == "kern":
-                    self.assertNotRegex(tekst, r"^\s*from\s+\.\.venster", "de kern kent de vensters niet")
 
     def test_kleuren_alleen_in_thema(self):
         for pad in (PAKKET / "terminal").rglob("*.py"):
