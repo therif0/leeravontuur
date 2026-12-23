@@ -1415,12 +1415,14 @@ def _(d):
     woorden = _met_accent()
     from leeravontuur.kern.frans import accenten as A
     for _ in range(60):  # een woord met een accent: zonder accent typen geeft "Bijna!"
-        m = re.search(r"Hoe zeg je ‘([^’]+)’", scherm_tekst(d).replace("\n", " "))
+        m = re.search(r"(?:Hoe zeg je|Comment dit-on) ‘([^’]+)’", scherm_tekst(d).replace("\n", " "))
         if m and "Typ le, la" in scherm_tekst(d) and m.group(1) in woorden:
             d.toets(("tekst", A.zonder_accent(woorden[m.group(1)])), "Enter")
             d.wacht("Bijna")
             break
         d.toets(*OPNIEUW)
+    else:
+        raise RuntimeError("geen woord met een accent gevonden")
     d.foto("frans-bijna", "Een vergeten accent: Bijna!, en een tweede kans")
 
 
@@ -1467,6 +1469,8 @@ def _(d):
 @scenario("frans-lezen")
 def _(d):
     frans(d, 6, 1, vorm="Enter")
+    d.wacht("Welke tekst")
+    d.toets("1")
     d.wacht("vraag 1 van")
     d.foto("frans-lezen", "Korte teksten: de Franse tekst bovenaan, de vraag in het Nederlands")
 
