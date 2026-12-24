@@ -294,8 +294,9 @@ class TestNavigatie(TestModiStarten):
         meten = next(i for i, d in enumerate(CU.VAKKEN[0].domeinen, 1) if d.id == "wiskunde.meten")
         beeld = self.speel([OK, OK, str(HOOFDMENU.index("Leerstof") + 1), "1", str(meten)])[-1]
         self.assertEqual(beeld.count("Eenheden omzetten"), 1)
-        self.assertIn("2. Oppervlakte en formules", beeld)
-        self.assertNotIn("3. ", beeld)
+        for regel in ("1. Formules", "2. Eenheden omzetten", "3. Oppervlakte en formules"):
+            self.assertIn(regel, beeld)
+        self.assertNotIn("4. ", beeld)
 
     def naar_hoofdrekenen(self):
         hr = next(i for i, d in enumerate(CU.VAKKEN[0].domeinen, 1) if d.id == "wiskunde.hoofdrekenen")

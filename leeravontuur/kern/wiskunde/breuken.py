@@ -13,6 +13,7 @@ from ..getal import GetypteBreuk, fmt, fmt_breuk
 from ..klad import oplossing_van
 from ..modellen import Breukbalk, Breukbalken, Getallenlijn, Groepjes, Rasterveld, raster_tekst
 from ..onderwerp import Onderwerp, Vraag
+from ..tekeningen import Reep
 
 F = Fraction
 D = Decimal
@@ -526,6 +527,11 @@ class Optellen(_Breuken):
     les = {"gelijknamig": ("Zelfde noemer", "2/7 + 3/7"),
            "ongelijknamig": ("Andere noemer", "1/2 + 1/3"),
            "gemengd": ("Met helen erbij", "3 1/3 − 1 1/3")}
+
+    les_getekend = ("ongelijknamig",)
+
+    def les_tekening(self, v):
+        return Reep.voor(*self.xy(v)) if v.data["op"] == "+" else None
 
     def les_uitleg(self, v, regels):
         uit, vorige = [], ""

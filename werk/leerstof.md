@@ -1,12 +1,15 @@
 # Leerstof: zelf proberen, en hulp die vervaagt
 
-**Status:** in aanbouw ("actie" voor fase 1 op 23/12/2026, voor fase 2 op 24/12/2026).
+**Status:** in aanbouw ("actie" voor fase 1 op 23/12/2026, voor fase 2 op 24/12/2026, voor *Kijk* en *Probeer* bij de andere 11 onderwerpen op 24/12/2026).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fase 1 (1.35.0) en fase 2 (1.39.0) zijn gebouwd, voor *Slim × en : (splitsen)*. **Gestopt:** het testkind gebruikt fase 2 een week.
-- **Daarna:** met de ontwikkelaar kijken wat het testkind ermee deed, en dan "actie" vragen voor fase 3 (*Speel*).
-- **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/vervagen.py`, `Onderwerp.steun` (fase 2);
-  `tests/test_les.py`, `tests/test_vervagen.py`.
+- **Nu:** *Kijk* en *Probeer* zijn gebouwd voor alle 12 onderwerpen (1.35.0 en 1.50.0), 5 lessen met een tekening. Fase 2 (1.39.0, vervagen) draait alleen bij
+  *Slim × en : (splitsen)*. **Gestopt:** het testkind gebruikt fase 2 een week.
+- **Daarna:** met de ontwikkelaar kijken wat het testkind ermee deed, en dan "actie" vragen voor het vervagen bij de andere 11.
+- **Vraag voor de ontwikkelaar:** welke van de andere 8 tekenideeën van Claude Design worden uitgewerkt?
+- **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/tekeningen.py`, `terminal/tekening.py`,
+  `Onderwerp.les_tekening` (de tekeningen); `kern/vervagen.py`, `Onderwerp.steun` (fase 2);
+  `tests/test_les.py`, `tests/test_tekeningen.py`, `tests/test_vervagen.py`.
 - **Lees ook:** *Fase 2: gebouwd* hieronder.
 
 ## Waarom
@@ -128,11 +131,21 @@ De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zo
   - Na 7 dagen zegt het vak: *Dit is even geleden. De leerstof staat weer een stukje open.*
 - **Ouder en leraar:** de ontwikkelaar (24/12): hier begint de splitsing. Voorstel in [ouder-en-leraar.md](ouder-en-leraar.md).
 
-## Fasen (pas na de keuzes en "actie")
-1. **Kijk en Probeer** in het menu, alleen bij *Slim × en : (splitsen)*.
-2. **Vervagen, als proef:** voor datzelfde onderwerp. Het testkind gebruikt het een week.
-3. **Speel**, voor datzelfde onderwerp.
-4. **De andere 11 onderwerpen** van Wiskunde.
+## Kijk en Probeer voor de andere 11: gebouwd (1.50.0)
+- Kleine keuzes:
+  - Hoogstens 9 lessen per onderwerp: soorten die op elkaar lijken, delen een les en wisselen af (bij *Formules* bv. balk, kubus en cilinder).
+  - Verhaaltjes en *Welke manier?* hebben geen les: daar zijn geen vaste stappen.
+  - Een gat aanvaardt elke juiste schrijfwijze. Een breuk die nog eenvoudiger kan, krijgt een zachte melding, geen fout.
+  - Een latere regel toont een *?* voor een getal dat het kind nog zoekt.
+- **Tekeningen** (ontworpen met Claude Design): meeuwen, chocoladereep, urentrein, knippen en schuiven. Ze volgen de getallen van het voorbeeld. Een driehoek
+  krijgt altijd een even hoogte: alleen dan klapt de punt open tot hele tegels.
+- Zonder tekening: aftrekken van breuken, een duur binnen één uur of vanaf een vol uur, en alle andere lessen.
+
+## Fasen (pas na de keuzes en "actie"; volgorde van 24/12)
+1. ✔ **Kijk en Probeer** in het menu, eerst bij *Slim × en : (splitsen)*, dan bij de andere 11 onderwerpen van Wiskunde.
+2. ✔ **Vervagen, als proef:** bij *Slim × en : (splitsen)*. Het testkind gebruikt het een week.
+3. **Vervagen** bij de andere 11, na die week.
+4. **Speel**, eerst voor *Slim × en : (splitsen)*.
 5. **De rest van Wiskunde, Taal en Frans:** eerst per soort leerstof een vorm kiezen.
 
 Na elke fase: stoppen, en kijken wat het testkind ermee doet.

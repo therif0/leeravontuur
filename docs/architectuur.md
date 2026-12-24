@@ -678,9 +678,16 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   `blad_stap`). In ASCII-modus worden de randen + - | (`tekens.py`).
 - **Kijk en Probeer in de Leerstof** (1.35.0, `werk/leerstof.md`): een onderwerp met `Onderwerp.les` ({soort: (naam, voorbeeld)}) krijgt in het menu
   Leerstof (en met S) een voorbeeld per soort vraag. `kern/les.py` maakt het uit een gewone vraag en haar `oplossing(v)`: regel per regel, met per
-  regel één gat (het laatste getal dat er nieuw is). `Invullen` kijkt na. `terminal/schermen/les.py` tekent. Geen `Sessie`: het is geen oefening, er
+  regel één gat (het laatste getal dat er nieuw is). Een sleutel van `les` mag een groepje soorten zijn: *Andere getallen* wisselt ze af.
+  `Onderwerp.les_uitleg` geeft de uitleg per regel. `Regel.hint` staat er bij *Probeer* vóór het juiste getal en verklapt niets; daarna komt
+  `Regel.uitleg`. `Invullen` kijkt na, en zet een ? in een latere regel voor een getal dat het kind nog zoekt (`rond_gat`). `terminal/schermen/les.py` tekent. Geen `Sessie`: het is geen oefening, er
   wordt niets bewaard. `curriculum.Onderwerp.leerstof(app, kr)` opent de les of het blad; ze geeft True als het kind wil oefenen, en wie ze opende,
   start dan de reeks. Een onderwerp erbij = `les` invullen; elke soort moet een `oplossing` hebben (`tests/test_les.py`).
+- **Tekeningen in Kijk en Probeer** (1.50.0): `kern/tekeningen.py`, een recept per les (`Meeuwen`, `Reep`, `Trein`, `Driehoek`, `Parallellogram`) dat per regel
+  een `Raster` van 66 × 14 vakjes (teken, kleurnaam, achtergrond) geeft. `Onderwerp.les_getekend` noemt de soorten en `les_tekening(v)` geeft het recept, of None
+  als de getallen er niet in passen (`les.voorbeeld` zoekt dan andere). Het recept geeft ook de uitleg, de hint, het gat per regel (`gaten`) en de bekende
+  denkfout. Elke soort heeft een eigen teken, niet alleen een kleur. `terminal/tekening.py` zet het op het scherm. Een regel met 2 beelden: het tweede komt
+  na 0,9 seconden vanzelf, zonder dat een toets moet wachten. `tests/test_tekeningen.py`.
 - **De leerstof naast een vraag vervaagt** (1.39.0, een proef; `kern/vervagen.py`): alleen een onderwerp met `Onderwerp.steun` ({soort: het
   geheugensteuntje}). Per soort vraag 4 stappen: open, met gaten, het steuntje, dicht. Een soort zonder `les` slaat de gaten over. `stand` berekent de stap uit
   de bewaarde antwoorden; er is dus geen eigen opslag. Elk antwoord bewaart in `extra`: `ls_soort`, `ls_stap`, `ls_spiek`, `ls_fout` (de eerste poging was

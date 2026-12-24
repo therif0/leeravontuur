@@ -10,6 +10,7 @@ from ..getal import decimalen, fmt
 from ..klad import DEEL, MAAL, MIN, PLUS, fout_pad, oplossing_van, stap
 from ..modellen import Oplossing
 from ..onderwerp import Onderwerp, Vraag
+from ..tekeningen import Meeuwen
 from . import inzicht as I
 
 D = Decimal
@@ -216,7 +217,7 @@ class PlusMin(Onderwerp):
             return ["Welke twee getallen geven samen een rond getal? Tel die eerst op.", "Tel dan pas het derde getal erbij."]
         if s == "gelijk_verschil":
             a, b, c = d["a"], d["b"], d["c"]
-            return [f"{a} wordt {a + c}. Maak {b} evenveel groter.", f"Allebei {c} erbij: het verschil blijft gelijk, en je trekt een rond getal af."]
+            return [f"{a} wordt {a + c}. Maak {b} evenveel groter.", "Allebei evenveel erbij: het verschil blijft gelijk, en je trekt een rond getal af."]
         if s == "compenseren":
             rond, verschil = (fmt(D(d[k]) / d["schaal"]) for k in ("rond", "verschil"))
             return [f"{fmt(D(d['b']))} is bijna {rond}. Reken eerst met dat ronde getal.",
@@ -620,12 +621,16 @@ class Splitsen(Onderwerp):
            "maal_compenseren": ("Een getal dat bijna rond is", "99 × 6"),
            "maal_handig": ("Handig vermenigvuldigen", "18 × 5"),
            "schakelen": ("Drie getallen: eerst een rond getal", "4 × 17 × 25")}
+    les_getekend = ("deel_splitsen",)
     steun = {"maal_splitsen": "Splits in handige stukken, en vermenigvuldig elk stuk.",
              "deel_splitsen": "Zoek eerst een tafel met een 0. Wat blijft er over?",
              "maal_compenseren": "Welk rond getal ligt er vlakbij? Hoeveel keer moet er daarna iets af?",
              "maal_handig": "Reken eerst met een getal dat makkelijker is. Wat moet je daarna nog doen?",
              "schakelen": "Welke twee getallen geven samen een rond getal? Begin daar.",
              "welke_manier": "Reken elke berekening na. Welke geeft hetzelfde?"}
+
+    def les_tekening(self, v):
+        return Meeuwen.voor(int(v.data["a"]), int(v.data["f"]))
 
     def maak_met(self, p, rng, data=None):
         soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])

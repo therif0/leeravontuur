@@ -11,6 +11,7 @@ from ..getal import fmt, lees_getal, met_eenheid, rang
 from ..klad import oplossing_van
 from ..modellen import Invultabel, invul_tekst, invul_waarden, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
+from ..tekeningen import Trein
 from .procenten import geld
 
 D = Decimal
@@ -237,6 +238,11 @@ class Tijd(_Grootheid):
            "duur": ("Hoelang duurt het?", "van 9.45 u tot 11.10 u"),
            "eindtijd": ("Hoe laat is het dan?", "9.45 u, en 50 min later"),
            "kalender": ("Dagen tellen", "van 25 maart tot 3 april")}
+
+    les_getekend = ("duur",)
+
+    def les_tekening(self, v):
+        return Trein.voor(v.data["begin"], v.data["duur"])
 
     def les_uitleg(self, v, regels):
         d, s = v.data, v.data["soort"]

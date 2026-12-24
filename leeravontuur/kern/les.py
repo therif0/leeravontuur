@@ -15,6 +15,7 @@ from .klad import lees_regel
 from .werkwijze import LEEG, NOG_NIET
 
 _GETAL = re.compile(r"\d{1,2}\.\d\d(?= u)|−?\d+(?:,\d+)?(?:/\d+)?")   # een uur (9.45 u), een getal of een breuk
+POGINGEN = 60     # zoveel keer zoeken naar getallen die in de tekening passen; anders komt er een voorbeeld zonder tekening
 TEKENS = "0123456789,.-/: "
 KLAAR = "Dat is de uitkomst."
 KIJK_ERBOVEN = NOG_NIET + " Kijk naar de regel erboven."
@@ -28,7 +29,7 @@ class Regel:
     tekst: str                # "= 70 : 7 + 21 : 7"
     uitleg: str = ""          # wat er in deze regel gebeurt
     gat: tuple | None = None  # (begin, einde) in tekst van het getal dat het kind bij Probeer zelf invult
-    vooraf: bool = True       # mag de uitleg er bij Probeer al staan? Anders komt ze pas na het juiste getal
+    hint: str = ""            # wat er bij Probeer staat vóór het juiste getal; daarna komt de uitleg
 
     @property
     def getal(self):
@@ -61,6 +62,7 @@ def _lees(tekst):
 class Voorbeeld:
     vraag: object
     regels: list
+    tekening: object = None   # kern/tekeningen.py: één tekening per regel, of niets
 
 
 @dataclass
@@ -70,6 +72,7 @@ class Invullen:
     getypt: dict = field(default_factory=dict)   # regel -> tekst
     juist: set = field(default_factory=set)
     getoond: set = field(default_factory=set)    # het kind vroeg het getal
+    denkfout: bool = False                       # het laatste getal was de denkfout die de tekening kan tonen
 
     def __post_init__(self):
         self.plaatsen = [i for i, r in enumerate(self.voorbeeld.regels) if r.gat]
@@ -78,6 +81,10 @@ class Invullen:
     def breedte(self):
         """Zoveel tekens passen er in elk gat: overal evenveel, zodat de plaats niets verklapt."""
         return max(6, *(len(self.voorbeeld.regels[i].getal) for i in self.plaatsen))
+
+    @property
+    def open(self):
+        return [p for p in self.plaatsen if p not in self.juist]
 
     @property
     def klaar(self):
@@ -91,17 +98,31 @@ class Invullen:
 
     def volgende(self, i):
         """Het eerstvolgende gat dat nog open is, na regel i en dan weer van voren (of i zelf als alles juist is)."""
-        open_ = [p for p in self.plaatsen if p not in self.juist]
-        return next((p for p in open_ if p > i), open_[0] if open_ else i)
+        return next((p for p in self.open if p > i), self.open[0] if self.open else i)
+
+    def verborgen(self, i):
+        """De getallen die het kind boven regel i nog moet zoeken. In die regel en de regels erna verklappen ze dus iets."""
+        regels = self.voorbeeld.regels[:i]
+        open_ = {r.getal for p, r in enumerate(regels) if r.gat and p not in self.juist}
+        zichtbaar = " ".join(r.tekst[:r.gat[0]] + " " + r.tekst[r.gat[1]:] if r.gat else r.tekst for r in regels[:1 + min(self.open, default=0)])
+        return open_ - set(_GETAL.findall(zichtbaar))
+
+    def rond_gat(self, i):
+        """(wat er voor het gat van regel i staat, wat erachter staat), met een ? voor wat het kind erboven nog zoekt:
+        30 + 165 = … verklapt anders de twee regels erboven."""
+        r, weg = self.voorbeeld.regels[i], self.verborgen(i)
+        return tuple(_GETAL.sub(lambda m: "?" if m[0] in weg else m[0], stuk) for stuk in (r.tekst[:r.gat[0]], r.tekst[r.gat[1]:]))
 
     def typ(self, i, teken):
         """Eén teken erbij in gat i, als het past. De punt van het klavier rechts is een komma, behalve in een uur."""
         tekst = self.getypt.get(i, "")
         if i in self.juist or teken not in TEKENS or len(tekst) >= self.breedte or teken == " " and not tekst:
             return
+        self.denkfout = False
         self.getypt[i] = tekst + ("−" if teken == "-" else "," if teken == "." and not self.voorbeeld.regels[i].is_uur else teken)
 
     def wis(self, i):
+        self.denkfout = False
         if i not in self.juist:
             self.getypt[i] = self.getypt.get(i, "")[:-1]
 
@@ -112,14 +133,16 @@ class Invullen:
         tekst = self.getypt.get(i, "").strip()
         if not tekst:
             return LEEG, "info"
-        melding = self.voorbeeld.regels[i].kijk_na(tekst)
+        melding, tekening = self.voorbeeld.regels[i].kijk_na(tekst), self.voorbeeld.tekening
         if melding:
+            self.denkfout = bool(tekening) and tekening.is_denkfout(i, _lees(tekst)[0])
             return melding, "info" if melding == EENVOUDIGER else "fout"
         self.juist.add(i)
         return self.slot()
 
     def toon(self, i):
         """Het kind vraagt het getal: dat mag altijd. Geeft de melding zoals kijk_na."""
+        self.denkfout = False
         if i not in self.juist:
             self.getypt[i] = self.voorbeeld.regels[i].getal
             self.juist.add(i)
@@ -143,11 +166,15 @@ def voorbeeld(o, soort, leerjaar, vorige=None, rng=random):
     vermijd, leden = (vorige.vraag.sleutel,) if vorige else (), _leden(o, soort, leerjaar)
     nu = vorige.vraag.data.get("soort") if vorige else None
     lid = leden[(leden.index(nu) + 1) % len(leden)] if nu in leden else leden[0]
-    v = o.maak(leerjaar, vermijd=vermijd, rng=rng, data=o.les_data(lid))
-    return Voorbeeld(v, _regels(o, v))
+    for _ in range(POGINGEN):
+        v = o.maak(leerjaar, vermijd=vermijd, rng=rng, data=o.les_data(lid))
+        tekening = o.les_tekening(v) if lid in o.les_getekend else None
+        if tekening or lid not in o.les_getekend:
+            break
+    return Voorbeeld(v, _regels(o, v, tekening), tekening)
 
 
-def _regels(o, v):
+def _regels(o, v, tekening=None):
     """De oplossing regel per regel, onder de vraag."""
     vraag, stappen = v.tekst.rstrip(" ="), o.oplossing(v).stappen
     teksten = _teksten(vraag, [st.reken for st in stappen])
@@ -155,10 +182,15 @@ def _regels(o, v):
     eigen = o.les_uitleg(v, teksten)     # ze verklapt niets; het waarom van een oplossing wel
     uitleg = eigen or [o.tip(v), waarom if len(teksten) > 2 else ""]
     uitleg = [*uitleg, *[""] * (len(teksten) - len(uitleg))]
-    uitleg[-1] = uitleg[-1] or KLAAR
-    uit, bekend = [Regel(vraag)], set(_GETAL.findall(vraag))
+    hints = uitleg if eigen else uitleg[:1] + [""] * (len(teksten) - 1)
+    uitleg = [*uitleg[:-1], uitleg[-1] or KLAAR]
+    if tekening:
+        hints = [tekening.hint(i) or hint for i, hint in enumerate(hints, 1)]
+        uitleg = [tekening.uitleg(i) for i in range(1, len(teksten) + 1)]
+    uit, bekend = [Regel(vraag, tekening.uitleg(0) if tekening else "")], set(_GETAL.findall(vraag))
     for i, tekst in enumerate(teksten):
-        uit.append(Regel(tekst, uitleg[i], _gat(tekst, bekend, i == len(teksten) - 1), bool(eigen) or not i))
+        gat = _plek(tekst, tekening.gaten.get(i + 1, -1)) if tekening else _gat(tekst, bekend, i == len(teksten) - 1)
+        uit.append(Regel(tekst, uitleg[i], gat, hints[i]))
         bekend = set(_GETAL.findall(tekst)) | (set() if tekst.startswith("=") else bekend)
     return uit
 
@@ -184,6 +216,11 @@ def _is_som(vraag, links):
     """Is de vraag een som die evenveel is als dit begin van de oplossing? (3 1/3 − 1 1/3 en 10/3 − 4/3)"""
     som = re.sub(r"(\d+) (\d+/\d+)", r"(\1 + \2)", vraag)     # 3 1/3 leest het klad als 3 + 1/3
     return not re.search("[=?…]", vraag) and lees_regel(f"{som} = {links}").juist is True
+
+
+def _plek(tekst, hoeveelste):
+    """(begin, einde) van het hoeveelste getal in deze regel; −1 = het laatste."""
+    return [m.span() for m in _GETAL.finditer(tekst)][hoeveelste]
 
 
 def _gat(tekst, bekend, laatste):

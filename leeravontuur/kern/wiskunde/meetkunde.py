@@ -10,6 +10,7 @@ from ..getal import fmt, fmt_groot, lees_getal
 from ..klad import oplossing_van
 from ..modellen import KOLOMLETTERS, Figuur, Hoek, Kaart, Ordenlijst, fmt_geheel, meerkeuze, orden_tekst
 from ..onderwerp import Onderwerp, Vraag
+from ..tekeningen import Driehoek, Parallellogram
 
 D = Decimal
 PI = D("3.14")
@@ -278,6 +279,12 @@ class Formules(_Meetkunde):
            ("cirkel_omtrek", "cirkel_opp"): ("Cirkel", "omtrek en oppervlakte"),
            ("balk_volume", "kubus_volume", "cilinder_volume"): ("Balk, kubus en cilinder: volume", "wat erin past"),
            ("balk_opp", "kubus_opp"): ("Balk en kubus: oppervlakte", "alle zijvlakken samen")}
+
+    les_getekend = ("driehoek_opp", "parallellogram_opp")
+
+    def les_tekening(self, v):
+        recept = Driehoek if v.data["soort"] == "driehoek_opp" else Parallellogram
+        return recept.voor(D(v.data["b"]), D(v.data["h"]))
 
     def les_uitleg(self, v, regels):
         s = v.data["soort"]

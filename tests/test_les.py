@@ -7,7 +7,6 @@ from types import SimpleNamespace
 from unittest import mock
 
 from leeravontuur.kern import catalogus, les as L
-from leeravontuur.kern.getal import lees_getal
 from leeravontuur.kern.klad import lees_regel
 from leeravontuur.kern.leerjaren import LEERJAREN
 from leeravontuur.kern.wiskunde.hoofdrekenen import SPLITSEN
@@ -62,9 +61,10 @@ class TestKern(unittest.TestCase):
                 self.assertGreater(len(regels), 1)
                 self.assertIsNone(regels[0].gat)                       # de vraag zelf
                 self.assertTrue(regels[1].uitleg)                      # hoe je begint
-                self.assertTrue(regels[1].vooraf)                       # ze staat er ook bij Probeer
-                if regels[-1].vooraf and regels[-1].getal not in ("100", "1000") and len(regels[-1].getal) > 2 and regels[-1].getal not in regels[0].tekst:
-                    self.assertNotIn(regels[-1].getal, regels[-1].uitleg)
+                self.assertTrue(regels[1].hint)                        # bij Probeer: hoe je begint
+                slot = regels[-1]
+                if len(slot.getal) > 2 and slot.getal not in ("100", "1000", *regels[0].tekst.split()):   # 100 en 1000 horen bij de regel
+                    self.assertNotIn(slot.getal, slot.hint)
                 for r in regels[1:]:
                     self.assertEqual(r.kijk_na(r.getal), "", r.tekst)
                     self.assertEqual(r.kijk_na("7777"), L.KIJK_ERBOVEN)
@@ -118,6 +118,23 @@ class TestKern(unittest.TestCase):
         inv.wis(a)
         self.assertEqual(len(inv.getypt[a]), inv.breedte - 1)
 
+    def test_een_latere_regel_verklapt_niets(self):
+        """30 + 165 = …: de 30 en de 165 zijn een ? tot het kind ze gevonden heeft."""
+        for o, jaar, vb in voorbeelden(15):
+            inv = L.Invullen(vb)
+            for i in inv.plaatsen:
+                te_zien = "".join(inv.rond_gat(i))
+                self.assertFalse(inv.verborgen(i) & set(L._GETAL.findall(te_zien)), (vb.vraag.tekst, te_zien))
+            for i in inv.plaatsen:
+                inv.toon(i)
+            r = vb.regels[-1]
+            self.assertEqual(inv.rond_gat(len(vb.regels) - 1), (r.tekst[:r.gat[0]], r.tekst[r.gat[1]:]))
+        o = catalogus.ONDERWERPEN["wiskunde.eenheden.tijd"]
+        inv = L.Invullen(L.voorbeeld(o, "duur", "5", rng=random.Random(3)))
+        self.assertEqual(inv.rond_gat(3), ("? + ? = ", ""))
+        inv.toon(1)
+        self.assertEqual(inv.rond_gat(3), (f"{inv.voorbeeld.regels[1].getal} + ? = ", ""))
+
     def test_andere_getallen(self):
         vb = L.voorbeeld(SPLITSEN, "deel_splitsen", "5", rng=random.Random(1))
         for i in range(50):
@@ -148,7 +165,6 @@ class TestScherm(Basis):
         """Speelt toetsen in Splitsen bij :, met telkens hetzelfde eerste voorbeeld (594 : 9). Geeft (scherm, app)."""
         random.seed(5)
         return self.speel([*self.NAAR, "3", "2", *toetsen], opslag=self.opslag(("Test", jaar)))
-
 
     def test_het_menu(self):
         scherm, _ = self.speel(self.NAAR)
@@ -183,11 +199,12 @@ class TestScherm(Basis):
         self.assertEqual(app.opslag.recente_antwoorden(app.kind.id, SPLITSEN.id, 5), [])
 
     def test_probeer_verklapt_niets(self):
-        """Het waarom van een regel (360 : 9 = 40 …) staat er bij Probeer pas na het juiste getal."""
-        scherm, _ = self.les([OK, OK, OK])
-        self.assertIn("want", scherm.laatste)
-        scherm, _ = self.les(["p"])
-        self.assertNotIn("want", scherm.laatste)
+        """Het waarom van een regel (100 × 4 = 400 …) staat er bij Probeer pas na het juiste getal."""
+        vast = L.voorbeeld(SPLITSEN, "maal_splitsen", "5", rng=random.Random(1))       # een les zonder tekening
+        waarom = vast.regels[2].uitleg[:20]
+        with mock.patch.object(schermles.L, "voorbeeld", return_value=vast):
+            self.assertIn(waarom, self.les([OK, OK, OK])[0].laatste)
+            self.assertNotIn(waarom, self.les(["p"])[0].laatste)
 
     def test_andere_getallen_en_oefenen(self):
         scherm, _ = self.les(["n"])
