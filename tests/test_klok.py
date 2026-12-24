@@ -86,7 +86,7 @@ class TestVragen(unittest.TestCase):
         n.antwoord, n.data["t"] = Decimal(3 * 60 + 25), 3 * 60 + 25
         fout = O.lees_vraag(n, "vijf voor half drie")
         self.assertEqual(O.diagnose(n, fout)[0], "klok_half")
-        self.assertIn("vijf voor half vier", O.diagnose(n, fout)[1])
+        self.assertNotIn("vijf voor half vier", O.diagnose(n, fout)[1])   # vóór de tweede kans: het antwoord niet verklappen
         later = maak("5", "later", 1)
         b, du = later.data["begin"], later.data["duur"]
         self.assertEqual(O.diagnose(later, Decimal(b - du))[0], "klok_richting")

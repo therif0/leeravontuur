@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from . import digitaal as DG
 from . import indeling as I
 from . import tekens, vak
-from ..kern.werkwijze import (GEEN_TIPS, KORT_HULP, LOF, NOG_EENS, NOG_EENS_MAATJE, NOG_NIET, kop_fout, kop_goed,
+from ..kern.werkwijze import (GEEN_TIPS, KORT_HULP, LOF, NOG_EENS, NOG_EENS_MAATJE, kop_fout, kop_goed,
                               kop_onderweg)
 from .scherm import HULP
 from .tekst import hint_regels, melding_regels, regels, uitleg_regels
@@ -95,7 +95,7 @@ class ObjectVraag:
                 self.leerstof.poging(goed, tip_gebruikt)
             if not goed and tweede and t.eerste_fout is None:  # de tweede kans (zoals _stel_gewoon)
                 t.eerste_fout = t.buf.strip()
-                self.kans_melding = (d[1] if d else NOG_NIET) + NOG_EENS
+                self.kans_melding = o.hint_bij_fout(v, d) + NOG_EENS
                 t.gezicht, t.ballon = "denken", NOG_EENS_MAATJE
                 return
             t.goed = goed

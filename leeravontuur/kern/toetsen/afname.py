@@ -214,7 +214,7 @@ class Afname:
 
     def antwoord(self, gegeven, goed, diagnose, extra):
         st = self.staat_nu
-        nieuw = {"gegeven": gegeven, "goed": bool(goed), "diagnose": diagnose, "extra": pak(extra), "uur": klok.iso()}
+        nieuw = {"gegeven": gegeven, "goed": bool(goed), "diagnose": None if goed else diagnose, "extra": pak(extra), "uur": klok.iso()}
         if st.antwoord and (st.antwoord["gegeven"], st.antwoord["goed"]) != (gegeven, bool(goed)):
             st.vorige.append(st.antwoord)
         st.antwoord, st.vast = nieuw, len(st.toetsen)

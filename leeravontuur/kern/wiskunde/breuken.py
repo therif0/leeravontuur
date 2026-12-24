@@ -297,7 +297,7 @@ class Herkennen(_Breuken):
             return None
         if s == "deling":
             if w == F(v.data["b"], v.data["a"]):
-                return "deling_omgekeerd", f"Wat je verdeelt ({v.data['a']}) komt boven de streep: {v.data['a']}/{v.data['b']}."
+                return "deling_omgekeerd", f"Wat je verdeelt ({v.data['a']}) komt boven de streep."
             return None
         t, n = v.data["t"], v.data["n"]
         if w == F(n - t, n):

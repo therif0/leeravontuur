@@ -2,6 +2,19 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.48.2 — Juist is juist, hoe je het ook typt
+Bij elk onderwerp nagekeken: wat gebeurt er als een kind het juiste antwoord op een andere manier typt?
+- **Een letter als antwoord:** bij een keuze met het woordje *a* of ploeg *D* koos die letter soms een andere optie. Nu staat zo'n woord bij de eigen letter.
+- **Het klavier rechts geeft een punt:** *522.722* telt nu ook als 522,722, als dat het juiste antwoord is.
+- **Een punt na een woord** telt niet meer als fout. Bij een afkorting (*bv.*) hoort ze er wel bij.
+- **De hint na een fout antwoord** verklapt het antwoord niet meer. Dat gebeurde bij procenten, breuken, eeuwen en de klok.
+- **Het rapport** telt geen denkfout meer bij een juist antwoord, ook niet bij antwoorden van vroeger.
+- **Breuk en kommagetal (4de leerjaar):** er waren maar 5 verschillende vragen, dus een reeks stelde elke vraag twee keer. Nu zijn er 18: ook met
+  vijfden, en ook van kommagetal naar breuk.
+- **De breukenmuur:** bij een keuze staan er geen 2 breuken meer die evenveel waard zijn.
+
+Een blad of toets van vroeger met zo'n vraag die nu anders is, kan je niet meer opnieuw maken met haar code. Het programma zegt dat dan.
+
 ## 1.48.1 — Getallen en woorden die kloppen
 Alle verhaaltjes bij Wiskunde nagekeken: kan dat getal in het echt?
 - **Verhoudingen:** geen 9 km per minuut, geen schrift van € 9, niemand fietst nog 12 uur, en geen klas van 50 kinderen.

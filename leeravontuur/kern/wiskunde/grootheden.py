@@ -284,7 +284,7 @@ class Tijd(_Grootheid):
                 return "tijd_eeuw", f"De {rang(d['jaar'] // 100)} eeuw eindigt met {d['jaar'] // 100 * 100}. " \
                                     f"{d['jaar']} komt daarna."
             if getal == d["jaar"] // 100 + 1 and d["jaar"] % 100 == 0:
-                return "tijd_eeuw", f"{d['jaar']} is het laatste jaar van de {rang(d['jaar'] // 100)} eeuw."
+                return "tijd_eeuw", f"{d['jaar']} is het laatste jaar van een eeuw, niet het eerste."
             return None
         if s == "kalender":
             if getal == 30 - d["dag1"] + d["dag2"] and MAANDEN[d["m"]][1] != 30:

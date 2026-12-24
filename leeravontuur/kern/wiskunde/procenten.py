@@ -142,7 +142,7 @@ class Veld(_Procenten):
         if getal == 100 - pct:
             return "wit_geteld", "Je telde de witte vakjes. Gevraagd zijn de gekleurde."
         if getal == D(pct) / 100:
-            return "kommagetal_ipv_procent", f"{fmt(D(pct) / 100)} is juist als kommagetal, maar in procent is het {pct} %."
+            return "kommagetal_ipv_procent", f"{fmt(D(pct) / 100)} is juist als kommagetal. Hoeveel is dat van 100 vakjes?"
         return None
 
 
@@ -235,9 +235,9 @@ class Omzetten(_Procenten):
         t, n = v.data["t"], v.data["n"]
         if v.data["soort"] in ("breuk_naar_procent", "breuk_naar_komma") and \
                 getal in (D(f"{t}{n}"), D(f"0.{t}{n}"), D(f"{t}.{n}")):
-            return "cijfers_overnemen", f"{t}/{n} betekent {t} : {n}. Maak de noemer 100: {t}/{n} = {fmt(D(v.data['pct']))}/100."
+            return "cijfers_overnemen", f"{t}/{n} betekent {t} : {n}. Maak de noemer 100."
         if getal in (v.antwoord * 100, v.antwoord / 100, v.antwoord * 10, v.antwoord / 10):
-            return "komma_procent", "Let op de komma: 0,4 = 40 honderdsten = 40 %. Procent is altijd per 100."
+            return "komma_procent", "Let op de komma. Procent is altijd per 100: hoeveel honderdsten zijn het?"
         return None
 
 

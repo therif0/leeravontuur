@@ -43,6 +43,7 @@ class BreukenZien(_Breuken):
         juist = F(t, n)
         andere = sorted({(a, b) for b in rijen if b != n for a in range(1, b) if F(a, b) != juist},
                         key=lambda x: (abs(F(*x) - juist), rng.random()))
+        andere = list({F(a, b): (a, b) for a, b in reversed(andere)}.values())[::-1]   # nooit 1/3 en 2/6 samen: die vallen dan allebei af
         goed = f"{t * m // n}/{m}"
         mk = meerkeuze([goed] + [f"{a}/{b}" for a, b in andere[:3]], goed, rng)
         muur = [Breukbalk(b, set(), NAMEN[b]) for b in rijen if b != n]

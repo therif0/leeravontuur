@@ -46,7 +46,9 @@ class Sessie:
 
     def antwoord(self, sleutel, vraag, gegeven, juist, diagnose=None, hulp=False, extra=None, verwacht=None,
                  vaardigheid=None, leerjaar=None):
-        """Bewaart een antwoord. vaardigheid/leerjaar: als ze per vraag verschillen (bv. snelrekenen gemengd)."""
+        """Bewaart een antwoord. vaardigheid/leerjaar: als ze per vraag verschillen (bv. snelrekenen gemengd). Een
+        juist antwoord heeft geen denkfout, ook als het onderwerp er een teruggeeft."""
+        diagnose = None if juist else diagnose
         vaardigheid = vaardigheid or self.vaardigheid
         leerjaar = leerjaar or self.leerjaar
         tijd_ms = int((time.monotonic() - self._start) * 1000) if self._start is not None else 0
