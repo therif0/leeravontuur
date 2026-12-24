@@ -119,7 +119,7 @@ def maat_van(sleutel):
     return next((m for m, eenheden in E.EENHEDEN.items() if van in eenheden), None)
 
 
-def _leerstof(regel, jaar):
+def leerstof(regel, jaar):
     """Wat het kind in dit leerjaar bij dit onderwerp leert (om te vergelijken), of None als het er niet bestaat."""
     if not is_maten(regel):
         return ONDERWERPEN[regel.vaardigheid].parameters(jaar)
@@ -140,7 +140,7 @@ def _niveaus(regel, leerjaar):
     if not doet_mee(regel):
         return ()
     jaren = [leerjaren.leerjaar_voor_niveau(leerjaar, i) for i in range(len(leerjaren.NIVEAUS))]
-    stof = [_leerstof(regel, j) for j in jaren]
+    stof = [leerstof(regel, j) for j in jaren]
     uit = []
     for i, (j, s) in enumerate(zip(jaren, stof)):
         if s is None or i != NORMAAL and j == leerjaar:

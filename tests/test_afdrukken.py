@@ -1,0 +1,323 @@
+"""Afdrukken (werk/afdrukken.md, fase 1): het blad, de code, het bestand en de schermen in Ouder/leraar."""
+
+import curses
+import os
+import re
+import tempfile
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from unittest import mock
+
+from leeravontuur.kern import blad as B
+from leeravontuur.kern import bladvorm as BV
+from leeravontuur.kern.sessie import Sessie
+from leeravontuur.kern.toetsen import matrijs as M
+from leeravontuur.papier import openen, pagina
+from leeravontuur.terminal import curriculum as CU
+from leeravontuur.terminal.scherm import Scherm
+from leeravontuur.terminal.schermen import afdrukken
+
+try:
+    from . import test_ouder
+except ImportError:
+    import test_ouder
+
+NEER = curses.KEY_DOWN
+ESC, OK, WW = test_ouder.ESC, test_ouder.OK, test_ouder.WW
+BRONNEN = CU.bladbronnen()
+PER_ONDERWERP = [b for d in CU.domeinen() for _, b in CU.bladen(d)]
+OP_SCHERM = re.compile(r"\b(typ|klik|muis|toets|Enter|Tab|Esc|F\d{1,2}|pijltjes|spatiebalk)\b", re.I)
+LEEG = {"meta", "br"}
+
+
+def blad(id_="wiskunde.getallen", jaar="5", niveau=1, aantal=10, zaad=7):
+    return B.maak(B.Keuze((BRONNEN[id_],), jaar, niveau, aantal, zaad))
+
+
+def voorkant(html):
+    return html.split('<section class="antwoorden">')[0].split("</style>")[1]
+
+
+class Boom(HTMLParser):
+    """Gaat na dat elke tag weer dichtgaat."""
+
+    def __init__(self):
+        super().__init__()
+        self.open, self.fout = [], []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in LEEG:
+            self.open.append(tag)
+
+    def handle_endtag(self, tag):
+        if not self.open or self.open.pop() != tag:
+            self.fout.append(tag)
+
+
+class TestHetBlad(unittest.TestCase):
+    def test_elk_onderwerp_van_wiskunde(self):
+        self.elk_onderwerp("wiskunde")
+
+    def test_elk_onderwerp_van_taal(self):
+        self.elk_onderwerp("taal")
+
+    def test_elk_onderwerp_van_frans(self):
+        self.elk_onderwerp("frans")
+
+    def elk_onderwerp(self, vak):
+        """Wat het menu aanbiedt, geeft een blad: opnieuw te maken met de code, geldige HTML, en zonder woorden die alleen op een scherm
+        zin hebben."""
+        klein = {}
+        for b in PER_ONDERWERP:
+            if not b.id.startswith(vak + ".") or B.stand(b) not in (B.HEEL, B.DEEL):
+                continue
+            for jaar in B.leerjaren_van(b):
+                for niveau in range(4):
+                    with self.subTest(b.id, jaar=jaar, niveau=niveau):
+                        try:
+                            blad_ = B.maak(B.Keuze((b,), jaar, niveau, 10, 3))
+                        except B.BladFout:
+                            klein[b.id, jaar] = klein.get((b.id, jaar), 0) + 1
+                            continue
+                        self.assertGreater(blad_.aantal, 0)
+                        self.assertLessEqual(blad_.aantal, 10)
+                        self.assertEqual(B.van_code(blad_.code, BRONNEN), blad_)
+                        html = pagina.html(B.met_voorbeeld(blad_))
+                        boom = Boom()
+                        boom.feed(html)
+                        self.assertEqual((boom.fout, boom.open), ([], []))
+                        for g in blad_.groepen:
+                            self.assertNotRegex(g.opdracht, OP_SCHERM)
+                            for i in g.items:
+                                self.assertNotRegex(i.vorm.tekst, r"\b[Tt]yp\b|Enter|\bTab\b|gekleurde")
+                                self.assertTrue(BV.antwoord(i.vraag))
+        self.assertEqual({k: n for k, n in klein.items() if n == 4}, {}, "in dit leerjaar niets op papier, op geen enkel niveau")
+
+    def test_een_gemengd_blad(self):
+        for v in CU.VAKKEN:
+            for jaar in "3456":
+                with self.subTest(v.id, jaar=jaar):
+                    b = blad(v.id, jaar, aantal=20)
+                    self.assertEqual(b.aantal, 20)
+                    self.assertGreaterEqual(len({g.naam for g in b.groepen}), 5)
+                    self.assertEqual([i.nr for g in b.groepen for i in g.items], list(range(1, 21)))
+
+    def test_geen_vraag_twee_keer(self):
+        b = blad("wiskunde.hoofdrekenen", "3", aantal=30)
+        sleutels = [i.vraag.sleutel for g in b.groepen for i in g.items]
+        self.assertEqual(len(sleutels), len(set(sleutels)))
+
+    def test_elke_invoer_is_beslist(self):
+        """Een nieuwe soort invoer: beslis in kern/bladvorm.py hoe ze op papier staat (of zet ze hier bij wat later komt)."""
+        later = {"balk", "coord", "lijn", "plek", "raster", "snij", "veld", "wijzers"}       # met een tekening (fase 2)
+        soorten = {}
+        for r in {r for b in PER_ONDERWERP for r in b.regels}:
+            for jaar in B.leerjaren_van(B.Bron("x", "x", (r,))):
+                for k in M.kenmerken(r, jaar, M.niveaus(r, jaar)[0]):
+                    soorten.setdefault(k.vraag.invoer, []).append(bool(BV.vorm(k.vraag)))
+        self.assertEqual({s for s, kan in soorten.items() if not any(kan)} - later, set())
+
+    def test_stand(self):
+        for id_, stand in (("wiskunde.hoofdrekenen.tafels", B.HEEL), ("wiskunde.tijd_geld_snelheid.klok", B.DEEL),
+                           ("wiskunde.procenten.honderdveld", B.LATER), ("frans.lezen.geheugen", B.SCHERM)):
+            self.assertEqual(B.stand(BRONNEN[id_]), stand, id_)
+
+    def test_wat_niet_op_papier_kan_zegt_het(self):
+        with self.assertRaisesRegex(B.BladFout, "nog niets op papier"):
+            blad("wiskunde.procenten.honderdveld")
+
+
+class TestDeCode(unittest.TestCase):
+    def test_elke_bron_eigen_letters(self):
+        self.assertEqual(len({B.bron_letters(i) for i in BRONNEN}), len(BRONNEN))
+
+    def test_drie_bronnen_en_kleine_letters(self):
+        namen = ("wiskunde.hoofdrekenen.tafels", "taal.spelling", "frans")
+        b = B.maak(B.Keuze(tuple(BRONNEN[n] for n in namen), "6", 3, 30, B.LETTERS ** B.ZAAD - 1))
+        self.assertEqual(B.van_code(b.code.lower().replace("-", " "), BRONNEN), b)
+
+    def test_een_fout_in_de_code(self):
+        code = blad().code
+        for fout in ("", "ABC", code[:-1], code + "A", "O" + code[1:]):
+            with self.subTest(fout), self.assertRaisesRegex(B.BladFout, "klopt niet"):
+                B.van_code(fout, BRONNEN)
+        letters = code.replace("-", "")
+        for i in range(len(letters)):
+            with self.subTest(i), self.assertRaises(B.BladFout):
+                B.van_code(letters[:i] + ("A" if letters[i] != "A" else "B") + letters[i + 1:], BRONNEN)
+
+    def test_een_nieuwere_versie_met_andere_vragen(self):
+        b = blad()
+        with mock.patch.object(B.A, "van_vraag", return_value="anders"), self.assertRaisesRegex(B.BladFout, "niet meer precies zo"):
+            B.van_code(b.code, BRONNEN)
+
+
+class TestDePagina(unittest.TestCase):
+    def test_het_antwoordblad(self):
+        b = blad("wiskunde.cijferen", aantal=10)
+        zonder, kort, alles = (pagina.html(b, a) for a in (B.GEEN, B.ANTWOORDEN, B.STAPPEN))
+        self.assertNotIn("Antwoorden:", zonder)
+        self.assertIn("Antwoorden:", kort)
+        self.assertNotIn("<small>", kort)
+        self.assertIn("<small>", alles)
+        self.assertEqual(voorkant(kort), voorkant(alles))
+        self.assertEqual(alles.count('<table class="blad">'), 2)      # het antwoordblad begint op een nieuwe bladzijde
+
+    def test_geen_stappen_op_de_voorkant(self):
+        b = blad("wiskunde.hoofdrekenen.tafels", aantal=20)
+        voor = voorkant(pagina.html(b))
+        self.assertNotIn("<small>", voor)
+        for i in (i for g in b.groepen for i in g.items):
+            self.assertNotIn(pagina._t(f"= {i.vraag.antwoord}"), voor)
+
+    def test_onderaan_de_naam_en_de_code(self):
+        b = blad()
+        html = pagina.html(b, groot=True)
+        self.assertIn(f"Leeravontuur · Solve It Now</span><span>Code {b.code}</span></footer>", html)
+        self.assertIn("class=groot", html)
+        self.assertNotRegex(html, r"https?://|<script|<link|<img")
+
+    def test_tekst_is_veilig(self):
+        self.assertEqual(pagina._t('<b>"3 < 4" & '), "&lt;b&gt;&quot;3 &lt; 4&quot; &amp; ")
+
+    def test_voorbeeld_is_geen_vraag_van_het_blad(self):
+        b = blad("wiskunde.hoofdrekenen.tafels", "3")
+        vb = [g.voorbeeld for g in B.met_voorbeeld(b).groepen if g.voorbeeld]
+        self.assertTrue(vb)
+        self.assertTrue({v.vraag.sleutel for v in vb}.isdisjoint(i.vraag.sleutel for g in b.groepen for i in g.items))
+        self.assertNotIn("Voorbeeld", pagina.html(b))
+
+
+class TestOpenen(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.map = Path(tmp.name)
+
+    def test_bewaren(self):
+        pad = openen.bewaar(self.map / "nieuw", "ABCD", "é")
+        self.assertEqual(openen.bewaar(self.map / "nieuw", "ABCD", "ë"), pad)
+        self.assertEqual(pad.read_text(encoding="utf-8"), "ë")
+
+    def test_linux_zonder_bureaublad(self):
+        with mock.patch("sys.platform", "linux"), mock.patch.dict(os.environ, {"DISPLAY": "", "WAYLAND_DISPLAY": ""}), \
+                mock.patch("shutil.which", return_value="/usr/bin/xdg-open"), mock.patch("subprocess.Popen") as start:
+            self.assertFalse(openen.toon(self.map / "a.html"))
+            start.assert_not_called()
+            os.environ["DISPLAY"] = ":0"
+            self.assertTrue(openen.toon(self.map / "a.html"))
+
+    def test_windows(self):
+        with mock.patch("sys.platform", "win32"), mock.patch("webbrowser.open", return_value=True) as open_:
+            self.assertTrue(openen.toon(self.map / "a.html"))
+            self.assertTrue(open_.call_args[0][0].startswith("file://"))
+        with mock.patch("sys.platform", "win32"), mock.patch("webbrowser.open", side_effect=OSError):
+            self.assertFalse(openen.toon(self.map / "a.html"))
+
+
+class TestSchermen(test_ouder.OuderBasis):
+    NAAR = [OK, "3", *WW, OK, "9"]          # Ouder/leraar › Afdrukken
+
+    def setUp(self):
+        super().setUp()
+        toon = mock.patch.object(afdrukken.openen, "toon", return_value=True)
+        self.toon = toon.start()
+        self.addCleanup(toon.stop)
+
+    def bladen(self):
+        return list(Path(self.docs.name).rglob("blad-*.html"))
+
+    def test_een_onderwerp(self):
+        o = self.met_wachtwoord(("Test", "4"))
+        scherm, _ = self.speel([*self.NAAR, "1", "2", "1", OK, "o", OK, *[ESC] * 6], opslag=o)
+        self.assertEqual(len(self.bladen()), 1)
+        self.assertEqual(self.toon.call_count, 2)                      # gemaakt, en met O nog eens geopend
+        html = self.bladen()[0].read_text(encoding="utf-8")
+        self.assertIn("4de leerjaar", html)                            # het leerjaar van het kind staat klaar
+        self.assertIn("Antwoorden:", html)
+        self.assertTrue(self.ergens(scherm, "✔ Het blad opent in de browser."))
+
+    def test_het_gemengde_blad_met_andere_keuzes(self):
+        o = self.met_wachtwoord(("Test", "5"))
+        # Wiskunde, gemengd: leerjaar, hoe moeilijk, aantal, letters, voorbeeld, antwoordblad 2 keer (= geen)
+        self.speel([*self.NAAR, "4", *[NEER, OK] * 6, OK, NEER, OK, *[ESC] * 5], opslag=o)
+        html = self.bladen()[0].read_text(encoding="utf-8")
+        for tekst in ("Wiskunde, gemengd", "6de leerjaar", "class=groot", "Voorbeeld"):
+            self.assertIn(tekst, html)
+        self.assertNotIn("Antwoorden:", html)
+
+    def test_opnieuw_met_de_code(self):
+        o = self.met_wachtwoord(("Test", "5"))
+        code = blad().code
+        self.speel([*self.NAAR, "8", *code.lower(), OK, OK, OK, *[ESC] * 5], opslag=o)
+        self.assertEqual([p.name for p in self.bladen()], [f"blad-{code}.html"])
+        scherm, _ = self.speel([*self.NAAR, "8", *"fout", OK, OK, *[ESC] * 5], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Deze code klopt niet"))
+
+    def test_geen_browser_dan_toont_het_scherm_waar(self):
+        self.toon.return_value = False
+        o = self.met_wachtwoord(("Test", "5"))
+        scherm, _ = self.speel([*self.NAAR, "4", OK, OK, *[ESC] * 5], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Open dit bestand in een browser"))
+        self.assertTrue(self.ergens(scherm, "Afdrukken"))
+
+    def test_de_map_kan_niet_geschreven_worden(self):
+        o = self.met_wachtwoord(("Test", "5"))
+        with mock.patch.object(afdrukken.openen, "bewaar", side_effect=PermissionError(13, "Geen toegang")):
+            scherm, _ = self.speel([*self.NAAR, "4", OK, *[ESC] * 5], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Het blad kan niet bewaard worden: Geen toegang."))
+
+    def test_wat_nog_niet_kan_staat_grijs(self):
+        o = self.met_wachtwoord(("Test", "5"))
+        wiskunde = [d.id for d in CU.VAKKEN[0].domeinen if CU.bladen(d)]
+        nr = wiskunde.index("wiskunde.procenten") + 1
+        scherm, _ = self.speel([*self.NAAR, "1", str(nr), *[ESC] * 6], opslag=o)
+        self.assertTrue(self.ergens(scherm, "nog niet op papier"))
+
+    def test_moeilijk(self):
+        o = self.met_wachtwoord(("Test", "4"))
+        kind = o.kinderen()[0]
+        scherm, _ = self.speel([*self.NAAR, "7", "1", OK, *[ESC] * 5], opslag=o)
+        self.assertTrue(self.ergens(scherm, "oefende nog niet genoeg"))
+        t = BRONNEN["wiskunde.hoofdrekenen.tafels"].regels[0]
+        with Sessie(o, kind.id, "vrij", t.vaardigheid, "4") as ses:
+            for i in range(6):
+                v = M.maak(t, "4", M.NORMAAL, i)
+                ses.antwoord(v.sleutel, v.tekst, "0", i < 2)
+        lijst = B.moeilijk(o, kind, PER_ONDERWERP)
+        self.assertEqual([(b.id, juist, n) for b, juist, n in lijst], [("wiskunde.hoofdrekenen.tafels", 2, 6)])
+        self.speel([*self.NAAR, "7", "1", OK, OK, *[ESC] * 5], opslag=o)
+        self.assertIn("Tafels", self.bladen()[0].read_text(encoding="utf-8"))
+
+    def test_in_de_demo_wordt_niets_bewaard(self):
+        o = self.met_wachtwoord(("Test", "5"))
+        with mock.patch("leeravontuur.terminal.schermen.ouder.Ouderdeel.mag_bewaren", return_value=False):
+            self.speel([*self.NAAR, "4", OK, *[ESC] * 5], opslag=o)
+        self.assertEqual(self.bladen(), [])
+
+    def menulengte(self, toetsen, o):
+        """Hoeveel keuzes het menu Ouder/leraar heeft."""
+        gezien, echt = [], Scherm.menu
+
+        def menu(s, kr, vraag, opties, *a, **k):
+            if kr[-1] == "Ouder/leraar":
+                gezien.append(len(opties))
+            return echt(s, kr, vraag, opties, *a, **k)
+        with mock.patch.object(Scherm, "menu", menu):
+            scherm, _ = self.speel(toetsen, opslag=o)
+        self.assertTrue(gezien)
+        return max(gezien), scherm
+
+    def test_het_menu_blijft_binnen_tien(self):
+        o = self.met_wachtwoord(("Test", "5"))
+        self.assertEqual(self.menulengte([OK, "3", *WW, OK, ESC, ESC], o)[0], 10)
+        with mock.patch.dict(os.environ, {"LEERAVONTUUR_LICENTIE": "1"}):      # met Licentie erbij: zonder Sluiten
+            n, scherm = self.menulengte(["3", *WW, OK, "9", "4", OK, *[ESC] * 5], o)
+        self.assertEqual(n, 10)
+        self.assertTrue(self.ergens(scherm, "is een geldige licentie nodig"))
+        self.assertEqual(self.bladen(), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

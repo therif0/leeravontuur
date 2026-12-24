@@ -8,6 +8,7 @@ Een modus en een spiekbrief zijn functies f(app, kruimel) die een bestaand scher
 from dataclasses import dataclass, field
 from typing import Callable
 
+from ...kern import blad as BL
 from ...kern.toetsen import matrijs as MX
 from ...kern.wiskunde import eenheden as E
 
@@ -198,3 +199,27 @@ def _toets_regels(o, domein):
               for i in o.opslag]
     mee = [r for r in regels if MX.doet_mee(r)]
     return [(MX.naam(r) if n else o.label, r) for n, r in enumerate(mee)]
+
+
+def bladen(domein):
+    """[(label, Bron)]: de onderwerpen van dit domein voor een blad op papier (kern/blad.py), zonder Gemengd en zonder Maten zelf kiezen.
+    Een onderwerp dat alleen op het scherm bestaat (Uit het geheugen), heeft een bron zonder regels."""
+    uit = []
+    for o in domein.onderwerpen:
+        if o.opslag and o.id != "wiskunde.meten.maten_zelf_kiezen":
+            uit.append((o.label, BL.Bron(o.id, o.label, tuple(r for _, r in _toets_regels(o, domein)))))
+    return uit
+
+
+def gemengd_blad(ding):
+    """De Bron van een heel domein of een heel vak, door elkaar."""
+    domeinen_ = ding.domeinen if isinstance(ding, Vak) else (ding,)
+    regels = tuple(dict.fromkeys(r for d in domeinen_ for _, b in bladen(d) for r in b.regels))
+    naam = ding.label if isinstance(ding, Vak) else domein_naam(ding)
+    return BL.Bron(ding.id, f"{naam}, gemengd", regels)
+
+
+def bladbronnen():
+    """{id: Bron} van alles waaruit een blad gemaakt kan worden: zo kent een code haar bronnen."""
+    per = [b for d in domeinen() for _, b in bladen(d)]
+    return {b.id: b for b in per + [gemengd_blad(x) for x in (*domeinen(), *VAKKEN)]}

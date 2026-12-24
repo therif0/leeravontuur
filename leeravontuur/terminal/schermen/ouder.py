@@ -17,6 +17,7 @@ from ...kern.taal import zelf_schrijven as ZS
 from ...kern.toetsen import aanpassing as AP
 from .. import curriculum
 from ..scherm import ENTER, ENTER_TOETS, ESC, TerugNaar, Vergrendeld
+from .afdrukken import Afdrukken
 from .demo import NIETS_BEWAARD
 from .datumkeuze import kies_datum
 from .gemengd import namen_tekst
@@ -256,10 +257,12 @@ class Ouderdeel:
                 # achteraan (F8): de vertrouwde nummers 1–6 blijven dezelfde
                 ("Eigen inhoud", "Frans: een tekst om van buiten te leren", self.eigen_inhoud),
                 (f"Teksten ({ZS.nieuw(self.o, [k.id for k in self.o.kinderen()])} te lezen)",
-                 "wat je kind zelf schreef (Taal › Begrijpend lezen › Zelf schrijven)", self.teksten)]
+                 "wat je kind zelf schreef (Taal › Begrijpend lezen › Zelf schrijven)", self.teksten),
+                ("Afdrukken", "een reeks of een gemengde reeks op papier, met antwoordblad", Afdrukken(self, KR).open)]
             if licentie.actief() and not self.app.demo:  # de licenties staan aan (kern/licentie.py)
                 keuzes.append(("Licentie", f"tot {licentie._datum(lic.tot)}", self.licentie))
-            keuzes.append(("Sluiten", "", None))
+            if len(keuzes) < curriculum.MAX_PER_MENU:    # is het menu vol, dan sluit Esc
+                keuzes.append(("Sluiten", "", None))
             info = ["Het deel ouder/leraar sluit vanzelf na 10 minuten zonder toets."] + self.fouten_info()
             if self.app.demo:
                 info.append(NIETS_BEWAARD)

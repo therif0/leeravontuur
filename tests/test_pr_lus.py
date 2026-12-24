@@ -10,7 +10,7 @@ from pathlib import Path
 
 PAKKET = Path(__file__).resolve().parent.parent / "leeravontuur"
 KERN = PAKKET / "kern"
-SCHERM = {"curses", "tkinter", "terminal", "venster"}
+SCHERM = {"curses", "tkinter", "terminal", "venster", "papier"}
 
 # Geen pijlen: "kind → kinderen" is leerstof.
 TOETSEN = re.compile(r"\b(F\d{1,2}|Tab|Enter|Esc|Backspace|PgUp|PgDn|[Ss]patie|[Kk]lik|[Mm]uis|[Tt]oets|[Pp]ijltjes?)\b")
