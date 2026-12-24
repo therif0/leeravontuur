@@ -4,7 +4,7 @@
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** fase 1 en 2 zijn gebouwd (1.43.0). Helemaal op papier: 123 onderwerpen; alleen op het scherm: 9. **Gestopt.**
-- **Wacht op de ontwikkelaar:** bladen met tekeningen afdrukken (docs/testlijst.md), en "actie" voor fase 3 (*Verfijnen*).
+- **Wacht op de ontwikkelaar:** de 4 vragen onder *Fase 3: het plan*, en "actie". Bladen met tekeningen afdrukken (docs/testlijst.md).
 - **Bewijs:** `tests/test_afdrukken.py`: elk onderwerp × leerjaar × niveau geeft een blad en komt met de code precies terug. Bladen als pdf bekeken.
 - **Valkuilen:** een nieuwe soort invoer beslis je in `kern/bladvorm.py`. Een andere volgorde of een extra trekking in `kern/blad.py` maakt oude codes
   onbruikbaar (het programma merkt dat en zegt het).
@@ -25,14 +25,7 @@ uitwerking. Daarom:
    toont niets.
 3. **Een keuze hoort bij het onderwerp, niet bij het papier.** Ze staat in de kern, naast de leerlijn. Zo kan dezelfde keuze later ook op het scherm.
 
-| Onderwerp | Verfijnen (hoogstens 3) |
-|---|---|
-| Tafels | welke tafels · maal, delen of allebei |
-| Optellen en aftrekken | tot welk getal · met of zonder brug · plus, min of allebei |
-| De klok | hele uren, halve uren, kwartieren, 5 minuten of 1 minuut · aflezen, wijzers tekenen of in woorden |
-| Cijferen | hoeveel cijfers · met of zonder kommagetallen |
-| Maten | welke soort (lengte, gewicht, inhoud, oppervlakte) |
-| Al de rest | geen: het leerjaar en hoe moeilijk volstaan |
+De keuzes per vak staan onder *Fase 3: het plan*.
 
 **Niet overgenomen:** getal 1 en 2 van en tot, uitkomst alleen vijftallen of tientallen, 6 kleuren, en veel soorten wijzerplaten.
 
@@ -70,7 +63,7 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
    - ✔ **2a** (1.41.0): klok, getallenlijn, breukbalken, snijbalken, en een rooster om te kleuren (figuur 4, breuk × breuk).
    - ✔ **2b** (1.42.0): honderdveld, cm²-rooster (omtrek en oppervlakte), schatkaart, spiegelen.
    - ✔ **2c** (1.43.0): hoeken, figuren, grafieken, kans, logica, meetschalen, schatten (stippen).
-3. **Verfijnen:** de keuzes uit de tabel hierboven.
+3. **Verfijnen:** zie *Fase 3: het plan*. Wacht op de antwoorden en op "actie".
 4. **Toetsen en examens**, met variant B.
    - **Een hoofding met plaats voor de school** (de ontwikkelaar, 24/12): links een vak voor het logo, daarnaast de naam van de school, en de gegevens van het
      kind: naam, klas, klasnummer en datum. Rechts een vak voor de punten (*… / 50*), onderaan een lijn voor de handtekening van een ouder.
@@ -79,6 +72,53 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
    - De gegevens van het kind blijven lijnen om met de hand in te vullen. Later te kiezen: per kind al ingevuld.
 5. **De noodmap:** per klas een map met bladen voor een week en de antwoordbladen, op papier of op een USB-stick.
 6. **Resultaten invoeren:** de code typen en aanduiden wat fout was. Zo komt papier ook in het rapport.
+
+## Fase 3: het plan (24/12, nog niet gebouwd)
+**Dezelfde motor.** Een blad vraagt zijn vragen aan dezelfde onderwerpen als het scherm: dezelfde leerlijn, dezelfde niveaus, dezelfde stappen. *Verfijnen* is alleen een
+zeef: het programma maakt vragen zoals altijd, en houdt over wat past. Elke vraag weet zelf al over welke tafel, welk uur of welk soort getal ze gaat. Er komt dus
+geen tweede vragenmaker, en geen enkele leerlijn verandert.
+
+### Wiskunde (7 onderwerpen)
+| Onderwerp | Keuze 1 | Keuze 2 | Keuze 3 |
+|---|---|---|---|
+| Tafels | welke tafels (een of meer) | maal, delen, allebei | |
+| Optellen en aftrekken | plus, min, allebei | tot 100, tot 1000, alles | zonder brug, met brug, allebei |
+| De klok | uren, halve uren, kwartieren, 5 minuten, elke minuut | aflezen, wijzers tekenen, in woorden, alles | |
+| Cijferen: optellen, aftrekken, vermenigvuldigen | zonder komma, met komma, allebei | | |
+| Cijferen: staartdeling | zonder rest, met rest, met komma, alles | | |
+
+### Taal (1 onderwerp)
+| Onderwerp | Keuze 1 |
+|---|---|
+| Teksten lezen | welke tekst (met de titel): zo leest een hele klas dezelfde |
+
+Spelling en werkwoordspelling hebben geen keuze nodig: elk onderwerp is daar al 1 regel.
+
+### Frans (9 onderwerpen)
+| Onderwerp | Keuze 1 |
+|---|---|
+| Woordenschat (elke woordenlijst) | naar het Nederlands, naar het Frans, allebei |
+
+### Wat geen keuze krijgt
+Al de rest: het onderwerp, het leerjaar en hoe moeilijk volstaan. De maten ook: lengte, massa en inhoud zijn al aparte onderwerpen. Een gemengd blad heeft geen
+*Verfijnen*.
+
+### Hoe het eruitziet
+Op het scherm *Afdrukken* komt 1 regel bij: *Verfijnen: alles*. Ze staat er alleen als het onderwerp keuzes heeft. Doe je niets, dan is het blad zoals nu.
+Bestaat een keuze niet in het gekozen leerjaar (kommagetallen in het 3de), dan staat ze er niet. Zijn er te weinig vragen, dan zegt het programma hoeveel er wel zijn.
+
+### In de code
+- `kern/verfijnen.py`: per onderwerp de keuzes, elk met een naam en een test op een gemaakte vraag. Meer niet.
+- `kern/blad.py` zeeft daarmee. De code onderaan krijgt alleen letters bij als er verfijnd is: de codes van nu blijven werken.
+- De tests: elke keuze geeft enkel vragen die passen, in elk leerjaar waar ze te zien is, en het blad komt met de code precies terug.
+
+### Vragen voor de ontwikkelaar
+1. Zijn dit de juiste 17 onderwerpen en keuzes? *Aanbeveling: ja. Meer pas als een ouder of leraar erom vraagt.*
+2. Een drilblad met 50 of 100 korte sommen, enkel bij *Tafels* en *Optellen en aftrekken*? *Aanbeveling: ja, 50 en 100, in 4 kolommen.*
+3. Kies je een tafel, dan enkel kale sommen (dus geen verhaaltjes of woorden als *quotiënt*)? *Aanbeveling: ja.*
+4. Dezelfde keuzes ook op het scherm, bij het oefenen? *Aanbeveling: nu niet. De zeef staat in de kern, dus het kan later zonder herwerk.*
+
+**Omvang:** 1 versie (1.44.0).
 
 ## Fase 1: gebouwd (1.40.0)
 **Wat kon er in 1.40.0 op papier?** Van de 132 onderwerpen:
