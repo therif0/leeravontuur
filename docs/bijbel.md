@@ -75,6 +75,7 @@ uitgedacht.
 terminal/curriculum/  het leerplan = de menu's
 terminal/             tekenen en toetsen (curses)
 venster/              kleine vensters in een eigen proces (de klok)
+papier/               een blad op A4, om af te drukken
 kern/                 alle logica en opslag; weet niets van schermen
 inhoud/               woorden, zinnen, teksten en leerlijnen (JSON)
 ```

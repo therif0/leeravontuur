@@ -22,8 +22,8 @@ Eerst committen, dan:
 BASIS=origin/main   # of de branch waarop deze pull request verder bouwt
 nieuw() { git diff -U0 "$BASIS...HEAD" -- "$@" | grep -E '^\+([^+]|$)'; }
 ```
-1. **Blijft de kern los van het scherm?** Geen `print()` of `input()`, niets uit `terminal/` of `venster/`.
-   `nieuw leeravontuur/kern | grep -E '(^|[^.[:alnum:]_])(print|input)\(|(from|import) .*(terminal|venster|curses|tkinter)'`
+1. **Blijft de kern los van het scherm?** Geen `print()` of `input()`, niets uit `terminal/`, `venster/` of `papier/`.
+   `nieuw leeravontuur/kern | grep -E '(^|[^.[:alnum:]_])(print|input)\(|(from|import) .*(terminal|venster|papier|curses|tkinter)'`
 2. **Staat elke nieuwe toets of klik in een tekst op de vaste plaats?** Hoe je iets bedient ("druk Enter", "F1 = tip"), staat
    alleen in `kern/werkwijze.py`, en in het Frans in `kern/frans/hulp_fr.py`. Een vraag, tip of uitleg zegt wat het kind moet
    doen, niet met welke toets. (In `kern/toetsen/` is een *toets* een test van het kind: dat telt niet.)

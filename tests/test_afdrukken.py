@@ -181,6 +181,20 @@ class TestDePagina(unittest.TestCase):
     def test_tekst_is_veilig(self):
         self.assertEqual(pagina._t('<b>"3 < 4" & '), "&lt;b&gt;&quot;3 &lt; 4&quot; &amp; ")
 
+    def test_grote_letters_minder_kolommen(self):
+        b = blad("taal.spelling.meervoud", "3", aantal=30)
+        self.assertIn('class="g g2"', voorkant(pagina.html(b)))
+        self.assertNotIn('class="g g2"', voorkant(pagina.html(b, groot=True)))
+
+    def test_een_voorbeeld_toont_ook_de_stukken(self):
+        b = B.met_voorbeeld(blad("taal.zinsontleding.bouwen", "5"))
+        self.assertRegex(pagina.html(b), r'Voorbeeld</b>[^/]*<div><span class="stuk">')
+
+    def test_een_woord_vragen_is_geen_half_woord(self):
+        """"Wat voor hoek is dat?" vraagt een antwoord; "Schrijf het hele woord." hoort bij r_men (a of aa?)."""
+        vormen = [i for z in range(4) for g in blad("wiskunde.meetkunde.hoeken", aantal=30, zaad=z).groepen for i in g.items]
+        self.assertNotIn("Schrijf het hele woord.", {i.vorm.opdracht for i in vormen})
+
     def test_voorbeeld_is_geen_vraag_van_het_blad(self):
         b = blad("wiskunde.hoofdrekenen.tafels", "3")
         vb = [g.voorbeeld for g in B.met_voorbeeld(b).groepen if g.voorbeeld]

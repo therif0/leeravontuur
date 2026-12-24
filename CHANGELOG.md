@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.40.0 — Afdrukken op papier
+Voor als de computers het niet doen, of gewoon voor aan de keukentafel. Nieuw in *Ouder/leraar › Afdrukken*:
+- Een blad op A4 van één onderwerp, of gemengd: een domein, of heel Wiskunde, Taal of Frans. Je kiest het leerjaar, hoe moeilijk en hoeveel vragen (10 tot 30).
+- Het antwoordblad staat op een aparte bladzijde: met alle stappen, alleen de antwoorden, of geen. Ook te kiezen: grote letters, en bij elk onderwerp een
+  uitgewerkt voorbeeld.
+- *Wat een kind moeilijk vindt* maakt een blad met de onderwerpen waar het laatst het meest fout ging.
+- Onderaan staat een code. Daarmee maak je later precies hetzelfde blad opnieuw.
+- Het blad opent in de browser; daar druk je het af of bewaar je het als pdf. Internet is niet nodig. Je mag het vrij kopiëren.
+- De meeste onderwerpen kunnen al op papier. Vragen met een tekening (de klok aflezen, een getallenlijn) komen later; het menu zegt wat nog niet kan.
+
 ## 1.39.0 — De leerstof gaat dicht als het goed gaat
 Een proef met één onderwerp: *Slim × en : (splitsen)*. Overal elders blijft de leerstof zoals ze was.
 - Naast de vraag staat nu een voorbeeld van precies die soort vraag, altijd met andere getallen. Twee keer na elkaar zelf juist, en de leerstof gaat een

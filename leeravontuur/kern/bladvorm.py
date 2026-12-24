@@ -35,7 +35,7 @@ OPDRACHT = {
     KORT: ("Schrijf het antwoord.", "Écris la réponse."),
     LANG: ("Schrijf het antwoord.", "Écris la réponse."),
     "vul_in": ("Vul in.", "Complète."),
-    "woord": ("Schrijf het hele woord.", ""),
+    "heel_woord": ("Schrijf het hele woord.", ""),
     "vt": ("Zet de persoonsvorm in de verleden tijd.", ""),
     KIES: ("Omcirkel het juiste antwoord.", "Entoure la bonne réponse."),
     CIJFER: ("Reken uit. Cijfer onder elkaar.", ""),
@@ -103,7 +103,7 @@ def _getypt(v):
     elif getattr(v.model, "omzetten", False) and tekst == v.model.bron:
         id_ = "vt"
     elif v.invoer == "spelling" and "_" in tekst.replace(GAT, ""):
-        id_ = "woord"
+        id_ = "heel_woord"
     elif v.invoer in OPDRACHT:
         id_ = v.invoer
     elif v.invoer == "rest" or tekst.endswith("="):
@@ -162,7 +162,7 @@ def _lees(v):
 def _zin(v):
     from .onderwerp import ONDERWERPEN
     if v.model is None:                                  # "r_men (a of aa?)"
-        return Vorm(LANG, _zeg(v, "woord"), f"{_tekst(v)} {GAT}")
+        return Vorm(LANG, _zeg(v, "heel_woord"), f"{_tekst(v)} {GAT}")
     if v.vaardigheid == "taal.zinsontleding.taaldossier":
         return Vorm(ZIN, taaldossier.OPDRACHT[v.data["soort"]], v.tekst)
     if v.data.get("vorm") in ("foutenjager", "hoofdletters"):

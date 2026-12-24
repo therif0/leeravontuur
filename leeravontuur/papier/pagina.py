@@ -11,6 +11,7 @@ from ..kern.modellen import LETTERS
 
 ONDERAAN = "Leeravontuur · Solve It Now"
 SMAL = 34            # tekens: zo kort is een vraag die in een halve kolom past
+SMAL_GROOT = 24      # met grote letters
 OPTIE_KORT = 16      # keuzes naast elkaar in plaats van onder elkaar
 
 CSS = """
@@ -42,7 +43,8 @@ table.t{border-collapse:collapse;margin:1.5mm 0}table.t td,table.t th{border:.25
 .tekst p{margin:1.5mm 0}.tekst u{text-underline-offset:.8mm}
 .b{display:inline-block;text-align:center;vertical-align:middle;line-height:1.05;margin:0 .15em}
 .b i{display:block;font-style:normal;padding:0 .15em}.b i+i{border-top:.3mm solid #000}
-.vb{border:.3mm dashed #000;border-radius:1.5mm;padding:2mm 4mm;margin:0 0 3mm;break-inside:avoid}.vb p{margin:0}
+table.woorden td{min-width:55mm}
+.vb{border:.3mm dashed #000;border-radius:1.5mm;padding:2mm 4mm;margin:0 0 3mm;break-inside:avoid;break-after:avoid}.vb p{margin:0}
 table.blad+table.blad{break-before:page}.antwoorden{font-size:10.5pt}.antwoorden .g{gap:2mm 9mm}.antwoorden strong{font-size:1.05em}
 .antwoorden small{display:block;font-size:.88em;line-height:1.35;color:#222}
 .scherm{text-align:center;padding:5mm;background:#eee;margin-bottom:6mm}.scherm button{font:inherit;padding:2mm 6mm}
@@ -73,13 +75,13 @@ def _opties(opties, v=None):
     return f"<ul{naast}>" + "".join(f"<li>{LETTERS[i]}) {_t(o, v)}</li>" for i, o in enumerate(opties)) + "</ul>"
 
 
-def _tabel(koppen, rijen, bovenaan=False):
+def _tabel(koppen, rijen, bovenaan=False, woorden=False):
     def cel(c):
         return "<td></td>" if c is None else f"<td>{_t(str(c))}</td>"
     if bovenaan:
         kop = "<tr>" + "".join(f"<th>{_t(k)}</th>" for k in koppen) + "</tr>"
         return f'<table class="t">{kop}' + "".join("<tr>" + "".join(map(cel, r)) + "</tr>" for r in rijen) + "</table>"
-    return '<table class="t">' + "".join(f"<tr><th>{_t(k)}</th>" + "".join(map(cel, r)) + "</tr>" for k, r in zip(koppen, rijen)) + "</table>"
+    return f'<table class="t{" woorden" if woorden else ""}">' + "".join(f"<tr><th>{_t(k)}</th>" + "".join(map(cel, r)) + "</tr>" for k, r in zip(koppen, rijen)) + "</table>"
 
 
 def _werk(item):
@@ -103,14 +105,17 @@ def _werk(item):
     if f.soort == BV.ZIN:
         return f'<div class="zin{" ruim" if x.get("ruim") else ""}">{tekst}</div>' + ('<span class="regel"></span>' if x.get("schrijf") else "")
     if f.soort == BV.TABEL:
-        return tekst + _tabel(x["koppen"], x["rijen"])
+        return tekst + _tabel(x["koppen"], x["rijen"], woorden=v.invoer == "frans_tabel")
     if f.soort == BV.NUMMER:
         return tekst + "<ul>" + "".join(f'<li><span class="vak"></span>{_t(i)}</li>' for i in x["items"]) + "</ul>"
-    stukken = "".join(f'<span class="stuk">{_t(i)}</span>' for i in x["items"])                    # ORDEN
-    return f'{tekst}<div>{stukken}</div>' + (f"<div>{_t(x['lijnen'])}</div>" if x["lijnen"] else '<span class="regel"></span>')
+    return f'{tekst}{_stukken(x["items"])}' + (f"<div>{_t(x['lijnen'])}</div>" if x["lijnen"] else '<span class="regel"></span>')
 
 
-def _smal(items):
+def _stukken(items):
+    return "<div>" + "".join(f'<span class="stuk">{_t(i)}</span>' for i in items) + "</div>"
+
+
+def _smal(items, groot=False):
     """Passen deze vragen in 2 kolommen?"""
     def breed(i):
         f = i.vorm
@@ -119,7 +124,7 @@ def _smal(items):
         if f.soort in (BV.KORT, BV.LANG) and "tabel" not in f.extra:
             return len(f.tekst) + (12 if f.soort == BV.LANG else 6)
         return SMAL + 1
-    return len(items) > 1 and all(breed(i) <= SMAL for i in items)
+    return len(items) > 1 and all(breed(i) <= (SMAL_GROOT if groot else SMAL) for i in items)
 
 
 def _tekstvak(items, eerste):
@@ -143,13 +148,18 @@ def _tekstvak(items, eerste):
 
 def _voorbeeld(item):
     stappen = "".join(f"<p>{_t(s, item.vraag)}</p>" for s in item.stappen)
-    vraag = _t(item.vorm.tekst.removesuffix(BV.GAT).replace(BV.GAT, "…"), item.vraag)
-    return f'<div class="vb"><p><b>Voorbeeld</b> &nbsp; {vraag}</p>{stappen}<p>Antwoord: <b>{_t(BV.antwoord(item.vraag), item.vraag)}</b></p></div>'
+    f = item.vorm
+    vraag = _t(f.tekst.removesuffix(BV.GAT).replace(BV.GAT, "…"), item.vraag)
+    if f.soort in (BV.KIES, BV.TABEL, BV.NUMMER, BV.SPEUR) or "tabel" in f.extra:       # hier hoort meer bij dan een zin
+        vraag = _werk(item)
+    elif f.soort == BV.ORDEN:
+        vraag += _stukken(f.extra["items"])
+    return f'<div class="vb"><div><b>Voorbeeld</b> &nbsp; {vraag}</div>{stappen}<p>Antwoord: <b>{_t(BV.antwoord(item.vraag), item.vraag)}</b></p></div>'
 
 
-def _groep(g, met_naam):
+def _groep(g, met_naam, groot):
     opdracht, _, uitleg = g.opdracht.partition("\n")
-    uit = [f'<h2>{_t(g.naam) + ": " if met_naam else ""}{_t(opdracht)}{f"<br><span>{_t(uitleg)}</span>" if uitleg else ""}</h2>']
+    uit = [f'<h2>{_t(g.naam) + (" " if g.naam.endswith("?") else ": ") if met_naam else ""}{_t(opdracht)}{f"<br><span>{_t(uitleg)}</span>" if uitleg else ""}</h2>']
     if g.voorbeeld:
         uit.append(_voorbeeld(g.voorbeeld))
     delen, vorige = [], None
@@ -158,7 +168,7 @@ def _groep(g, met_naam):
             delen.append(_tekstvak(g.items, i))
         delen.append(f'<div class="v {i.vorm.soort}"><b>{i.nr}</b><div>{_werk(i)}</div></div>')
         vorige = i
-    uit.append(f'<div class="g{" g2" if _smal(g.items) else ""}">{"".join(delen)}</div>')
+    uit.append(f'<div class="g{" g2" if _smal(g.items, groot) else ""}">{"".join(delen)}</div>')
     return "".join(uit)
 
 
@@ -185,7 +195,7 @@ def html(blad, antwoordblad=B.STAPPEN, groot=False):
     """Het hele bestand."""
     namen = len({g.naam for g in blad.groepen}) > 1
     voorkant = (f'<header><div><h1>{_t(blad.titel)}</h1><p>{_jaar(blad)}</p></div>'
-                f'<div class="wie">Naam <i></i><br>Datum <i></i></div></header>{"".join(_groep(g, namen) for g in blad.groepen)}')
+                f'<div class="wie">Naam <i></i><br>Datum <i></i></div></header>{"".join(_groep(g, namen, groot) for g in blad.groepen)}')
     achter = "" if antwoordblad == B.GEEN else _antwoorden(blad, antwoordblad == B.STAPPEN)
     return ('<!doctype html><html lang="nl"><head><meta charset="utf-8">'
             f'<title>{_t(blad.titel)} {blad.code}</title><style>{CSS}</style></head><body{" class=groot" if groot else ""}>'
