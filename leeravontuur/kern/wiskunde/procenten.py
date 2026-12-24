@@ -6,13 +6,14 @@ import math
 from decimal import Decimal
 from fractions import Fraction
 
-from ..getal import GetypteBreuk, fmt, lees_getal
+from ..getal import GetypteBreuk, fmt, lees_getal, telt
 from ..klad import oplossing_van
 from ..modellen import Honderdveld, Procentstrook
 from ..onderwerp import Onderwerp, Vraag
 
 D = Decimal
 F = Fraction
+HONDERDSTE = "honderdste", "honderdsten"
 
 
 def geld(x):
@@ -214,12 +215,12 @@ class Omzetten(_Procenten):
         if s == "procent_naar_breuk":
             return [f"{fmt(pct)} % = {honderdsten}.", f"Vereenvoudig: {honderdsten} = {t}/{n}."]
         if s == "breuk_naar_procent" and n == 100:
-            return [f"{t}/100 = {t} honderdsten = {t} %."]
+            return [f"{t}/100 = {telt(t, *HONDERDSTE)} = {t} %."]
         if s == "breuk_naar_procent":
             return [f"Maak de noemer 100: {t}/{n} = {t}×{100 // n} / {n}×{100 // n} = {honderdsten} = {fmt(pct)} %."]
         if s == "komma_naar_procent":
-            return [f"{fmt(pct / 100)} = {fmt(pct)} honderdsten = {fmt(pct)} %.", "Kommagetal → procent: × 100."]
-        return [f"{fmt(pct)} % = {fmt(pct)} honderdsten = {fmt(pct / 100)}.", "Procent → kommagetal: : 100."]
+            return [f"{fmt(pct / 100)} = {telt(pct, *HONDERDSTE)} = {fmt(pct)} %.", "Kommagetal → procent: × 100."]
+        return [f"{fmt(pct)} % = {telt(pct, *HONDERDSTE)} = {fmt(pct / 100)}.", "Procent → kommagetal: : 100."]
 
     def tip(self, v):
         return "Procent betekent 'per honderd': 35 % = 35/100 = 0,35."
@@ -243,7 +244,7 @@ class Omzetten(_Procenten):
 # ---- procent van een getal ----------------------------------------------------------------------------------
 
 GEHEEL_ZINNEN = ["{pct} % is {deel}. Hoeveel is 100 %?",
-                 "{pct} % van de kinderen komt met de fiets: dat zijn er {deel}. Hoeveel kinderen zijn er?",
+                 "{pct} % van de kinderen komt met de fiets: dat {zijn} er {deel}. Hoeveel kinderen zijn er?",
                  "Je spaarde al {pct} % van het geld voor een fiets: € {deel}. Hoeveel kost de fiets (in euro)?"]
 
 
@@ -271,7 +272,7 @@ class ProcentVan(_Procenten):
             zin = (data or {}).get("zin", rng.randrange(len(GEHEEL_ZINNEN)))
             d["zin"] = zin
             return Vraag(self.id, f"{self.id}:geheel:{pct}:{fmt(deel)}",
-                         GEHEEL_ZINNEN[zin].format(pct=pct, deel=fmt(deel)), D(totaal), data=d,
+                         GEHEEL_ZINNEN[zin].format(pct=pct, deel=fmt(deel), zijn="is" if deel == 1 else "zijn"), D(totaal), data=d,
                          model_na=Procentstrook(D(totaal), D(pct), toon_deel=True))
         if soort == "welk_procent":
             return Vraag(self.id, f"{self.id}:welk_procent:{fmt(deel)}/{totaal}",

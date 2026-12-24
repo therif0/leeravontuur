@@ -8,6 +8,7 @@
 from decimal import Decimal
 from fractions import Fraction
 
+from ..getal import met_eenheid, telt
 from ..modellen import Diagram, Rasterveld, Tabel, meerkeuze, raster_tekst
 from ..onderwerp import Onderwerp, Vraag
 
@@ -151,16 +152,11 @@ class Grafieken(Onderwerp):
                 break
         waarden = [stap * h for h in hoogtes]
         juist = _staven(hoogtes)
-        vakje = f"{stap} {eenheid}" if stap > 1 else f"1 {eenheid[:-1] if eenheid.endswith('en') else eenheid}"
-        if stap == 1 and eenheid == "kinderen":
-            vakje = "1 kind"
-        if stap == 1 and eenheid == "boeken":
-            vakje = "1 boek"
         d = {"soort": "maken", "onderwerp": "maken", "waarden": waarden, "labels": labels, "stap": stap, "klad": "nee",
              "start": [MAKEN_RIJEN - 1, 0], "titel": titel}
         gegevens = ", ".join(f"{a} {w}" for a, w in zip(labels, waarden))
         return Vraag(self.id, f"{self.id}:maken:{'_'.join(map(str, waarden))}",
-                     f"{titel}: {gegevens}. Kleur de staven. Eén vakje = {vakje}.",
+                     f"{titel}: {gegevens}. Kleur de staven. Eén vakje = {met_eenheid(stap, eenheid)}.",
                      raster_tekst(juist), data=d, invoer="raster",
                      model=Rasterveld(MAKEN_RIJEN, len(labels), onder=list(labels)),
                      verwacht_tekst=f"de groene vakjes (rij,kolom: {raster_tekst(juist)})")
@@ -237,7 +233,7 @@ class Grafieken(Onderwerp):
             st = d["stap"]
             if st == 1:
                 return ["Groen = de staven: elke staaf is zo hoog als het getal, van onder naar boven."]
-            voorbeeld = f"{d['labels'][0]} {d['waarden'][0]} : {st} = {d['waarden'][0] // st} vakjes hoog"
+            voorbeeld = f"{d['labels'][0]} {d['waarden'][0]} : {st} = {telt(d['waarden'][0] // st, 'vakje', 'vakjes')} hoog"
             return [f"Eén vakje = {st}: deel elk getal door {st}. Bijvoorbeeld {voorbeeld}."]
         if s == "mediaan":
             g = sorted(d["getallen"])

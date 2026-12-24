@@ -203,7 +203,7 @@ COÖRDINATEN
   Een route: zet je vinger op de start en tel de vakjes (→ ← ↑ ↓).
 
 SCHAAL
-  1 : 1000 = 1 cm op de kaart is 1000 cm (10 m) in het echt.
+  1 : 1000 betekent: 1 cm op de kaart is 1000 cm (10 m) in het echt.
   Kaart → echt: × de schaal.   Echt → kaart: : de schaal.
   Let op de eenheden: 100 cm = 1 m, 100 000 cm = 1 km.
 ```

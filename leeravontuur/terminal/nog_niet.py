@@ -46,7 +46,7 @@ class NogNiet:
         alleen = self.alleen_dit(x, modus)
         info = ["Dit telt niet als fout. We vragen het niet meer tot je het geleerd hebt."]
         if alleen and self.lopend and self.lopend.open and self.lopend.pot:
-            info.append(f"De {self.lopend.pot} punten in de pot zijn van jou.")
+            info.append(f"{'Het punt in de pot is' if self.lopend.pot == 1 else f'De {self.lopend.pot} punten in de pot zijn'} van jou.")
         k = self.s.menu(kr + ["Nog niet geleerd"], f"{x.label}: dit leerde je nog niet in de klas. Wat wil je doen?", [
             ("Leg het me uit", "lees de leerstof, " + ("en probeer het op Makkelijk" if alleen else "daarna gaat je reeks verder")),
             ("Iets anders oefenen", "terug naar het menu" if alleen else "je reeks gaat verder zonder deze vragen")], info=info)

@@ -325,7 +325,7 @@ class PlusMin(Onderwerp):
         a, b, op, schaal = D(d["a"]), D(d["b"]), d["op"], d["schaal"]
         if "rond" in d:
             verschil = D(d["verschil"]) / schaal
-            if abs(getal - v.antwoord) == 2 * verschil:
+            if getal - v.antwoord == (2 * verschil if op == "+" else -2 * verschil):
                 wat = "aftrekken" if op == "+" else "erbij tellen"
                 return ("compenseren_verkeerd",
                         f"Bij compenseren moest je {fmt(verschil)} {wat}, je deed het omgekeerd.")

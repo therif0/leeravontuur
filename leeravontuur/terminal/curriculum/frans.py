@@ -66,7 +66,7 @@ def van_buiten(kern):
     if kern is UH.EIGEN_TEKST:   # alleen als de ouder een tekst klaarzette
         modi = {"reeks": M.met_eigen_tekst(modi["reeks"])}
         spiek = Spiekbrief(kern.naam, M.met_eigen_tekst(spiek.toon))
-        uitleg = "een tekst die je mama of papa klaarzette"
+        uitleg = "een tekst die je ouder of leraar klaarzette"
     else:
         uitleg = kern.regels()[0].lstrip("- ")
     return Onderwerp(kern.id, kern.naam, modi, spiek, (kern.id,), uitleg, gemengd=False)

@@ -15,9 +15,12 @@ import random
 import tempfile
 from contextlib import contextmanager
 from datetime import timedelta
+from decimal import Decimal
 
 from . import klok, reeks
+from .getal import fmt
 from .instellingen import Instellingen
+from .modellen import LETTERS, juiste_opties
 
 DAGEN = 21
 DOMEINEN = 8      # zoveel domeinen krijgen geschiedenis (de eerste van het leerplan)
@@ -82,10 +85,23 @@ def _sessie(opslag, kind, jaar, themas, kans, rng):
             break
         vermijd.add(v.sleutel)
         juist = rng.random() < kans[tid]
-        antwoord = str(getattr(v, "antwoord", ""))
-        opslag.bewaar_antwoord(sessie, kind.id, vid, jaar, "reeks", v.sleutel, v.tekst,
-                               antwoord if juist else "?", juist, tijd_ms=rng.randint(4000, 45000),
-                               verwacht=antwoord)
+        opslag.bewaar_antwoord(sessie, kind.id, vid, jaar, "reeks", v.sleutel, reeks.vraagtekst(v),
+                               _getypt(v, juist, rng), juist, tijd_ms=rng.randint(4000, 45000), verwacht=v.verwacht)
         if juist:
             opslag.punten_bij(kind.id, 2, "demo")
     opslag.sluit_sessie(sessie)
+
+
+def _getypt(v, juist, rng):
+    """Wat het demokind typte, zoals een echt kind: een letter bij een keuze, een getal dat er net naast zit bij een fout."""
+    if v.invoer == "meerkeuze":
+        goed = juiste_opties(v.model)
+        return rng.choice([letter for letter, x in zip(LETTERS, v.model.opties) if (x in goed) == juist] or ["…"])
+    if v.invoer == "janee" and v.antwoord in ("ja", "nee"):
+        return v.antwoord if juist else "nee" if v.antwoord == "ja" else "ja"
+    if juist:
+        return fmt(v.antwoord) if isinstance(v.antwoord, Decimal) and not v.verwacht_tekst else v.verwacht
+    if not isinstance(v.antwoord, Decimal):
+        return "…"
+    stap = Decimal(1).scaleb(v.antwoord.normalize().as_tuple().exponent)   # 2,5 → 2,6 of 2,4; 40 → 50 of 30
+    return fmt(v.antwoord + (stap if v.antwoord <= stap else rng.choice((stap, -stap))))

@@ -65,7 +65,7 @@ def _gelijknamig_tekst(fs):
     """'1/2 = 3/6 en 1/3 = 2/6' (met de kleinste gemeenschappelijke noemer)."""
     k = math.lcm(*(f.denominator for f in fs))
     delen = [f"{_b(f)} = {f.numerator * (k // f.denominator)}/{k}" for f in fs if f.denominator != k]
-    return k, " en ".join(delen)
+    return k, " en ".join(delen).replace("-", "−")
 
 
 def balken_gelijknamig(fs):
@@ -114,7 +114,7 @@ GEHEEL_ZINNEN = ["{b} van de klas zijn {deel} kinderen. Hoeveel kinderen zitten 
                  "{b} van een strook is {deel} cm. Hoe lang is de hele strook (in cm)?",
                  "{b} van de knikkers zijn rood: dat zijn er {deel}. Hoeveel knikkers zijn er in totaal?",
                  "Je las al {b} van je boek: dat zijn {deel} bladzijden. Hoeveel bladzijden heeft het boek?"]
-DELING_ZINNEN = ["{a} pizza's worden eerlijk verdeeld onder {b} kinderen. Hoeveel pizza krijgt elk kind?",
+DELING_ZINNEN = ["{a} {pizzas} eerlijk verdeeld onder {b} kinderen. Hoeveel pizza krijgt elk kind?",
                  "{a} liter limonade wordt eerlijk verdeeld over {b} flessen. Hoeveel liter in elke fles?"]
 
 
@@ -217,7 +217,7 @@ class Herkennen(_Breuken):
         if zin == len(DELING_ZINNEN):
             tekst = f"{a} : {b} = ?  (als breuk)"
         else:
-            tekst = DELING_ZINNEN[zin].format(a=a, b=b)
+            tekst = DELING_ZINNEN[zin].format(a=a, b=b, pizzas="pizza wordt" if a == 1 else "pizza's worden")
         return Vraag(self.id, f"{self.id}:deling:{a}:{b}:{zin}", tekst, f, data=d, invoer="breuk",
                      verwacht_tekst=f"{a}/{b}")
 
@@ -547,8 +547,8 @@ class Optellen(_Breuken):
             regels.append(f"Maak eerst gelijknamig (noemer {k}): {tekst}.")
         tx, ty = x * k, y * k
         uit = v.antwoord
-        som = f"{tx + ty if op == '+' else tx - ty}/{k}"
-        regels.append(f"{tx}/{k} {op} {ty}/{k} = {som}" + (f" = {v.verwacht}" if v.verwacht != som else "") + ".")
+        van, bij, som = (f"{n}/{k}".replace("-", "−") for n in (tx, ty, tx + ty if op == "+" else tx - ty))
+        regels.append(f"{van} {op} {bij} = {som}" + (f" = {v.verwacht}" if v.verwacht != som else "") + ".")
         if uit.denominator != k and v.data.get("vereenvoudigd"):
             regels.append("Vereenvoudig op het einde zo ver mogelijk.")
         return regels
@@ -659,7 +659,7 @@ class BreukVan(_Breuken):
         x, y = F(v.data["x"]), F(v.data["y"])
         a, n1, c, n2 = x.numerator, x.denominator, y.numerator, y.denominator
         uit = F(a * c, n1 * n2)
-        return [f"Groen: {a} van de {n1} rijen, links van de lijn. Dat zijn {a * c} van de {n1 * n2} vakjes.",
+        return [f"Groen: {a} van de {n1} rijen, links van de lijn. Dat {'is' if a * c == 1 else 'zijn'} {a * c} van de {n1 * n2} vakjes.",
                 f"{_b(x)} × {_b(y)} = {a * c}/{n1 * n2}" + (f" = {_b(uit)}." if uit.denominator != n1 * n2 else ".")]
 
     def uitleg(self, v):

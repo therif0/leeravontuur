@@ -9,6 +9,7 @@
   samenstellen).
 - **Nu:** alles tot en met E9 is gebouwd. Alleen E10 blijft, en die vraagt echte kinderen: laat er een paar een toets maken en leg hun tijd naast de raming.
   Zit ze er meer dan 20 % naast, dan nieuwe waarden in `raming.py`. Pas daarna verhuist dit bestand naar `werk/afgewerkt/`.
+- **Voorstel:** E11, onderwerpen door elkaar in een examen (24/12), wacht op de antwoorden van de ontwikkelaar.
 - **Bewijs:** `python3 -m unittest tests.test_toets_kern`, en 1000 toetsen per leerjaar met `LEERAVONTUUR_TOETSEN=1000` ervoor. E2:
   `tests.test_toets_afname`, lang met `LEERAVONTUUR_AAP_RONDES=20` ervoor. E3: `tests.test_toets_toezicht`, een test per rij van de 2 tabellen.
   E4: `tests.test_toets_bouwer`. E5: `tests.test_toets_verslag`. E6: `tests.test_toets_delen`. E7: `tests.test_toets_klas`. E8:
@@ -395,6 +396,34 @@ niet. De *Servermodus* (docs/koers.md) lost dit later helemaal op; de toetsmap i
   zin opnieuw lezen. *Zelf schrijven* kan later, met punten door de leraar.
 - Windows: een 2de snelkoppeling **Leeravontuur Toetsen**. Een leraar typt geen argumenten.
 - Een toets heet nooit een voorspelling van de [Vlaamse toetsen](https://www.vlaanderen.be/onderwijs-en-vorming/vlaamse-toetsen).
+
+## Voorstel: onderwerpen door elkaar (E11, wacht op "actie")
+De ontwikkelaar (24/12): "Examens moeten onderwerpen kunnen mengen."
+
+**Wat er nu is**
+| | Nu |
+|---|---|
+| Scherm, overhoring en toets | al door elkaar, voor elk kind in een andere volgorde |
+| Scherm, examen in 2 delen | door elkaar binnen een deel; deel 1 heeft dus andere onderwerpen dan deel 2 |
+| Papier | altijd per onderwerp |
+| Meer vakken in één toets | kan al, als de leraar de onderwerpen zelf aanvinkt; *Automatisch* neemt één vak |
+
+**Voorstel:** één keuze bij *5. Opties*: **Volgorde** · *door elkaar* of *per onderwerp*. Ze geldt op het scherm en op papier.
+- **Door elkaar:** elk onderwerp komt in elk deel (als het meer dan één vraag heeft), en op papier staan de vragen ook gemengd. Elke vraag krijgt daar
+  haar eigen opdracht erbij, dus het zijn iets meer bladen.
+- **Per onderwerp:** de vragen van één onderwerp staan samen, ook op het scherm. Handig voor jonge kinderen of een eerste overhoring.
+- Een leestekst blijft altijd samen met zijn vragen, en elk deel begint met 2 makkelijke vragen.
+- De nummers blijven dezelfde als in de verbetersleutel. Het verslag blijft per onderwerp.
+- Een toets van vroeger verandert niet: zelfde vragen, zelfde volgorde, zelfde code.
+
+**Vragen voor de ontwikkelaar**
+1. Eén keuze voor scherm en papier samen? Aanbeveling: ja.
+2. Wat staat er vooraf gekozen? Aanbeveling: *door elkaar*, bij alle 3 de soorten. Zo is het op het scherm al.
+3. Mag *Automatisch* ook meer vakken nemen (bv. Wiskunde en Taal in één examen)? Aanbeveling: nee, een examen is per vak. Zelf aanvinken kan al.
+4. Een heel domein in één keer aanvinken (bv. alles van Breuken)? Aanbeveling: ja, op de titel van het domein.
+
+**Klaar als:** 1000 toetsen per leerjaar kloppen in beide volgordes, elk onderwerp met 2 vragen of meer staat in beide delen van een examen, en de
+sleutel op papier heeft dezelfde nummers als het scherm.
 
 ## Fasen (na "actie")
 | Fase | Wat | Klaar als |

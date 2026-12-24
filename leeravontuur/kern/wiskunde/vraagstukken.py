@@ -18,6 +18,7 @@ from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 
+from .. import getal
 from .. import verhaal as V
 from ..getal import fmt, fmt_groot, lees_getal
 from ..klad import analyseer
@@ -330,7 +331,8 @@ class Rest(Structuur):
         if variant == "over":
             b.stap("rest", ["n", "b"], "r", "het aantal {ding.mv} dat overblijft",
                    "Deel: wat er overblijft na het delen, is de rest.",
-                   "{n} : {b} = {q} rest {r}: er blijven er {r} over.".replace("{q}", str(q)).replace("{r}", str(r)))
+                   "{n} : {b} = {q} rest {r}: er {blijft} er {r} over.".replace("{blijft}", "blijft" if r == 1 else "blijven")
+                   .replace("{q}", str(q)).replace("{r}", str(r)))
             b.kan(0, x - 1, "Wat overblijft, is minder dan wat {op} één {houder.enk} past.")
             return
         b.stap("heel", ["n", "b"], "q", "het aantal volle {houder.mv}",
@@ -504,7 +506,7 @@ class Sparen(Structuur):
                    "{nog} : {s} = {q} rest " + str((prijs - al) % s) + ".")
             b.stap("+", ["q", 1], "t", "het aantal weken",
                    "Na die weken is er nog niet genoeg: er moet nog 1 week bij.",
-                   "{q} weken is nog net te weinig, dus {q} + 1.")
+                   f"{{q}} {'week' if (prijs - al) // s == 1 else 'weken'} is nog net te weinig, dus {{q}} + 1.")
         b.kan(1, None, "{wie} moet minstens 1 week sparen.")
 
 
@@ -1194,8 +1196,25 @@ def lees_antwoord(tekst):
     return lees_getal(" ".join(woorden)) if woorden else None
 
 
+def _alle_woorden(x):
+    """Elk woord 'enkelvoud|meervoud|lidwoord' in de werelden."""
+    if isinstance(x, str):
+        return [V.woord(x)] if x.count("|") == 2 else []
+    return [w for y in (x.values() if isinstance(x, dict) else x if isinstance(x, list) else ()) for w in _alle_woorden(y)]
+
+
+ENKELVOUD = {w["mv"]: w["enk"] for w in _alle_woorden(WERELDEN)} | getal.ENKELVOUD
+
+
+def _bij_een(voor, na):
+    """'Er blijven {?} appels over.' wordt bij 1: 'Er blijft {?} appel over.'"""
+    voor = re.sub(r"^(Er|Dat) (blijven|zijn)\b", lambda x: f"{x[1]} {'blijft' if x[2] == 'blijven' else 'is'}", voor)
+    mv = next((m for m in sorted(ENKELVOUD, key=len, reverse=True) if re.match(rf" {re.escape(m)}\b", na)), None)
+    return voor, f" {ENKELVOUD[mv]}{na[len(mv) + 1:]}" if mv else na
+
+
 def antwoordzin(model, waarde):
-    voor, na = model.antwoordzin
+    voor, na = _bij_een(*model.antwoordzin) if waarde == 1 else model.antwoordzin
     soort = getattr(model, "soort", "getal")
     if soort == "klok":
         return f"{voor}{klok_tekst(waarde)[:-2]}{na}"  # 'om 11.20 u': de u staat al in de zin

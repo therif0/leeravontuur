@@ -16,6 +16,7 @@ from ..kern import instaptoets as IT
 from ..kern import niet_geleerd as NG
 from ..kern import voor_jou as VJ
 from ..kern import voorstel as VS
+from ..kern.getal import met_eenheid
 from ..kern.instellingen import Instellingen
 from ..kern.frans import uit_het_hoofd as UH
 from ..kern.sessie import Sessie
@@ -514,7 +515,7 @@ class App:
         from . import avatar as AV
         x = self.avatar_links() + 1
         AV.teken(self.s, y, x, self.avatar_config(), "blij")
-        self.s.put(y + AV.HOOGTE + 1, x, f"★ {self.opslag.punten_saldo(self.kind.id)} punten", "accent")
+        self.s.put(y + AV.HOOGTE + 1, x, f"★ {met_eenheid(self.opslag.punten_saldo(self.kind.id), 'punten')}", "accent")
         return y + AV.HOOGTE + 3
 
     def teken_badges_menu(self, y):

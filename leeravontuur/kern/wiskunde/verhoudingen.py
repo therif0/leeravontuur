@@ -200,10 +200,11 @@ class Verhoudingen(Onderwerp):
         if s == "regel_van_drie":
             a, b, x = d["a"], d["b"], D(d["x"])
             if getal == x + (b - a):
-                return "vh_optellen", (f"Je telde {b - a} bij. Maar {b} is niet {b - a} meer dan {a}, het is "
-                                       f"{fmt(D(b) / a)} keer zoveel: reken via 1.")
+                erbij = f"Je telde {b - a} bij." if b > a else f"Je trok {a - b} af."
+                return "vh_optellen", f"{erbij} Zo werkt het hier niet: reken eerst uit voor 1, en dan × {b}."
             if getal == x * a / b:
-                return "vh_omgekeerd", "Meer krijg je voor meer geld: hier moet het antwoord groter worden, niet kleiner."
+                return "vh_omgekeerd", (f"{b} is meer dan {a}: het antwoord moet groter worden, niet kleiner." if b > a else
+                                        f"{b} is minder dan {a}: het antwoord moet kleiner worden, niet groter.")
             return None
         if s == "gelijke_verhouding":
             g, gat = d["getallen"], d["gat"]

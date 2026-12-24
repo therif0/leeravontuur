@@ -2,6 +2,7 @@
 alle plaatsen vol zijn. Eén weg terug voor elke reeks: open_weer maakt het juiste scherm en speelt ze af."""
 
 from ...kern import lopend
+from ...kern.getal import met_eenheid
 from ..kladblad import kort
 from ..scherm import ENTER, ESC
 
@@ -21,7 +22,7 @@ def open_van(app):
 
 def uitleg(st):
     """Naast de naam van een reeks: hoe ver ze is en wat er wacht."""
-    return " · ".join([f"{st.gedaan} van {st.totaal}"] + ([f"{st.pot} punten wachten"] if st.pot else []) +
+    return " · ".join([f"{st.gedaan} van {st.totaal}"] + ([f"{met_eenheid(st.pot, 'punten')} {'wacht' if st.pot == 1 else 'wachten'}"] if st.pot else []) +
                       (["bijna klaar!"] if st.bijna else []))
 
 
@@ -60,7 +61,7 @@ def maak_plaats(app):
         if k is None:
             return False
         st = alle[k]
-        weg = f"Stoppen en {st.pot} punten verliezen" if st.pot else "Deze reeks stoppen"
+        weg = f"Stoppen en {met_eenheid(st.pot, 'punten')} verliezen" if st.pot else "Deze reeks stoppen"
         doe = app.s.menu(kr + [st.naam], f"{st.naam}: {uitleg(st)}", [(f"Verder met {st.naam}", ""), (weg, ""),
                                                                       ("Terug", "")])
         if doe == 0:
@@ -81,7 +82,7 @@ def haal(app, st):
         app.ververs_status()
         app.s.lezer([HOOFD, "Verder"], [
             ("Deze reeks kan niet meer open, sorry.", "bold"), ("", ""),
-            (f"De {pot} punten uit de pot zijn wel van jou." if pot else "Begin gerust een nieuwe reeks.", "goed")],
+            (f"{'Het punt uit de pot is' if pot == 1 else f'De {pot} punten uit de pot zijn'} wel van jou." if pot else "Begin gerust een nieuwe reeks.", "goed")],
             [("Enter", "ok", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
         return None
 

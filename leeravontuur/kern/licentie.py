@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 
 from . import ed25519, klok
+from .getal import met_eenheid
 
 ACTIEF = False  # de ontwikkelaar zet dit aan als de licenties gebruikt worden
 PUBLIEKE_SLEUTEL = None  # de ontwikkelaar zet hier zijn publieke sleutel (hex), gemaakt met tools/licentie_maken.py --nieuw
@@ -152,7 +153,7 @@ def uitleg(lic):
         return "Licenties staan uit: alles is open."
     if lic.reden == "geldig":
         wie = f" voor {lic.klant}" if lic.klant else ""
-        return f"Geldige licentie{wie}, tot {_datum(lic.tot)} (nog {lic.dagen_over} dagen)."
+        return f"Geldige licentie{wie}, tot {_datum(lic.tot)} (nog {met_eenheid(lic.dagen_over, 'dagen')})."
     return {"geen": "Er is nog geen licentie: dit is de demo.",
             "onleesbaar": "Dat is geen licentiesleutel. Kijk of je ze helemaal gekopieerd hebt.",
             "vervalst": "Deze licentiesleutel klopt niet.",

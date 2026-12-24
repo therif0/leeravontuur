@@ -2,6 +2,18 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.47.1 — Een ronde langs alle teksten
+Alle onderwerpen, menu's en rapporten nagekeken, zoals een kind, een ouder en een leraar ze zien.
+- **Na 1 komt het enkelvoud:** *1 punt*, *1 kind*, *dat is er 1 meer*. In de vragen, de uitleg, de winkel, het rapport en de toetsen.
+- **Hints die altijd kloppen.** Bij de regel van drie zei het programma soms *niet kleiner* waar het antwoord net kleiner moest worden, en bij
+  compenseren soms *je deed het omgekeerd* terwijl dat niet zo was.
+- **Deelbaarheid:** *2 190 : 9 = 243 rest 3, dus nee*, en geen rij van 25 cijfers na de komma meer.
+- **Welke bewerking past?** geeft nooit meer een aftrekking die onder 0 uitkomt.
+- **De demo** toont antwoorden zoals een kind ze typt, met een komma, en geen vraagtekens meer.
+- Een test rekent nu elke som na in de uitleg, de tips en de spiekbrief.
+
+Een blad of toets van vroeger waarin een verbeterde vraag staat, kan je niet meer opnieuw maken met haar code. Het programma zegt dat dan.
+
 ## 1.47.0 — De noodmap
 Vallen de computers of het internet uit, dan kan je ook niets meer afdrukken. Leg daarom op voorhand bladen klaar voor 5 dagen.
 - *Ouder/leraar* › *Afdrukken* › **De noodmap**. Kies het leerjaar en druk op *Maak de noodmap*. Meer hoeft niet.

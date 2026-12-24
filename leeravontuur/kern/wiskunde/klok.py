@@ -7,6 +7,7 @@ Een wijzerklok toont maar 12 uur: daar telt 3.15 even goed als 15.15.
 import re
 from decimal import Decimal
 
+from ..getal import telt
 from ..klad import oplossing_van
 from ..modellen import Wijzerklok, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
@@ -125,7 +126,7 @@ def lange_wijzer(m):
         return f"De lange wijzer staat op de {cijfer}: {cijfer} × 5 = {m} minuten."
     streepjes = f"{rest} streepje{'s' if rest > 1 else ''}"
     if m < 5:
-        return f"De lange wijzer staat {streepjes} na de 12: {m} minuten."
+        return f"De lange wijzer staat {streepjes} na de 12: {telt(m, 'minuut', 'minuten')}."
     return f"De lange wijzer staat {streepjes} na de {cijfer}: {cijfer} × 5 = {m - rest}, en nog {rest} = {m} minuten."
 
 
@@ -296,7 +297,7 @@ class Klok(Onderwerp):
                     return "klok_half", f"'... half {volgend}' gaat over het halfuur vóór {volgend} uur, dus nog " \
                                         f"{uur12(u)} uur en iets."
                 return "klok_uur_te_ver", (f"De korte wijzer staat bijna op {uur12(u + 1)}, maar nog niet: het is nog "
-                                           f"{uur12(u)} uur en {m} minuten.")
+                                           f"{uur12(u)} uur en {telt(m, 'minuut', 'minuten')}.")
             return None
         if s == "24uur":
             if getal == v.antwoord - 720:
@@ -323,7 +324,7 @@ class Klok(Onderwerp):
             t, a = d["t"], d["anker"]
             stap = (t - a) % 720 if (t - a) % 720 < 360 else (t - a) % 720 - 720
             return [f"Het vaste punt is {woorden(a)} = {klok12(a)}.",
-                    f"Dan {abs(stap)} minuten {'erbij' if stap > 0 else 'eraf'}: {woorden(t)} = {klok12(t)}."]
+                    f"Dan {telt(abs(stap), 'minuut', 'minuten')} {'erbij' if stap > 0 else 'eraf'}: {woorden(t)} = {klok12(t)}."]
         t = int(v.antwoord)
         if s in ("lezen", "zetten"):
             u, m = divmod(t % 720, 60)

@@ -12,6 +12,7 @@ from dataclasses import dataclass, replace
 
 from . import bladvorm as BV
 from . import klok, leerjaren, onderwerp, reeks, verfijnen
+from .getal import met_eenheid
 from .toetsen import afdruk as A
 from .toetsen import matrijs as M
 
@@ -391,7 +392,7 @@ def van_code(tekst, bronnen):
 
 def onthoud(opslag, blad):
     """Bewaart de code van dit blad, zodat ze nooit verloren gaat. Eén regel per code: opnieuw afdrukken zet ze weer bovenaan."""
-    wat = [blad.titel, leerjaren.NAMEN[blad.keuze.leerjaar], f"{blad.aantal} vragen", *filter(None, [blad.verfijning])]
+    wat = [blad.titel, leerjaren.NAMEN[blad.keuze.leerjaar], met_eenheid(blad.aantal, "vragen"), *filter(None, [blad.verfijning])]
     opslag.zet_algemeen(GEMAAKT + blad.code, json.dumps({"tijd": klok.iso(), "wat": " · ".join(wat)}, ensure_ascii=False))
 
 
