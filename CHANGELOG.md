@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.42.0 — Roosters en kaarten op papier
+Nog 4 onderwerpen kunnen helemaal op papier: *Honderdveld*, *Oppervlakte en omtrek*, *Schatkaart* en *Spiegelen*.
+- Het honderdveld: aflezen, of zelf een deel kleuren.
+- Oppervlakte en omtrek: 1 vakje is op papier echt 1 cm². Het kind kan dus nameten. Druk daarvoor af op 100 %, niet op *Aan pagina aanpassen*.
+- De schatkaart en het assenstelsel: aflezen waar de schat ligt, een kruisje zetten, of een weg volgen.
+- Spiegelen en verschuiven: het kind kleurt de vakjes. Het antwoordblad toont ze met een kruis.
+- De code van een ouder blad met deze onderwerpen (ook gemengd) werkt niet meer. Het programma zegt dat.
+
 ## 1.41.0 — Klokken, getallenlijnen en breuken op papier
 Echt getekend, in zwart-wit. Deze 6 onderwerpen kunnen nu helemaal op papier: *De klok*, *Getallenlijn*, *Breuken zien*, *Breuken herkennen*, *Gelijkwaardig en
 vereenvoudigen* en *Breuk van een getal*.

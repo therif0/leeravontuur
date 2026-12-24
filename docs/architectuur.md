@@ -23,7 +23,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   - `kern/bladvorm.py` zegt per vraag hoe ze op papier staat (`Vorm`), of None als er een tekening bij hoort. **Een nieuwe soort invoer** beslis je daar;
     `tests/test_afdrukken.py` wordt rood als dat vergeten is.
   - **Een tekening** (1.41.0): `Vorm.extra["tekening"]` is een model uit `kern/modellen.py`; `papier/tekenen.py` maakt er SVG van (1 functie per model in
-    `TEKENAAR`, maten in mm, zwart-wit). `bladvorm.opgelost(v)` geeft hetzelfde model met het antwoord erin, voor het antwoordblad. Vorm `TEKEN` = het kind tekent zelf.
+    `TEKENAAR`, maten in mm, zwart-wit; `_kolommen` in `papier/pagina.py` zet ze naast elkaar als ze passen). `bladvorm.opgelost(v)` geeft hetzelfde model met het antwoord erin, voor het antwoordblad. Vorm `TEKEN` = het kind tekent zelf.
   - `curriculum.bladen()` geeft de onderwerpen van een domein. Een nieuw onderwerp in het leerplan komt vanzelf in het menu Afdrukken.
 - `leeravontuur/terminal/` = alleen weergave en invoer (curses).
   - Kleuren uitsluitend via rollen uit `terminal/thema.py`. Geen `color_pair`/`COLOR_` elders

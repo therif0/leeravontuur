@@ -208,9 +208,9 @@ antwoordblad: *met alle stappen*, *alleen de antwoorden* of *geen*. Het antwoord
 Het blad opent in de browser. Druk het daar af (Ctrl+P), of kies *Opslaan als pdf*. Het bestand blijft staan in Documenten/Leeravontuur/Afdrukken. Gaat er
 geen browser open, dan toont het programma waar het bestand staat. Je mag een blad vrij kopiëren.
 
-**Tekeningen:** klokken, getallenlijnen en breukbalken staan getekend op het blad. Soms tekent het kind zelf: de wijzers, een pijltje, of het arceert een balk.
+**Tekeningen:** klokken, getallenlijnen, breukbalken, roosters en kaarten staan getekend op het blad. Soms tekent het kind zelf: de wijzers, een pijltje, of het arceert een balk. Bij *Oppervlakte en omtrek* is 1 vakje echt 1 cm²: druk af op 100 %.
 
-**Wat nog niet kan:** sommige vragen waar een andere tekening bij hoort (een schatkaart, een grafiek, een hoek). Zo'n onderwerp staat grijs in het menu, of er staat bij *zonder de vragen met een tekening*. *Uit het
+**Wat nog niet kan:** sommige vragen waar een andere tekening bij hoort (een grafiek, een hoek). Zo'n onderwerp staat grijs in het menu, of er staat bij *zonder de vragen met een tekening*. *Uit het
 geheugen* en *Van buiten leren* kunnen alleen op het scherm.
 
 **Een code werkt niet meer?** Een nieuwe versie van het programma kan andere vragen maken. Dan zegt het programma dat, en maakt het geen ander blad. Bewaar

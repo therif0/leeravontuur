@@ -7,7 +7,7 @@ from html import escape
 from ..kern import blad as B
 from ..kern import bladvorm as BV
 from ..kern import leerjaren
-from ..kern.modellen import LETTERS, Breukbalk, Getallenlijn, Wijzerklok
+from ..kern.modellen import LETTERS, Figuur, Getallenlijn, Honderdveld, Wijzerklok
 from . import tekenen
 
 ONDERAAN = "Leeravontuur · Solve It Now"
@@ -35,6 +35,7 @@ h2 span{font-weight:normal}h2{font-size:1em;line-height:1.3;margin:5mm 0 2.5mm;b
 .g>*+*{margin-top:4.5mm}.g2{display:grid;gap:4.5mm 9mm;grid-template-columns:1fr 1fr}.g2>*{margin:0!important}.g3{grid-template-columns:1fr 1fr 1fr;gap:6mm 4mm}
 svg.tek{display:block;max-width:100%;height:auto;margin:1.5mm 0 0}.antwoorden svg.tek{margin:1mm 0}
 .v{display:flex;gap:2.5mm;break-inside:avoid;align-items:baseline}.v.met-tek{align-items:flex-start}.v.breed{grid-column:1/-1}.v>b{min-width:1.6em;text-align:right}.v>div{flex:1;min-width:0}
+.v.op-maat{display:block}.v.op-maat>b{margin-right:2.5mm}.v.op-maat>div{display:inline}
 .gat{display:inline-block;border-bottom:.3mm solid #000;height:9mm;width:var(--gat,32mm);max-width:100%;vertical-align:baseline}
 .heel{white-space:nowrap}.klein{width:18mm!important}.kies .gat,.lees .gat,.vb .gat{height:1.3em;width:24mm}
 .regel{display:block;border-bottom:.3mm solid #000;height:12mm}.ruimte{height:45mm}
@@ -147,11 +148,13 @@ def _tekst_van(vorm):
 
 
 def _kolommen(items, gat, groot):
-    """De klasse voor 1, 2 of 3 kolommen. Klokken staan met 3 naast elkaar, losse breukbalken met 2."""
-    soorten = {type(i.vorm.extra.get("tekening")) for i in items}
-    if len(items) > 1 and soorten == {Wijzerklok}:
+    """De klasse voor 1, 2 of 3 kolommen. Klokken en honderdvelden staan met 3 naast elkaar, andere tekeningen met 2 als ze passen."""
+    modellen = [i.vorm.extra.get("tekening") for i in items]
+    if len(items) > 1 and {type(m) for m in modellen} <= {Wijzerklok, Honderdveld}:
         return " g2" if groot else " g2 g3"
-    return " g2" if len(items) > 1 and soorten == {Breukbalk} or _smal(items, gat, groot) else ""
+    if len(items) > 1 and all(m and (isinstance(m, Figuur) or tekenen.breedte(m) <= KOLOM) for m in modellen):
+        return " g2"
+    return " g2" if _smal(items, gat, groot) else ""
 
 
 def _smal(items, gat, groot=False):
@@ -214,7 +217,9 @@ def _groep(g, met_naam, groot):
     for i in g.items:
         if i.vorm.soort == BV.LEES and not (vorige and BV.zelfde_tekst(vorige.vorm.extra["tekst"], i.vorm.extra["tekst"])):
             delen.append(_tekstvak(g.items, i))
-        delen.append(f'<div class="v {i.vorm.soort}{" met-tek" if "tekening" in i.vorm.extra else ""}"><b>{i.nr}</b><div>{_werk(i)}</div></div>')
+        tekening = i.vorm.extra.get("tekening")
+        klasse = " op-maat" if isinstance(tekening, Figuur) else " met-tek" if tekening else ""
+        delen.append(f'<div class="v {i.vorm.soort}{klasse}"><b>{i.nr}</b><div>{_werk(i)}</div></div>')
         vorige = i
     gat = _gat(g.items) if g.items[0].vorm.soort in GAT_MINST else 32 if BV.GAT in _tekst_van(g.items[0].vorm) else 0
     stijl = f' style="--gat:{gat}mm"' if gat else ""
