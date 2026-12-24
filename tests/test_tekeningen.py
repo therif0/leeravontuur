@@ -190,6 +190,14 @@ class TestScherm(Basis):
                     self.assertLessEqual(len(schermles.breek(tekst, T.B)) if tekst else 0, 2, tekst)
             self.assertLessEqual(len(schermles.breek(vb.regels[0].tekst, 110)), 2)
 
+    def test_in_gewone_tekens(self):
+        """Met --ascii: een vrije plaats in de trein (o) ziet er anders uit dan een lege (.)."""
+        vb = self.voorbeeld("duur")
+        with mock.patch.object(schermles.L, "voorbeeld", return_value=vb):
+            beeld = self.speel([OK, OK, hm("Leerstof"), "1", "2", "3", "2"], opslag=self.opslag(("Test", "5")), voorrang={"ascii": True})[0].laatste
+        self.assertRegex(beeld, r"\|\.+o+\|")
+        self.assertIn("plaatsen (o)", beeld)
+
     def test_elke_kleur_bestaat(self):
         self.assertEqual(set(tekening.KLEUREN), set(T.KLEUREN))
 

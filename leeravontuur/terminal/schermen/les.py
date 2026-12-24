@@ -205,7 +205,7 @@ class Les:
             raster = t.raster(i, self.beeld, zoek=not klaar)
             uitleg = self.voorbeeld.regels[i].uitleg if klaar else self.voorbeeld.regels[i].hint
         tekening.teken(self.s, b.y + TEKENING_Y, b.x + TEKENING_X, raster)
-        self.teken_uitleg(b.y + TEKENING_Y + len(raster.vakjes) + 1, b.x + TEKENING_X, b.x + TEKENING_X + 66, uitleg, "")
+        self.teken_uitleg(b.y + TEKENING_Y + len(raster.vakjes) + 1, b.x + TEKENING_X, b.x + TEKENING_X + 66, tekening.tekst(self.s, uitleg), "")
 
     def teken_gat(self, y, x, i):
         s, inv = self.s, self.invullen
