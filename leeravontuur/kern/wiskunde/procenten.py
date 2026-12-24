@@ -447,7 +447,7 @@ class Korting(_Procenten):
     def les_uitleg(self, v, regels):
         s = v.data["soort"]
         if s in ("korting", "btw"):
-            return [*deel_waarom(v.data["pct"]), "Dat is de korting: doe ze van de prijs af." if s == "korting" else "Dat is de btw: tel ze bij de prijs."]
+            return [*deel_waarom(v.data["pct"]), "Trek de korting af van de prijs." if s == "korting" else "Tel de btw bij de prijs."]
         return ["Hoeveel verschillen de twee prijzen?", "Vergelijk met de oude prijs: deel daardoor.", PER_HONDERD]
 
     klad = "ja"

@@ -28,6 +28,7 @@ class Regel:
     tekst: str                # "= 70 : 7 + 21 : 7"
     uitleg: str = ""          # wat er in deze regel gebeurt
     gat: tuple | None = None  # (begin, einde) in tekst van het getal dat het kind bij Probeer zelf invult
+    vooraf: bool = True       # mag de uitleg er bij Probeer al staan? Anders komt ze pas na het juiste getal
 
     @property
     def getal(self):
@@ -36,11 +37,6 @@ class Regel:
     @property
     def is_uur(self):
         return "." in self.getal
-
-    @property
-    def verklapt(self):
-        """Staat het getal van het gat in de uitleg? Dan komt ze bij Probeer pas na het juiste getal."""
-        return self.getal in _GETAL.findall(self.uitleg)
 
     def kijk_na(self, tekst):
         """De melding bij een getypt getal, of niets als het juist is."""
@@ -156,12 +152,13 @@ def _regels(o, v):
     vraag, stappen = v.tekst.rstrip(" ="), o.oplossing(v).stappen
     teksten = _teksten(vraag, [st.reken for st in stappen])
     waarom = " ".join(st.waarom for st in stappen if st.waarom)
-    uitleg = o.les_uitleg(v, teksten) or [o.tip(v), waarom if len(teksten) > 2 else ""]
+    eigen = o.les_uitleg(v, teksten)     # ze verklapt niets; het waarom van een oplossing wel
+    uitleg = eigen or [o.tip(v), waarom if len(teksten) > 2 else ""]
     uitleg = [*uitleg, *[""] * (len(teksten) - len(uitleg))]
     uitleg[-1] = uitleg[-1] or KLAAR
     uit, bekend = [Regel(vraag)], set(_GETAL.findall(vraag))
     for i, tekst in enumerate(teksten):
-        uit.append(Regel(tekst, uitleg[i], _gat(tekst, bekend, i == len(teksten) - 1)))
+        uit.append(Regel(tekst, uitleg[i], _gat(tekst, bekend, i == len(teksten) - 1), bool(eigen) or not i))
         bekend = set(_GETAL.findall(tekst)) | (set() if tekst.startswith("=") else bekend)
     return uit
 
@@ -185,12 +182,14 @@ def _teksten(vraag, stappen):
 
 def _is_som(vraag, links):
     """Is de vraag een som die evenveel is als dit begin van de oplossing? (3 1/3 − 1 1/3 en 10/3 − 4/3)"""
-    return not re.search("[=?…]", vraag) and lees_regel(f"{vraag} = {links}").juist is True
+    som = re.sub(r"(\d+) (\d+/\d+)", r"(\1 + \2)", vraag)     # 3 1/3 leest het klad als 3 + 1/3
+    return not re.search("[=?…]", vraag) and lees_regel(f"{som} = {links}").juist is True
 
 
 def _gat(tekst, bekend, laatste):
-    """In de laatste regel de uitkomst. Anders het laatste getal dat niet in de regels erboven staat; staan ze er allemaal, dan het
-    laatste."""
+    """In de laatste regel de uitkomst. Anders het laatste getal dat niet in de regels erboven staat (liever de minuten dan het uur);
+    staan ze er allemaal, dan het laatste."""
     plaatsen = list(_GETAL.finditer(tekst))
     nieuw = [] if laatste else [m for m in plaatsen if m[0] not in bekend]
+    nieuw = [m for m in nieuw if "." not in m[0]] or nieuw
     return (nieuw or plaatsen)[-1].span()

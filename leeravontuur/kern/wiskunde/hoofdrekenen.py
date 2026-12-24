@@ -216,11 +216,11 @@ class PlusMin(Onderwerp):
             return ["Welke twee getallen geven samen een rond getal? Tel die eerst op.", "Tel dan pas het derde getal erbij."]
         if s == "gelijk_verschil":
             a, b, c = d["a"], d["b"], d["c"]
-            return [f"{a} wordt {a + c}. Maak {b} evenveel groter.", f"{a} − {b} is evenveel als {a + c} − {b + c}. Dat reken je makkelijker."]
+            return [f"{a} wordt {a + c}. Maak {b} evenveel groter.", f"Allebei {c} erbij: het verschil blijft gelijk, en je trekt een rond getal af."]
         if s == "compenseren":
             rond, verschil = (fmt(D(d[k]) / d["schaal"]) for k in ("rond", "verschil"))
             return [f"{fmt(D(d['b']))} is bijna {rond}. Reken eerst met dat ronde getal.",
-                    f"Je telde {verschil} te veel bij. Doe dat er weer af." if plus else
+                    f"Je telde {verschil} te veel bij. Trek dat er weer af." if plus else
                     f"Je nam {verschil} te veel weg. Tel dat er weer bij."]
         delen = [fmt(x) for x in _splits(D(d["b"]))]
         return [f"Splits {fmt(D(d['b']))} in stukken. Begin met het grootste stuk: {delen[0]}.",

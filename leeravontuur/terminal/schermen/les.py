@@ -10,7 +10,7 @@ from ..indeling import blok
 from ..scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, TerugNaar, teken_van
 from ..tekst import regels as breek
 
-UITLEG_X = 46      # hier begint de uitleg naast een regel
+UITLEG_X = 46      # hier begint de uitleg naast een regel, of verder als een regel met haar gat zo lang is
 RIJ_H = 3          # een regel van het voorbeeld met zijn uitleg (hoogstens 2 regels) en een lege rij
 KIJK, PROBEER = "Kijk", "Probeer"
 ANDERE, OEFENEN = "n", "o"
@@ -134,6 +134,11 @@ class Les:
                 *([("N", "andere getallen", ord(ANDERE))] if kijk or bezig else []),
                 ("O", "nu oefenen", ord(OEFENEN)), ("Esc", "terug", ESC)]
 
+    def uitleg_x(self):
+        """Voor alle regels van een voorbeeld dezelfde plaats, ook bij Kijk en Probeer."""
+        gat = self.invullen.breedte + 2
+        return max(UITLEG_X, *(5 + 2 + len(r.tekst) - len(r.getal) + gat + 3 for r in self.voorbeeld.regels if r.gat))
+
     def teken(self, kr):
         s = self.s
         s.cursor(False)
@@ -141,7 +146,7 @@ class Les:
         b = blok(*s.maat())
         regels = self.voorbeeld.regels
         vak.teken(s, b.y, b.x, 2 + RIJ_H * len(regels) + 2, b.w, self.deel, focus=True)
-        x, y = b.x + 5, b.y + 2
+        x, y, ux = b.x + 5, b.y + 2, b.x + self.uitleg_x()
         kijk = self.deel == KIJK
         for i, regel in enumerate(regels[:self.zichtbaar] if kijk else regels):
             ry = y + RIJ_H * i
@@ -154,9 +159,9 @@ class Les:
                 s.put(ry, x + inspring, regel.tekst, "accent" if nieuw else "bold")
             else:
                 self.teken_gat(ry, x + inspring, i, regel)
-            if regel.uitleg and (kijk or not regel.verklapt or i in self.invullen.juist):
-                for j, stuk in enumerate(breek(regel.uitleg, b.rechts - 4 - (b.x + UITLEG_X))[:2]):
-                    s.put(ry + j, b.x + UITLEG_X, stuk, "dim")
+            if regel.uitleg and (kijk or regel.vooraf or i in self.invullen.juist):
+                for j, stuk in enumerate(breek(regel.uitleg, b.rechts - 4 - ux)[:2]):
+                    s.put(ry + j, ux, stuk, "dim")
         tekst, rol = self.melding
         if tekst and not kijk:
             symbool = {"goed": "✔ ", "fout": "✘ "}.get(rol, "! ")

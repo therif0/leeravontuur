@@ -249,7 +249,8 @@ class Onderwerp:
         return {"soort": soort}
 
     def les_uitleg(self, v, regels):
-        """Wat er in elke regel van het voorbeeld gebeurt ([tekst], korter mag), of None: de tip en het waarom van de oplossing."""
+        """Wat er in elke regel van het voorbeeld gebeurt ([tekst], korter mag), of None: de tip en het waarom van de oplossing.
+        Bij Probeer staat dit er al vóór het kind het getal invult: verklap het niet."""
         return None
 
     # de leerstof naast een vraag vervaagt als het goed gaat (kern/vervagen.py): {soort: het geheugensteuntje, één zin zonder

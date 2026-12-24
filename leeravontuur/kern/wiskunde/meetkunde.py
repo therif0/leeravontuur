@@ -282,6 +282,8 @@ class Formules(_Meetkunde):
     def les_uitleg(self, v, regels):
         s = v.data["soort"]
         formule = f"{FIGUREN[s][1].capitalize()} = {WOORDEN[s]}."
+        for cijfer, woord in ((" : 2", ", en dan de helft"), ("2 ×", "twee keer"), ("4 ×", "vier keer de"), ("6 ×", "zes keer")):
+            formule = formule.replace(cijfer, woord)     # in woorden: het cijfer is wat het kind zelf invult
         if s == "balk_opp":
             begin = ["Een zijvlak: lengte × breedte.", "Nog een zijvlak: lengte × hoogte.", "En het derde: breedte × hoogte.",
                      "Elk zijvlak is er twee keer: aan de andere kant zit er nog zo een."]
