@@ -340,7 +340,7 @@ VERKLEINWOORD
   Korte klank + l, m, n, r, ng: verdubbel, -etje.
       pil → pilletje, kom → kommetje
   Op -ing, met de klemtoon net ervoor: -inkje.
-      koning → koninkje (maar: tekeningetje)
+      beloning → beloninkje (maar: tekeningetje)
   Op a, o of u: de klinker twee keer + -tje.
       lama → lamaatje, euro → eurootje
   Uitzonderingen: de klank wordt lang.
