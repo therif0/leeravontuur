@@ -607,6 +607,11 @@ def meerkeuze(opties, juist, rng=None, boven=(), stippen=(), verdwijn_na=0, ook=
     opties = list(opties)
     if rng is not None:
         rng.shuffle(opties)
+    for plaats, letter in enumerate(LETTERS[:len(opties)]):   # een optie van één letter staat bij haar letter: wie "a" typt voor het
+        for optie in (letter, letter.upper()):                 # Franse woord a, of "D" voor ploeg D, kiest dan nooit iets anders
+            if optie in opties:
+                i = opties.index(optie)
+                opties[i], opties[plaats] = opties[plaats], opties[i]
     j = opties.index(juist)
     return {"model": Meerkeuze(opties, j, list(boven), list(stippen), verdwijn_na, tuple(ook)),
             "antwoord": juist, "verwacht_tekst": " of ".join(f"{LETTERS[opties.index(o)]}) {o}" for o in (juist, *ook))}

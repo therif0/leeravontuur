@@ -273,7 +273,7 @@ class Klok(Onderwerp):
             if lees_klok(getal) is not None and lees_klok(getal) % 720 == (d["anker"] + 60) % 720 and \
                     d["anker"] % 60 == 30:
                 volgend = GETALLEN[uur12(d["anker"] // 60 + 1)]
-                return "klok_half", f"Half {volgend} is een half uur vóór {volgend}: {klok12(d['anker'])}."
+                return "klok_half", f"Half {volgend} is een half uur vóór {volgend}."
             return None
         if s == "dagdeel":
             return None
@@ -286,12 +286,11 @@ class Klok(Onderwerp):
             volgend = GETALLEN[uur12(u + 1)]
             if s == "woorden_naar" and 20 <= m <= 40 and g == (t + 60) % 720:  # "vijf voor half vier" → 4.25
                 if m == 30:
-                    return "klok_half", f"Half {volgend} is een half uur vóór {volgend}: {klok12(t)}."
+                    return "klok_half", f"Half {volgend} is een half uur vóór {volgend}."
                 return "klok_half", f"'... half {volgend}' gaat over het halfuur vóór {volgend} uur, dus nog " \
                                     f"{uur12(u)} uur en iets."
             if s == "naar_woorden" and 20 <= m <= 40 and g == (t - 60) % 720:  # 3.25 → "vijf voor half drie"
-                return "klok_half", f"Vanaf {uur12(u)}.20 tel je vanaf half {volgend} (een half uur vóór {volgend}): " \
-                                    f"{klok12(t)} = {woorden(t)}."
+                return "klok_half", f"Vanaf {uur12(u)}.20 tel je vanaf half {volgend} (een half uur vóór {volgend})."
             if m >= 30 and g == (t + 60) % 720:
                 if s in ("naar_woorden", "woorden_naar"):
                     return "klok_half", f"'... half {volgend}' gaat over het halfuur vóór {volgend} uur, dus nog " \

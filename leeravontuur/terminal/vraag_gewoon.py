@@ -19,7 +19,7 @@ from ..kern.taal import spelling as SP
 from ..kern.klad import analyseer
 from ..kern.modellen import Getallenlijn, Wijzerklok
 from ..kern.werkwijze import (GEEN_GETAL, KLAD_HINT, KLAD_NAKIJKEN, LEEG, LOF, MAAK_KLAD, MEER_HULP, NOG_EENS,
-                              NOG_EENS_MAATJE, NOG_NIET, ONLEESBAAR, SPIEK_TIP, hint_voor, kop_fout, kop_goed,
+                              NOG_EENS_MAATJE, ONLEESBAAR, SPIEK_TIP, hint_voor, kop_fout, kop_goed,
                               soort_hint, tip_titel, tip_zonder_nummer, zonder_verdwenen)
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .accentbalk import accentbalk
@@ -186,7 +186,7 @@ class GewoneVraag:
             if not goed and tweede and eerste_fout is None:
                 # de tweede kans: een hulpje (als de denkfout herkend is) en de vraag om klad te maken
                 eerste_fout = t.buf.strip()
-                hulp = d[1] if d else NOG_NIET
+                hulp = o.hint_bij_fout(v, d)
                 if kb:
                     hulp += (MAAK_KLAD if not kb.regels else
                              KLAD_NAKIJKEN + (f" {analyse['eerste'][2]}" if analyse and analyse["eerste"] else ""))

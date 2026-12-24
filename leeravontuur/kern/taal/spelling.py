@@ -27,7 +27,7 @@ from pathlib import Path
 from ..modellen import meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from ..werkwijze import hoofdletter
-from .werkwoorden import Stap
+from .werkwoorden import Stap, getypt_woord
 from .zinnen import LT, Woord, Zin
 
 PAD = Path(__file__).resolve().parent.parent.parent / "inhoud" / "taal" / "spelling"
@@ -76,9 +76,18 @@ def lijst(soort):
     return woorden
 
 
+@lru_cache(maxsize=None)
+def afkortingen():
+    """De afkortingen uit de lijst (bv., enz.): daar hoort de punt bij het woord."""
+    return {a.lower() for w in lijst("tk") if w["regel"] == "afkorting" for a in antwoorden(w)}
+
+
 def normaal(tekst):
-    """Zo kijken we een getypt woord na: kleine letters, zonder spaties rond, ’ wordt '."""
-    return " ".join((tekst or "").replace("’", "'").replace("‘", "'").lower().split())
+    """Zo kijken we een getypt woord na: kleine letters, zonder spaties rond, ’ wordt '. Een punt op het einde telt niet, behalve bij
+    een afkorting: een uit de lijst (bv.) of een met nog een punt (t.v.)."""
+    t = " ".join((tekst or "").replace("’", "'").replace("‘", "'").lower().split())
+    kaal = getypt_woord(t)
+    return t if "." in kaal or t in afkortingen() else kaal
 
 
 def antwoorden(w):

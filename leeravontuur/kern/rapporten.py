@@ -116,8 +116,8 @@ def maak_rapport(opslag, kind, periode):
         pv["juist"] += a["juist"]
         pv["tijd_ms"] += a["tijd_ms"]
         pv["modi"][a["modus"]] += 1
-        if a["diagnose"]:
-            r.denkfouten[a["diagnose"]] += 1
+        if fout := _denkfout(a):
+            r.denkfouten[fout] += 1
         extra = _extra(a)
         if extra.get("ls_stap"):  # de leerstof vervaagt (kern/vervagen.py): hoe gaat het zonder voorbeeld ernaast?
             ls = pv.setdefault("leerstof", Counter())
@@ -132,9 +132,14 @@ def maak_rapport(opslag, kind, periode):
             vs["meteen"] += bool(a["juist"] and extra.get("eerste_fout") is None)
             vs["klad"] += bool(extra.get("klad"))
             vs["klad_ok"] += bool(extra.get("klad_ok"))
-            if extra.get("klad_fout") and extra["klad_fout"] != a["diagnose"]:
+            if extra.get("klad_fout") and extra["klad_fout"] != fout:
                 r.denkfouten[extra["klad_fout"]] += 1
     return r
+
+
+def _denkfout(a):
+    """De denkfout van een bewaard antwoord, of None. Vóór 1.48.2 kreeg ook een juist antwoord er soms een: die telt niet."""
+    return None if a["juist"] else a["diagnose"]
 
 
 def _extra(a):
@@ -356,7 +361,7 @@ def exporteer(r, map_, indeling=None):
             w.writerow([a["tijdstip"].replace("T", " ")[:16], catalogus.naam(a["vaardigheid"]),
                         leerjaren.NAMEN.get(a["leerjaar"], a["leerjaar"]), MODI.get(a["modus"], a["modus"]),
                         a["vraag"], a["gegeven"], a.get("verwacht") or "", "ja" if a["juist"] else "nee",
-                        catalogus.denkfout(a["diagnose"]) if a["diagnose"] else "",
+                        catalogus.denkfout(_denkfout(a)) if _denkfout(a) else "",
                         f"{a['tijd_ms'] / 1000:.1f}".replace(".", ","), "ja" if a["hulp"] else "nee", vak, domein])
     txt_pad.write_text("\n".join(t for t, _ in regels(r, indeling)) + "\n", encoding="utf-8")
     return csv_pad, txt_pad
@@ -409,7 +414,7 @@ def antwoorden_lijst(opslag, kind_id, aantal=50):
             wanneer=_wanneer(a["tijdstip"]), juist=bool(a["juist"]), naam=naam(a["vaardigheid"]),
             vraag=vraag_netjes(a["vraag"]), gegeven=(a["gegeven"] or "").strip(),
             verwacht=(a.get("verwacht") or "").strip(),
-            denkfout=catalogus.denkfout(a["diagnose"]) if a["diagnose"] else "",
+            denkfout=catalogus.denkfout(_denkfout(a)) if _denkfout(a) else "",
             klad=[r for r in extra.get("klad", []) if isinstance(r, str)] if isinstance(extra, dict) else [],
             tijd_s=round((a["tijd_ms"] or 0) / 1000), hulp=bool(a["hulp"]),
             modus=MODI_RAPPORT.get(a["modus"], a["modus"]), leerjaar=a["leerjaar"],

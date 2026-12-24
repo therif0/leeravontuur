@@ -53,6 +53,13 @@ def lees_getal(tekst):
     return -Decimal(t) if negatief else Decimal(t)
 
 
+def met_punt_als_komma(tekst):
+    """'522.722' → 522,722: de andere lezing van een punt met 3 cijfers erachter (lees_getal leest 522722), of None. Het klavier rechts
+    geeft vaak een punt; Onderwerp.lees_vraag kiest deze lezing alleen als ze juist is."""
+    m = re.fullmatch(r"([-−]?)([1-9]\d{0,2}\.\d{3})[^\d.,]*", tekst.strip().replace(" ", ""))
+    return Decimal(("-" if m[1] else "") + m[2]) if m else None
+
+
 def fmt_groot(d):
     """Zoals fmt, maar met spaties tussen de duizendtallen: 47352 -> '47 352'."""
     tekst = fmt(d)

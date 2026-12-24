@@ -343,7 +343,7 @@ class WerkwoordInvoer(StapVoorStap):
 
     # ---- klaar --------------------------------------------------------------------------------------
     def klaar(self, getypt):
-        self.getypt = getypt.strip().lower()
+        self.getypt = W.getypt_woord(getypt)
         juist = self.W.nakijken(self.zin, self.getypt)
         namen = ", ".join(dict.fromkeys(NAAM.get(n, n) for n in self.pogingen))
         self.extra = {"werkwoord": 1, "tips": self.tips, "eerste_fout": self.eerste_fout,

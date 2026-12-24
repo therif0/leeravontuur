@@ -256,7 +256,7 @@ def maak_zin(w, vorm, rng=random, personen=PERSONEN, patronen=PATRONEN, omzetten
 
 def nakijken(zin, getypt):
     """Is de getypte vorm juist? Hoofdletters tellen niet; "rij" naast "rijd" mag (de lijst: ook)."""
-    getypt = (getypt or "").strip().lower()
+    getypt = getypt_woord(getypt)
     if getypt == zin.antwoord.lower():
         return True
     return zin.vorm == "tt" and zin.persoon in ("ik", "jij_inv") and getypt in zin.ww.get("ook", ())
@@ -433,11 +433,16 @@ def stappen(zin, stap_voor_stap=True):
     ]
 
 
+def getypt_woord(tekst):
+    """Een getypt woord om te vergelijken: kleine letters, één spatie, en een punt op het einde telt niet (gewoond. = gewoond)."""
+    return " ".join((tekst or "").lower().split()).rstrip(" .")
+
+
 def nakijken_stap(stap, antwoord):
     """Is het antwoord op deze stap juist? keuze en woord: het nummer; typ: het getypte woord."""
     if stap.soort in ("keuze", "woord"):
         return antwoord == stap.juist
-    return (antwoord or "").strip().lower() in stap.juist
+    return getypt_woord(antwoord) in stap.juist
 
 
 def diagnose_stap(zin, stap, antwoord):
@@ -450,7 +455,7 @@ def diagnose_stap(zin, stap, antwoord):
     if stap.naam in ("wie", "getal"):
         return "ws_onderwerp", "Zoek het onderwerp: wie of wat doet het? Kijk vlak voor en vlak na het gat."
     if stap.naam == "stam":
-        getypt = (antwoord or "").strip().lower()
+        getypt = getypt_woord(antwoord)
         if getypt == w["inf"]:
             return "ws_stam", "Dat is het hele werkwoord. De stam is de ik-vorm: ik …"
         if getypt == w["stam"] + "t" and not w["stam"].endswith("t"):
@@ -481,7 +486,7 @@ def diagnose_stap(zin, stap, antwoord):
 
 def diagnose_vorm(zin, getypt):
     """(code, wat het programma zegt) bij een fout getypte vorm, of None als de fout niet herkend is."""
-    getypt = (getypt or "").strip().lower()
+    getypt = getypt_woord(getypt)
     if not getypt or nakijken(zin, getypt):
         return None
     w, juist = zin.ww, zin.antwoord.lower()
@@ -839,8 +844,7 @@ class Werkwoordspelling(Onderwerp):
         return delen[1] if len(delen) == 3 and delen[0] == self.id and "/" in delen[1] else None
 
     def lees_vraag(self, v, tekst):
-        tekst = (tekst or "").strip().lower()
-        return tekst or None
+        return getypt_woord(tekst) or None
 
     def nakijken(self, v, getal):
         return nakijken(v.model, getal)

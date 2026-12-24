@@ -490,8 +490,7 @@ class VraagstukInvoer(Plaats):
         if not juist and self.eerste is None and self.tweede_kans:
             # eerste poging fout: een hulpje en klad maken
             self.eerste = self.antw.strip()
-            d = self.o.diagnose(self.v, getal)
-            hulp = d[1] if d else "Dat is nog niet juist."
+            hulp = self.o.hint_bij_fout(self.v, self.o.diagnose(self.v, getal))
             if not self.klad:
                 hulp += " Maak eens klad: duid eerst de gegevens aan en reken stap voor stap."
                 self.ga(LEES)

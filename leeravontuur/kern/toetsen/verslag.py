@@ -243,7 +243,7 @@ def exporteer(resultaten, map_, titel):
                 a = x.staat.antwoord or {}
                 w.writerow([r.kind.naam, r.afname.poging, x.nummer, M.naam(toets.matrijs.regels[x.stuk.regel]), reeks.vraagtekst(x.vraag),
                             a.get("gegeven", ""), x.vraag.verwacht, x.hoe, punten(x.punten), x.meest, x.reden,
-                            catalogus.denkfout(a["diagnose"]) if a.get("diagnose") else "", round(x.staat.tijd)])
+                            catalogus.denkfout(a["diagnose"]) if a.get("diagnose") and x.hoe == RS.FOUT else "", round(x.staat.tijd)])
     alles.write_text(json.dumps([_gegevens(r) for r in resultaten], ensure_ascii=False, indent=1), encoding="utf-8")
     return txt, tabel, alles
 

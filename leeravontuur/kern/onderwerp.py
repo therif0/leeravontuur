@@ -6,6 +6,7 @@ maakt voor de herhaalbak. De terminal (terminal/oefenaar.py) gebruikt alleen dez
 """
 
 import random
+import re
 from dataclasses import dataclass, field
 from decimal import Decimal
 from fractions import Fraction
@@ -13,9 +14,9 @@ from fractions import Fraction
 from . import foutlog, leerlijnen
 from .leerjaren import LEERJAREN, NAMEN
 from .modellen import LETTERS
-from .getal import ENKELVOUD, GetypteBreuk, fmt, fmt_breuk, lees_breuk, lees_getal
+from .getal import ENKELVOUD, GetypteBreuk, fmt, fmt_breuk, lees_breuk, lees_getal, met_punt_als_komma
 from .vaardigheden import DENKFOUTEN, Vaardigheid, registreer
-from .werkwijze import met_punt
+from .werkwijze import NOG_NIET, met_punt
 
 ONDERWERPEN = {}  # vaardigheid-id -> Onderwerp
 # vergelijken met ≤ en ≥ (bouwsteen B3, 0.46; een vraag met data["met_gelijk"]): zo typt het kind ze
@@ -139,6 +140,19 @@ class Onderwerp:
 
     def diagnose(self, v, getal):
         return None
+
+    def hint_bij_fout(self, v, d):
+        """Wat het kind leest vóór de tweede kans: de herkende denkfout (d van diagnose), zonder een zin met het antwoord."""
+        zinnen = re.split(r"(?<=[.!?]) (?=\S)", d[1]) if d else []
+        return " ".join(z for z in zinnen if not self.verklapt(v, z)) or NOG_NIET
+
+    @staticmethod
+    def verklapt(v, tekst):
+        """Staat het juiste antwoord in deze tekst, terwijl het niet in de vraag staat? Een antwoord van één teken telt niet: 5 staat
+        ook in "tel per 5"."""
+        antwoord = v.verwacht if isinstance(v.antwoord, str) or not v.eenheid else v.verwacht.rsplit(" ", 1)[0]
+        zoek = re.compile(rf"(?<![\w,/]){re.escape(antwoord)}(?![\w/]|,\d)", re.IGNORECASE)
+        return len(antwoord) > 1 and bool(zoek.search(tekst)) and not zoek.search(v.tekst)
 
     def oplossing(self, v):
         """De oplossing in klad-regels (kern.modellen.Oplossing, met kern.klad.stap en fout_pad), of None.
@@ -320,6 +334,8 @@ class Onderwerp:
         if v.invoer == "invultabel":  # "6 en 9": de lege cellen van de tabel, rij per rij
             from .modellen import lees_invul
             return lees_invul(tekst, len(v.model.lege()) if hasattr(v.model, "lege") else None)
+        if isinstance(v.antwoord, Decimal) and met_punt_als_komma(tekst) == v.antwoord:
+            return v.antwoord
         return self.lees(tekst)
 
     def onderwerp_van_sleutel(self, sleutel):
