@@ -74,6 +74,8 @@ class OpPapier(unittest.TestCase):
             VH.Drie("Voor {a}", "Hoeveel?", "euro", ("x", "x"))
         with self.assertRaises(TypeError):
             VH.Tabel("zakjes", "snoepjes", "")
+        for g1, g2, zin, vraag, _ in VH.RELATIEF:   # ook met de langste getallen op 2 regels
+            self.assertLessEqual(len(" ".join([zin.format(g=g1, a=99, n=99), zin.format(g=g2, a=99, n=99), vraag])), 108, vraag)
         hoogste = {(t.boven, t.onder): t.hoogste for t in VH.TABELLEN}
         soorten = set()
         for zaad in range(600):

@@ -72,7 +72,7 @@ SITUATIES = {
 }
 
 # verhoudingsgewijs: (groep 1, groep 2, zin met {g} {a} {n}, vraag, "evenveel"); samen hoogstens 2 regels
-RELATIEF = [("groep A", "groep B", "{g}: {a} meisjes, {n} kinderen.", "Waar zijn verhoudingsgewijs meer meisjes?",
+RELATIEF = [("kamp A", "kamp B", "{g}: {a} meisjes, {n} kinderen.", "Waar zijn verhoudingsgewijs meer meisjes?",
              "evenveel"),
             ("Lies", "Omar", "{g}: {a} keer raak op {n} schoten.", "Wie schoot verhoudingsgewijs het best?",
              "even goed"),
