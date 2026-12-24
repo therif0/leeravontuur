@@ -6,6 +6,7 @@ import textwrap
 from ...kern import avatar as A
 from ...kern import winkel as W
 from ...kern import instellingen, regelmaat, winkeltijd
+from ...kern.getal import met_eenheid
 from .. import avatar as AV
 from ..scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, TerugNaar, TijdOp
 
@@ -60,7 +61,7 @@ class AvatarSchermen:
             s.zones.voeg(3, 4, 16, 32, curses.KEY_RIGHT)
             x = 40
             s.put(3, x, self.kind.naam, "accent")
-            s.put(5, x, f"★ {self.saldo()} punten", "bold")
+            s.put(5, x, f"★ {met_eenheid(self.saldo(), 'punten')}", "bold")
             s.put(7, x, f"Gezichtje: {gezichten[i]}", "")
             s.put(8, x, "(klik op je avatar of gebruik ← →)", "dim")
             y = 10
@@ -152,7 +153,7 @@ class AvatarSchermen:
     def toonzaal(self, kr):
         while True:
             categorieen = list(W.CATEGORIEEN.items())
-            k = self.s.menu(kr, f"Wat wil je bekijken? (je hebt {self.saldo()} punten)",
+            k = self.s.menu(kr, f"Wat wil je bekijken? (je hebt {met_eenheid(self.saldo(), 'punten')})",
                             [(naam, _items(sum(len(W.catalogus(l)) for l in lagen)))
                              for naam, lagen in categorieen])
             if k is None:
@@ -185,7 +186,7 @@ class AvatarSchermen:
             s.cursor(False)
             s.nieuw(kr, knoppen)
             h, w = s.maat()
-            s.put(2, 4, f"Je hebt ★ {self.saldo()} punten. Kies iets om het te passen.", "bold")
+            s.put(2, 4, f"Je hebt ★ {met_eenheid(self.saldo(), 'punten')}. Kies iets om het te passen.", "bold")
             for i, item in enumerate(items):
                 y = 4 + i
                 status, rol = self.status(item, kast, bezit)
@@ -272,7 +273,7 @@ class AvatarSchermen:
             if antw is None:
                 return
             if antw == ch.antwoord:
-                self.melding(kr + [item.naam], [f"✔ Juist! Nog {ch.antwoord} punten sparen.", "",
+                self.melding(kr + [item.naam], [f"✔ Juist! Nog {met_eenheid(ch.antwoord, 'punten')} sparen.", "",
                                                 ch.lesje[1], "Oefenen maar!"])
             else:
                 self.melding(kr + [item.naam], [f"✘ Niet helemaal: het is {ch.antwoord}.", "", *ch.lesje])
@@ -294,7 +295,7 @@ class AvatarSchermen:
             return
         if juist:
             lof = "Goed dat je het nakeek!" if tweede else "Goed gerekend!"
-            regels = [f"✔ {lof} Je hebt nog {ch.antwoord} punten.", "", f"{item.naam} zit in je kast."]
+            regels = [f"✔ {lof} Je hebt nog {met_eenheid(ch.antwoord, 'punten')}.", "", f"{item.naam} zit in je kast."]
             k = self.s.menu(kr + [item.naam], f"Gekocht: {item.naam}! Meteen aantrekken?",
                             [("Ja, aantrekken", ""), ("Nee, later", "")], info=regels)
             if k == 0:

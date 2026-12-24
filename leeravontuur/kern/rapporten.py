@@ -13,6 +13,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from . import catalogus, herhaling, klok, leerjaren, regelmaat, vaardigheden, vervagen
+from .getal import met_eenheid
 from . import snelrekenen as SR
 
 DAGEN = ["ma", "di", "wo", "do", "vr", "za", "zo"]
@@ -158,7 +159,7 @@ def _duur(ms):
     if minuten < 1:
         return "minder dan een minuut"
     if minuten < 60:
-        return f"{minuten} minuten"
+        return met_eenheid(minuten, "minuten")
     return f"{minuten // 60} u {minuten % 60:02d} min"
 
 

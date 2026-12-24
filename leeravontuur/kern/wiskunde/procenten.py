@@ -244,7 +244,7 @@ class Omzetten(_Procenten):
 # ---- procent van een getal ----------------------------------------------------------------------------------
 
 GEHEEL_ZINNEN = ["{pct} % is {deel}. Hoeveel is 100 %?",
-                 "{pct} % van de kinderen komt met de fiets: dat zijn er {deel}. Hoeveel kinderen zijn er?",
+                 "{pct} % van de kinderen komt met de fiets: dat {zijn} er {deel}. Hoeveel kinderen zijn er?",
                  "Je spaarde al {pct} % van het geld voor een fiets: € {deel}. Hoeveel kost de fiets (in euro)?"]
 
 
@@ -272,7 +272,7 @@ class ProcentVan(_Procenten):
             zin = (data or {}).get("zin", rng.randrange(len(GEHEEL_ZINNEN)))
             d["zin"] = zin
             return Vraag(self.id, f"{self.id}:geheel:{pct}:{fmt(deel)}",
-                         GEHEEL_ZINNEN[zin].format(pct=pct, deel=fmt(deel)), D(totaal), data=d,
+                         GEHEEL_ZINNEN[zin].format(pct=pct, deel=fmt(deel), zijn="is" if deel == 1 else "zijn"), D(totaal), data=d,
                          model_na=Procentstrook(D(totaal), D(pct), toon_deel=True))
         if soort == "welk_procent":
             return Vraag(self.id, f"{self.id}:welk_procent:{fmt(deel)}/{totaal}",

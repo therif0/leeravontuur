@@ -486,7 +486,8 @@ class Aftrekken(_MetFoutenjager):
         regels = ["Begin rechts. Is het bovenste cijfer te klein, leen dan 1 bij de kolom links:"]
         for k, boven, onder, leen, leent, schrijf in aftrek_kolommen(*self.ab(v)):
             if leent:
-                regels.append(f"  {_kol(k)}: {boven - leen} − {onder} kan niet → leen: "
+                waarom = f"{boven - leen} − {onder} kan niet" if boven >= leen else "van 0 kan je niets uitlenen"
+                regels.append(f"  {_kol(k)}: {waarom} → leen: "
                               f"{boven - leen + 10} − {onder} = {schrijf}")
         regels.append(f"Uitkomst: {v.verwacht}. Controle: {v.verwacht} + {fmt(self.ab(v)[1])} = {fmt(self.ab(v)[0])}.")
         return regels[:6]

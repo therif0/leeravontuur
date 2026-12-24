@@ -11,6 +11,7 @@ from ...kern import niet_geleerd as NG
 from ...kern import voor_jou as VJ
 from ...kern import voorstel as VS
 from ...kern.frans import uit_het_hoofd as UH
+from ...kern.getal import met_eenheid
 from ...kern.instellingen import MAX_TITEL, STRAFFEN
 from ...kern.paden import documenten_map
 from ...kern.taal import zelf_schrijven as ZS
@@ -267,7 +268,7 @@ class Ouderdeel:
             if self.app.demo:
                 info.append(NIETS_BEWAARD)
             elif lic.bijna_op:
-                info.append(f"! De licentie loopt af op {licentie._datum(lic.tot)} (nog {lic.dagen_over} dagen).")
+                info.append(f"! De licentie loopt af op {licentie._datum(lic.tot)} (nog {met_eenheid(lic.dagen_over, 'dagen')}).")
             k = self.s.menu(KR, "Ouder/leraar", [(label, uitleg) for label, uitleg, _ in keuzes], info=info)
             if k is None or keuzes[k][2] is None:
                 return
@@ -483,7 +484,7 @@ class Ouderdeel:
             s.put(y + 10, x, "Gekleurde dagen: er werd geoefend.", "dim")
             for i, d in enumerate(sorted(dagen)[:8]):
                 n, j = dagen[d]
-                s.put(y + 11 + i, x + 2, f"{d:02d}/{maand:02d}: {n} vragen, {round(100 * j / n)} % juist", "")
+                s.put(y + 11 + i, x + 2, f"{d:02d}/{maand:02d}: {met_eenheid(n, 'vragen')}, {round(100 * j / n)} % juist", "")
             k = s.toets()
             if k == ESC:
                 return
@@ -663,7 +664,7 @@ class Ouderdeel:
             if kind is None:
                 return
             while True:
-                regels = [(f"{kind.naam} heeft {self.o.punten_saldo(kind.id)} punten.", "accent"), ("", ""),
+                regels = [(f"{kind.naam} heeft {met_eenheid(self.o.punten_saldo(kind.id), 'punten')}.", "accent"), ("", ""),
                           ("LAATSTE WIJZIGINGEN", "accent")]
                 regels += rapporten.punten_regels(self.o, kind.id, 30)  # met de vraag en het antwoord (#24)
                 if len(regels) == 3:

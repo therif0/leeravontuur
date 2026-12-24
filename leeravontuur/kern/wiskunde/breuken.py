@@ -65,7 +65,7 @@ def _gelijknamig_tekst(fs):
     """'1/2 = 3/6 en 1/3 = 2/6' (met de kleinste gemeenschappelijke noemer)."""
     k = math.lcm(*(f.denominator for f in fs))
     delen = [f"{_b(f)} = {f.numerator * (k // f.denominator)}/{k}" for f in fs if f.denominator != k]
-    return k, " en ".join(delen)
+    return k, " en ".join(delen).replace("-", "−")
 
 
 def balken_gelijknamig(fs):
@@ -547,8 +547,8 @@ class Optellen(_Breuken):
             regels.append(f"Maak eerst gelijknamig (noemer {k}): {tekst}.")
         tx, ty = x * k, y * k
         uit = v.antwoord
-        som = f"{tx + ty if op == '+' else tx - ty}/{k}"
-        regels.append(f"{tx}/{k} {op} {ty}/{k} = {som}" + (f" = {v.verwacht}" if v.verwacht != som else "") + ".")
+        van, bij, som = (f"{n}/{k}".replace("-", "−") for n in (tx, ty, tx + ty if op == "+" else tx - ty))
+        regels.append(f"{van} {op} {bij} = {som}" + (f" = {v.verwacht}" if v.verwacht != som else "") + ".")
         if uit.denominator != k and v.data.get("vereenvoudigd"):
             regels.append("Vereenvoudig op het einde zo ver mogelijk.")
         return regels
@@ -659,7 +659,7 @@ class BreukVan(_Breuken):
         x, y = F(v.data["x"]), F(v.data["y"])
         a, n1, c, n2 = x.numerator, x.denominator, y.numerator, y.denominator
         uit = F(a * c, n1 * n2)
-        return [f"Groen: {a} van de {n1} rijen, links van de lijn. Dat zijn {a * c} van de {n1 * n2} vakjes.",
+        return [f"Groen: {a} van de {n1} rijen, links van de lijn. Dat {'is' if a * c == 1 else 'zijn'} {a * c} van de {n1 * n2} vakjes.",
                 f"{_b(x)} × {_b(y)} = {a * c}/{n1 * n2}" + (f" = {_b(uit)}." if uit.denominator != n1 * n2 else ".")]
 
     def uitleg(self, v):

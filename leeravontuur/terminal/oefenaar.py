@@ -16,6 +16,7 @@ from ..kern import badges, herhaling, leerjaren, lopend, reeks, selectie
 from ..kern import punten as P
 from ..kern import vervagen as VV
 from ..kern.frans import taalniveau as FT
+from ..kern.getal import met_eenheid
 from ..kern.klad import analyseer
 from ..kern.rapporten import seconden
 from ..kern.werkwijze import LOF, MEER_HULP, bewaard_tekst, tip_titel
@@ -657,7 +658,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
         if wacht:
             regels.append(wacht)
         elif self.verdiend:
-            regels.append((f"★ Je verdiende {self.verdiend} punten. Je hebt er nu "
+            regels.append((f"★ Je verdiende {met_eenheid(self.verdiend, 'punten')}. Je hebt er nu "
                            f"{self.app.opslag.punten_saldo(self.app.kind.id)}.", "accent"))
         if self.in_een_keer:
             regels.append((f"In één keer afgemaakt: {self.in_een_keer} punten extra (al meegeteld).", "goed"))

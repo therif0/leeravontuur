@@ -331,7 +331,8 @@ class Rest(Structuur):
         if variant == "over":
             b.stap("rest", ["n", "b"], "r", "het aantal {ding.mv} dat overblijft",
                    "Deel: wat er overblijft na het delen, is de rest.",
-                   "{n} : {b} = {q} rest {r}: er blijven er {r} over.".replace("{q}", str(q)).replace("{r}", str(r)))
+                   "{n} : {b} = {q} rest {r}: er {blijft} er {r} over.".replace("{blijft}", "blijft" if r == 1 else "blijven")
+                   .replace("{q}", str(q)).replace("{r}", str(r)))
             b.kan(0, x - 1, "Wat overblijft, is minder dan wat {op} één {houder.enk} past.")
             return
         b.stap("heel", ["n", "b"], "q", "het aantal volle {houder.mv}",
@@ -1207,10 +1208,9 @@ ENKELVOUD = {w["mv"]: w["enk"] for w in _alle_woorden(WERELDEN)} | getal.ENKELVO
 
 def _bij_een(voor, na):
     """'Er blijven {?} appels over.' wordt bij 1: 'Er blijft {?} appel over.'"""
+    voor = re.sub(r"^(Er|Dat) (blijven|zijn)\b", lambda x: f"{x[1]} {'blijft' if x[2] == 'blijven' else 'is'}", voor)
     mv = next((m for m in sorted(ENKELVOUD, key=len, reverse=True) if re.match(rf" {re.escape(m)}\b", na)), None)
-    if mv is None:
-        return voor, na
-    return re.sub(r"^Er (blijven|zijn) $", lambda x: {"blijven": "Er blijft ", "zijn": "Er is "}[x[1]], voor), f" {ENKELVOUD[mv]}{na[len(mv) + 1:]}"
+    return voor, f" {ENKELVOUD[mv]}{na[len(mv) + 1:]}" if mv else na
 
 
 def antwoordzin(model, waarde):

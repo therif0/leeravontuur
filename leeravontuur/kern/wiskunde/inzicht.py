@@ -288,6 +288,8 @@ def maak_welke_plusmin(oid, rng, op_vast=None):
     for _ in range(50):
         c, rond = rng.choice([1, 2]), rng.choice([100, 200, 50])
         n, a = rond - c, rng.randint(120, 499)
+        if op == "−" and a < n:         # nooit onder 0
+            continue
         if op == "+":
             juist = f"{a} + {rond} − {c}"
             fout = [f"{a} + {rond} + {c}", f"{a} − {rond} + {c}", f"{a - c} + {rond} + {c}"]

@@ -2,6 +2,7 @@
 
 from ...kern import punten as P
 from ...kern.bewaarvorm import Onleesbaar
+from ...kern.getal import met_eenheid
 from ...kern.instellingen import WINKEL_DICHT
 from ...kern.toetsen import aanpassing as AP
 from ...kern.toetsen import afname as AF
@@ -110,7 +111,7 @@ class ToetsStart:
     def regels(self, stand):
         n = len(self.p.toets.vragen)
         tijd = f"{self.limiet} minuten" if self.limiet else "zonder tijdslimiet"
-        uit = [(self.matrijs.titel, "bold"), (self.app.kind.naam, "accent"), ("", ""), (f"{n} vragen · {tijd}", "")]
+        uit = [(self.matrijs.titel, "bold"), (self.app.kind.naam, "accent"), ("", ""), (f"{met_eenheid(n, 'vragen')} · {tijd}", "")]
         if stand == PB.VROEG:
             uit.append((f"Deze toets begint om {uur(PB.moment(self.p.van))}", ""))
         elif stand == PB.LAAT:
@@ -138,7 +139,7 @@ class ToetsStart:
         if over is None:
             return self.limiet, reden
         k = self.s.menu(self.kr, "Hoeveel tijd?", [("Volle tijd", f"{self.limiet} minuten"),
-                                                   ("Stoppen samen met de klas", f"nog {over} minuten")])
+                                                   ("Stoppen samen met de klas", f"nog {met_eenheid(over, 'minuten')}")])
         return None if k is None else (self.limiet if k == 0 else over, reden)
 
     # ---- een onderbroken toets ----

@@ -12,6 +12,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import avatar as A
+from .getal import met_eenheid, telt
 from .leerjaren import LEERJAREN
 
 BESTAND = Path(__file__).resolve().parent.parent / "inhoud" / "avatar" / "winkel.json"
@@ -114,22 +115,22 @@ def challenge(saldo, prijs, leerjaar, rng=random):
         k = rng.choice(kortingen)
         betalen = prijs - prijs * k // 100
         return Challenge(
-            f"Vandaag {k} % korting! Het kost normaal {prijs} punten. Je hebt {saldo} punten. "
+            f"Vandaag {k} % korting! Het kost normaal {prijs} punten. Je hebt {met_eenheid(saldo, 'punten')}. "
             f"Hoeveel punten heb je over na de aankoop?",
             saldo - betalen, betalen,
             [f"{k} % van {prijs} = {prijs} × {k} : 100 = {prijs * k // 100} punten korting.",
              f"Je betaalt dus {prijs} − {prijs * k // 100} = {betalen} punten.",
              *_lesje_aftrekken(saldo, betalen)])
-    return Challenge(f"Je hebt {saldo} punten. Dit kost {prijs} punten. Hoeveel punten heb je over?",
+    return Challenge(f"Je hebt {met_eenheid(saldo, 'punten')}. Dit kost {prijs} punten. Hoeveel punten heb je over?",
                      saldo - prijs, prijs, _lesje_aftrekken(saldo, prijs))
 
 
 def spaar_vraag(saldo, prijs):
     """Als het kind te weinig punten heeft: hoeveel moet je nog sparen?"""
-    return Challenge(f"Je hebt {saldo} punten. Dit kost {prijs} punten. Hoeveel punten moet je nog sparen?",
+    return Challenge(f"Je hebt {met_eenheid(saldo, 'punten')}. Dit kost {prijs} punten. Hoeveel punten moet je nog sparen?",
                      prijs - saldo, 0, [f"{prijs} − {saldo} = {prijs - saldo}",
-                                        f"Nog {prijs - saldo} punten, dat is ongeveer "
-                                        f"{-(-(prijs - saldo) // 10)} juiste antwoorden."])
+                                        f"Nog {met_eenheid(prijs - saldo, 'punten')}, dat is ongeveer "
+                                        f"{telt(-(-(prijs - saldo) // 10), 'juist antwoord', 'juiste antwoorden')}."])
 
 
 # ---- kopen en leveren -------------------------------------------------------------

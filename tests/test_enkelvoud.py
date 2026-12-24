@@ -15,6 +15,7 @@ from leeravontuur.terminal import curriculum as CU
 
 ZAADJES = 40
 # een los getal 1 (geen deel van een som, breuk, kommagetal of uur) met een woord op -en, -s of 's erna
+FOUT_WERKWOORD = re.compile(r"\b(?:zijn|blijven)(?: er)? 1(?![\d.,/])(?! [+−×:])")
 FOUT = re.compile(r"(?<![\d.,/])(?<![\d:×=+−-] )1 ([a-zé]+(?:en|s|'s))\b")
 GEEN_MEERVOUD = {"is", "waren", "plaats", "augustus", "verlies", "symmetrieas", "miljoen", "les", "glas", "mens", "doos", "fles", "reis", "bus", "tas", "keuken", "examen"}
 
@@ -37,6 +38,7 @@ class TestEnkelvoud(unittest.TestCase):
                         for t in teksten(M.maak(r, jaar, niveau, zaad), o):
                             t = t if isinstance(t, str) else " ".join(map(str, t))
                             fouten |= {m.group() for m in FOUT.finditer(t) if m[1] not in GEEN_MEERVOUD}
+                            fouten |= {m.group() for m in FOUT_WERKWOORD.finditer(t)}
             self.assertEqual(fouten, set(), M.naam(r))
 
     def test_woorden(self):
@@ -67,6 +69,7 @@ class TestEnkelvoud(unittest.TestCase):
             return vraagstukken.antwoordzin(Verhaal([], {}, [], "", [], (voor, na)), Decimal(n))
         self.assertEqual(zin(1, "Er blijven ", " bezoekers over."), "Er blijft 1 bezoeker over.")
         self.assertEqual(zin(2, "Er blijven ", " bezoekers over."), "Er blijven 2 bezoekers over.")
+        self.assertEqual(zin(1, "Dat zijn er ", " meer."), "Dat is er 1 meer.")
         self.assertEqual(zin(1, "Noor legt ", " km af."), "Noor legt 1 km af.")
 
 

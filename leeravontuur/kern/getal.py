@@ -25,7 +25,8 @@ def telt(n, een, meer):
 
 
 # de eenheden die een gewoon woord zijn: na 1 komt het enkelvoud ("cm", "euro" en "uur" veranderen niet)
-ENKELVOUD = {"bezoekers": "bezoeker", "boeken": "boek", "dagen": "dag", "kinderen": "kind", "maanden": "maand", "punten": "punt", "weken": "week"}
+ENKELVOUD = {"bezoekers": "bezoeker", "boeken": "boek", "dagen": "dag", "kinderen": "kind", "maanden": "maand", "minuten": "minuut", "punten": "punt",
+              "vragen": "vraag", "weken": "week"}
 
 
 def met_eenheid(n, eenheid):

@@ -19,6 +19,7 @@ import time
 from . import badges, klok, reeks
 from . import punten as P
 from .bewaarvorm import Onleesbaar, pak, pak_uit
+from .getal import met_eenheid
 from .onderwerp import ONDERWERPEN
 from .opslag import _nieuw_id
 from .wiskunde import eenheden as E
@@ -95,7 +96,7 @@ class Stand:
 
     @property
     def wacht_tekst(self):
-        return f"Je reeks wacht op je, met {self.pot} punten in de pot." if self.pot else "Je reeks wacht op je."
+        return f"Je reeks wacht op je, met {met_eenheid(self.pot, 'punten')} in de pot." if self.pot else "Je reeks wacht op je."
 
     @property
     def bijna(self):

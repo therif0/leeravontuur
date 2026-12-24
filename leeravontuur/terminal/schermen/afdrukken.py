@@ -6,6 +6,7 @@ from dataclasses import replace
 from ...kern import blad as B
 from ...kern import leerjaren, verfijnen
 from ...kern import logo as LG
+from ...kern.getal import met_eenheid
 from ...kern.paden import documenten_map
 from ...papier import openen, pagina
 from .. import curriculum as CU
@@ -224,7 +225,7 @@ class Afdrukken:
             self.ouder.melding("Een blad opnieuw", [f"✘ {e}"])
             return
         sel = 3
-        melding = f"{leerjaren.NAMEN[blad.keuze.leerjaar]} · {leerjaren.NIVEAUS[blad.keuze.niveau][0]} · {blad.aantal} vragen"
+        melding = f"{leerjaren.NAMEN[blad.keuze.leerjaar]} · {leerjaren.NIVEAUS[blad.keuze.niveau][0]} · {met_eenheid(blad.aantal, 'vragen')}"
         melding += f" · {blad.verfijning}" if blad.verfijning else ""
         while True:
             k = self.ouder.lijst(kr, blad.titel, [*self.uitzicht(blad.keuze.drillen), ("Maak het blad", "precies dezelfde vragen")], sel, melding)
@@ -268,7 +269,7 @@ class Afdrukken:
     def toon(self, blad, pad, open_, fouten=()):
         regels = [("✔ Het blad opent in de browser. Druk het daar af (Ctrl+P), of bewaar het als pdf." if open_ else
                    "✔ Het blad is klaar. Open dit bestand in een browser om het af te drukken:", "goed"), ("", ""), (str(pad), "accent"), ("", ""),
-                  (f"{blad.titel} · {leerjaren.NAMEN[blad.keuze.leerjaar]} · {blad.aantal} vragen", ""),
+                  (f"{blad.titel} · {leerjaren.NAMEN[blad.keuze.leerjaar]} · {met_eenheid(blad.aantal, 'vragen')}", ""),
                   *([(f"Verfijnd: {blad.verfijning}", "")] if blad.verfijning else []), (f"Code: {blad.code}", "accent"), ("", ""),
                   ("Met de code maak je later precies hetzelfde blad opnieuw. Ze staat ook in de lijst bij Een blad opnieuw.", "dim"),
                   ("Een blad mag je vrij kopiëren.", "dim")]
