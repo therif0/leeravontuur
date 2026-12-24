@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -134,10 +134,20 @@ class TestSchakelaar(unittest.TestCase):
     def test_de_klok_terugzetten_helpt_niet(self):
         with mock.patch.object(licentie, "ACTIEF", True):
             licentie.bewaar(self.o, sleutel(), PUBLIEK)
-            klok.zet(datetime(2027, 9, 5, 10, 0).astimezone())  # na het einde
+            for dag in range(0, 280, 7):   # wie gewoon oefent
+                klok.zet(datetime(2026, 12, 4, 10, 0).astimezone() + timedelta(days=dag))
+                licentie.status(self.o, PUBLIEK)
             self.assertEqual(licentie.status(self.o, PUBLIEK).reden, "verlopen")
             klok.zet(datetime(2027, 1, 5, 10, 0).astimezone())  # de klok teruggezet
             self.assertEqual(licentie.status(self.o, PUBLIEK).reden, "verlopen")
+
+    def test_een_klok_die_even_voorliep(self):
+        with mock.patch.object(licentie, "ACTIEF", True):
+            licentie.bewaar(self.o, sleutel(), PUBLIEK)
+            klok.zet(datetime(2028, 12, 4, 10, 0).astimezone())
+            self.assertEqual(licentie.status(self.o, PUBLIEK).reden, "verlopen")
+            klok.zet(datetime(2026, 12, 5, 10, 0).astimezone())
+            self.assertTrue(licentie.status(self.o, PUBLIEK).geldig)
 
     def test_rare_datum_in_de_opslag(self):
         with mock.patch.object(licentie, "ACTIEF", True):

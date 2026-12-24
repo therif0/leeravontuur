@@ -77,6 +77,10 @@ class Ouderdeel:
 
     def toegang(self):
         opgeslagen = self.o.ouder_wachtwoord()
+        if not self.o.leest:
+            self.melding("Nu even niet", ["✘ De gegevens zijn nu niet te lezen. Misschien gebruikt een ander programma ze.",
+                                          "Wacht even en probeer opnieuw."])
+            return False
         if not opgeslagen and self.app.demo:   # niets te beschermen: meteen tonen wat de volwassene ziet
             return True
         if not opgeslagen:

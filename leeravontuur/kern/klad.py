@@ -94,8 +94,8 @@ class KladRegel:
 
 # ---- lezen ---------------------------------------------------------------------------------------------
 
-def _tokens(tekst):
-    """Lijst van (soort, waarde, tekst): getal, op, (, ), =, ≈, %, eenheid, woord, rest."""
+def _tokens(tekst, klok=True):
+    """klok = 20:10 is een tijdstip (anders een deling). Lijst van (soort, waarde, tekst): getal, op, (, ), =, ≈, %, eenheid, woord, rest."""
     uit, i, t = [], 0, tekst
     while i < len(t):
         c = t[i]
@@ -104,7 +104,7 @@ def _tokens(tekst):
             continue
         if c.isdecimal():  # niet isdigit: dan telt ook ² als cijfer, en dat leest de regex niet (een crash)
             k = re.match(r"(\d{1,2})(?::(\d{2})(?:\s*u(?![A-Za-z]))?|\.(\d{2})\s*u(?![A-Za-z]))(?![\d.,])", t[i:])
-            if k and int(k.group(1)) < 24 and int(k.group(2) or k.group(3)) < 60:  # een tijdstip: 9.45 u of 9:45
+            if k and (klok or "u" in k.group(0)) and int(k.group(1)) < 24 and int(k.group(2) or k.group(3)) < 60:  # een tijdstip: 9.45 u of 9:45
                 uit.append(("tijdstip", int(k.group(1)) * 60 + int(k.group(2) or k.group(3)), k.group(0)))
                 i += len(k.group(0))
                 continue
@@ -358,7 +358,24 @@ def _netjes(tokens):
 
 
 def lees_regel(tekst):
-    """Leest en kijkt één kladregel na → KladRegel."""
+    """Leest en kijkt één kladregel na → KladRegel. 20:10 kan een uur zijn of een deling. Klopt de regel niet als uur, dan is
+    het een deling als ze zo wel klopt, of als er maar één zo'n getal staat en de andere kant een gewoon getal is (20:10 = 3)."""
+    regel = _lees_regel(tekst)
+    if regel.juist or not re.search(r"\d:\d\d", tekst or ""):
+        return regel
+    deling = _lees_regel(tekst, klok=False)
+    if deling.juist or deling.leesbaar and _is_deling(tekst):
+        return deling
+    return regel
+
+
+def _is_deling(tekst):
+    delen = [[x[0] for x in _tokens(d) or ()] for d in re.split("[=≈]", tekst)]
+    return (sum(d.count("tijdstip") for d in delen) == 1
+            and any(d and set(d) <= {"getal", "op", "(", ")"} for d in delen))
+
+
+def _lees_regel(tekst, klok=True):
     regel = KladRegel(tekst)
     t = (tekst or "").strip()
     if not t:
@@ -370,7 +387,7 @@ def lees_regel(tekst):
     m = re.match(r"\s*([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ ]*?)\s*:\s*(?=\S)", t)
     if m and not re.search(r"\d", m.group(1)):
         regel.label, t = m.group(1), t[m.end():]
-    tokens = _tokens(t)
+    tokens = _tokens(t, klok)
     if tokens is None:
         regel.leesbaar = False
         regel.melding = "Dit kan ik niet lezen. Gebruik getallen en + - x : ="
@@ -451,7 +468,7 @@ def lees_regel(tekst):
     fout = next((s for s in regel.schakels if not s.juist), None)
     if fout:
         regel.melding = rekenfout_tekst(fout)
-        if tijd or re.search(r"\d[.:]\d{2}", t):
+        if tijd or klok and re.search(r"\d[.:]\d{2}", t):
             regel.melding += " Een uur heeft 60 minuten, geen 100."
     return regel
 

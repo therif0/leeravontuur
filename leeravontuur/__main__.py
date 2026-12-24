@@ -177,6 +177,7 @@ def main(argv=None):
     import locale
 
     from .kern import demo as DM
+    from .kern import slot
     from .kern.opslag import Opslag
     from .terminal import venstermaat
 
@@ -204,7 +205,10 @@ def main(argv=None):
     if not demo:
         if not alleen_open():
             return 0
-        code, demo = speel(Opslag.open(), voorrang, args)
+        try:
+            code, demo = speel(Opslag.open(), voorrang, args)
+        finally:
+            slot.geef_vrij()
     if demo:
         with DM.zonder_sporen():
             code, _ = speel(Opslag(), voorrang, args, demo=True)
@@ -215,21 +219,18 @@ def main(argv=None):
 def alleen_open():
     """Neemt het slot (kern/slot.py). False als het programma al open is en de gebruiker niet toch wil starten."""
     from .kern import slot
-    al_open = slot.bezet()
-    if al_open:
-        print(f"{NAAM} staat al open ({al_open}).")
-        if slot.met_toets():
-            print("Er loopt een toets. Maak die eerst af.")
-            return False
-        print("Twee keer tegelijk openen kan antwoorden doen verloren gaan.")
-        try:
-            antwoord = input("Toch starten? Typ j en Enter (anders stopt het): ") if sys.stdin.isatty() else "j"
-        except EOFError:
-            antwoord = ""
-        if antwoord.strip().lower() not in ("j", "ja"):
-            return False
-    slot.neem()
-    return True
+    if slot.neem():
+        return True
+    print(f"{NAAM} staat al open ({slot.bezet() or 'al een tijdje'}).")
+    if slot.met_toets():
+        print("Er loopt een toets. Maak die eerst af.")
+        return False
+    print("Twee keer tegelijk openen kan antwoorden doen verloren gaan.")
+    try:
+        antwoord = input("Toch starten? Typ j en Enter (anders stopt het): ") if sys.stdin.isatty() else "j"
+    except EOFError:
+        antwoord = ""
+    return antwoord.strip().lower() in ("j", "ja")
 
 
 def speel(opslag, voorrang, args, demo=False):

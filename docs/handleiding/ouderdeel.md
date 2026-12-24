@@ -116,7 +116,7 @@ Kies een kind. Met `↑` `↓` en Enter wijzig je een instelling:
 | **Dagdoel en winkel › Tijd in de winkel en de kast** | Hoelang de winkel en de kast samen open zijn per dag: 3, 5 (standaard), 10 of 15 minuten, of geen grens. |
 | **Dagdoel en winkel › Winkel: 2x een foute som** | Wat er gebeurt als het kind bij het kopen 2 keer een foute som maakt: pakje na 10 juiste antwoorden, pakje na 15 minuten oefenen, 5 punten verzendkosten of geen straf. Zie [de winkel](avatar-en-winkel.md#kopen-eerst-even-rekenen). |
 | **Gegevens exporteren** | Alle antwoorden ooit, als `.csv` en `.json` (in Documenten/Leeravontuur). |
-| **Alles van dit kind wissen** | Het account, de instellingen, alle antwoorden en opmerkingen, en zijn regels in het gebruikslog. Typ ter controle de naam van het kind. Dit kan niet ongedaan gemaakt worden: exporteer eerst. |
+| **Alles van dit kind wissen** | Het account, de instellingen, alle antwoorden en opmerkingen, en zijn regels in het gebruikslog, ook in de reservekopieën. Rapporten die je zelf bewaarde en het werk in een gedeelde toetsmap blijven staan. Typ ter controle de naam van het kind. Dit kan niet ongedaan gemaakt worden: exporteer eerst. |
 
 **Voor een klas** (onderaan de lijst met kinderen) zet voor alle kinderen samen de *klasstand* aan of uit: de avatar blijft, maar de winkel en de
 kast zijn dicht en er beweegt niets. Daarna kan je per kind nog iets veranderen. Komt er later een kind bij, kies het dan nog eens.

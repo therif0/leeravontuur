@@ -135,17 +135,18 @@ def spaar_vraag(saldo, prijs):
 # ---- kopen en leveren -------------------------------------------------------------
 
 def koop(opslag, kind_id, item, betalen, challenge_juist, straf="pakje"):
-    """Betaalt en zet het item in de kast (of onderweg). Geeft de levering (None = meteen)."""
-    opslag.punten_bij(kind_id, -betalen, f"gekocht: {item.naam}")
+    """Betaalt en zet het item in de kast (of onderweg), samen of helemaal niet. Geeft de levering (None = meteen)."""
     levering = None
     if not challenge_juist:
         if straf == "pakje":
             levering = {"soort": "pakje", "nodig": PAKJE_JUIST}
         elif straf == "tijd":
             levering = {"soort": "tijd", "minuten": PAKJE_MINUTEN}
-        elif straf == "kosten":
+    with opslag.samen():
+        opslag.punten_bij(kind_id, -betalen, f"gekocht: {item.naam}")
+        if not challenge_juist and straf == "kosten":
             opslag.punten_bij(kind_id, -VERZENDKOSTEN, "verzendkosten (foute som in de winkel)")
-    opslag.zet_bezit(kind_id, item.laag, item.sleutel, betalen, levering is None, levering, challenge_juist)
+        opslag.zet_bezit(kind_id, item.laag, item.sleutel, betalen, levering is None, levering, challenge_juist)
     return levering
 
 

@@ -335,21 +335,14 @@ class HetToezicht(Toezicht):
         with tempfile.TemporaryDirectory() as map_:
             map_ = Path(map_)
             slot.neem(map_)
-            self.addCleanup(slot.geef_vrij, map_)
             slot.zet_toets(True, map_)
-            tekst = (map_ / slot.BESTAND).read_text()
-            (map_ / slot.BESTAND).write_text(tekst.replace(tekst.split()[0], "1"))   # een ander programma dat draait
-            with mock.patch.object(slot, "_draait", return_value=True):
-                self.assertTrue(slot.met_toets(map_))
-                self.assertIn("sinds", slot.bezet(map_))
-            with mock.patch.object(slot, "_draait", return_value=False):   # na een crash niet voor altijd dicht
-                self.assertFalse(slot.met_toets(map_))
-            (map_ / slot.BESTAND).write_text(tekst)
+            self.assertTrue((map_ / slot.BESTAND).read_text().endswith(slot.TOETS))   # een 2de programma: tests/test_scherpe_grenzen.py
             slot.zet_toets(False, map_)
             self.assertFalse((map_ / slot.BESTAND).read_text().endswith(slot.TOETS))
+            slot.geef_vrij(map_)
 
     def test_een_2de_venster_wordt_geweigerd(self):
-        with mock.patch.object(slot, "bezet", return_value="sinds 9:00"), mock.patch.object(slot, "met_toets", return_value=True), \
+        with mock.patch.object(slot, "neem", return_value=False), mock.patch.object(slot, "met_toets", return_value=True), \
                 mock.patch("builtins.print") as zegt:
             self.assertFalse(main.alleen_open())
         self.assertIn("Er loopt een toets", str(zegt.call_args_list))

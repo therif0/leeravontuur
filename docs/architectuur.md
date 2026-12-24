@@ -66,7 +66,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     meldt het zelf met `app.gebruik.onderwerp(id)`.
   - Vangnet: een fout in een scherm → `App.oeps` (fouten.log via `kern/foutlog.py`, terug naar het hoofdmenu).
     `--debug` of `LEERAVONTUUR_DEBUG=1` zet het vangnet uit. In een test met `terminal/nepscherm.py` staat het altijd uit (`foutlog.streng`): een
-    onverwachte fout maakt de test rood. Test je het vangnet zelf: `mock.patch.object(foutlog, "streng", False)`. Slotbestand tegen twee keer openen: `kern/slot.py`.
+    onverwachte fout maakt de test rood. Test je het vangnet zelf: `mock.patch.object(foutlog, "streng", False)`. Slotbestand tegen twee keer openen: `kern/slot.py` (het besturingssysteem houdt het vast, dus na een crash of stroompanne is het vrij). `Opslag.leest` is False als lezen niet lukte: niets gevonden is iets anders dan niet kunnen lezen.
   - `tests/test_stabiliteit.py` (elke generator × elk leerjaar, herhaling over leerjaren, databank, vangnet en de
     aapjestest) moet groen blijven. Langer zoeken: `LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=40` en
     `LEERAVONTUUR_AAP_RONDES=15`. In de CI krijgt elke run nieuwe zaadjes (`tests/ci.py`); naspelen met `LEERAVONTUUR_AAP_BEGIN`, het getal staat in de log.
@@ -194,7 +194,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   van `kern/verhaal.py`). De foute paden (denkfouten) volgen automatisch uit de stappen; het klad leest
   `kern/klad.py`. Het onderwerp (voor herhaling) is de structuur, zodat herhalen een andere wereld geeft. `Verhaal.soort`
   (`getal`, `klok`, `duur`) zegt hoe het antwoord gelezen wordt; tijd rekent in minuten, en het klad kent
-  tijdstippen (`9.45 u`, `9:45`). Invoer
+  tijdstippen (`9.45 u`, `9:45`; `20:10 = 2` is een deling). Invoer
   `"vraagstuk"` = `terminal/vraagstuk.py` (4 stappen). Haakjes in de Oefenaar voor zo'n invoer-object:
   `geen_tweede_kans` (het object kijkt zelf na), `vraag_is_zin` (geen " ?" in het rapport), `extra` (bewaard bij het
   antwoord en gebruikt voor de punten) en `uitleg_na`. `tests/test_vraagstukken.py` maakt elke structuur in elk leerjaar en kijkt na
