@@ -48,6 +48,14 @@ def _berekening_in(regel, zo):
     return len(delen) >= 2 and " = ".join(delen[:2]) in zo
 
 
+def verklapt(v, tekst):
+    """Staat het juiste antwoord van v in deze tekst, terwijl het niet in de vraag staat? Een antwoord van één teken telt niet: 5 staat
+    ook in "tel per 5"."""
+    antwoord = v.verwacht if isinstance(v.antwoord, str) or not v.eenheid else v.verwacht.rsplit(" ", 1)[0]
+    zoek = re.compile(rf"(?<![\w,/]){re.escape(antwoord)}(?![\w/]|,\d)", re.IGNORECASE)
+    return len(antwoord) > 1 and bool(zoek.search(tekst)) and not zoek.search(v.tekst)
+
+
 @dataclass
 class Vraag:
     vaardigheid: str
@@ -142,17 +150,12 @@ class Onderwerp:
         return None
 
     def hint_bij_fout(self, v, d):
-        """Wat het kind leest vóór de tweede kans: de herkende denkfout (d van diagnose), zonder een zin met het antwoord."""
-        zinnen = re.split(r"(?<=[.!?]) (?=\S)", d[1]) if d else []
-        return " ".join(z for z in zinnen if not self.verklapt(v, z)) or NOG_NIET
-
-    @staticmethod
-    def verklapt(v, tekst):
-        """Staat het juiste antwoord in deze tekst, terwijl het niet in de vraag staat? Een antwoord van één teken telt niet: 5 staat
-        ook in "tel per 5"."""
-        antwoord = v.verwacht if isinstance(v.antwoord, str) or not v.eenheid else v.verwacht.rsplit(" ", 1)[0]
-        zoek = re.compile(rf"(?<![\w,/]){re.escape(antwoord)}(?![\w/]|,\d)", re.IGNORECASE)
-        return len(antwoord) > 1 and bool(zoek.search(tekst)) and not zoek.search(v.tekst)
+        """Wat het kind leest vóór de tweede kans: de herkende denkfout (d van diagnose), zonder een zin met het antwoord. "Bijna!"
+        blijft heel: daar is het antwoord er al, op de schrijfwijze na."""
+        if not d or d[1].startswith("Bijna!"):
+            return d[1] if d else NOG_NIET
+        zinnen = re.split(r"(?<=[.!?]) (?=\S)", d[1])
+        return " ".join(z for z in zinnen if not verklapt(v, z)) or NOG_NIET
 
     def oplossing(self, v):
         """De oplossing in klad-regels (kern.modellen.Oplossing, met kern.klad.stap en fout_pad), of None.

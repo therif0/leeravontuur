@@ -388,7 +388,7 @@ class DeControles(unittest.TestCase):
 
     def test_variant_b(self):
         """Genoeg voor één toets, te weinig voor een variant B zonder herhaling: de controle zegt het."""
-        r = M.Regel("wiskunde.breuken.kommagetal", aantal=((1, 5),))
+        r = M.Regel("wiskunde.breuken.kommagetal", aantal=((1, 10),))
         uit = self.staat(M.Matrijs("T", "toets", "4", (r,)))
         self.assertEqual((uit["voorraad"].staat, uit["variant_b"].staat), (C.GOED, C.LET_OP))
         self.assertIn("variant B van Breuk en kommagetal zonder herhaling", uit["variant_b"].regels[0])

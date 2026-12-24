@@ -4,11 +4,15 @@ import random
 import unittest
 from decimal import Decimal
 
-from leeravontuur.kern import catalogus
+from leeravontuur.kern import catalogus, rapporten
 from leeravontuur.kern.getal import fmt, lees_getal, met_punt_als_komma
 from leeravontuur.kern.leerjaren import LEERJAREN
 from leeravontuur.kern.modellen import LETTERS, meerkeuze
+from leeravontuur.kern.onderwerp import verklapt
+from leeravontuur.kern.opslag import Opslag
+from leeravontuur.kern.sessie import Sessie
 from leeravontuur.kern.taal import spelling, werkwoorden
+from leeravontuur.kern.toetsen.nakijken import _kandidaten
 
 GETAL = ("getal", "rooster", "staart", "lijn")
 WOORD = ("spelling", "werkwoord", "tekst", "frans")
@@ -80,6 +84,37 @@ class JuistGetypt(unittest.TestCase):
                     v = o.maak(jaar, vermijd=gehad, rng=rng)
                     self.assertNotIn(v.sleutel, gehad, (oid, jaar))
                     gehad.add(v.sleutel)
+
+    def test_de_hint_verklapt_niets(self):
+        """Vóór de tweede kans staat het antwoord nergens in de hint, tenzij het er op de schrijfwijze na al was ("Bijna!")."""
+        rng, hints = random.Random(9), 0
+        for oid, o in catalogus.ONDERWERPEN.items():
+            for jaar in (j for j in LEERJAREN if o.aangeboden(j)):
+                for _ in range(40):
+                    v = o.maak(jaar, rng=rng)
+                    if v.invoer in ("meerkeuze", "janee", "vergelijk"):   # geen tweede kans
+                        continue
+                    for t in _kandidaten(v):
+                        g = o.lees_vraag(v, t)
+                        d = None if g is None or o.nakijken(v, g) else o.diagnose(v, g)
+                        hint = o.hint_bij_fout(v, d)
+                        self.assertTrue(hint)
+                        hints += d is not None
+                        self.assertTrue(hint.startswith("Bijna!") or not verklapt(v, hint), (oid, v.tekst, v.verwacht, hint))
+        self.assertGreater(hints, 500)
+
+    def test_een_juist_antwoord_heeft_geen_denkfout(self):
+        """Ook als het onderwerp er een teruggeeft, en ook bij wat vóór 1.48.2 bewaard is."""
+        opslag = Opslag()
+        self.addCleanup(opslag.sluit)
+        kind, onderwerp = opslag.nieuw_kind("Mila", "5"), "wiskunde.procenten.omzetten"
+        ses = Sessie(opslag, kind.id, "oefenen", onderwerp, "5")
+        ses.antwoord("a", "1/4 = ?", "25", True, diagnose="cijfers_overnemen")
+        ses.antwoord("b", "1/5 = ?", "15", False, diagnose="cijfers_overnemen")
+        self.assertEqual([a["diagnose"] for a in opslag.antwoorden(kind.id)], [None, "cijfers_overnemen"])
+        opslag.bewaar_antwoord(ses.id, kind.id, onderwerp, "5", "oefenen", "c", "1/2 = ?", "50", True, "cijfers_overnemen")
+        vandaag = rapporten.periodes()[0]
+        self.assertEqual(rapporten.maak_rapport(opslag, kind, vandaag).denkfouten["cijfers_overnemen"], 1)
 
 
 if __name__ == "__main__":
