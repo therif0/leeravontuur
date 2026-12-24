@@ -1,10 +1,10 @@
 # Afdrukken: reeksen, gemengde reeksen en toetsen op A4
 
-**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0; meer schrijfruimte in 1.40.1. Fase 2a (klok, getallenlijn, breuken) in 1.41.0.
+**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0; meer schrijfruimte in 1.40.1. Fase 2a (klok, getallenlijn, breuken) in 1.41.0, 2b (roosters en kaarten) in 1.42.0.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fase 1 en 2a zijn gebouwd (1.41.0). **Gestopt** om de stijl van de tekeningen te beoordelen. Daarna 2b en 2c.
-- **Wacht op de ontwikkelaar:** een blad met klokken en breuken afdrukken (docs/testlijst.md), en "actie" voor 2b.
+- **Nu:** fase 1, 2a en 2b zijn gebouwd (1.42.0). Helemaal op papier: 116 onderwerpen; deels: 7 (fase 2c); alleen op het scherm: 9. **Gestopt.**
+- **Wacht op de ontwikkelaar:** bladen met tekeningen afdrukken (docs/testlijst.md), en "actie" voor 2c.
 - **Bewijs:** `tests/test_afdrukken.py`: elk onderwerp × leerjaar × niveau geeft een blad en komt met de code precies terug. Bladen als pdf bekeken.
 - **Valkuilen:** een nieuwe soort invoer beslis je in `kern/bladvorm.py`. Een andere volgorde of een extra trekking in `kern/blad.py` maakt oude codes
   onbruikbaar (het programma merkt dat en zegt het).
@@ -68,7 +68,7 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
    het menu dat.
 2. **De tekeningen**, in 3 stappen:
    - ✔ **2a** (1.41.0): klok, getallenlijn, breukbalken, snijbalken, en een rooster om te kleuren (figuur 4, breuk × breuk).
-   - **2b:** honderdveld, cm²-rooster (omtrek en oppervlakte), schatkaart, spiegelen.
+   - ✔ **2b** (1.42.0): honderdveld, cm²-rooster (omtrek en oppervlakte), schatkaart, spiegelen.
    - **2c:** hoeken, figuren, grafieken, kans, logica, meetschalen, schatten (stippen).
 3. **Verfijnen:** de keuzes uit de tabel hierboven.
 4. **Toetsen en examens**, met variant B.

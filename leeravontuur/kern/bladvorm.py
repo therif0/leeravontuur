@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass, field, replace
 
 from .frans import taalniveau as FT
-from .modellen import Breukbalk, Leestekst, Ordenlijst, Wijzerklok
+from .modellen import Breukbalk, Honderdveld, Leestekst, Ordenlijst, Wijzerklok
 from .taal import taaldossier
 from .taal import woordsoorten as W
 from .taal import zinsontleding as Z
@@ -16,7 +16,7 @@ KORT, LANG, KIES, CIJFER, VERHAAL, SPEUR, ZIN, ORDEN, NUMMER, TABEL, LEES, TEKEN
 GAT = "___"        # hier schrijft het kind; papier/ maakt er een lijn van
 
 # wat het kind schrijft: een getal of teken (KORT) of woorden (LANG)
-GETYPT = {**dict.fromkeys(("getal", "breuk", "duur", "klok", "rest", "eenheid", "vergelijk", "janee"), KORT),
+GETYPT = {**dict.fromkeys(("getal", "breuk", "duur", "klok", "rest", "eenheid", "vergelijk", "janee", "plek"), KORT),
           **dict.fromkeys(("klokwoord", "getalwoord", "woord", "tekst", "werkwoord", "spelling", "frans"), LANG)}
 # hier helpt de tekening alleen: de vraag zelf zegt alles
 ZONDER_TEKENING = {("wiskunde.getallen.getallenlijn", s) for s in ("sprong", "temperatuur", "afstand")} | {
@@ -24,8 +24,10 @@ ZONDER_TEKENING = {("wiskunde.getallen.getallenlijn", s) for s in ("sprong", "te
     ("wiskunde.breuken.van", "van"), ("wiskunde.procenten.van", "van"), ("wiskunde.breuken.herkennen", "geheel")}
 # hier hoort de tekening bij de vraag, en het kind schrijft een getal, een breuk of een uur
 MET_TEKENING = {("wiskunde.getallen.getallenlijn", "aflezen"), ("wiskunde.breuken.herkennen", "aflezen"),
-                ("wiskunde.breuken.herkennen", "getallenas"), ("wiskunde.eenheden.klok", "lezen"), ("wiskunde.eenheden.klok", "24uur")}
-KLEUREN = {"maal_raster", "figuur"}                    # roosters die het kind inkleurt
+                ("wiskunde.breuken.herkennen", "getallenas"), ("wiskunde.eenheden.klok", "lezen"), ("wiskunde.eenheden.klok", "24uur"),
+                *(("wiskunde.meetkunde.rooster", s) for s in ("omtrek", "oppervlakte")), ("wiskunde.procenten.honderdveld", "aflezen"),
+                *(("wiskunde.meetkunde.coordinaten", s) for s in ("aflezen", "assen_aflezen")), ("wiskunde.meetkunde.spiegelen", "symmetrisch")}
+KLEUREN = {"maal_raster", "figuur", "spiegel_h", "spiegel_v", "verschuiven"}                    # roosters die het kind inkleurt
 TEKSTMODEL = {"WwZin", "FrZin", "TijdZin", "Zin"}      # de zin staat ook in de tekst van de vraag
 GETEKEND = re.compile("[\u2501-\u25ff]")               # een figuur of een grafiek uit tekens
 
@@ -54,20 +56,22 @@ OPDRACHT = {
     "lijn": ("Zet een pijl op de juiste plaats.", ""),
     "arceer": ("Arceer de breuk.", ""),
     "raster": ("Kleur de vakjes.", ""),
+    "veld": ("Kleur dit deel van het honderdveld.", ""),
+    "kruisje": ("Zet een kruisje op de juiste plaats.", ""),
     "snij": ("Teken de sneden in de balk en vul in.", ""),
     "foutenjager": ("In elke zin is 1 woord fout. Schrijf het juist.", ""),
     "hoofdletters": ("Schrijf de zin over, met de hoofdletters.", ""),
 }
 # van het scherm naar papier; de volgorde telt
 OP_PAPIER = [(re.compile(p), r) for p, r in (
-    (r"\s*Typ <.*$", ""), (r"\s*\(ja of nee\)", ""), (r"\s*Wat komt op ___\?$", ""), (r"\s*→ verleden tijd$", ""),
+    (r"\s*Typ (<|bv\.).*$", ""), (r"\s*\(ja of nee\)", ""), (r"\s*Wat komt op ___\?$", ""), (r"\s*→ verleden tijd$", ""),
     (r"\bTyp\b", "Schrijf"), (r"\btyp\b", "schrijf"), (r"gekleurde zin", "onderstreepte zin"),
     (r"Kies de zin\.", "Omcirkel die zin in de tekst."), (r"Choisis la phrase\.", "Entoure cette phrase dans le texte."),
     (r"phrase en couleur", "phrase soulignée"))]
 # in de uitleg op het antwoordblad; wat leeg wordt, valt weg
 UITLEG = [(re.compile(p), r) for p, r in (
     (r"^Zet de pijl op .*$", ""), (r": zoom daar in met \+ .*$", "."), (r"^Zet de noemer op (\d+): ", r"Neem \1 stukken: "),
-    (r"^Groen: ", "Kleur "))]
+    (r"^Groen: ", "Kleur "), (r"^Groen = (.)", lambda m: m[1].upper()), (r" \(ze zijn aangeduid\)", ""))]
 BREUK = re.compile(r"\d+/\d+")
 VRAAGTEKEN = re.compile(r"(?<=\s)\?(?=\s|$)")           # "3 km = ? m": daar schrijft het kind
 
@@ -99,12 +103,13 @@ def vorm(v):
     m, soort = v.model, v.data.get("soort")
     maak = {"meerkeuze": _kies, "keuze": _keuze, "speur": _speur, "vraagstuk": _verhaal, "orden": _orden, "rooster": _cijfer,
             "staart": _cijfer, "invultabel": _tabel, "frans_tabel": _tabel, "leestekst": _lees, "leestekst_zin": _lees,
-            "spellingstappen": _zin, "wijzers": _wijzers, "lijn": _lijn, "balk": _balk, "snij": _snij, "raster": _raster, "zinsdelen": _zinsdelen, "woordsoorten": _woordsoorten}.get(v.invoer)
+            "spellingstappen": _zin, "wijzers": _wijzers, "lijn": _lijn, "balk": _balk, "snij": _snij, "raster": _raster, "veld": _veld, "coord": _kruisje,
+            "zinsdelen": _zinsdelen, "woordsoorten": _woordsoorten}.get(v.invoer)
     if maak:
         return maak(v)
     if (v.vaardigheid, soort) in MET_TEKENING:
-        return Vorm(GETYPT[v.invoer], _zeg(v, GETYPT[v.invoer]), re.sub(r"\s*▼\s*", "", _tekst(v)),
-                    {"tekening": m, "onder": GAT + (" u" if v.invoer == "klok" else "")})
+        return Vorm(GETYPT[v.invoer], _zeg(v, "janee" if v.invoer == "janee" else GETYPT[v.invoer]), re.sub(r"\s*▼\s*", "", _tekst(v)),
+                    {"tekening": m, "onder": GAT + (" u" if v.invoer == "klok" else f" {v.eenheid}" if v.eenheid else "")})
     naam = type(m).__name__
     if v.invoer not in GETYPT or not (m is None or naam in TEKSTMODEL | {"Tabel"} or (v.vaardigheid, soort) in ZONDER_TEKENING):
         return None
@@ -183,7 +188,19 @@ def _snij(v):
 
 
 def _raster(v):
-    return Vorm(TEKEN, _zeg(v, "raster"), v.tekst, {"tekening": v.model}) if v.data.get("soort") in KLEUREN else None
+    if v.data.get("soort") not in KLEUREN:
+        return None
+    return Vorm(TEKEN, _zeg(v, "raster"), re.sub(r": kleur de vakjes (rechts van|onder) de as\.$", ".", v.tekst), {"tekening": v.model})
+
+
+def _veld(v):
+    return Vorm(TEKEN, _zeg(v, "veld"), re.sub(r"^Kleur (.*) van het honderdveld\.$", r"\1", v.tekst), {"tekening": v.model})
+
+
+def _kruisje(v):
+    """Op een schatkaart of in een assenstelsel: het punt, of de weg ernaartoe."""
+    tekst = re.sub(r"^Zet een kruisje op (?:het punt )?(.*)\.$| Zet een kruisje waar je uitkomt\.$", lambda m: m[1] or "", v.tekst)
+    return Vorm(TEKEN, _zeg(v, "kruisje"), tekst, {"tekening": v.model})
 
 
 def opgelost(v):
@@ -201,6 +218,11 @@ def opgelost(v):
         return replace(m.uitkomst, label="") if m.op else Breukbalk.van(teller, noemer)
     if v.invoer == "raster":
         return replace(m, gekleurd={tuple(map(int, vak.split(","))) for vak in v.antwoord.split()})
+    if v.invoer == "veld":
+        return Honderdveld(set(range(int(v.antwoord))))
+    if v.invoer == "coord":
+        plaats = next((x, y) for x in m.xs() for y in m.ys() if m.naam(x, y) == v.antwoord)
+        return replace(m, punten={**m.punten, plaats: "✘"})
     return None
 
 

@@ -4,14 +4,17 @@ import math
 from html import escape
 
 from ..kern.getal import fmt
-from ..kern.modellen import Breukbalk, Breukbalken, Getallenlijn, Rasterveld, Snijbalken, Wijzerklok
+from ..kern.modellen import Breukbalk, Breukbalken, Figuur, Getallenlijn, Honderdveld, Kaart, Rasterveld, Snijbalken, Wijzerklok
 
 GRIJS = "#b4b4b4"
 KLOK = 50
 LIJN, RAND = 165, 11          # een getallenlijn over de hele breedte; de rand is plaats voor een half label
 BALK = 72                     # past in een halve kolom
 MUUR = 125
-VAK = 8
+VAK, SMAL_VAK = 8, 6          # een vakje om te kleuren; met 12 kolommen past een rooster nog in een halve kolom
+VELD = 5
+CM = 10                       # een vakje van 1 cm² is echt 1 cm²
+PLEK = 6.4                    # een vakje op een kaart of in een assenstelsel
 
 
 def svg(model, schaal=1.0):
@@ -19,6 +22,11 @@ def svg(model, schaal=1.0):
     breed, hoog, delen = TEKENAAR[type(model)](model)
     return (f'<svg class="tek" viewBox="0 0 {breed:g} {hoog:g}" style="width:{breed * schaal:g}mm" role="img" '
             f'font-family="DejaVu Sans,Verdana,Arial,sans-serif">{"".join(delen)}</svg>')
+
+
+def breedte(model):
+    """Zo breed (mm) wordt de tekening."""
+    return TEKENAAR[type(model)](model)[0]
 
 
 def _streep(x1, y1, x2, y2, dik=0.3, extra=""):
@@ -107,22 +115,90 @@ def _snijbalken(m):
 
 # ---- een rooster ---------------------------------------------------------------------------------------------------
 
+def _kruis(x, y, half, dik=0.6):
+    """Een kruis met (x, y) als midden."""
+    return [_streep(x - half, y - half, x + half, y + half, dik), _streep(x - half, y + half, x + half, y - half, dik)]
+
+
 def _raster(m):
     """Vaste vakjes zijn grijs, die van het antwoord hebben een kruis: zo blijven ze op een kopie uit elkaar."""
-    breed, hoog, uit = m.kolommen * VAK, m.rijen * VAK, []
+    vak = SMAL_VAK if 9 < m.kolommen <= 12 else VAK
+    breed, hoog, uit = m.kolommen * vak, m.rijen * vak, []
     for r in range(m.rijen):
         for k in range(m.kolommen):
-            x, y = 1 + k * VAK, 1 + r * VAK
-            uit.append(_vak(x, y, VAK, VAK, GRIJS if (r, k) in m.vast else "#fff", 0.2))
+            x, y = 1 + k * vak, 1 + r * vak
+            uit.append(_vak(x, y, vak, vak, GRIJS if (r, k) in m.vast else "#fff", 0.2))
             if (r, k) in m.gekleurd:
-                uit += [_streep(x + 1.5, y + 1.5, x + VAK - 1.5, y + VAK - 1.5, 0.6), _streep(x + 1.5, y + VAK - 1.5, x + VAK - 1.5, y + 1.5, 0.6)]
+                uit += _kruis(x + vak / 2, y + vak / 2, vak / 2 - 1.5)
     streepjes = ' stroke-dasharray="2.5 1.5"'
     if m.as_kolom is not None:
-        uit.append(_streep(1 + m.as_kolom * VAK, 0, 1 + m.as_kolom * VAK, hoog + 2, 0.8, streepjes))
+        uit.append(_streep(1 + m.as_kolom * vak, 0, 1 + m.as_kolom * vak, hoog + 2, 0.8, streepjes))
     if m.as_rij is not None:
-        uit.append(_streep(0, 1 + m.as_rij * VAK, breed + 2, 1 + m.as_rij * VAK, 0.8, streepjes))
-    uit += [_tekst(1 + (k + 0.5) * VAK, hoog + 6, t) for k, t in enumerate(m.onder) if t]
+        uit.append(_streep(0, 1 + m.as_rij * vak, breed + 2, 1 + m.as_rij * vak, 0.8, streepjes))
+    uit += [_tekst(1 + (k + 0.5) * vak, hoog + 6, t) for k, t in enumerate(m.onder) if t]
     return breed + 2, hoog + (8 if m.onder else 2), uit
 
 
-TEKENAAR = {Wijzerklok: _klok, Getallenlijn: _lijn, Breukbalk: _balk, Breukbalken: _balken, Snijbalken: _snijbalken, Rasterveld: _raster}
+def _veld(m):
+    """10 × 10, met een dikkere lijn na 5: dan tel je sneller."""
+    zijde = 10 * VELD
+    uit = [_vak(0.5 + k * VELD, 0.5 + r * VELD, VELD, VELD, GRIJS if r * 10 + k in m.gekleurd else "#fff", 0.2) for r in range(10) for k in range(10)]
+    uit += [_vak(0.5, 0.5, zijde, zijde, dik=0.5), _streep(0.5 + zijde / 2, 0.5, 0.5 + zijde / 2, 0.5 + zijde, 0.5),
+            _streep(0.5, 0.5 + zijde / 2, 0.5 + zijde, 0.5 + zijde / 2, 0.5)]
+    return zijde + 1, zijde + 1, uit
+
+
+def _figuur(m):
+    uit = [_vak(0.5 + k * CM, 0.5 + r * CM, CM, CM, GRIJS if (r, k) in m.vakjes else "#fff", 0.2) for r in range(m.rijen) for k in range(m.kolommen)]
+    for r, k in m.halve:                                        # linksonder gekleurd
+        x, y = 0.5 + k * CM, 0.5 + r * CM
+        uit.append(f'<path d="M{x} {y}v{CM}h{CM}z" fill="{GRIJS}" stroke="#000" stroke-width=".2"/>')
+    return m.kolommen * CM + 1, m.rijen * CM + 1, uit
+
+
+# ---- een kaart en een assenstelsel ------------------------------------------------------------------------------------
+
+def _punt(x, y, teken):
+    if teken == "✘":
+        return _kruis(x, y, 2, 0.8)
+    if teken == "✦":
+        ster = "L".join(f"{x + s * math.sin(math.radians(45 * i)):.2f} {y - s * math.cos(math.radians(45 * i)):.2f}" for i, s in enumerate((2.6, 0.9) * 4))
+        return [f'<path d="M{ster}z"/>']
+    return [f'<circle cx="{x:.2f}" cy="{y:.2f}" r="2.4" fill="#fff" stroke="#000" stroke-width=".3"/>', _tekst(x, y + 1.3, teken, 3.6)]
+
+
+def _kaart(m):
+    """Een schatkaart: de schat ligt in een vakje. Een assenstelsel: een punt ligt op een kruising."""
+    xs, ys = m.xs(), m.ys()
+    n, h, links = len(xs) - bool(m.assen), len(ys) - bool(m.assen), 1 if m.assen else 7
+    breed, hoog, half = n * PLEK, h * PLEK, 0 if m.assen else PLEK / 2
+
+    def plaats(x, y):
+        return links + 2 + half + xs.index(x) * PLEK, 3 + hoog - half - ys.index(y) * PLEK
+    x0, y0 = links + 2, 3
+    uit = [_streep(x0 + i * PLEK, y0, x0 + i * PLEK, y0 + hoog, 0.2) for i in range(n + 1)]
+    uit += [_streep(x0, y0 + i * PLEK, x0 + breed, y0 + i * PLEK, 0.2) for i in range(h + 1)]
+    if m.assen:
+        uit += _assen(m, plaats)
+    else:
+        uit += [_tekst(plaats(x, 1)[0], y0 + hoog + 5, m.naam(x, 1)[0]) for x in xs]
+        uit += [_tekst(x0 - 1.5, plaats(1, y)[1] + 1.5, y, anker="end") for y in ys]
+    for (x, y), punt in m.punten.items():
+        uit += _punt(*plaats(x, y), punt[0] if isinstance(punt, tuple) else punt)
+    return x0 + breed + (5 if m.assen else 1), y0 + hoog + (2 if m.assen else 7), uit
+
+
+def _assen(m, plaats):
+    """De x-as en de y-as, met een pijl, hun naam en de getallen erlangs (met een witte rand, want er loopt een lijn achter)."""
+    n = m.assen
+    (x1, y), (x2, _), (x, y1), (_, y2) = plaats(-n, 0), plaats(n, 0), plaats(0, -n), plaats(0, n)
+    uit = [_streep(x1, y, x2 + 2, y, 0.5), _streep(x, y1, x, y2 - 1, 0.5), f'<path d="M{x2 + 1.5} {y - 1}l2 1l-2 1z"/>', f'<path d="M{x - 1} {y2 - 0.8}l1 -2l1 2z"/>',
+           _tekst(x2 + 3, y - 2, "x", 3.6), _tekst(x + 2.5, y2 - 0.2, "y", 3.6)]
+    rand = '<g stroke="#fff" stroke-width="1" paint-order="stroke">'
+    getallen = [_tekst(plaats(i, 0)[0], y + 3.9, m.naam(i, 0)[1:].split(",")[0], 3) for i in m.xs() if i]
+    getallen += [_tekst(x - 1, plaats(0, i)[1] + 1, m.naam(i, 0)[1:].split(",")[0], 3, "end") for i in m.ys() if i]
+    return [*uit, rand, *getallen, _tekst(x - 1, y + 3.9, 0, 3, "end"), "</g>"]
+
+
+TEKENAAR = {Wijzerklok: _klok, Getallenlijn: _lijn, Breukbalk: _balk, Breukbalken: _balken, Snijbalken: _snijbalken, Rasterveld: _raster, Honderdveld: _veld,
+            Figuur: _figuur, Kaart: _kaart}

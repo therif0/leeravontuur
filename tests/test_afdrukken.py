@@ -13,7 +13,7 @@ from unittest import mock
 
 from leeravontuur.kern import blad as B
 from leeravontuur.kern import bladvorm as BV
-from leeravontuur.kern.modellen import Wijzerklok
+from leeravontuur.kern.modellen import Figuur, Kaart, Wijzerklok
 from leeravontuur.kern.sessie import Sessie
 from leeravontuur.kern.toetsen import matrijs as M
 from leeravontuur.papier import openen, pagina, tekenen
@@ -112,22 +112,24 @@ class TestHetBlad(unittest.TestCase):
         self.assertEqual(len(sleutels), len(set(sleutels)))
 
     def test_elke_invoer_is_beslist(self):
-        """Een nieuwe soort invoer: beslis in kern/bladvorm.py hoe ze op papier staat (of zet ze hier bij wat later komt)."""
-        later = {"coord", "plek", "veld"}       # met een tekening (fase 2)
+        """Een nieuwe soort invoer: beslis in kern/bladvorm.py hoe ze op papier staat."""
         soorten = {}
         for r in {r for b in PER_ONDERWERP for r in b.regels}:
             for jaar in B.leerjaren_van(B.Bron("x", "x", (r,))):
                 for k in M.kenmerken(r, jaar, M.niveaus(r, jaar)[0]):
                     soorten.setdefault(k.vraag.invoer, []).append(bool(BV.vorm(k.vraag)))
-        self.assertEqual({s for s, kan in soorten.items() if not any(kan)} - later, set())
+        self.assertEqual({s for s, kan in soorten.items() if not any(kan)}, set())
 
     def test_stand(self):
         for id_, stand in (("wiskunde.hoofdrekenen.tafels", B.HEEL), ("wiskunde.tijd_geld_snelheid.klok", B.HEEL), ("wiskunde.meetkunde.hoeken", B.DEEL),
-                           ("wiskunde.procenten.honderdveld", B.LATER), ("frans.lezen.geheugen", B.SCHERM)):
+                           ("wiskunde.procenten.honderdveld", B.HEEL), ("wiskunde.meetkunde.schatkaart", B.HEEL), ("wiskunde.meetkunde.spiegelen", B.HEEL),
+                           ("wiskunde.meten.oppervlakte_omtrek", B.HEEL), ("frans.lezen.geheugen", B.SCHERM)):
             self.assertEqual(B.stand(BRONNEN[id_]), stand, id_)
+        with mock.patch.object(BV, "vorm", return_value=None):
+            self.assertEqual(B.stand(BRONNEN["wiskunde.data.kans"]), B.LATER)
 
     def test_wat_niet_op_papier_kan_zegt_het(self):
-        with self.assertRaisesRegex(B.BladFout, "nog niets op papier"):
+        with mock.patch.object(BV, "vorm", return_value=None), self.assertRaisesRegex(B.BladFout, "nog niets op papier"):
             blad("wiskunde.procenten.honderdveld")
 
 
@@ -282,11 +284,54 @@ class TestTekeningen(unittest.TestCase):
             self.assertEqual(BV.opgelost(v).teller, v.antwoord * BV.opgelost(v).noemer)
 
     def test_de_uitleg_zegt_niets_over_het_scherm(self):
-        for id_ in ("wiskunde.getallen.getallenlijn", "wiskunde.breuken", "wiskunde.tijd_geld_snelheid.klok"):
+        for id_ in ("wiskunde.getallen.getallenlijn", "wiskunde.breuken", "wiskunde.tijd_geld_snelheid.klok", "wiskunde.meetkunde.spiegelen",
+                    "wiskunde.meten.oppervlakte_omtrek"):
             for g in blad(id_, "5", 2, 30).groepen:
                 for i in g.items:
                     for s in i.stappen:
-                        self.assertNotRegex(s, r"Enter|zoom|Zet de noemer|Groen:|↑|↓")
+                        self.assertNotRegex(s, r"Enter|zoom|Zet de noemer|Groen|aangeduid|↑|↓")
+
+    def test_honderdveld(self):
+        for v in self.vragen("wiskunde.procenten.honderdveld", "kleuren") + self.vragen("wiskunde.procenten.honderdveld", "kleuren_breuk", niveau=2):
+            self.assertEqual((BV.vorm(v).extra["tekening"].gekleurd, len(BV.opgelost(v).gekleurd)), (set(), v.antwoord))
+
+    def test_een_cm2_is_echt_een_cm2(self):
+        """Het kind mag meten: 6 kolommen zijn 6 cm (en de rand), en de tekening past in haar kolom."""
+        breed, _, delen = tekenen.TEKENAAR[Figuur](Figuur(4, 6, {(0, 0)}, {(1, 1)}))
+        self.assertEqual((breed, sum('width="10.00" height="10.00"' in d for d in delen)), (61, 24))
+        for niveau in range(4):
+            for v in self.vragen("wiskunde.meten.oppervlakte_omtrek", "oppervlakte", "6", niveau):
+                self.assertLessEqual(tekenen.breedte(v.model), 85)
+
+    def test_het_kruisje_ligt_juist(self):
+        """Op een kaart in het vakje, in een assenstelsel op de kruising; de vraag zelf toont het nooit."""
+        for soort in ("aanduiden", "route", "assen_aanduiden", "assen_route"):
+            for v in self.vragen("wiskunde.meetkunde.schatkaart", soort, "5", 2):
+                nieuw = {p for p, t in BV.opgelost(v).punten.items() if t == "✘"}
+                self.assertEqual([v.model.naam(*p) for p in nieuw], [v.antwoord])
+                self.assertNotIn("✘", BV.vorm(v).extra["tekening"].punten.values())
+                self.assertNotRegex(BV.vorm(v).tekst, "kruisje|Typ")
+        with mock.patch.object(tekenen, "_punt", side_effect=lambda x, y, t: [f"{x:.1f} {y:.1f}"]):
+            _, hoog, kaart = tekenen.TEKENAAR[Kaart](Kaart(6, 6, punten={(1, 1): "S"}))
+            _, _, assen = tekenen.TEKENAAR[Kaart](Kaart(assen=3, punten={(0, 0): "S", (1, 2): "S"}))
+        half = tekenen.PLEK / 2
+        self.assertEqual(kaart[-1], f"{9 + half:.1f} {hoog - 7 - half:.1f}")
+        self.assertEqual(assen[-2:], [f"{3 + 3 * tekenen.PLEK:.1f} {3 + 3 * tekenen.PLEK:.1f}", f"{3 + 4 * tekenen.PLEK:.1f} {3 + tekenen.PLEK:.1f}"])
+
+    def test_spiegelen(self):
+        """Het antwoord staat enkel op het antwoordblad, en ligt naast de gegeven figuur."""
+        for soort in ("spiegel_v", "spiegel_h", "verschuiven"):
+            for v in self.vragen("wiskunde.meetkunde.spiegelen", soort, niveau=2):
+                klaar = BV.opgelost(v)
+                self.assertFalse(BV.vorm(v).extra["tekening"].gekleurd)
+                self.assertEqual(len(klaar.gekleurd), len(klaar.vast))
+                self.assertFalse(klaar.gekleurd & klaar.vast)
+
+    def test_tekeningen_naast_elkaar(self):
+        for id_, klasse in (("wiskunde.meetkunde.spiegelen", " g2"), ("wiskunde.meetkunde.schatkaart", " g2"), ("wiskunde.procenten.honderdveld", " g2 g3")):
+            for g in blad(id_, "5", 2, 30).groepen:
+                if len(g.items) > 1 and "tekening" in g.items[0].vorm.extra:
+                    self.assertEqual(pagina._kolommen(g.items, 32, False), klasse, id_)
 
     def test_een_korte_eenheid_blijft_bij_haar_lijn(self):
         self.assertIn('</span> °C</span>', pagina._t(f"Hoeveel is het? {BV.GAT} °C"))
@@ -376,7 +421,8 @@ class TestSchermen(test_ouder.OuderBasis):
         o = self.met_wachtwoord(("Test", "5"))
         wiskunde = [d.id for d in CU.VAKKEN[0].domeinen if CU.bladen(d)]
         nr = wiskunde.index("wiskunde.procenten") + 1
-        scherm, _ = self.speel([*self.NAAR, "1", str(nr), *[ESC] * 6], opslag=o)
+        with mock.patch.object(afdrukken.B, "stand", side_effect=lambda b: B.LATER if "honderdveld" in b.id else B.HEEL):
+            scherm, _ = self.speel([*self.NAAR, "1", str(nr), *[ESC] * 6], opslag=o)
         self.assertTrue(self.ergens(scherm, "nog niet op papier"))
 
     def test_moeilijk(self):
