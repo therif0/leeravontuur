@@ -99,7 +99,7 @@ Het deel **Ouder/leraar** staat achter een wachtwoord (bij "Wie ben jij?" → Ou
 - **Leerjaar en niveau:** een eigen leerjaar per vak en een niveau per domein; het programma stelt een hoger of
   lager niveau (of leerjaar) voor uit de antwoorden, en jij beslist.
 - **Afdrukken:** een blad op A4 van één onderwerp of gemengd, met een antwoordblad (met alle stappen) en een code om hetzelfde blad opnieuw te maken. Ook een toets, met haar
-  verbetersleutel.
+  verbetersleutel. En *de noodmap*: bladen voor 5 dagen, voor als de computers op school uitvallen.
 - **Stoppen op slot:** het programma start meteen bij dat kind, en stoppen kan alleen met de pin van ouder/leraar.
 - **Eigen inhoud:** een eigen tekst klaarzetten om in het Frans van buiten te leren.
 - **Teksten:** lezen wat het kind zelf schreef (een verhaal, een brief, een mening) en er iets bij schrijven.

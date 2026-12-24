@@ -200,6 +200,7 @@ Een reeks op A4, om zonder computer te oefenen. Alleen achter het wachtwoord, wa
 | **Wiskunde, Taal, Frans** | Kies een domein, dan een onderwerp of *Gemengd*. |
 | **Wiskunde, Taal of Frans, gemengd** | Het hele vak door elkaar. |
 | **Wat een kind moeilijk vindt** | Hoogstens 3 onderwerpen waar het kind bij de laatste 20 vragen minder dan 8 op de 10 juist had. |
+| **De noodmap** | Bladen voor 5 dagen, voor als de computers uitvallen. Zie hieronder. |
 | **Een blad opnieuw** | Kies een blad dat je al maakte, of typ de code bovenaan een blad: je krijgt precies dezelfde vragen. Letters, voorbeeld en antwoordblad kies je opnieuw. |
 
 Daarna kies je het leerjaar, hoe moeilijk, het aantal vragen (10, 15, 20 of 30), gewone of grote letters, een voorbeeld bij elk onderwerp, en het
@@ -233,6 +234,21 @@ geen browser open, dan toont het programma waar het bestand staat. Je mag een bl
 
 **Wat niet kan:** wat pas zin heeft op een scherm. *Snel gemengd*, *Uit het
 geheugen* en *Van buiten leren* kunnen alleen op het scherm.
+
+**De noodmap:** vallen de computers uit, dan kan je ook niets meer afdrukken. Maak de map dus nu, en druk ze af. Kies het leerjaar en Enter op *Maak de noodmap*.
+
+| Keuze | Wat ze doet |
+|---|---|
+| **Leerstof** | Vink uit wat de klas nog niet leerde. Alles staat aan; enkel Frans staat uit in het 3de en 4de leerjaar. |
+| **Hoe moeilijk**, **Letters** | Zoals bij een blad. |
+
+Je krijgt een map *Noodmap* in Documenten/Leeravontuur, met per leerjaar 3 bestanden:
+- `1 bladen.html`: van *Dag 1* tot *Dag 5* een blad Wiskunde en een blad Taal, en op dag 2 en 4 ook Frans. Geen vraag staat er 2 keer in, tenzij je bijna alles uitvinkt.
+- `2 antwoorden.html`: alleen voor de leraar. Vooraan een overzicht per dag, daarna alle antwoorden met de stappen.
+- `lees mij.txt`: hoe je de map gebruikt.
+
+Het programma onthoudt je keuzes per leerjaar en toont wanneer je de map maakte. Maak je ze opnieuw, dan vervangt ze de oude. Raakt er een blad kwijt, typ dan zijn code bij
+*Een blad opnieuw*. Zet de map ook op een USB-stick: elke computer met een browser kan ze openen.
 
 **Een code werkt niet meer?** Een nieuwe versie van het programma kan andere vragen maken. Dan zegt het programma dat, en maakt het geen ander blad. Bewaar
 een blad dat je later nog nodig hebt dus als pdf.

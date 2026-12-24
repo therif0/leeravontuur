@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.47.0 — De noodmap
+Vallen de computers of het internet uit, dan kan je ook niets meer afdrukken. Leg daarom op voorhand bladen klaar voor 5 dagen.
+- *Ouder/leraar* › *Afdrukken* › **De noodmap**. Kies het leerjaar en druk op *Maak de noodmap*. Meer hoeft niet.
+- Elke dag een blad Wiskunde en een blad Taal, en op dag 2 en 4 ook een blad Frans. Op dag 3 leest de klas een tekst.
+- Leerde de klas iets nog niet? Vink het uit bij *Leerstof*. Het programma onthoudt dat per leerjaar. In het 3de en 4de leerjaar staat Frans uit tot je het aanvinkt.
+- De bladen en de antwoorden zijn 2 aparte bestanden. Vooraan in de antwoorden staat een overzicht van elke dag.
+- De map werkt ook vanaf een USB-stick, op elke computer met een browser.
+
+Ook opgelost: *Procenten, gemengd* leek op papier te kunnen in het 3de en 4de leerjaar, maar die leerstof begint pas in het 5de.
+
 ## 1.46.1 — Elke toets staat vanzelf in de toetsmap
 Is er een toetsmap, dan komt elke toets die je maakt er vanzelf in. Ook de toetsen die je al had. Je hoeft er niets voor te doen.
 - **Een kind opent ze op elke computer** met die map, met het ID. Ze start met het wachtwoord van ouder/leraar op die computer. Wil je overal hetzelfde

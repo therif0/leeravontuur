@@ -55,6 +55,7 @@ BEWAARD = {
     ("kern/feedback.py", "_OUD"),
     ("kern/herstel.py", "_SLEUTEL"),
     ("kern/blad.py", "GEMAAKT + blad.code"),     # de code van een afgedrukt blad, voor de lijst bij Een blad opnieuw
+    ("kern/noodmap.py", "SLEUTEL + leerjaar"),   # de keuzes van de noodmap
     ("kern/licentie.py", "GEZIEN_OPSLAG"),
     ("kern/licentie.py", "SLEUTEL_OPSLAG"),
     ("kern/lopend.py", "self.sleutel(STAND)"),

@@ -33,6 +33,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   - **Een toets op papier** (1.46.0): `kern/toetsen/papier.py` maakt van een `Publicatie` een `Papier` (delen, groepen, punten) met de vaste nummers van de toets;
     `pagina.toets` tekent het, `terminal/schermen/toetsdruk.py` is het scherm. Elk onderwerp dat in een toets mag, moet op papier kunnen
     (`tests/test_toets_papier.py`); kan een vraag het toch niet, dan zegt het programma welke en maakt het geen blad.
+  - **De noodmap** (1.47.0): `kern/noodmap.py` verdeelt domeinen (`Stof`, van het scherm) over 5 dagen met gewone bladen; `pagina.noodmap` en `pagina.noodmap_antwoorden`
+    maken de 2 bestanden, `terminal/schermen/noodmap.py` is het scherm. Een vraag die al op een vorige dag stond, geeft een ander startgetal. De keuzes staan per leerjaar
+    in `algemeen` (`noodmap:<leerjaar>`): bewaard wordt wat **uit** staat, dus een nieuw domein staat aan.
   - `curriculum.bladen()` geeft de onderwerpen van een domein. Een nieuw onderwerp in het leerplan komt vanzelf in het menu Afdrukken.
 - `leeravontuur/terminal/` = alleen weergave en invoer (curses).
   - Kleuren uitsluitend via rollen uit `terminal/thema.py`. Geen `color_pair`/`COLOR_` elders

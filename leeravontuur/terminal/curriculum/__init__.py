@@ -219,6 +219,11 @@ def gemengd_blad(ding):
     return BL.Bron(ding.id, f"{naam}, gemengd", regels)
 
 
+def tekstbladen(domein):
+    """De bronnen van dit domein die enkel uit leesteksten bestaan: op een gemengd blad komen die nooit."""
+    return tuple(b for _, b in bladen(domein) if b.regels and all(BL.M.is_tekst(r) for r in b.regels))
+
+
 def bladbronnen():
     """{id: Bron} van alles waaruit een blad gemaakt kan worden: zo kent een code haar bronnen."""
     per = [b for d in domeinen() for _, b in bladen(d)]
