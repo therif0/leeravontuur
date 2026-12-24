@@ -574,6 +574,12 @@ class Splitsen(Onderwerp):
            "maal_compenseren": ("Een getal dat bijna rond is", "99 × 6"),
            "maal_handig": ("Handig vermenigvuldigen", "18 × 5"),
            "schakelen": ("Drie getallen: eerst een rond getal", "4 × 17 × 25")}
+    steun = {"maal_splitsen": "Splits in handige stukken, en vermenigvuldig elk stuk.",
+             "deel_splitsen": "Zoek eerst een tafel met een 0. Wat blijft er over?",
+             "maal_compenseren": "Welk rond getal ligt er vlakbij? Hoeveel keer moet er daarna iets af?",
+             "maal_handig": "Reken eerst met een getal dat makkelijker is. Wat moet je daarna nog doen?",
+             "schakelen": "Welke twee getallen geven samen een rond getal? Begin daar.",
+             "welke_manier": "Reken elke berekening na. Welke geeft hetzelfde?"}
 
     def maak_met(self, p, rng, data=None):
         soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])

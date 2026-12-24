@@ -14,6 +14,7 @@ from types import SimpleNamespace
 from ..kern import avatar as A
 from ..kern import badges, herhaling, leerjaren, lopend, reeks, selectie
 from ..kern import punten as P
+from ..kern import vervagen as VV
 from ..kern.frans import taalniveau as FT
 from ..kern.klad import analyseer
 from ..kern.rapporten import seconden
@@ -134,6 +135,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
         self.open = True
         self.uitslag_extra = {}
         self.ses = ses
+        self.leerstof = None
         lp = self.lopend
         self._af_te_spelen = []
         if lp:  # een reeks die weer opengaat: de toetsen van deze vraag, met de keuzes van toen
@@ -161,6 +163,16 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
                     return stel(kr, o, v, soort, ses, nr, resultaten, vrij)
         finally:
             self.s.melden_extra = vorige
+
+    leerstof = None  # de leerstof die vervaagt bij deze vraag (kern/vervagen.py), of None: het gewone blad
+
+    def begin_leerstof(self, o, v):
+        """Bij het begin van een vraag (en opnieuw als haar toetsen niet meer passen): de stap ligt dan vast."""
+        lp = self.lopend
+        self.leerstof = VV.bij_vraag(self.app.opslag, self.app.kind.id, o, v, self.app.inst.leerstof_open,
+                                     lp.leerstof if lp and self._af_te_spelen else None) if self.hulp.spiekbrief else None
+        if lp:
+            lp.leerstof = self.leerstof.stap if self.leerstof else None
 
     def stop_tekst(self):
         """Wat er in het kader "Wil je stoppen?" staat: een reeks wacht op het kind (kern/lopend.py)."""
@@ -270,6 +282,9 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
         if self.speelt_af:  # een antwoord wordt nooit bewaard door toetsen van vroeger
             raise HerspeelFout
         self.laatste_d = d
+        if self.leerstof:
+            extra = {**(extra or {}), **self.leerstof.gegevens()}
+            self.leerstof.klaar = True
         with self.app.opslag.samen():  # het antwoord, de punten, de herhaalbak en de stand van de reeks
             ses.antwoord(v.sleutel, reeks.vraagtekst(v), buf.strip(), goed, d[0] if d else None, hulp=hulp, extra=extra,
                          verwacht=v.verwacht, vaardigheid=reeks.vaardigheid_van(o, v), leerjaar=v.leerjaar)

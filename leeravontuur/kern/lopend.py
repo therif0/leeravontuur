@@ -80,6 +80,7 @@ class Stand:
         self.tijd = float(data.get("tijd") or 0)                   # zoveel seconden al bezig met die vraag
         self.plaatswaarden = data.get("plaatswaarden")             # de keuze van het kind toen de vraag begon (#18)
         self.blad = data.get("blad")                               # waar de leestekst openlag toen de vraag begon
+        self.leerstof = data.get("leerstof")                       # de stap van de leerstof toen de vraag begon (kern/vervagen.py)
         self.fouten = int(data.get("fouten") or 0)                 # zo vaak liep het programma vast in deze vraag
         self.gewijzigd = str(data.get("gewijzigd") or "")
         self.open = True
@@ -110,7 +111,7 @@ class Stand:
     def bewaar(self):
         self.gewijzigd = klok.iso()
         velden = ("naam", "modus", "totaal", "begin", "volledig", "in_een_keer", "antwoorden", "boekingen", "op_rij",
-                  "sessies", "toetsen", "tijd", "plaatswaarden", "blad", "fouten", "gewijzigd")
+                  "sessies", "toetsen", "tijd", "plaatswaarden", "blad", "leerstof", "fouten", "gewijzigd")
         self.opslag.zet_algemeen(self.sleutel(STAND), json.dumps({v: getattr(self, v) for v in velden},
                                                                  ensure_ascii=False))
 

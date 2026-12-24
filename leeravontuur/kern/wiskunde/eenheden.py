@@ -483,6 +483,7 @@ class Maten:
     naam = "Maten"
     omschrijving = OMZETTEN.omschrijving
     lang = False
+    steun = {}  # de leerstof naast een vraag blijft open (Onderwerp.steun)
     een_voor_een = True
 
     def __init__(self, eenheden=None, tabel=False):

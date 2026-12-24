@@ -19,6 +19,7 @@ meteen als dat kind aan het oefenen is. Kies een regel met `↑` `↓` en druk E
 | **Animaties** | aan, uit | De avatar springt even bij een juist antwoord. |
 | **Klok in een eigen venster** | aan, uit | Bij [De klok](wiskunde/tijd-geld-snelheid.md#het-klokvenster) staat een echte wijzerklok in een apart venster. Uit (of als het niet kan) = de klok in de terminal. |
 | **Plaatswaarden bij cijferen** | aan, uit | De letters E, T, H … boven de kolommen bij [Cijferen](wiskunde/cijferen.md). Uit = het kind zet ze zelf aan met `p`. |
+| **Leerstof naast een vraag** | gaat stap voor stap dicht als het goed gaat, altijd helemaal open | Voorlopig alleen bij *Slim × en : (splitsen)*. Het voorbeeld naast de vraag krijgt eerst gaten, dan blijft er een geheugensteuntje over, en dan gaat het dicht. "Altijd helemaal open" is handig voor een kind dat de hulp nodig blijft hebben. |
 
 Dezelfde keuzes bestaan ook als **startargument** voor één keer (bv. `--ascii`, `--kleurenblind`); die worden niet
 bewaard en gaan voor zolang het programma loopt. Zie [Startargumenten](startargumenten.md).

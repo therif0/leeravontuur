@@ -139,7 +139,8 @@ class TestKinderenBeheren(OuderBasis):
 
 class TestWeergave(OuderBasis):
     """Ouders › Kinderen › kind › Weergave (de 3de keuze): de instellingen die vroeger in Opties stonden.
-    In de lijst: 0 Eenvoudige tekens, 1 Muis, 2 Typrichting, 3 Avatar, 4 Animaties, 5 Klokvenster, 6 Plaatswaarden
+    In de lijst: 0 Eenvoudige tekens, 1 Muis, 2 Typrichting, 3 Avatar, 4 Animaties, 5 Klokvenster, 6 Plaatswaarden,
+    7 Timer, 8 Leerstof
     ("Nieuwe schermen" is weg sinds 0.39.0: altijd de nieuwe schermen)."""
 
     def weergave(self, o, *klikken, start=(OK, "3"), voorrang=None):
@@ -163,6 +164,14 @@ class TestWeergave(OuderBasis):
         self.assertTrue(o.instellingen_van(o.kinderen()[0].id).plaatswaarden)
         self.assertTrue(self.ergens(scherm, "Plaatswaarden bij cijferen"))
         self.assertTrue(self.ergens(scherm, "aan (E T H … boven de kolommen)"))
+
+    def test_leerstof_altijd_open(self):
+        o = self.met_wachtwoord(("Test", "5"))
+        self.assertFalse(o.instellingen_van(o.kinderen()[0].id).leerstof_open)
+        scherm, _ = self.weergave(o, 8)
+        self.assertTrue(o.instellingen_van(o.kinderen()[0].id).leerstof_open)
+        self.assertTrue(self.ergens(scherm, "gaat stap voor stap dicht als het goed gaat"))
+        self.assertTrue(self.ergens(scherm, "altijd helemaal open"))
 
     def test_alleen_voor_dat_kind(self):
         o = self.met_wachtwoord(("Ander", "4"), ("Test", "5"))

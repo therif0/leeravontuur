@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.39.0 — De leerstof gaat dicht als het goed gaat
+Een proef met één onderwerp: *Slim × en : (splitsen)*. Overal elders blijft de leerstof zoals ze was.
+- Naast de vraag staat nu een voorbeeld van precies die soort vraag, altijd met andere getallen. Twee keer na elkaar zelf juist, en de leerstof gaat een
+  stukje dicht: eerst gaten in het voorbeeld, dan alleen een geheugensteuntje, dan dicht. Gaat het twee keer mis, dan komt ze een stukje terug.
+- Dat gebeurt per soort vraag: wie al goed splitst bij ×, kan bij : de hulp nog houden. Na een week zonder die soort vraag staat ze weer een stukje open.
+- Spieken mag altijd: met `F1`, na de tips, staat het hele voorbeeld er weer voor deze vraag. Een vraag met hulp telt niet mee, ook niet als fout.
+- In het rapport staat bij dit onderwerp nu ook hoe vaak het kind juist was zonder voorbeeld.
+- *Ouder/leraar › Kinderen › kind › Weergave › Leerstof naast een vraag*: ze mag voor een kind ook altijd helemaal open blijven.
+
 ## 1.38.0 — Veiliger bewaren, en kleine fouten weg
 De laatste van een reeks: 1.37.1 tot 1.37.6 zitten er ook in (reservekopies, een melding als bewaren niet lukt, een kind echt wissen).
 - Klad: `20:10 = 2` is een deling en geen uur meer.
