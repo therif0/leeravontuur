@@ -1,12 +1,17 @@
 # Avontuur: tegenvoorstel, een eiland met een dagboek
 
-**Status:** tegenvoorstel bij [avontuur.md](avontuur.md) (24/12/2026), in overleg. Er is nog niets gekozen en er wordt nog niets gebouwd.
+**Status:** tegenvoorstel bij [avontuur.md](avontuur.md) (24/12/2026), in overleg. Vraag 1 is gekozen, vraag 2 tot 5 staan open. Er wordt nog
+niets gebouwd.
 
 ## Waarom
 - Het testkind sprak zelf over een **eiland**. Dat idee was er nog niet toen [avontuur.md](avontuur.md) geschreven werd.
 - Het dagboek blijft, maar het krijgt een plaats: op het eiland ga je op ontdekking, in het dagboek staat wat je vond.
 - [avontuur.md](avontuur.md) zegt dat beloningen nog geen avontuur zijn, maar noemt het weetje daarna zelf de beloning (vraag 5). Een weetje over een
   octopus omdat je *Breuken herkennen* kan, is een sticker met tekst. Je gaat nergens naartoe en je kiest niets.
+
+## Gekozen
+- **Een bladzijde per oefendag**, niet per beheerst onderwerp (de ontwikkelaar, 24/12). Dit vervangt de tabel *Onbekend, Een spoor, Ontdekt* in
+  [avontuur.md](avontuur.md).
 
 ## Wat blijft uit avontuur.md
 - **Het avontuur begint waar de oefening stopt.** Tijdens een vraag is er niets van te zien.
@@ -66,7 +71,7 @@ het hoofdmenu dubbel maken. Hier is het een onbekende plaats die het kind zelf i
   kabels zijn.
 
 ## Vragen, met een aanbeveling
-1. **Een bladzijde per oefendag, of per beheerst onderwerp?** Aanbeveling: per oefendag.
+1. ✔ **Een bladzijde per oefendag, of per beheerst onderwerp?** Gekozen: per oefendag (24/12).
 2. **Wanneer telt een dag?** Aanbeveling: zodra de eerste reeks af is, dus niet pas bij het dagdoel.
 3. **Doet beheersen nog iets?** Aanbeveling: ja, in fase 2. Een heel domein onder de knie geeft een herkenningspunt op de kaart, zoals een brug.
 4. **De eindproef en de rang?** Aanbeveling: nu niet. Een proef die je niet haalt, past niet in het avontuur, en een rang volgens beheerste onderwerpen
