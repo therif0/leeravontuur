@@ -28,6 +28,8 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     Nieuwe tekening in `wiskunde/figuren.py`? Dan ook een in `bladfiguren.py`; `tests/test_afdrukken.py` bewaakt dat.
   - **Verfijnen** (1.44.0): `kern/verfijnen.py` heeft per onderwerp hoogstens 3 `Keus`en; elke `Optie` heeft een naam en `past(vraag)`. `blad._los` zeeft daarmee de vragen
     van het gewone onderwerp. De code krijgt er 4 letters bij, alleen als er verfijnd is. **De volgorde van de opties ligt dus vast**: een nieuwe komt achteraan.
+  - **Het logo** (1.45.0): `kern/logo.py` leest 1 afbeelding uit `Documenten/Leeravontuur/Logo` en kijkt de eisen na in het bestand zelf (geen svg: daar kan een script in
+    zitten). Het zit als tekst in de HTML. Er wordt niets van bewaard in de databank.
   - `curriculum.bladen()` geeft de onderwerpen van een domein. Een nieuw onderwerp in het leerplan komt vanzelf in het menu Afdrukken.
 - `leeravontuur/terminal/` = alleen weergave en invoer (curses).
   - Kleuren uitsluitend via rollen uit `terminal/thema.py`. Geen `color_pair`/`COLOR_` elders

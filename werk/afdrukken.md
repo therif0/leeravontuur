@@ -1,10 +1,10 @@
 # Afdrukken: reeksen, gemengde reeksen en toetsen op A4
 
-**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0; meer schrijfruimte in 1.40.1. Fase 2a (klok, getallenlijn, breuken) in 1.41.0, 2b (roosters en kaarten) in 1.42.0, 2c (de andere tekeningen) in 1.43.0. Fase 3 (*Verfijnen*) in 1.44.0.
+**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0; meer schrijfruimte in 1.40.1. Fase 2a (klok, getallenlijn, breuken) in 1.41.0, 2b (roosters en kaarten) in 1.42.0, 2c (de andere tekeningen) in 1.43.0. Fase 3 (*Verfijnen*) in 1.44.0. Fase 4: het logo in 1.45.0.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fase 1, 2 en 3 zijn gebouwd (1.44.0). Helemaal op papier: 123 onderwerpen; alleen op het scherm: 9. **Gestopt.**
-- **Wacht op de ontwikkelaar:** bladen afdrukken (docs/testlijst.md), de 5 vragen onder *Fase 4: het plan*, en "actie".
+- **Nu:** fase 1, 2 en 3 zijn gebouwd (1.44.0), en van fase 4 het logo (1.45.0). Nu: de toets op papier en de verbetersleutel (1.46.0). Helemaal op papier: 123 onderwerpen; alleen op het scherm: 9. **Gestopt.**
+- **Wacht op de ontwikkelaar:** bladen afdrukken (docs/testlijst.md), niets: "actie" voor fase 4 (24/12).
 - **Bewijs:** `tests/test_afdrukken.py`: elk onderwerp × leerjaar × niveau geeft een blad en komt met de code precies terug. Bladen als pdf bekeken.
 - **Valkuilen:** een nieuwe soort invoer beslis je in `kern/bladvorm.py`. Een andere volgorde of een extra trekking in `kern/blad.py` maakt oude codes
   onbruikbaar (het programma merkt dat en zegt het).
@@ -64,7 +64,7 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
    - ✔ **2b** (1.42.0): honderdveld, cm²-rooster (omtrek en oppervlakte), schatkaart, spiegelen.
    - ✔ **2c** (1.43.0): hoeken, figuren, grafieken, kans, logica, meetschalen, schatten (stippen).
 3. ✔ **Verfijnen** (1.44.0): zie *Fase 3*. Ook de kop, de lijst met gemaakte bladen en de code kopiëren.
-4. **Toetsen en examens**, met variant B: zie *Fase 4: het plan*. Wacht op de antwoorden en op "actie".
+4. **Toetsen en examens**, met variant B: zie *Fase 4: het plan*. ✔ Het logo (1.45.0).
    - **Een hoofding met plaats voor de school** (de ontwikkelaar, 24/12): links een vak voor het logo, daarnaast de naam van de school, en de gegevens van het
      kind: naam, klas, klasnummer en datum. Rechts een vak voor de punten (*… / 50*), onderaan een lijn voor de handtekening van een ouder.
    - De leraar stelt het logo (png of jpg) en de naam van de school één keer in. Het logo gaat mee in het bestand, dus geen internet nodig. Is er niets ingesteld, dan
@@ -74,15 +74,15 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
 6. **Resultaten invoeren:** de code typen en aanduiden wat fout was. Zo komt papier ook in het rapport.
 
 ## Het logo
-De plaats staat er sinds 1.44.0 op elk blad: 40 × 20 mm, links bovenaan. Nu blijft ze leeg, voor een stempel of een sticker. De eisen aan een logo:
+De plaats staat er sinds 1.44.0 op elk blad: 40 × 20 mm, links bovenaan. Zonder logo blijft ze leeg, voor een stempel of een sticker. De eisen aan een logo:
 - **png of jpg.** Geen svg: daar kan een script in zitten.
-- **Minstens 480 × 240 beeldpunten** (300 per duim, anders ziet het er op papier korrelig uit) en hoogstens 1 MB, want het gaat mee in elk blad.
-- **Een lichte of doorzichtige achtergrond**, en leesbaar in zwart-wit.
+- **Minstens 480 beeldpunten breed of 240 hoog** (300 per duim, anders ziet het er op papier korrelig uit; "of", want een vierkant logo vult het vak enkel in de hoogte) en hoogstens 1 MB, want het gaat mee in elk blad.
+- **Een lichte of doorzichtige achtergrond**, en leesbaar in zwart-wit. Dat is raad: het programma kijkt het niet na.
 - De verhouding blijft: het logo wordt nooit uitgerekt, het past in zijn vak.
 
 **Gekozen (de ontwikkelaar, 24/12):** het logo komt samen met fase 4. Je kiest het niet in het programma: je zet het in een vaste map, en het programma gebruikt het van daar.
 
-## Fase 4: het plan (24/12, nog niet gebouwd)
+## Fase 4: het plan ("actie" op 24/12)
 **Dezelfde toets.** Een gepubliceerde toets heeft al haar vragen, haar punten, haar uitwerking en een variant B. Op papier komt precies die toets, met hetzelfde ID. Er
 komt dus geen tweede toetsenmaker: `papier/` krijgt de vragen van `kern/toetsen/` in plaats van die van `kern/blad.py`.
 
@@ -102,11 +102,11 @@ verbetersleutel*, of *allebei*. Standaard *de toets*: zo ligt de sleutel nooit p
 ### De verbetersleutel
 Per vraag het antwoord, de punten en de stappen. Bovenaan de titel, het ID en *Alleen voor de leraar*.
 
-### Het logo
-- **De map:** `Documenten/Leeravontuur/Logo`, naast de map *Afdrukken*. Het bestand heet `logo.png` of `logo.jpg`. Het programma maakt de map zelf, met een `lees mij.txt`
+### Het logo ✔ (1.45.0)
+- **De map:** `Documenten/Leeravontuur/Logo`, naast de map *Afdrukken*. Er staat 1 afbeelding in. De naam maakt niet uit, want Windows verbergt `.png`: *logo.png.png* is snel gebeurd. Het programma maakt de map zelf, met een `lees mij.txt`
   waarin de eisen staan.
 - **Gebruiken:** staat er een goed logo, dan komt het op elk blad en elke toets. Een nieuw logo = het bestand vervangen. Staat er niets, dan blijft het vak leeg.
-- **Voldoet het bestand niet?** Het blad wordt toch gemaakt, met een leeg vak. Het scherm zegt welke eis, bv. *Je logo is 200 × 90 beeldpunten. Minstens 480 × 240.*
+- **Voldoet het bestand niet?** Het blad wordt toch gemaakt, met een leeg vak. Het scherm zegt welke eis, bv. *Je logo is 200 × 90 beeldpunten. Het moet minstens 480 breed of 240 hoog zijn.*
 - *Afdrukken* toont 1 regel uitleg met de map. Er komt geen keuze bij in het menu, en er wordt niets in de databank bewaard.
 - **Meer computers:** zet het bestand op elke computer in die map.
 
@@ -116,7 +116,7 @@ Per vraag het antwoord, de punten en de stappen. Bovenaan de titel, het ID en *A
 - `papier/pagina.py`: de kop met punten, de punten per vraag en de sleutel. De rest is wat er al is.
 - De tests: elke vraag van een toets staat 1 keer op papier; op de toets staat geen enkel antwoord; de som van de punten klopt; elke eis van het logo wordt geweigerd.
 
-### Vragen voor de ontwikkelaar
+### Gekozen (de ontwikkelaar, 24/12: alle aanbevelingen)
 1. Het menu van een toets zit vol: 10 keuzes. *Aanbeveling: "Variant B" en "Kopie maken" samen onder "Nieuwe toets hiervan" (allebei beginnen ze een nieuwe toets). Dan is
    er plaats voor "Afdrukken".*
 2. Een vraag die niet op papier kan, bv. van *Snel gemengd*? *Aanbeveling: het programma zegt welke vragen het zijn, en drukt pas af als de leraar ze vervangt. Nooit

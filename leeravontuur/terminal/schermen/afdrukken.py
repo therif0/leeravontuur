@@ -5,6 +5,7 @@ from dataclasses import replace
 
 from ...kern import blad as B
 from ...kern import leerjaren, verfijnen
+from ...kern import logo as LG
 from ...kern.paden import documenten_map
 from ...papier import openen, pagina
 from .. import curriculum as CU
@@ -34,14 +35,26 @@ class Afdrukken:
         keuzes += [(f"{v.label}, gemengd", "alles door elkaar", lambda v=v: self.instellen(CU.gemengd_blad(v))) for v in vakken]
         keuzes += [("Wat een kind moeilijk vindt", "de onderwerpen waar het laatst het meest fout ging", self.moeilijk),
                    ("Een blad opnieuw", "alle bladen die je al maakte, of een code typen", self.opnieuw)]
+        if not self.app.demo:
+            LG.zet_klaar(documenten_map())
         i = 0
         while True:
             k = self.s.menu(self.kr, "Wat wil je afdrukken?", [x[:2] for x in keuzes], start=i, koppen={0: "", len(vakken): "", 2 * len(vakken): ""},
-                            info=["Het blad opent in de browser. Daar druk je het af of bewaar je het als pdf (A4)."])
+                            info=["Het blad opent in de browser. Daar druk je het af of bewaar je het als pdf (A4).", *self.logo()[1]])
             if k is None:
                 return
             i = k
             keuzes[k][2]()
+
+    def logo(self):
+        """(het Logo of None, wat erover te zeggen is in regels)."""
+        try:
+            logo = LG.zoek(documenten_map())
+        except LG.LogoFout as e:
+            return None, [f"! Het logo staat er niet op. {e}"]
+        if logo:
+            return logo, ["✔ Het logo van de school staat op elk blad."]
+        return None, [] if self.app.demo else ["Het logo van de school erbij? Zet het in deze map (de eisen staan erbij):", f"  {documenten_map() / LG.MAP}"]
 
     # ---- kiezen ----------------------------------------------------------------------------------------------
 
@@ -231,16 +244,17 @@ class Afdrukken:
             blad = maak()
         except B.BladFout as e:
             return str(e)
-        tekst = pagina.html(B.met_voorbeeld(blad) if self.voorbeeld else blad, self.antwoorden(blad.keuze.drillen), self.groot)
+        logo, over_logo = self.logo()
+        tekst = pagina.html(B.met_voorbeeld(blad) if self.voorbeeld else blad, self.antwoorden(blad.keuze.drillen), self.groot, logo)
         try:
             pad = openen.bewaar(documenten_map(), blad.code, tekst)
         except OSError as e:
             return f"Het blad kan niet bewaard worden: {e.strerror or e}."
         B.onthoud(self.o, blad)
-        self.toon(blad, pad, openen.toon(pad))
+        self.toon(blad, pad, openen.toon(pad), [r for r in over_logo if r[0] == "!"])
         return None
 
-    def toon(self, blad, pad, open_):
+    def toon(self, blad, pad, open_, fouten=()):
         regels = [("✔ Het blad opent in de browser. Druk het daar af (Ctrl+P), of bewaar het als pdf." if open_ else
                    "✔ Het blad is klaar. Open dit bestand in een browser om het af te drukken:", "goed"), ("", ""), (str(pad), "accent"), ("", ""),
                   (f"{blad.titel} · {leerjaren.NAMEN[blad.keuze.leerjaar]} · {blad.aantal} vragen", ""),
@@ -250,6 +264,7 @@ class Afdrukken:
         if blad.aantal < blad.keuze.aantal:
             waar = "met deze keuzes" if blad.keuze.verfijnd else "hier"
             regels.insert(-4, (f"Er zijn {waar} maar {blad.aantal} verschillende vragen voor op papier.", "info"))
+        regels[2:2] = [(r, "info") for r in fouten]
         knoppen = [("O", "nog eens openen", ("open",)), ("C", "code kopiëren", ("code",)), ("Enter", "klaar", ("ok",))]
         toetsen = {**{k: None for k in (*ENTER, ESC, ("ok",))}, **{k: "o" for k in (ord("o"), ord("O"), ("open",))},
                    **{k: "c" for k in (ord("c"), ord("C"), ("code",))}}
