@@ -13,7 +13,7 @@ from fractions import Fraction
 from . import foutlog, leerlijnen
 from .leerjaren import LEERJAREN, NAMEN
 from .modellen import LETTERS
-from .getal import GetypteBreuk, fmt, fmt_breuk, lees_breuk, lees_getal
+from .getal import ENKELVOUD, GetypteBreuk, fmt, fmt_breuk, lees_breuk, lees_getal
 from .vaardigheden import DENKFOUTEN, Vaardigheid, registreer
 from .werkwijze import met_punt
 
@@ -89,7 +89,8 @@ class Vraag:
             tekst = fmt(self.antwoord)
         if not self.eenheid:
             return tekst
-        return tekst + (self.eenheid if self.eenheid == "°" else f" {self.eenheid}")  # een hoek: 180°, niet 180 °
+        eenheid = ENKELVOUD.get(self.eenheid, self.eenheid) if self.antwoord == 1 else self.eenheid
+        return tekst + (eenheid if eenheid == "°" else f" {eenheid}")  # een hoek: 180°, niet 180 °
 
 
 class Onderwerp:

@@ -18,6 +18,7 @@ from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 
+from .. import getal
 from .. import verhaal as V
 from ..getal import fmt, fmt_groot, lees_getal
 from ..klad import analyseer
@@ -504,7 +505,7 @@ class Sparen(Structuur):
                    "{nog} : {s} = {q} rest " + str((prijs - al) % s) + ".")
             b.stap("+", ["q", 1], "t", "het aantal weken",
                    "Na die weken is er nog niet genoeg: er moet nog 1 week bij.",
-                   "{q} weken is nog net te weinig, dus {q} + 1.")
+                   f"{{q}} {'week' if (prijs - al) // s == 1 else 'weken'} is nog net te weinig, dus {{q}} + 1.")
         b.kan(1, None, "{wie} moet minstens 1 week sparen.")
 
 
@@ -1194,8 +1195,26 @@ def lees_antwoord(tekst):
     return lees_getal(" ".join(woorden)) if woorden else None
 
 
+def _alle_woorden(x):
+    """Elk woord 'enkelvoud|meervoud|lidwoord' in de werelden."""
+    if isinstance(x, str):
+        return [V.woord(x)] if x.count("|") == 2 else []
+    return [w for y in (x.values() if isinstance(x, dict) else x if isinstance(x, list) else ()) for w in _alle_woorden(y)]
+
+
+ENKELVOUD = {w["mv"]: w["enk"] for w in _alle_woorden(WERELDEN)} | getal.ENKELVOUD
+
+
+def _bij_een(voor, na):
+    """'Er blijven {?} appels over.' wordt bij 1: 'Er blijft {?} appel over.'"""
+    mv = next((m for m in sorted(ENKELVOUD, key=len, reverse=True) if re.match(rf" {re.escape(m)}\b", na)), None)
+    if mv is None:
+        return voor, na
+    return re.sub(r"^Er (blijven|zijn) $", lambda x: {"blijven": "Er blijft ", "zijn": "Er is "}[x[1]], voor), f" {ENKELVOUD[mv]}{na[len(mv) + 1:]}"
+
+
 def antwoordzin(model, waarde):
-    voor, na = model.antwoordzin
+    voor, na = _bij_een(*model.antwoordzin) if waarde == 1 else model.antwoordzin
     soort = getattr(model, "soort", "getal")
     if soort == "klok":
         return f"{voor}{klok_tekst(waarde)[:-2]}{na}"  # 'om 11.20 u': de u staat al in de zin

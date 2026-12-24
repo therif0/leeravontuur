@@ -114,7 +114,7 @@ GEHEEL_ZINNEN = ["{b} van de klas zijn {deel} kinderen. Hoeveel kinderen zitten 
                  "{b} van een strook is {deel} cm. Hoe lang is de hele strook (in cm)?",
                  "{b} van de knikkers zijn rood: dat zijn er {deel}. Hoeveel knikkers zijn er in totaal?",
                  "Je las al {b} van je boek: dat zijn {deel} bladzijden. Hoeveel bladzijden heeft het boek?"]
-DELING_ZINNEN = ["{a} pizza's worden eerlijk verdeeld onder {b} kinderen. Hoeveel pizza krijgt elk kind?",
+DELING_ZINNEN = ["{a} {pizzas} eerlijk verdeeld onder {b} kinderen. Hoeveel pizza krijgt elk kind?",
                  "{a} liter limonade wordt eerlijk verdeeld over {b} flessen. Hoeveel liter in elke fles?"]
 
 
@@ -217,7 +217,7 @@ class Herkennen(_Breuken):
         if zin == len(DELING_ZINNEN):
             tekst = f"{a} : {b} = ?  (als breuk)"
         else:
-            tekst = DELING_ZINNEN[zin].format(a=a, b=b)
+            tekst = DELING_ZINNEN[zin].format(a=a, b=b, pizzas="pizza wordt" if a == 1 else "pizza's worden")
         return Vraag(self.id, f"{self.id}:deling:{a}:{b}:{zin}", tekst, f, data=d, invoer="breuk",
                      verwacht_tekst=f"{a}/{b}")
 

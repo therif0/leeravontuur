@@ -19,6 +19,19 @@ def fmt(d):
     return ("−" + tekst) if d < 0 else tekst
 
 
+def telt(n, een, meer):
+    """Een getal met zijn woord: '1 punt', '2 punten'."""
+    return f"{fmt(n)} {een if n == 1 else meer}"
+
+
+# de eenheden die een gewoon woord zijn: na 1 komt het enkelvoud ("cm", "euro" en "uur" veranderen niet)
+ENKELVOUD = {"bezoekers": "bezoeker", "boeken": "boek", "dagen": "dag", "kinderen": "kind", "maanden": "maand", "punten": "punt", "weken": "week"}
+
+
+def met_eenheid(n, eenheid):
+    return telt(n, ENKELVOUD.get(eenheid, eenheid), eenheid)
+
+
 def lees_getal(tekst):
     """Leest wat het kind typte. '3,5' en '0.25' zijn kommagetallen, '3.500' is 3500.
 

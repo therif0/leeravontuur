@@ -7,7 +7,7 @@ Een tijdsduur typt het kind als '2 u 15 min', een tijdstip als '11.15 u'.
 import re
 from decimal import Decimal
 
-from ..getal import fmt, lees_getal, rang
+from ..getal import fmt, lees_getal, met_eenheid, rang
 from ..klad import oplossing_van
 from ..modellen import Invultabel, invul_tekst, invul_waarden, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
@@ -204,8 +204,8 @@ class Tijd(_Grootheid):
         if s == "kalender":
             naam, lengte = MAANDEN[d["m"]]
             return [f"{naam.capitalize()} heeft {lengte} dagen: van {d['dag1']} tot {lengte} {naam} is "
-                    f"{lengte - d['dag1']} dagen.", f"Dan nog {d['dag2']}: {lengte - d['dag1']} + {d['dag2']} = "
-                    f"{v.antwoord} dagen."]
+                    f"{met_eenheid(lengte - d['dag1'], 'dagen')}.", f"Dan nog {d['dag2']}: {lengte - d['dag1']} + {d['dag2']} = "
+                    f"{v.verwacht}."]
         if s == "eeuw":
             j, e = d["jaar"], eeuw(d["jaar"])
             return [f"De {rang(e)} eeuw loopt van {(e - 1) * 100 + 1} tot {e * 100}.",
