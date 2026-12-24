@@ -1,10 +1,10 @@
 # Afdrukken: reeksen, gemengde reeksen en toetsen op A4
 
-**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0; meer schrijfruimte in 1.40.1. Fase 2a (klok, getallenlijn, breuken) in 1.41.0, 2b (roosters en kaarten) in 1.42.0.
+**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0; meer schrijfruimte in 1.40.1. Fase 2a (klok, getallenlijn, breuken) in 1.41.0, 2b (roosters en kaarten) in 1.42.0, 2c (de andere tekeningen) in 1.43.0.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fase 1, 2a en 2b zijn gebouwd (1.42.0). Helemaal op papier: 116 onderwerpen; deels: 7 (fase 2c); alleen op het scherm: 9. **Gestopt.**
-- **Wacht op de ontwikkelaar:** bladen met tekeningen afdrukken (docs/testlijst.md), en "actie" voor 2c.
+- **Nu:** fase 1 en 2 zijn gebouwd (1.43.0). Helemaal op papier: 123 onderwerpen; alleen op het scherm: 9. **Gestopt.**
+- **Wacht op de ontwikkelaar:** bladen met tekeningen afdrukken (docs/testlijst.md), en "actie" voor fase 3 (*Verfijnen*).
 - **Bewijs:** `tests/test_afdrukken.py`: elk onderwerp × leerjaar × niveau geeft een blad en komt met de code precies terug. Bladen als pdf bekeken.
 - **Valkuilen:** een nieuwe soort invoer beslis je in `kern/bladvorm.py`. Een andere volgorde of een extra trekking in `kern/blad.py` maakt oude codes
   onbruikbaar (het programma merkt dat en zegt het).
@@ -69,7 +69,7 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
 2. **De tekeningen**, in 3 stappen:
    - ✔ **2a** (1.41.0): klok, getallenlijn, breukbalken, snijbalken, en een rooster om te kleuren (figuur 4, breuk × breuk).
    - ✔ **2b** (1.42.0): honderdveld, cm²-rooster (omtrek en oppervlakte), schatkaart, spiegelen.
-   - **2c:** hoeken, figuren, grafieken, kans, logica, meetschalen, schatten (stippen).
+   - ✔ **2c** (1.43.0): hoeken, figuren, grafieken, kans, logica, meetschalen, schatten (stippen).
 3. **Verfijnen:** de keuzes uit de tabel hierboven.
 4. **Toetsen en examens**, met variant B.
    - **Een hoofding met plaats voor de school** (de ontwikkelaar, 24/12): links een vak voor het logo, daarnaast de naam van de school, en de gegevens van het

@@ -3,11 +3,12 @@ pdf van. Alle tekst gaat door _t(): daar wordt ze veilig voor HTML, en komen de 
 
 import re
 from html import escape
+from itertools import groupby
 
 from ..kern import blad as B
 from ..kern import bladvorm as BV
 from ..kern import leerjaren
-from ..kern.modellen import LETTERS, Figuur, Getallenlijn, Honderdveld, Wijzerklok
+from ..kern.modellen import LETTERS, Figuur, Getallenlijn, Honderdveld, Meetschaal, Wijzerklok
 from . import tekenen
 
 ONDERAAN = "Leeravontuur · Solve It Now"
@@ -32,7 +33,7 @@ header{display:flex;justify-content:space-between;gap:8mm;border-bottom:.6mm sol
 h1{font-size:1.45em;line-height:1.2;margin:0}header p{margin:1mm 0 0;font-size:.85em}
 .wie{white-space:nowrap;line-height:8mm}.wie i{display:inline-block;width:46mm;border-bottom:.3mm solid #000}
 h2 span{font-weight:normal}h2{font-size:1em;line-height:1.3;margin:5mm 0 2.5mm;break-inside:avoid;break-after:avoid}
-.g>*+*{margin-top:4.5mm}.g2{display:grid;gap:4.5mm 9mm;grid-template-columns:1fr 1fr}.g2>*{margin:0!important}.g3{grid-template-columns:1fr 1fr 1fr;gap:6mm 4mm}
+.g>*+*,.g+.g{margin-top:4.5mm}.g2{display:grid;gap:4.5mm 9mm;grid-template-columns:1fr 1fr}.g2>*{margin:0!important}.g3{grid-template-columns:1fr 1fr 1fr;gap:6mm 4mm}
 svg.tek{display:block;max-width:100%;height:auto;margin:1.5mm 0 0}.antwoorden svg.tek{margin:1mm 0}
 .v{display:flex;gap:2.5mm;break-inside:avoid;align-items:baseline}.v.met-tek{align-items:flex-start}.v.breed{grid-column:1/-1}.v>b{min-width:1.6em;text-align:right}.v>div{flex:1;min-width:0}
 .v.op-maat{display:block}.v.op-maat>b{margin-right:2.5mm}.v.op-maat>div{display:inline}
@@ -148,9 +149,9 @@ def _tekst_van(vorm):
 
 
 def _kolommen(items, gat, groot):
-    """De klasse voor 1, 2 of 3 kolommen. Klokken en honderdvelden staan met 3 naast elkaar, andere tekeningen met 2 als ze passen."""
+    """De klasse voor 1, 2 of 3 kolommen. Klokken, honderdvelden en meetschalen staan met 3 naast elkaar, andere tekeningen met 2 als ze passen."""
     modellen = [i.vorm.extra.get("tekening") for i in items]
-    if len(items) > 1 and {type(m) for m in modellen} <= {Wijzerklok, Honderdveld}:
+    if len(items) > 1 and {type(m) for m in modellen} <= {Wijzerklok, Honderdveld, Meetschaal}:
         return " g2" if groot else " g2 g3"
     if len(items) > 1 and all(m and (isinstance(m, Figuur) or tekenen.breedte(m) <= KOLOM) for m in modellen):
         return " g2"
@@ -194,6 +195,7 @@ def _voorbeeld(item):
     f = item.vorm
     vraag = _t(f.tekst.removesuffix(BV.GAT).replace(BV.GAT, "…"), item.vraag)
     if "tekening" in f.extra and f.soort != BV.KIES:
+        vraag = vraag or _t(f.extra["onder"].replace(BV.GAT, "…"))
         vraag += "" if f.soort == BV.TEKEN else tekenen.svg(f.extra["tekening"])            # getekend door het kind: zie het antwoord
     elif f.soort in (BV.KIES, BV.TABEL, BV.NUMMER, BV.SPEUR) or "tabel" in f.extra:       # hier hoort meer bij dan een zin
         vraag = _werk(item)
@@ -213,18 +215,24 @@ def _groep(g, met_naam, groot):
     uit = [f'<h2>{_t(g.naam) + (" " if g.naam.endswith("?") else ": ") if met_naam else ""}{_t(opdracht)}{f"<br><span>{_t(uitleg)}</span>" if uitleg else ""}</h2>']
     if g.voorbeeld:
         uit.append(_voorbeeld(g.voorbeeld))
+    gat = _gat(g.items) if g.items[0].vorm.soort in GAT_MINST else 32 if BV.GAT in _tekst_van(g.items[0].vorm) else 0
+    stijl = f' style="--gat:{gat}mm"' if gat else ""
+    for _, stuk in groupby(g.items, lambda i: "tekening" in i.vorm.extra):
+        items = list(stuk)
+        uit.append(f'<div class="g{_kolommen(items, gat, groot)}"{stijl}>{_vragen(items)}</div>')
+    return "".join(uit)
+
+
+def _vragen(items):
     delen, vorige = [], None
-    for i in g.items:
+    for i in items:
         if i.vorm.soort == BV.LEES and not (vorige and BV.zelfde_tekst(vorige.vorm.extra["tekst"], i.vorm.extra["tekst"])):
-            delen.append(_tekstvak(g.items, i))
+            delen.append(_tekstvak(items, i))
         tekening = i.vorm.extra.get("tekening")
         klasse = " op-maat" if isinstance(tekening, Figuur) else " met-tek" if tekening else ""
         delen.append(f'<div class="v {i.vorm.soort}{klasse}"><b>{i.nr}</b><div>{_werk(i)}</div></div>')
         vorige = i
-    gat = _gat(g.items) if g.items[0].vorm.soort in GAT_MINST else 32 if BV.GAT in _tekst_van(g.items[0].vorm) else 0
-    stijl = f' style="--gat:{gat}mm"' if gat else ""
-    uit.append(f'<div class="g{_kolommen(g.items, gat, groot)}"{stijl}>{"".join(delen)}</div>')
-    return "".join(uit)
+    return "".join(delen)
 
 
 def _antwoorden(blad, stappen):

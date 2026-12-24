@@ -3,8 +3,10 @@
 import math
 from html import escape
 
+from ..kern.bladfiguren import Lijnfiguur, Stippen, Turven, Venn
 from ..kern.getal import fmt
-from ..kern.modellen import Breukbalk, Breukbalken, Figuur, Getallenlijn, Honderdveld, Kaart, Rasterveld, Snijbalken, Wijzerklok
+from ..kern.modellen import (Breukbalk, Breukbalken, Diagram, Figuur, Getallenlijn, Grondplan, Hoek, Honderdveld, Kaart, Meetschaal, Rasterveld,
+                              Snijbalken, Wijzerklok)
 
 GRIJS = "#b4b4b4"
 KLOK = 50
@@ -200,5 +202,108 @@ def _assen(m, plaats):
     return [*uit, rand, *getallen, _tekst(x - 1, y + 3.9, 0, 3, "end"), "</g>"]
 
 
+# ---- hoeken en figuren -------------------------------------------------------------------------------------------------
+
+def _hoek(m):
+    """Het ene been naar rechts, het andere tegen de klok in, met een boogje. Het vak is even groot voor elke hoek: dat verraadt niets."""
+    been, x, y = 30, 32, 32
+    a = math.radians(m.graden)
+    uit = [_streep(x, y, x + been, y, 0.6), _streep(x, y, x + been * math.cos(a), y - been * math.sin(a), 0.6),
+           f'<circle cx="{x}" cy="{y}" r=".9"/>']
+    if m.graden:
+        uit.append(f'<path d="M{x + 6} {y}A6 6 0 0 0 {x + 6 * math.cos(a):.2f} {y - 6 * math.sin(a):.2f}" stroke="#000" stroke-width=".25" fill="none"/>')
+    return 2 * x, y + 2, uit
+
+
+def _lijnfiguur(m):
+    xs, ys = zip(*(p for lijn in m.lijnen for p in lijn))
+    rond = ' stroke-linecap="round"'
+    return max(xs) + 2, max(ys) + 2, [_streep(x1 + 1, y1 + 1, x2 + 1, y2 + 1, 0.6, rond) for (x1, y1), (x2, y2) in m.lijnen]
+
+
+def _grondplan(m):
+    """In elk vakje het aantal blokjes; een leeg vakje blijft leeg."""
+    vak, uit = 11, []
+    for r, rij in enumerate(m.getallen):
+        for k, g in enumerate(rij):
+            uit.append(_vak(0.5 + k * vak, 0.5 + r * vak, vak, vak))
+            if g:
+                uit.append(_tekst(0.5 + (k + 0.5) * vak, 0.5 + (r + 0.5) * vak + 1.7, g, 4.6))
+    return len(m.getallen[0]) * vak + 1, len(m.getallen) * vak + 1, uit
+
+
+# ---- data ---------------------------------------------------------------------------------------------------------------
+
+def _diagram(m):
+    """Een streepje per stap, een getal en een stippellijn bij elk label_elke-de streepje."""
+    links, boven, rij, kolom = 13, 8 if m.titel else 3, 6, 12
+    n = m.top() // m.stap
+    onder, breed = boven + n * rij, kolom * len(m.labels)
+
+    def hoogte(waarde):
+        return onder - waarde / m.stap * rij
+    uit = [_tekst(links, 4, m.titel, 3.8, "start")] if m.titel else []
+    for i in range(n + 1):
+        y, getal = onder - i * rij, i % m.label_elke == 0
+        uit.append(_streep(links - (1.8 if getal else 1), y, links, y))
+        if getal:
+            uit.append(_tekst(links - 2.6, y + 1.3, i * m.stap, 3.6, "end"))
+            uit.append(_streep(links, y, links + breed, y, 0.15, ' stroke-dasharray="1 1"'))
+    punten = [(links + (i + 0.5) * kolom, hoogte(w)) for i, w in enumerate(m.waarden)]
+    if m.soort == "staaf":
+        uit += [_vak(x - 3.5, y, 7, onder - y, GRIJS) for x, y in punten]
+    else:
+        uit += [_streep(*p, *q, 0.4) for p, q in zip(punten, punten[1:])] + [f'<circle cx="{x}" cy="{y}" r="1.2"/>' for x, y in punten]
+    uit += [_streep(links, boven - 2, links, onder, 0.5), _streep(links, onder, links + breed, onder, 0.5)]
+    uit += [_tekst(x, onder + 5, lab, 3.8 if max(map(len, m.labels)) < 5 else 3) for (x, _), lab in zip(punten, m.labels)]
+    return links + breed + 1, onder + 7, uit
+
+
+def _venn(m):
+    ring = '<ellipse cx="{}" cy="16" rx="21" ry="15" fill="none" stroke="#000" stroke-width=".5"/>'
+    return 73, 43, [ring.format(23), ring.format(46), _tekst(11, 17.5, "A", 5), _tekst(58, 17.5, "B", 5), _tekst(1, 36, f"A = {m.a}", anker="start"),
+                    _tekst(1, 42, f"B = {m.b}", anker="start")]
+
+
+def _turven(m):
+    """Groepjes van 5: 4 streepjes en een schuine erdoor."""
+    uit = []
+    for r, (naam, aantal) in enumerate(m.rijen):
+        y = 1 + r * 9
+        uit.append(_tekst(0.5, y + 5, naam, anker="start"))
+        for i in range(aantal):
+            x = 20 + i // 5 * 11
+            uit.append(_streep(x - 1.2, y + 5.5, x + 7.2, y + 1.5, 0.4) if i % 5 == 4 else _streep(x + i % 5 * 2, y, x + i % 5 * 2, y + 7, 0.4))
+    return 65, len(m.rijen) * 9, uit
+
+
+def _stippen(m):
+    return 134, 38, [f'<circle cx="{2.5 + 3 * k}" cy="{3 + 6.4 * r:.1f}" r="1"/>' for r, k in m.plaatsen]
+
+
+# ---- een schaal om af te lezen --------------------------------------------------------------------------------------------
+
+def _meetschaal(m):
+    """Rechtop. De thermometer en de maatbeker zijn gevuld tot de waarde; bij de weegschaal wijst een pijl ze aan."""
+    streepjes, x, top, hoog = m.streepjes(), 17, 7, 52
+    stap, breed = hoog / (len(streepjes) - 1), {"thermometer": 5, "maatbeker": 20}.get(m.toestel, 8)
+    onder = top + hoog
+    y = onder - float((m.waarde - m.van) / m.stap) * stap
+    uit = [_tekst(x - 3.5, 3.6, m.eenheid, 3.6, "end")]
+    if m.toestel == "weegschaal":
+        uit += [_vak(x, top - 2, breed, hoog + 4), f'<path d="M{x + breed + 1} {y:.2f}l5 -2v4z"/>']
+    else:
+        uit += [_vak(x, y, breed, onder + 3 - y, GRIJS, 0.15), f'<path d="M{x} {top - 2}V{onder + 3}h{breed}V{top - 2}" fill="none" stroke="#000" stroke-width=".5"/>']
+    if m.toestel == "thermometer":
+        uit += [f'<circle cx="{x + breed / 2}" cy="{onder + 6}" r="4.5" fill="{GRIJS}" stroke="#000" stroke-width=".5"/>']
+    for i, w in enumerate(streepjes):
+        label = m.heeft_label(w)
+        uit.append(_streep(x - (2.5 if label else 1.5), onder - i * stap, x, onder - i * stap, 0.4 if label else 0.25))
+        if label:
+            uit.append(_tekst(x - 3.5, onder - i * stap + 1.3, fmt(w), 3.6, "end"))
+    return x + breed + 8, onder + (11 if m.toestel == "thermometer" else 4), uit
+
+
 TEKENAAR = {Wijzerklok: _klok, Getallenlijn: _lijn, Breukbalk: _balk, Breukbalken: _balken, Snijbalken: _snijbalken, Rasterveld: _raster, Honderdveld: _veld,
-            Figuur: _figuur, Kaart: _kaart}
+            Figuur: _figuur, Kaart: _kaart, Hoek: _hoek, Lijnfiguur: _lijnfiguur, Grondplan: _grondplan, Diagram: _diagram, Venn: _venn, Turven: _turven,
+            Stippen: _stippen, Meetschaal: _meetschaal}

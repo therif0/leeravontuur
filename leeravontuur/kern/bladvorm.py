@@ -4,6 +4,7 @@ zin heeft. Zonder HTML: dat maakt papier/. vorm(v) = None: deze vraag kan (nog) 
 import re
 from dataclasses import dataclass, field, replace
 
+from . import bladfiguren as BF
 from .frans import taalniveau as FT
 from .modellen import Breukbalk, Honderdveld, Leestekst, Ordenlijst, Wijzerklok
 from .taal import taaldossier
@@ -26,8 +27,10 @@ ZONDER_TEKENING = {("wiskunde.getallen.getallenlijn", s) for s in ("sprong", "te
 MET_TEKENING = {("wiskunde.getallen.getallenlijn", "aflezen"), ("wiskunde.breuken.herkennen", "aflezen"),
                 ("wiskunde.breuken.herkennen", "getallenas"), ("wiskunde.eenheden.klok", "lezen"), ("wiskunde.eenheden.klok", "24uur"),
                 *(("wiskunde.meetkunde.rooster", s) for s in ("omtrek", "oppervlakte")), ("wiskunde.procenten.honderdveld", "aflezen"),
-                *(("wiskunde.meetkunde.coordinaten", s) for s in ("aflezen", "assen_aflezen")), ("wiskunde.meetkunde.spiegelen", "symmetrisch")}
-KLEUREN = {"maal_raster", "figuur", "spiegel_h", "spiegel_v", "verschuiven"}                    # roosters die het kind inkleurt
+                *(("wiskunde.meetkunde.coordinaten", s) for s in ("aflezen", "assen_aflezen")), ("wiskunde.meetkunde.spiegelen", "symmetrisch"),
+                *(("wiskunde.data.grafieken", s) for s in ("staaf", "lijn")), *(("wiskunde.meetkunde.figuren", s) for s in ("grondplan", "ontvouwing")),
+                *(("wiskunde.meetkunde.hoeken", s) for s in ("tekening", "vergelijk")), ("wiskunde.meten.echt", "aflezen")}
+KLEUREN = {"maal_raster", "figuur", "spiegel_h", "spiegel_v", "verschuiven", "maken"}                    # roosters die het kind inkleurt
 TEKSTMODEL = {"WwZin", "FrZin", "TijdZin", "Zin"}      # de zin staat ook in de tekst van de vraag
 GETEKEND = re.compile("[\u2501-\u25ff]")               # een figuur of een grafiek uit tekens
 
@@ -67,7 +70,7 @@ OP_PAPIER = [(re.compile(p), r) for p, r in (
     (r"\s*Typ (<|bv\.).*$", ""), (r"\s*\(ja of nee\)", ""), (r"\s*Wat komt op ___\?$", ""), (r"\s*→ verleden tijd$", ""),
     (r"\bTyp\b", "Schrijf"), (r"\btyp\b", "schrijf"), (r"gekleurde zin", "onderstreepte zin"),
     (r"Kies de zin\.", "Omcirkel die zin in de tekst."), (r"Choisis la phrase\.", "Entoure cette phrase dans le texte."),
-    (r"phrase en couleur", "phrase soulignée"))]
+    (r"Kijk goed: na .* zijn ze weg\. Tellen hoeft niet, schat!", "Tel ze niet: schat!"), (r"phrase en couleur", "phrase soulignée"))]
 # in de uitleg op het antwoordblad; wat leeg wordt, valt weg
 UITLEG = [(re.compile(p), r) for p, r in (
     (r"^Zet de pijl op .*$", ""), (r": zoom daar in met \+ .*$", "."), (r"^Zet de noemer op (\d+): ", r"Neem \1 stukken: "),
@@ -108,12 +111,20 @@ def vorm(v):
     if maak:
         return maak(v)
     if (v.vaardigheid, soort) in MET_TEKENING:
-        return Vorm(GETYPT[v.invoer], _zeg(v, "janee" if v.invoer == "janee" else GETYPT[v.invoer]), re.sub(r"\s*▼\s*", "", _tekst(v)),
-                    {"tekening": m, "onder": GAT + (" u" if v.invoer == "klok" else f" {v.eenheid}" if v.eenheid else "")})
+        return _bij_tekening(v)
     naam = type(m).__name__
     if v.invoer not in GETYPT or not (m is None or naam in TEKSTMODEL | {"Tabel"} or (v.vaardigheid, soort) in ZONDER_TEKENING):
         return None
     return _getypt(v)
+
+
+def _bij_tekening(v):
+    """De tekening hoort bij de vraag; het kind schrijft eronder."""
+    tekst, onder = re.sub(r"\s*▼\s*", "", _tekst(v)), GAT + (" u" if v.invoer == "klok" else f" {v.eenheid}" if v.eenheid else "")
+    if v.invoer == "vergelijk":                          # "Deze hoek … een rechte hoek"
+        tekst, onder = "", re.sub(r"\s*…\s*", f" {GAT} ", tekst)
+    id_ = v.invoer if v.invoer in ("janee", "vergelijk") else GETYPT[v.invoer]
+    return Vorm(GETYPT[v.invoer], _zeg(v, id_), tekst, {"tekening": v.model if v.data["soort"] != "ontvouwing" else BF.voor(v), "onder": onder})
 
 
 def _getypt(v):
@@ -141,11 +152,14 @@ def _getypt(v):
 
 
 def _kies(v):
-    m = v.model
-    if m.stippen or any(GETEKEND.search(r) for r in m.boven):
+    m, tekst = v.model, _tekst(v)
+    beeld = m.balken or BF.voor(v)
+    boven = [r for r in m.boven if r.strip() and beeld is None]
+    if any(GETEKEND.search(r) for r in boven):
         return None
-    return Vorm(KIES, _zeg(v, KIES), _tekst(v), {"opties": m.opties, "boven": [r for r in m.boven if r.strip()],
-                                              **({"tekening": m.balken} if m.balken else {})})
+    if isinstance(beeld, BF.Turven):                     # wat boven de turven stond, hoort nu in de vraag
+        tekst = tekst.replace("knikkers. ", f"knikkers. {m.boven[0].rstrip(':')}. ", 1)
+    return Vorm(KIES, _zeg(v, KIES), tekst, {"opties": m.opties, "boven": boven, **({"tekening": beeld} if beeld else {})})
 
 
 # ---- het kind tekent zelf ----

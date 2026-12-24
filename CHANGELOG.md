@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.43.0 — Alle tekeningen op papier
+De laatste 7 onderwerpen kunnen nu helemaal op papier: *Hoeken*, *Figuren*, *Tabellen en grafieken*, *Kans*, *Sorteren en logica*, *Maten gemengd* en *Schatten en
+controleren*. Alleen wat pas zin heeft op een scherm, blijft daar: *Van buiten leren*, *Uit het geheugen* en *Snel gemengd*.
+- Hoeken en figuren met echte verhoudingen: een vierkant is echt vierkant, dus het kind kan nameten.
+- Grafieken aflezen, of zelf de staven kleuren.
+- Een thermometer, een maatbeker en een weegschaal om af te lezen.
+- Bij *Schatten* blijven de stippen op papier staan: het kind schat en telt niet.
+- Vragen met een tekening staan nu bij elkaar. Zo passen er 2 of 3 naast elkaar, en is er minder papier nodig.
+- De code van een ouder blad met deze onderwerpen (ook gemengd) werkt niet meer. Het programma zegt dat.
+
 ## 1.42.0 — Roosters en kaarten op papier
 Nog 4 onderwerpen kunnen helemaal op papier: *Honderdveld*, *Oppervlakte en omtrek*, *Schatkaart* en *Spiegelen*.
 - Het honderdveld: aflezen, of zelf een deel kleuren.

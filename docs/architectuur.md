@@ -20,10 +20,12 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   maakt HTML voor A4 zonder internet; alle tekst gaat door `_t()` (veilig, lijnen, breuken). `openen.py` bewaart het bestand en opent de browser.
   - `kern/blad.py` kiest de vragen: `maak(Keuze)` is altijd hetzelfde bij dezelfde keuze. **De code** bevat die keuze, het startgetal, 3 letters per bron (uit de
     vaste id) en 2 controleletters over de vragen zelf. Er wordt niets in de databank bewaard. Maakt een nieuwe versie andere vragen, dan zegt `van_code` dat.
-  - `kern/bladvorm.py` zegt per vraag hoe ze op papier staat (`Vorm`), of None als er een tekening bij hoort. **Een nieuwe soort invoer** beslis je daar;
+  - `kern/bladvorm.py` zegt per vraag hoe ze op papier staat (`Vorm`), of None als dat (nog) niet kan. **Een nieuwe soort invoer** beslis je daar;
     `tests/test_afdrukken.py` wordt rood als dat vergeten is.
   - **Een tekening** (1.41.0): `Vorm.extra["tekening"]` is een model uit `kern/modellen.py`; `papier/tekenen.py` maakt er SVG van (1 functie per model in
     `TEKENAAR`, maten in mm, zwart-wit; `_kolommen` in `papier/pagina.py` zet ze naast elkaar als ze passen). `bladvorm.opgelost(v)` geeft hetzelfde model met het antwoord erin, voor het antwoordblad. Vorm `TEKEN` = het kind tekent zelf.
+  - **Een beeld uit tekens** (1.43.0): wat op het scherm een tekenfiguur is (een figuur, Venndiagram, turven, stippen), leidt `kern/bladfiguren.py` af uit de vraag.
+    Nieuwe tekening in `wiskunde/figuren.py`? Dan ook een in `bladfiguren.py`; `tests/test_afdrukken.py` bewaakt dat.
   - `curriculum.bladen()` geeft de onderwerpen van een domein. Een nieuw onderwerp in het leerplan komt vanzelf in het menu Afdrukken.
 - `leeravontuur/terminal/` = alleen weergave en invoer (curses).
   - Kleuren uitsluitend via rollen uit `terminal/thema.py`. Geen `color_pair`/`COLOR_` elders
