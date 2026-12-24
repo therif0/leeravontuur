@@ -1,10 +1,10 @@
 # Afdrukken: reeksen, gemengde reeksen en toetsen op A4
 
-**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0; meer schrijfruimte in 1.40.1.
+**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0; meer schrijfruimte in 1.40.1. Fase 2a (klok, getallenlijn, breuken) in 1.41.0.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fase 1 is gebouwd (1.40.0). **Gestopt.** Fase 2 (de tekeningen) pas na "actie".
-- **Wacht op de ontwikkelaar:** een blad echt afdrukken (docs/testlijst.md), en "actie" voor fase 2.
+- **Nu:** fase 1 en 2a zijn gebouwd (1.41.0). **Gestopt** om de stijl van de tekeningen te beoordelen. Daarna 2b en 2c.
+- **Wacht op de ontwikkelaar:** een blad met klokken en breuken afdrukken (docs/testlijst.md), en "actie" voor 2b.
 - **Bewijs:** `tests/test_afdrukken.py`: elk onderwerp × leerjaar × niveau geeft een blad en komt met de code precies terug. Bladen als pdf bekeken.
 - **Valkuilen:** een nieuwe soort invoer beslis je in `kern/bladvorm.py`. Een andere volgorde of een extra trekking in `kern/blad.py` maakt oude codes
   onbruikbaar (het programma merkt dat en zegt het).
@@ -66,7 +66,10 @@ uitwerking. Daarom:
 Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
 1. ✔ **Het blad** (1.40.0): een reeks en een gemengde reeks met vragen in tekst en cijfers, het antwoordblad en de code. Kan een onderwerp nog niet op papier, dan zegt
    het menu dat.
-2. **De tekeningen:** klok, getallenlijn, breukbalk, cijferraster, en dan de andere.
+2. **De tekeningen**, in 3 stappen:
+   - ✔ **2a** (1.41.0): klok, getallenlijn, breukbalken, snijbalken, en een rooster om te kleuren (figuur 4, breuk × breuk).
+   - **2b:** honderdveld, cm²-rooster (omtrek en oppervlakte), schatkaart, spiegelen.
+   - **2c:** hoeken, figuren, grafieken, kans, logica, meetschalen, schatten (stippen).
 3. **Verfijnen:** de keuzes uit de tabel hierboven.
 4. **Toetsen en examens**, met variant B.
    - **Een hoofding met plaats voor de school** (de ontwikkelaar, 24/12): links een vak voor het logo, daarnaast de naam van de school, en de gegevens van het
@@ -78,7 +81,7 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
 6. **Resultaten invoeren:** de code typen en aanduiden wat fout was. Zo komt papier ook in het rapport.
 
 ## Fase 1: gebouwd (1.40.0)
-**Wat kan op papier?** Van de 132 onderwerpen:
+**Wat kon er in 1.40.0 op papier?** Van de 132 onderwerpen:
 - **106 helemaal.**
 - **13 zonder de vragen met een tekening:** getallenlijn, breuken herkennen, vereenvoudigen, breuk van een getal, maten gemengd, de klok, hoeken, spiegelen,
   figuren, tabellen en grafieken, kans, logica, schatten en controleren.

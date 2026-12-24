@@ -7,7 +7,8 @@ from html import escape
 from ..kern import blad as B
 from ..kern import bladvorm as BV
 from ..kern import leerjaren
-from ..kern.modellen import LETTERS
+from ..kern.modellen import LETTERS, Breukbalk, Getallenlijn, Wijzerklok
+from . import tekenen
 
 ONDERAAN = "Leeravontuur · Solve It Now"
 # plaats om te schrijven, in mm: een kind schrijft groter dan de druk
@@ -31,10 +32,11 @@ header{display:flex;justify-content:space-between;gap:8mm;border-bottom:.6mm sol
 h1{font-size:1.45em;line-height:1.2;margin:0}header p{margin:1mm 0 0;font-size:.85em}
 .wie{white-space:nowrap;line-height:8mm}.wie i{display:inline-block;width:46mm;border-bottom:.3mm solid #000}
 h2 span{font-weight:normal}h2{font-size:1em;line-height:1.3;margin:5mm 0 2.5mm;break-inside:avoid;break-after:avoid}
-.g>*+*{margin-top:4.5mm}.g2{display:grid;gap:4.5mm 9mm;grid-template-columns:1fr 1fr}.g2>*{margin:0!important}
-.v{display:flex;gap:2.5mm;break-inside:avoid;align-items:baseline}.v>b{min-width:1.6em;text-align:right}.v>div{flex:1;min-width:0}
+.g>*+*{margin-top:4.5mm}.g2{display:grid;gap:4.5mm 9mm;grid-template-columns:1fr 1fr}.g2>*{margin:0!important}.g3{grid-template-columns:1fr 1fr 1fr;gap:6mm 4mm}
+svg.tek{display:block;max-width:100%;height:auto;margin:1.5mm 0 0}.antwoorden svg.tek{margin:1mm 0}
+.v{display:flex;gap:2.5mm;break-inside:avoid;align-items:baseline}.v.met-tek{align-items:flex-start}.v.breed{grid-column:1/-1}.v>b{min-width:1.6em;text-align:right}.v>div{flex:1;min-width:0}
 .gat{display:inline-block;border-bottom:.3mm solid #000;height:9mm;width:var(--gat,32mm);max-width:100%;vertical-align:baseline}
-.klein{width:18mm!important}.kies .gat,.lees .gat,.vb .gat{height:1.3em;width:24mm}
+.heel{white-space:nowrap}.klein{width:18mm!important}.kies .gat,.lees .gat,.vb .gat{height:1.3em;width:24mm}
 .regel{display:block;border-bottom:.3mm solid #000;height:12mm}.ruimte{height:45mm}
 ul{list-style:none;margin:1mm 0 0;padding:0}li{padding:.5mm 0}ul.naast{display:flex;flex-wrap:wrap;gap:0 10mm}
 pre{font:.95em/1.25 "DejaVu Sans Mono",Consolas,monospace;margin:1.5mm 0}
@@ -55,6 +57,7 @@ table.blad+table.blad{break-before:page}.antwoorden{font-size:10.5pt}.antwoorden
 .scherm{text-align:center;padding:5mm;background:#eee;margin-bottom:6mm}.scherm button{font:inherit;padding:2mm 6mm}
 @media print{.scherm{display:none}}
 """
+GAT_EENHEID = re.compile(re.escape(BV.GAT) + r"( [^\s_]{1,3}(?=\s|$))?")      # een korte eenheid blijft naast haar lijn staan
 BREUK = re.compile(r"(\d[\d\u00a0\u202f ]*|\?)/(\d[\d\u00a0\u202f ]*\d|\d|\?)")
 
 
@@ -64,7 +67,8 @@ def _t(tekst, v=None):
     if v is not None and v.gestapeld:
         uit = BREUK.sub(_breuk, uit)
     klein = " klein" if v is not None and v.invoer in ("vergelijk", "janee") else ""
-    return uit.replace("▢", '<span class="hok"></span>').replace(BV.GAT, f'<span class="gat{klein}"></span>')
+    uit = uit.replace("▢", '<span class="hok"></span>')
+    return GAT_EENHEID.sub(lambda m: f'<span class="gat{klein}"></span>' if not m[1] else f'<span class="heel"><span class="gat{klein}"></span>{m[1]}</span>', uit)
 
 
 def _breuk(m):
@@ -93,6 +97,10 @@ def _werk(item):
     """Wat het kind ziet en waar het schrijft, zonder nummer."""
     v, f = item.vraag, item.vorm
     x, tekst = f.extra, _t(f.tekst, v)
+    if "tekening" in x:
+        tekst += tekenen.svg(x["tekening"])
+        if f.soort != BV.KIES:
+            return tekst + _t(x.get("onder", ""), v)
     if f.soort in (BV.KORT, BV.LANG):
         return (_tabel(x["tabel"].koppen, x["tabel"].rijen, True) if "tabel" in x else "") + tekst
     if f.soort == BV.KIES:
@@ -129,8 +137,21 @@ def _gat(items):
     """Zo breed (mm) zijn de lijnen in deze groep: genoeg voor het langste antwoord. Alle lijnen zijn even breed, dus de lijn verraadt
     niets."""
     def een(i):
-        return len(BV.antwoord(i.vraag)) * HAND / max(1, i.vorm.tekst.count(BV.GAT)) + 5
+        return len(BV.antwoord(i.vraag)) * HAND / max(1, _tekst_van(i.vorm).count(BV.GAT)) + 5
     return round(min(GAT_MEEST, max(GAT_MINST[items[0].vorm.soort], *map(een, items))))
+
+
+def _tekst_van(vorm):
+    """Alle tekst waar het kind in schrijft, ook die onder een tekening."""
+    return vorm.tekst + vorm.extra.get("onder", "")
+
+
+def _kolommen(items, gat, groot):
+    """De klasse voor 1, 2 of 3 kolommen. Klokken staan met 3 naast elkaar, losse breukbalken met 2."""
+    soorten = {type(i.vorm.extra.get("tekening")) for i in items}
+    if len(items) > 1 and soorten == {Wijzerklok}:
+        return " g2" if groot else " g2 g3"
+    return " g2" if len(items) > 1 and soorten == {Breukbalk} or _smal(items, gat, groot) else ""
 
 
 def _smal(items, gat, groot=False):
@@ -140,7 +161,7 @@ def _smal(items, gat, groot=False):
         letters = len(f.tekst.replace(BV.GAT, "")) * TEKEN * (GROOT if groot else 1)
         if f.soort == BV.CIJFER:
             return letters
-        if f.soort in (BV.KORT, BV.LANG) and "tabel" not in f.extra:
+        if f.soort in (BV.KORT, BV.LANG) and not {"tabel", "tekening"} & set(f.extra):
             return letters + gat * f.tekst.count(BV.GAT)
         return KOLOM + 1
     return len(items) > 1 and all(breed(i) <= KOLOM for i in items)
@@ -169,11 +190,19 @@ def _voorbeeld(item):
     stappen = "".join(f"<p>{_t(s, item.vraag)}</p>" for s in item.stappen)
     f = item.vorm
     vraag = _t(f.tekst.removesuffix(BV.GAT).replace(BV.GAT, "…"), item.vraag)
-    if f.soort in (BV.KIES, BV.TABEL, BV.NUMMER, BV.SPEUR) or "tabel" in f.extra:       # hier hoort meer bij dan een zin
+    if "tekening" in f.extra and f.soort != BV.KIES:
+        vraag += "" if f.soort == BV.TEKEN else tekenen.svg(f.extra["tekening"])            # getekend door het kind: zie het antwoord
+    elif f.soort in (BV.KIES, BV.TABEL, BV.NUMMER, BV.SPEUR) or "tabel" in f.extra:       # hier hoort meer bij dan een zin
         vraag = _werk(item)
     elif f.soort == BV.ORDEN:
         vraag += _stukken(f.extra["items"])
-    return f'<div class="vb"><div><b>Voorbeeld</b> &nbsp; {vraag}</div>{stappen}<p>Antwoord: <b>{_t(BV.antwoord(item.vraag), item.vraag)}</b></p></div>'
+    antwoord = _t(BV.antwoord(item.vraag), item.vraag)
+    return f'<div class="vb"><div><b>Voorbeeld</b> &nbsp; {vraag}</div>{stappen}<p>Antwoord: <b>{antwoord}</b></p>{_opgelost(item)}</div>'
+
+
+def _opgelost(item):
+    model = BV.opgelost(item.vraag) if item.vorm.soort == BV.TEKEN else None
+    return tekenen.svg(model, 0.6) if model else ""
 
 
 def _groep(g, met_naam, groot):
@@ -185,18 +214,19 @@ def _groep(g, met_naam, groot):
     for i in g.items:
         if i.vorm.soort == BV.LEES and not (vorige and BV.zelfde_tekst(vorige.vorm.extra["tekst"], i.vorm.extra["tekst"])):
             delen.append(_tekstvak(g.items, i))
-        delen.append(f'<div class="v {i.vorm.soort}"><b>{i.nr}</b><div>{_werk(i)}</div></div>')
+        delen.append(f'<div class="v {i.vorm.soort}{" met-tek" if "tekening" in i.vorm.extra else ""}"><b>{i.nr}</b><div>{_werk(i)}</div></div>')
         vorige = i
-    gat = _gat(g.items) if g.items[0].vorm.soort in GAT_MINST else 0
+    gat = _gat(g.items) if g.items[0].vorm.soort in GAT_MINST else 32 if BV.GAT in _tekst_van(g.items[0].vorm) else 0
     stijl = f' style="--gat:{gat}mm"' if gat else ""
-    uit.append(f'<div class="g{" g2" if _smal(g.items, gat, groot) else ""}"{stijl}>{"".join(delen)}</div>')
+    uit.append(f'<div class="g{_kolommen(g.items, gat, groot)}"{stijl}>{"".join(delen)}</div>')
     return "".join(uit)
 
 
 def _antwoorden(blad, stappen):
     def een(i):
         hoe = "".join(f"<small>{_t(s, i.vraag)}</small>" for s in i.stappen) if stappen else ""
-        return f'<div class="v"><b>{i.nr}</b><div><strong>{_t(BV.antwoord(i.vraag), i.vraag)}</strong>{hoe}</div></div>'
+        breed = " breed" if isinstance(BV.opgelost(i.vraag), Getallenlijn) else ""
+        return f'<div class="v{breed}"><b>{i.nr}</b><div><strong>{_t(BV.antwoord(i.vraag), i.vraag)}</strong>{_opgelost(i)}{hoe}</div></div>'
     niveau = leerjaren.NIVEAUS[blad.keuze.niveau][0]
     return (f'<section class="antwoorden"><header><div><h1>Antwoorden: {_t(blad.titel)}</h1><p>{_jaar(blad)} · {niveau}</p></div></header>'
             f'<div class="g g2" style="margin-top:4mm">{"".join(een(i) for g in blad.groepen for i in g.items)}</div></section>')

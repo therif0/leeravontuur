@@ -203,7 +203,7 @@ def _groepeer(vragen):
     telt = Counter(stuk for f in vormen for stuk in set(_stukken(f)))
     groepen = {}
     for v, f in zip(vragen, vormen):
-        stukken, alleen = _stukken(f), f.soort in (BV.ORDEN, BV.TABEL)
+        stukken, alleen = _stukken(f), f.soort in (BV.ORDEN, BV.TABEL) or "tekening" in f.extra and f.soort != BV.KIES
         kop = next((s for s in stukken if telt[s] > 1 and s[-1] in "?:." and s[0] != "(" and (alleen or stukken[1:])), "")
         opdracht = f.opdracht
         if kop:
@@ -222,9 +222,8 @@ def _stappen(regel, v):
     """Hoe je eraan komt, regel per regel (voor het antwoordblad)."""
     o = M.onderwerp(regel, v.leerjaar)
     opl = o.oplossing_of_niets(v) if isinstance(o, onderwerp.Onderwerp) else None
-    if opl and opl.stappen:
-        return tuple(s.reken for s in opl.stappen)
-    return tuple(r.strip() for r in o.uitleg(v) if isinstance(r, str) and r.strip())
+    regels = [s.reken for s in opl.stappen] if opl and opl.stappen else [r for r in o.uitleg(v) if isinstance(r, str)]
+    return tuple(filter(None, map(BV.uitleg, regels)))
 
 
 def met_voorbeeld(blad):
