@@ -10,8 +10,13 @@ from ..kern import leerjaren
 from ..kern.modellen import LETTERS
 
 ONDERAAN = "Leeravontuur · Solve It Now"
-SMAL = 34            # tekens: zo kort is een vraag die in een halve kolom past
-SMAL_GROOT = 24      # met grote letters
+# plaats om te schrijven, in mm: een kind schrijft groter dan de druk
+TEKEN, HAND = 2.5, 5.5             # zo breed is een gedrukt teken, en een geschreven teken
+KOLOM = 74                         # zo breed is een halve kolom, zonder het nummer
+GROOT = 1.25                       # zoveel breder zijn grote letters
+GAT_MINST = {BV.KORT: 32, BV.LANG: 55}
+GAT_MEEST = 165                    # een hele regel
+RUIMTE = {"+": 45, "-": 45, "×": 65, ":": 75}       # om te cijferen, volgens de bewerking
 OPTIE_KORT = 16      # keuzes naast elkaar in plaats van onder elkaar
 
 CSS = """
@@ -25,27 +30,27 @@ footer{position:fixed;left:50%;margin-left:-90mm;width:180mm;bottom:7mm;display:
 header{display:flex;justify-content:space-between;gap:8mm;border-bottom:.6mm solid #000;padding-bottom:3mm}
 h1{font-size:1.45em;line-height:1.2;margin:0}header p{margin:1mm 0 0;font-size:.85em}
 .wie{white-space:nowrap;line-height:8mm}.wie i{display:inline-block;width:46mm;border-bottom:.3mm solid #000}
-h2 span{font-weight:normal}h2{font-size:1em;line-height:1.3;margin:5mm 0 2.5mm;break-after:avoid}
-.g{display:grid;gap:3mm 9mm}.g2{grid-template-columns:1fr 1fr}
+h2 span{font-weight:normal}h2{font-size:1em;line-height:1.3;margin:5mm 0 2.5mm;break-inside:avoid;break-after:avoid}
+.g>*+*{margin-top:4.5mm}.g2{display:grid;gap:4.5mm 9mm;grid-template-columns:1fr 1fr}.g2>*{margin:0!important}
 .v{display:flex;gap:2.5mm;break-inside:avoid;align-items:baseline}.v>b{min-width:1.6em;text-align:right}.v>div{flex:1;min-width:0}
-.gat{display:inline-block;border-bottom:.3mm solid #000;height:1.3em;width:24mm;vertical-align:baseline}
-.lang .gat{width:48mm}.g2 .lang .gat{width:34mm}.klein{width:15mm!important}.regel{display:block;border-bottom:.3mm solid #000;height:9mm}
-.ruimte{height:32mm}.verhaal .ruimte{height:24mm}
-ul{list-style:none;margin:1mm 0 0;padding:0}ul.naast{display:flex;flex-wrap:wrap;gap:0 8mm}
+.gat{display:inline-block;border-bottom:.3mm solid #000;height:9mm;width:var(--gat,32mm);max-width:100%;vertical-align:baseline}
+.klein{width:18mm!important}.kies .gat,.lees .gat,.vb .gat{height:1.3em;width:24mm}
+.regel{display:block;border-bottom:.3mm solid #000;height:12mm}.ruimte{height:45mm}
+ul{list-style:none;margin:1mm 0 0;padding:0}li{padding:.5mm 0}ul.naast{display:flex;flex-wrap:wrap;gap:0 10mm}
 pre{font:.95em/1.25 "DejaVu Sans Mono",Consolas,monospace;margin:1.5mm 0}
-.zin{letter-spacing:.02em}.ruim{word-spacing:.5em;padding-bottom:9mm}
+.zin{letter-spacing:.02em;line-height:1.7}.ruim{word-spacing:1.3em;line-height:18mm;margin-top:-5mm;padding-bottom:4mm}
 .stuk{display:inline-block;border:.25mm solid #000;border-radius:1mm;padding:.3mm 2.5mm;margin:1mm 2mm 1mm 0}
 .hok{display:inline-block;width:1em;height:1em;border:.3mm solid #000;vertical-align:-.15em}
-.vak{display:inline-block;width:7mm;height:7mm;border:.3mm solid #000;margin:.6mm 3mm .6mm 0;vertical-align:middle}
-table.t{border-collapse:collapse;margin:1.5mm 0}table.t td,table.t th{border:.25mm solid #000;padding:1mm 3mm;min-width:15mm;
- height:8mm;text-align:center;font-weight:normal}table.t th{text-align:left;background:#eee;font-weight:bold}
-.tekst{border:.3mm solid #000;border-radius:1.5mm;padding:2mm 5mm;margin:0 0 3mm}.tekst h3{margin:1mm 0;font-size:1.05em}
+.vak{display:inline-block;width:9mm;height:9mm;border:.3mm solid #000;margin:.6mm 3mm .6mm 0;vertical-align:middle}
+table.t{border-collapse:collapse;margin:1.5mm 0 0}table.t td,table.t th{border:.25mm solid #000;padding:1mm 3mm;min-width:20mm;
+ height:11mm;text-align:center;font-weight:normal}table.t th{text-align:left;background:#eee;font-weight:bold}
+.tekst{border:.3mm solid #000;border-radius:1.5mm;padding:2mm 5mm;margin:0 0 3mm;break-inside:avoid;break-after:avoid}.g>.v+.tekst{margin-top:7mm}.tekst h3{margin:1mm 0;font-size:1.05em}
 .tekst p{margin:1.5mm 0}.tekst u{text-underline-offset:.8mm}
 .b{display:inline-block;text-align:center;vertical-align:middle;line-height:1.05;margin:0 .15em}
 .b i{display:block;font-style:normal;padding:0 .15em}.b i+i{border-top:.3mm solid #000}
-table.woorden td{min-width:55mm}
+table.woorden td{min-width:70mm}
 .vb{border:.3mm dashed #000;border-radius:1.5mm;padding:2mm 4mm;margin:0 0 3mm;break-inside:avoid;break-after:avoid}.vb p{margin:0}
-table.blad+table.blad{break-before:page}.antwoorden{font-size:10.5pt}.antwoorden .g{gap:2mm 9mm}.antwoorden strong{font-size:1.05em}
+table.blad+table.blad{break-before:page}.antwoorden{font-size:10.5pt}.antwoorden .g{gap:2mm 9mm}.antwoorden .v{line-height:1.35}.antwoorden strong{font-size:1.05em}
 .antwoorden small{display:block;font-size:.88em;line-height:1.35;color:#222}
 .scherm{text-align:center;padding:5mm;background:#eee;margin-bottom:6mm}.scherm button{font:inherit;padding:2mm 6mm}
 @media print{.scherm{display:none}}
@@ -95,7 +100,7 @@ def _werk(item):
     if f.soort == BV.LEES:
         return tekst + (_opties(x["opties"]) if x["opties"] else "")
     if f.soort == BV.CIJFER:
-        return tekst + '<div class="ruimte"></div>'
+        return f'{tekst}<div class="ruimte" style="height:{_ruimte(f.tekst)}mm"></div>'
     if f.soort == BV.VERHAAL:
         return f'{tekst}<div class="ruimte"></div>{_t(x["antwoordzin"])}'
     if f.soort == BV.SPEUR:
@@ -115,16 +120,30 @@ def _stukken(items):
     return "<div>" + "".join(f'<span class="stuk">{_t(i)}</span>' for i in items) + "</div>"
 
 
-def _smal(items, groot=False):
+def _ruimte(som):
+    """Zo hoog (mm) is de plaats om te cijferen."""
+    return max((h for teken, h in RUIMTE.items() if f" {teken} " in som.replace("−", "-")), default=65)
+
+
+def _gat(items):
+    """Zo breed (mm) zijn de lijnen in deze groep: genoeg voor het langste antwoord. Alle lijnen zijn even breed, dus de lijn verraadt
+    niets."""
+    def een(i):
+        return len(BV.antwoord(i.vraag)) * HAND / max(1, i.vorm.tekst.count(BV.GAT)) + 5
+    return round(min(GAT_MEEST, max(GAT_MINST[items[0].vorm.soort], *map(een, items))))
+
+
+def _smal(items, gat, groot=False):
     """Passen deze vragen in 2 kolommen?"""
     def breed(i):
         f = i.vorm
+        letters = len(f.tekst.replace(BV.GAT, "")) * TEKEN * (GROOT if groot else 1)
         if f.soort == BV.CIJFER:
-            return len(f.tekst)
+            return letters
         if f.soort in (BV.KORT, BV.LANG) and "tabel" not in f.extra:
-            return len(f.tekst) + (12 if f.soort == BV.LANG else 6)
-        return SMAL + 1
-    return len(items) > 1 and all(breed(i) <= (SMAL_GROOT if groot else SMAL) for i in items)
+            return letters + gat * f.tekst.count(BV.GAT)
+        return KOLOM + 1
+    return len(items) > 1 and all(breed(i) <= KOLOM for i in items)
 
 
 def _tekstvak(items, eerste):
@@ -168,7 +187,9 @@ def _groep(g, met_naam, groot):
             delen.append(_tekstvak(g.items, i))
         delen.append(f'<div class="v {i.vorm.soort}"><b>{i.nr}</b><div>{_werk(i)}</div></div>')
         vorige = i
-    uit.append(f'<div class="g{" g2" if _smal(g.items, groot) else ""}">{"".join(delen)}</div>')
+    gat = _gat(g.items) if g.items[0].vorm.soort in GAT_MINST else 0
+    stijl = f' style="--gat:{gat}mm"' if gat else ""
+    uit.append(f'<div class="g{" g2" if _smal(g.items, gat, groot) else ""}"{stijl}>{"".join(delen)}</div>')
     return "".join(uit)
 
 

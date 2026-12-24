@@ -1,6 +1,6 @@
 # Afdrukken: reeksen, gemengde reeksen en toetsen op A4
 
-**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0.
+**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0; meer schrijfruimte in 1.40.1.
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** fase 1 is gebouwd (1.40.0). **Gestopt.** Fase 2 (de tekeningen) pas na "actie".
@@ -69,6 +69,11 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
 2. **De tekeningen:** klok, getallenlijn, breukbalk, cijferraster, en dan de andere.
 3. **Verfijnen:** de keuzes uit de tabel hierboven.
 4. **Toetsen en examens**, met variant B.
+   - **Een hoofding met plaats voor de school** (de ontwikkelaar, 24/12): links een vak voor het logo, daarnaast de naam van de school, en de gegevens van het
+     kind: naam, klas, klasnummer en datum. Rechts een vak voor de punten (*… / 50*), onderaan een lijn voor de handtekening van een ouder.
+   - De leraar stelt het logo (png of jpg) en de naam van de school één keer in. Het logo gaat mee in het bestand, dus geen internet nodig. Is er niets ingesteld, dan
+     blijft er een leeg vak: voor een stempel of een sticker, of om zelf in te vullen.
+   - De gegevens van het kind blijven lijnen om met de hand in te vullen. Later te kiezen: per kind al ingevuld.
 5. **De noodmap:** per klas een map met bladen voor een week en de antwoordbladen, op papier of op een USB-stick.
 6. **Resultaten invoeren:** de code typen en aanduiden wat fout was. Zo komt papier ook in het rapport.
 
@@ -79,6 +84,9 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
   figuren, tabellen en grafieken, kans, logica, schatten en controleren.
 - **4 later, want alles is een tekening:** breuken zien, honderdveld, oppervlakte en omtrek, schatkaart.
 - **9 alleen op het scherm:** snelrekenen gemengd, *Uit het geheugen* en *Van buiten leren* (7).
+
+**Schrijfruimte** (de ontwikkelaar, 24/12: "genoeg plaats om te antwoorden"; 1.40.1): `papier/pagina.py`, bovenaan in mm (`HAND`, `GAT_MINST`, `RUIMTE`). Een
+nieuwe tekening of vorm krijgt vanaf het begin plaats volgens die maten.
 
 **Anders dan het plan**
 - Het aantal vragen is 10, 15, 20 of 30. Een drilblad tot 100 sommen past beter bij *Verfijnen* (fase 3).
