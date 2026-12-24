@@ -60,6 +60,9 @@ In het programma krijgt alles buiten een beeld of de kaart een **rol** uit `term
 | zee op de kaart, golfjes | 17, 18 | hoort bij de kaart |
 | kustlijn, stippen van een onbekende kust, de weg | 187, 101, 222 | hoort bij de kaart |
 
+**Kleurenblind:** de beelden en de kaart blijven zoals ze zijn. Kleur zegt er nooit juist of fout, en namen, `?`, `▸ ◂` en vormen dragen alles wat je moet weten.
+Nagekeken met een nabootsing van 3 soorten kleurenblindheid (rood, groen, blauw): de kaart, de vuurtoren, het bos en het moeras blijven duidelijk.
+
 ## Genoeg kleurparen
 Een terminal geeft een kleur op een achtergrond als een *paar*. De volledige kaart vraagt er 138, en met de lamp aan 142. Het programma houdt de eerste 40 voor
 zichzelf (`_EERSTE` in `thema.py`), dus op een terminal met 256 paren zijn er 216 vrij. `nieuw_beeld()` begint pas opnieuw als meer dan de helft op is: na een
@@ -100,7 +103,6 @@ komt er zonder kleur, met maar 8 kleuren, of met minder dan 256 kleurparen.
 4. **Een bladzijde die niet gelezen is:** komt er de volgende dag nog een bij? Aanbeveling: nee, er wacht er hoogstens één. Er gaat niets verloren, het verhaal
    duurt alleen langer.
 5. **Een groter venster** (tot 120 × 40): groeit het beeld mee? Aanbeveling: nee, het scherm blijft 30 rijen hoog en staat in het midden.
-6. **Kleurenblind:** namen, `?`, `▸ ◂` en vormen dragen alles wat je moet weten. Nog te bekijken in de echte kleurenblinde thema's van het programma.
 
 ## Elk scherm: rij, kolom, hoogte, breedte
 
