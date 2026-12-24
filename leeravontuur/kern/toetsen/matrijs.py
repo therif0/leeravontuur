@@ -32,6 +32,10 @@ SOORTEN = {s.id: s for s in (
 Kenmerk = namedtuple("Kenmerk", "sleutel afdruk vraag")
 
 
+GEMENGD, PER_ONDERWERP = "gemengd", "onderwerp"
+VOLGORDES = ("", GEMENGD, PER_ONDERWERP)
+
+
 class MatrijsFout(ValueError):
     """Deze regel kan niet: het onderwerp doet niet mee, of dit niveau bestaat er niet."""
 
@@ -59,10 +63,13 @@ class Matrijs:
     regels: tuple = ()
     limiet: int | None = None   # minuten, None = zonder
     delen: int = 1
+    volgorde: str = ""          # GEMENGD, PER_ONDERWERP, of "" bij een toets van vóór 1.48.0
 
     def __post_init__(self):
         if self.soort not in SOORTEN or self.leerjaar not in leerjaren.LEERJAREN:
             raise MatrijsFout(f"{self.soort} voor leerjaar {self.leerjaar} bestaat niet")
+        if self.volgorde not in VOLGORDES:
+            raise MatrijsFout(f"de volgorde {self.volgorde} bestaat niet")
 
 
 def kijk_na(matrijs):

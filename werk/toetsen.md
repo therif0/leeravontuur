@@ -6,10 +6,9 @@
 - **Klaar:** E1 (1.26.0, de kern), E2 (1.27.0, branch `toetsen-e2`: het kind maakt een toets), E3 (1.28.0, branch `toetsen-e3`: tijd en toezicht) en
   E4 (1.29.0, branch `toetsen-e4`: de leraar maakt een toets), E5 (1.30.0, branch `toetsen-e5`: het verslag), E6 (1.31.0, branch `toetsen-e6`: delen), E7
   (1.32.0, branch `toetsen-e7`: de klas), E8 (1.33.0, branch `toetsen-e8`: de andere aanpassingen), E9 (1.34.0, branch `toetsen-e9`: automatisch
-  samenstellen).
-- **Nu:** alles tot en met E9 is gebouwd. Alleen E10 blijft, en die vraagt echte kinderen: laat er een paar een toets maken en leg hun tijd naast de raming.
+  samenstellen) en E11 (1.48.0, branch `toetsen-e11`: onderwerpen door elkaar).
+- **Nu:** alles behalve E10 is gebouwd. Alleen E10 blijft, en die vraagt echte kinderen: laat er een paar een toets maken en leg hun tijd naast de raming.
   Zit ze er meer dan 20 % naast, dan nieuwe waarden in `raming.py`. Pas daarna verhuist dit bestand naar `werk/afgewerkt/`.
-- **Voorstel:** E11, onderwerpen door elkaar in een examen (24/12), wacht op de antwoorden van de ontwikkelaar.
 - **Bewijs:** `python3 -m unittest tests.test_toets_kern`, en 1000 toetsen per leerjaar met `LEERAVONTUUR_TOETSEN=1000` ervoor. E2:
   `tests.test_toets_afname`, lang met `LEERAVONTUUR_AAP_RONDES=20` ervoor. E3: `tests.test_toets_toezicht`, een test per rij van de 2 tabellen.
   E4: `tests.test_toets_bouwer`. E5: `tests.test_toets_verslag`. E6: `tests.test_toets_delen`. E7: `tests.test_toets_klas`. E8:
@@ -397,18 +396,18 @@ niet. De *Servermodus* (docs/koers.md) lost dit later helemaal op; de toetsmap i
 - Windows: een 2de snelkoppeling **Leeravontuur Toetsen**. Een leraar typt geen argumenten.
 - Een toets heet nooit een voorspelling van de [Vlaamse toetsen](https://www.vlaanderen.be/onderwijs-en-vorming/vlaamse-toetsen).
 
-## Voorstel: onderwerpen door elkaar (E11, wacht op "actie")
+## Onderwerpen door elkaar (E11, gebouwd in 1.48.0)
 De ontwikkelaar (24/12): "Examens moeten onderwerpen kunnen mengen."
 
-**Wat er nu is**
-| | Nu |
+**Hoe het was**
+| | Vóór 1.48.0 |
 |---|---|
 | Scherm, overhoring en toets | al door elkaar, voor elk kind in een andere volgorde |
 | Scherm, examen in 2 delen | door elkaar binnen een deel; deel 1 heeft dus andere onderwerpen dan deel 2 |
 | Papier | altijd per onderwerp |
 | Meer vakken in één toets | kan al, als de leraar de onderwerpen zelf aanvinkt; *Automatisch* neemt één vak |
 
-**Voorstel:** één keuze bij *5. Opties*: **Volgorde** · *door elkaar* of *per onderwerp*. Ze geldt op het scherm en op papier.
+**Gekozen:** één keuze bij *5. Opties*: **Volgorde** · *door elkaar* of *per onderwerp*. Ze geldt op het scherm en op papier.
 - **Door elkaar:** elk onderwerp komt in elk deel (als het meer dan één vraag heeft), en op papier staan de vragen ook gemengd. Elke vraag krijgt daar
   haar eigen opdracht erbij, dus het zijn iets meer bladen.
 - **Per onderwerp:** de vragen van één onderwerp staan samen, ook op het scherm. Handig voor jonge kinderen of een eerste overhoring.
@@ -416,11 +415,11 @@ De ontwikkelaar (24/12): "Examens moeten onderwerpen kunnen mengen."
 - De nummers blijven dezelfde als in de verbetersleutel. Het verslag blijft per onderwerp.
 - Een toets van vroeger verandert niet: zelfde vragen, zelfde volgorde, zelfde code.
 
-**Vragen voor de ontwikkelaar**
-1. Eén keuze voor scherm en papier samen? Aanbeveling: ja.
-2. Wat staat er vooraf gekozen? Aanbeveling: *door elkaar*, bij alle 3 de soorten. Zo is het op het scherm al.
-3. Mag *Automatisch* ook meer vakken nemen (bv. Wiskunde en Taal in één examen)? Aanbeveling: nee, een examen is per vak. Zelf aanvinken kan al.
-4. Een heel domein in één keer aanvinken (bv. alles van Breuken)? Aanbeveling: ja, op de titel van het domein.
+**Keuzes van de ontwikkelaar (24/12, zoals aanbevolen)**
+1. Eén keuze voor scherm en papier samen.
+2. Vooraf staat *door elkaar*, bij alle 3 de soorten. Zo is het op het scherm al.
+3. *Automatisch* blijft één vak. Zelf aanvinken over de vakken heen kan.
+4. Een heel domein (bv. alles van Breuken) kan je in één keer aanvinken, op de titel van het domein of met **D**.
 
 **Klaar als:** 1000 toetsen per leerjaar kloppen in beide volgordes, elk onderwerp met 2 vragen of meer staat in beide delen van een examen, en de
 sleutel op papier heeft dezelfde nummers als het scherm.
@@ -438,6 +437,7 @@ sleutel op papier heeft dezelfde nummers als het scherm.
 | E8 | de andere aanpassingen: in delen, spelfout telt niet, meer lucht, de vinkjes | elke maatregel staat in het verslag, nergens een diagnose |
 | E9 | automatisch samenstellen | het voorstel voor het testkind klopt volgens de ontwikkelaar |
 | E10 | nakijkronde met echte kinderen | de raming zit er hoogstens 20 % naast, anders nieuwe waarden |
+| E11 | onderwerpen door elkaar of per onderwerp, op scherm en papier | elk onderwerp met 2 vragen of meer in beide delen van een examen |
 | later | rekenhulp: tafelkaart en maattabel | |
 
 Na E5 kan een kind thuis een echte toets maken. Na E7 kan een klas het. E7 staat daarom vóór E8 en E9 en moet ruim vóór augustus klaar zijn.

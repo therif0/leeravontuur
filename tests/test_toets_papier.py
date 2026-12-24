@@ -11,6 +11,8 @@ from leeravontuur.kern.toetsen import matrijs as M
 from leeravontuur.kern.toetsen import papier as PP
 from leeravontuur.kern.toetsen import publicatie as PB
 from leeravontuur.kern.toetsen import recept, voorstel
+from leeravontuur.kern.wiskunde.data import LIJNEN, STAVEN, Grafiek
+from leeravontuur.kern.wiskunde.procenten import DINGEN
 from leeravontuur.papier import pagina
 from leeravontuur.terminal import curriculum as CU
 
@@ -19,9 +21,9 @@ STOF = ("wiskunde.hoofdrekenen.tafels", "wiskunde.tijd_geld_snelheid.klok", "wis
         "wiskunde.meten.oppervlakte_omtrek")
 
 
-def toets(soort="toets", stof=STOF, zaad=7, punten=1):
+def toets(soort="toets", stof=STOF, zaad=7, punten=1, volgorde=M.GEMENGD):
     m = voorstel.voorstel(soort, "Hoofdstuk 3", "5", [BRONNEN[i].regels[0] for i in stof])
-    return recept.maak(replace(m, regels=tuple(replace(r, punten=punten) for r in m.regels)), zaad)
+    return recept.maak(replace(m, regels=tuple(replace(r, punten=punten) for r in m.regels), volgorde=volgorde), zaad)
 
 
 def papier(*a, variant_van="", **k):
@@ -36,7 +38,7 @@ class OpPapier(unittest.TestCase):
     def test_dezelfde_vragen_en_nummers_als_op_het_scherm(self):
         for soort in M.SOORTEN:
             for zaad in range(3):
-                t = toets(soort, zaad=zaad, punten=2)
+                t = toets(soort, zaad=zaad, punten=2, volgorde=M.VOLGORDES[zaad])
                 p = PP.maak(PB.Publicatie(t))
                 items = [i for d in p.delen for i in d.items]
                 self.assertEqual([(i.nr, i.vraag) for i in items], [(n, v) for n, (_, v) in t.vragen])
@@ -47,6 +49,50 @@ class OpPapier(unittest.TestCase):
                 self.assertEqual(nummers(blad), [i.nr for i in items])
                 self.assertEqual(blad.count('class="pt"'), len(items))
                 self.assertIn(f'<div class="score">/ {p.punten}</div>', blad)
+
+    def test_grafieken_kunnen_echt(self):
+        """Elke grafiek heeft een grens die echt kan (`hoogste_stap` is verplicht), en geen vraag gaat erover, in elk leerjaar."""
+        grenzen = {g.titel: 8 * g.hoogste_stap for g in STAVEN + LIJNEN}
+        self.assertEqual([grenzen[t] for t in ("Temperatuur (°C)", "Lengte van de plant (cm)", "Gelezen boeken per dag")], [40, 160, 80])
+        with self.assertRaises(TypeError):
+            Grafiek("Zonder grens", ["a"], "boeken", waarde="", meeste="", verschil="")
+        gezien = set()
+        for leerjaar in ("3", "4", "5", "6", "m1", "m2"):
+            for zaad in range(150):
+                v = M.maak(M.Regel("wiskunde.data.grafieken"), leerjaar, M.NORMAAL, zaad)
+                titel = v.data.get("titel") or getattr(v.model, "titel", None)
+                if titel in grenzen:
+                    gezien.add(titel)
+                    self.assertLessEqual(max(v.data["waarden"]), grenzen[titel], v.sleutel)
+        self.assertEqual(gezien, set(grenzen))
+
+    def test_de_eenheid_blijft_naast_haar_lijn(self):
+        self.assertIn('class="heel"><span class="gat"></span> bezoekers</span>', pagina._t(BV.GAT + " bezoekers"))
+
+    def test_prijzen_kunnen_echt(self):
+        """Geen voetbal van € 380 en geen fiets van € 10."""
+        for soort in ("korting", "btw"):
+            for zaad in range(400):
+                v = M.maak(M.Regel("wiskunde.procenten.korting"), "6", M.NORMAAL, zaad)
+                if v.data["soort"] == soort:
+                    van, tot = DINGEN[v.data["ding"]]
+                    self.assertTrue(van <= v.data["prijs"] <= tot, v.tekst)
+                    self.assertTrue(v.tekst.startswith(v.data["ding"].capitalize()), v.tekst)
+
+    def test_door_elkaar_en_per_onderwerp(self):
+        """Dezelfde nummers als op het scherm, in elke volgorde. Door elkaar staat elk onderwerp in beide delen; per onderwerp zijn er
+        minder opdrachten."""
+        koppen = {}
+        for volgorde in (M.GEMENGD, M.PER_ONDERWERP):
+            t = toets("examen", volgorde=volgorde)
+            p = PP.maak(PB.Publicatie(t))
+            self.assertEqual([(i.nr, i.vraag) for d in p.delen for i in d.items], [(n, v) for n, (_, v) in t.vragen])
+            sleutel = pagina.toets(p, pagina.SLEUTEL)
+            self.assertEqual(nummers(sleutel.replace("<div><strong>", "<div>")), [n for d in p.delen for n in sorted(i.nr for i in d.items)])
+            koppen[volgorde] = sum(len(d.groepen) for d in p.delen)
+            if volgorde == M.GEMENGD:
+                self.assertTrue(recept.overal(recept.delen(t)))
+        self.assertGreater(koppen[M.GEMENGD], koppen[M.PER_ONDERWERP])
 
     def test_geen_antwoord_op_de_toets(self):
         p = papier()

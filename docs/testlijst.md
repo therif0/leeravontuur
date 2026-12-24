@@ -179,6 +179,8 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
   veel? Open de map ook eens vanaf een USB-stick, op een computer zonder Leeravontuur.
 - [ ] **De toetsmap vult zichzelf** (1.46.1): stel een toetsmap in en maak een toets. Staat er een bestand met het ID in de map? Open ze op een andere computer met dezelfde
   map: vraagt ze het wachtwoord? Wis ze daarna, en haal ze terug met *Toets openen*.
+- [ ] **Onderwerpen door elkaar** (1.48.0): maak een examen met 4 onderwerpen. Kijk bij *Opties* naar *Volgorde*, druk het examen 2 keer af (*door elkaar* en *per
+  onderwerp*) en doe de proefrit. Welke volgorde verkies je? Vink bij de onderwerpen ook eens een heel domein aan (**D**, of klik op de titel).
 - [ ] **Een toets op papier** (1.46.0): Leeravontuur Toetsen › Mijn toetsen › een toets › *Afdrukken* › *De toets en de sleutel*. Druk ze af en maak ze zelf. Is er genoeg
   plaats om te schrijven? Verbeter ze dan met de sleutel: vind je elke vraag snel terug, en kloppen de punten?
 - [ ] **Het logo** (1.45.0): zet een echt schoollogo in Documenten › Leeravontuur › Logo en druk een blad af. Is het scherp, ook op een kopie? Zet er een 2de bij: zegt het

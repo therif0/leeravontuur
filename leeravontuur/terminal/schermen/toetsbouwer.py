@@ -25,6 +25,7 @@ from ..toezicht import Toezicht, uur
 from .datumkeuze import kies_datum
 
 HOOFD = "Toetsen"
+VOLGORDE = {M.GEMENGD: "door elkaar", M.PER_ONDERWERP: "per onderwerp"}
 STAPPEN = ("Soort", "Stof", "Vragen", "Nakijken", "Opties", "Overzicht")
 MAX_TITEL = 40
 UITLEG = {"overhoring": "zit de les van deze week erin? ± 10 vragen, zonder tijdslimiet",
@@ -181,7 +182,7 @@ class Bouwer:
                 regels[r.vaardigheid, r.maat] = r
                 items.append(((r.vaardigheid, r.maat), label, OW.stand(self.opslag, self.kinderen, r)))
         k = self.s.afvink([*self.kr, vak.label], "Welke onderwerpen?", items, [(r.vaardigheid, r.maat) for r in o.regels], koppen, ok="klaar",
-                          leeg=None)
+                          leeg=None, groep="heel domein")
         if k is None:
             return
         gekozen = [r for r in o.regels if (r.vaardigheid, r.maat) not in regels] + [regels[i] for i in k]
@@ -322,25 +323,35 @@ class Bouwer:
         o = self.o
         while True:
             raming = R.minuten(o.raming(self.weet))
-            keuzes = [("Wanneer", venster(o.van, o.tot)),
-                      ("Tijdslimiet", (minuten(o.limiet) if o.limiet else "geen") + f" (raming: {minuten(raming)})")]
-            if o.variant_van:     # de tijdslimiet is die van de eerste toets
-                keuzes.pop()
+            keuzes, acties = [("Wanneer", venster(o.van, o.tot))], [self.kies_wanneer]
+            if not o.variant_van:     # de tijdslimiet en de volgorde zijn die van de eerste toets
+                keuzes += [("Tijdslimiet", (minuten(o.limiet) if o.limiet else "geen") + f" (raming: {minuten(raming)})"),
+                           ("Volgorde", VOLGORDE[o.volgorde])]
+                acties += [self.kies_limiet, self.kies_volgorde]
             keuzes.append(("Het resultaat", METEEN if o.meteen else VRIJGEVEN))
+            acties.append(self.kies_meteen)
             k = self.s.menu(self.kr, "Nog iets instellen?", [*keuzes, ("Verder", "naar het overzicht")], start=len(keuzes),
                             koppen={len(keuzes): ""})
             if k is None:
                 return -1
             if k == len(keuzes):
                 return 1
-            if k == 0:
-                if (nieuw := kies_venster(self.app, self.kr, o.van, o.tot)) is not None:
-                    o.van, o.tot = nieuw
-            elif k == len(keuzes) - 1:
-                self.kies_meteen()
-            else:
-                self.kies_limiet()
+            acties[k]()
             self.bewaar()
+
+    def kies_wanneer(self):
+        if (nieuw := kies_venster(self.app, self.kr, self.o.van, self.o.tot)) is not None:
+            self.o.van, self.o.tot = nieuw
+
+    def kies_volgorde(self):
+        soorten = (M.GEMENGD, M.PER_ONDERWERP)
+        k = self.s.menu(self.kr, "In welke volgorde staan de vragen? (op het scherm en op papier)", [
+            ("Door elkaar", "de onderwerpen verspreid over de hele toets, in elk deel"),
+            ("Per onderwerp", "de vragen van één onderwerp staan samen, de makkelijke eerst")],
+            start=soorten.index(self.o.volgorde),
+            info=["Een leestekst blijft altijd samen met zijn vragen. Elk kind krijgt op het scherm een eigen volgorde."])
+        if k is not None:
+            self.o.kies_volgorde(soorten[k])
 
     def kies_meteen(self):
         k = self.s.menu(self.kr, "Wanneer ziet het kind zijn resultaat?", [
@@ -396,6 +407,7 @@ class Bouwer:
                 f"{hoeveel(punten, 'punt', 'punten')}", ""),
                (f"{'Duur':12}raming {R.minuten(o.raming(self.weet))} min · tijdslimiet: {limiet}", ""),
                (f"{'Wanneer':12}{venster(o.van, o.tot)}", ""),
+               *([(f"{'Volgorde':12}{VOLGORDE[o.volgorde]}", "")] if o.volgorde else []),
                (f"{'Resultaat':12}{METEEN if o.meteen else VRIJGEVEN}", ""), ("", ""),
                (f"{'Onderwerp':38}{'vragen':>8}   {'niveau':32}{'punten':>8}{'raming':>10}", "accent")]
         for i, r in enumerate(o.toets.matrijs.regels):

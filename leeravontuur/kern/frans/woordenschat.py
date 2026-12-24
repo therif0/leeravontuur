@@ -478,7 +478,7 @@ class Woorden(Onderwerp):
                 continue
             uit.append((kop, "bold"))
             for w in ws:
-                uit.append((f"  {met_geslacht(w):<26}{w['nl'][0]}", rol(w)))
+                uit.append((f"  {met_geslacht(w):<31}{w['nl'][0]}", rol(w)))
             uit.append(("", ""))
         if not SP.ZONDER_TEKENS:   # ASCII: accenten tellen niet, dus geen snelcodes (#177)
             uit += [("ACCENTEN TYPEN", "accent"), (SNEL_UITLEG, ""),

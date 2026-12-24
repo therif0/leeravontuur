@@ -156,6 +156,17 @@ class TestHerhaalbak(unittest.TestCase):
 
 
 class TestDenkfouten(unittest.TestCase):
+    def test_inkje_alleen_met_de_klemtoon_net_voor_ing(self):
+        """koning → koninkje, maar leerling → leerlingetje en tekening → tekeningetje (nagekeken met de woordenlijst van OpenTaal)."""
+        woorden = {w["woord"]: w["antwoord"] for w in S.lijst("vk")}
+        for w in S.lijst("vk"):
+            if w["regel"] == "kje":
+                self.assertEqual(w["antwoord"], w["woord"][:-1] + "kje")
+                self.assertFalse(w["woord"].endswith("ling"), w["woord"])
+                self.assertEqual(sum(1 for c, d in zip(" " + w["woord"], w["woord"]) if d in "aeiou" and c not in "aeiou"), 2, w["woord"])
+        self.assertNotIn("leerling", woorden)
+        self.assertNotIn("tekeninkje", " ".join(t for t, _ in S.VERKLEINWOORD.spiekbrief()))
+
     def test_de_bekende_fouten(self):
         for soort, woord, getypt, code in (
                 ("mv", "auto", "autos", "mv_apostrof"), ("mv", "brief", "briefen", "mv_f_v"),

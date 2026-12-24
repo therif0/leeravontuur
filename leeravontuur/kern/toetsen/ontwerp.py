@@ -48,6 +48,7 @@ class Ontwerp:
     van: str = ""
     tot: str = ""
     variant_van: str = ""         # een variant B: het ID van de eerste toets
+    volgorde: str = M.GEMENGD     # de onderwerpen door elkaar, of per onderwerp
     meteen: bool = False          # ziet het kind zijn resultaat meteen na het inleveren?
     gemaakt: str = ""
 
@@ -64,7 +65,7 @@ class Ontwerp:
     @property
     def matrijs(self):
         return M.Matrijs(self.titel, self.soort, self.leerjaar, tuple(r for r in self.regels if r.totaal), self.limiet,
-                         M.SOORTEN[self.soort].delen)
+                         M.SOORTEN[self.soort].delen, self.volgorde)
 
     def kies_soort(self, soort, leerjaar, kinderen):
         """Een andere soort of een ander leerjaar: een nieuw voorstel voor de onderwerpen die er al waren."""
@@ -129,9 +130,20 @@ class Ontwerp:
     def stel_samen(self, kinderen=()):
         """De vragen bij de matrijs van nu; wat er al was en nog past, blijft. TeWeinigVragen als het niet kan."""
         if self.toets and self.toets.matrijs.regels == self.matrijs.regels:
+            self._orden()
             return
         gezien = {s for k in kinderen for s in k.gezien}
         self.toets = recept.maak(self.matrijs, self.zaad, gezien | set(self.weg), self.toets)
+
+    def kies_volgorde(self, volgorde):
+        """Dezelfde vragen, met andere nummers. Wat nagekeken is, blijft het."""
+        self.volgorde = volgorde
+        self._orden()
+
+    def _orden(self):
+        m = self.toets and self.toets.matrijs
+        if m and m.volgorde != self.volgorde:
+            self.toets = recept.orden(replace(self.toets, matrijs=replace(m, volgorde=self.volgorde)), self.zaad)
 
     def aantal(self):
         """(vragen, punten) volgens de matrijs; bij een tekst ongeveer, tot de vragen er zijn."""
@@ -204,6 +216,7 @@ class Ontwerp:
 
     def af(self):
         """De toets zoals ze gepubliceerd wordt."""
+        self._orden()
         return replace(self.toets, matrijs=self.matrijs)
 
     def publiceer(self, opslag):
@@ -230,13 +243,14 @@ def _van(publicatie, **velden):
 def kopie(publicatie, titel):
     """Dezelfde vragen, om te veranderen: een nieuwe toets met een eigen titel en een eigen ID."""
     alles = tuple(v.sleutel for _, (_, v) in publicatie.toets.vragen)
-    return _van(publicatie, titel=titel, toets=publicatie.toets, nagekeken=alles)
+    return _van(publicatie, titel=titel, toets=publicatie.toets, nagekeken=alles, volgorde=publicatie.toets.matrijs.volgorde or M.GEMENGD)
 
 
 def variant_b(publicatie):
     """Zelfde matrijs, andere vragen: voor wie ziek was of ernaast zit."""
     alles = tuple(v.sleutel for _, (_, v) in publicatie.toets.vragen)
-    o = _van(publicatie, titel=publicatie.toets.matrijs.titel, weg=alles, variant_van=publicatie.id)
+    m = publicatie.toets.matrijs
+    o = _van(publicatie, titel=m.titel, weg=alles, variant_van=publicatie.id, volgorde=m.volgorde)
     o.stap = NAKIJKEN
     return o
 

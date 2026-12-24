@@ -2,6 +2,23 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.48.0 — Onderwerpen door elkaar in een toets
+- **Een nieuwe keuze bij het maken van een toets: de volgorde.** *Door elkaar* (zo staat het vooraf) of *per onderwerp*, op het scherm en op papier.
+- **Door elkaar:** elk onderwerp met genoeg vragen komt in elk deel van een examen, en ook op papier staan de vragen gemengd, elk met de eigen
+  opdracht. Vroeger had deel 1 andere onderwerpen dan deel 2.
+- **Per onderwerp:** de vragen van één onderwerp staan samen, de makkelijke eerst, ook op het scherm.
+- **Een heel domein in één keer aanvinken:** met **D**, of met een klik op de titel van het domein.
+- **Verkleinwoord:** het programma keurde *leerlingetje* fout en leerde *tekeninkje*. Juist is *leerlingetje* en *tekeningetje*; de regel zegt nu dat de
+  klemtoon net vóór -ing ligt (*be-lo-ning, beloninkje*). Elk woord van alle oefeningen is met een
+  woordenboek nagekeken, en dat gebeurt nu bij elke wijziging.
+- **Tabellen en grafieken:** een thermometer toont hoogstens 40 °C (het kon 400 °C worden), en een plant wordt geen 4 meter hoog.
+- **Prijzen en aantallen die kunnen:** geen voetbal van € 380 meer, en geen klas van 96 kinderen.
+- **Vraagstukken met tijd:** *het beginuur* en *het einduur*, in één woord.
+- **Afdrukken:** de eenheid staat altijd naast haar lijn, en een blad met 2 grafieken naast elkaar past in de breedte.
+- Een code of een ID van een blad of toets met een vraag die nu anders is, maakt dat blad niet meer opnieuw; het programma zegt dat dan.
+- Een toets van vroeger blijft zoals ze was: dezelfde vragen, dezelfde nummers en hetzelfde ID. Een nieuwe toets kan je alleen openen op een computer
+  met versie 1.48.0 of later.
+
 ## 1.47.1 — Een ronde langs alle teksten
 Alle onderwerpen, menu's en rapporten nagekeken, zoals een kind, een ouder en een leraar ze zien.
 - **Na 1 komt het enkelvoud:** *1 punt*, *1 kind*, *dat is er 1 meer*. In de vragen, de uitleg, de winkel, het rapport en de toetsen.
