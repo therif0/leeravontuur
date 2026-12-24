@@ -54,6 +54,12 @@ def _mix(hexkleur, factor):
     return f"#{r:02x}{g:02x}{b:02x}"
 
 
+def _kleuren(d, c):
+    """Het palet, met de lichaamskleur (K) en haar donkere en lichte tint."""
+    lijf = d["kleuren"][c["kleur"]]["rgb"]
+    return dict(d["palet"], K=lijf, D=_mix(lijf, -0.35), L=_mix(lijf, 0.35))
+
+
 def _plaats(raster, patroon, y, x, kleuren, spiegel=False):
     for dy, rij in enumerate(patroon):
         if spiegel:
@@ -79,8 +85,7 @@ def teken(config=None, uitdrukking="normaal"):
     """Het raster: GROOTTE rijen van GROOTTE kleuren ('#rrggbb' of None = doorzichtig)."""
     d = onderdelen()
     c = geldig(config)
-    lijf = d["kleuren"][c["kleur"]]["rgb"]
-    kleuren = dict(d["palet"], K=lijf, D=_mix(lijf, -0.35), L=_mix(lijf, 0.35))
+    kleuren = _kleuren(d, c)
     vorm = d["vormen"][c["vorm"]]
     a = vorm["ankers"]
     uit = d["uitdrukkingen"].get(uitdrukking, d["uitdrukkingen"]["normaal"])
@@ -94,12 +99,10 @@ def teken(config=None, uitdrukking="normaal"):
     _plaats(raster, vorm["pixels"], 0, 0, kleuren)
     oren = d["oren"][c["oren"]]
     oor = oren["pixels"]
-    oy, oxl, oxr = a["oren"]
-    oy += oren.get("dy", 0)
-    if oor:
-        oxr = GROOTTE - oxl - len(oor[0])   # een breder oor blijft aan de buitenkant
-    _plaats(raster, oor, oy, oxl, kleuren)
-    _plaats(raster, oor, oy, oxr, kleuren, spiegel=True)
+    oy, ox = a["oren"][0] + oren.get("dy", 0), a["oren"][1]
+    _plaats(raster, oor, oy, ox, kleuren)
+    if oor:   # het andere oor in spiegelbeeld: een breder oor blijft aan de buitenkant
+        _plaats(raster, oor, oy, GROOTTE - ox - len(oor[0]), kleuren, spiegel=True)
 
     oog = d["ogen"][c["ogen"]]
     gy, gxl, gxr = a["ogen"]
@@ -120,7 +123,7 @@ def teken(config=None, uitdrukking="normaal"):
     if c["haar"]:
         haar = d["haar"][c["haar"]]
         begin = max(0, top - len(haar["pixels"]) + 1 + haar.get("dy", 0))
-        weg = max(0, top - begin + 1) if hoed and not hoed.get("open") else 0    # onder een dichte hoed: alleen wat eronderuit komt
+        weg = max(0, top - begin + 1) if hoed and not hoed.get("open") else 0   # wat onder de hoed uitkomt
         _plaats(raster, haar["pixels"][weg:], begin + weg, 0, kleuren)
     if hoed:
         begin = max(0, top - len(hoed["pixels"]) + 1 + hoed.get("dy", 0))  # nooit boven het raster uit
@@ -145,8 +148,7 @@ def teken_klein(config=None, rand="#101018"):
     """
     d = onderdelen()
     c = geldig(config)
-    lijf = d["kleuren"][c["kleur"]]["rgb"]
-    kleuren = dict(d["palet"], K=lijf, D=_mix(lijf, -0.35), L=_mix(lijf, 0.35))
+    kleuren = _kleuren(d, c)
     raster = [[None] * KLEIN_B for _ in range(KLEIN_H)]
 
     def zet(patroon, y, x, palet):

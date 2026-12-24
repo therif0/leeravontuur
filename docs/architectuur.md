@@ -95,7 +95,8 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   en worden niet bewaard (`App.voorrang`).
 - Tijd altijd via `kern/klok.py` (tests zetten de klok vast).
 - Avatar: pixel-art als data in `inhoud/avatar/onderdelen.json`, samengesteld door `kern/avatar.py` (raster van
-  '#rrggbb'/None), getekend door `terminal/avatar.py` (▀-halfblokken; kleurparen via `thema.pixel`).
+  '#rrggbb'/None), getekend door `terminal/avatar.py` (▀-halfblokken; kleurparen via `thema.pixel`). `dy`, `open` en `klein` staan
+  uitgelegd bovenaan de JSON. `teken_klein` geeft dezelfde avatar als figuurtje van 14 × 10, voor de kaart van het dagboek (`werk/avontuur.md`).
   Het oefenmaatje (`terminal/maatje.py`) gebruikt de pixel-avatar waar plaats is, anders een tekstgezichtje.
   Een achtergrond (16×16, achter alles) en een huisdier (5 breed, onderaan links) hebben een eigen palet. Een terminal
   met minder dan 256 kleurparen toont geen achtergrond; `thema.nieuw_beeld` maakt paren vrij bij elk nieuw scherm.
