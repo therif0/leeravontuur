@@ -310,7 +310,7 @@ class Ouderdeel:
             regels = ([(melding, "goed" if melding.startswith("✔") else "info"), ("", "")] if melding else [])
             regels += [("Gemeld met F12, nieuwste eerst. Niets gaat vanzelf weg.", "dim"),
                        (f"Nog te versturen: {len(nieuw)} (V = versturen; je ziet de mail eerst)."
-                        if nieuw else "Alles is verstuurd of opzijgezet.", "dim"), ("", "")]
+                        if nieuw else "Alles is verstuurd of opzijgezet." if lijst else "", "dim"), ("", "")]
             if not lijst:
                 regels.append(("Nog geen opmerkingen.", ""))
             for m in lijst:

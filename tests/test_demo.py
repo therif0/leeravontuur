@@ -40,6 +40,18 @@ class TestKern(unittest.TestCase):
     def test_democlas(self):
         self.assertEqual(len(DM.laad(Opslag(), THEMAS, klas=True)), len(DM.KLAS))
 
+    def test_antwoorden_zoals_een_kind_ze_typt(self):
+        """Een komma, geen punt, en een fout is een echt fout antwoord, geen vraagteken."""
+        o = Opslag()
+        (kind,) = DM.laad(o, THEMAS)
+        rijen = o.antwoorden(kind.id, "2000-01-01", "2100-01-01")
+        self.assertGreater(len(rijen), 100)
+        for r in rijen:
+            for tekst in (r["gegeven"], r["verwacht"]):
+                self.assertNotRegex(tekst, r"^-?\d+\.\d", r["vraag"])
+            self.assertNotEqual(r["gegeven"], "?", r["vraag"])
+        self.assertLess(sum(r["gegeven"] == "…" for r in rijen), len(rijen) * 0.2)
+
     def test_zonder_sporen(self):
         for oud in ({}, {"LEERAVONTUUR_DATA": "/ergens"}):
             with mock.patch.dict(os.environ, oud):
