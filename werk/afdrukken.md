@@ -4,7 +4,7 @@
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** fase 1, 2 en 3 zijn gebouwd (1.44.0). Helemaal op papier: 123 onderwerpen; alleen op het scherm: 9. **Gestopt.**
-- **Wacht op de ontwikkelaar:** bladen afdrukken (docs/testlijst.md), en "actie" voor fase 4 (toetsen; ook de vraag bij *Het logo*).
+- **Wacht op de ontwikkelaar:** bladen afdrukken (docs/testlijst.md), de 5 vragen onder *Fase 4: het plan*, en "actie".
 - **Bewijs:** `tests/test_afdrukken.py`: elk onderwerp × leerjaar × niveau geeft een blad en komt met de code precies terug. Bladen als pdf bekeken.
 - **Valkuilen:** een nieuwe soort invoer beslis je in `kern/bladvorm.py`. Een andere volgorde of een extra trekking in `kern/blad.py` maakt oude codes
   onbruikbaar (het programma merkt dat en zegt het).
@@ -64,7 +64,7 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
    - ✔ **2b** (1.42.0): honderdveld, cm²-rooster (omtrek en oppervlakte), schatkaart, spiegelen.
    - ✔ **2c** (1.43.0): hoeken, figuren, grafieken, kans, logica, meetschalen, schatten (stippen).
 3. ✔ **Verfijnen** (1.44.0): zie *Fase 3*. Ook de kop, de lijst met gemaakte bladen en de code kopiëren.
-4. **Toetsen en examens**, met variant B.
+4. **Toetsen en examens**, met variant B: zie *Fase 4: het plan*. Wacht op de antwoorden en op "actie".
    - **Een hoofding met plaats voor de school** (de ontwikkelaar, 24/12): links een vak voor het logo, daarnaast de naam van de school, en de gegevens van het
      kind: naam, klas, klasnummer en datum. Rechts een vak voor de punten (*… / 50*), onderaan een lijn voor de handtekening van een ouder.
    - De leraar stelt het logo (png of jpg) en de naam van de school één keer in. Het logo gaat mee in het bestand, dus geen internet nodig. Is er niets ingesteld, dan
@@ -80,8 +80,49 @@ De plaats staat er sinds 1.44.0 op elk blad: 40 × 20 mm, links bovenaan. Nu bli
 - **Een lichte of doorzichtige achtergrond**, en leesbaar in zwart-wit.
 - De verhouding blijft: het logo wordt nooit uitgerekt, het past in zijn vak.
 
-**Vraag:** waar kiest de leraar het logo? *Aanbeveling: 1 regel "Logo van de school" bij Afdrukken, samen met fase 4. Voldoet het bestand niet, dan zegt het
-programma welke eis.*
+**Gekozen (de ontwikkelaar, 24/12):** het logo komt samen met fase 4, met 1 regel op het scherm *Afdrukken*.
+
+## Fase 4: het plan (24/12, nog niet gebouwd)
+**Dezelfde toets.** Een gepubliceerde toets heeft al haar vragen, haar punten, haar uitwerking en een variant B. Op papier komt precies die toets, met hetzelfde ID. Er
+komt dus geen tweede toetsenmaker: `papier/` krijgt de vragen van `kern/toetsen/` in plaats van die van `kern/blad.py`.
+
+### Wat de leraar doet
+*Leeravontuur Toetsen* › Voor de leraar › Mijn toetsen › een toets › **Afdrukken**. Dan kiest hij: gewone of grote letters, en welk deel hij afdrukt: *de toets*, *de
+verbetersleutel*, of *allebei*. Standaard *de toets*: zo ligt de sleutel nooit per ongeluk in de klas.
+
+### De toets op papier
+- **De kop** van elk blad (logo, naam, voornaam, datum, klas), met rechts een vak voor de punten: *… / 50*. Eronder de titel, het leerjaar, de tijd en het ID.
+- **Punten bij elke vraag:** in de rechterkant *… / 2*, zodat de leraar ze meteen kan invullen.
+- **Een examen in 2 delen:** elk deel begint op een nieuwe bladzijde, met zijn eigen punten.
+- **Bladzijde 2 van 4** onderaan, want bladen raken los. Lukt dat niet in elke browser, dan staat het ID op elke bladzijde.
+- **Onderaan het laatste blad:** een lijn voor de handtekening van een ouder.
+- **Geen voorbeeld, geen tips.** De volgorde is voor iedereen dezelfde (de vaste nummers), want de leraar verbetert met 1 sleutel. Wie naast elkaar zit, krijgt variant B.
+- **Variant B** is al een eigen toets. Hij krijgt een duidelijke *B* naast de titel.
+
+### De verbetersleutel
+Per vraag het antwoord, de punten en de stappen. Bovenaan de titel, het ID en *Alleen voor de leraar*.
+
+### Het logo
+Op *Afdrukken* (Ouder/leraar) komt 1 regel bij: *Logo van de school*. De leraar geeft het bestand op, en het programma toont wat er scheelt als het niet aan een eis
+voldoet. Het logo wordt bewaard bij de gegevens en staat daarna op elk blad en elke toets. Zonder logo blijft het vak leeg.
+
+### In de code
+- `kern/toetsen/papier.py`: van een toets naar groepen vragen (`BV.vorm`), met de punten. Zo blijft de kern zonder HTML.
+- `kern/logo.py`: leest de maten en de soort uit het bestand zelf (de eerste bytes), zonder extra programma.
+- `papier/pagina.py`: de kop met punten, de punten per vraag en de sleutel. De rest is wat er al is.
+- De tests: elke vraag van een toets staat 1 keer op papier; op de toets staat geen enkel antwoord; de som van de punten klopt; elke eis van het logo wordt geweigerd.
+
+### Vragen voor de ontwikkelaar
+1. Het menu van een toets zit vol: 10 keuzes. *Aanbeveling: "Variant B" en "Kopie maken" samen onder "Nieuwe toets hiervan" (allebei beginnen ze een nieuwe toets). Dan is
+   er plaats voor "Afdrukken".*
+2. Een vraag die niet op papier kan, bv. van *Snel gemengd*? *Aanbeveling: het programma zegt welke vragen het zijn, en drukt pas af als de leraar ze vervangt. Nooit
+   stil een vraag weglaten: dan klopt het totaal niet.*
+3. De punten en de handtekening: altijd erop, of te kiezen? *Aanbeveling: altijd bij een toets en een examen; bij een overhoring geen handtekening.*
+4. De volgorde van de vragen: per onderwerp samen (minder papier, minder opdrachten te lezen), of zoals op het scherm door elkaar? *Aanbeveling: in de volgorde van de toets,
+   dus met dezelfde nummers als op het scherm. Zo kan een klas half op papier en half op de computer werken.*
+5. Punten van papier invoeren in het rapport? *Aanbeveling: niet nu, dat is fase 6.*
+
+**Omvang:** 2 versies. Eerst het logo (1.45.0), dan de toets en de sleutel (1.46.0).
 
 ## Fase 3: gebouwd (24/12, 1.44.0)
 **Anders dan het plan:** *hele uren, ook halve uren, ook kwartieren* in plaats van *enkel halve uren*. Bij getallen met veel cijfers staan de korte sommen in 2 of 3 kolommen in
