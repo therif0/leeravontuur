@@ -64,7 +64,7 @@ class TestKern(unittest.TestCase):
                 self.assertTrue(regels[1].hint)                        # bij Probeer: hoe je begint
                 slot = regels[-1]
                 if len(slot.getal) > 2 and slot.getal not in ("100", "1000", *regels[0].tekst.split()):   # 100 en 1000 horen bij de regel
-                    self.assertNotIn(slot.getal, slot.hint)
+                    self.assertNotIn(slot.getal, L._GETAL.findall(slot.hint))
                 for r in regels[1:]:
                     self.assertEqual(r.kijk_na(r.getal), "", r.tekst)
                     self.assertEqual(r.kijk_na("7777"), L.KIJK_ERBOVEN)

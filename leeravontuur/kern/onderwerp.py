@@ -240,7 +240,7 @@ class Onderwerp:
 
     les = {}  # Kijk en Probeer in de Leerstof (kern/les.py): {soort: (naam, een voorbeeld)}, voor soorten met een oplossing(v)
 
-    les_getekend = ()   # de soorten met een tekening per regel (kern/tekeningen.py)
+    les_getekend = ()   # de soorten met een tekening per regel (kern/tekeningen/)
 
     def les_tekening(self, v):
         """De tekening bij het voorbeeld v (een soort uit les_getekend), of None als de getallen er niet in passen."""

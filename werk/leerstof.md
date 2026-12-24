@@ -3,11 +3,10 @@
 **Status:** in aanbouw ("actie" voor fase 1 op 23/12/2026, voor fase 2 op 24/12/2026, voor *Kijk* en *Probeer* bij de andere 11 onderwerpen op 24/12/2026).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** *Kijk* en *Probeer* zijn gebouwd voor alle 12 onderwerpen (1.35.0 en 1.50.0), 5 lessen met een tekening. Fase 2 (1.39.0, vervagen) draait alleen bij
-  *Slim × en : (splitsen)*. **Gestopt:** het testkind gebruikt fase 2 een week.
+- **Nu:** *Kijk* en *Probeer* zijn gebouwd voor alle 12 onderwerpen (1.35.0 en 1.50.0), 15 lessen met een tekening die beweegt
+  en oplicht (1.51.0). Fase 2 (1.39.0, vervagen) draait alleen bij *Slim × en : (splitsen)*. **Gestopt:** het testkind gebruikt fase 2 een week.
 - **Daarna:** met de ontwikkelaar kijken wat het testkind ermee deed, en dan "actie" vragen voor het vervagen bij de andere 11.
-- **Vraag voor de ontwikkelaar:** welke van de andere 8 tekenideeën van Claude Design worden uitgewerkt?
-- **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/tekeningen.py`, `terminal/tekening.py`,
+- **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/tekeningen/`, `terminal/tekening.py`,
   `Onderwerp.les_tekening` (de tekeningen); `kern/vervagen.py`, `Onderwerp.steun` (fase 2);
   `tests/test_les.py`, `tests/test_tekeningen.py`, `tests/test_vervagen.py`.
 - **Lees ook:** *Fase 2: gebouwd* hieronder.
@@ -139,7 +138,10 @@ De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zo
   - Een latere regel toont een *?* voor een getal dat het kind nog zoekt.
 - **Tekeningen** (ontworpen met Claude Design): meeuwen, chocoladereep, urentrein, knippen en schuiven. Ze volgen de getallen van het voorbeeld. Een driehoek
   krijgt altijd een even hoogte: alleen dan klapt de punt open tot hele tegels.
-- Zonder tekening: aftrekken van breuken, een duur binnen één uur of vanaf een vol uur, en alle andere lessen.
+- **De andere 8 tekeningen** (1.51.0): kikker, staven, balk, batterij, prijskaartje, muur, 2 linialen en harmonica. Elk getal licht op, samen met zijn deel van de
+  tekening (idee van de ontwikkelaar), en waar de beweging zelf de wiskunde is, komen er 2 of 3 beelden na elkaar. Een parallellogram heeft altijd een schuine
+  kant van 5: alleen dan klopt de tekening van de denkfout.
+- Zonder tekening: aftrekken van breuken, een duur binnen één uur of vanaf een vol uur, 1 % en 5 % korting, een schaal boven 1 : 2000, en alle andere lessen.
 
 ## Fasen (pas na de keuzes en "actie"; volgorde van 24/12)
 1. ✔ **Kijk en Probeer** in het menu, eerst bij *Slim × en : (splitsen)*, dan bij de andere 11 onderwerpen van Wiskunde.

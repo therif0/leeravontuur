@@ -13,7 +13,7 @@ from ..getal import GetypteBreuk, fmt, fmt_breuk
 from ..klad import oplossing_van
 from ..modellen import Breukbalk, Breukbalken, Getallenlijn, Groepjes, Rasterveld, raster_tekst
 from ..onderwerp import Onderwerp, Vraag
-from ..tekeningen import Reep
+from ..tekeningen.delen import Balk, Reep
 
 F = Fraction
 D = Decimal
@@ -724,6 +724,11 @@ class BreukVan(_Breuken):
            "deel_nat": ("Een breuk : een getal", "3/4 : 2"),
            "nat_deel": ("Een getal : een breuk", "4 : 2/3"),
            "deel_breuk": ("Een breuk : een breuk", "3/4 : 2/5")}
+
+    les_getekend = ("van",)
+
+    def les_tekening(self, v):
+        return Balk.voor(v.data["t"], v.data["n"], v.data["g"])
 
     def les_uitleg(self, v, regels):
         s = v.data["soort"]

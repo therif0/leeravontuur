@@ -11,7 +11,7 @@ from ..getal import fmt, lees_getal, met_eenheid, rang
 from ..klad import oplossing_van
 from ..modellen import Invultabel, invul_tekst, invul_waarden, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
-from ..tekeningen import Trein
+from ..tekeningen.meten import Linialen, Muur, Trein
 from .procenten import geld
 
 D = Decimal
@@ -466,6 +466,12 @@ class Geld(_Grootheid):
            "samen": ("Verschillende dingen samen", "3 appels en 2 peren"),
            "winst": ("Winst en verlies", "12 ballen: kopen aan € 6, verkopen aan € 9")}
 
+    les_getekend = ("samen",)
+
+    def les_tekening(self, v):
+        d, meer = v.data, {een: m for een, m, _, _ in FRUIT}
+        return Muur.voor(*((d["n" + x], Decimal(d["p" + x]) * 100, d[x], meer[d[x]]) for x in "ab"))
+
     def les_uitleg(self, v, regels):
         s = v.data["soort"]
         if s == "euro_naar_cent":
@@ -605,6 +611,11 @@ class Snelheid(_Grootheid):
            "tijd": ("Hoelang?", "90 km aan 60 km/u"),
            "snelheid": ("Hoe snel?", "45 km in 30 min"),
            "omzetten": ("Van km/u naar m/s, en terug", "36 km/u = ? m/s")}
+
+    les_getekend = ("afstand",)
+
+    def les_tekening(self, v):
+        return Linialen.voor(v.data["v"], v.data["min"], v.data["wie"])
 
     def les_uitleg(self, v, regels):
         d, s = v.data, v.data["soort"]
