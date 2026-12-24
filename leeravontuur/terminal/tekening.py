@@ -6,7 +6,7 @@ from . import thema
 
 KLEUREN = {"geel": "#ffd700", "oranje": "#ff8700", "wit": "#eeeeee", "grijs": "#949494", "donker": "#585858", "blauw": "#87d7ff",
            "groen": "#87d787", "melk": "#d7af87", "puur": "#af5f00", "zwart": "#000000"}
-VLAK = "█▒░▀▄■□"     # deze lichten wit op; omgekeerd zou een vol blokje verdwijnen
+VLAK = "█▒░▀▄■□"     # deze lichten wit op: omgekeerd zou een vol blokje verdwijnen
 
 
 def tekst(s, stuk):
@@ -15,11 +15,11 @@ def tekst(s, stuk):
 
 
 def teken(s, y, x, raster, licht=()):
-    """licht = {(rij, kolom)} die nu oplichten: letters en lijnen omgekeerd, een vlak wit."""
+    """licht = {(rij, kolom)} die nu oplichten: letters en lijnen omgekeerd, een vlak wit (zonder kleuren blijft het zoals het is)."""
     kleur = s.kleuren and s.inst.thema not in ("geen-kleur", "contrast") and thema.pixels_mogelijk()
-    vlak, om = VLAK if kleur else "", curses.A_REVERSE | curses.A_BOLD
+    om = curses.A_REVERSE | curses.A_BOLD
     for r, rij in enumerate(raster.vakjes):
-        op = [bool((r, k) in licht) and (2 if v[0] in vlak else 1) for k, v in enumerate(rij)]
+        op = [bool((r, k) in licht) and (2 if v[0] in VLAK else 1) for k, v in enumerate(rij)]
         for k in range(1, len(rij) - 1):       # de spatie tussen twee woorden die oplichten, hoort erbij
             if rij[k][0] == " " and op[k - 1] == op[k + 1] == 1:
                 op[k] = 1

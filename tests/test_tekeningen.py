@@ -1,5 +1,6 @@
 """De tekeningen in Kijk en Probeer (werk/leerstof.md): kern/tekeningen/, en hoe het scherm ze toont en laat oplichten."""
 
+import curses
 import random
 import unittest
 from fractions import Fraction
@@ -126,6 +127,10 @@ class TestKern(unittest.TestCase):
                 self.assertLessEqual(len(lichten), 4)
                 self.assertEqual(sorted(lichten, key=lambda z: z.van), lichten)
                 self.assertFalse(any(z.gat for z in vb.lichten(i, zoek=True)))
+                for zoek in (False, True):       # zonder kleuren keert alleen een letter of een lijn om: er moet er dus één bij zijn
+                    g = vb.tekening.raster(i, zoek=zoek)
+                    for z in vb.lichten(i, zoek):
+                        self.assertTrue(any(g.vakjes[y][x][0] not in tekening.VLAK for y, x in g.cellen(z.deel)), (r.tekst, z))
 
     def test_een_getal_is_het_hele_getal(self):
         """De 5 licht niet op in 25 of in 5,5."""
@@ -289,6 +294,18 @@ class TestScherm(Basis):
             beeld = self.speel([OK, OK, hm("Leerstof"), "1", "2", "3", "2"], opslag=self.opslag(("Test", "5")), voorrang={"ascii": True})[0].laatste
         self.assertRegex(beeld, r"\|\.+o+\|")
         self.assertIn("plaatsen (o)", beeld)
+
+    def test_een_vol_blokje_verdwijnt_nooit(self):
+        """Een blokje dat oplicht, wordt nooit omgekeerd: dan zou het leeg lijken."""
+        g = delen.Prijskaartje(284, 25, False).raster(0)
+        for kleuren in (False, True):
+            gezet = []
+            s = mock.Mock(kleuren=kleuren, ascii=False, put=lambda y, x, t, rol: gezet.append((t, rol)))
+            with mock.patch.object(tekening.thema, "pixels_mogelijk", return_value=True), mock.patch.object(tekening.thema, "pixel", return_value=0):
+                tekening.teken(s, 0, 0, g, g.cellen("N"))
+            om = [t for t, rol in gezet if isinstance(rol, int) and rol & curses.A_REVERSE]
+            self.assertTrue(om)
+            self.assertFalse([t for t in om if set(t) & set(tekening.VLAK)])
 
     def test_elke_kleur_bestaat(self):
         self.assertEqual(set(tekening.KLEUREN), set(basis.KLEUREN))
