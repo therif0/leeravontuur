@@ -2,6 +2,7 @@
 
 **Status:** in overleg (24/12/2026). Fase 0 (op papier) kan beginnen: de bladzijden staan in [avontuur-eiland.md](avontuur-eiland.md). Er wordt nog niets
 gebouwd. Dit is één plan uit 2 voorstellen: het dagboek met een weetje per onderwerp, en het tegenvoorstel met het eiland (#332).
+Het ontwerp van de schermen staat in [dagboek/](dagboek/dagboek-schermen.md), om samen te bekijken.
 
 ## Waarom
 - De ontwikkelaar (24/12): *"We hebben niet genoeg avontuur. Het idee blijft: minder afleiding, maar toch."* Punten, badges en de winkel zijn
