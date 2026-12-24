@@ -2,17 +2,17 @@
 zin heeft. Zonder HTML: dat maakt papier/. vorm(v) = None: deze vraag kan (nog) niet op papier, bv. omdat er een tekening bij hoort."""
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from .frans import taalniveau as FT
-from .modellen import Leestekst, Ordenlijst
+from .modellen import Breukbalk, Leestekst, Ordenlijst, Wijzerklok
 from .taal import taaldossier
 from .taal import woordsoorten as W
 from .taal import zinsontleding as Z
 
 # de vormen
-KORT, LANG, KIES, CIJFER, VERHAAL, SPEUR, ZIN, ORDEN, NUMMER, TABEL, LEES = (
-    "kort", "lang", "kies", "cijfer", "verhaal", "speur", "zin", "orden", "nummer", "tabel", "lees")
+KORT, LANG, KIES, CIJFER, VERHAAL, SPEUR, ZIN, ORDEN, NUMMER, TABEL, LEES, TEKEN = (
+    "kort", "lang", "kies", "cijfer", "verhaal", "speur", "zin", "orden", "nummer", "tabel", "lees", "teken")
 GAT = "___"        # hier schrijft het kind; papier/ maakt er een lijn van
 
 # wat het kind schrijft: een getal of teken (KORT) of woorden (LANG)
@@ -22,6 +22,10 @@ GETYPT = {**dict.fromkeys(("getal", "breuk", "duur", "klok", "rest", "eenheid", 
 ZONDER_TEKENING = {("wiskunde.getallen.getallenlijn", s) for s in ("sprong", "temperatuur", "afstand")} | {
     ("wiskunde.eenheden.klok", s) for s in ("later", "vroeger", "naar_woorden")} | {
     ("wiskunde.breuken.van", "van"), ("wiskunde.procenten.van", "van"), ("wiskunde.breuken.herkennen", "geheel")}
+# hier hoort de tekening bij de vraag, en het kind schrijft een getal, een breuk of een uur
+MET_TEKENING = {("wiskunde.getallen.getallenlijn", "aflezen"), ("wiskunde.breuken.herkennen", "aflezen"),
+                ("wiskunde.breuken.herkennen", "getallenas"), ("wiskunde.eenheden.klok", "lezen"), ("wiskunde.eenheden.klok", "24uur")}
+KLEUREN = {"maal_raster", "figuur"}                    # roosters die het kind inkleurt
 TEKSTMODEL = {"WwZin", "FrZin", "TijdZin", "Zin"}      # de zin staat ook in de tekst van de vraag
 GETEKEND = re.compile("[\u2501-\u25ff]")               # een figuur of een grafiek uit tekens
 
@@ -46,6 +50,11 @@ OPDRACHT = {
     NUMMER: ("Zet 1, 2, 3 … in de vakjes.", "Mets 1, 2, 3 … dans les cases."),
     TABEL: ("Vul de tabel aan.", "Complète le tableau."),
     LEES: ("Lees de tekst en beantwoord de vragen.", "Lis le texte et réponds aux questions."),
+    "wijzers": ("Teken de wijzers.", ""),
+    "lijn": ("Zet een pijl op de juiste plaats.", ""),
+    "arceer": ("Arceer de breuk.", ""),
+    "raster": ("Kleur de vakjes.", ""),
+    "snij": ("Teken de sneden in de balk en vul in.", ""),
     "foutenjager": ("In elke zin is 1 woord fout. Schrijf het juist.", ""),
     "hoofdletters": ("Schrijf de zin over, met de hoofdletters.", ""),
 }
@@ -55,6 +64,11 @@ OP_PAPIER = [(re.compile(p), r) for p, r in (
     (r"\bTyp\b", "Schrijf"), (r"\btyp\b", "schrijf"), (r"gekleurde zin", "onderstreepte zin"),
     (r"Kies de zin\.", "Omcirkel die zin in de tekst."), (r"Choisis la phrase\.", "Entoure cette phrase dans le texte."),
     (r"phrase en couleur", "phrase soulignée"))]
+# in de uitleg op het antwoordblad; wat leeg wordt, valt weg
+UITLEG = [(re.compile(p), r) for p, r in (
+    (r"^Zet de pijl op .*$", ""), (r": zoom daar in met \+ .*$", "."), (r"^Zet de noemer op (\d+): ", r"Neem \1 stukken: "),
+    (r"^Groen: ", "Kleur "))]
+BREUK = re.compile(r"\d+/\d+")
 VRAAGTEKEN = re.compile(r"(?<=\s)\?(?=\s|$)")           # "3 km = ? m": daar schrijft het kind
 
 
@@ -85,9 +99,12 @@ def vorm(v):
     m, soort = v.model, v.data.get("soort")
     maak = {"meerkeuze": _kies, "keuze": _keuze, "speur": _speur, "vraagstuk": _verhaal, "orden": _orden, "rooster": _cijfer,
             "staart": _cijfer, "invultabel": _tabel, "frans_tabel": _tabel, "leestekst": _lees, "leestekst_zin": _lees,
-            "spellingstappen": _zin, "zinsdelen": _zinsdelen, "woordsoorten": _woordsoorten}.get(v.invoer)
+            "spellingstappen": _zin, "wijzers": _wijzers, "lijn": _lijn, "balk": _balk, "snij": _snij, "raster": _raster, "zinsdelen": _zinsdelen, "woordsoorten": _woordsoorten}.get(v.invoer)
     if maak:
         return maak(v)
+    if (v.vaardigheid, soort) in MET_TEKENING:
+        return Vorm(GETYPT[v.invoer], _zeg(v, GETYPT[v.invoer]), re.sub(r"\s*▼\s*", "", _tekst(v)),
+                    {"tekening": m, "onder": GAT + (" u" if v.invoer == "klok" else "")})
     naam = type(m).__name__
     if v.invoer not in GETYPT or not (m is None or naam in TEKSTMODEL | {"Tabel"} or (v.vaardigheid, soort) in ZONDER_TEKENING):
         return None
@@ -120,9 +137,78 @@ def _getypt(v):
 
 def _kies(v):
     m = v.model
-    if m.stippen or m.balken or any(GETEKEND.search(r) for r in m.boven):
+    if m.stippen or any(GETEKEND.search(r) for r in m.boven):
         return None
-    return Vorm(KIES, _zeg(v, KIES), _tekst(v), {"opties": m.opties, "boven": [r for r in m.boven if r.strip()]})
+    return Vorm(KIES, _zeg(v, KIES), _tekst(v), {"opties": m.opties, "boven": [r for r in m.boven if r.strip()],
+                                              **({"tekening": m.balken} if m.balken else {})})
+
+
+# ---- het kind tekent zelf ----
+
+def _wijzers(v):
+    return Vorm(TEKEN, _zeg(v, "wijzers"), re.sub(r"^Zet de klok op (.*)\.$", r"\1", v.tekst), {"tekening": Wijzerklok(0, wijzers=False)})
+
+
+def _lijn(v):
+    lijn = _fijne_lijn(v)
+    return lijn and Vorm(TEKEN, _zeg(v, "lijn"), re.sub(r"^Duid (.*) aan op de getallenlijn\.$", r"\1", v.tekst), {"tekening": lijn})
+
+
+def _fijne_lijn(v):
+    """Op papier kan je niet inzoomen: de lijn krijgt dan 10 keer zoveel streepjes. None als ook dat niet volstaat."""
+    lijn = v.model
+    for fijner in (lijn, replace(lijn, stap=lijn.stap / 10, label_elke=lijn.label_elke * 10)):
+        if v.antwoord in fijner.streepjes():
+            return fijner
+    return None
+
+
+def _balk(v):
+    """Arceren, of dezelfde breuk met meer stukken (op het scherm kiest het kind de noemer; hier is de balk al verdeeld)."""
+    breuk = BREUK.search(v.tekst)[0]
+    noemer = _noemer(v)
+    onder = {} if noemer == v.model.noemer else {"onder": f"{breuk} = {GAT}"}
+    return Vorm(TEKEN, _zeg(v, "arceer"), breuk, {"tekening": Breukbalk(noemer), **onder})
+
+
+def _noemer(v):
+    return int(v.verwacht.split("/")[1]) if v.data["soort"] == "balk" else v.model.noemer
+
+
+def _snij(v):
+    m = v.model
+    som = v.tekst.split(":")[0] if m.op else BREUK.search(v.tekst)[0]
+    onder = f"{som} = {GAT} {m.op} {GAT} = {GAT}" if m.op else f"{som} = {GAT}"
+    return Vorm(TEKEN, _zeg(v, "snij"), v.tekst, {"tekening": m, "onder": onder})
+
+
+def _raster(v):
+    return Vorm(TEKEN, _zeg(v, "raster"), v.tekst, {"tekening": v.model}) if v.data.get("soort") in KLEUREN else None
+
+
+def opgelost(v):
+    """De tekening zoals ze moet worden, of None als er niets te tekenen is."""
+    m = v.model
+    if v.invoer == "wijzers":
+        return Wijzerklok(int(v.antwoord))
+    if v.invoer == "lijn":
+        return replace(_fijne_lijn(v), pijl=v.antwoord)
+    if v.invoer == "balk":
+        noemer = _noemer(v)
+        return Breukbalk.van(int(v.antwoord * noemer), noemer)
+    if v.invoer == "snij":
+        teller, noemer = map(int, v.verwacht.split("/")) if not m.op else (0, 0)
+        return replace(m.uitkomst, label="") if m.op else Breukbalk.van(teller, noemer)
+    if v.invoer == "raster":
+        return replace(m, gekleurd={tuple(map(int, vak.split(","))) for vak in v.antwoord.split()})
+    return None
+
+
+def uitleg(regel):
+    """Een regel uitleg zonder wat alleen op een scherm zin heeft ("" = laat maar weg)."""
+    for patroon, nieuw in UITLEG:
+        regel = patroon.sub(nieuw, regel)
+    return regel.strip()
 
 
 def _keuze(v):
@@ -186,6 +272,10 @@ def antwoord(v):
     if isinstance(v.model, Ordenlijst) and v.vaardigheid == "taal.lezen.ordenen":
         goed = v.antwoord.split(f" {v.model.teken} ")
         return "van boven naar onder: " + ", ".join(str(goed.index(i) + 1) for i in v.model.items)
+    if v.invoer == "raster":
+        return "zie de tekening"
+    if v.invoer == "snij" and v.model.op:
+        return v.model.uitkomst.label
     return v.verwacht
 
 

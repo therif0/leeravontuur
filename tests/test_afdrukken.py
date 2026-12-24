@@ -6,15 +6,17 @@ import re
 import tempfile
 import unittest
 from dataclasses import replace
+from fractions import Fraction
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest import mock
 
 from leeravontuur.kern import blad as B
 from leeravontuur.kern import bladvorm as BV
+from leeravontuur.kern.modellen import Wijzerklok
 from leeravontuur.kern.sessie import Sessie
 from leeravontuur.kern.toetsen import matrijs as M
-from leeravontuur.papier import openen, pagina
+from leeravontuur.papier import openen, pagina, tekenen
 from leeravontuur.terminal import curriculum as CU
 from leeravontuur.terminal.scherm import Scherm
 from leeravontuur.terminal.schermen import afdrukken
@@ -111,7 +113,7 @@ class TestHetBlad(unittest.TestCase):
 
     def test_elke_invoer_is_beslist(self):
         """Een nieuwe soort invoer: beslis in kern/bladvorm.py hoe ze op papier staat (of zet ze hier bij wat later komt)."""
-        later = {"balk", "coord", "lijn", "plek", "raster", "snij", "veld", "wijzers"}       # met een tekening (fase 2)
+        later = {"coord", "plek", "veld"}       # met een tekening (fase 2)
         soorten = {}
         for r in {r for b in PER_ONDERWERP for r in b.regels}:
             for jaar in B.leerjaren_van(B.Bron("x", "x", (r,))):
@@ -120,7 +122,7 @@ class TestHetBlad(unittest.TestCase):
         self.assertEqual({s for s, kan in soorten.items() if not any(kan)} - later, set())
 
     def test_stand(self):
-        for id_, stand in (("wiskunde.hoofdrekenen.tafels", B.HEEL), ("wiskunde.tijd_geld_snelheid.klok", B.DEEL),
+        for id_, stand in (("wiskunde.hoofdrekenen.tafels", B.HEEL), ("wiskunde.tijd_geld_snelheid.klok", B.HEEL), ("wiskunde.meetkunde.hoeken", B.DEEL),
                            ("wiskunde.procenten.honderdveld", B.LATER), ("frans.lezen.geheugen", B.SCHERM)):
             self.assertEqual(B.stand(BRONNEN[id_]), stand, id_)
 
@@ -220,6 +222,75 @@ class TestDePagina(unittest.TestCase):
         self.assertTrue(vb)
         self.assertTrue({v.vraag.sleutel for v in vb}.isdisjoint(i.vraag.sleutel for g in b.groepen for i in g.items))
         self.assertNotIn("Voorbeeld", pagina.html(b))
+
+
+class TestTekeningen(unittest.TestCase):
+    """Fase 2a: de klok, de getallenlijn, breukbalken en een rooster."""
+
+    def vragen(self, id_, soort, jaar="5", niveau=1):
+        r = BRONNEN[id_].regels[0]
+        return [v for v in (M.maak(r, jaar, niveau, z) for z in range(300)) if v.data.get("soort") == soort]
+
+    def test_elk_model_heeft_een_tekening(self):
+        """Wat bladvorm.py als tekening meegeeft, kan papier/tekenen.py ook tekenen, de vraag en het antwoord."""
+        gezien = set()
+        for r in {r for b in PER_ONDERWERP for r in b.regels}:
+            for jaar in B.leerjaren_van(B.Bron("x", "x", (r,))):
+                for niveau in M.niveaus(r, jaar):
+                    for k in M.kenmerken(r, jaar, niveau):
+                        f = BV.vorm(k.vraag)
+                        if f and "tekening" in f.extra:
+                            for model in filter(None, (f.extra["tekening"], BV.opgelost(k.vraag))):
+                                gezien.add(type(model))
+                                self.assertIn("<svg", tekenen.svg(model))
+        self.assertEqual(gezien, set(tekenen.TEKENAAR))
+
+    def test_de_lege_klok_verraadt_niets(self):
+        for v in self.vragen("wiskunde.tijd_geld_snelheid.klok", "zetten", "3"):
+            f = BV.vorm(v)
+            self.assertFalse(f.extra["tekening"].wijzers)
+            self.assertNotIn("Zet de klok", f.tekst)
+            self.assertEqual(BV.opgelost(v).minuten, v.antwoord)
+
+    def test_de_wijzers_staan_juist(self):
+        """Om 3 uur wijst de korte wijzer naar rechts en de lange naar boven."""
+        _, _, delen = tekenen.TEKENAAR[Wijzerklok](Wijzerklok(180))
+        kort, lang = [re.findall(r"[-\d.]+", d)[:4] for d in delen if "round" in d]
+        midden = tekenen.KLOK / 2
+        self.assertGreater(float(kort[2]), midden + 8)
+        self.assertAlmostEqual(float(kort[3]), midden, 1)
+        self.assertAlmostEqual(float(lang[2]), midden, 1)
+        self.assertLess(float(lang[3]), midden - 15)
+
+    def test_het_getal_ligt_op_een_streepje(self):
+        """Op papier kan je niet inzoomen."""
+        for niveau in range(4):
+            for v in self.vragen("wiskunde.getallen.getallenlijn", "aanduiden", "6", niveau):
+                f = BV.vorm(v)
+                if f:
+                    self.assertIn(v.antwoord, f.extra["tekening"].streepjes())
+                    self.assertIsNone(f.extra["tekening"].pijl)
+                    self.assertEqual(BV.opgelost(v).pijl, v.antwoord)
+
+    def test_breukbalken(self):
+        for v in self.vragen("wiskunde.breuken.herkennen", "arceren") + self.vragen("wiskunde.breuken.vereenvoudigen", "balk"):
+            leeg, klaar = BV.vorm(v).extra["tekening"], BV.opgelost(v)
+            self.assertEqual((leeg.teller, leeg.noemer), (0, klaar.noemer))
+            self.assertEqual(Fraction(klaar.teller, klaar.noemer), v.antwoord)
+        for v in self.vragen("wiskunde.breuken.zien", "som"):
+            self.assertEqual(BV.vorm(v).extra["onder"].count(BV.GAT), 3)
+            self.assertEqual(BV.opgelost(v).teller, v.antwoord * BV.opgelost(v).noemer)
+
+    def test_de_uitleg_zegt_niets_over_het_scherm(self):
+        for id_ in ("wiskunde.getallen.getallenlijn", "wiskunde.breuken", "wiskunde.tijd_geld_snelheid.klok"):
+            for g in blad(id_, "5", 2, 30).groepen:
+                for i in g.items:
+                    for s in i.stappen:
+                        self.assertNotRegex(s, r"Enter|zoom|Zet de noemer|Groen:|↑|↓")
+
+    def test_een_korte_eenheid_blijft_bij_haar_lijn(self):
+        self.assertIn('</span> °C</span>', pagina._t(f"Hoeveel is het? {BV.GAT} °C"))
+        self.assertNotIn("heel", pagina._t(f"Ik {BV.GAT} naar school."))
 
 
 class TestOpenen(unittest.TestCase):

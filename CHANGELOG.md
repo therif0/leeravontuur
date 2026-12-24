@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.41.0 — Klokken, getallenlijnen en breuken op papier
+Echt getekend, in zwart-wit. Deze 6 onderwerpen kunnen nu helemaal op papier: *De klok*, *Getallenlijn*, *Breuken zien*, *Breuken herkennen*, *Gelijkwaardig en
+vereenvoudigen* en *Breuk van een getal*.
+- De klok: aflezen, of zelf de wijzers tekenen in een lege klok.
+- De getallenlijn: aflezen, of zelf een pijltje zetten. Waar je op het scherm inzoomt, heeft de lijn op papier fijnere streepjes.
+- Breuken: een balk arceren, stukken snijden, de breukenmuur, en vakjes kleuren in een rooster.
+- Het antwoordblad toont de tekening zoals ze moet worden.
+- De code van een ouder blad met deze onderwerpen (ook gemengd) werkt niet meer: er zijn nu meer soorten vragen. Het programma zegt dat.
+
 ## 1.40.1 — Meer plaats om te schrijven op papier
 - De lijnen zijn hoger en breder: een kind schrijft groter dan de druk. In elke groep vragen is er plaats voor het langste antwoord, en alle lijnen zijn even
   lang, zodat de lijn niets verraadt.

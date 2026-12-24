@@ -175,6 +175,8 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
   Laat het testkind er een paar maken.
 - [ ] **Franse woorden** (1.36.0): Frans › Woordenschat › *Vrije tijd en op weg*, een reeks op Normaal. Kloppen de nieuwe woorden met wat het testkind op school
   leert? Typ één keer *août* en één keer *aout*: allebei juist.
+- [ ] **Tekeningen op papier** (1.41.0): druk een blad *De klok* en een blad *Breuken zien* af. Zijn de streepjes van de klok goed te zien, ook op een kopie? Laat het
+  testkind wijzers tekenen en een balk arceren: is er genoeg plaats?
 - [ ] **Afdrukken** (1.40.0): Ouder/leraar › *Afdrukken* › *Wiskunde, gemengd* › Enter. Opent de browser? Druk het echt af (A4): staat alles binnen de randen,
   begint het antwoordblad op een nieuwe bladzijde, is er genoeg plaats om te schrijven? Doe ook *Taal, gemengd* met grote letters, en typ de code van een blad
   bij *Een blad opnieuw*. Laat het testkind een blad maken: snapt het elke opdracht?
