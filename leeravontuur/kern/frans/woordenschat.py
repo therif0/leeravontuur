@@ -133,6 +133,7 @@ def met_geslacht(w):
     return w["fr"]
 
 
+@functools.lru_cache(maxsize=8192)
 def nl_kaal(tekst):
     t = " ".join((tekst or "").replace("’", "'").lower().split()).rstrip(" .!?")
     for lw in ("de ", "het ", "een "):

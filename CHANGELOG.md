@@ -2,6 +2,23 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.44.0 — Verfijnen, korte sommen en een nieuwe kop
+**Verfijnen:** bij 17 onderwerpen kies je nu wat er precies op het blad komt. Doe je niets, dan is het blad zoals voorheen.
+- *Tafels*: welke tafels (een of meer), en maal of delen. Dan staan er enkel kale sommen op, zonder verhaaltjes.
+- *Optellen en aftrekken*: plus of min, tot 100 of tot 1000, met of zonder brug.
+- *De klok*: hele uren, halve uren, kwartieren of per 5 minuten; aflezen, wijzers tekenen of in woorden.
+- *Cijferen*: met of zonder komma; bij de staartdeling met of zonder rest.
+- *Teksten lezen*: kies zelf de tekst. *Franse woordenschat*: naar het Nederlands of naar het Frans.
+- **50 of 100 korte sommen** in kolommen, bij *Tafels* en *Optellen en aftrekken*. 100 gewone sommen passen op 1 bladzijde.
+
+**De kop:** een plaats voor het logo van de school, en lijnen voor naam, voornaam, datum en klas. De code staat nu ook bovenaan, op het blad en op het antwoordblad.
+
+**De code raakt niet meer kwijt:**
+- *Een blad opnieuw* toont alle bladen die je vanaf nu maakt, het laatste eerst. Kies er een: de code typen hoeft niet meer.
+- Klik op de code, of druk op `C`: ze staat op het klembord.
+
+Ook beter: in de browser stond de onderste regel over de oefeningen heen. Franse woordenschat maakt haar vragen sneller. De codes van vorige bladen blijven werken.
+
 ## 1.43.0 — Alle tekeningen op papier
 De laatste 7 onderwerpen kunnen nu helemaal op papier: *Hoeken*, *Figuren*, *Tabellen en grafieken*, *Kans*, *Sorteren en logica*, *Maten gemengd* en *Schatten en
 controleren*. Alleen wat pas zin heeft op een scherm, blijft daar: *Van buiten leren*, *Uit het geheugen* en *Snel gemengd*.

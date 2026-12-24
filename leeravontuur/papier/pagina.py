@@ -12,6 +12,9 @@ from ..kern.modellen import LETTERS, Figuur, Getallenlijn, Honderdveld, Meetscha
 from . import tekenen
 
 ONDERAAN = "Leeravontuur · Solve It Now"
+# de kop: de plaats voor het logo van de school (de eisen aan een logo: werk/afdrukken.md, fase 4), en wat het kind zelf invult
+KOP = ('<div class="kop"><div class="logo">Logo</div><div class="wie">'
+       + "".join(f"<span>{wat}: <i></i></span>" for wat in ("Naam", "Voornaam", "Datum", "Klas")) + "</div></div>")
 # plaats om te schrijven, in mm: een kind schrijft groter dan de druk
 TEKEN, HAND = 2.5, 5.5             # zo breed is een gedrukt teken, en een geschreven teken
 KOLOM = 74                         # zo breed is een halve kolom, zonder het nummer
@@ -19,6 +22,8 @@ GROOT = 1.25                       # zoveel breder zijn grote letters
 GAT_MINST = {BV.KORT: 32, BV.LANG: 55}
 GAT_MEEST = 165                    # een hele regel
 RUIMTE = {"+": 45, "-": 45, "×": 65, ":": 75}       # om te cijferen, volgens de bewerking
+BLAD = 180                         # zo breed is wat er op een blad staat
+DRIL_TEKEN, DRIL_HAND, DRIL_NUMMER, DRIL_TUSSEN = 2.25, 4, 7.5, 1     # korte sommen: kleiner gedrukt, een smalle lijn
 OPTIE_KORT = 16      # keuzes naast elkaar in plaats van onder elkaar
 
 CSS = """
@@ -27,13 +32,17 @@ body{margin:0;font:12pt/1.4 "DejaVu Sans",Verdana,Arial,sans-serif;color:#000;ba
 body.groot{font-size:15pt}
 table.blad{width:210mm;margin:0 auto;border-collapse:collapse}table.blad>*>tr>td{padding:0 15mm}
 .boven{height:12mm}.onder{height:17mm}
-footer{position:fixed;left:50%;margin-left:-90mm;width:180mm;bottom:7mm;display:flex;justify-content:space-between;
+footer{position:fixed;left:50%;margin-left:-90mm;width:180mm;bottom:7mm;
  font-size:8.5pt;border-top:.2mm solid #888;padding-top:1.5mm;background:#fff}
-header{display:flex;justify-content:space-between;gap:8mm;border-bottom:.6mm solid #000;padding-bottom:3mm}
-h1{font-size:1.45em;line-height:1.2;margin:0}header p{margin:1mm 0 0;font-size:.85em}
-.wie{white-space:nowrap;line-height:8mm}.wie i{display:inline-block;width:46mm;border-bottom:.3mm solid #000}
+header{border-bottom:.6mm solid #000;padding-bottom:2.5mm}
+h1{font-size:1.45em;line-height:1.2;margin:0}header p{margin:.5mm 0 0;font-size:.85em;display:flex;justify-content:space-between;gap:6mm}header p span+span{white-space:nowrap}
+.kop{display:flex;gap:8mm;font-size:11pt;margin-bottom:4mm}.wie{flex:1;display:grid;grid-template-columns:1.25fr 1fr;gap:0 6mm;height:20mm}
+.wie span{display:flex;gap:2mm;align-items:flex-end}.wie i{flex:1;border-bottom:.3mm solid #000}
+.logo{width:40mm;height:20mm;border:.2mm dashed #888;border-radius:1mm;color:#888;font-size:8.5pt;display:flex;align-items:center;justify-content:center}
 h2 span{font-weight:normal}h2{font-size:1em;line-height:1.3;margin:5mm 0 2.5mm;break-inside:avoid;break-after:avoid}
 .g>*+*,.g+.g{margin-top:4.5mm}.g2{display:grid;gap:4.5mm 9mm;grid-template-columns:1fr 1fr}.g2>*{margin:0!important}.g3{grid-template-columns:1fr 1fr 1fr;gap:6mm 4mm}
+.dril{display:grid;gap:.4mm 1mm;font-size:10.5pt}.dril>*{margin:0!important}.dril .v{height:7.9mm;gap:2mm;white-space:nowrap}.dril .v>b{font-size:8pt;font-weight:normal;min-width:5.5mm}
+.dril .gat{height:6.5mm}.dril.wijd .v{height:14mm}.groot .dril{font-size:13pt}
 svg.tek{display:block;max-width:100%;height:auto;margin:1.5mm 0 0}.antwoorden svg.tek{margin:1mm 0}
 .v{display:flex;gap:2.5mm;break-inside:avoid;align-items:baseline}.v.met-tek{align-items:flex-start}.v.breed{grid-column:1/-1}.v>b{min-width:1.6em;text-align:right}.v>div{flex:1;min-width:0}
 .v.op-maat{display:block}.v.op-maat>b{margin-right:2.5mm}.v.op-maat>div{display:inline}
@@ -54,10 +63,11 @@ table.t{border-collapse:collapse;margin:1.5mm 0 0}table.t td,table.t th{border:.
 .b i{display:block;font-style:normal;padding:0 .15em}.b i+i{border-top:.3mm solid #000}
 table.woorden td{min-width:70mm}
 .vb{border:.3mm dashed #000;border-radius:1.5mm;padding:2mm 4mm;margin:0 0 3mm;break-inside:avoid;break-after:avoid}.vb p{margin:0}
-table.blad+table.blad{break-before:page}.antwoorden{font-size:10.5pt}.antwoorden .g{gap:2mm 9mm}.antwoorden .v{line-height:1.35}.antwoorden strong{font-size:1.05em}
+table.blad+table.blad{break-before:page}.antwoorden{font-size:10.5pt}.antwoorden .dril .v{height:auto}.antwoorden .g{gap:2mm 9mm}.antwoorden .v{line-height:1.35}.antwoorden strong{font-size:1.05em}
 .antwoorden small{display:block;font-size:.88em;line-height:1.35;color:#222}
 .scherm{text-align:center;padding:5mm;background:#eee;margin-bottom:6mm}.scherm button{font:inherit;padding:2mm 6mm}
 @media print{.scherm{display:none}}
+@media screen{footer{position:static;margin:0 auto 8mm}}
 """
 GAT_EENHEID = re.compile(re.escape(BV.GAT) + r"( [^\s_]{1,3}(?=\s|$))?")      # een korte eenheid blijft naast haar lijn staan
 BREUK = re.compile(r"(\d[\d\u00a0\u202f ]*|\?)/(\d[\d\u00a0\u202f ]*\d|\d|\?)")
@@ -210,17 +220,29 @@ def _opgelost(item):
     return tekenen.svg(model, 0.6) if model else ""
 
 
-def _groep(g, met_naam, groot):
+def _groep(g, met_naam, groot, dril=False):
     opdracht, _, uitleg = g.opdracht.partition("\n")
     uit = [f'<h2>{_t(g.naam) + (" " if g.naam.endswith("?") else ": ") if met_naam else ""}{_t(opdracht)}{f"<br><span>{_t(uitleg)}</span>" if uitleg else ""}</h2>']
     if g.voorbeeld:
         uit.append(_voorbeeld(g.voorbeeld))
+    if dril:
+        return "".join(uit) + _dril(g.items, groot)
     gat = _gat(g.items) if g.items[0].vorm.soort in GAT_MINST else 32 if BV.GAT in _tekst_van(g.items[0].vorm) else 0
     stijl = f' style="--gat:{gat}mm"' if gat else ""
     for _, stuk in groupby(g.items, lambda i: "tekening" in i.vorm.extra):
         items = list(stuk)
         uit.append(f'<div class="g{_kolommen(items, gat, groot)}"{stijl}>{_vragen(items)}</div>')
     return "".join(uit)
+
+
+def _dril(items, groot):
+    """Korte sommen naast elkaar: 4 kolommen, of minder als de getallen te groot zijn."""
+    maat = GROOT if groot else 1
+    gat = round(max(len(BV.antwoord(i.vraag)) for i in items) * DRIL_HAND + 2)
+    som = max(len(i.vorm.tekst.replace(BV.GAT, "").rstrip()) for i in items) * DRIL_TEKEN * maat + gat + DRIL_NUMMER
+    kolommen = max(1, min(4, int((BLAD + DRIL_TUSSEN) // (som + DRIL_TUSSEN))))
+    ruim = " wijd" if len(items) <= min(B.DRIL) else ""
+    return f'<div class="g dril{ruim}" style="--gat:{gat}mm;grid-template-columns:repeat({kolommen},1fr)">{_vragen(items)}</div>'
 
 
 def _vragen(items):
@@ -241,12 +263,15 @@ def _antwoorden(blad, stappen):
         breed = " breed" if isinstance(BV.opgelost(i.vraag), Getallenlijn) else ""
         return f'<div class="v{breed}"><b>{i.nr}</b><div><strong>{_t(BV.antwoord(i.vraag), i.vraag)}</strong>{_opgelost(i)}{hoe}</div></div>'
     niveau = leerjaren.NIVEAUS[blad.keuze.niveau][0]
-    return (f'<section class="antwoorden"><header><div><h1>Antwoorden: {_t(blad.titel)}</h1><p>{_jaar(blad)} · {niveau}</p></div></header>'
-            f'<div class="g g2" style="margin-top:4mm">{"".join(een(i) for g in blad.groepen for i in g.items)}</div></section>')
+    kolommen = 'dril" style="margin-top:4mm;grid-template-columns:repeat(5,1fr)' if blad.keuze.drillen else 'g2" style="margin-top:4mm'
+    return (f'<section class="antwoorden"><header>{_titel(blad, "Antwoorden: " + blad.titel, niveau)}</header>'
+            f'<div class="g {kolommen}">{"".join(een(i) for g in blad.groepen for i in g.items)}</div></section>')
 
 
-def _jaar(blad):
-    return leerjaren.NAMEN[blad.keuze.leerjaar]
+def _titel(blad, titel, *meer):
+    """De titel, met eronder het leerjaar, de verfijning en de code: zo hoort een antwoordblad altijd bij zijn blad."""
+    wat = " · ".join(filter(None, (leerjaren.NAMEN[blad.keuze.leerjaar], blad.verfijning, *meer)))
+    return f"<h1>{_t(titel)}</h1><p><span>{_t(wat)}</span><span>Code {blad.code}</span></p>"
 
 
 def _met_rand(inhoud):
@@ -258,11 +283,10 @@ def _met_rand(inhoud):
 def html(blad, antwoordblad=B.STAPPEN, groot=False):
     """Het hele bestand."""
     namen = len({g.naam for g in blad.groepen}) > 1
-    voorkant = (f'<header><div><h1>{_t(blad.titel)}</h1><p>{_jaar(blad)}</p></div>'
-                f'<div class="wie">Naam <i></i><br>Datum <i></i></div></header>{"".join(_groep(g, namen, groot) for g in blad.groepen)}')
-    achter = "" if antwoordblad == B.GEEN else _antwoorden(blad, antwoordblad == B.STAPPEN)
+    voorkant = (f'<header>{KOP}{_titel(blad, blad.titel)}</header>{"".join(_groep(g, namen, groot, blad.keuze.drillen) for g in blad.groepen)}')
+    achter = "" if antwoordblad == B.GEEN else _antwoorden(blad, antwoordblad == B.STAPPEN and not blad.keuze.drillen)
     return ('<!doctype html><html lang="nl"><head><meta charset="utf-8">'
             f'<title>{_t(blad.titel)} {blad.code}</title><style>{CSS}</style></head><body{" class=groot" if groot else ""}>'
             '<div class="scherm"><button onclick="print()">Afdrukken</button> &nbsp; Papier: A4. Of kies in het afdrukvenster '
             '<i>Opslaan als pdf</i>.</div>'
-            f'{_met_rand(voorkant)}{_met_rand(achter) if achter else ""}<footer><span>{ONDERAAN}</span><span>Code {blad.code}</span></footer></body></html>')
+            f'{_met_rand(voorkant)}{_met_rand(achter) if achter else ""}<footer>{ONDERAAN}</footer></body></html>')

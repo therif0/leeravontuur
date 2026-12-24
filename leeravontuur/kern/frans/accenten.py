@@ -50,6 +50,7 @@ def oe_woord(buf):
     return buf[:m.start()] + nieuw
 
 
+@functools.lru_cache(maxsize=8192)
 def zonder_accent(tekst):
     """De letters zonder accent (é → e, ç → c, œ → oe)."""
     t = (tekst or "").replace("œ", "oe").replace("Œ", "Oe")

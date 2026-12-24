@@ -7,6 +7,7 @@ import re
 import tempfile
 import unittest
 from dataclasses import replace
+from decimal import Decimal
 from fractions import Fraction
 from html.parser import HTMLParser
 from pathlib import Path
@@ -15,6 +16,7 @@ from unittest import mock
 from leeravontuur.kern import blad as B
 from leeravontuur.kern import bladfiguren as BF
 from leeravontuur.kern import bladvorm as BV
+from leeravontuur.kern import verfijnen as V
 from leeravontuur.kern.modellen import Diagram, Figuur, Hoek, Kaart, Meetschaal, Wijzerklok
 from leeravontuur.kern.sessie import Sessie
 from leeravontuur.kern.toetsen import matrijs as M
@@ -161,6 +163,121 @@ class TestDeCode(unittest.TestCase):
             B.van_code(b.code, BRONNEN)
 
 
+class TestVerfijnen(unittest.TestCase):
+    """Fase 3: een zeef op dezelfde vragen, en het blad komt met zijn code precies terug."""
+    TAFELS, PLUSMIN, KLOK = "wiskunde.hoofdrekenen.tafels", "wiskunde.hoofdrekenen.optellen_aftrekken", "wiskunde.tijd_geld_snelheid.klok"
+
+    def maak(self, id_, jaar, niveau=1, aantal=15, fijn=()):
+        b = B.maak(B.Keuze((BRONNEN[id_],), jaar, niveau, aantal, 7, fijn))
+        self.assertEqual(B.van_code(b.code, BRONNEN), b)
+        return b, [i.vraag for g in b.groepen for i in g.items]
+
+    def test_deze_onderwerpen_en_niet_meer(self):
+        wel = {b.id for b in PER_ONDERWERP if any(B.fijn_niveau(B.Keuze((b,), j)) for j in B.leerjaren_van(b))}
+        self.assertEqual(len(wel), 17, wel)
+        self.assertNotIn("frans.woordenschat.woordveld", wel)
+        self.assertIsNone(B.fijn_niveau(B.Keuze((BRONNEN["wiskunde"],), "5")))          # een gemengd blad: niets te verfijnen
+        self.assertEqual({b.id for b in PER_ONDERWERP if B.DRIL[0] in B.aantallen(B.Keuze((b,), "5"))}, {self.TAFELS, self.PLUSMIN})
+
+    def test_elke_optie_in_elk_leerjaar(self):
+        """Wat het scherm aanbiedt, geeft een blad met enkel vragen die passen."""
+        for b in PER_ONDERWERP:
+            for jaar in B.leerjaren_van(b):
+                waar = B.fijn_niveau(B.Keuze((b,), jaar))
+                if not waar:
+                    continue
+                alle, kan = V.keuzes(*waar), V.bestaan(*waar)
+                self.assertLessEqual(len(alle), 3)
+                for k, keus in enumerate(alle):
+                    for i in kan[k]:
+                        with self.subTest(b.id, jaar=jaar, optie=keus.opties[i].naam):
+                            _, vragen = self.maak(b.id, jaar, aantal=10, fijn=tuple((i,) if n == k else () for n in range(len(alle))))
+                            self.assertGreaterEqual(len(vragen), 5)
+                            self.assertTrue(all(keus.opties[i].past(v) for v in vragen))
+
+    def test_enkele_tafels_zonder_verhaaltjes(self):
+        _, vragen = self.maak(self.TAFELS, "3", aantal=30, fijn=((5, 6), (1,)))
+        self.assertEqual(len(vragen), 20)                                                # 2 tafels van 10, enkel delen: meer zijn er niet
+        for v in vragen:
+            self.assertRegex(v.tekst, r"^\d+ : [67] =$")
+
+    def test_met_en_zonder_brug(self):
+        for a, op, b, brug in ("28", "+", "5", True), ("23", "+", "5", False), ("52", "−", "7", True), ("57", "−", "2", False), ("1,5", "+", "0,5", True):
+            a, b = (Decimal(x.replace(",", ".")) for x in (a, b))
+            v = mock.Mock(data={"a": a, "b": b, "op": op}, antwoord=a + b if op == "+" else a - b)
+            self.assertIs(V.met_brug(v), brug, (a, op, b))
+        _, vragen = self.maak(self.PLUSMIN, "3", fijn=((0,), (0,), (0,)))
+        for v in vragen:
+            a, b = Decimal(v.data["a"]), Decimal(v.data["b"])
+            self.assertTrue(a + b <= 100 and a % 10 + b % 10 < 10, v.tekst)
+
+    def test_hele_uren(self):
+        _, vragen = self.maak(self.KLOK, "3", fijn=((0,), (1,)))
+        self.assertTrue(vragen and all(v.data["t"] % 60 == 0 and v.data["soort"] == "zetten" for v in vragen))
+
+    def test_het_voorbeeld_past_ook(self):
+        b, _ = self.maak(self.TAFELS, "4", fijn=((6,), ()))
+        self.assertEqual({g.voorbeeld.vraag.data["tafel"] for g in B.met_voorbeeld(b).groepen}, {7})
+
+    def test_een_gekozen_tekst(self):
+        waar = B.fijn_niveau(B.Keuze((BRONNEN["taal.lezen.teksten"],), "5"))
+        keus = V.keuzes(*waar)[0]
+        b, vragen = self.maak("taal.lezen.teksten", "5", aantal=30, fijn=((8,),))
+        self.assertEqual(b.verfijning, keus.opties[8].naam)
+        self.assertEqual({v.data["tekst"] for v in vragen}, {keus.opties[8].tekst})
+        self.assertEqual(pagina.html(b).count('class="tekst"'), 1)                       # de tekst staat er 1 keer op
+
+    def test_korte_sommen(self):
+        for id_, jaar, fijn in (self.TAFELS, "5", ()), (self.PLUSMIN, "3", ((), (0,), (1,))):
+            b, vragen = self.maak(id_, jaar, aantal=100, fijn=fijn)
+            html = pagina.html(b, B.STAPPEN)
+            self.assertEqual(len(vragen), 100)
+            self.assertTrue(all(i.vorm.soort == BV.KORT for g in b.groepen for i in g.items))
+            self.assertIn("repeat(4,1fr)", html)
+            self.assertNotIn("<small>", html)                                           # nooit stappen op een drilblad
+        breed, _ = self.maak(self.PLUSMIN, "6", 3, 50)
+        self.assertRegex(pagina.html(breed), r"repeat\([12],1fr\)")                     # grote getallen: minder kolommen
+
+    def test_keuzes_die_niet_samengaan(self):
+        with mock.patch.object(B.verfijnen, "zeef", return_value=lambda v: False), self.assertRaisesRegex(B.BladFout, "Verfijn wat minder"):
+            self.maak(self.TAFELS, "5", fijn=((6,), ()))
+
+    def test_een_ander_leerjaar(self):
+        """Wat daar niet bestaat, valt weg."""
+        lijst = afdrukken.Afdrukken(mock.Mock(), [])
+        tafels = B.Keuze((BRONNEN[self.TAFELS],), "3", fijn=((0, 5), (1,)))
+        self.assertEqual(lijst.pas_aan(tafels, leerjaar="6").fijn, ((5,), (1,)))         # geen tafel van 1 in het 6de
+        self.assertEqual(lijst.pas_aan(B.Keuze(tafels.bronnen, "3"), leerjaar="6").fijn, ())
+        tekst = B.Keuze((BRONNEN["taal.lezen.teksten"],), "3", fijn=((8,),))
+        titels = [[o.naam for o in V.keuzes(*B.fijn_niveau(replace(tekst, leerjaar=j)))[0].opties] for j in "345"]
+        for jaar, hier in zip("45", titels[1:]):                                        # dezelfde titel, of geen: nooit een andere tekst
+            (nrs,) = lijst.pas_aan(tekst, leerjaar=jaar).fijn
+            self.assertEqual([hier[i] for i in nrs], [t for t in hier if t == titels[0][8]])
+
+    def test_de_letters_van_de_verfijning(self):
+        regel = BRONNEN[self.TAFELS].regels[0]
+        alle = V.keuzes(regel, "5", 1)
+        for fijn in ((), ((0,), ()), (tuple(range(12)), (1,)), ((), (0,))):
+            self.assertEqual(V.van_getal(alle, V.naar_getal(alle, fijn)), fijn)
+        self.assertIsNone(V.van_getal(alle, V.naar_getal(alle, (tuple(range(12)), (1,))) + 1))
+        for b in PER_ONDERWERP:                                                         # de grootste verfijning past in de letters
+            for waar in filter(None, (B.fijn_niveau(B.Keuze((b,), j)) for j in B.leerjaren_van(b))):
+                keuzes = V.keuzes(*waar)
+                meest = tuple(tuple(range(len(k.opties))) if k.meer else (len(k.opties) - 1,) for k in keuzes)
+                self.assertLess((V.naar_getal(keuzes, meest) + 1) * (len(B.DRIL) + 1), B.LETTERS ** B.FIJN)
+
+    def test_een_fout_in_een_lange_code(self):
+        letters = self.maak(self.TAFELS, "5", aantal=50, fijn=((6,), ()))[0].code.replace("-", "")
+        for i in range(len(letters)):
+            with self.subTest(i), self.assertRaises(B.BladFout):
+                B.van_code(letters[:i] + ("A" if letters[i] != "A" else "B") + letters[i + 1:], BRONNEN)
+
+    def test_een_gewoon_blad_houdt_zijn_code(self):
+        """Een code van vóór 1.44.0 blijft werken: zonder verfijning verandert er niets aan."""
+        self.assertEqual(len(blad(self.TAFELS).code.replace("-", "")), B.KOP + B.ZAAD + B.BRON + B.CONTROLE)
+        self.assertEqual(blad(self.TAFELS, "5", 1, 15, 7).code, "5H22-29S6-ZXX")
+
+
 class TestDePagina(unittest.TestCase):
     def test_het_antwoordblad(self):
         b = blad("wiskunde.cijferen", aantal=10)
@@ -179,10 +296,15 @@ class TestDePagina(unittest.TestCase):
         for i in (i for g in b.groepen for i in g.items):
             self.assertNotIn(pagina._t(f"= {i.vraag.antwoord}"), voor)
 
-    def test_onderaan_de_naam_en_de_code(self):
+    def test_bovenaan_en_onderaan(self):
         b = blad()
         html = pagina.html(b, groot=True)
-        self.assertIn(f"Leeravontuur · Solve It Now</span><span>Code {b.code}</span></footer>", html)
+        self.assertIn("<footer>Leeravontuur · Solve It Now</footer>", html)
+        voor, achter = (x.split("</header>")[0] for x in html.split("<header>")[1:])
+        for tekst in ("Logo", "Naam:", "Voornaam:", "Klas:", "Datum:"):
+            self.assertIn(tekst, voor)
+            self.assertNotIn(tekst, achter)
+        self.assertTrue(b.code in voor and b.code in achter)            # zo hoort een antwoordblad altijd bij zijn blad
         self.assertIn("class=groot", html)
         self.assertNotRegex(html, r"https?://|<script|<link|<img")
 
@@ -478,13 +600,73 @@ class TestSchermen(test_ouder.OuderBasis):
             self.assertIn(tekst, html)
         self.assertNotIn("Antwoorden:", html)
 
+    def test_verfijnen(self):
+        """Hoofdrekenen, Tafels: 3 keer naar de korte sommen, dan Verfijnen: tafels van 6 en 7, enkel delen."""
+        o = self.met_wachtwoord(("Test", "5"))
+        # van Maak naar Leerjaar, Moeilijk, Aantal vragen: 15, 20, 30, 50 korte sommen
+        kies = [NEER, OK, OK, *[NEER] * 4, " ", NEER, " ", OK, NEER, OK, OK, NEER, OK]
+        scherm, _ = self.speel([*self.NAAR, "1", *self.menu_naar("Hoofdrekenen"), *self.onderwerp("Hoofdrekenen", "Tafels"),
+                                *[NEER] * 3, *[OK] * 3, *kies, *[NEER] * 4, OK, OK, *[ESC] * 6], opslag=o)
+        html = self.bladen()[0].read_text(encoding="utf-8")
+        for tekst in ("tafels van 6 en 7 · delen", "class=\"g dril"):
+            self.assertIn(tekst, html)
+        self.assertTrue(self.ergens(scherm, "alleen de antwoorden, op een aparte bladzijde"))
+        self.assertTrue(self.ergens(scherm, "Er zijn met deze keuzes maar 38 verschillende vragen"))
+
+    def menu_naar(self, domein):
+        vak = CU.VAKKEN[0]
+        return [str([d.label for d in vak.domeinen if CU.bladen(d)].index(domein) + 1)]
+
+    def onderwerp(self, domein, naam):
+        d = next(d for d in CU.VAKKEN[0].domeinen if d.label == domein)
+        return [str([label for label, _ in CU.bladen(d)].index(naam) + 1)]
+
+    def test_een_tekst_kiezen(self):
+        """Taal, Lezen: Verfijnen, Welke tekst, Meer teksten, dan de 2de op de 2de bladzijde."""
+        o = self.met_wachtwoord(("Test", "5"))
+        app = mock.Mock()
+        lijst = afdrukken.Afdrukken(mock.Mock(app=app, s=mock.Mock(), o=o), [])
+        keus = V.keuzes(*B.fijn_niveau(B.Keuze((BRONNEN["taal.lezen.teksten"],), "5")))[0]
+        lijst.s.menu.side_effect = [9, 2]
+        self.assertEqual(lijst.kies_optie([], keus, tuple(range(len(keus.opties))), ()), (9,))
+        for aanroep in lijst.s.menu.call_args_list:
+            self.assertLessEqual(len(aanroep.args[2]), CU.MAX_PER_MENU)
+        lijst.s.menu.side_effect = [0]
+        self.assertEqual(lijst.kies_optie([], keus, tuple(range(len(keus.opties))), (9,)), ())
+
     def test_opnieuw_met_de_code(self):
         o = self.met_wachtwoord(("Test", "5"))
         code = blad().code
         self.speel([*self.NAAR, "8", *code.lower(), OK, OK, OK, *[ESC] * 5], opslag=o)
         self.assertEqual([p.name for p in self.bladen()], [f"blad-{code}.html"])
-        scherm, _ = self.speel([*self.NAAR, "8", *"fout", OK, OK, *[ESC] * 5], opslag=o)
+        scherm, _ = self.speel([*self.NAAR, "8", "1", *"fout", OK, OK, *[ESC] * 5], opslag=o)
         self.assertTrue(self.ergens(scherm, "Deze code klopt niet"))
+
+    def test_de_code_kopieren(self):
+        """C, of een klik op de code of de knop: 1 keer dezelfde weg."""
+        o = self.met_wachtwoord(("Test", "5"))
+        with mock.patch.object(afdrukken.klembord, "kopieer", return_value=True) as kopieer:
+            scherm, _ = self.speel([*self.NAAR, "4", OK, "c", ("klik_op", ("code",)), OK, *[ESC] * 5], opslag=o)
+        self.assertEqual([k.args[0] for k in kopieer.call_args_list], [B.gemaakt(o)[0][0]] * 2)
+        self.assertTrue(self.ergens(scherm, "✔ De code staat op het klembord."))
+        with mock.patch.object(afdrukken.klembord, "kopieer", return_value=False):
+            scherm, _ = self.speel([*self.NAAR, "4", OK, "c", OK, *[ESC] * 5], opslag=o)
+        self.assertTrue(self.ergens(scherm, "! Het klembord werkt niet"))
+
+    def test_een_gemaakt_blad_staat_in_de_lijst(self):
+        """Een blad opnieuw: zonder de code te typen precies hetzelfde blad, en het blijft 1 regel."""
+        o = self.met_wachtwoord(("Test", "5"))
+        self.speel([*self.NAAR, "4", OK, OK, *[ESC] * 5], opslag=o)
+        (code, _, wat), = B.gemaakt(o)
+        self.assertEqual(wat, "Wiskunde, gemengd · 5de leerjaar · 15 vragen")
+        eerste = self.bladen()[0].read_text(encoding="utf-8")
+        self.bladen()[0].unlink()
+        scherm, _ = self.speel([*self.NAAR, "8", "2", OK, OK, *[ESC] * 5], opslag=o)
+        self.assertTrue(self.ergens(scherm, code))
+        self.assertEqual([p.read_text(encoding="utf-8") for p in self.bladen()], [eerste])
+        self.assertEqual(len(B.gemaakt(o)), 1)
+        o.zet_algemeen(B.GEMAAKT + "KAPOT", "{")                       # een kapotte regel houdt de lijst niet tegen
+        self.assertEqual(len(B.gemaakt(o)), 1)
 
     def test_geen_browser_dan_toont_het_scherm_waar(self):
         self.toon.return_value = False

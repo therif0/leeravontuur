@@ -200,10 +200,27 @@ Een reeks op A4, om zonder computer te oefenen. Alleen achter het wachtwoord, wa
 | **Wiskunde, Taal, Frans** | Kies een domein, dan een onderwerp of *Gemengd*. |
 | **Wiskunde, Taal of Frans, gemengd** | Het hele vak door elkaar. |
 | **Wat een kind moeilijk vindt** | Hoogstens 3 onderwerpen waar het kind bij de laatste 20 vragen minder dan 8 op de 10 juist had. |
-| **Een blad opnieuw** | Typ de code onderaan een blad: je krijgt precies dezelfde vragen. Letters, voorbeeld en antwoordblad kies je opnieuw. |
+| **Een blad opnieuw** | Kies een blad dat je al maakte, of typ de code bovenaan een blad: je krijgt precies dezelfde vragen. Letters, voorbeeld en antwoordblad kies je opnieuw. |
 
 Daarna kies je het leerjaar, hoe moeilijk, het aantal vragen (10, 15, 20 of 30), gewone of grote letters, een voorbeeld bij elk onderwerp, en het
 antwoordblad: *met alle stappen*, *alleen de antwoorden* of *geen*. Het antwoordblad begint altijd op een nieuwe bladzijde.
+
+**Verfijnen:** bij sommige onderwerpen kies je ook wat er precies op het blad komt. Bestaat een keuze niet in dit leerjaar, dan zie je ze niet.
+
+| Onderwerp | Wat je kiest |
+|---|---|
+| **Tafels** | welke tafels (een of meer), maal of delen |
+| **Optellen en aftrekken** | plus of min, tot 100 of tot 1000, met of zonder brug |
+| **De klok** | hele uren, ook halve uren, ook kwartieren of per 5 minuten; aflezen, wijzers tekenen of in woorden |
+| **Cijferen** | zonder of met komma; bij de staartdeling zonder rest, met rest of met komma |
+| **Teksten lezen** | welke tekst |
+| **Franse woordenschat** | naar het Nederlands of naar het Frans |
+
+**Korte sommen:** bij *Tafels* en *Optellen en aftrekken* kan het aantal vragen ook 50 of 100 zijn. Ze staan naast elkaar, en het antwoordblad toont enkel de antwoorden.
+Zijn er minder verschillende sommen (de tafel van 7), dan zegt het programma hoeveel er wel op het blad staan.
+
+**De kop** heeft een plaats voor het logo van de school en lijnen voor naam, voornaam, datum en klas. De code staat rechts. Klik op het scherm op de code, of druk op `C`,
+om ze te kopiëren.
 
 Het blad opent in de browser. Druk het daar af (Ctrl+P), of kies *Opslaan als pdf*. Het bestand blijft staan in Documenten/Leeravontuur/Afdrukken. Gaat er
 geen browser open, dan toont het programma waar het bestand staat. Je mag een blad vrij kopiëren.
