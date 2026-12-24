@@ -145,7 +145,7 @@ class DeSchermen(Schermen):
     def test_kopieren(self):
         p = publicatie()
         PB.bewaar(self.opslag, p)
-        naar = [ord("2"), ord("1"), ord("7"), ord("1")]
+        naar = [ord("2"), ord("1"), ord("8"), ord("1")]
         self.assertIn("staat op het klembord", self.deel(*naar)[-1])
         self.assertEqual(DL.van_code(self.gekopieerd[0]).id, p.id)
         self.assertIn("Maak een toetsbestand", self.deel(*naar, kan=False)[-1])
@@ -171,7 +171,7 @@ class DeSchermen(Schermen):
         PB.bewaar(self.opslag, p)
         with tempfile.TemporaryDirectory() as map_, mock.patch.dict("os.environ", LEERAVONTUUR_DOCUMENTEN=map_):
             self.assertIn("Geen toetsbestand gevonden", self.deel(ord("3"), ord("2"))[-1])
-            self.assertIn("Het toetsbestand is opgeslagen", self.deel(ord("2"), ord("1"), ord("7"), ord("2"))[-1])
+            self.assertIn("Het toetsbestand is opgeslagen", self.deel(ord("2"), ord("1"), ord("8"), ord("2"))[-1])
             PB.wis(self.opslag, p.id)
             self.deel(ord("3"), ord("2"), ord("1"), 260, ENTER)
             self.assertIsNotNone(PB.laad(self.opslag, p.id))
