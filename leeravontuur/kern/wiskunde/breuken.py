@@ -110,7 +110,7 @@ SPIEKBRIEF = [
 
 RASTER_RIJEN, RASTER_KOLOMMEN = 6, 8  # breuk × breuk op het rasterveld (W9): de noemers, past in het kleinste venster
 HERKEN_NIEUW = ("geheel", "getallenas", "onecht", "deling")
-GEHEEL_ZINNEN = ["{b} van de klas zijn {deel} kinderen. Hoeveel kinderen zitten er in de klas?",
+GEHEEL_ZINNEN = ["{b} van de leden van de club zijn {deel} meisjes. Hoeveel leden heeft de club?",
                  "{b} van een strook is {deel} cm. Hoe lang is de hele strook (in cm)?",
                  "{b} van de knikkers zijn rood: dat zijn er {deel}. Hoeveel knikkers zijn er in totaal?",
                  "Je las al {b} van je boek: dat zijn {deel} bladzijden. Hoeveel bladzijden heeft het boek?"]

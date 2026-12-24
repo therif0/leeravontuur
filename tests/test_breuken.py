@@ -245,7 +245,7 @@ class TestW4(unittest.TestCase):
     def test_geheel(self):
         v = B.HERKENNEN.maak("5", rng=random.Random(1), data={"soort": "geheel", "t": 3, "n": 5, "m": 6, "zin": 0})
         self.assertEqual(v.antwoord, 30)
-        self.assertIn("3/5 van de klas zijn 18", v.tekst)
+        self.assertIn("3/5 van de leden van de club zijn 18", v.tekst)
         self.assertEqual(B.HERKENNEN.diagnose(v, D("10.8"))[0], "geheel_deel")
         self.assertEqual(B.HERKENNEN.diagnose(v, D(6))[0], "geheel_half")
         self.assertEqual([st.reken for st in B.HERKENNEN.oplossing(v).stappen], ["18 : 3 = 6", "5 × 6 = 30"])

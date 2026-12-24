@@ -11,6 +11,7 @@ from leeravontuur.kern.toetsen import matrijs as M
 from leeravontuur.kern.toetsen import papier as PP
 from leeravontuur.kern.toetsen import publicatie as PB
 from leeravontuur.kern.toetsen import recept, voorstel
+from leeravontuur.kern.wiskunde.procenten import DINGEN
 from leeravontuur.papier import pagina
 from leeravontuur.terminal import curriculum as CU
 
@@ -60,6 +61,16 @@ class OpPapier(unittest.TestCase):
                     self.assertLessEqual(max(v.data["waarden"]), meest[v.eenheid], v.sleutel)
         self.assertEqual(gezien, set(meest))
         self.assertIn('class="heel"><span class="gat"></span> bezoekers</span>', pagina._t(BV.GAT + " bezoekers"))
+
+    def test_prijzen_kunnen_echt(self):
+        """Geen voetbal van € 380 en geen fiets van € 10."""
+        for soort in ("korting", "btw"):
+            for zaad in range(400):
+                v = M.maak(M.Regel("wiskunde.procenten.korting"), "6", M.NORMAAL, zaad)
+                if v.data["soort"] == soort:
+                    van, tot = DINGEN[v.data["ding"]]
+                    self.assertTrue(van <= v.data["prijs"] <= tot, v.tekst)
+                    self.assertTrue(v.tekst.startswith(v.data["ding"].capitalize()), v.tekst)
 
     def test_door_elkaar_en_per_onderwerp(self):
         """Dezelfde nummers als op het scherm, in elke volgorde. Door elkaar staat elk onderwerp in beide delen; per onderwerp zijn er

@@ -339,8 +339,16 @@ class ProcentVan(_Procenten):
 
 # ---- korting, btw en procentuele verandering --------------------------------------------------------------------
 
-DINGEN = ["een fiets", "een jas", "een spelcomputer", "een paar schoenen", "een tent", "een skateboard",
-          "een gitaar", "een step", "een rugzak", "een voetbal"]
+# wat het kost, van en tot (euro): zo kost een voetbal nooit € 380 en een fiets geen € 10
+DINGEN = {"een fiets": (100, 500), "een jas": (30, 200), "een spelcomputer": (150, 500), "een paar schoenen": (30, 200),
+          "een tent": (50, 400), "een skateboard": (30, 150), "een gitaar": (80, 500), "een step": (40, 300),
+          "een rugzak": (20, 120), "een voetbal": (10, 50)}
+
+
+def _ding_van(prijs, ding, rng):
+    """ding als het zoveel kan kosten, en anders iets anders."""
+    kan = [x for x, (van, tot) in DINGEN.items() if van <= prijs <= tot]
+    return ding if ding in kan else rng.choice(kan)
 
 
 class Korting(_Procenten):
@@ -355,14 +363,15 @@ class Korting(_Procenten):
 
     def maak_met(self, p, rng, data=None):
         soort = self.soort(p, rng, data)
-        ding = rng.choice(DINGEN)
+        ding = rng.choice(list(DINGEN))
         d = {"soort": soort, "ding": ding, "onderwerp": soort}
         if soort == "korting":
             pct = rng.choice([10, 20, 25, 30, 40, 50])
             stap = 100 // math.gcd(pct, 100)
             prijs = stap * rng.randint(max(1, 20 // stap), 400 // stap)
             nieuw = D(prijs) * (100 - pct) / 100
-            d.update(pct=pct, prijs=prijs)
+            ding = _ding_van(prijs, ding, rng)
+            d.update(pct=pct, prijs=prijs, ding=ding)
             return Vraag(self.id, f"{self.id}:korting:{pct}:{prijs}",
                          f"{ding.capitalize()} kost € {prijs}. Je krijgt {pct} % korting. Wat betaal je?", nieuw,
                          eenheid="euro", data=d, model_na=Procentstrook(D(prijs), D(pct), "euro", toon_deel=True),
@@ -371,7 +380,8 @@ class Korting(_Procenten):
             pct = rng.choice([6, 21])
             prijs = rng.choice([10, 20, 50, 100]) * rng.randint(1, 5) if pct == 21 else 50 * rng.randint(1, 8)
             nieuw = D(prijs) * (100 + pct) / 100
-            d.update(pct=pct, prijs=prijs)
+            ding = _ding_van(prijs, ding, rng)
+            d.update(pct=pct, prijs=prijs, ding=ding)
             return Vraag(self.id, f"{self.id}:btw:{pct}:{prijs}",
                          f"{ding.capitalize()} kost € {prijs} zonder btw. Er komt {pct} % btw bij. Prijs met btw?",
                          nieuw, eenheid="euro", data=d, verwacht_tekst=f"{geld(nieuw)} euro")
