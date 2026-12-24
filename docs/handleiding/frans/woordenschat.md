@@ -272,105 +272,105 @@ l' = voor een klinker of h · les = meervoud
 Leer een woord altijd met zijn lidwoord.
 
 Begin
-  bonjour                   hallo
-  au revoir                 tot ziens
-  merci                     dank je
-  s'il te plait             alsjeblieft
-  s'il vous plait           alstublieft
-  oui                       ja
-  non                       nee
-  je m'appelle              ik heet
-  le père                   de vader
-  la mère                   de moeder
-  le frère                  de broer
-  la sœur                   de zus
-  le garçon                 de jongen
-  la fille                  het meisje
-  l'ami (m)                 de vriend
-  l'amie (v)                de vriendin
-  content                   blij
-  triste                    verdrietig
-  grand                     groot
-  petit                     klein
-  ça va                     hoe gaat het
+  bonjour                        hallo
+  au revoir                      tot ziens
+  merci                          dank je
+  s'il te plait                  alsjeblieft
+  s'il vous plait                alstublieft
+  oui                            ja
+  non                            nee
+  je m'appelle                   ik heet
+  le père                        de vader
+  la mère                        de moeder
+  le frère                       de broer
+  la sœur                        de zus
+  le garçon                      de jongen
+  la fille                       het meisje
+  l'ami (m)                      de vriend
+  l'amie (v)                     de vriendin
+  content                        blij
+  triste                         verdrietig
+  grand                          groot
+  petit                          klein
+  ça va                          hoe gaat het
 
 5de leerjaar
-  la famille                de familie
-  le grand-père             de grootvader
-  la grand-mère             de grootmoeder
-  les parents (m mv)        de ouders
-  l'oncle (m)               de oom
-  la tante                  de tante
-  le bébé                   de baby
-  l'enfant (m)              het kind
-  l'homme (m)               de man
-  la femme                  de vrouw
-  gentil                    lief
-  le prénom                 de voornaam
-  l'anniversaire (m)        de verjaardag
-  madame                    mevrouw
-  monsieur                  meneer
-  sympa                     sympathiek
-  les grands-parents (m mv) de grootouders
-  aimer                     houden van
-  le papa                   de papa
-  la maman                  de mama
-  le fils                   de zoon
-  le copain                 de vriend
-  la copine                 de vriendin
-  la dame                   de dame
-  le Belge                  de Belg
-  le Français               de Fransman
-  le nom                    de naam
-  l'âge (m)                 de leeftijd
-  avoir dix ans             tien jaar zijn
-  le numéro de téléphone    het telefoonnummer
-  le numéro                 het nummer
-  excusez-moi               excuseer mij
-  pardon                    sorry
-  d'accord                  akkoord
-  merci bien                hartelijk bedankt
-  de rien                   graag gedaan
-  à demain                  tot morgen
-  bonne chance              veel geluk
-  allo                      hallo
-  bravo                     bravo
+  la famille                     de familie
+  le grand-père                  de grootvader
+  la grand-mère                  de grootmoeder
+  les parents (m mv)             de ouders
+  l'oncle (m)                    de oom
+  la tante                       de tante
+  le bébé                        de baby
+  l'enfant (m)                   het kind
+  l'homme (m)                    de man
+  la femme                       de vrouw
+  gentil                         lief
+  le prénom                      de voornaam
+  l'anniversaire (m)             de verjaardag
+  madame                         mevrouw
+  monsieur                       meneer
+  sympa                          sympathiek
+  les grands-parents (m mv)      de grootouders
+  aimer                          houden van
+  le papa                        de papa
+  la maman                       de mama
+  le fils                        de zoon
+  le copain                      de vriend
+  la copine                      de vriendin
+  la dame                        de dame
+  le Belge                       de Belg
+  le Français                    de Fransman
+  le nom                         de naam
+  l'âge (m)                      de leeftijd
+  avoir dix ans                  tien jaar zijn
+  le numéro de téléphone         het telefoonnummer
+  le numéro                      het nummer
+  excusez-moi                    excuseer mij
+  pardon                         sorry
+  d'accord                       akkoord
+  merci bien                     hartelijk bedankt
+  de rien                        graag gedaan
+  à demain                       tot morgen
+  bonne chance                   veel geluk
+  allo                           hallo
+  bravo                          bravo
 
 6de leerjaar
-  le voisin                 de buurman
-  la voisine                de buurvrouw
-  l'adresse (v)             het adres
-  vieux                     oud
-  à bientôt                 tot binnenkort
-  mademoiselle              juffrouw
-  la personne               de persoon
-  l'e-mail (m)              de e-mail
-  avoir les cheveux noirs   zwart haar hebben
-  avoir les yeux bleus      blauwe ogen hebben
-  malheureux                ongelukkig
-  heureux                   gelukkig
-  amoureux                  verliefd
-  méchant                   stout
-  joli                      mooi
-  blond                     blond
-  fort                      sterk
-  avoir envie de            zin hebben in
-  avoir peur de             bang zijn voor
-  vouloir                   willen
-  pouvoir                   kunnen
-  devoir                    moeten
-  aider                     helpen
-  donner                    geven
+  le voisin                      de buurman
+  la voisine                     de buurvrouw
+  l'adresse (v)                  het adres
+  vieux                          oud
+  à bientôt                      tot binnenkort
+  mademoiselle                   juffrouw
+  la personne                    de persoon
+  l'e-mail (m)                   de e-mail
+  avoir les cheveux noirs        zwart haar hebben
+  avoir les yeux bleus           blauwe ogen hebben
+  malheureux                     ongelukkig
+  heureux                        gelukkig
+  amoureux                       verliefd
+  méchant                        stout
+  joli                           mooi
+  blond                          blond
+  fort                           sterk
+  avoir envie de                 zin hebben in
+  avoir peur de                  bang zijn voor
+  vouloir                        willen
+  pouvoir                        kunnen
+  devoir                         moeten
+  aider                          helpen
+  donner                         geven
 
 Extra: als de andere goed gaan
-  le cousin                 de neef
-  la cousine                de nicht
-  drôle                     grappig
-  fatigué                   moe
-  jeune                     jong
-  timide                    verlegen
-  en colère                 boos
-  bienvenue                 welkom
+  le cousin                      de neef
+  la cousine                     de nicht
+  drôle                          grappig
+  fatigué                        moe
+  jeune                          jong
+  timide                         verlegen
+  en colère                      boos
+  bienvenue                      welkom
 
 ACCENTEN TYPEN
 é = e'   è = e`   ê = e^   ë = e"   à = a`   ç = c,

@@ -339,8 +339,8 @@ VERKLEINWOORD
       naam → naampje, helm → helmpje
   Korte klank + l, m, n, r, ng: verdubbel, -etje.
       pil → pilletje, kom → kommetje
-  Op -ing zonder klemtoon: -inkje.
-      tekening → tekeninkje
+  Op -ing, met de klemtoon net ervoor: -inkje.
+      koning → koninkje (maar: tekeningetje)
   Op a, o of u: de klinker twee keer + -tje.
       lama → lamaatje, euro → eurootje
   Uitzonderingen: de klank wordt lang.

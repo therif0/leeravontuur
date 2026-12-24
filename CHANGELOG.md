@@ -8,6 +8,8 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
   opdracht. Vroeger had deel 1 andere onderwerpen dan deel 2.
 - **Per onderwerp:** de vragen van één onderwerp staan samen, de makkelijke eerst, ook op het scherm.
 - **Een heel domein in één keer aanvinken:** met **D**, of met een klik op de titel van het domein.
+- **Verkleinwoord:** het programma keurde *leerlingetje* fout en leerde *tekeninkje*. Juist is *leerlingetje* en *tekeningetje*; de regel zegt nu dat de
+  klemtoon net vóór -ing ligt (*ko-ning, koninkje*). Alle spellinglijsten en leesteksten zijn met een woordenlijst nagekeken.
 - Een toets van vroeger blijft zoals ze was: dezelfde vragen, dezelfde nummers en hetzelfde ID. Een nieuwe toets kan je alleen openen op een computer
   met versie 1.48.0 of later.
 

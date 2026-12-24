@@ -444,6 +444,13 @@ class TestScherm(Basis):
         self.assertTrue(self.ergens(scherm, "Que veut dire ‘chien’?"))
         self.assertTrue(a and a[0]["juist"], a)
 
+    def test_frans_en_nederlands_staan_los_van_elkaar(self):
+        """Ook na het langste woord (les vacances de Pâques) staat er plaats tussen de 2 kolommen."""
+        for thema_, o in W.WOORDEN.items():
+            regels = [t for t, _ in o.spiekbrief()]
+            for w in W.woorden(thema_):
+                self.assertIn(f"  {w['nl'][0]}", next(r for r in regels if r.startswith(f"  {W.met_geslacht(w)} ")))
+
     def test_woordenlijst_pas_na_de_tips(self):
         """De Leerstof (de woordenlijst) verklapt het antwoord: niet open naast de vraag, wel na de tips (F1)."""
         import curses
