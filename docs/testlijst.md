@@ -175,6 +175,9 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
   Laat het testkind er een paar maken.
 - [ ] **Franse woorden** (1.36.0): Frans › Woordenschat › *Vrije tijd en op weg*, een reeks op Normaal. Kloppen de nieuwe woorden met wat het testkind op school
   leert? Typ één keer *août* en één keer *aout*: allebei juist.
+- [ ] **Verfijnen** (1.44.0): druk 100 korte sommen af (*Tafels*, *Aantal vragen* 100): is er genoeg plaats voor de hand van het testkind? Kies daarna bij *Verfijnen* 2 tafels.
+- [ ] **De kop en de code** (1.44.0): is er plaats genoeg voor naam, voornaam, datum en klas? Klik op de code: kan je ze plakken (Ctrl+V)? Staat het blad in de lijst bij
+  *Een blad opnieuw*?
 - [ ] **De laatste tekeningen op papier** (1.43.0): druk *Hoeken*, *Figuren* en *Tabellen en grafieken* af. Zijn de getallen op de as en op de thermometer goed te lezen,
   ook op een kopie?
 - [ ] **Roosters op papier** (1.42.0): druk *Oppervlakte en omtrek* af op 100 % en meet na: is een vakje 1 cm? Laat het testkind een figuur spiegelen en een kruisje

@@ -780,9 +780,9 @@ class Scherm:
             lijnen += [(s, rol) for s in stukken]
         return lijnen, vervolg
 
-    def lijst_lezer(self, kruimel, regels, knoppen, toetsen):
+    def lijst_lezer(self, kruimel, regels, knoppen, toetsen, klik=None):
         """Een lange lijst om iets in op te zoeken (ouder/leraar: rapport, gebruik, een antwoord): scrollen, regel per
-        regel. regels en toetsen zoals bij `lezer`."""
+        regel. regels en toetsen zoals bij `lezer`. klik = {regel: toets}: een klik op die regel doet hetzelfde als de toets."""
         regels, top = self.eerlijk(regels), 0
         while True:
             if self.te_klein():
@@ -795,6 +795,8 @@ class Scherm:
             self.nieuw(kruimel, [("↑↓", "scrollen", None)] + list(knoppen))
             for i, (tekst, rol) in enumerate(lijnen[top:top + zicht]):
                 self.put(2 + i, 4, tekst, rol)
+                if klik and tekst in klik:
+                    self.zones.voeg(2 + i, 4, 1, len(tekst), klik[tekst])
             if top + zicht < len(lijnen):
                 self.in_de_rand("▼ scroll voor meer")
             k = self.toets()

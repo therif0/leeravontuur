@@ -1,10 +1,10 @@
 # Afdrukken: reeksen, gemengde reeksen en toetsen op A4
 
-**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0; meer schrijfruimte in 1.40.1. Fase 2a (klok, getallenlijn, breuken) in 1.41.0, 2b (roosters en kaarten) in 1.42.0, 2c (de andere tekeningen) in 1.43.0.
+**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0; meer schrijfruimte in 1.40.1. Fase 2a (klok, getallenlijn, breuken) in 1.41.0, 2b (roosters en kaarten) in 1.42.0, 2c (de andere tekeningen) in 1.43.0. Fase 3 (*Verfijnen*) in 1.44.0.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fase 1 en 2 zijn gebouwd (1.43.0). Helemaal op papier: 123 onderwerpen; alleen op het scherm: 9. **Gestopt.**
-- **Wacht op de ontwikkelaar:** de 4 vragen onder *Fase 3: het plan*, en "actie". Bladen met tekeningen afdrukken (docs/testlijst.md).
+- **Nu:** fase 1, 2 en 3 zijn gebouwd (1.44.0). Helemaal op papier: 123 onderwerpen; alleen op het scherm: 9. **Gestopt.**
+- **Wacht op de ontwikkelaar:** bladen afdrukken (docs/testlijst.md), en "actie" voor fase 4 (toetsen; ook de vraag bij *Het logo*).
 - **Bewijs:** `tests/test_afdrukken.py`: elk onderwerp × leerjaar × niveau geeft een blad en komt met de code precies terug. Bladen als pdf bekeken.
 - **Valkuilen:** een nieuwe soort invoer beslis je in `kern/bladvorm.py`. Een andere volgorde of een extra trekking in `kern/blad.py` maakt oude codes
   onbruikbaar (het programma merkt dat en zegt het).
@@ -30,11 +30,11 @@ De keuzes per vak staan onder *Fase 3: het plan*.
 **Niet overgenomen:** getal 1 en 2 van en tot, uitkomst alleen vijftallen of tientallen, 6 kleuren, en veel soorten wijzerplaten.
 
 ## Het blad
-- A4, zwart-wit (kopieert goed). Naam en datum bovenaan, een lijn om te rekenen, de opdracht één keer boven een groep gelijke vragen.
+- A4, zwart-wit (kopieert goed). Bovenaan een plaats voor het logo, naam, voornaam, datum, klas en de code (1.44.0), een lijn om te rekenen, de opdracht één keer boven een groep gelijke vragen.
 - **Gewoon blad:** 1 bladzijde, ongeveer 12 tot 20 vragen. **Drilblad:** tot 100 korte sommen in kolommen.
 - **Keuzes voor elk blad:** hoeveel vragen, groot lettertype, een voorbeeld bovenaan (de leerstof, met andere getallen).
 - **Antwoordblad:** geen, alleen de antwoorden, of met alle stappen. Altijd op een aparte bladzijde.
-- **De code onderaan** maakt precies hetzelfde blad opnieuw. De toetsen doen dat al met een startgetal en een recept (`kern/toetsen/recept.py`).
+- **De code** (bovenaan) maakt precies hetzelfde blad opnieuw. De toetsen doen dat al met een startgetal en een recept (`kern/toetsen/recept.py`).
 - **Echt getekend, niet met terminaltekens:** klok, getallenlijn, breukbalk en rasters als tekening. Het model in de kern (`kern/modellen.py`) weet al wat
   erop staat; alleen het tekenen is nieuw, één keer per soort (ongeveer 20). Een proefblad met klokken, getallenlijnen en een breukbalk is gemaakt en werkt.
 - **Hoe:** het programma maakt een HTML-bestand en opent het in de browser. Afdrukken of bewaren als pdf doet de browser. Geen internet, geen extra software.
@@ -63,7 +63,7 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
    - ✔ **2a** (1.41.0): klok, getallenlijn, breukbalken, snijbalken, en een rooster om te kleuren (figuur 4, breuk × breuk).
    - ✔ **2b** (1.42.0): honderdveld, cm²-rooster (omtrek en oppervlakte), schatkaart, spiegelen.
    - ✔ **2c** (1.43.0): hoeken, figuren, grafieken, kans, logica, meetschalen, schatten (stippen).
-3. **Verfijnen:** zie *Fase 3: het plan*. Wacht op de antwoorden en op "actie".
+3. ✔ **Verfijnen** (1.44.0): zie *Fase 3*. Ook de kop, de lijst met gemaakte bladen en de code kopiëren.
 4. **Toetsen en examens**, met variant B.
    - **Een hoofding met plaats voor de school** (de ontwikkelaar, 24/12): links een vak voor het logo, daarnaast de naam van de school, en de gegevens van het
      kind: naam, klas, klasnummer en datum. Rechts een vak voor de punten (*… / 50*), onderaan een lijn voor de handtekening van een ouder.
@@ -73,7 +73,20 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
 5. **De noodmap:** per klas een map met bladen voor een week en de antwoordbladen, op papier of op een USB-stick.
 6. **Resultaten invoeren:** de code typen en aanduiden wat fout was. Zo komt papier ook in het rapport.
 
-## Fase 3: het plan (24/12, nog niet gebouwd)
+## Het logo
+De plaats staat er sinds 1.44.0 op elk blad: 40 × 20 mm, links bovenaan. Nu blijft ze leeg, voor een stempel of een sticker. De eisen aan een logo:
+- **png of jpg.** Geen svg: daar kan een script in zitten.
+- **Minstens 480 × 240 beeldpunten** (300 per duim, anders ziet het er op papier korrelig uit) en hoogstens 1 MB, want het gaat mee in elk blad.
+- **Een lichte of doorzichtige achtergrond**, en leesbaar in zwart-wit.
+- De verhouding blijft: het logo wordt nooit uitgerekt, het past in zijn vak.
+
+**Vraag:** waar kiest de leraar het logo? *Aanbeveling: 1 regel "Logo van de school" bij Afdrukken, samen met fase 4. Voldoet het bestand niet, dan zegt het
+programma welke eis.*
+
+## Fase 3: gebouwd (24/12, 1.44.0)
+**Anders dan het plan:** *hele uren, ook halve uren, ook kwartieren* in plaats van *enkel halve uren*. Bij getallen met veel cijfers staan de korte sommen in 2 of 3 kolommen in
+plaats van 4. Het antwoordblad van korte sommen toont nooit stappen. Op vraag van de ontwikkelaar erbij: de kop, de code bovenaan, de code kopiëren en de lijst.
+
 **Dezelfde motor.** Een blad vraagt zijn vragen aan dezelfde onderwerpen als het scherm: dezelfde leerlijn, dezelfde niveaus, dezelfde stappen. *Verfijnen* is alleen een
 zeef: het programma maakt vragen zoals altijd, en houdt over wat past. Elke vraag weet zelf al over welke tafel, welk uur of welk soort getal ze gaat. Er komt dus
 geen tweede vragenmaker, en geen enkele leerlijn verandert.
@@ -109,16 +122,16 @@ Bestaat een keuze niet in het gekozen leerjaar (kommagetallen in het 3de), dan s
 
 ### In de code
 - `kern/verfijnen.py`: per onderwerp de keuzes, elk met een naam en een test op een gemaakte vraag. Meer niet.
-- `kern/blad.py` zeeft daarmee. De code onderaan krijgt alleen letters bij als er verfijnd is: de codes van nu blijven werken.
+- `kern/blad.py` zeeft daarmee. De code krijgt alleen letters bij als er verfijnd is: de codes van nu blijven werken.
 - De tests: elke keuze geeft enkel vragen die passen, in elk leerjaar waar ze te zien is, en het blad komt met de code precies terug.
 
-### Vragen voor de ontwikkelaar
+### Gekozen (de ontwikkelaar, 24/12: alle aanbevelingen)
 1. Zijn dit de juiste 17 onderwerpen en keuzes? *Aanbeveling: ja. Meer pas als een ouder of leraar erom vraagt.*
 2. Een drilblad met 50 of 100 korte sommen, enkel bij *Tafels* en *Optellen en aftrekken*? *Aanbeveling: ja, 50 en 100, in 4 kolommen.*
 3. Kies je een tafel, dan enkel kale sommen (dus geen verhaaltjes of woorden als *quotiënt*)? *Aanbeveling: ja.*
 4. Dezelfde keuzes ook op het scherm, bij het oefenen? *Aanbeveling: nu niet. De zeef staat in de kern, dus het kan later zonder herwerk.*
 
-**Omvang:** 1 versie (1.44.0).
+
 
 ## Fase 1: gebouwd (1.40.0)
 **Wat kon er in 1.40.0 op papier?** Van de 132 onderwerpen:

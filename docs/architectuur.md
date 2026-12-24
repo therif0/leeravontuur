@@ -19,13 +19,15 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - `leeravontuur/papier/` = een blad om af te drukken (1.40.0; `werk/afdrukken.md`). Kent alleen de kern, geen curses (een test bewaakt dit). `pagina.html(blad)`
   maakt HTML voor A4 zonder internet; alle tekst gaat door `_t()` (veilig, lijnen, breuken). `openen.py` bewaart het bestand en opent de browser.
   - `kern/blad.py` kiest de vragen: `maak(Keuze)` is altijd hetzelfde bij dezelfde keuze. **De code** bevat die keuze, het startgetal, 3 letters per bron (uit de
-    vaste id) en 2 controleletters over de vragen zelf. Er wordt niets in de databank bewaard. Maakt een nieuwe versie andere vragen, dan zegt `van_code` dat.
+    vaste id) en 2 controleletters over de vragen zelf. Bij elk gemaakt blad bewaart `onthoud` enkel de code (`blad:<code>` in `algemeen`, 1.44.0), voor de lijst bij *Een blad opnieuw*. Maakt een nieuwe versie andere vragen, dan zegt `van_code` dat.
   - `kern/bladvorm.py` zegt per vraag hoe ze op papier staat (`Vorm`), of None als dat (nog) niet kan. **Een nieuwe soort invoer** beslis je daar;
     `tests/test_afdrukken.py` wordt rood als dat vergeten is.
   - **Een tekening** (1.41.0): `Vorm.extra["tekening"]` is een model uit `kern/modellen.py`; `papier/tekenen.py` maakt er SVG van (1 functie per model in
     `TEKENAAR`, maten in mm, zwart-wit; `_kolommen` in `papier/pagina.py` zet ze naast elkaar als ze passen). `bladvorm.opgelost(v)` geeft hetzelfde model met het antwoord erin, voor het antwoordblad. Vorm `TEKEN` = het kind tekent zelf.
   - **Een beeld uit tekens** (1.43.0): wat op het scherm een tekenfiguur is (een figuur, Venndiagram, turven, stippen), leidt `kern/bladfiguren.py` af uit de vraag.
     Nieuwe tekening in `wiskunde/figuren.py`? Dan ook een in `bladfiguren.py`; `tests/test_afdrukken.py` bewaakt dat.
+  - **Verfijnen** (1.44.0): `kern/verfijnen.py` heeft per onderwerp hoogstens 3 `Keus`en; elke `Optie` heeft een naam en `past(vraag)`. `blad._los` zeeft daarmee de vragen
+    van het gewone onderwerp. De code krijgt er 4 letters bij, alleen als er verfijnd is. **De volgorde van de opties ligt dus vast**: een nieuwe komt achteraan.
   - `curriculum.bladen()` geeft de onderwerpen van een domein. Een nieuw onderwerp in het leerplan komt vanzelf in het menu Afdrukken.
 - `leeravontuur/terminal/` = alleen weergave en invoer (curses).
   - Kleuren uitsluitend via rollen uit `terminal/thema.py`. Geen `color_pair`/`COLOR_` elders

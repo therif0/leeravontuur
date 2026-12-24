@@ -1,17 +1,25 @@
 """Ouder/leraar › Afdrukken (werk/afdrukken.md): een blad kiezen, instellen en openen in de browser. Alleen achter het wachtwoord, door
 het antwoordblad. Wat er op het blad komt, beslist kern/blad.py; hoe het eruitziet, papier/pagina.py."""
 
+from dataclasses import replace
+
 from ...kern import blad as B
-from ...kern import leerjaren
+from ...kern import leerjaren, verfijnen
 from ...kern.paden import documenten_map
 from ...papier import openen, pagina
 from .. import curriculum as CU
+from .. import klembord
 from ..scherm import ENTER, ESC
 
 TITEL = "Afdrukken"
 STAND = {B.HEEL: "", B.DEEL: "zonder de vragen met een tekening", B.LATER: "nog niet op papier: dit zijn tekeningen",
          B.SCHERM: "alleen op het scherm"}
 ANTWOORDBLAD = {B.STAPPEN: "met alle stappen", B.ANTWOORDEN: "alleen de antwoorden", B.GEEN: "geen"}
+PER_BLADZIJDE = CU.MAX_PER_MENU - 2      # zoveel teksten of codes in een menu, met 1 vaste keuze en "Meer"
+
+
+def _volgende(rij, nu):
+    return rij[(rij.index(nu) + 1) % len(rij)]
 
 
 class Afdrukken:
@@ -25,7 +33,7 @@ class Afdrukken:
         keuzes = [(v.label, "kies een domein, dan een onderwerp of gemengd", lambda v=v: self.vak(v)) for v in vakken]
         keuzes += [(f"{v.label}, gemengd", "alles door elkaar", lambda v=v: self.instellen(CU.gemengd_blad(v))) for v in vakken]
         keuzes += [("Wat een kind moeilijk vindt", "de onderwerpen waar het laatst het meest fout ging", self.moeilijk),
-                   ("Een blad opnieuw", "met de code onderaan het blad", self.opnieuw)]
+                   ("Een blad opnieuw", "alle bladen die je al maakte, of een code typen", self.opnieuw)]
         i = 0
         while True:
             k = self.s.menu(self.kr, "Wat wil je afdrukken?", [x[:2] for x in keuzes], start=i, koppen={0: "", len(vakken): "", 2 * len(vakken): ""},
@@ -83,60 +91,129 @@ class Afdrukken:
         kan = [j for j in leerjaren.LEERJAREN if any(j in B.leerjaren_van(b) for b in bronnen)]
         kinderen = self.o.kinderen()
         leerjaar = leerjaar or (kinderen[0].leerjaar if kinderen else "5")
-        jaar, niveau, aantal = kan.index(leerjaar) if leerjaar in kan else 0, 1, B.AANTALLEN.index(B.GEWOON)
-        sel, melding = 6, info
+        keuze = B.Keuze(bronnen, leerjaar if leerjaar in kan else kan[0], aantal=B.GEWOON)
+        aantallen = B.aantallen(keuze)
+        sel, melding = None, info
         while True:
+            fijn = B.fijn_niveau(keuze)
+            verfijn = [("Verfijnen", verfijnen.in_woorden(*fijn, keuze.fijn) or "alles")] if fijn else []
+            uitzicht = self.uitzicht(keuze.drillen)
+            sel = 3 + len(verfijn) + len(uitzicht) if sel is None else sel
             k = self.ouder.lijst([*self.kr, bronnen[0].naam], B.M.opsomming(b.naam for b in bronnen), [
-                ("Leerjaar", leerjaren.NAMEN[kan[jaar]]), ("Hoe moeilijk", leerjaren.NIVEAUS[niveau][0]),
-                ("Aantal vragen", str(B.AANTALLEN[aantal])), *self.uitzicht(), ("Maak het blad", "en open het in de browser")], sel, melding)
+                ("Leerjaar", leerjaren.NAMEN[keuze.leerjaar]), ("Hoe moeilijk", leerjaren.NIVEAUS[keuze.niveau][0]),
+                ("Aantal vragen", f"{keuze.aantal}{' korte sommen naast elkaar' if keuze.drillen else ''}"), *verfijn, *uitzicht, ("Maak het blad", "en open het in de browser")], sel, melding)
             if k is None:
                 return
             sel, melding = k, info
             if k == 0:
-                jaar = (jaar + 1) % len(kan)
+                keuze = self.pas_aan(keuze, leerjaar=_volgende(kan, keuze.leerjaar))
             elif k == 1:
-                niveau = (niveau + 1) % len(leerjaren.NIVEAUS)
+                keuze = self.pas_aan(keuze, niveau=(keuze.niveau + 1) % len(leerjaren.NIVEAUS))
             elif k == 2:
-                aantal = (aantal + 1) % len(B.AANTALLEN)
-            elif k < 6:
-                self.wissel(k - 3)
+                keuze = replace(keuze, aantal=_volgende(aantallen, keuze.aantal))
+            elif k == 3 and fijn:
+                keuze = self.verfijn(keuze, fijn)
+            elif k < 3 + len(verfijn) + len(uitzicht):
+                self.wissel(k - 3 - len(verfijn), keuze.drillen)
             else:
-                melding = self.maak(lambda: B.maak(B.Keuze(bronnen, kan[jaar], niveau, B.AANTALLEN[aantal], B.nieuw_zaad()))) or info
+                melding = self.maak(lambda: B.maak(replace(keuze, zaad=B.nieuw_zaad()))) or info
 
-    def uitzicht(self):
+    def pas_aan(self, keuze, **anders):
+        """Een ander leerjaar of niveau: wat daar niet bestaat, valt weg uit de verfijning."""
+        keuze = replace(keuze, **anders)
+        fijn = B.fijn_niveau(keuze)
+        return replace(keuze, fijn=verfijnen.alleen_wat_bestaat(keuze.fijn, *fijn) if fijn else ())
+
+    # ---- verfijnen (kern/verfijnen.py) ---------------------------------------------------------------------------
+
+    def verfijn(self, keuze, waar):
+        """Wat er precies op het blad komt. Geeft de Keuze met de verfijning; alles is al meteen gekozen, dus Esc bewaart ook."""
+        kr, sel = [*self.kr, keuze.bronnen[0].naam, "Verfijnen"], 0
+        alle, kan = verfijnen.keuzes(*waar), verfijnen.bestaan(*waar)
+        lijnen = [i for i, k in enumerate(kan) if k]
+        fijn = list(keuze.fijn or ((),) * len(alle))
+        while True:
+            items = [(alle[i].naam, verfijnen.keus_in_woorden(alle[i], fijn[i])) for i in lijnen]
+            k = self.ouder.lijst(kr, "Wat komt er op het blad?", [*items, ("Klaar", "")], sel)
+            if k is None or k == len(lijnen):
+                return replace(keuze, fijn=tuple(fijn))
+            sel, i = k, lijnen[k]
+            fijn[i] = self.kies_optie(kr, alle[i], kan[i], fijn[i])
+
+    def kies_optie(self, kr, keus, kan, nu):
+        """De nieuwe nummers: aanvinken als er meer mag, een menu als het er veel zijn (teksten), anders gewoon de volgende."""
+        if keus.meer:
+            items = [(i, f"{keus.meer[0]} {keus.opties[i].naam}", "") for i in kan]
+            uit = self.s.afvink([*kr, keus.naam], f"{keus.naam}? Niets aangevinkt = {keus.alles}.", items, nu, ok="klaar", leeg=None)
+            return nu if uit is None else () if len(uit) == len(kan) else tuple(uit)
+        if len(kan) > PER_BLADZIJDE:
+            namen = [(keus.opties[i].naam, "") for i in kan]
+            k = self.uit_veel([*kr, keus.naam], f"{keus.naam}?", (keus.alles[0].upper() + keus.alles[1:], ""), namen, kan.index(nu[0]) if nu else None)
+            return nu if k is None else (kan[k],) if k >= 0 else ()
+        return _volgende([(), *((i,) for i in kan)], nu)
+
+    def uit_veel(self, kr, vraag, eerst, namen, nu=None):
+        """Een lange lijst in stukken van PER_BLADZIJDE. eerst = de keuze die er altijd bovenaan staat. Geeft het nummer van de naam,
+        -1 voor de eerste keuze, of None (Esc)."""
+        deel, delen = (nu or 0) // PER_BLADZIJDE, max(1, -(-len(namen) // PER_BLADZIJDE))
+        start = 0 if nu is None else 1 + nu % PER_BLADZIJDE
+        while True:
+            hier = namen[deel * PER_BLADZIJDE:][:PER_BLADZIJDE]
+            meer = [("Meer", f"deel {deel + 1} van {delen}")] if delen > 1 else []
+            k = self.s.menu(kr, vraag, [eerst, *hier, *meer], start=start)
+            if k is None or k <= len(hier):
+                return k if k is None else deel * PER_BLADZIJDE + k - 1 if k else -1
+            deel, start = (deel + 1) % delen, 1
+
+    def antwoorden(self, drillen):
+        """Hoe het antwoordblad eruitziet: bij korte sommen nooit met stappen."""
+        return B.ANTWOORDEN if drillen and self.antwoordblad == B.STAPPEN else self.antwoordblad
+
+    def uitzicht(self, drillen=False):
         """De 3 keuzes die niets aan de vragen veranderen."""
+        hoe = self.antwoorden(drillen)
         return [("Letters", "groot" if self.groot else "gewoon"),
                 ("Voorbeeld", "bij elk onderwerp een uitgewerkte vraag" if self.voorbeeld else "geen"),
-                ("Antwoordblad", ANTWOORDBLAD[self.antwoordblad] + ("" if self.antwoordblad == B.GEEN else ", op een aparte bladzijde"))]
+                ("Antwoordblad", ANTWOORDBLAD[hoe] + ("" if hoe == B.GEEN else ", op een aparte bladzijde"))]
 
-    def wissel(self, k):
+    def wissel(self, k, drillen=False):
         if k == 0:
             self.groot = not self.groot
         elif k == 1:
             self.voorbeeld = not self.voorbeeld
         else:
-            standen = list(ANTWOORDBLAD)
-            self.antwoordblad = standen[(standen.index(self.antwoordblad) + 1) % len(standen)]
+            self.antwoordblad = _volgende([hoe for hoe in ANTWOORDBLAD if hoe != B.STAPPEN or not drillen], self.antwoorden(drillen))
 
     def opnieuw(self):
         kr = [*self.kr, "Een blad opnieuw"]
-        code = self.s.invoer(kr, "De code onderaan het blad:", max_lengte=24, vrij=True, uitleg=["Bijvoorbeeld 5H2E-3TWH-NRJ. De streepjes mag je weglaten."])
-        if not code:
-            return
+        gemaakt = B.gemaakt(self.o)
+        if gemaakt:
+            k = self.uit_veel(kr, "Welk blad?", ("Een andere code typen", "ook van een andere computer"),
+                              [(code, f"{datum} · {wat}") for code, datum, wat in gemaakt])
+            if k is None:
+                return
+            if k >= 0:
+                self.met_code(kr, gemaakt[k][0])
+                return
+        code = self.s.invoer(kr, "De code van het blad:", max_lengte=24, vrij=True, uitleg=["Bijvoorbeeld 5H2E-3TWH-NRJ. De streepjes mag je weglaten."])
+        if code:
+            self.met_code(kr, code)
+
+    def met_code(self, kr, code):
         try:
             blad = B.van_code(code, CU.bladbronnen())
         except B.BladFout as e:
             self.ouder.melding("Een blad opnieuw", [f"✘ {e}"])
             return
         sel = 3
-        melding = f"{leerjaren.NAMEN[blad.keuze.leerjaar]} · {leerjaren.NIVEAUS[blad.keuze.niveau][0]} · {blad.aantal} vragen"
+        melding = f"{leerjaren.NAMEN[blad.keuze.leerjaar]} · {leerjaren.NIVEAUS[blad.keuze.niveau][0]} · {blad.aantal} vragen" + (f" · {blad.verfijning}" if blad.verfijning else "")
         while True:
-            k = self.ouder.lijst(kr, blad.titel, [*self.uitzicht(), ("Maak het blad", "precies dezelfde vragen")], sel, melding)
+            k = self.ouder.lijst(kr, blad.titel, [*self.uitzicht(blad.keuze.drillen), ("Maak het blad", "precies dezelfde vragen")], sel, melding)
             if k is None:
                 return
             sel = k
             if k < 3:
-                self.wissel(k)
+                self.wissel(k, blad.keuze.drillen)
             elif self.maak(lambda: blad) is None:
                 return
 
@@ -152,22 +229,31 @@ class Afdrukken:
             blad = maak()
         except B.BladFout as e:
             return str(e)
-        tekst = pagina.html(B.met_voorbeeld(blad) if self.voorbeeld else blad, self.antwoordblad, self.groot)
+        tekst = pagina.html(B.met_voorbeeld(blad) if self.voorbeeld else blad, self.antwoorden(blad.keuze.drillen), self.groot)
         try:
             pad = openen.bewaar(documenten_map(), blad.code, tekst)
         except OSError as e:
             return f"Het blad kan niet bewaard worden: {e.strerror or e}."
+        B.onthoud(self.o, blad)
         self.toon(blad, pad, openen.toon(pad))
         return None
 
     def toon(self, blad, pad, open_):
         regels = [("✔ Het blad opent in de browser. Druk het daar af (Ctrl+P), of bewaar het als pdf." if open_ else
                    "✔ Het blad is klaar. Open dit bestand in een browser om het af te drukken:", "goed"), ("", ""), (str(pad), "accent"), ("", ""),
-                  (f"{blad.titel} · {leerjaren.NAMEN[blad.keuze.leerjaar]} · {blad.aantal} vragen", ""), (f"Code: {blad.code}", ""), ("", ""),
-                  ("Met de code maak je later precies hetzelfde blad opnieuw, ook op een andere computer met deze versie.", "dim"),
+                  (f"{blad.titel} · {leerjaren.NAMEN[blad.keuze.leerjaar]} · {blad.aantal} vragen", ""), *([(f"Verfijnd: {blad.verfijning}", "")] if blad.verfijning else []), (f"Code: {blad.code}", "accent"), ("", ""),
+                  ("Met de code maak je later precies hetzelfde blad opnieuw. Ze staat ook in de lijst bij Een blad opnieuw.", "dim"),
                   ("Een blad mag je vrij kopiëren.", "dim")]
         if blad.aantal < blad.keuze.aantal:
-            regels.insert(5, (f"Er zijn hier maar {blad.aantal} verschillende vragen voor op papier.", "info"))
-        while self.s.lijst_lezer([*self.kr, blad.titel], regels, [("O", "nog eens openen", ("open",)), ("Enter", "klaar", ("ok",))],
-                                 {**{k: None for k in (*ENTER, ESC, ("ok",))}, ord("o"): "o", ord("O"): "o", ("open",): "o"}) == "o":
-            openen.toon(pad)
+            waar = "met deze keuzes" if blad.keuze.verfijnd else "hier"
+            regels.insert(-4, (f"Er zijn {waar} maar {blad.aantal} verschillende vragen voor op papier.", "info"))
+        knoppen = [("O", "nog eens openen", ("open",)), ("C", "code kopiëren", ("code",)), ("Enter", "klaar", ("ok",))]
+        toetsen = {**{k: None for k in (*ENTER, ESC, ("ok",))}, **{k: "o" for k in (ord("o"), ord("O"), ("open",))},
+                   **{k: "c" for k in (ord("c"), ord("C"), ("code",))}}
+        melding = []
+        while k := self.s.lijst_lezer([*self.kr, blad.titel], regels + melding, knoppen, toetsen, klik={f"Code: {blad.code}": ("code",)}):
+            if k == "o":
+                openen.toon(pad)
+            else:
+                melding = [("", ""), ("✔ De code staat op het klembord. Plak ze met Ctrl+V." if klembord.kopieer(blad.code) else
+                                      "! Het klembord werkt niet op deze computer. De code staat wel in de lijst bij Een blad opnieuw.", "info")]
