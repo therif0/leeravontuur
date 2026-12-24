@@ -7,6 +7,7 @@ van wat de leraar instelde (titel, soort, leerjaar, punten, tijdslimiet); nooit 
 import dataclasses
 import json
 import random
+from collections import Counter
 from dataclasses import dataclass
 
 from ... import VERSIE
@@ -15,7 +16,7 @@ from . import afdruk as A
 from . import matrijs as M
 from . import raming as R
 
-VORM = 1                                      # van het recept zelf; een nieuwe vorm = een nieuw nummer
+VORM, MET_VOLGORDE = 1, 2                     # van het recept zelf; een nieuwe vorm = een nieuw nummer
 ID_LENGTE = 5
 CONTROLE = 2                                  # letters per vraag: zegt welke vraag anders is
 ZAAD_BITS = 24
@@ -87,7 +88,8 @@ class Toets:
     @property
     def id(self):
         m = self.matrijs
-        gegevens = [self.vingerafdruk(), A.nette_titel(m.titel), m.soort, m.leerjaar, self.punten(), m.limiet]
+        gegevens = [self.vingerafdruk(), A.nette_titel(m.titel), m.soort, m.leerjaar, self.punten(), m.limiet,
+                    *([m.volgorde] if m.volgorde else [])]
         return A.letters(json.dumps(gegevens, ensure_ascii=False), ID_LENGTE)
 
 
@@ -114,7 +116,7 @@ def maak(matrijs, zaad, vermijd=(), houd=None):
         sleutels |= {s.vragen[0].sleutel for s in los}
         gezien |= {A.van_vraag(s.vragen[0]) for s in los}
         stukken += blijft[i] + los
-    return Toets(matrijs, tuple(_makkelijk_eerst(stukken)))
+    return orden(Toets(matrijs, tuple(stukken)), zaad)
 
 
 def _blijft(matrijs, houd):
@@ -270,6 +272,64 @@ def _makkelijk_eerst(stukken):
     return [stukken[p] for p in eerst] + [s for p, s in enumerate(stukken) if p not in eerst]
 
 
+POGINGEN = 40
+
+
+def orden(toets, zaad):
+    """De toets met haar stukken in de volgorde van de matrijs: dat geeft elke vraag haar vaste nummer, ook op papier."""
+    if toets.matrijs.volgorde == M.GEMENGD:
+        return _door_elkaar(toets, random.Random(f"{zaad}:volgorde"))
+    if toets.matrijs.volgorde == M.PER_ONDERWERP:   # en binnen een onderwerp van makkelijk naar moeilijk
+        return Toets(toets.matrijs, tuple(sorted(toets.stukken, key=lambda s: (s.regel, s.niveau))))
+    return Toets(toets.matrijs, tuple(_makkelijk_eerst(toets.stukken)))
+
+
+def _door_elkaar(toets, rng):
+    """Elk onderwerp verspreid over elk deel, en elk deel begint met 2 makkelijke vragen. `delen` knipt op de duur, dus we proberen
+    tot elk onderwerp met genoeg vragen ook echt in elk deel staat."""
+    eerste = None
+    for _ in range(POGINGEN):
+        bakken = [_verspreid(bak, rng) for bak in _verdeel(toets, rng)]
+        t = Toets(toets.matrijs, tuple(s for bak in bakken for s in _makkelijk_eerst(bak)))
+        if overal(t):
+            return t
+        eerste = eerste or t
+    return eerste
+
+
+def _verdeel(toets, rng):
+    """De stukken in evenveel bakken als er delen zijn: van elk onderwerp evenveel, en ongeveer even lang."""
+    bakken = [[] for _ in range(toets.matrijs.delen)]
+    duur = [0] * len(bakken)
+    per_regel = {}
+    for s in sorted(toets.stukken, key=lambda s: (s.regel, s.niveau, s.zaad)):   # hoe ze nu staan, telt niet mee
+        per_regel.setdefault(s.regel, []).append(s)
+    for rij in sorted(per_regel.values(), key=lambda rij: -max(map(R.van_stuk, rij))):   # het langste eerst: dat past het moeilijkst
+        rng.shuffle(rij)
+        for i in range(0, len(rij), len(bakken)):
+            kortst = sorted(range(len(bakken)), key=lambda b: duur[b])
+            for b, s in zip(kortst, rij[i:i + len(bakken)]):
+                bakken[b].append(s)
+                duur[b] += R.van_stuk(s)
+    return bakken
+
+
+def _verspreid(stukken, rng):
+    """De onderwerpen zo gelijk mogelijk verspreid: 3 vragen van een onderwerp komen vooraan, in het midden en achteraan."""
+    telt, al, waar = Counter(s.regel for s in stukken), Counter(), []
+    schuif = {r: rng.random() for r in sorted(telt)}
+    for p, s in enumerate(stukken):
+        waar.append(((al[s.regel] + schuif[s.regel]) / telt[s.regel], p))
+        al[s.regel] += 1
+    return [stukken[p] for _, p in sorted(waar)]
+
+
+def overal(toets):
+    """Staat elk onderwerp dat genoeg vragen (of teksten) heeft, in elk deel?"""
+    per_deel, telt = [{s.regel for s in d} for d in delen(toets)], Counter(s.regel for s in toets.stukken)
+    return len(per_deel) == toets.matrijs.delen and all(r in d for r, n in telt.items() if n >= len(per_deel) for d in per_deel)
+
+
 def delen(toets):
     """De stukken per deel, voor iedereen dezelfde. Elk deel duurt ongeveer even lang; een tekst wordt nooit geknipt."""
     n, uit, al = toets.matrijs.delen, [[]], 0
@@ -288,19 +348,31 @@ DEEL, KORT = 10, 6      # vragen: zo lang is een deel hoogstens, en vanaf zo lan
 
 def volgorde(toets, zaad):
     """Per deel de vaste nummers in de volgorde voor één kind (zaad = bv. het ID en het kind). De eerste 2 blijven
-    makkelijk (of kort), en een tekst blijft samen met zijn vragen, in hun eigen volgorde."""
+    makkelijk (of kort), en een tekst blijft samen met zijn vragen, in hun eigen volgorde. Bij PER_ONDERWERP blijven de vragen
+    van een onderwerp samen, de makkelijke eerst."""
     rng, uit, nr = random.Random(zaad), [], 1
     for deel in delen(toets):
         nummers = []
         for s in deel:
             nummers.append(range(nr, nr + len(s.vragen)))
             nr += len(s.vragen)
+        if toets.matrijs.volgorde == M.PER_ONDERWERP:
+            uit.append(tuple(n for p in _per_onderwerp(deel, rng) for n in nummers[p]))
+            continue
         eerst = _vooraan(deel, rng)
         rng.shuffle(eerst)
         rest = [p for p in range(len(deel)) if p not in eerst]
         rng.shuffle(rest)
         uit.append(tuple(n for p in eerst + rest for n in nummers[p]))
     return tuple(uit)
+
+
+def _per_onderwerp(deel, rng):
+    """De plaatsen in dit deel voor één kind: de onderwerpen in een eigen volgorde, en daarin de vragen ook."""
+    plaatsen, onderwerpen = list(range(len(deel))), sorted({s.regel for s in deel})
+    rng.shuffle(plaatsen)
+    rng.shuffle(onderwerpen)
+    return sorted(plaatsen, key=lambda p: (onderwerpen.index(deel[p].regel), deel[p].niveau != M.MAKKELIJK))
 
 
 def rustpunten(toets, per_deel):
@@ -319,7 +391,8 @@ def rustpunten(toets, per_deel):
 def naar_recept(toets):
     """De toets als gewone gegevens (JSON), zonder de vragen zelf. Er staat nooit iets in over een kind."""
     m = toets.matrijs
-    return {"vorm": VORM, "versie": VERSIE, "titel": A.nette_titel(m.titel), "soort": m.soort, "leerjaar": m.leerjaar,
+    met = {"volgorde": m.volgorde} if m.volgorde else {}   # een toets van vroeger houdt haar vorm: een oudere versie leest ze nog
+    return {"vorm": MET_VOLGORDE if met else VORM, **met, "versie": VERSIE, "titel": A.nette_titel(m.titel), "soort": m.soort, "leerjaar": m.leerjaar,
             "limiet": m.limiet, "delen": m.delen,
             "regels": [[r.vaardigheid, r.maat, r.punten, r.menu, r.domein] for r in m.regels],
             "stukken": [[s.regel, s.niveau, s.zaad, *([s.tekst, s.reeks] if s.tekst else []),
@@ -330,10 +403,11 @@ def naar_recept(toets):
 def van_recept(recept):
     """De toets opnieuw maken. Precies dezelfde vragen, of een fout: ReceptFout (geen recept) of AndereVragen."""
     try:
-        if recept["vorm"] != VORM:
+        if recept["vorm"] not in (VORM, MET_VOLGORDE):
             raise ReceptFout("Deze toets is gemaakt met een nieuwere versie van het programma. Werk eerst bij.")
         _instellingen(recept)
         versie, leerjaar = recept["versie"], recept["leerjaar"]
+        volgorde_ = recept["volgorde"] if recept["vorm"] == MET_VOLGORDE else ""
         regels = [M.Regel(v, (), p, maat, menu, domein) for v, maat, p, menu, domein in recept["regels"]]
         stukken, anders, nr, aantal = [], [], 1, {}
         for i, niveau, zaad, *tekst, controle in recept["stukken"]:
@@ -352,7 +426,7 @@ def van_recept(recept):
             raise AndereVragen(anders, versie)
         regels = [dataclasses.replace(r, aantal=tuple(sorted(aantal.get(i, {}).items()))) for i, r in enumerate(regels)]
         toets = Toets(M.Matrijs(recept["titel"], recept["soort"], leerjaar, tuple(regels), recept["limiet"],
-                                recept["delen"]), tuple(stukken))
+                                recept["delen"], volgorde_), tuple(stukken))
         if toets.vingerafdruk()[:16] != recept["vinger"]:
             raise AndereVragen([], versie)
         return toets

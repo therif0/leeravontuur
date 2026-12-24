@@ -645,22 +645,32 @@ class Scherm:
                 return gekozen(sel, teken_van(k).lower())
 
     @deelscherm
-    def afvink(self, kruimel, vraag, items, aan, koppen=None, ok="starten", leeg="Kies minstens één."):
+    def afvink(self, kruimel, vraag, items, aan, koppen=None, ok="starten", leeg="Kies minstens één.", groep=""):
         """Een afvinklijst. items = [(id, label, uitleg)], aan = de ids die aan staan, koppen = {index: "WISKUNDE"}.
         Spatie, x of een klik = aan/uit, A = alles aan (of alles uit als alles al aan stond), Enter = ok.
         Geeft de aangevinkte ids (in de volgorde van items), of None bij Esc. Niets aanvinken kan niet (dan de melding
-        leeg), behalve met leeg=None.
+        leeg), behalve met leeg=None. groep = de naam van de knop D: alles onder dit kopje aan of uit (ook met een klik op het kopje).
         Een lange lijst (Gemengd oefenen met drie vakken) scrolt mee met de gekozen regel, met ▲/▼ als er meer is."""
         koppen = koppen or {}
         aan = {i for i, _, _ in items if i in set(aan)}
         sel, melding, top = 0, "", 0
         breed = max(len(label) for _, label, _ in items)
-        knoppen = [("Spatie", "aan/uit", ord(" ")), ("A", "alles", ord("a")), ("Enter", ok, ENTER_TOETS),
-                   ("Esc", "terug", ESC)]
+        knoppen = [("Spatie", "aan/uit", ord(" ")), *([("D", groep, ord("d"))] if groep else []), ("A", "alles", ord("a")),
+                   ("Enter", ok, ENTER_TOETS), ("Esc", "terug", ESC)]
+        kop_van, kop = [], 0    # bij elk item: waar zijn kopje begint
+        for i in range(len(items)):
+            kop = i if i in koppen else kop
+            kop_van.append(kop)
+
+        def met_groep(i):
+            """aan, met alles onder het kopje van item i erbij; stond dat al allemaal aan, dan eraf."""
+            onder = {id_ for (id_, _, _), van in zip(items, kop_van) if van == kop_van[i]}
+            return aan - onder if onder <= aan else aan | onder
+
         rijen = []  # elke regel van de lijst: ("kop", tekst), ("leeg", None) of ("item", index)
         for i in range(len(items)):
             if i in koppen:
-                rijen += ([("leeg", None)] if i else []) + [("kop", koppen[i])]
+                rijen += ([("leeg", None)] if i else []) + [("kop", i)]
             rijen.append(("item", i))
         rij_van = {i: r for r, (soort, i) in enumerate(rijen) if soort == "item"}
         while True:
@@ -679,7 +689,9 @@ class Scherm:
             top = max(0, min(top, len(rijen) - zicht))
             for y, (soort, waarde) in enumerate(rijen[top:top + zicht], start=5):
                 if soort == "kop":
-                    self.put(y, 4, waarde, "accent")
+                    self.put(y, 4, koppen[waarde], "accent")
+                    if groep:
+                        self.zones.voeg(y, 4, 1, w - 6, ("groep", waarde))
                 elif soort == "item":
                     id_, label, uitleg = items[waarde]
                     vak = "[x]" if id_ in aan else "[ ]"
@@ -700,6 +712,9 @@ class Scherm:
                 if k[0] == "vink":
                     sel = k[1]
                     aan ^= {items[sel][0]}
+                elif k[0] == "groep":
+                    sel = k[1]
+                    aan = met_groep(sel)
                 elif k[0] == "scroll":
                     sel = (sel + k[1]) % len(items)
                 continue
@@ -709,6 +724,8 @@ class Scherm:
                 sel = (sel + 1) % len(items)
             elif k in (ord(" "), ord("x"), ord("X")):
                 aan ^= {items[sel][0]}
+            elif groep and k in (ord("d"), ord("D")):
+                aan = met_groep(sel)
             elif k in (ord("a"), ord("A")):
                 alle = {i for i, _, _ in items}
                 aan = set() if aan == alle else alle

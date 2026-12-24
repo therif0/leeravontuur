@@ -19,9 +19,9 @@ STOF = ("wiskunde.hoofdrekenen.tafels", "wiskunde.tijd_geld_snelheid.klok", "wis
         "wiskunde.meten.oppervlakte_omtrek")
 
 
-def toets(soort="toets", stof=STOF, zaad=7, punten=1):
+def toets(soort="toets", stof=STOF, zaad=7, punten=1, volgorde=M.GEMENGD):
     m = voorstel.voorstel(soort, "Hoofdstuk 3", "5", [BRONNEN[i].regels[0] for i in stof])
-    return recept.maak(replace(m, regels=tuple(replace(r, punten=punten) for r in m.regels)), zaad)
+    return recept.maak(replace(m, regels=tuple(replace(r, punten=punten) for r in m.regels), volgorde=volgorde), zaad)
 
 
 def papier(*a, variant_van="", **k):
@@ -36,7 +36,7 @@ class OpPapier(unittest.TestCase):
     def test_dezelfde_vragen_en_nummers_als_op_het_scherm(self):
         for soort in M.SOORTEN:
             for zaad in range(3):
-                t = toets(soort, zaad=zaad, punten=2)
+                t = toets(soort, zaad=zaad, punten=2, volgorde=M.VOLGORDES[zaad])
                 p = PP.maak(PB.Publicatie(t))
                 items = [i for d in p.delen for i in d.items]
                 self.assertEqual([(i.nr, i.vraag) for i in items], [(n, v) for n, (_, v) in t.vragen])
@@ -47,6 +47,21 @@ class OpPapier(unittest.TestCase):
                 self.assertEqual(nummers(blad), [i.nr for i in items])
                 self.assertEqual(blad.count('class="pt"'), len(items))
                 self.assertIn(f'<div class="score">/ {p.punten}</div>', blad)
+
+    def test_door_elkaar_en_per_onderwerp(self):
+        """Dezelfde nummers als op het scherm, in elke volgorde. Door elkaar staat elk onderwerp in beide delen; per onderwerp zijn er
+        minder opdrachten."""
+        koppen = {}
+        for volgorde in (M.GEMENGD, M.PER_ONDERWERP):
+            t = toets("examen", volgorde=volgorde)
+            p = PP.maak(PB.Publicatie(t))
+            self.assertEqual([(i.nr, i.vraag) for d in p.delen for i in d.items], [(n, v) for n, (_, v) in t.vragen])
+            sleutel = pagina.toets(p, pagina.SLEUTEL)
+            self.assertEqual(nummers(sleutel.replace("<div><strong>", "<div>")), [n for d in p.delen for n in sorted(i.nr for i in d.items)])
+            koppen[volgorde] = sum(len(d.groepen) for d in p.delen)
+            if volgorde == M.GEMENGD:
+                self.assertTrue(recept.overal(t))
+        self.assertGreater(koppen[M.GEMENGD], koppen[M.PER_ONDERWERP])
 
     def test_geen_antwoord_op_de_toets(self):
         p = papier()

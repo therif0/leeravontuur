@@ -170,6 +170,27 @@ class Kern(unittest.TestCase):
         self.assertEqual((OW.alle(self.opslag), PB.alle(self.opslag), PB.laad(self.opslag, p.id)), ([], [p], p))
         self.assertEqual(p.toets.matrijs.titel, "Breuken")
 
+    def test_de_volgorde_kiezen(self):
+        """Dezelfde vragen met andere nummers, en wat nagekeken is, blijft dat. Vooraf staan ze door elkaar."""
+        o = ontwerp(OPTELLEN, HERKENNEN)
+        self.assertEqual((o.volgorde, o.toets.matrijs.volgorde), (M.GEMENGD, M.GEMENGD))
+        voor = sleutels(o.toets)
+        o.zag(3)
+        o.kies_volgorde(M.PER_ONDERWERP)
+        self.assertEqual((sorted(sleutels(o.toets)), sleutels(o.toets) == voor, o.standen().count(True)), (sorted(voor), False, 1))
+        self.assertEqual([s.regel for s in o.toets.stukken], sorted(s.regel for s in o.toets.stukken))
+        o.kies_volgorde(M.GEMENGD)
+        self.assertEqual(sleutels(o.toets), voor)
+
+    def test_een_toets_van_voor_de_volgorde(self):
+        """Een variant B volgt de eerste toets; een kopie krijgt de gewone volgorde. Een ontwerp dat al bezig was ook, met dezelfde vragen."""
+        o = ontwerp(OPTELLEN, HERKENNEN)
+        o.volgorde = ""
+        p = o.publiceer(self.opslag)
+        self.assertEqual((p.toets.matrijs.volgorde, OW.variant_b(p).volgorde), ("", ""))
+        k = OW.kopie(p, "Later").af()
+        self.assertEqual((k.matrijs.volgorde, sorted(sleutels(k))), (M.GEMENGD, sorted(sleutels(p.toets))))
+
     def test_variant_b(self):
         """Zelfde matrijs, andere vragen, een ander ID, dezelfde titel met een B."""
         p = ontwerp(OPTELLEN, HERKENNEN, LEZEN).publiceer(self.opslag)
@@ -389,6 +410,23 @@ class Schermen(unittest.TestCase):
             self.assertIn("De raming voor een kind is", beelden[-1])
         self.assertEqual(self.opslag.algemeen_met(""), voor)
         self.assertEqual((self.opslag.antwoorden(self.kind.id), AF.van_toets(self.opslag, p.id)), ([], set()))
+
+    def test_de_volgorde_op_het_scherm(self):
+        beelden = self.bouw(ENTER, *[VOLGENDE] * 20, ord("3"), ord("2"), ENTER, ENTER, LINKS, ENTER, ENTER)
+        self.assertTrue(any("3. Volgorde" in b and "door elkaar" in b for b in beelden))
+        self.assertTrue(any("Volgorde    per onderwerp" in b for b in beelden))
+        self.assertEqual([p.toets.matrijs.volgorde for p in PB.alle(self.opslag)], [M.PER_ONDERWERP])
+
+    def test_een_heel_domein_aanvinken(self):
+        """D, of een klik op de titel van het domein. Nog eens = weer uit."""
+        naar = [*self.NAAR_LERAAR, ord("1"), ENTER, ENTER, ENTER, *typ("Domein"), ENTER, ord("1")]
+        getallen = len(next(d for d in CU.domeinen() if d.id == "wiskunde.getallen").onderwerpen)
+        eerste = self.speel([*naar, ord("d")])[-1]
+        self.assertEqual((eerste.count("[x]"), "[D] heel domein" in eerste), (eerste.split("HOOFDREKENEN")[0].count("[ ]") + eerste.count("[x]"), True))
+        self.assertGreaterEqual(eerste.count("[x]"), min(getallen, 4))
+        self.assertEqual(self.speel([*naar, ("klik_op", ("groep", 0))])[-1].count("[x]"), eerste.count("[x]"))
+        self.assertEqual(self.speel([*naar, ord("d"), ord("d")])[-1].count("[x]"), 0)
+        self.assertEqual(self.speel([*naar, ord("d"), ord(" "), ord("d")])[-1].count("[x]"), eerste.count("[x]"))
 
     def test_variant_b_en_kopie(self):
         ontwerp(OPTELLEN).publiceer(self.opslag)

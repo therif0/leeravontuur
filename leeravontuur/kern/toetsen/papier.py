@@ -49,15 +49,15 @@ def maak(publicatie):
                          "Maak een kopie van de toets en neem daar andere vragen.")
     for stukken in recept.delen(toets):
         groepen = []
-        for plaats, rij in groupby(stukken, lambda s: s.regel):
-            regel, items = toets.matrijs.regels[plaats], []
-            vragen = [v for s in rij for v in s.vragen]
-            nummer = {id(v): nr + i for i, v in enumerate(vragen)}
+        gemengd = toets.matrijs.volgorde == M.GEMENGD   # dan staat dezelfde opdracht van 2 onderwerpen na elkaar ook maar 1 keer
+        for _, rij in groupby(stukken, lambda s: gemengd or s.regel):
+            vragen = [(toets.matrijs.regels[s.regel], v) for s in rij for v in s.vragen]
+            waar = {id(v): (nr + i, regel) for i, (regel, v) in enumerate(vragen)}
             nr += len(vragen)
-            for opdracht, groep in B.groepeer(vragen):
-                items += [(opdracht, B.Item(nummer[id(v)], v, vorm, B.stappen(regel, v), regel.punten)) for v, vorm in groep]
+            items = [(opdracht, B.Item(waar[id(v)][0], v, vorm, B.stappen(waar[id(v)][1], v), waar[id(v)][1].punten))
+                     for opdracht, groep in B.groepeer([v for _, v in vragen]) for v, vorm in groep]
             items.sort(key=lambda x: x[1].nr)           # de nummers lopen altijd op
-            groepen += [B.Groep(M.naam(regel), opdracht, tuple(i for _, i in groep))
+            groepen += [B.Groep("", opdracht, tuple(i for _, i in groep))
                         for (opdracht, _), groep in groupby(items, lambda x: (x[0], x[1].vorm.soort))]
         delen.append(Deel(tuple(groepen)))
     m = toets.matrijs

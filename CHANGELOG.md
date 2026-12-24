@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.48.0 — Onderwerpen door elkaar in een toets
+- **Een nieuwe keuze bij het maken van een toets: de volgorde.** *Door elkaar* (zo staat het vooraf) of *per onderwerp*, op het scherm en op papier.
+- **Door elkaar:** elk onderwerp met genoeg vragen komt in elk deel van een examen, en ook op papier staan de vragen gemengd, elk met de eigen
+  opdracht. Vroeger had deel 1 andere onderwerpen dan deel 2.
+- **Per onderwerp:** de vragen van één onderwerp staan samen, de makkelijke eerst, ook op het scherm.
+- **Een heel domein in één keer aanvinken:** met **D**, of met een klik op de titel van het domein.
+- Een toets van vroeger blijft zoals ze was: dezelfde vragen, dezelfde nummers en hetzelfde ID. Een nieuwe toets kan je alleen openen op een computer
+  met versie 1.48.0 of later.
+
 ## 1.47.1 — Een ronde langs alle teksten
 Alle onderwerpen, menu's en rapporten nagekeken, zoals een kind, een ouder en een leraar ze zien.
 - **Na 1 komt het enkelvoud:** *1 punt*, *1 kind*, *dat is er 1 meer*. In de vragen, de uitleg, de winkel, het rapport en de toetsen.

@@ -13,6 +13,7 @@ import unittest
 from collections import Counter
 from dataclasses import replace
 from fractions import Fraction
+from itertools import groupby
 from pathlib import Path
 from unittest import mock
 
@@ -71,10 +72,12 @@ class ElkeToetsKlopt(unittest.TestCase):
                 m = willekeurig(leerjaar, rng)
                 if not m.regels:
                     continue
+                m = replace(m, volgorde=M.VOLGORDES[i % 3])
                 with self.subTest(leerjaar=leerjaar, toets=i):
                     t = RC.maak(m, rng.getrandbits(32))
                     self.klopt_met_de_matrijs(t)
                     self.volgorde_klopt(t, rng)
+                    self.onderwerpen_kloppen(t, rng)
                     random.seed(rng.getrandbits(32))     # het gewone toeval van het programma mag niets veranderen
                     for terug in (heen_en_terug(t), heen_en_terug(heen_en_terug(t))):
                         self.assertEqual(terug.stukken, t.stukken)
@@ -107,6 +110,17 @@ class ElkeToetsKlopt(unittest.TestCase):
             self.assertEqual([plaats[n + k] for k in range(len(s.vragen))], list(range(eerste, eerste + len(s.vragen))),
                              "een tekst blijft samen, met zijn vragen in volgorde")
             n += len(s.vragen)
+
+    def onderwerpen_kloppen(self, t, rng):
+        """Door elkaar: elk onderwerp met genoeg vragen in elk deel. Per onderwerp: elk onderwerp in één stuk, ook voor het kind."""
+        if t.matrijs.volgorde == M.GEMENGD:
+            self.assertTrue(RC.overal(t))
+        elif t.matrijs.volgorde == M.PER_ONDERWERP:
+            self.assertEqual([s.regel for s in t.stukken], sorted(s.regel for s in t.stukken))
+            vragen = dict(t.vragen)
+            for deel in RC.volgorde(t, rng.random()):
+                rij = [k for k, _ in groupby(vragen[n][0].regel for n in deel)]
+                self.assertEqual(len(rij), len(set(rij)), "een onderwerp staat in 2 stukken")
 
 
 class EenAnderRecept(unittest.TestCase):
@@ -156,6 +170,19 @@ class EenAnderRecept(unittest.TestCase):
         recept = RC.naar_recept(self.toets)
         recept["regels"][1][0] = "wiskunde.bestaat.niet"
         self.assertRaises(RC.AndereVragen, RC.van_recept, recept)
+
+    def test_een_toets_van_vroeger_blijft_zoals_ze_was(self):
+        """Zonder volgorde: hetzelfde recept (een oudere versie leest het nog), hetzelfde ID en dezelfde nummers. Met een volgorde:
+        dezelfde vragen, met andere nummers en een ander ID."""
+        self.assertEqual((self.toets.matrijs.volgorde, RC.naar_recept(self.toets)["vorm"]), ("", 1))
+        ids = {self.toets.id}
+        for volgorde in (M.GEMENGD, M.PER_ONDERWERP):
+            t = RC.orden(replace(self.toets, matrijs=replace(self.toets.matrijs, volgorde=volgorde)), 1)
+            self.assertEqual({v.sleutel for _, (_, v) in t.vragen}, {v.sleutel for _, (_, v) in self.toets.vragen})
+            self.assertEqual((RC.naar_recept(t)["vorm"], heen_en_terug(t).matrijs.volgorde, heen_en_terug(t).id), (2, volgorde, t.id))
+            ids.add(t.id)
+        self.assertEqual(len(ids), 3)
+        self.assertRaises(RC.ReceptFout, RC.van_recept, {**RC.naar_recept(t), "volgorde": "iets"})
 
     def test_een_nieuw_leeg_veld_is_dezelfde_vraag(self):
         v = self.toets.stukken[0].vragen[0]

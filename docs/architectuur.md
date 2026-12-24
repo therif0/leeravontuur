@@ -307,7 +307,8 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
 - **`automatisch.py`** (1.34.0) kiest de regels uit een vak en een duur, met `reeks.stand` en de eigen tijden van de kinderen. De keuze hangt dus af van wat ze
   deden, de vragen niet: in de toets staat alleen de matrijs.
 - **`recept.py`**: `maak` (getypte vragen eerst, nooit 2 keer dezelfde), `naar_recept` en `van_recept` (precies dezelfde toets, of `AndereVragen` met
-  de nummers), `volgorde` per kind en `Toets.id`. Wat van buiten komt, wordt nagekeken: onzin = `ReceptFout`.
+  de nummers), `orden` (de volgorde van de matrijs: `GEMENGD`, `PER_ONDERWERP`, of leeg bij een toets van vóór 1.48.0, die dan ook haar recept, nummers en
+  ID houdt; dat geeft elke vraag haar vaste nummer, ook op papier), `volgorde` per kind en `Toets.id`. Wat van buiten komt, wordt nagekeken: onzin = `ReceptFout`.
 - **`afdruk.py`**: de vingerafdruk telt alleen wat het kind ziet en wat juist is, zonder lege velden. Een nieuw veld in `Vraag` hoort er dus niet
   vanzelf bij: ziet het kind het, zet het dan in `_zichtbaar`.
 - **Een nieuw onderwerp doet vanzelf mee.** Is het een andere manier van meten (van buiten leren), zet dan `in_toets = False`.
