@@ -1,4 +1,4 @@
-# Leeravontuur: to-do (stand 24/12/2026, 1.48.0)
+# Leeravontuur: to-do (stand 24/12/2026, 1.48.1)
 
 De richting en de volgorde staan in [koers.md](koers.md), de versies die eraan komen in
 [werk/zelfstandig.md](../werk/zelfstandig.md). Nieuwe ideeën: een fout die het kind merkt = meteen; past in de huidige

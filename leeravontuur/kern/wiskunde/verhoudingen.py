@@ -3,6 +3,7 @@ drie, recht of omgekeerd evenredig, gelijke verhoudingen (2 : 5 = 6 : ?) en verh
 """
 
 from decimal import Decimal
+from typing import NamedTuple
 
 from ..getal import fmt, lees_getal
 from ..klad import oplossing_van
@@ -17,20 +18,40 @@ D = Decimal
 SOORTEN = ("tabel", "regel_van_drie", "soort_evenredig", "gelijke_verhouding", "relatief")
 KEUZE = ("soort_evenredig", "relatief")  # meerkeuze: geen klad
 
-# de verhoudingstabel: (kop boven, kop onder, eenheid onder); de koppen zijn kort (de tabel moet in het vak passen)
-TABELLEN = [("pakjes", "koekjes", ""), ("schriften", "prijs (€)", "euro"), ("minuten", "km", "km"),
-            ("personen", "g bloem", "g"), ("kg appels", "prijs (€)", "euro"), ("dozen", "eieren", "")]
-KOMMA_PRIJZEN = [D("1.5"), D("2.5"), D("0.5"), D("1.25"), D("0.75"), D("3.5")]
 
-# de regel van drie: (zin met {a} {x}, vraag met {b}, eenheid van het antwoord, 1 en meer in de uitleg)
-DRIE = [("Voor {a} kg appels betaal je € {x}.", "Hoeveel betaal je voor {b} kg?", "euro", ("kg", "kg")),
-        ("Voor {a} schriften betaal je € {x}.", "Hoeveel betaal je voor {b} schriften?", "euro",
-         ("schrift", "schriften")),
-        ("Voor {a} personen heb je {x} g bloem nodig.", "Hoeveel gram bloem heb je nodig voor {b} personen?", "g",
-         ("persoon", "personen")),
-        ("{wie} fietst {x} km in {a} uur (altijd even snel).", "Hoeveel km fietst {wie} in {b} uur?", "km",
-         ("uur", "uur")),
-        ("{a} liter limonade kost € {x}.", "Hoeveel kost {b} liter?", "euro", ("liter", "liter"))]
+class Tabel(NamedTuple):
+    """Een verhoudingstabel. De koppen zijn kort (de tabel moet in het vak passen). `hoogste` is verplicht: hoeveel er onder hoogstens bij 1
+    boven hoort (€ 4 voor een schrift, geen € 9)."""
+    boven: str
+    onder: str
+    eenheid: str
+    hoogste: int
+
+
+class Drie(NamedTuple):
+    """Een zin voor de regel van drie: zin met {a} {x}, vraag met {b}, eenheid van het antwoord, 1 en meer in de uitleg. Verplicht: `per`
+    (wat bij 1 kan horen) en `hoogste` (het grootste aantal dat nog echt kan: niemand fietst 12 uur)."""
+    zin: str
+    vraag: str
+    eenheid: str
+    een_meer: tuple
+    per: list
+    hoogste: int
+
+
+TABELLEN = [Tabel("pakjes", "koekjes", "", 9), Tabel("schriften", "prijs (€)", "euro", 4), Tabel("minuten", "liter", "liter", 9),
+            Tabel("kinderen", "knikkers", "", 9), Tabel("kg appels", "prijs (€)", "euro", 4), Tabel("dozen", "eieren", "", 9)]
+KOMMA_PRIJZEN = [D("1.5"), D("2.5"), D("0.5"), D("1.25"), D("0.75"), D("3.5")]
+PRIJZEN = [D(k) for k in range(1, 5)] + KOMMA_PRIJZEN
+
+DRIE = [Drie("Voor {a} kg appels betaal je € {x}.", "Hoeveel betaal je voor {b} kg?", "euro", ("kg", "kg"), PRIJZEN, 12),
+        Drie("Voor {a} schriften betaal je € {x}.", "Hoeveel betaal je voor {b} schriften?", "euro",
+             ("schrift", "schriften"), PRIJZEN, 12),
+        Drie("Voor {a} personen heb je {x} g bloem nodig.", "Hoeveel gram bloem heb je nodig voor {b} personen?", "g",
+             ("persoon", "personen"), [D(k) for k in (25, 50, 75, 100, 125)], 12),
+        Drie("{wie} fietst {x} km in {a} uur (altijd even snel).", "Hoeveel km fietst {wie} in {b} uur?", "km",
+             ("uur", "uur"), [D(k) for k in (12, 14, 15, 16, 18, 20)], 6),
+        Drie("{a} liter limonade kost € {x}.", "Hoeveel kost {b} liter?", "euro", ("liter", "liter"), PRIJZEN, 12)]
 
 RECHT, OMGEKEERD, GEEN = ("recht evenredig (2 keer meer → 2 keer meer)",
                           "omgekeerd evenredig (2 keer meer → 2 keer minder)",
@@ -51,7 +72,7 @@ SITUATIES = {
 }
 
 # verhoudingsgewijs: (groep 1, groep 2, zin met {g} {a} {n}, vraag, "evenveel"); samen hoogstens 2 regels
-RELATIEF = [("klas A", "klas B", "{g}: {a} meisjes, {n} kinderen.", "Waar zijn verhoudingsgewijs meer meisjes?",
+RELATIEF = [("kamp A", "kamp B", "{g}: {a} meisjes, {n} kinderen.", "Waar zijn verhoudingsgewijs meer meisjes?",
              "evenveel"),
             ("Lies", "Omar", "{g}: {a} keer raak op {n} schoten.", "Wie schoot verhoudingsgewijs het best?",
              "even goed"),
@@ -99,9 +120,9 @@ class Verhoudingen(Onderwerp):
 
     # ---- de verhoudingstabel (invultabel) ----------------------------------------------------------------------
     def _tabel(self, p, rng):
-        boven, onder, eenheid = rng.choice(TABELLEN)
+        boven, onder, eenheid, hoogste = rng.choice(TABELLEN)
         komma = eenheid == "euro" and rng.random() < p.get("komma", 0)
-        r = rng.choice(KOMMA_PRIJZEN) if komma else D(rng.randint(2, 9))
+        r = rng.choice(KOMMA_PRIJZEN) if komma else D(rng.randint(2, hoogste))
         u = 1 if komma else rng.choice([1, 1, 2, 3])
         maal = sorted(rng.sample([1, 2, 3, 4, 5, 6, 10], 4))
         tops = [D(u * m) for m in maal]
@@ -125,15 +146,10 @@ class Verhoudingen(Onderwerp):
 
     # ---- de regel van drie --------------------------------------------------------------------------------------
     def _regel_van_drie(self, p, rng):
-        zin, vraag, eenheid, (een, meer) = rng.choice(DRIE)
-        a = rng.randint(2, 8)
-        b = rng.choice([n for n in range(2, 13) if n != a and n % a])  # niet gewoon een veelvoud: via 1
-        if eenheid == "euro":
-            per = rng.choice([D(k) for k in range(1, 7)] + KOMMA_PRIJZEN)
-        elif eenheid == "g":
-            per = D(rng.choice([25, 50, 75, 100, 125]))
-        else:
-            per = D(rng.choice([12, 14, 15, 16, 18, 20]))
+        zin, vraag, eenheid, (een, meer), per_een, hoogste = rng.choice(DRIE)
+        a = rng.randint(2, min(8, hoogste))
+        b = rng.choice([n for n in range(2, hoogste + 1) if n != a and n % a])  # niet gewoon een veelvoud: via 1
+        per = rng.choice(per_een)
         x, antwoord = per * a, per * b
         wie = _naam(rng)
         tekst = f"{zin} {vraag}".format(a=a, b=b, x=geld(x) if eenheid == "euro" else fmt(x), wie=wie)

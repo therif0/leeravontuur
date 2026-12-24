@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.48.1 — Getallen en woorden die kloppen
+Alle verhaaltjes bij Wiskunde nagekeken: kan dat getal in het echt?
+- **Verhoudingen:** geen 9 km per minuut, geen schrift van € 9, niemand fietst nog 12 uur, en geen klas van 50 kinderen.
+- **Procenten:** een fiets kost minstens € 100. Voor minder spaar je voor een cadeau.
+- **Vraagstukken:** een kind leest hoogstens 70 bladzijden per dag, en een bibliotheek koopt geen 450 boeken per dag.
+- Elk van die verhaaltjes heeft nu een vaste grens. Een nieuw verhaaltje zonder grens kan niet.
+- **Spelling:** ook de lessen, de hints en de menu's gaan nu langs een woordenboek, bij elke wijziging. Er stond geen fout in.
+
+Een blad of toets van vroeger waarin zo'n verhaaltje staat, kan je niet meer opnieuw maken met haar code. Het programma zegt dat dan.
+
 ## 1.48.0 — Onderwerpen door elkaar in een toets
 - **Een nieuwe keuze bij het maken van een toets: de volgorde.** *Door elkaar* (zo staat het vooraf) of *per onderwerp*, op het scherm en op papier.
 - **Door elkaar:** elk onderwerp met genoeg vragen komt in elk deel van een examen, en ook op papier staan de vragen gemengd, elk met de eigen

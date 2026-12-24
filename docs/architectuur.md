@@ -165,10 +165,10 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   | `uitleg`, `uitleg_na` | na het nakijken: "Wat ging er mis?" (`uitleg_na` = wat het object zelf toont) |
 
 ## Nieuwe onderwerpen en soorten invoer
-**Na elke wijziging in `inhoud/`:** draai `tools/woordcontrole.py` (elk woord langs een woordenboek; hoe, staat bovenaan het bestand).
+**Na een nieuw woord in `inhoud/` of in een tekst in de code:** draai `tools/woordcontrole.py` (elk woord langs een woordenboek; hoe, staat bovenaan het bestand).
 Lees elk onbekend woord: verbeter het of keur het goed. `tests/test_woordcontrole.py` blijft rood tot dat gebeurd is, en heeft zelf geen
-woordenboek nodig. **Getallen in een verhaaltje kunnen echt:** een grafiek (`Grafiek.hoogste_stap`) en een ding met een prijs (`DINGEN`) hebben
-een verplichte grens.
+woordenboek nodig. **Getallen in een verhaaltje kunnen echt:** een grafiek (`Grafiek.hoogste_stap`), een ding met een prijs (`DINGEN`), een
+verhouding (`Tabel`, `Drie`) en elk item in `werelden.json` hebben een verplichte grens.
 
 - **Nieuwe onderwerpen** maak je als subklasse van `kern/onderwerp.Onderwerp` (maak_met, uitleg, tip, diagnose,
   onderwerp_van_sleutel, vast) + een leerlijn-JSON + import in `kern/catalogus.py` + een regel in het leerplan

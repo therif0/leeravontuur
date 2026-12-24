@@ -3,6 +3,7 @@
 import re
 import unittest
 from dataclasses import replace
+from decimal import Decimal
 from unittest import mock
 
 from leeravontuur.kern import bladvorm as BV
@@ -11,6 +12,7 @@ from leeravontuur.kern.toetsen import matrijs as M
 from leeravontuur.kern.toetsen import papier as PP
 from leeravontuur.kern.toetsen import publicatie as PB
 from leeravontuur.kern.toetsen import recept, voorstel
+from leeravontuur.kern.wiskunde import verhoudingen as VH
 from leeravontuur.kern.wiskunde.data import LIJNEN, STAVEN, Grafiek
 from leeravontuur.kern.wiskunde.procenten import DINGEN
 from leeravontuur.papier import pagina
@@ -65,6 +67,31 @@ class OpPapier(unittest.TestCase):
                     gezien.add(titel)
                     self.assertLessEqual(max(v.data["waarden"]), grenzen[titel], v.sleutel)
         self.assertEqual(gezien, set(grenzen))
+
+    def test_verhoudingen_en_gemiddelden_kunnen_echt(self):
+        """De grens hoort bij elk verhaaltje (verplicht), en elke vraag houdt zich eraan."""
+        with self.assertRaises(TypeError):
+            VH.Drie("Voor {a}", "Hoeveel?", "euro", ("x", "x"))
+        with self.assertRaises(TypeError):
+            VH.Tabel("zakjes", "snoepjes", "")
+        for g1, g2, zin, vraag, _ in VH.RELATIEF:   # ook met de langste getallen op 2 regels
+            self.assertLessEqual(len(" ".join([zin.format(g=g1, a=99, n=99), zin.format(g=g2, a=99, n=99), vraag])), 108, vraag)
+        hoogste = {(t.boven, t.onder): t.hoogste for t in VH.TABELLEN}
+        soorten = set()
+        for zaad in range(600):
+            v = M.maak(M.Regel("wiskunde.vraagstukken.verhoudingen"), "6", M.NORMAAL, zaad)
+            soorten.add(v.data["soort"])
+            if v.data["soort"] == "tabel":
+                self.assertLessEqual(Decimal(v.data["r"]), hoogste[tuple(v.data["koppen"])])
+            elif v.data["soort"] == "regel_van_drie" and "fietst" in v.tekst:
+                self.assertLessEqual(max(v.data["a"], v.data["b"]), 6, v.tekst)
+        self.assertLessEqual({"tabel", "regel_van_drie"}, soorten)
+        for zaad in range(300):   # een fiets kost geen € 10
+            v = M.maak(M.Regel("wiskunde.procenten.van"), "6", M.NORMAAL, zaad)
+            self.assertFalse("voor een fiets:" in v.tekst and v.data["totaal"] < 100, v.tekst)
+        for zaad in range(400):   # de bibliotheek koopt boeken per maand, niet per dag
+            tekst = M.maak(M.Regel("wiskunde.vraagstukken.oplossen"), "6", M.NORMAAL, zaad).tekst
+            self.assertFalse("de bibliotheek" in tekst and "boeken" in tekst and "per dag" in tekst, tekst)
 
     def test_de_eenheid_blijft_naast_haar_lijn(self):
         self.assertIn('class="heel"><span class="gat"></span> bezoekers</span>', pagina._t(BV.GAT + " bezoekers"))
