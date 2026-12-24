@@ -53,5 +53,17 @@ def meldingen():
     return [SCHEIDING + stuk.strip() for stuk in tekst.split(SCHEIDING) if stuk.strip()]
 
 
+def wis(naam):
+    """De meldingen waar deze naam in staat (bij "Alles van dit kind wissen"). False als het niet lukte."""
+    alle = meldingen()
+    blijft = [m for m in alle if naam not in m]
+    try:
+        if blijft != alle:
+            pad().write_text("".join(m + "\n\n" for m in blijft), encoding="utf-8")
+        return True
+    except OSError:
+        return False
+
+
 def aantal():
     return len(meldingen())

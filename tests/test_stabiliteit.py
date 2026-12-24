@@ -189,7 +189,9 @@ class TestDatabank(TempData):
     def test_een_lege_databank_verdringt_geen_goede_kopie(self):
         self.met_mila()
         o = Opslag(self.pad())
-        o.verwijder_kind(o.kinderen()[0].id)
+        for tabel in ("antwoorden", "sessies", "kinderen"):   # leeg door een fout, niet door "Alles van dit kind wissen"
+            o.con.execute(f"DELETE FROM {tabel}")
+        o.con.commit()
         with mock.patch("leeravontuur.kern.opslag.DAGKOPIEEN", 2):
             for dag in range(5):
                 klok.zet(datetime(2027, 1, 1 + dag, 9).astimezone())

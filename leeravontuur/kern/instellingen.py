@@ -203,6 +203,17 @@ def pad():
     return data_map() / "instellingen.json"
 
 
+def wis_oud(naam):
+    """Het instellingenbestand van fase 1 van dit kind (bij "Alles van dit kind wissen"). Geeft het pad als wissen niet lukte, anders None."""
+    oud = pad().with_name(pad().name + ".oud")
+    try:
+        if oud.exists() and laad_json(oud).naam == naam:
+            oud.unlink()
+    except OSError:
+        return oud
+    return None
+
+
 def laad_json(bestand):
     try:
         data = json.loads(bestand.read_text(encoding="utf-8"))

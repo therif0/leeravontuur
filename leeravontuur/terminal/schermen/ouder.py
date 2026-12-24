@@ -1167,14 +1167,23 @@ class Ouderdeel:
 
     def wissen(self, kr, kind):
         naam = self.s.invoer(kr, f"Typ '{kind.naam}' om ALLES van dit kind te wissen:", max_lengte=20,
-                             uitleg=["Dit wist het account, de instellingen, alle antwoorden en opmerkingen.",
+                             uitleg=["Dit wist het account, de instellingen, alle antwoorden en opmerkingen, ook uit de reservekopieën.",
                                      "Dat kan niet ongedaan gemaakt worden. Exporteer eerst als je iets wil bewaren."])
         if naam != kind.naam:
             if naam is not None:
                 self.melding("Wissen", ["De naam klopte niet. Er is niets gewist."])
             return False
-        self.o.verwijder_kind(kind.id)
+        blijft = self.o.verwijder_kind(kind.id)
+        if blijft is None:
+            self.s.niet_bewaard(KR + ["Wissen"])
+            return False
         regels = [f"✔ Alle gegevens van {kind.naam} zijn gewist."]
+        if not foutlog.wis(kind.naam):
+            blijft.append(foutlog.pad())
+        if oud := instellingen.wis_oud(kind.naam):
+            blijft.append(oud)
+        if blijft:
+            regels += ["", "✘ Alleen in deze bestanden kan nog iets staan. Je mag ze zelf wissen:", *(f"  {p}" for p in blijft)]
         if self.app.gebruik.kind == kind.id:
             self.app.gebruik.kind = None
         if not feedback.wis(kind.naam):

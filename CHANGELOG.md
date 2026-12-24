@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.37.6 — Gewist is echt gewist
+- *Ouder/leraar › Kinderen › Alles van dit kind wissen* wist nu ook de reservekopieën, het foutenlogboek en een heel oud instellingenbestand. Vroeger
+  bleef de naam daar staan. Een ander kind verliest niets, en het gewiste kind komt niet terug uit een reservekopie.
+- Lukt het in één bestand niet (bv. een beschadigde kopie), dan zegt het programma welk bestand je zelf mag wissen.
+
 ## 1.37.5 — Eerlijk als bewaren niet lukt
 - Is de schijf vol, of kan het programma om een andere reden niets bewaren, dan staat dat nu rechts bovenaan elk scherm: *! Er wordt nu niets bewaard*.
 - Het programma zegt dan ook nergens meer *+10 punten*, *Je verdiende …* of *✔ … is bewaard*. Zodra bewaren weer lukt, verdwijnt de waarschuwing.
