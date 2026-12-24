@@ -27,7 +27,7 @@ Zet deze map dus gerust ook op een USB-stick.
 
 
 def stof():
-    return [NM.Stof(v.id, v.label, d.id, CU.domein_naam(d), CU.gemengd_blad(d), CU.tekstbladen(d)) for v in CU.VAKKEN for d in v.domeinen if CU.bladen(d)]
+    return [NM.Stof(v.id, v.label, d.id, d.label, CU.gemengd_blad(d), CU.tekstbladen(d)) for v in CU.VAKKEN for d in v.domeinen if CU.bladen(d)]
 
 
 def map_van(leerjaar):
