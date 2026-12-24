@@ -428,7 +428,8 @@ class Deelbaarheid(_Getallen):
                 som, door = sum(int(c) for c in str(n)), 9 if deler == 9 else 3
                 regels.append(f"{' + '.join(str(n))} = {som}, en {som} is {'' if som % door == 0 else 'niet '}"
                               f"deelbaar door {door}.")
-            regels.append(f"{fmt_groot(D(n))} : {deler} = {fmt(D(n) / deler)}, dus {'ja' if n % deler == 0 else 'nee'}.")
+            slot = f"rest {n % deler}, dus nee" if n % deler else "zonder rest, dus ja"
+            regels.append(f"{fmt_groot(D(n))} : {deler} = {fmt_groot(D(n // deler))} {slot}.")
             return regels
         if s == "rest":
             return _uitleg_rest(d["n"], d["deler"])
