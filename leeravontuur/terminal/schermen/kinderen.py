@@ -95,4 +95,4 @@ def nieuw_kind(app, door_volwassene=False):
     k = s.menu(kr, vraag, opties, start=leerjaren.LEERJAREN.index("5"))
     if k is None:
         return None
-    return opslag.nieuw_kind(naam, leerjaren.LEERJAREN[k])
+    return opslag.nieuw_kind(naam, leerjaren.LEERJAREN[k]) or s.niet_bewaard(kr)

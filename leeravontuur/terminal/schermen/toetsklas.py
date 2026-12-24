@@ -211,4 +211,4 @@ def wie_ben_jij(app, p):
         nummer = app.s.invoer(kr, f"Hallo {naam}! Wat is je klasnummer?", max_lengte=2, cijfers=True)
         if nummer is None:
             return None
-    return TM.gast(app.opslag, naam, nummer, p.toets.matrijs.leerjaar)
+    return TM.gast(app.opslag, naam, nummer, p.toets.matrijs.leerjaar) or app.s.niet_bewaard(kr)

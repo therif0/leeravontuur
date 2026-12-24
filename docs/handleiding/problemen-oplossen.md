@@ -39,8 +39,8 @@ programma gesloten is).
   goede reservekopie terug. Een beschadigd bestand blijft opzij bewaard (`leeravontuur.db.beschadigd-…`). Bij het starten
   meldt het dat. Je verliest dan hoogstens wat er na die kopie geoefend werd.
 - Wil je echt helemaal opnieuw beginnen? Verplaats dan de hele gegevensmap, ook `reserve/`.
-- Lukt bewaren helemaal niet (bv. een volle schijf), dan blijft het programma werken en meldt het in het hoofdmenu:
-  "Je vooruitgang wordt nu niet bewaard".
+- Lukt bewaren niet (bv. een volle schijf), dan blijft het programma werken, maar staat er rechts bovenaan elk scherm
+  **! Er wordt nu niets bewaard**. Maak plaats op de schijf: de waarschuwing verdwijnt zodra bewaren weer lukt.
 
 ## "Leeravontuur staat al open"
 

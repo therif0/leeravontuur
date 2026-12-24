@@ -239,6 +239,11 @@ class Opslag:
     def __init__(self, pad=":memory:"):
         self.pad = str(pad)
         self.probleem = None  # tekst als er iets niet bewaard kon worden
+        self.bewaart = True        # lukte de laatste keer bewaren? (de waarschuwing bovenaan elk scherm)
+        self.net_mislukt = False   # mislukte er iets sinds de laatste toets? (dan zegt het scherm geen "✔ bewaard"; terminal/scherm.py)
+        self.iets_kwijt = False    # mislukte er in deze sessie ooit iets?
+        self._nood = False         # de databank ging niet open: alles staat alleen in het geheugen
+        self._stand = 0   # con.total_changes bij de vorige keer bewaren
         self._samen, self._mislukt = 0, False   # samen(): hoe diep, en ging er al iets mis?
         self.con = sqlite3.connect(self.pad, timeout=5)  # wacht even als een ander programma schrijft
         try:
@@ -271,6 +276,8 @@ class Opslag:
         except (OSError, sqlite3.Error, OpslagFout) as e:
             opslag = cls(":memory:")
             opslag.probleem = f"Je vooruitgang wordt nu niet bewaard ({e})."
+            opslag._nood = opslag.iets_kwijt = True
+            opslag.bewaart = False
             return opslag
         opslag.dagkopie()
         opslag.zet_om_uit_json(inst_mod.pad())
@@ -310,7 +317,15 @@ class Opslag:
             bezig.replace(doel)
             return doel
         except (OSError, sqlite3.Error):
+            self._ruim_bezig()
             return None
+
+    def _ruim_bezig(self):
+        """Een halve kopie (volle schijf) niet laten staan."""
+        try:
+            (self.reserve_map() / BEZIG).unlink(missing_ok=True)
+        except OSError:
+            pass
 
     def dagkopie(self):
         """Eén reservekopie per dag; de oudste verdwijnen (er blijven er DAGKOPIEEN)."""
@@ -380,16 +395,33 @@ class Opslag:
         try:
             self.con.execute(sql, waarden)
             if not self._samen:
-                self.con.commit()
+                self._leg_vast()
             return True
-        except sqlite3.IntegrityError:
+        except sqlite3.IntegrityError as e:
+            if self.iets_kwijt and "FOREIGN KEY" in str(e):   # hoort bij iets dat eerder niet bewaard raakte (een sessie, een kind)
+                self._niet_bewaard(e)
+                self._mislukt = self._samen > 0
+                return False
             self.con.rollback()
             raise
         except sqlite3.Error as e:
-            self.con.rollback()
+            self._niet_bewaard(e)
             self._mislukt = self._samen > 0
-            self.probleem = f"Bewaren lukte niet ({e})."
             return False
+
+    def _leg_vast(self):
+        """Wat er klaarstaat, komt nu echt in het bestand."""
+        iets, self._stand = self.con.total_changes != self._stand, self.con.total_changes
+        self.con.commit()
+        if iets:   # een opdracht die niets verandert, zegt niet of de schijf vol is
+            self.bewaart = not self._nood
+            self.net_mislukt = self.net_mislukt or self._nood
+
+    def _niet_bewaard(self, fout):
+        self.con.rollback()
+        self._stand = self.con.total_changes
+        self.probleem = f"Bewaren lukte niet ({fout})."
+        self.bewaart, self.net_mislukt, self.iets_kwijt = False, True, True
 
     @contextmanager
     def samen(self):
@@ -410,10 +442,9 @@ class Opslag:
                     if mislukt:
                         self.con.rollback()
                     else:
-                        self.con.commit()
+                        self._leg_vast()
                 except sqlite3.Error as e:
-                    self.con.rollback()
-                    self.probleem = f"Bewaren lukte niet ({e})."
+                    self._niet_bewaard(e)
 
     def _lees(self, sql, waarden=()):
         """De rijen van een leesopdracht. Lukt lezen niet (bv. de databank is vergrendeld of beschadigd), dan een
@@ -489,7 +520,7 @@ class Opslag:
             self._schrijf("INSERT INTO kinderen (id, naam, leerjaar, aangemaakt, gewijzigd) VALUES (?, ?, ?, ?, ?)",
                           (kind.id, naam, leerjaar, nu, nu))
             self.zet_algemeen(f"gast:{kind.id}", "elders" if kind_id else "hier")
-        return kind
+        return self.kind(kind.id)   # None als bewaren niet lukte
 
     def kind(self, kind_id):
         r = self._een("SELECT id, naam, leerjaar FROM kinderen WHERE id = ?", (kind_id,))
@@ -497,13 +528,13 @@ class Opslag:
 
     def nieuw_kind(self, naam, leerjaar, inst=None):
         inst = replace(inst or Instellingen(), naam=naam, leerjaar=leerjaar).gecontroleerd()
-        kind = Kind(_nieuw_id(), inst.naam, inst.leerjaar)
-        nu = klok.iso()
-        self._schrijf("INSERT INTO kinderen (id, naam, leerjaar, aangemaakt, gewijzigd) VALUES (?, ?, ?, ?, ?)",
-                      (kind.id, kind.naam, kind.leerjaar, nu, nu))
-        self._schrijf("INSERT INTO instellingen (kind_id, data, gewijzigd) VALUES (?, ?, ?)",
-                      (kind.id, self._data(inst), nu))
-        return kind
+        kind_id, nu = _nieuw_id(), klok.iso()
+        with self.samen():
+            self._schrijf("INSERT INTO kinderen (id, naam, leerjaar, aangemaakt, gewijzigd) VALUES (?, ?, ?, ?, ?)",
+                          (kind_id, inst.naam, inst.leerjaar, nu, nu))
+            self._schrijf("INSERT INTO instellingen (kind_id, data, gewijzigd) VALUES (?, ?, ?)",
+                          (kind_id, self._data(inst), nu))
+        return self.kind(kind_id)   # None als bewaren niet lukte
 
     @staticmethod
     def _data(inst):
@@ -553,6 +584,9 @@ class Opslag:
         self._schrijf("INSERT INTO sessies (id, kind_id, modus, vaardigheid, leerjaar, start) VALUES (?, ?, ?, ?, ?, ?)",
                       (sessie_id, kind_id, modus, vaardigheid, leerjaar, uur or klok.iso()))
         return sessie_id
+
+    def heeft_sessie(self, sessie_id):
+        return self._een("SELECT 1 FROM sessies WHERE id = ?", (sessie_id,)) is not None
 
     def sluit_sessie(self, sessie_id, uur=None):
         self._schrijf("UPDATE sessies SET einde = ? WHERE id = ? AND einde IS NULL", (uur or klok.iso(), sessie_id))

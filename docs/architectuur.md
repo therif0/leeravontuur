@@ -52,6 +52,8 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     `_schrijf`. JSON uit de databank via `_json`. Reservekopieën in `reserve/` (per dag, vóór elke migratie);
     een beschadigd, leeg of verdwenen bestand wordt automatisch hersteld uit de nieuwste goede kopie. Een kopie vervangt de vorige pas als ze
     nagekeken is (`_goed`: heel, en minstens één kind); de nieuwste is die met het hoogste volgnummer (`user_version`), niet met de laatste datum.
+  - Lukt bewaren niet, dan weet `Opslag` dat (`bewaart`, `net_mislukt`, `iets_kwijt`). `Scherm` waarschuwt dan bovenaan elk scherm en houdt in `lezer` een
+    eerste regel met "✔" en regels met "★" tegen (`Scherm.eerlijk`). Een nieuwe bevestiging begint dus met "✔ ", een beloning met "★ ".
   - `Onderwerp.maak` gebruikt `jaar_voor` (nooit parameters `None`); `maak_herhaling` mag nooit crashen.
     `onderwerp_van_sleutel` moet elke eigen sleutel aankunnen (let op ':' in de sleutel).
   - Toetsen: getypte tekens met een code van een curses-toets (257–511, bv. œ) komen als `("teken", ch)`.

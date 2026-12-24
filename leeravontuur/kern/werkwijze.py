@@ -166,6 +166,16 @@ SPIEK_TIP = "Kijk in de leerstof hieronder: het stuk met ▸ hoort bij deze vraa
 ACCENT_KLIK = "Klik: "   # Frans: vóór de rij letters met een accent onder het antwoordvak (terminal/vraag_gewoon.py)
 GEEN_TIPS = "Geen tips in deze reeks."  # zonder hulp (een examen)
 BEWAARD = "Je antwoord is bewaard."  # zonder hulp (een examen): na het nakijken
+# de schijf is vol, of de databank gaat niet open: nooit "bewaard" of "+10 punten" zeggen als het niet zo is
+ANTWOORD_KWIJT = "! Je antwoord is niet bewaard. Zeg het aan je ouder of leraar."
+NIET_BEWAARD_KORT = "! Er wordt nu niets bewaard"
+PUNTEN_KWIJT = "! Je antwoorden en punten zijn nu niet bewaard. Zeg het aan je ouder of leraar."
+NIET_BEWAARD = ["! Dit is niet bewaard.", "", "Misschien is de schijf vol. Zeg het aan je ouder of leraar.",
+                "Het programma werkt verder, maar het onthoudt nu niets."]
+
+
+def bewaard_tekst(opslag):
+    return (BEWAARD, "info") if opslag.bewaart else (ANTWOORD_KWIJT, "fout")
 
 # de tweede kans
 NOG_NIET = "Nog niet juist."  # als de denkfout niet herkend is
