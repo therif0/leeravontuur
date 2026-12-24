@@ -199,6 +199,9 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
   bij *Een blad opnieuw*. Laat het testkind een blad maken: snapt het elke opdracht?
 - [ ] **De leerstof gaat dicht** (1.39.0): Hoofdrekenen › Slim × en : (splitsen), een week lang, elke dag een reeks. Merkt het testkind dat de leerstof
   dichtgaat, en wat zegt het erover? Vraagt het ze terug met `F1`? Kijk daarna in het rapport naar *juist zonder voorbeeld*.
+- [ ] **Kijk en Probeer met tekeningen** (1.50.0): Leerstof › Wiskunde › Hoofdrekenen › Slim × en : › *Splitsen bij :*, Breuken › Optellen en aftrekken ›
+  *Andere noemer*, Tijd, geld en snelheid › Tijd › *Hoelang duurt het?*, Meten › Formules › *Driehoek*. Snapt het testkind de tekening zonder uitleg? Typ ook eens
+  een denkfout (1/2 + 1/3 = 2/5). Kijk op Windows of de blokjes `█ ▒ ░` goed te onderscheiden zijn.
 - [ ] **Kijk en Probeer** (1.35.0): Leerstof › Wiskunde › Hoofdrekenen › Slim × en : (splitsen). Laat het testkind zelf kiezen. Begrijpt het wat het moet doen
   zonder uitleg? Wat doet het als het een getal niet weet?
 - [ ] **Automatisch een toets** (1.34.0): kies het testkind, *Automatisch*, Wiskunde, 30 minuten. Kloppen de onderwerpen met wat het nu nodig heeft?

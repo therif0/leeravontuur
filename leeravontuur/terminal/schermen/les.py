@@ -5,14 +5,15 @@ Wat er staat en wat juist is, komt uit de kern (kern/les.py). Het is geen oefeni
 import curses
 
 from ...kern import les as L
-from .. import vak
+from .. import tekening, vak
 from ..indeling import blok
-from ..scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, TerugNaar, teken_van
+from ..scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, NIETS, TAB, TerugNaar, teken_van
 from ..tekst import regels as breek
 
-GAT_B = 8          # elk gat is even breed, zodat de plaats niets verklapt
-UITLEG_X = 46      # hier begint de uitleg naast een regel
+UITLEG_X = 46      # hier begint de uitleg naast een regel, of verder als een regel met haar gat zo lang is
 RIJ_H = 3          # een regel van het voorbeeld met zijn uitleg (hoogstens 2 regels) en een lege rij
+TEKENING_X, TEKENING_Y = 51, 5   # een les met een tekening: de tekening rechts, met de uitleg eronder
+BEELD_MS = 900     # een regel met 2 beelden: zo lang blijft het eerste staan
 KIJK, PROBEER = "Kijk", "Probeer"
 ANDERE, OEFENEN = "n", "o"
 DELEN = {"k": KIJK, "p": PROBEER}
@@ -58,7 +59,10 @@ class Les:
                 if self.s.te_klein():
                     continue
                 self.teken(kr)
-                k = self.s.toets()
+                k = self.s.toets(None if self.beeld else BEELD_MS)
+                if k == NIETS:
+                    self.beeld = 1
+                    continue
                 letter = (teken_van(k) or "").lower()
                 if k == ESC:
                     return False
@@ -67,7 +71,7 @@ class Les:
                 if letter == ANDERE:
                     self.nieuw(soort, self.voorbeeld)
                 elif letter in DELEN:
-                    self.deel = DELEN[letter]
+                    self.deel, self.net, self.beeld = DELEN[letter], None, 1
                 else:
                     (self.toets_kijk if self.deel == KIJK else self.toets_probeer)(k, soort)
         finally:
@@ -80,6 +84,20 @@ class Les:
         self.invullen = L.Invullen(self.voorbeeld)    # Probeer
         self.nu = self.invullen.plaatsen[0]
         self.melding = "", ""
+        self.net = None                               # Probeer, met een tekening: het getal dat net juist was
+        self.beeld = 1                                # het beeld van de tekening: 0, en daarna vanzelf 1
+
+    def stap(self):
+        """De regel waar de tekening en de uitleg eronder over gaan. Bij Probeer wacht de tekening bij het eerste open gat:
+        de tekening van een latere regel toont wat het kind daar nog zoekt."""
+        if self.deel == KIJK:
+            return self.zichtbaar - 1
+        return min(self.invullen.open, default=self.nu) if self.net is None else self.net
+
+    def toon_stap(self, i):
+        """Er komt een regel bij: heeft ze 2 beelden, dan begint de tekening bij het eerste."""
+        t = self.voorbeeld.tekening
+        self.beeld = 0 if t and t.beelden(i) > 1 else 1
 
     def melden(self):
         """F12: wat er bij dit voorbeeld hoort."""
@@ -93,31 +111,33 @@ class Les:
         if k in ENTER or k in (ord(" "), curses.KEY_DOWN):
             if self.zichtbaar < len(self.voorbeeld.regels):
                 self.zichtbaar += 1
+                self.toon_stap(self.zichtbaar - 1)
             elif k in ENTER:
                 self.deel = PROBEER
 
     def toets_probeer(self, k, soort):
-        inv = self.invullen
+        inv, net, self.net = self.invullen, self.net, None
         if k in ENTER and inv.klaar:
             self.nieuw(soort, self.voorbeeld)
-        elif k in ENTER:
-            self.melding = inv.kijk_na(self.nu)
+        elif k in ENTER and net is not None:
+            pass                                      # de tekening is bekeken: verder met het volgende gat
+        elif k in ENTER or k == HULP:
+            self.melding = inv.toon(self.nu) if k == HULP else inv.kijk_na(self.nu)
             if self.nu in inv.juist:
+                self.net = self.nu if self.voorbeeld.tekening else None
+                self.toon_stap(self.nu)
                 self.nu = inv.volgende(self.nu)
-        elif k == HULP:
-            self.melding = inv.toon(self.nu)
-            self.nu = inv.volgende(self.nu)
         elif isinstance(k, tuple) and k[0] == "gat":
             self.nu = k[1]
         elif k in (TAB, curses.KEY_DOWN, curses.KEY_UP):
             p = inv.plaatsen
             self.nu = p[(p.index(self.nu) + (-1 if k == curses.KEY_UP else 1)) % len(p)]
         elif self.nu not in inv.juist:
-            tekst, ch = inv.getypt.get(self.nu, ""), teken_van(k)
+            ch = teken_van(k)
             if k in BACKSPACE:
-                inv.getypt[self.nu] = tekst[:-1]
-            elif ch and ch in "0123456789,." and len(tekst) < GAT_B - 2:
-                inv.getypt[self.nu] = tekst + ("," if ch == "." else ch)
+                inv.wis(self.nu)
+            elif ch and ch in L.TEKENS:
+                inv.typ(self.nu, ch)
                 self.melding = "", ""
 
     # ---- tekenen ----------------------------------------------------------------------------------------------
@@ -127,7 +147,7 @@ class Les:
         if kijk:
             enter = "volgende regel" if self.zichtbaar < len(self.voorbeeld.regels) else "zelf proberen"
         else:
-            enter = "andere getallen" if self.invullen.klaar else "nakijken"
+            enter = "andere getallen" if self.invullen.klaar else "nakijken" if self.net is None else "verder"
         bezig = not kijk and not self.invullen.klaar
         return [("Enter", enter, ENTER_TOETS),
                 *([("Tab", "volgend vakje", TAB), ("F1", "toon het getal", HULP)] if bezig else []),
@@ -135,26 +155,35 @@ class Les:
                 *([("N", "andere getallen", ord(ANDERE))] if kijk or bezig else []),
                 ("O", "nu oefenen", ord(OEFENEN)), ("Esc", "terug", ESC)]
 
+    def uitleg_x(self):
+        """Voor alle regels van een voorbeeld dezelfde plaats, ook bij Kijk en Probeer."""
+        gat = self.invullen.breedte + 2
+        return max(UITLEG_X, *(5 + 2 + len(r.tekst) - len(r.getal) + gat + 3 for r in self.voorbeeld.regels if r.gat))
+
     def teken(self, kr):
         s = self.s
         s.cursor(False)
         s.nieuw(kr + [self.deel], self.knoppen(), kader=False)
         b = blok(*s.maat())
         regels = self.voorbeeld.regels
-        vak.teken(s, b.y, b.x, 2 + RIJ_H * len(regels) + 2, b.w, self.deel, focus=True)
-        x, y = b.x + 5, b.y + 2
+        vak.teken(s, b.y, b.x, b.h if self.voorbeeld.tekening else 2 + RIJ_H * len(regels) + 2, b.w, self.deel, focus=True)
+        x, y, ux = b.x + 5, b.y + 2, b.x + self.uitleg_x()
         kijk = self.deel == KIJK
         for i, regel in enumerate(regels[:self.zichtbaar] if kijk else regels):
             ry = y + RIJ_H * i
             inspring = 0 if not i or not regel.tekst.startswith("=") else 2
-            if kijk or not regel.gat:
+            if not i:   # de vraag: een zin mag over 2 regels
+                for j, stuk in enumerate(breek(regel.tekst, b.rechts - 4 - x)[:2]):
+                    s.put(ry + j, x, stuk, "accent" if kijk and self.zichtbaar == 1 else "bold")
+            elif kijk:
                 nieuw = kijk and i == self.zichtbaar - 1
                 s.put(ry, x + inspring, regel.tekst, "accent" if nieuw else "bold")
             else:
-                self.teken_gat(ry, x + inspring, i, regel)
-            if regel.uitleg and (kijk or i == 1 or i in self.invullen.juist):   # Probeer: het waarom pas na het getal
-                for j, stuk in enumerate(breek(regel.uitleg, b.rechts - 4 - (b.x + UITLEG_X))[:2]):
-                    s.put(ry + j, b.x + UITLEG_X, stuk, "dim")
+                self.teken_gat(ry, x + inspring, i)
+            if not self.voorbeeld.tekening:
+                self.teken_uitleg(ry, ux, b.rechts - 4, regel.uitleg if kijk or i in self.invullen.juist else regel.hint)
+        if self.voorbeeld.tekening:
+            self.teken_tekening(b)
         tekst, rol = self.melding
         if tekst and not kijk:
             symbool = {"goed": "✔ ", "fout": "✘ "}.get(rol, "! ")
@@ -162,17 +191,34 @@ class Les:
         if not kijk and not self.invullen.klaar:
             s.cursor(True, *self.cursor_plek)
 
-    def teken_gat(self, y, x, i, regel):
+    def teken_uitleg(self, y, x, rechts, uitleg, rol="dim"):
+        for j, stuk in enumerate(breek(uitleg, rechts - x)[:2] if uitleg else ()):
+            self.s.put(y + j, x, stuk, rol)
+
+    def teken_tekening(self, b):
+        """De tekening bij de regel van nu, met haar uitleg eronder. Tikte het kind de bekende denkfout, dan toont ze die."""
+        t, i, inv = self.voorbeeld.tekening, self.stap(), self.invullen
+        klaar = self.deel == KIJK or i in inv.juist
+        if inv.denkfout:
+            raster, uitleg = t.fout_raster(), t.fout_uitleg()
+        else:
+            raster = t.raster(i, self.beeld, zoek=not klaar)
+            uitleg = self.voorbeeld.regels[i].uitleg if klaar else self.voorbeeld.regels[i].hint
+        tekening.teken(self.s, b.y + TEKENING_Y, b.x + TEKENING_X, raster)
+        self.teken_uitleg(b.y + TEKENING_Y + len(raster.vakjes) + 1, b.x + TEKENING_X, b.x + TEKENING_X + 66, tekening.tekst(self.s, uitleg), "")
+
+    def teken_gat(self, y, x, i):
         s, inv = self.s, self.invullen
-        a, e = regel.gat
-        s.put(y, x, regel.tekst[:a], "bold")
-        gx = x + a
+        ervoor, erna = inv.rond_gat(i)
+        s.put(y, x, ervoor, "bold")
+        gx = x + len(ervoor)
         tekst = inv.getypt.get(i, "")
         juist = i in inv.juist
         rol = "goedvak" if juist else "cursor" if i == self.nu else "accent"
-        s.put(y, gx, (" " + (tekst or "·" * (GAT_B - 2))).ljust(GAT_B), rol)
-        s.zones.voeg(y, gx, 1, GAT_B, ("gat", i))
-        s.put(y, gx + GAT_B, regel.tekst[e:] + ("" if not juist else "  !" if i in inv.getoond else "  ✔"),
+        breed = inv.breedte + 2
+        s.put(y, gx, (" " + (tekst or "·" * inv.breedte)).ljust(breed), rol)
+        s.zones.voeg(y, gx, 1, breed, ("gat", i))
+        s.put(y, gx + breed, erna + ("" if not juist else "  !" if i in inv.getoond else "  ✔"),
               "bold" if not juist else "info" if i in inv.getoond else "goed")
         if i == self.nu:
             self.cursor_plek = y, gx + 1 + len(tekst)

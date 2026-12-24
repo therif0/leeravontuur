@@ -2,6 +2,20 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.50.0 — Kijk en Probeer, nu met tekeningen
+- **Leerstof › Wiskunde: 11 onderwerpen erbij** met *Kijk* en *Probeer*: optellen en aftrekken, verdubbelen en halveren, breuken optellen, een breuk van een
+  getal, procenten, korting en btw, tijd, geld, snelheid, formules en schaal. Samen met *Slim × en :* zijn het er 12.
+- **5 lessen hebben een tekening** die met elke regel meegaat en altijd bij de getallen past:
+  - *Splitsen bij :* — meeuwen verdelen een berg frietjes in 2 rondes.
+  - *Breuken met een andere noemer optellen* — 2 repen chocolade, gebroken in even grote blokjes.
+  - *Hoelang duurt het?* — een trein waarin elke wagon een uur is, met precies 60 plaatsen.
+  - *Driehoek* — knip hem door, klap de punt open en tel de tegels.
+  - *Parallellogram* — de scheve punt schuift naar de andere kant.
+- **Een bekende denkfout** (zoals 1/2 + 1/3 = 2/5) toont in *Probeer* een eigen tekening: zo ziet het kind waarom het niet kan.
+- **Probeer verklapt niets meer:** staat een getal dat je nog zoekt ook in een regel eronder, dan staat daar een *?* tot je het gevonden hebt.
+- **Breuken en uren** mag je in een gat gewoon typen: *3/4* of *11.10*.
+- **Bij Formules** rekent de uitleg nu stap voor stap: eerst wat tussen haakjes staat, dan van links naar rechts.
+
 ## 1.49.0 — Mooiere avatars
 - **48 versieringen zijn opnieuw getekend:** haar, hoeden, brillen, ogen, oren, schmink, kleren en wat je in je hand houdt.
 - **Haar** valt nu rond het gezicht: lang haar tot op de schouders, vlechten met een strikje, een volle bos krullen.

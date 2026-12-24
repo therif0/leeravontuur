@@ -10,6 +10,7 @@ from ..getal import decimalen, fmt
 from ..klad import DEEL, MAAL, MIN, PLUS, fout_pad, oplossing_van, stap
 from ..modellen import Oplossing
 from ..onderwerp import Onderwerp, Vraag
+from ..tekeningen import Meeuwen
 from . import inzicht as I
 
 D = Decimal
@@ -198,6 +199,33 @@ class PlusMin(Onderwerp):
                   **_fouten("gelijk_verschil_kant", "naam_verward", "verhaal_bewerking", "welke_manier_fout")}
     vast = ("op", "strategie")
     klad = "ja"
+    les = {"compenseren": ("Een getal dat bijna rond is", "347 + 99"),
+           "splitsen": ("In stukken", "478 + 256"),
+           "schakelen": ("Drie getallen: eerst een rond getal", "37 + 48 + 63"),
+           "gelijk_verschil": ("Het verschil blijft gelijk", "74 − 28 = 76 − …")}
+
+    def les_soorten(self, p):
+        return ["compenseren", "splitsen", *p.get("handig", ())]
+
+    def les_data(self, soort):
+        return {"strategie": soort}
+
+    def les_uitleg(self, v, regels):
+        d, s = v.data, v.data["strategie"]
+        plus = d["op"] == "+"
+        if s == "schakelen":
+            return ["Welke twee getallen geven samen een rond getal? Tel die eerst op.", "Tel dan pas het derde getal erbij."]
+        if s == "gelijk_verschil":
+            a, b, c = d["a"], d["b"], d["c"]
+            return [f"{a} wordt {a + c}. Maak {b} evenveel groter.", "Allebei evenveel erbij: het verschil blijft gelijk, en je trekt een rond getal af."]
+        if s == "compenseren":
+            rond, verschil = (fmt(D(d[k]) / d["schaal"]) for k in ("rond", "verschil"))
+            return [f"{fmt(D(d['b']))} is bijna {rond}. Reken eerst met dat ronde getal.",
+                    f"Je telde {verschil} te veel bij. Trek dat er weer af." if plus else
+                    f"Je nam {verschil} te veel weg. Tel dat er weer bij."]
+        delen = [fmt(x) for x in _splits(D(d["b"]))]
+        return [f"Splits {fmt(D(d['b']))} in stukken. Begin met het grootste stuk: {delen[0]}.",
+                *(f"Dan het volgende stuk: {x}." for x in delen[1:-1]), f"En het laatste stuk: {delen[-1]}."]
 
     def oplossing(self, v):
         d = v.data
@@ -454,6 +482,25 @@ class DubbelHelft(Onderwerp):
     vast = ("soort",)
     klad = "ja"
 
+    les = {"dubbel": ("Het dubbel", "het dubbel van 38"),
+           "helft": ("De helft", "de helft van 76"),
+           "voud": ("Het drievoud, het viervoud, …", "het drievoud van 24"),
+           ("van_helft", "van_voud"): ("Zoek het andere getal", "24 is de helft van …")}
+
+    def les_uitleg(self, v, regels):
+        s = v.data["soort"]
+        if s == "voud":
+            return [f"In het woord {VOUD[v.data['f']]} hoor je hoeveel keer."]
+        if s == "van_helft":
+            return ["Dit is nog maar de helft. Het hele getal is twee keer zo groot."]
+        if s == "van_voud":
+            return ["Dit getal is al vermenigvuldigd. Reken dus terug: deel."]
+        begin = "Het dubbel is twee keer het getal." if s == "dubbel" else "De helft: verdeel in twee gelijke delen."
+        if len(regels) < 4:
+            return [begin]
+        return [begin, "Splits het getal in stukken die je makkelijk " + ("verdubbelt." if s == "dubbel" else "halveert."),
+                "Neem " + ("het dubbel" if s == "dubbel" else "de helft") + " van elk stuk.", "Tel de stukken samen."]
+
     def _woorden(self, p, rng, soort):
         """Rekentaal (1.21): het drievoud van 40, 750 is de helft van …, 120 is het drievoud van …"""
         f = 2 if soort == "van_helft" else rng.choice([x for x in VOUD if soort != "voud" or x > 2])
@@ -574,12 +621,16 @@ class Splitsen(Onderwerp):
            "maal_compenseren": ("Een getal dat bijna rond is", "99 × 6"),
            "maal_handig": ("Handig vermenigvuldigen", "18 × 5"),
            "schakelen": ("Drie getallen: eerst een rond getal", "4 × 17 × 25")}
+    les_getekend = ("deel_splitsen",)
     steun = {"maal_splitsen": "Splits in handige stukken, en vermenigvuldig elk stuk.",
              "deel_splitsen": "Zoek eerst een tafel met een 0. Wat blijft er over?",
              "maal_compenseren": "Welk rond getal ligt er vlakbij? Hoeveel keer moet er daarna iets af?",
              "maal_handig": "Reken eerst met een getal dat makkelijker is. Wat moet je daarna nog doen?",
              "schakelen": "Welke twee getallen geven samen een rond getal? Begin daar.",
              "welke_manier": "Reken elke berekening na. Welke geeft hetzelfde?"}
+
+    def les_tekening(self, v):
+        return Meeuwen.voor(int(v.data["a"]), int(v.data["f"]))
 
     def maak_met(self, p, rng, data=None):
         soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])

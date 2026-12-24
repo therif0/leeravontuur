@@ -342,6 +342,7 @@ def _netjes(tokens):
         elif soort == "tijdstip":
             tekst = re.sub(r"\s*u$", " u", tekst)
         elif soort == "op":
+            teken = waarde == "−" and (not i or tokens[i - 1][0] not in ("getal", "tijdstip", "eenheid", ")"))   # −5, niet − 5
             fractie = tekst == "/" and i + 2 < len(tokens) and tokens[i + 2][1] == VAN  # 3/4 van 24
             tekst = "/" if fractie else waarde
             if fractie:
@@ -352,7 +353,7 @@ def _netjes(tokens):
             tekst = tekst[:-1] + ("²" if tekst[-1] == "2" else "³")
         if uit and soort != ")" and tokens[i - 1][0] != "(" and not plak:
             uit.append(" ")
-        plak = False
+        plak = soort == "op" and teken
         uit.append(tekst)
     return "".join(uit)
 

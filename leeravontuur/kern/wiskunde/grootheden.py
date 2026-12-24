@@ -11,6 +11,7 @@ from ..getal import fmt, lees_getal, met_eenheid, rang
 from ..klad import oplossing_van
 from ..modellen import Invultabel, invul_tekst, invul_waarden, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
+from ..tekeningen import Trein
 from .procenten import geld
 
 D = Decimal
@@ -232,6 +233,37 @@ class Tijd(_Grootheid):
         return [f"{klok_tekst(b)} + {duur_tekst(du)}: tel eerst de uren, dan de minuten.",
                 f"Je komt aan om {klok_tekst(b + du)}. Na 59 minuten komt er een uur bij."]
 
+    les = {"omrekenen": ("Tijd omzetten", "3 u = ? min"),
+           ("gemengd_naar", "naar_gemengd"): ("Uren en minuten", "1 u 45 min = ? min"),
+           "duur": ("Hoelang duurt het?", "van 9.45 u tot 11.10 u"),
+           "eindtijd": ("Hoe laat is het dan?", "9.45 u, en 50 min later"),
+           "kalender": ("Dagen tellen", "van 25 maart tot 3 april")}
+
+    les_getekend = ("duur",)
+
+    def les_tekening(self, v):
+        return Trein.voor(v.data["begin"], v.data["duur"])
+
+    def les_uitleg(self, v, regels):
+        d, s = v.data, v.data["soort"]
+        if s == "omrekenen":
+            groot, _, klein, _ = OMREKENEN[d["i"]]
+            return [f"Hoeveel {klein} zijn er in 1 {groot}? " + ("Naar iets kleiners: maal." if d["richting"] == "naar_klein" else
+                                                                "Naar iets groters: gedeeld door.")]
+        if s == "gemengd_naar":
+            return ["Zet eerst de uren om: in elk uur zitten 60 minuten.", "Tel de losse minuten erbij."]
+        if s == "naar_gemengd":
+            return ["Hoeveel keer past 60 minuten erin? De rest zijn losse minuten.", f"Kijk na: het klopt. Het is dus {duur_tekst(v.antwoord)}."]
+        if s == "kalender":
+            naam, lengte = MAANDEN[d["m"]]
+            return [f"{naam.capitalize()} heeft {lengte} dagen. Tel eerst tot het einde van de maand.", "Tel de dagen van de nieuwe maand erbij."]
+        if regels[1].startswith("="):   # geen sprong over een vol uur
+            return ["Hoeveel minuten liggen er tussen de twee uren?" if s == "duur" else "Tel de minuten erbij. In een uur zitten 60 minuten."]
+        sprong = "Spring eerst naar het volle uur."
+        if s == "duur":
+            return [sprong, "Hoeveel minuten is het dan nog?", "Tel de twee sprongen samen."]
+        return [sprong, "Tel dan de minuten die nog overblijven erbij."]
+
     def oplossing(self, v):
         d, s = v.data, v.data["soort"]
         if s == "kalender":
@@ -429,6 +461,23 @@ class Geld(_Grootheid):
         return [f"{d['na']} × € {geld(pa)} = € {geld(d['na'] * pa)} en {d['nb']} × € {geld(pb)} = € {geld(d['nb'] * pb)}.",
                 f"Samen: € {geld(v.antwoord)}."]
 
+    les = {("euro_naar_cent", "cent_naar_euro"): ("Euro en cent", "€ 4,25 = ? cent"),
+           "wisselgeld": ("Wisselgeld", "€ 13,45 betalen met € 20"),
+           "samen": ("Verschillende dingen samen", "3 appels en 2 peren"),
+           "winst": ("Winst en verlies", "12 ballen: kopen aan € 6, verkopen aan € 9")}
+
+    def les_uitleg(self, v, regels):
+        s = v.data["soort"]
+        if s == "euro_naar_cent":
+            return ["Hoeveel cent is 1 euro? Naar cent: maal.", "De komma schuift 2 plaatsen naar rechts."]
+        if s == "cent_naar_euro":
+            return ["Hoeveel cent is 1 euro? Naar euro: gedeeld door.", "De komma schuift 2 plaatsen naar links."]
+        if s == "wisselgeld":
+            return ["Trek de prijs af van wat je betaalt.", "Kijk na zoals aan de kassa: tel aan van de prijs tot het briefje."]
+        if s == "winst":
+            return [f"Hoeveel {'verlies' if v.data['verlies'] else 'winst'} is het voor één stuk?", "Dat is zo voor elk stuk: maal het aantal."]
+        return ["Eerst de ene soort: het aantal × de prijs.", "Dan de andere soort.", "Tel de twee bedragen samen."]
+
     def oplossing(self, v):
         d, s = v.data, v.data["soort"]
         if s == "stukken":
@@ -551,6 +600,21 @@ class Snelheid(_Grootheid):
         if s == "tijd":
             return ["tijd = afstand : snelheid", f"{km} : {d['v']} = {uren} u = {d['min']} min."]
         return ["snelheid = afstand : tijd", f"{omzetten}{km} : {uren} = {d['v']} km/u."]
+
+    les = {"afstand": ("Hoe ver?", "60 km/u, 30 min lang"),
+           "tijd": ("Hoelang?", "90 km aan 60 km/u"),
+           "snelheid": ("Hoe snel?", "45 km in 30 min"),
+           "omzetten": ("Van km/u naar m/s, en terug", "36 km/u = ? m/s")}
+
+    def les_uitleg(self, v, regels):
+        d, s = v.data, v.data["soort"]
+        if s == "omzetten":
+            return ["Een uur heeft 3600 seconden, en een km 1000 meter. Reken met 3600 : 1000. "
+                    + ("Naar m/s: gedeeld door." if d["richting"] == "naar_ms" else "Naar km/u: maal.")]
+        if s == "tijd":
+            return ["Tijd = afstand : snelheid. Zo krijg je uren.", "Zet de uren om in minuten: maal 60."]
+        regel = "Afstand = snelheid × tijd." if s == "afstand" else "Snelheid = afstand : tijd."
+        return ["Zet de minuten om in uren: deel door 60.", regel] if d["min"] % 60 else [regel]
 
     def oplossing(self, v):
         d, s = v.data, v.data["soort"]

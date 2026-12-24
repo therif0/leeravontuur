@@ -13,6 +13,7 @@ from ..getal import GetypteBreuk, fmt, fmt_breuk
 from ..klad import oplossing_van
 from ..modellen import Breukbalk, Breukbalken, Getallenlijn, Groepjes, Rasterveld, raster_tekst
 from ..onderwerp import Onderwerp, Vraag
+from ..tekeningen import Reep
 
 F = Fraction
 D = Decimal
@@ -31,6 +32,9 @@ def _kb(f):
     """Een breuk zoals in het klad: 7/4 (een heel getal zonder noemer)."""
     f = F(f)
     return str(f.numerator) if f.denominator == 1 else f"{f.numerator}/{f.denominator}"
+
+
+VEREENVOUDIG = "Vereenvoudig: deel de teller en de noemer door hetzelfde getal."
 
 
 def _ketting(*delen):
@@ -520,6 +524,27 @@ class Optellen(_Breuken):
     def xy(self, v):
         return F(v.data["x"]), F(v.data["y"])
 
+    les = {"gelijknamig": ("Zelfde noemer", "2/7 + 3/7"),
+           "ongelijknamig": ("Andere noemer", "1/2 + 1/3"),
+           "gemengd": ("Met helen erbij", "3 1/3 − 1 1/3")}
+
+    les_getekend = ("ongelijknamig",)
+
+    def les_tekening(self, v):
+        return Reep.voor(*self.xy(v)) if v.data["op"] == "+" else None
+
+    def les_uitleg(self, v, regels):
+        uit, vorige = [], ""
+        for i, tekst in enumerate(regels):
+            if " + " in tekst or " − " in tekst:   # nog een bewerking: herschrijven
+                uit.append("Zet de helen om in stukken: helen × noemer, en dan de teller erbij." if v.data["soort"] == "gemengd" and not i else
+                           "Maak de noemers gelijk. Zoek een getal dat in de tafel van allebei de noemers zit.")
+            else:
+                uit.append(VEREENVOUDIG if vorige == "som" else ("Zelfde noemer: tel de tellers op." if v.data["op"] == "+" else
+                           "Zelfde noemer: trek de tellers af.") + " De noemer blijft.")
+                vorige = "som"
+        return uit
+
     klad = "ja"
 
     def oplossing(self, v):
@@ -692,6 +717,23 @@ class BreukVan(_Breuken):
         if s == "nat_deel" and y.numerator == 1:
             regels.insert(0, f"Hoeveel keer past {_b(y)} in {_b(x)}? In 1 past {_b(y)} {y.denominator} keer.")
         return regels
+
+    les = {"van": ("Een breuk van een getal", "3/4 van 20"),
+           "maal_nat": ("Een getal × een breuk", "3 × 2/7"),
+           "maal_breuk": ("Een breuk × een breuk", "2/3 × 4/5"),
+           "deel_nat": ("Een breuk : een getal", "3/4 : 2"),
+           "nat_deel": ("Een getal : een breuk", "4 : 2/3"),
+           "deel_breuk": ("Een breuk : een breuk", "3/4 : 2/5")}
+
+    def les_uitleg(self, v, regels):
+        s = v.data["soort"]
+        if s == "van":
+            return ["De noemer zegt in hoeveel gelijke delen je verdeelt.", "De teller zegt hoeveel delen je neemt." if v.data["t"] > 1 else ""]
+        begin = {"maal_nat": ["Vermenigvuldig alleen de teller. De noemer blijft."],
+                 "maal_breuk": ["Teller × teller, en noemer × noemer."],
+                 "deel_nat": ["De stukken worden kleiner: vermenigvuldig de noemer."]}.get(
+            s, ["Delen door een breuk = maal het omgekeerde. Draai de tweede breuk om.", "Teller × teller, en noemer × noemer."])
+        return [*begin, *[VEREENVOUDIG] * (len(regels) - len(begin))]
 
     klad = "ja"
 

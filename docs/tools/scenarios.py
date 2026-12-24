@@ -768,7 +768,8 @@ def _(d):
 def _(d):
     wiskunde(d, 6, 9)
     d.toets("s")
-    d.wacht("Leerstof")
+    d.wacht("Wat wil je bekijken")
+    d.toets("Up", "Enter")                  # Alles op 1 blad: het laatste van de lijst
     d.foto("meetkunde-spiekbrief", "De leerstof van Formules (S in het menu)")
 
 

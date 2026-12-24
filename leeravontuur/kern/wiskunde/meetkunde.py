@@ -6,10 +6,11 @@ import hashlib
 import re
 from decimal import Decimal
 
-from ..getal import fmt, lees_getal
+from ..getal import fmt, fmt_groot, lees_getal
 from ..klad import oplossing_van
 from ..modellen import KOLOMLETTERS, Figuur, Hoek, Kaart, Ordenlijst, fmt_geheel, meerkeuze, orden_tekst
 from ..onderwerp import Onderwerp, Vraag
+from ..tekeningen import Driehoek, Parallellogram
 
 D = Decimal
 PI = D("3.14")
@@ -150,6 +151,20 @@ WOORDEN = {
     "kubus_opp": "6 × zijde × zijde", "cilinder_volume": "π × straal × straal × hoogte"}
 
 
+def _uitgerekend(som):
+    """Een formule met getallen, stap voor stap: '2 × (4 + 2)' → '2 × (4 + 2) = 2 × 6 = 12'. Eerst tussen haakjes, dan × en : van
+    links naar rechts."""
+    keten, getal = [som], lambda t: D(t.replace(",", "."))
+    while m := re.search(r"\(([^)]+)\)", som):
+        som = som.replace(m[0], fmt(sum(getal(x) for x in m[1].split(" + "))))
+        keten.append(som)
+    while len(delen := som.split(" ")) > 1:
+        a, op, b, *rest = delen
+        som = " ".join([fmt(getal(a) * getal(b) if op == "×" else getal(a) / getal(b)), *rest])
+        keten.append(som)
+    return " = ".join(keten)
+
+
 class Formules(_Meetkunde):
     id = "wiskunde.meetkunde.formules"
     naam = "Formules"
@@ -255,37 +270,69 @@ class Formules(_Meetkunde):
             "kubus_opp": lambda: 6 * g["z"] * g["z"], "cilinder_volume": lambda: PI * g["r"] * g["r"] * g["h"],
         }[soort]()
 
+    les = {("rechthoek_omtrek", "vierkant_omtrek"): ("Rechthoek en vierkant: omtrek", "rondom"),
+           ("rechthoek_opp", "vierkant_opp"): ("Rechthoek en vierkant: oppervlakte", "alles binnenin"),
+           "driehoek_opp": ("Driehoek", "oppervlakte"),
+           ("parallellogram_opp", "ruit_opp"): ("Parallellogram en ruit", "oppervlakte"),
+           "trapezium_opp": ("Trapezium", "oppervlakte"),
+           "veelhoek_omtrek": ("Regelmatige veelhoek", "omtrek"),
+           ("cirkel_omtrek", "cirkel_opp"): ("Cirkel", "omtrek en oppervlakte"),
+           ("balk_volume", "kubus_volume", "cilinder_volume"): ("Balk, kubus en cilinder: volume", "wat erin past"),
+           ("balk_opp", "kubus_opp"): ("Balk en kubus: oppervlakte", "alle zijvlakken samen")}
+
+    les_getekend = ("driehoek_opp", "parallellogram_opp")
+
+    def les_tekening(self, v):
+        recept = Driehoek if v.data["soort"] == "driehoek_opp" else Parallellogram
+        return recept.voor(D(v.data["b"]), D(v.data["h"]))
+
+    def les_uitleg(self, v, regels):
+        s = v.data["soort"]
+        formule = f"{FIGUREN[s][1].capitalize()} = {WOORDEN[s]}."
+        for cijfer, woord in ((" : 2", ", en dan de helft"), ("2 ×", "twee keer"), ("4 ×", "vier keer de"), ("6 ×", "zes keer")):
+            formule = formule.replace(cijfer, woord)     # in woorden: het cijfer is wat het kind zelf invult
+        if s == "balk_opp":
+            begin = ["Een zijvlak: lengte × breedte.", "Nog een zijvlak: lengte × hoogte.", "En het derde: breedte × hoogte.",
+                     "Elk zijvlak is er twee keer: aan de andere kant zit er nog zo een."]
+        elif not v.data.get("diameter"):
+            begin = [formule]
+        else:
+            begin = ["De straal is de helft van de diameter.", formule]
+        tussen = ["Reken eerst uit wat tussen haakjes staat." if "(" in vorige else "Reken van links naar rechts."
+                  for vorige in regels[len(begin) - 1:-2]]
+        return begin + tussen
+
     klad = "ja"
 
     def oplossing(self, v):
         if v.data["soort"] == "formule_woorden":
             return None
-        d, s, a = v.data, v.data["soort"], fmt(v.antwoord)
+        d, s = v.data, v.data["soort"]
         f = {k: fmt(D(w)) for k, w in d.items() if k in MATEN}
         if s == "balk_opp":
             vlakken = [D(d["l"]) * D(d["b"]), D(d["l"]) * D(d["h"]), D(d["b"]) * D(d["h"])]
             return oplossing_van(f"{f['l']} × {f['b']} = {fmt(vlakken[0])}", f"{f['l']} × {f['h']} = {fmt(vlakken[1])}",
                                  f"{f['b']} × {f['h']} = {fmt(vlakken[2])}",
-                                 f"2 × ({fmt(vlakken[0])} + {fmt(vlakken[1])} + {fmt(vlakken[2])}) = {a}")
+                                 _uitgerekend(f"2 × ({fmt(vlakken[0])} + {fmt(vlakken[1])} + {fmt(vlakken[2])})"))
         regel = {
-            "ruit_opp": f"{f.get('D')} × {f.get('d')} : 2 = {a}",
-            "veelhoek_omtrek": f"{f.get('n')} × {f.get('z')} = {a}",
-            "kubus_opp": f"6 × {f.get('z')} × {f.get('z')} = {a}",
-            "cilinder_volume": f"3,14 × {f.get('r')} × {f.get('r')} × {f.get('h')} = {a}",
-            "rechthoek_opp": f"{f.get('l')} × {f.get('b')} = {a}",
-            "rechthoek_omtrek": f"2 × ({f.get('l')} + {f.get('b')}) = {a}",
-            "vierkant_opp": f"{f.get('z')} × {f.get('z')} = {a}",
-            "vierkant_omtrek": f"4 × {f.get('z')} = {a}",
-            "driehoek_opp": f"{f.get('b')} × {f.get('h')} : 2 = {a}",
-            "parallellogram_opp": f"{f.get('b')} × {f.get('h')} = {a}",
-            "trapezium_opp": f"({f.get('B')} + {f.get('b')}) × {f.get('h')} : 2 = {a}",
-            "cirkel_omtrek": f"2 × 3,14 × {f.get('r')} = {a}",
-            "cirkel_opp": f"3,14 × {f.get('r')} × {f.get('r')} = {a}",
-            "balk_volume": f"{f.get('l')} × {f.get('b')} × {f.get('h')} = {a}",
-            "kubus_volume": f"{f.get('z')} × {f.get('z')} × {f.get('z')} = {a}",
+            "ruit_opp": f"{f.get('D')} × {f.get('d')} : 2",
+            "veelhoek_omtrek": f"{f.get('n')} × {f.get('z')}",
+            "kubus_opp": f"6 × {f.get('z')} × {f.get('z')}",
+            "cilinder_volume": f"3,14 × {f.get('r')} × {f.get('r')} × {f.get('h')}",
+            "rechthoek_opp": f"{f.get('l')} × {f.get('b')}",
+            "rechthoek_omtrek": f"2 × ({f.get('l')} + {f.get('b')})",
+            "vierkant_opp": f"{f.get('z')} × {f.get('z')}",
+            "vierkant_omtrek": f"4 × {f.get('z')}",
+            "driehoek_opp": f"{f.get('b')} × {f.get('h')} : 2",
+            "parallellogram_opp": f"{f.get('b')} × {f.get('h')}",
+            "trapezium_opp": f"({f.get('B')} + {f.get('b')}) × {f.get('h')} : 2",
+            "cirkel_omtrek": f"2 × 3,14 × {f.get('r')}",
+            "cirkel_opp": f"3,14 × {f.get('r')} × {f.get('r')}",
+            "balk_volume": f"{f.get('l')} × {f.get('b')} × {f.get('h')}",
+            "kubus_volume": f"{f.get('z')} × {f.get('z')} × {f.get('z')}",
         }[s]
         straal = f"{fmt(2 * D(d['r']))} : 2 = {f['r']}" if s.startswith("cirkel") and d.get("diameter") else ""
-        return oplossing_van(straal, regel)
+        return oplossing_van(straal, _uitgerekend(regel))
 
     def lees(self, tekst):
         return lees_getal(tekst)
@@ -697,6 +744,19 @@ class Schaal(_Meetkunde):
         return Vraag(self.id, f"{self.id}:schaal_zoeken:{schaal}:{cm}",
                      f"Op een kaart is {cm} cm in het echt {fmt(echt)} {eenheid}. Wat is de schaal? (typ bv. 1:500)",
                      D(schaal), data=d, verwacht_tekst=schaal_tekst(schaal))
+
+    les = {"naar_echt": ("Van de kaart naar het echt", "4 cm op 1 : 200"),
+           "naar_kaart": ("Van het echt naar de kaart", "8 m op 1 : 200"),
+           "schaal_zoeken": ("Zoek de schaal", "4 cm is in het echt 8 m")}
+
+    def les_uitleg(self, v, regels):
+        d = v.data
+        omzetten = f"Zet om naar {'cm' if d['soort'] != 'naar_echt' else d['eenheid']}: 1 {d['eenheid']} is {fmt_groot(D(d['per']))} cm."
+        if d["soort"] == "naar_echt":
+            return [f"Elke cm op de kaart is {fmt_groot(D(d['schaal']))} cm in het echt: maal.", omzetten]
+        if d["soort"] == "naar_kaart":
+            return [omzetten, f"Elke {fmt_groot(D(d['schaal']))} cm in het echt is 1 cm op de kaart: gedeeld door."]
+        return [omzetten, "Hoeveel cm in het echt is 1 cm op de kaart? Gedeeld door."]
 
     klad = "ja"
 

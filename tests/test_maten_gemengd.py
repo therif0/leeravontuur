@@ -142,7 +142,7 @@ class TestMatenGemengd(Basis):
         """Elke methode van een Onderwerp bestaat ook in Maten gemengd, behalve deze: die krijgen geen vraag. Komt er een bij, dan
         is deze test rood tot iemand kiest."""
         zonder_vraag = {"maak_met", "soort", "reeks_klaar", "parameters", "jaar_naam", "aangeboden", "jaar_voor", "kies_onderwerp",
-                        "lees", "groep_van_sleutel"}
+                        "lees", "groep_van_sleutel", "les_data", "les_soorten"}   # een les is er per onderwerp
         m = MatenMetEcht()
         ontbreekt = {n for n, f in vars(Onderwerp).items() if callable(f) and not n.startswith("__") and not hasattr(m, n)}
         self.assertEqual(ontbreekt, zonder_vraag)

@@ -41,6 +41,9 @@ SPIEKBRIEF = [
     ("  Btw: prijs met btw = prijs + het procent van de prijs (6 % of 21 %).", ""),
 ]
 
+PER_HONDERD = "Procent is per honderd: maal 100."
+
+
 def deel_regels(p, totaal):
     """p % van totaal als klad-regels, met dezelfde handige strategie als deel_uitleg."""
     deel, t = D(totaal) * D(p) / 100, D(totaal)
@@ -59,6 +62,19 @@ def deel_regels(p, totaal):
     if p % 10 == 0:
         return [f"{fmt(t)} : 10 = {fmt(t / 10)}", f"{p // 10} × {fmt(t / 10)} = {fmt(deel)}"]
     return [f"{fmt(t)} : 100 = {fmt(t / 100)}", f"{p} × {fmt(t / 100)} = {fmt(deel)}"]
+
+
+def deel_waarom(p):
+    """Wat er in elke regel van deel_regels gebeurt, zonder de getallen van de som."""
+    if p in (50, 25, 10, 1):
+        return [f"{p} % is {'de helft' if p == 50 else 'een vierde' if p == 25 else 'een tiende' if p == 10 else 'een honderdste'}."]
+    if p == 75:
+        return ["Zoek eerst 25 %: dat is een vierde.", "75 % is drie van die vierden."]
+    if p == 5:
+        return ["Zoek eerst 10 %: dat is een tiende.", "5 % is de helft van 10 %."]
+    if p % 10 == 0:
+        return ["Zoek eerst 10 %: dat is een tiende.", f"In {p} % past 10 % {p // 10} keer."]
+    return ["Zoek eerst 1 %: dat is een honderdste.", f"In {p} % past 1 % {p} keer."]
 
 
 def deel_uitleg(p, totaal):
@@ -296,6 +312,20 @@ class ProcentVan(_Procenten):
                     f"{f.numerator}/{f.denominator} = {pct}/100 = {pct} %."]
         return [deel_uitleg(pct, totaal)]
 
+    les = {"van": ("Procent van een getal", "30 % van 80"),
+           "geheel": ("Zoek het hele getal", "20 % is 12. Hoeveel is 100 %?"),
+           "welk_procent": ("Hoeveel procent is het?", "12 van 48")}
+
+    def les_uitleg(self, v, regels):
+        s, pct = v.data["soort"], v.data["pct"]
+        if s == "van":
+            return deel_waarom(pct)
+        if s == "welk_procent":
+            return ["Deel het stuk door het geheel.", PER_HONDERD]
+        g = math.gcd(pct, 100)
+        keer = f"Hoeveel keer past {g} % in 100 %? Zoveel keer neem je dat stuk."
+        return [f"Zoek eerst hoeveel {g} % is.", keer] if g != pct else [keer]
+
     klad = "ja"
 
     def oplossing(self, v):
@@ -409,6 +439,16 @@ class Korting(_Procenten):
         verschil = abs(D(d["nieuw"]) - d["oud"])
         return [f"Het verschil is € {geld(verschil)}. Vergelijk met de oude prijs: {geld(verschil)}/{d['oud']}.",
                 f"{geld(verschil)}/{d['oud']} = {d['pct']}/100 = {d['pct']} %."]
+
+    les = {"korting": ("Korting", "€ 80 met 25 % korting"),
+           "btw": ("Btw", "€ 50 zonder btw, 21 % btw"),
+           ("stijging", "daling"): ("Hoeveel procent duurder of goedkoper?", "van € 40 naar € 50")}
+
+    def les_uitleg(self, v, regels):
+        s = v.data["soort"]
+        if s in ("korting", "btw"):
+            return [*deel_waarom(v.data["pct"]), "Trek de korting af van de prijs." if s == "korting" else "Tel de btw bij de prijs."]
+        return ["Hoeveel verschillen de twee prijzen?", "Vergelijk met de oude prijs: deel daardoor.", PER_HONDERD]
 
     klad = "ja"
 
