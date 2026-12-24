@@ -10,7 +10,8 @@ from ..getal import fmt, fmt_groot, lees_getal
 from ..klad import oplossing_van
 from ..modellen import KOLOMLETTERS, Figuur, Hoek, Kaart, Ordenlijst, fmt_geheel, meerkeuze, orden_tekst
 from ..onderwerp import Onderwerp, Vraag
-from ..tekeningen import Driehoek, Parallellogram
+from ..tekeningen.meten import Harmonica
+from ..tekeningen.vormen import Driehoek, Parallellogram
 
 D = Decimal
 PI = D("3.14")
@@ -748,6 +749,11 @@ class Schaal(_Meetkunde):
     les = {"naar_echt": ("Van de kaart naar het echt", "4 cm op 1 : 200"),
            "naar_kaart": ("Van het echt naar de kaart", "8 m op 1 : 200"),
            "schaal_zoeken": ("Zoek de schaal", "4 cm is in het echt 8 m")}
+
+    les_getekend = ("naar_echt",)
+
+    def les_tekening(self, v):
+        return Harmonica.voor(v.data["schaal"], v.data["cm"]) if v.data["per"] == 100 else None
 
     def les_uitleg(self, v, regels):
         d = v.data

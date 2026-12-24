@@ -2,6 +2,20 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.51.0 — De tekeningen bewegen
+- **10 lessen erbij met een tekening.** Nu heeft elk van de 12 onderwerpen met *Kijk* en *Probeer* er minstens één:
+  - *Een getal dat bijna rond is* — een kikker die alleen ronde sprongen maakt, en dan een stukje terugspringt.
+  - *De helft* en *Het dubbel* — staven en losse stukjes, eerlijk verdeeld over 2 borden, of 2 keer neergelegd.
+  - *Een breuk van een getal* — een balk die in gelijke stukken breekt. *Procent van een getal* — een batterij met cellen.
+  - *Korting* — een schaar knipt een stuk van het prijskaartje. *Btw* — er wordt een stuk aan geplakt.
+  - *Verschillende dingen samen* — de komma is een muur: elke 100 cent klimt erover als 1 euro.
+  - *Hoe ver?* — een balk van tijd boven een weg, met een auto, een trein, een fietser of een wandelaar.
+  - *Van de kaart naar het echt* — elke cm op de kaart is een harmonica die je opentrekt.
+- **De getallen lichten op.** Eén voor één licht een getal op, samen met zijn plaats in de tekening. In *Probeer* zijn dat eerst de getallen die je al hebt, en het
+  gezochte getal pas als je het gevonden hebt. Een toets drukken mag altijd: je hoeft nooit te wachten.
+- **Sommige tekeningen bewegen:** de kikker springt, de staaf breekt, de trein rijdt. Staan de *Animaties* uit, dan staat alles meteen stil.
+- **9 bekende denkfouten erbij** met een eigen tekening, zoals 195 cent lezen als € 0,195, of de korting zelf betalen.
+
 ## 1.50.0 — Kijk en Probeer, nu met tekeningen
 - **Leerstof › Wiskunde: 11 onderwerpen erbij** met *Kijk* en *Probeer*: optellen en aftrekken, verdubbelen en halveren, breuken optellen, een breuk van een
   getal, procenten, korting en btw, tijd, geld, snelheid, formules en schaal. Samen met *Slim × en :* zijn het er 12.

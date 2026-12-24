@@ -10,7 +10,7 @@ from ..getal import decimalen, fmt
 from ..klad import DEEL, MAAL, MIN, PLUS, fout_pad, oplossing_van, stap
 from ..modellen import Oplossing
 from ..onderwerp import Onderwerp, Vraag
-from ..tekeningen import Meeuwen
+from ..tekeningen.getallen import Dubbel, Helft, Kikker, Meeuwen
 from . import inzicht as I
 
 D = Decimal
@@ -203,6 +203,13 @@ class PlusMin(Onderwerp):
            "splitsen": ("In stukken", "478 + 256"),
            "schakelen": ("Drie getallen: eerst een rond getal", "37 + 48 + 63"),
            "gelijk_verschil": ("Het verschil blijft gelijk", "74 − 28 = 76 − …")}
+
+    les_getekend = ("compenseren",)
+
+    def les_tekening(self, v):
+        d = v.data
+        schaal = Decimal(d["schaal"])
+        return Kikker.voor(d["a"], d["b"], d["rond"] / schaal, d["op"] == "+")
 
     def les_soorten(self, p):
         return ["compenseren", "splitsen", *p.get("handig", ())]
@@ -486,6 +493,11 @@ class DubbelHelft(Onderwerp):
            "helft": ("De helft", "de helft van 76"),
            "voud": ("Het drievoud, het viervoud, …", "het drievoud van 24"),
            ("van_helft", "van_voud"): ("Zoek het andere getal", "24 is de helft van …")}
+
+    les_getekend = ("dubbel", "helft")
+
+    def les_tekening(self, v):
+        return (Dubbel if v.data["soort"] == "dubbel" else Helft).voor(Decimal(v.data["getal"]))
 
     def les_uitleg(self, v, regels):
         s = v.data["soort"]

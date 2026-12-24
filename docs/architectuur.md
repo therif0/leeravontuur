@@ -683,11 +683,17 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   `Regel.uitleg`. `Invullen` kijkt na, en zet een ? in een latere regel voor een getal dat het kind nog zoekt (`rond_gat`). `terminal/schermen/les.py` tekent. Geen `Sessie`: het is geen oefening, er
   wordt niets bewaard. `curriculum.Onderwerp.leerstof(app, kr)` opent de les of het blad; ze geeft True als het kind wil oefenen, en wie ze opende,
   start dan de reeks. Een onderwerp erbij = `les` invullen; elke soort moet een `oplossing` hebben (`tests/test_les.py`).
-- **Tekeningen in Kijk en Probeer** (1.50.0): `kern/tekeningen.py`, een recept per les (`Meeuwen`, `Reep`, `Trein`, `Driehoek`, `Parallellogram`) dat per regel
-  een `Raster` van 66 × 14 vakjes (teken, kleurnaam, achtergrond) geeft. `Onderwerp.les_getekend` noemt de soorten en `les_tekening(v)` geeft het recept, of None
-  als de getallen er niet in passen (`les.voorbeeld` zoekt dan andere). Het recept geeft ook de uitleg, de hint, het gat per regel (`gaten`) en de bekende
-  denkfout. Elke soort heeft een eigen teken, niet alleen een kleur. `terminal/tekening.py` zet het op het scherm. Een regel met 2 beelden: het tweede komt
-  na 0,9 seconden vanzelf, zonder dat een toets moet wachten. `tests/test_tekeningen.py`.
+- **Tekeningen in Kijk en Probeer** (1.50.0, 1.51.0): `kern/tekeningen/`, een recept per les (`getallen.py`, `delen.py`, `meten.py`, `vormen.py`) op een `Raster`
+  van 66 × 14 vakjes (teken, kleurnaam, achtergrond; `basis.py`). `Onderwerp.les_getekend` noemt de soorten en `les_tekening(v)` geeft het recept, of None als
+  de getallen er niet in passen of als de tekening het gezochte getal toevallig toont (`Voorbeeld.verklapt`): `les.voorbeeld` zoekt dan andere. Het recept geeft
+  ook de uitleg, de hint, het gat per regel (`gaten`) en de bekende denkfout per regel (`denkfouten`, `fout_raster`). Elke soort heeft een eigen teken, niet
+  alleen een kleur. `terminal/tekening.py` zet het op het scherm.
+  - **Beelden en oplichten:** `film` = een regel met meer beelden. `delen(stap)` koppelt elk getal van de regel aan een deel van de tekening; wat binnen
+    `with g.deel("naam")` getekend wordt, hoort bij dat deel. `Voorbeeld.lichten(i, zoek)` zoekt de plaats van elk getal in de regel. `Les.maak_film` speelt
+    eerst de beelden (0,9 s) en dan de lichten (0,65 s), telkens als `Les.plaats` verandert; elke toets stopt de film en doet meteen zijn werk. Met de
+    instelling *Animaties* uit is er geen film.
+  - Een recept erbij: een subklasse van `Tekening` met `voor`, `teken`, `uitleg`, `hint` en `delen`, en `les_getekend` in het onderwerp. `tests/test_tekeningen.py`
+    kijkt dan vanzelf na of alles past, niets verklapt en elk getal oplicht.
 - **De leerstof naast een vraag vervaagt** (1.39.0, een proef; `kern/vervagen.py`): alleen een onderwerp met `Onderwerp.steun` ({soort: het
   geheugensteuntje}). Per soort vraag 4 stappen: open, met gaten, het steuntje, dicht. Een soort zonder `les` slaat de gaten over. `stand` berekent de stap uit
   de bewaarde antwoorden; er is dus geen eigen opslag. Elk antwoord bewaart in `extra`: `ls_soort`, `ls_stap`, `ls_spiek`, `ls_fout` (de eerste poging was

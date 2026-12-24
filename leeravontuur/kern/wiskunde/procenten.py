@@ -10,6 +10,7 @@ from ..getal import GetypteBreuk, fmt, lees_getal, telt
 from ..klad import oplossing_van
 from ..modellen import Honderdveld, Procentstrook
 from ..onderwerp import Onderwerp, Vraag
+from ..tekeningen.delen import Batterij, Prijskaartje
 
 D = Decimal
 F = Fraction
@@ -316,6 +317,11 @@ class ProcentVan(_Procenten):
            "geheel": ("Zoek het hele getal", "20 % is 12. Hoeveel is 100 %?"),
            "welk_procent": ("Hoeveel procent is het?", "12 van 48")}
 
+    les_getekend = ("van",)
+
+    def les_tekening(self, v):
+        return Batterij.voor(v.data["pct"], v.data["totaal"])
+
     def les_uitleg(self, v, regels):
         s, pct = v.data["soort"], v.data["pct"]
         if s == "van":
@@ -443,6 +449,11 @@ class Korting(_Procenten):
     les = {"korting": ("Korting", "€ 80 met 25 % korting"),
            "btw": ("Btw", "€ 50 zonder btw, 21 % btw"),
            ("stijging", "daling"): ("Hoeveel procent duurder of goedkoper?", "van € 40 naar € 50")}
+
+    les_getekend = ("korting", "btw")
+
+    def les_tekening(self, v):
+        return Prijskaartje.voor(v.data["prijs"], v.data["pct"], v.data["soort"] == "btw")
 
     def les_uitleg(self, v, regels):
         s = v.data["soort"]

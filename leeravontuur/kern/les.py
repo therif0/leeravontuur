@@ -58,11 +58,51 @@ def _lees(tekst):
     return (None if getal is None else Fraction(getal)), True
 
 
+@dataclass(frozen=True)
+class Licht:
+    """Een stuk van een regel dat samen met zijn deel van de tekening oplicht. deel = de naam in Raster.waar."""
+    van: int
+    tot: int
+    deel: str
+    gat: bool = False
+
+
 @dataclass
 class Voorbeeld:
     vraag: object
     regels: list
-    tekening: object = None   # kern/tekeningen.py: één tekening per regel, of niets
+    tekening: object = None   # kern/tekeningen/: één tekening per regel, of niets
+
+    def lichten(self, i, zoek=False):
+        """[Licht] van regel i, van links naar rechts. zoek = het kind zoekt het getal nog: het gat licht niet op."""
+        if not self.tekening:
+            return []
+        r, g, uit, vanaf = self.regels[i], self.tekening.raster(i, zoek=zoek), [], 0
+        for tekst, deel in self.tekening.delen(i):
+            if tekst is None:
+                if not r.gat:
+                    continue
+                stuk = Licht(*r.gat, deel, True)
+            else:       # het hele getal: niet de 5 van 25 of van 5,5
+                m = re.compile(rf"(?<![\d,]){re.escape(str(tekst))}(?![\d]|,\d)").search(r.tekst, vanaf)
+                if not m:
+                    continue
+                stuk = Licht(*m.span(), deel)
+            vanaf = stuk.tot
+            if g.cellen(deel) and not (zoek and stuk.gat):
+                uit.append(stuk)
+        return uit
+
+    def verklapt(self):
+        """Staat een getal dat het kind zoekt al in de tekening of in de tip, terwijl het niet in de regels staat? (toeval van de getallen)"""
+        gezien = set()
+        for i, r in enumerate(self.regels):
+            if r.gat and self.tekening:
+                mag = gezien | set(_GETAL.findall(r.tekst[:r.gat[0]] + " " + r.tekst[r.gat[1]:]))
+                if r.getal not in mag and r.getal in _GETAL.findall(self.tekening.raster(i, zoek=True).tekst() + " " + r.hint):
+                    return True
+            gezien |= set(_GETAL.findall(r.tekst))
+        return False
 
 
 @dataclass
@@ -72,7 +112,7 @@ class Invullen:
     getypt: dict = field(default_factory=dict)   # regel -> tekst
     juist: set = field(default_factory=set)
     getoond: set = field(default_factory=set)    # het kind vroeg het getal
-    denkfout: bool = False                       # het laatste getal was de denkfout die de tekening kan tonen
+    denkfout: int | None = None                  # de regel waar het laatste getal de denkfout was die de tekening kan tonen
 
     def __post_init__(self):
         self.plaatsen = [i for i, r in enumerate(self.voorbeeld.regels) if r.gat]
@@ -118,11 +158,11 @@ class Invullen:
         tekst = self.getypt.get(i, "")
         if i in self.juist or teken not in TEKENS or len(tekst) >= self.breedte or teken == " " and not tekst:
             return
-        self.denkfout = False
+        self.denkfout = None
         self.getypt[i] = tekst + ("−" if teken == "-" else "," if teken == "." and not self.voorbeeld.regels[i].is_uur else teken)
 
     def wis(self, i):
-        self.denkfout = False
+        self.denkfout = None
         if i not in self.juist:
             self.getypt[i] = self.getypt.get(i, "")[:-1]
 
@@ -135,14 +175,14 @@ class Invullen:
             return LEEG, "info"
         melding, tekening = self.voorbeeld.regels[i].kijk_na(tekst), self.voorbeeld.tekening
         if melding:
-            self.denkfout = bool(tekening) and tekening.is_denkfout(i, _lees(tekst)[0])
+            self.denkfout = i if tekening and tekening.is_denkfout(i, _lees(tekst)[0]) else None
             return melding, "info" if melding == EENVOUDIGER else "fout"
         self.juist.add(i)
         return self.slot()
 
     def toon(self, i):
         """Het kind vraagt het getal: dat mag altijd. Geeft de melding zoals kijk_na."""
-        self.denkfout = False
+        self.denkfout = None
         if i not in self.juist:
             self.getypt[i] = self.voorbeeld.regels[i].getal
             self.juist.add(i)
@@ -169,9 +209,10 @@ def voorbeeld(o, soort, leerjaar, vorige=None, rng=random):
     for _ in range(POGINGEN):
         v = o.maak(leerjaar, vermijd=vermijd, rng=rng, data=o.les_data(lid))
         tekening = o.les_tekening(v) if lid in o.les_getekend else None
-        if tekening or lid not in o.les_getekend:
-            break
-    return Voorbeeld(v, _regels(o, v, tekening), tekening)
+        vb = Voorbeeld(v, _regels(o, v, tekening), tekening)
+        if lid not in o.les_getekend or tekening and not vb.verklapt():
+            return vb
+    return Voorbeeld(v, _regels(o, v), None)
 
 
 def _regels(o, v, tekening=None):
