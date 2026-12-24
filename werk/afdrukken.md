@@ -4,7 +4,7 @@
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** fase 1, 2 en 3 zijn gebouwd (1.44.0), en fase 4: het logo (1.45.0) en de toets op papier met de verbetersleutel (1.46.0). Helemaal op papier: 123 onderwerpen; alleen op het scherm: 9. **Gestopt.**
-- **Wacht op de ontwikkelaar:** bladen afdrukken (docs/testlijst.md), en daarna "actie" voor fase 5 (de noodmap).
+- **Wacht op de ontwikkelaar:** bladen afdrukken (docs/testlijst.md), de vragen onder *Fase 5: het plan*, en "actie" voor de noodmap.
 - **Bewijs:** `tests/test_afdrukken.py`: elk onderwerp × leerjaar × niveau geeft een blad en komt met de code precies terug. Bladen als pdf bekeken.
 - **Valkuilen:** een nieuwe soort invoer beslis je in `kern/bladvorm.py`. Een andere volgorde of een extra trekking in `kern/blad.py` maakt oude codes
   onbruikbaar (het programma merkt dat en zegt het).
@@ -70,8 +70,8 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
    - De leraar stelt het logo (png of jpg) en de naam van de school één keer in. Het logo gaat mee in het bestand, dus geen internet nodig. Is er niets ingesteld, dan
      blijft er een leeg vak: voor een stempel of een sticker, of om zelf in te vullen.
    - De gegevens van het kind blijven lijnen om met de hand in te vullen. Later te kiezen: per kind al ingevuld.
-5. **De noodmap:** per klas een map met bladen voor een week en de antwoordbladen, op papier of op een USB-stick.
-6. **Resultaten invoeren:** de code typen en aanduiden wat fout was. Zo komt papier ook in het rapport.
+5. **De noodmap:** per klas een map met bladen voor een week en de antwoordbladen, op papier of op een USB-stick. Zie *Fase 5: het plan*.
+6. **Resultaten invoeren:** geparkeerd (de ontwikkelaar, 24/12). Een school houdt haar punten in eigen software bij; hij bekijkt eerst of een koppeling kan.
 
 ## Het logo
 De plaats staat er sinds 1.44.0 op elk blad: 40 × 20 mm, links bovenaan. Zonder logo blijft ze leeg, voor een stempel of een sticker. De eisen aan een logo:
@@ -127,6 +127,55 @@ Per vraag het antwoord, de punten en de stappen. Bovenaan de titel, het ID en *A
 5. Punten van papier invoeren in het rapport? *Aanbeveling: niet nu, dat is fase 6.*
 
 **Omvang:** 2 versies. Eerst het logo (1.45.0), dan de toets en de sleutel (1.46.0).
+
+## Fase 5: het plan (24/12, nog niet gebouwd)
+**Waarvoor:** de computers of het internet vallen uit, en de klas moet verder. Dan kan je ook niets meer maken. De noodmap ligt dus op voorhand klaar: bladen voor 5 dagen, met de
+antwoorden. Ze zegt niets over één kind; ze is voor een hele klas van hetzelfde leerjaar.
+
+### Wat de leraar doet
+*Ouder/leraar* › *Afdrukken* › **De noodmap**. Daar staan 4 keuzes, en alles staat al goed:
+
+| Keuze | Standaard |
+|---|---|
+| Leerjaar | dat van het eerste kind, zoals bij een blad |
+| Leerstof | alles van dat leerjaar; je vinkt uit wat de klas nog niet leerde |
+| Hoe moeilijk | gewoon |
+| Letters | gewoon |
+
+Enter maakt de map. Dat duurt enkele seconden (15 gemengde bladen: ongeveer 1,5 seconde, gemeten op 24/12).
+
+### Wat er in de map zit
+`Documenten/Leeravontuur/Noodmap/5de leerjaar/`, met 3 bestanden:
+- **`1 bladen.html`**: *Dag 1* tot *Dag 5*. Per dag 1 blad Wiskunde en 1 blad Taal, en op dag 2 en 4 ook 1 blad Frans. Dat zijn 12 bladen. *Dag 1* en niet *Maandag*,
+  want een panne begint op elke dag.
+- **`2 antwoorden.html`**: van elk blad de antwoorden met alle stappen, met *Alleen voor de leraar*. Apart, zodat je de bladen kan kopiëren zonder de antwoorden.
+- **`lees mij.txt`**: druk ze nu af, niet pas bij een panne; 1 keer afdrukken en dan kopiëren; op een USB-stick opent elke computer met een browser ze, ook zonder Leeravontuur.
+
+Vooraan in de antwoorden staat een **overzicht**: per dag de bladen, hun onderwerpen en hun code, en de datum waarop de map gemaakt is.
+
+### Goed om te weten
+- **Geen vraag 2 keer** in dezelfde map, en van een domein komt elke dag iets anders aan bod, zodat 5 dagen niet hetzelfde zijn.
+- **Alles is een gewoon blad**: zelfde kop, zelfde logo, zelfde code. Raakt er 1 kwijt, dan maakt *Een blad opnieuw* het nog eens.
+- **Opnieuw maken** vervangt de map, na een vraag. De keuzes (ook wat uitgevinkt is) blijven bewaard per leerjaar. Het scherm toont wanneer de map gemaakt is. Het programma
+  herinnert er nooit aan.
+- Staat er een map op een plaats die er niet meer is, dan verandert er niets en zegt het scherm dat.
+
+### In de code
+- `kern/noodmap.py`: van leerjaar en leerstof naar 5 dagen met `blad.Keuze`s (`blad.maak` doet de rest). Zonder HTML.
+- `papier/pagina.py`: veel bladen in 1 bestand (`_document` kan dat al), en het overzicht.
+- `terminal/schermen/noodmap.py`: het scherm, met het aanvinken dat er al is.
+- Geen migratie: de keuzes komen onder 1 nieuwe sleutel per leerjaar in `algemeen`.
+- De tests: 5 dagen per leerjaar; geen vraag 2 keer; niets van wat uitgevinkt is; geen antwoord in `1 bladen.html`; elke code geeft hetzelfde blad terug.
+
+### Vragen voor de ontwikkelaar
+1. **De leerstof.** In oktober heeft een klas nog niet alles geleerd. *Aanbeveling: aanvinken per domein (Breuken, Cijferen …), alles staat aan. Per onderwerp zou een te lange lijst zijn.*
+2. **Hoeveel per dag?** *Aanbeveling: 2 bladen, en 3 op de dagen met Frans. Dat is ongeveer een uur werk. Geen keuze: wie meer wil, maakt losse bladen bij.*
+3. **Frans in het 3de en 4de leerjaar?** *Aanbeveling: standaard alleen in het 5de en 6de. In het 3de en 4de staat het uit, en kan je het aanvinken.*
+4. **Ook voor ouders?** In de tabel hierboven staat *nee*, maar ouder en leraar delen nu 1 wachtwoord en 1 menu. *Aanbeveling: gewoon in Afdrukken zetten. Er zit niets in dat een ouder niet mag zien.
+   Splitsen we ouder en leraar later, dan verhuist ze.*
+5. **Een toets in de noodmap?** *Aanbeveling: nee. Een toets druk je apart af (fase 4), en ze hoort niet in een map die in de klas ligt.*
+
+**Omvang:** 1 versie (1.47.0).
 
 ## Fase 3: gebouwd (24/12, 1.44.0)
 **Anders dan het plan:** *hele uren, ook halve uren, ook kwartieren* in plaats van *enkel halve uren*. Bij getallen met veel cijfers staan de korte sommen in 2 of 3 kolommen in
