@@ -5,18 +5,22 @@
 ## Zo doe je de proef
 1. **Dag 0:** het kind tekent een eiland met een vuurtoren, en minstens 6 andere plaatsen. Zeg nog niets over het verhaal.
 2. **Elke oefendag**, na de eerste reeks: lees één bladzijde voor. Begin met *De vuurtoren*. Laat het kind daarna kiezen uit 2 plaatsen; jij neemt er
-   telkens 2 die nog niet gelezen zijn. Het zet een kruisje op zijn tekening.
+   telkens 2 die nog niet gelezen zijn. Het zet een kruisje op zijn tekening. Bewaar *Het huisje*, *De vogelrots* en *De uitkijkpost* voor het laatst:
+   die verklappen bijna de oplossing.
 3. **Zeg niet hoe het ging met de oefening.** Een slechte reeks geeft dezelfde bladzijde.
-4. **Na een week:** vraag niets. Kijk of het kind zelf naar de volgende bladzijde vraagt. Stop je na een week, vertel dan wel de afloop.
-5. **De afloop:** stel vóór de laatste bladzijde eerst de vraag. *Wie steekt elke avond de lamp aan?*
+4. **Na enkele dagen:** geef één bladzijde op papier om zelf te lezen, zonder de oplossing. Zo zie je of het om het verhaal gaat of om het voorlezen, en
+   het lijkt meer op hoe het in het programma zal zijn.
+5. **Na een week:** vraag niets. Kijk of het kind zelf naar de volgende bladzijde vraagt. Het heeft dan ongeveer de helft gehoord: wil het verder, ga dan
+   door tot het einde. Stop je na een week, vertel dan wel de afloop.
+6. **De afloop:** stel vóór de laatste bladzijde eerst de vraag. *Wie steekt elke avond de lamp aan?*
 
 **Schrijf op:** vroeg het zelf naar het vervolg? Welke bladzijde vertelde het verder aan iemand? Raadde het de oplossing, en wanneer? Ging het oefenen
 haastiger?
 
 ## Eerst: De vuurtoren
 Een boot zet je af op een onbekend eiland. *"Ik kom terug!"* roept de schipper. Gisterennacht zag je hier een licht. Je klimt naar boven in de vuurtoren.
-De lamp is uit, maar het glas is nog warm. Op de trap ligt een dikke laag stof. Er staat maar één paar voetstappen in: die van jou. **Wie stak de lamp
-aan?**
+De lamp is uit, maar het glas is nog warm. Binnenin zit een vreemd zwart staafje. Op de trap ligt een dikke laag stof. Er staat maar één paar
+voetstappen in: die van jou. **Wie stak de lamp aan?**
 
 *Echt waar: in Egypte stond meer dan 2000 jaar geleden al een vuurtoren van ongeveer 100 meter hoog.*
 
@@ -36,7 +40,7 @@ aangestoken. Ze geven licht, helemaal vanzelf. Je schrijft in je dagboek: *niet 
 
 ### De grot
 Met je zaklamp stap je een grot in. Achteraan ligt een meertje. Er zwemmen bleke vissen in, en ze hebben geen ogen. Waarom zouden ze? Het is hier altijd
-donker. Naast het water staan oude kisten met reserveglas voor de lamp. Ze zijn nog dicht, en er hangt spinrag over.
+donker. Naast het water staan oude kisten. *RESERVEGLAS VOOR DE LAMP*, staat erop. Ze zijn nog dicht, en er hangt spinrag over.
 
 *Echt waar: in grotten in Mexico leven vissen zonder ogen. Ze vinden hun weg zonder iets te zien.*
 
@@ -74,28 +78,30 @@ hersenen, en toch doet het iets op het juiste moment. Kan een ding dat ook?
 Het is middag, en toch wordt het donker. De maan schuift voor de zon! De vogels zwijgen. En kijk: de lamp van de vuurtoren springt aan, midden op de dag.
 Enkele minuten later is de zon terug, en gaat de lamp weer uit.
 
-*Echt waar: bij een zonsverduistering in 2017 stopten de bijen met vliegen zodra het helemaal donker was. Leerlingen hielpen dat ontdekken.*
+*Echt waar: bij een zonsverduistering in 2017 stopten de bijen met vliegen zodra het helemaal donker was. Leerlingen hielpen dat ontdekken. Kijk zelf
+nooit naar de zon zonder eclipsbril.*
 
 ### De kreek
 In het riet blinkt een fles met een brief erin. *Ik was hier 30 jaar wachter. Nu woon ik ver weg, aan de andere kant van de zee. Ik mis mijn eiland. Brandt
-mijn lamp nog altijd?* De wachter is het dus niet.
+mijn lamp nog altijd?*
 
-*Echt waar: in Australië vond iemand in 2018 een fles met een brief van 132 jaar oud.*
+*Echt waar: in Australië vond iemand in 2018 een fles met een brief van meer dan 130 jaar oud.*
 
 ## Als laatste: De boot
 *(Vraag eerst: wie steekt de lamp aan?)*
 
-Een toeter! De schipper is terug, met een boot vol gasflessen. *"Eén keer per jaar breng ik gas voor de lamp"*, zegt ze. *"En wie steekt ze aan?"* vraag je.
-Ze lacht. *"Niemand! In de lamp zit een zwart staafje. Overdag wordt het warm van de zon. Dan wordt het langer, en het duwt de kraan dicht. In het donker
-krimpt het, en gaat de kraan weer open. De zon doet het licht uit."* De lamp springt aan. Jij en de schipper varen naar huis. En ver op zee zie je nog een
-licht, waar op de kaart geen land staat …
+Een toeter! De schipper is terug, met een boot vol gasflessen. *"Eén keer per jaar breng ik gas voor de lamp"*, zegt ze. *"De flessen sluit ik beneden
+aan, dus naar boven ga ik nooit."* *"En wie steekt ze aan?"* vraag je. Ze lacht. *"Niemand! Zag je dat zwarte staafje? Overdag wordt het warm van de zon.
+Dan wordt het langer, en het duwt de kraan dicht. In het donker krimpt het, en gaat de kraan weer open. Een klein vlammetje dat altijd brandt, steekt het
+gas aan. De zon doet het licht uit."* De lamp springt aan. Jij en de schipper varen naar huis. En ver op zee zie je nog een licht, waar op de kaart geen
+land staat …
 
 *Echt waar: de Zweed Gustaf Dalén vond die kraan uit in 1907. Hij kreeg er de Nobelprijs voor. Eén van zijn kranen werkte van 1912 tot 1980.*
 
 ## De aanwijzingen
 | Plaats | Wat je er leert |
 |---|---|
-| De vuurtoren, het strand | er is hier niemand |
+| De vuurtoren, het strand | er is hier niemand; in de lamp zit een zwart staafje |
 | De warme bron | het lijkt een mens, maar het is de natuur |
 | Het bos, het moeras | iets kan vanzelf licht geven, of vanzelf reageren |
 | De grot, de kreek, het huisje | de wachter is weg, en niemand vervangt het glas |
@@ -115,7 +121,7 @@ licht, waar op de kaart geen land staat …
 | De vogelrots | [Countryfile](https://www.countryfile.com/animal-facts/birds/how-much-fish-puffins-carry) |
 | Het moeras | [BNNVARA Vroege Vogels](https://www.bnnvara.nl/vroegevogels/artikelen/zonnedauw-vleesetende-plant-van-nederland) |
 | De uitkijkpost | [Smithsonian Magazine](https://www.smithsonianmag.com/science-nature/busy-bees-take-break-during-total-solar-eclipses-180970502/) |
-| De kreek | [NPR](https://www.npr.org/sections/thetwo-way/2018/03/06/591177889/oldest-known-message-in-a-bottle-found-in-australia) |
-| De boot | [Nobelprijs: Gustaf Dalén](https://www.nobelprize.org/prizes/physics/1912/dalen/facts/) · [Wikipedia: Sun valve](https://en.wikipedia.org/wiki/Sun_valve) (Blockhusudden, 1912–1980) |
+| De kreek | [NPR](https://www.npr.org/sections/thetwo-way/2018/03/06/591177889/oldest-known-message-in-a-bottle-found-in-australia) · [National Geographic](https://www.nationalgeographic.com/history/article/oldest-message-in-a-bottle-australia-german-spd): 131 jaar en 223 dagen |
+| De boot | [Nobelprijs: Gustaf Dalén](https://www.nobelprize.org/prizes/physics/1912/dalen/facts/) · [Wikipedia: Sun valve](https://en.wikipedia.org/wiki/Sun_valve) (Blockhusudden, 1912–1980; het staafje en het vlammetje) |
 
 De bronnen zijn gevonden met een zoekmachine; de samenvattingen zijn gelezen, niet elke pagina zelf. Vóór fase 1 wordt elk weetje op de pagina nagelezen.
