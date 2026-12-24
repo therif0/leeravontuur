@@ -407,7 +407,7 @@ class Schermen(unittest.TestCase):
                 mock.patch.object(toetsdruk.openen, "toon", return_value=True):
             beelden = self.speel([*naar, ord("4"), ord("1"), ENTER, ord("2"), ENTER, ord("3"), ENTER])
             paden = sorted(Path(map_).rglob("*.html"))
-            self.assertEqual([x.name for x in paden], sorted(f"{w}-{p.id}.html" for w in toetsdruk.WAT))
+            self.assertEqual(sorted(x.name for x in paden), sorted(f"{w}-{p.id}.html" for w in toetsdruk.WAT))
             self.assertTrue(all("class=groot" in x.read_text("utf-8") for x in paden))
             with mock.patch.object(toetsdruk.openen, "bewaar", side_effect=PermissionError(13, "Geen toegang")):
                 fout = self.speel([*naar, ord("1"), ENTER, ESC])
