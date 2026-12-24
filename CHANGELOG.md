@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.49.0 — Mooiere avatars
+- **48 versieringen zijn opnieuw getekend:** haar, hoeden, brillen, ogen, oren, schmink, kleren en wat je in je hand houdt.
+- **Haar** valt nu rond het gezicht: lang haar tot op de schouders, vlechten met een strikje, een volle bos krullen.
+- **Haar en een hoed samen:** onder een pet of een muts komt het haar eruit. Kort haar kan er helemaal onder zitten. Bij een kroon, een krans, een koptelefoon
+  of een ruimtehelm blijft je haar te zien.
+- **De ruimtehelm** past nu rond het hele hoofd.
+- **De winkel onthoudt waar je was:** kom je met Esc terug uit *Haar*, dan staat de keuze nog op *Haar* en is ↓ meteen *Hoeden*. Bij *Versieringen*
+  gaat Esc één stap terug in plaats van twee.
+- Alles wat je al had, blijft van jou, met dezelfde naam. Alleen de tekening is nieuw. De prijzen blijven gelijk.
+
 ## 1.48.2 — Juist is juist, hoe je het ook typt
 Bij elk onderwerp nagekeken: wat gebeurt er als een kind het juiste antwoord op een andere manier typt?
 - **Een letter als antwoord:** bij een keuze met het woordje *a* of ploeg *D* koos die letter soms een andere optie. Nu staat zo'n woord bij de eigen letter.

@@ -151,21 +151,29 @@ class AvatarSchermen:
         self.met_tijd(kr, self.toonzaal)
 
     def toonzaal(self, kr):
+        categorieen = list(W.CATEGORIEEN.items())
+        k = 0   # Esc in een rek: terug op dezelfde plaats, dan is ↓ meteen de volgende
         while True:
-            categorieen = list(W.CATEGORIEEN.items())
             k = self.s.menu(kr, f"Wat wil je bekijken? (je hebt {met_eenheid(self.saldo(), 'punten')})",
                             [(naam, _items(sum(len(W.catalogus(l)) for l in lagen)))
-                             for naam, lagen in categorieen])
+                             for naam, lagen in categorieen], start=k)
             if k is None:
                 return
             naam, lagen = categorieen[k]
             if len(lagen) == 1:
                 self.rek(kr + [naam], lagen[0])
-                continue
-            sub = self.s.menu(kr + [naam], "Welke versiering wil je bekijken?",
-                              [(W.LAGEN[l], _items(len(W.catalogus(l)))) for l in lagen])
-            if sub is not None:
-                self.rek(kr + [naam, W.LAGEN[lagen[sub]]], lagen[sub])
+            else:
+                self.soorten(kr + [naam], lagen)
+
+    def soorten(self, kr, lagen):
+        """Een categorie met meer dan één soort (Versieringen): Esc in een rek gaat hierheen terug."""
+        k = 0
+        while True:
+            k = self.s.menu(kr, "Welke versiering wil je bekijken?",
+                            [(W.LAGEN[l], _items(len(W.catalogus(l)))) for l in lagen], start=k)
+            if k is None:
+                return
+            self.rek(kr + [W.LAGEN[lagen[k]]], lagen[k])
 
     def status(self, item, kast, bezit):
         if (item.laag, item.sleutel) in kast:
