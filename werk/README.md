@@ -55,7 +55,7 @@ bouwen, op hun gewone plaats.
 | [ouder-en-leraar.md](ouder-en-leraar.md) | voorstel (24/12): wie ziet wat in het rapport? Wacht op 4 antwoorden |
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de ontwikkelaar) |
 | [vaardigheidspunten.md](vaardigheidspunten.md) | fase 1 gebouwd in 1.22.0, de rest wacht (4/12: punten per vaardigheid zoals ELO, oefeningen passen zich aan; een grappige rang voor het kind, de echte punten voor de leerkracht) |
-| [avontuur.md](avontuur.md) | voorstel (24/12): het ontdekkersdagboek, een weetje per onderwerp dat je kent; wacht op 7 antwoorden |
+| [avontuur.md](avontuur.md) | in overleg (24/12): een eiland met een dagboek, één bladzijde per oefendag; fase 0 op papier met [avontuur-eiland.md](avontuur-eiland.md), daarna beslissen |
 | [vraagstukkenbouwer.md](vraagstukkenbouwer.md) | idee (24/12): ouder of leraar maakt een eigen wereld voor de vraagstukken; na de mijlpaal van de examens |
 
 ## Afgewerkt (`werk/afgewerkt/`)
