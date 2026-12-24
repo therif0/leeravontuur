@@ -10,6 +10,9 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 - **Een heel domein in één keer aanvinken:** met **D**, of met een klik op de titel van het domein.
 - **Verkleinwoord:** het programma keurde *leerlingetje* fout en leerde *tekeninkje*. Juist is *leerlingetje* en *tekeningetje*; de regel zegt nu dat de
   klemtoon net vóór -ing ligt (*ko-ning, koninkje*). Alle spellinglijsten en leesteksten zijn met een woordenlijst nagekeken.
+- **Tabellen en grafieken:** een thermometer toont hoogstens 40 °C (het kon 400 °C worden), en een plant wordt geen 4 meter hoog.
+- **Afdrukken:** de eenheid staat altijd naast haar lijn, en een blad met 2 grafieken naast elkaar past in de breedte.
+- Een code of een ID van een blad of toets met een vraag die nu anders is, maakt dat blad niet meer opnieuw; het programma zegt dat dan.
 - Een toets van vroeger blijft zoals ze was: dezelfde vragen, dezelfde nummers en hetzelfde ID. Een nieuwe toets kan je alleen openen op een computer
   met versie 1.48.0 of later.
 

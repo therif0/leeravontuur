@@ -23,7 +23,7 @@ STAVEN = [
      "Op welke dag las de klas de meeste boeken?", "Hoeveel boeken meer las de klas op {a} dan op {b}?"),
     ("Met de fiets naar school", DAGEN, "kinderen", "Hoeveel kinderen kwamen op {a} met de fiets?",
      "Op welke dag kwamen de meeste kinderen met de fiets?", "Hoeveel kinderen meer fietsten er op {a} dan op {b}?"),
-    ("Lievelingsfruit van de klas", ["appel", "peer", "banaan", "kiwi"], "kinderen",
+    ("Lievelingsfruit op school", ["appel", "peer", "banaan", "kiwi"], "kinderen",
      "Hoeveel kinderen kozen {a}?", "Welk fruit kozen de meeste kinderen?",
      "Hoeveel kinderen meer kozen {a} dan {b}?"),
     ("Punten op de quiz", ["A", "B", "C", "D", "E"], "punten", "Hoeveel punten haalde team {a}?",
@@ -38,6 +38,18 @@ LIJNEN = [
     ("Bezoekers van het zwembad", DAGEN, "bezoekers", "Hoeveel bezoekers kwamen er op {a}?",
      "Op welke dag kwamen de meeste bezoekers?", "Hoeveel bezoekers meer kwamen er op {a} dan op {b}?"),
 ]
+# het grootste streepje op de as dat nog echt kan: een staaf of een punt is hoogstens 8 streepjes hoog (40 °C, geen 400 °C)
+HOOGSTE_STAP = {"Temperatuur (°C)": 5, "Lengte van de plant (cm)": 20, "Gelezen boeken per dag": 10}
+
+
+def _met_stap(rijen, stappen, rng):
+    """Een onderwerp voor het diagram en een streepje op de as dat erbij past."""
+    rij, stap = rng.choice(rijen), rng.choice(stappen)
+    if stap > HOOGSTE_STAP.get(rij[0], stap):
+        rij = rng.choice([r for r in rijen if stap <= HOOGSTE_STAP.get(r[0], stap)])
+    return rij, stap
+
+
 MAKEN_RIJEN = 8  # zelf een staafdiagram (0.54): hoogstens 8 vakjes hoog, past in het vak Vraag in het kleinste venster
 KLASSEN = ["5A", "5B", "5C"]
 SPORTEN = ["lopen", "springen", "werpen"]
@@ -93,8 +105,8 @@ class Grafieken(Onderwerp):
     vast = ("soort",)
 
     def _diagram(self, p, rng, soort):
-        titel, labels, eenheid, t_waarde, t_meeste, t_verschil = rng.choice(STAVEN if soort == "staaf" else LIJNEN)
-        stap = rng.choice(p["stappen"])
+        rij, stap = _met_stap(STAVEN if soort == "staaf" else LIJNEN, p["stappen"], rng)
+        titel, labels, eenheid, t_waarde, t_meeste, t_verschil = rij
         n = len(labels)
         vraag = rng.choice(p["vragen"])
         groeit = titel.startswith("Lengte")  # de plant groeit: elke week langer
@@ -144,8 +156,7 @@ class Grafieken(Onderwerp):
         """W9 (0.54): zelf een staafdiagram maken op het rasterveld. De gegevens staan in de vraag; elk vakje is één
         streepje van de as (stap); het kind kleurt elke staaf van onder naar boven. Alleen labels van 2 tekens (de
         dagen, de teams): die passen onder een kolom."""
-        titel, labels, eenheid = rng.choice([(t, lab, e) for t, lab, e, *_ in STAVEN if all(len(x) <= 2 for x in lab)])
-        stap = rng.choice(p["stappen"])
+        (titel, labels, eenheid, *_), stap = _met_stap([r for r in STAVEN if all(len(x) <= 2 for x in r[1])], p["stappen"], rng)
         while True:
             hoogtes = [rng.randint(1, MAKEN_RIJEN) for _ in labels]
             if len(set(hoogtes)) > 2:

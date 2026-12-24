@@ -114,7 +114,8 @@ class ElkeToetsKlopt(unittest.TestCase):
     def onderwerpen_kloppen(self, t, rng):
         """Door elkaar: elk onderwerp met genoeg vragen in elk deel. Per onderwerp: elk onderwerp in één stuk, ook voor het kind."""
         if t.matrijs.volgorde == M.GEMENGD:
-            self.assertTrue(RC.overal(t))
+            self.assertEqual(len(RC.delen(t)), min(t.matrijs.delen, len(t.stukken)))
+            self.assertTrue(RC.overal(RC.delen(t)))
         elif t.matrijs.volgorde == M.PER_ONDERWERP:
             self.assertEqual([s.regel for s in t.stukken], sorted(s.regel for s in t.stukken))
             vragen = dict(t.vragen)

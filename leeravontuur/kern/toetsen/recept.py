@@ -285,13 +285,13 @@ def orden(toets, zaad):
 
 
 def _door_elkaar(toets, rng):
-    """Elk onderwerp verspreid over elk deel, en elk deel begint met 2 makkelijke vragen. `delen` knipt op de duur, dus we proberen
-    tot elk onderwerp met genoeg vragen ook echt in elk deel staat."""
+    """Elk onderwerp verspreid over elk deel, en elk deel begint met 2 makkelijke vragen: daarvoor moet `delen` net tussen de bakken
+    knippen, dus we proberen tot dat zo is."""
     eerste = None
     for _ in range(POGINGEN):
-        bakken = [_verspreid(bak, rng) for bak in _verdeel(toets, rng)]
-        t = Toets(toets.matrijs, tuple(s for bak in bakken for s in _makkelijk_eerst(bak)))
-        if overal(t):
+        bakken = [tuple(_makkelijk_eerst(_verspreid(bak, rng))) for bak in _verdeel(toets, rng)]
+        t = Toets(toets.matrijs, tuple(s for bak in bakken for s in bak))
+        if delen(t) == tuple(filter(None, bakken)):
             return t
         eerste = eerste or t
     return eerste
@@ -324,16 +324,22 @@ def _verspreid(stukken, rng):
     return [stukken[p] for _, p in sorted(waar)]
 
 
-def overal(toets):
+def overal(per_deel):
     """Staat elk onderwerp dat genoeg vragen (of teksten) heeft, in elk deel?"""
-    per_deel, telt = [{s.regel for s in d} for d in delen(toets)], Counter(s.regel for s in toets.stukken)
-    return len(per_deel) == toets.matrijs.delen and all(r in d for r, n in telt.items() if n >= len(per_deel) for d in per_deel)
+    telt = Counter(s.regel for d in per_deel for s in d)
+    return all(any(s.regel == r for s in d) for r, n in telt.items() if n >= len(per_deel) for d in per_deel)
 
 
 def delen(toets):
-    """De stukken per deel, voor iedereen dezelfde. Elk deel duurt ongeveer even lang; een tekst wordt nooit geknipt."""
+    """De stukken per deel, voor iedereen dezelfde. Elk deel duurt ongeveer even lang; een tekst wordt nooit geknipt. Staan de
+    onderwerpen door elkaar, dan komt elk onderwerp in allebei de delen."""
     n, uit, al = toets.matrijs.delen, [[]], 0
     totaal = R.van_toets(toets)
+    if toets.matrijs.volgorde == M.GEMENGD and n == 2:
+        duren = [R.van_stuk(s) for s in toets.stukken]
+        for i in sorted(range(1, len(duren)), key=lambda i: (abs(sum(duren[:i]) - totaal / 2), i)):
+            if overal(knip := (toets.stukken[:i], toets.stukken[i:])):
+                return knip
     for s in toets.stukken:
         duur = R.van_stuk(s)
         if len(uit) < n and uit[-1] and al + duur / 2 > totaal * len(uit) / n:

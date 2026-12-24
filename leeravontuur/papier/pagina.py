@@ -32,7 +32,7 @@ CSS = """
 @page{size:A4;margin:0}*{box-sizing:border-box}
 body{margin:0;font:12pt/1.4 "DejaVu Sans",Verdana,Arial,sans-serif;color:#000;background:#fff}
 body.groot{font-size:15pt}
-table.blad{width:210mm;margin:0 auto;border-collapse:collapse}table.blad>*>tr>td{padding:0 15mm}
+table.blad{width:210mm;table-layout:fixed;margin:0 auto;border-collapse:collapse}table.blad>*>tr>td{padding:0 15mm}
 .boven{height:12mm}.onder{height:17mm}
 .overzicht{width:100%;border-collapse:collapse;margin:4mm 0}.overzicht td,.overzicht th{border:.2mm solid #000;padding:1.5mm 2mm;text-align:left;vertical-align:top}.overzicht td:first-child,.overzicht td:last-child{white-space:nowrap}
 footer span+span{float:right}footer{position:fixed;left:50%;margin-left:-90mm;width:180mm;bottom:7mm;
@@ -44,7 +44,7 @@ h1{font-size:1.45em;line-height:1.2;margin:0}header p{margin:.5mm 0 0;font-size:
 .logo{width:""" + f"{LG.BREED}mm;height:{LG.HOOG}mm" + """;display:flex;align-items:center}.logo img{max-width:100%;max-height:100%}
 .logo.leeg{border:.2mm dashed #888;border-radius:1mm;color:#888;font-size:8.5pt;justify-content:center}
 h2 span{font-weight:normal}h2{font-size:1em;line-height:1.3;margin:5mm 0 2.5mm;break-inside:avoid;break-after:avoid}
-.g>*+*,.g+.g{margin-top:4.5mm}.g2{display:grid;gap:4.5mm 9mm;grid-template-columns:1fr 1fr}.g2>*{margin:0!important}.g3{grid-template-columns:1fr 1fr 1fr;gap:6mm 4mm}
+.g>*+*,.g+.g{margin-top:4.5mm}.g2{display:grid;gap:4.5mm 9mm;grid-template-columns:1fr 1fr}.g2>*{margin:0!important;min-width:0}.g3{grid-template-columns:1fr 1fr 1fr;gap:6mm 4mm}
 .dril{display:grid;gap:.4mm 1mm;font-size:10.5pt}.dril>*{margin:0!important}.dril .v{height:7.9mm;gap:2mm;white-space:nowrap}.dril .v>b{font-size:8pt;font-weight:normal;min-width:5.5mm}
 .dril .gat{height:6.5mm}.dril.wijd .v{height:14mm}.groot .dril{font-size:13pt}
 svg.tek{display:block;max-width:100%;height:auto;margin:1.5mm 0 0}.antwoorden svg.tek{margin:1mm 0}
@@ -54,7 +54,7 @@ svg.tek{display:block;max-width:100%;height:auto;margin:1.5mm 0 0}.antwoorden sv
 .kop2{display:flex;gap:8mm;align-items:center}.kop2>div:first-child{flex:1}.score{border:.5mm solid #000;border-radius:1mm;width:36mm;height:14mm;display:flex;align-items:flex-end;justify-content:flex-end;padding:1.5mm 3mm;font-size:1.15em}
 .tekenen{margin-top:14mm;break-inside:avoid}.tekenen i{display:inline-block;width:80mm;border-bottom:.3mm solid #000}
 .gat{display:inline-block;border-bottom:.3mm solid #000;height:9mm;width:var(--gat,32mm);max-width:100%;vertical-align:baseline}
-.heel{white-space:nowrap}.klein{width:18mm!important}.kies .gat,.lees .gat,.vb .gat{height:1.3em;width:24mm}
+.heel{display:inline-flex;align-items:baseline;max-width:100%;white-space:pre}.heel .gat{min-width:0}.klein{width:18mm!important}.kies .gat,.lees .gat,.vb .gat{height:1.3em;width:24mm}
 .regel{display:block;border-bottom:.3mm solid #000;height:12mm}.ruimte{height:45mm}
 ul{list-style:none;margin:1mm 0 0;padding:0}li{padding:.5mm 0}ul.naast{display:flex;flex-wrap:wrap;gap:0 10mm}
 pre{font:.95em/1.25 "DejaVu Sans Mono",Consolas,monospace;margin:1.5mm 0}
@@ -76,7 +76,7 @@ table.blad+table.blad{break-before:page}.antwoorden{font-size:10.5pt}.antwoorden
 @media print{.scherm{display:none}}
 @media screen{footer{position:static;margin:0 auto 8mm}}
 """
-GAT_EENHEID = re.compile(re.escape(BV.GAT) + r"( [^\s_]{1,3}(?=\s|$))?")      # een korte eenheid blijft naast haar lijn staan
+GAT_EENHEID = re.compile(re.escape(BV.GAT) + r"( [^\s_]{1,3}(?=\s|$)| [^\s_]{4,12}$)?")      # de eenheid blijft naast haar lijn staan
 BREUK = re.compile(r"(\d[\d\u00a0\u202f ]*|\?)/(\d[\d\u00a0\u202f ]*\d|\d|\?)")
 
 

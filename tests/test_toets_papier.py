@@ -48,6 +48,19 @@ class OpPapier(unittest.TestCase):
                 self.assertEqual(blad.count('class="pt"'), len(items))
                 self.assertIn(f'<div class="score">/ {p.punten}</div>', blad)
 
+    def test_grafieken_kunnen_echt(self):
+        """Hoogstens 40 °C, een plant tot 160 cm en 80 boeken per dag, in elk leerjaar. De eenheid blijft naast haar lijn."""
+        meest = {"°C": 40, "cm": 160, "boeken": 80}
+        gezien = set()
+        for leerjaar in ("3", "4", "5", "6", "m1", "m2"):
+            for zaad in range(150):
+                v = M.maak(M.Regel("wiskunde.data.grafieken"), leerjaar, M.NORMAAL, zaad)
+                if v.eenheid in meest and v.data["vraag"] != "samen":
+                    gezien.add(v.eenheid)
+                    self.assertLessEqual(max(v.data["waarden"]), meest[v.eenheid], v.sleutel)
+        self.assertEqual(gezien, set(meest))
+        self.assertIn('class="heel"><span class="gat"></span> bezoekers</span>', pagina._t(BV.GAT + " bezoekers"))
+
     def test_door_elkaar_en_per_onderwerp(self):
         """Dezelfde nummers als op het scherm, in elke volgorde. Door elkaar staat elk onderwerp in beide delen; per onderwerp zijn er
         minder opdrachten."""
@@ -60,7 +73,7 @@ class OpPapier(unittest.TestCase):
             self.assertEqual(nummers(sleutel.replace("<div><strong>", "<div>")), [n for d in p.delen for n in sorted(i.nr for i in d.items)])
             koppen[volgorde] = sum(len(d.groepen) for d in p.delen)
             if volgorde == M.GEMENGD:
-                self.assertTrue(recept.overal(t))
+                self.assertTrue(recept.overal(recept.delen(t)))
         self.assertGreater(koppen[M.GEMENGD], koppen[M.PER_ONDERWERP])
 
     def test_geen_antwoord_op_de_toets(self):
