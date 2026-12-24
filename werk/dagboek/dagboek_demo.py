@@ -11,7 +11,7 @@
 Kleuren zijn altijd nummers uit het xterm-256-palet. Een pixel is een half teken: ▀ met een kleur boven en een kleur onder.
 Dit is een voorbeeld van het ontwerp, geen module voor in het programma.
 """
-import json, math, random, re, sys, textwrap, time, unicodedata
+import json, math, os, random, re, sys, textwrap, time, unicodedata
 from pathlib import Path
 
 MAP = Path(__file__).resolve().parent
@@ -115,12 +115,12 @@ class Scherm:
 KB, KH = 116, 48                 # de kaart in pixels = 116 x 24 tekens
 # plaats: midden op de kaart in pixels, kleur van de grond, letter in ASCII, verschuiving van naam (rijen, kolommen) en figuurtje (pixels)
 PLAATS = {
-    "vuurtoren": (95, 8, 242, "^", (3, 0), (6, 0)), "strand": (18, 30, 180, ".", (1, 0), (0, -5)),
-    "bos": (44, 14, 22, "T", (2, 0), (-8, 0)), "grot": (70, 16, 240, "^", (2, 0), (-8, 0)),
-    "bron": (56, 26, 65, "o", (2, 0), (6, 0)), "huisje": (88, 21, 64, ":", (2, 0), (7, -1)),
-    "wrak": (12, 17, 180, ".", (2, 0), (7, -1)), "vogelrots": (106, 27, 244, "^", (2, 0), (-1, -7)),
-    "moeras": (37, 27, 29, '"', (2, 0), (7, -1)), "uitkijkpost": (75, 7, 95, "n", (3, 0), (-7, 0)),
-    "kreek": (65, 37, 23, "=", (2, 0), (7, -1)), "boot": (97, 38, 137, ".", (2, 0), (7, 0)),
+    "vuurtoren": (95, 8, 242, "^", (3, 0), (11, 0)), "strand": (18, 30, 180, ".", (1, 0), (7, 9)),
+    "bos": (44, 14, 22, "T", (2, 0), (0, -8)), "grot": (70, 16, 240, "^", (2, 0), (-10, 0)),
+    "bron": (56, 26, 65, "o", (2, 0), (1, -8)), "huisje": (88, 21, 64, ":", (2, 0), (0, 10)),
+    "wrak": (12, 17, 180, ".", (2, 0), (0, -8)), "vogelrots": (106, 27, 244, "^", (2, 0), (4, -8)),
+    "moeras": (37, 27, 29, '"', (2, 0), (-3, -7)), "uitkijkpost": (75, 7, 95, "n", (3, 0), (-9, 0)),
+    "kreek": (65, 37, 23, "=", (2, 0), (-11, 0)), "boot": (97, 38, 137, ".", (2, 0), (-4, -7)),
 }
 ICOON = {
     "vuurtoren": (("  rr  ", " rrrr ", " gggg ", " wwww ", "  ww  ", "  rr  ", "  ww  ", " wrrw ", " wwww "), dict(r=131, g=236, w=253)),
@@ -136,7 +136,8 @@ ICOON = {
     "kreek": (("r      r", "r r  r r", "wwggkwww", "wwwwwwww", " wwwwww "), dict(r=101, w=67, g=72, k=180)),
     "boot": (("    w   ", "   ww   ", "   ww   ", "rrrrrrrr", " rrrrrr "), dict(w=253, r=131)),
 }
-FIGUUR = ((" zzzzz ", "zrrrrrz", "zgwgwgz", "zgggggz", " zbbbz ", " zbbbz ", " zpzpz "), dict(z=16, r=167, g=41, w=255, b=220, p=253))
+# voorbeeld: uitkomst van avatar.teken_klein (14 x 10), het midden van het lijf is punt (8, 5)
+FIGUUR = (('              ', '      aaaa    ', '     abbbbaa  ', '     abbbbbca ', '    acdededca ', ' a aacdadadca ', 'afafacdddddgga', 'afffacahhhabga', 'afifaaahahaaa ', ' aaa   a a    '), {'a': 233, 'b': 167, 'c': 88, 'd': 41, 'e': 231, 'f': 209, 'g': 214, 'h': 29, 'i': 235})
 MAAN = 7, 7, 5
 
 
@@ -211,7 +212,7 @@ def kaart_pixels(bezocht, zee=True, route=None, figuur=None):
     _stempel(p, 106, 2, ("   i   ", "  iii  ", "   i   ", " z i z ", "iiiiiii", " z i z ", "   i   ", "   i   "), {"i": INKT, "z": STIP})
     if figuur:
         x, y = (PLAATS[figuur][0] + PLAATS[figuur][5][0], PLAATS[figuur][1] + PLAATS[figuur][5][1]) if isinstance(figuur, str) else figuur
-        _stempel(p, x - 3, y - 3, *FIGUUR)
+        _stempel(p, x - 8, y - 5, *FIGUUR)
     return p
 
 
@@ -449,7 +450,7 @@ def _vakken(bezocht):
         k = max(4, min(114 - len(t), 2 + x + dk - len(t) // 2))
         vak[n] = {(2 + y // 2 + dr, i) for i in range(k - 1, k + len(t) + 1)}
     x, y, *_r, (fx, fy) = PLAATS[bezocht[-1]]
-    vak["figuurtje"] = {(2 + j // 2, 2 + i) for j in range(y + fy - 3, y + fy + 4) for i in range(x + fx - 3, x + fx + 4)}
+    vak["figuurtje"] = {(2 + j // 2, 2 + i) for j in range(y + fy - 5, y + fy + 5) for i in range(x + fx - 8, x + fx + 6)}
     return vak
 
 
@@ -502,6 +503,8 @@ def toon(naam):
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    if os.name == "nt":
+        os.system("")   # het oude Windows-venster (conhost) zet zo de kleurcodes aan
     wat = sys.argv[1] if len(sys.argv) > 1 else ""
     if wat == "lijst":
         print("\n".join(SCHERMEN))

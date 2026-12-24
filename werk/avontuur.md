@@ -28,7 +28,8 @@ Het ontwerp van de schermen staat in [dagboek/](dagboek/dagboek-schermen.md), om
 3. Het kind kiest waar het de volgende keer naartoe gaat, uit 2 plaatsen. De andere blijft op de kaart. Er gaat dus geen verhaal verloren.
 4. **Elk eiland heeft één open vraag** (*wie steekt de lamp aan?*). De aanwijzingen staan verspreid, en de laatste bladzijde geeft het antwoord.
 5. **De eerste en de laatste bladzijde liggen vast, de andere niet.** Elke bladzijde ertussen moet dus kloppen in elke volgorde: ze verwijst alleen
-   naar de eerste.
+   naar de eerste. Eén uitzondering: *Het huisje*, *De vogelrots* en *De uitkijkpost* verklappen bijna de oplossing. Je kan ze pas kiezen als er geen 2
+   andere plaatsen meer over zijn.
 
 ```
 ╭─┤ Dagboek ├────────────────────────────────────────────────────────────────╮
@@ -68,7 +69,7 @@ Het ontwerp van de schermen staat in [dagboek/](dagboek/dagboek-schermen.md), om
 ## Klaar als
 - Een test bewaakt dat er tijdens een vraag niets van het eiland of het dagboek op het scherm staat.
 - Een reeks met alleen fouten geeft dezelfde bladzijde als een reeks zonder fouten.
-- **Elke route** bezoekt elke plaats één keer en komt uit bij de laatste bladzijde.
+- **Elke route** bezoekt elke plaats één keer, houdt de 3 plaatsen van regel 5 voor het laatst en komt uit bij de laatste bladzijde.
 - Elke bladzijde past in 120×30 en ook met `--ascii`, en elk weetje heeft een bron.
 - Het testkind maakt niet meer fouten en antwoordt niet sneller dan ervoor. Anders haast het zich naar het verhaal.
 - Het testkind vraagt zelf hoe het verdergaat.

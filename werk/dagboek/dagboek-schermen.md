@@ -64,12 +64,13 @@ In het programma krijgt alles buiten een beeld of de kaart een **rol** uit `term
 Nagekeken met een nabootsing van 3 soorten kleurenblindheid (rood, groen, blauw): de kaart, de vuurtoren, het bos en het moeras blijven duidelijk.
 
 ## Genoeg kleurparen
-Een terminal geeft een kleur op een achtergrond als een *paar*. De volledige kaart vraagt er 138, en met de lamp aan 142. Het programma houdt de eerste 40 voor
+Een terminal geeft een kleur op een achtergrond als een *paar*. De volledige kaart vraagt er 146, en met de lamp aan 148. Het programma houdt de eerste 40 voor
 zichzelf (`_EERSTE` in `thema.py`), dus op een terminal met 256 paren zijn er 216 vrij. `nieuw_beeld()` begint pas opnieuw als meer dan de helft op is: na een
 paar bladzijden is er dan te weinig over voor de kaart, en verliezen de laatste pixels hun kleur.
 
 **Oplossing:** teken zuinig. Bestaat het omgekeerde paar al, gebruik dan `▄`. Zijn boven en onder gelijk, zet dan een spatie. Zo vraagt geen enkel scherm er meer
-dan 95, en dat past altijd. `controle` telt ze. Nog na te kijken op een echte Windows-computer.
+dan 98 (met dit figuurtje; met een andere avatar enkele meer of minder), en dat past. `controle` telt ze.
+De kaart is op 24/12 bekeken op Windows: goed in Windows Terminal. In het programma zelf nog na te kijken.
 
 ## De regels van de kaart
 1. Elke pixel land hoort bij de dichtste plaats (`LAND`). Daardoor klopt de kaart bij elke volgorde. `controle` loopt 400 willekeurige wegen van 12 dagen:
@@ -98,8 +99,9 @@ komt er zonder kleur, met maar 8 kleuren, of met minder dan 256 kleurparen.
 
 ## Nog te kiezen
 1. **Zee of nacht als achtergrond van de kaart?** Aanbeveling: zee. Je ziet op dag 1 al dat het een eiland is, en het is dag, dus de lamp is uit.
-2. **De kleuren van het figuurtje:** vast, of die van de eigen avatar? Aanbeveling: die van de avatar.
-3. **Komen het huisje, de vogelrots en de uitkijkpost laat** (regel 10)? Aanbeveling: ja. In [avontuur.md](../avontuur.md) staat nu nog *elke volgorde*.
+2. **De kleuren van het figuurtje:** vast, of die van de eigen avatar? Aanbeveling: die van de avatar. Dat kan sinds 1.49.0: `teken_klein` in `kern/avatar.py`
+   (14 × 10 pixels, het midden van het lijf is punt 8, 5). Het voorbeeld toont zo'n avatar, met een poes.
+3. **Komen het huisje, de vogelrots en de uitkijkpost laat** (regel 10)? Aanbeveling: ja. Zo staat het nu ook in [avontuur.md](../avontuur.md).
 4. **Een bladzijde die niet gelezen is:** komt er de volgende dag nog een bij? Aanbeveling: nee, er wacht er hoogstens één. Er gaat niets verloren, het verhaal
    duurt alleen langer.
 5. **Een groter venster** (tot 120 × 40): groeit het beeld mee? Aanbeveling: nee, het scherm blijft 30 rijen hoog en staat in het midden.
@@ -278,18 +280,18 @@ De kaart is 116 × 48 pixels en begint op rij 2, kolom 2.
 
 | Plaats | Midden (pixel x, y) | Grond | Naam: rijen eronder | Figuurtje: verschuiving in pixels | ASCII |
 |---|---|---|---|---|---|
-| De vuurtoren | 95, 8 | 242 | 3 | 6, 0 | `^` |
-| Het strand | 18, 30 | 180 | 1 | 0, -5 | `.` |
-| Het bos | 44, 14 | 22 | 2 | -8, 0 | `T` |
-| De grot | 70, 16 | 240 | 2 | -8, 0 | `^` |
-| De warme bron | 56, 26 | 65 | 2 | 6, 0 | `o` |
-| Het huisje van de wachter | 88, 21 | 64 | 2 | 7, -1 | `:` |
-| Het wrak | 12, 17 | 180 | 2 | 7, -1 | `.` |
-| De vogelrots | 106, 27 | 244 | 2 | -1, -7 | `^` |
-| Het moeras | 37, 27 | 29 | 2 | 7, -1 | `"` |
-| De uitkijkpost | 75, 7 | 95 | 3 | -7, 0 | `n` |
-| De kreek | 65, 37 | 23 | 2 | 7, -1 | `=` |
-| De boot | 97, 38 | 137 | 2 | 7, 0 | `.` |
+| De vuurtoren | 95, 8 | 242 | 3 | 11, 0 | `^` |
+| Het strand | 18, 30 | 180 | 1 | 7, 9 | `.` |
+| Het bos | 44, 14 | 22 | 2 | 0, -8 | `T` |
+| De grot | 70, 16 | 240 | 2 | -10, 0 | `^` |
+| De warme bron | 56, 26 | 65 | 2 | 1, -8 | `o` |
+| Het huisje van de wachter | 88, 21 | 64 | 2 | 0, 10 | `:` |
+| Het wrak | 12, 17 | 180 | 2 | 0, -8 | `.` |
+| De vogelrots | 106, 27 | 244 | 2 | 4, -8 | `^` |
+| Het moeras | 37, 27 | 29 | 2 | -3, -7 | `"` |
+| De uitkijkpost | 75, 7 | 95 | 3 | -9, 0 | `n` |
+| De kreek | 65, 37 | 23 | 2 | -11, 0 | `=` |
+| De boot | 97, 38 | 137 | 2 | -4, -7 | `.` |
 
 ## De tekeningen op de kaart
 Een spatie is doorzichtig.
@@ -412,13 +414,16 @@ rrrrrrrr
  rrrrrr 
 ```
 
-**figuurtje**: z = 16, r = 167, g = 41, w = 255, b = 220, p = 253
+**figuurtje**: a = 233, b = 167, c = 88, d = 41, e = 231, f = 209, g = 214, h = 29, i = 235
 ```
- zzzzz 
-zrrrrrz
-zgwgwgz
-zgggggz
- zbbbz 
- zbbbz 
- zpzpz 
+              
+      aaaa    
+     abbbbaa  
+     abbbbbca 
+    acdededca 
+ a aacdadadca 
+afafacdddddgga
+afffacahhhabga
+afifaaahahaaa 
+ aaa   a a    
 ```
