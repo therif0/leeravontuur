@@ -79,6 +79,7 @@ class Item:
     vraag: object
     vorm: BV.Vorm
     stappen: tuple = ()
+    punten: int = 0      # enkel op een toets
 
 
 @dataclass(frozen=True)
@@ -175,9 +176,9 @@ def maak(keuze):
         raise BladFout(f"Hiervan kan in het {leerjaren.NAMEN[keuze.leerjaar]} nog niets op papier.")
     groepen, nr = [], 1
     for r, vragen in per_regel.items():
-        for opdracht, items in _groepeer(vragen):
+        for opdracht, items in groepeer(vragen):
             groepen.append(Groep(M.naam(r), opdracht, tuple(
-                Item(nr + i, v, vorm, _stappen(r, v)) for i, (v, vorm) in enumerate(items))))
+                Item(nr + i, v, vorm, stappen(r, v)) for i, (v, vorm) in enumerate(items))))
             nr += len(items)
     return Blad(keuze, tuple(groepen), _code(keuze, [i.vraag for g in groepen for i in g.items]))
 
@@ -249,7 +250,7 @@ def _tekst(regel, keuze, rng, al):
     return [v for v in M.maak_tekst(regel, keuze.leerjaar, niveau, rng.getrandbits(24), tekst, welke) if BV.vorm(v)]
 
 
-def _groepeer(vragen):
+def groepeer(vragen):
     """[(opdracht, [(vraag, vorm)])]. Staat dezelfde zin bij meer vragen ("Welk woord past?"), dan komt ze 1 keer in de opdracht."""
     vormen = [BV.vorm(v) for v in vragen]
     telt = Counter(stuk for f in vormen for stuk in set(_stukken(f)))
@@ -271,7 +272,7 @@ def _stukken(vorm):
     return [s.strip() for s in re.split(r"\s{2,}" if vorm.soort == BV.KIES else r"\s{3,}", vorm.tekst) if s.strip()]
 
 
-def _stappen(regel, v):
+def stappen(regel, v):
     """Hoe je eraan komt, regel per regel (voor het antwoordblad)."""
     o = M.onderwerp(regel, v.leerjaar)
     opl = o.oplossing_of_niets(v) if isinstance(o, onderwerp.Onderwerp) else None
@@ -302,7 +303,7 @@ def _voorbeeld(regel, keuze, eerste, op_blad):
             continue
         vorm = BV.vorm(v)
         if vorm and v.sleutel not in op_blad and v.data.get("soort") == soort and vorm.opdracht == eerste.vorm.opdracht:
-            return Item(0, v, vorm, _stappen(regel, v))
+            return Item(0, v, vorm, stappen(regel, v))
     return None
 
 

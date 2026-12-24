@@ -9,11 +9,11 @@ import webbrowser
 MAP = "Afdrukken"        # in Documenten › Leeravontuur
 
 
-def bewaar(map_, code, tekst):
-    """Schrijft het blad en geeft het pad. Dezelfde code = hetzelfde bestand. OSError als het niet kan."""
+def bewaar(map_, naam, tekst):
+    """Schrijft het blad en geeft het pad. Dezelfde naam = hetzelfde bestand. OSError als het niet kan."""
     waar = map_ / MAP
     waar.mkdir(parents=True, exist_ok=True)
-    pad = waar / f"blad-{code}.html"
+    pad = waar / f"{naam}.html"
     pad.write_text(tekst, encoding="utf-8", newline="\n")
     return pad
 

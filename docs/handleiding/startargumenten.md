@@ -50,6 +50,9 @@ python3 leeravontuur.py --help
   het vrijgeeft, tenzij je bij het maken van de toets iets anders koos.
 - **Delen met een collega:** *Mijn toetsen* › je toets › *Delen* geeft een deelcode of een toetsbestand. Je collega opent ze met *Toets openen*. Wie de code
   heeft, heeft de antwoorden: kinderen krijgen alleen het ID.
+- **Op papier:** *Mijn toetsen* › je toets › *Afdrukken* maakt de toets, de verbetersleutel of allebei op A4. Het zijn dezelfde vragen, nummers en punten als op het
+  scherm, dus een klas kan half op papier en half op de computer werken. De sleutel toont alle antwoorden: wis het bestand als kinderen deze computer gebruiken.
+  Wie naast elkaar zit, geef je variant B: *Nieuwe toets hiervan* › *Variant B*. Het [logo van de school](ouderdeel.md#afdrukken) komt er vanzelf op.
 - **In een klas met meer computers:** gebruik een *toetsmap*, een gedeelde map van de school of een USB-stick.
   1. Stel ze op elke computer één keer in: *Voor de leraar* › *De toetsmap*. ICT kan dat ook met `LEERAVONTUUR_TOETSMAP`.
   2. *Mijn toetsen* › je toets › *Voor een klas*: kies een toetswachtwoord. Daarmee start, pauzeer en hervat je de toets op elke computer.

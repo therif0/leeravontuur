@@ -6,9 +6,12 @@ LEERAVONTUUR_AAP_RONDES=20 maakt ze 20 keer zo lang."""
 import curses
 import os
 import random
+import tempfile
 import unittest
 from dataclasses import replace
 from datetime import date
+from pathlib import Path
+from unittest import mock
 
 from leeravontuur.__main__ import lees_argumenten
 from leeravontuur.kern import klok, onboarding, wachtwoord
@@ -25,6 +28,7 @@ from leeravontuur.terminal import nakijkoefenaar as NO
 from leeravontuur.terminal.app import App
 from leeravontuur.terminal.nepscherm import NepScherm, ToetsenOp
 from leeravontuur.terminal.scherm import ESC
+from leeravontuur.terminal.schermen import toetsdruk
 from tests.test_toets_afname import SOORTEN
 from tests.test_toets_kern import alle_regels, heen_en_terug
 
@@ -388,12 +392,28 @@ class Schermen(unittest.TestCase):
 
     def test_variant_b_en_kopie(self):
         ontwerp(OPTELLEN).publiceer(self.opslag)
-        self.speel([*self.NAAR_LERAAR, ord("2"), ord("1"), ord("6"), *[VOLGENDE] * 20, ENTER, ENTER, LINKS, ENTER, ENTER])
+        self.speel([*self.NAAR_LERAAR, ord("2"), ord("1"), ord("7"), ord("1"), *[VOLGENDE] * 20, ENTER, ENTER, LINKS, ENTER, ENTER])
         self.assertEqual([PB.naam(p) for p in PB.alle(self.opslag)].count("Breuken · B"), 1)
         eerste = next(i for i, p in enumerate(PB.alle(self.opslag)) if not p.variant_van)
-        beelden = self.speel([*self.NAAR_LERAAR, ord("2"), ord("1") + eerste, ord("8"), *typ(" 2"), ENTER])
+        beelden = self.speel([*self.NAAR_LERAAR, ord("2"), ord("1") + eerste, ord("7"), ord("2"), *typ(" 2"), ENTER])
         self.assertIn("Breuken 2", beelden[-1])
         self.assertEqual([o.titel for o in OW.alle(self.opslag)], ["Breuken 2"])
+
+    def test_afdrukken(self):
+        """De toets, de sleutel en allebei: 3 bestanden met het ID in de naam. De letters blijven gekozen."""
+        p = ontwerp(OPTELLEN).publiceer(self.opslag)
+        naar = [*self.NAAR_LERAAR, ord("2"), ord("1"), ord("6")]
+        with tempfile.TemporaryDirectory() as map_, mock.patch.dict(os.environ, LEERAVONTUUR_DOCUMENTEN=map_), \
+                mock.patch.object(toetsdruk.openen, "toon", return_value=True):
+            beelden = self.speel([*naar, ord("4"), ord("1"), ENTER, ord("2"), ENTER, ord("3"), ENTER])
+            paden = sorted(Path(map_).rglob("*.html"))
+            self.assertEqual(sorted(x.name for x in paden), sorted(f"{w}-{p.id}.html" for w in toetsdruk.WAT))
+            self.assertTrue(all("class=groot" in x.read_text("utf-8") for x in paden))
+            with mock.patch.object(toetsdruk.openen, "bewaar", side_effect=PermissionError(13, "Geen toegang")):
+                fout = self.speel([*naar, ord("1"), ENTER, ESC])
+        self.assertTrue(any("Dezelfde vragen, nummers en punten als op het scherm" in b for b in beelden))
+        self.assertTrue(any("toont alle antwoorden" in b for b in beelden))
+        self.assertTrue(any("Bewaren lukte niet: Geen toegang" in b for b in fout))
 
     def test_wissen_kan_niet_als_een_kind_begon(self):
         p = ontwerp(OPTELLEN).publiceer(self.opslag)
