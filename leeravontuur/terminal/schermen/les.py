@@ -10,7 +10,6 @@ from ..indeling import blok
 from ..scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, TerugNaar, teken_van
 from ..tekst import regels as breek
 
-GAT_B = 8          # elk gat is even breed, zodat de plaats niets verklapt
 UITLEG_X = 46      # hier begint de uitleg naast een regel
 RIJ_H = 3          # een regel van het voorbeeld met zijn uitleg (hoogstens 2 regels) en een lege rij
 KIJK, PROBEER = "Kijk", "Probeer"
@@ -113,11 +112,11 @@ class Les:
             p = inv.plaatsen
             self.nu = p[(p.index(self.nu) + (-1 if k == curses.KEY_UP else 1)) % len(p)]
         elif self.nu not in inv.juist:
-            tekst, ch = inv.getypt.get(self.nu, ""), teken_van(k)
+            ch = teken_van(k)
             if k in BACKSPACE:
-                inv.getypt[self.nu] = tekst[:-1]
-            elif ch and ch in "0123456789,." and len(tekst) < GAT_B - 2:
-                inv.getypt[self.nu] = tekst + ("," if ch == "." else ch)
+                inv.wis(self.nu)
+            elif ch and ch in L.TEKENS:
+                inv.typ(self.nu, ch)
                 self.melding = "", ""
 
     # ---- tekenen ----------------------------------------------------------------------------------------------
@@ -147,12 +146,15 @@ class Les:
         for i, regel in enumerate(regels[:self.zichtbaar] if kijk else regels):
             ry = y + RIJ_H * i
             inspring = 0 if not i or not regel.tekst.startswith("=") else 2
-            if kijk or not regel.gat:
+            if not i:   # de vraag: een zin mag over 2 regels
+                for j, stuk in enumerate(breek(regel.tekst, b.rechts - 4 - x)[:2]):
+                    s.put(ry + j, x, stuk, "accent" if kijk and self.zichtbaar == 1 else "bold")
+            elif kijk:
                 nieuw = kijk and i == self.zichtbaar - 1
                 s.put(ry, x + inspring, regel.tekst, "accent" if nieuw else "bold")
             else:
                 self.teken_gat(ry, x + inspring, i, regel)
-            if regel.uitleg and (kijk or i == 1 or i in self.invullen.juist):   # Probeer: het waarom pas na het getal
+            if regel.uitleg and (kijk or not regel.verklapt or i in self.invullen.juist):
                 for j, stuk in enumerate(breek(regel.uitleg, b.rechts - 4 - (b.x + UITLEG_X))[:2]):
                     s.put(ry + j, b.x + UITLEG_X, stuk, "dim")
         tekst, rol = self.melding
@@ -170,9 +172,10 @@ class Les:
         tekst = inv.getypt.get(i, "")
         juist = i in inv.juist
         rol = "goedvak" if juist else "cursor" if i == self.nu else "accent"
-        s.put(y, gx, (" " + (tekst or "·" * (GAT_B - 2))).ljust(GAT_B), rol)
-        s.zones.voeg(y, gx, 1, GAT_B, ("gat", i))
-        s.put(y, gx + GAT_B, regel.tekst[e:] + ("" if not juist else "  !" if i in inv.getoond else "  ✔"),
+        breed = inv.breedte + 2
+        s.put(y, gx, (" " + (tekst or "·" * inv.breedte)).ljust(breed), rol)
+        s.zones.voeg(y, gx, 1, breed, ("gat", i))
+        s.put(y, gx + breed, regel.tekst[e:] + ("" if not juist else "  !" if i in inv.getoond else "  ✔"),
               "bold" if not juist else "info" if i in inv.getoond else "goed")
         if i == self.nu:
             self.cursor_plek = y, gx + 1 + len(tekst)

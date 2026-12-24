@@ -240,6 +240,18 @@ class Onderwerp:
 
     les = {}  # Kijk en Probeer in de Leerstof (kern/les.py): {soort: (naam, een voorbeeld)}, voor soorten met een oplossing(v)
 
+    def les_soorten(self, p):
+        """De soorten vragen van dit leerjaar, zoals `les` ze noemt."""
+        return p.get("soorten", ())
+
+    def les_data(self, soort):
+        """De data waarmee `maak` een vraag van deze soort maakt."""
+        return {"soort": soort}
+
+    def les_uitleg(self, v, regels):
+        """Wat er in elke regel van het voorbeeld gebeurt ([tekst], korter mag), of None: de tip en het waarom van de oplossing."""
+        return None
+
     # de leerstof naast een vraag vervaagt als het goed gaat (kern/vervagen.py): {soort: het geheugensteuntje, één zin zonder
     # getallen van de vraag}; leeg = ze staat er altijd
     steun = {}
