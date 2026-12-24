@@ -222,6 +222,10 @@ Zijn er minder verschillende sommen (de tafel van 7), dan zegt het programma hoe
 **De kop** heeft een plaats voor het logo van de school en lijnen voor naam, voornaam, datum en klas. De code staat rechts. Klik op het scherm op de code, of druk op `C`,
 om ze te kopiëren.
 
+**Het logo van de school:** zet 1 afbeelding in de map *Logo* (in Documenten/Leeravontuur). Ze staat dan op elk blad. De naam van het bestand maakt niet uit. Het moet een png
+of jpg zijn, minstens 480 beeldpunten breed of 240 hoog, en hoogstens 1 MB. Een witte achtergrond kopieert het best. *Afdrukken* zegt of het logo goed is. Zonder logo blijft
+er een leeg vak, bijvoorbeeld voor een stempel.
+
 Het blad opent in de browser. Druk het daar af (Ctrl+P), of kies *Opslaan als pdf*. Het bestand blijft staan in Documenten/Leeravontuur/Afdrukken. Gaat er
 geen browser open, dan toont het programma waar het bestand staat. Je mag een blad vrij kopiëren.
 

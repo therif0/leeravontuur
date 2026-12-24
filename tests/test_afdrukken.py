@@ -4,6 +4,7 @@ import curses
 import math
 import os
 import re
+import struct
 import tempfile
 import unittest
 from dataclasses import replace
@@ -16,6 +17,7 @@ from unittest import mock
 from leeravontuur.kern import blad as B
 from leeravontuur.kern import bladfiguren as BF
 from leeravontuur.kern import bladvorm as BV
+from leeravontuur.kern import logo as LG
 from leeravontuur.kern import verfijnen as V
 from leeravontuur.kern.modellen import Diagram, Figuur, Hoek, Kaart, Meetschaal, Wijzerklok
 from leeravontuur.kern.sessie import Sessie
@@ -542,6 +544,58 @@ class TestTekeningen(unittest.TestCase):
         self.assertNotIn("heel", pagina._t(f"Ik {BV.GAT} naar school."))
 
 
+def png(breed, hoog):
+    return b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" + struct.pack(">II", breed, hoog) + b"\x08\0\0\0\0" + b"\0" * 20 + b"IEND\xaeB`\x82"
+
+
+def jpg(breed, hoog):
+    return (b"\xff\xd8\xff\xe0\0\x10JFIF" + b"\0" * 10 + b"\xff\xc4\0\x04\0\0" + b"\xff\xc2\0\x11\x08" + struct.pack(">HH", hoog, breed)
+            + b"\0" * 30)
+
+
+class TestLogo(unittest.TestCase):
+    """Het logo staat in een vaste map; de eisen kijkt het programma na in het bestand zelf."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.docs = Path(tmp.name)
+        self.map = LG.zet_klaar(self.docs)
+
+    def test_de_map_met_de_eisen(self):
+        tekst = (self.map / LG.LEES_MIJ).read_text(encoding="utf-8-sig")
+        for eis in ("png of jpg", "480", "240", "1 MB"):
+            self.assertIn(eis, tekst)
+        self.assertIsNone(LG.zoek(self.docs))                           # enkel de uitleg: geen logo
+        self.assertIsNone(LG.zoek(self.docs / "bestaat niet"))
+
+    def test_een_goed_logo(self):
+        for inhoud, soort in (png(480, 100), "png"), (png(240, 240), "png"), (jpg(600, 90), "jpeg"), (jpg(90, 900), "jpeg"):
+            with self.subTest(soort, n=len(inhoud)):
+                (self.map / "logo.png.png").write_bytes(inhoud)         # de naam telt niet: Windows verbergt .png
+                logo = LG.zoek(self.docs)
+                self.assertEqual(logo.soort, soort)
+                html = pagina.html(blad(), logo=logo)
+                self.assertIn(f'src="data:image/{soort};base64,', html)
+                self.assertNotIn(">Logo</div>", html)
+                self.assertNotRegex(html, r"https?://|<script|<link")
+
+    def test_elke_eis(self):
+        for inhoud, wat in ((b"<svg onload=alert(1)>", "geen png of jpg"), (b"", "geen png of jpg"), (png(400, 200), "400 × 200"), (jpg(100, 100), "100 × 100"),
+                            (png(900, 900)[:30], "beschadigd"), (b"\xff\xd8\xff", "beschadigd"), (b"\xff\xd8\xff\xe0\0\0" * 9, "beschadigd"),
+                            (png(900, 900) + b"\0" * LG.MEEST, "1 MB")):
+            with self.subTest(wat, inhoud=inhoud[:12]):
+                (self.map / "school.png").write_bytes(inhoud)
+                with self.assertRaisesRegex(LG.LogoFout, wat):
+                    LG.zoek(self.docs)
+
+    def test_twee_logos(self):
+        for naam in ("a.png", "b.png", "desktop.ini", ".verborgen"):
+            (self.map / naam).write_bytes(png(500, 500))
+        with self.assertRaisesRegex(LG.LogoFout, "2 bestanden"):
+            LG.zoek(self.docs)
+
+
 class TestOpenen(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -641,6 +695,24 @@ class TestSchermen(test_ouder.OuderBasis):
         self.assertEqual([p.name for p in self.bladen()], [f"blad-{code}.html"])
         scherm, _ = self.speel([*self.NAAR, "8", "1", *"fout", OK, OK, *[ESC] * 5], opslag=o)
         self.assertTrue(self.ergens(scherm, "Deze code klopt niet"))
+
+    def test_het_logo(self):
+        """Het scherm zegt waar het logo hoort, of het goed is, en wat er scheelt. Een fout logo houdt het blad niet tegen."""
+        o = self.met_wachtwoord(("Test", "5"))
+        naar = [*self.NAAR, "4", OK, OK, *[ESC] * 5]
+        scherm, _ = self.speel(naar, opslag=o)
+        self.assertTrue(self.ergens(scherm, "Zet het in deze map"))
+        logo = Path(self.docs.name) / LG.MAP / "school.png"
+        logo.write_bytes(png(200, 90))
+        scherm, _ = self.speel(naar, opslag=o)
+        self.assertTrue(self.ergens(scherm, "! Het logo staat er niet op. Je logo is 200 × 90 beeldpunten."))
+        self.assertTrue(self.ergens(scherm, "✔ Het blad opent in de browser."))
+        logo.write_bytes(png(800, 300))
+        voor = set(self.bladen())
+        scherm, _ = self.speel(naar, opslag=o)
+        self.assertTrue(self.ergens(scherm, "✔ Het logo van de school staat op elk blad."))
+        (nieuw,) = set(self.bladen()) - voor
+        self.assertIn("data:image/png;base64,", nieuw.read_text(encoding="utf-8"))
 
     def test_de_code_kopieren(self):
         """C, of een klik op de code of de knop: 1 keer dezelfde weg."""

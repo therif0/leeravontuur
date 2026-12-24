@@ -8,13 +8,12 @@ from itertools import groupby
 from ..kern import blad as B
 from ..kern import bladvorm as BV
 from ..kern import leerjaren
+from ..kern import logo as LG
 from ..kern.modellen import LETTERS, Figuur, Getallenlijn, Honderdveld, Meetschaal, Wijzerklok
 from . import tekenen
 
 ONDERAAN = "Leeravontuur · Solve It Now"
-# de kop: de plaats voor het logo van de school (de eisen aan een logo: werk/afdrukken.md, fase 4), en wat het kind zelf invult
-KOP = ('<div class="kop"><div class="logo">Logo</div><div class="wie">'
-       + "".join(f"<span>{wat}: <i></i></span>" for wat in ("Naam", "Voornaam", "Datum", "Klas")) + "</div></div>")
+WIE = "".join(f"<span>{wat}: <i></i></span>" for wat in ("Naam", "Voornaam", "Datum", "Klas"))       # wat het kind zelf invult
 # plaats om te schrijven, in mm: een kind schrijft groter dan de druk
 TEKEN, HAND = 2.5, 5.5             # zo breed is een gedrukt teken, en een geschreven teken
 KOLOM = 74                         # zo breed is een halve kolom, zonder het nummer
@@ -38,7 +37,8 @@ header{border-bottom:.6mm solid #000;padding-bottom:2.5mm}
 h1{font-size:1.45em;line-height:1.2;margin:0}header p{margin:.5mm 0 0;font-size:.85em;display:flex;justify-content:space-between;gap:6mm}header p span+span{white-space:nowrap}
 .kop{display:flex;gap:8mm;font-size:11pt;margin-bottom:4mm}.wie{flex:1;display:grid;grid-template-columns:1.25fr 1fr;gap:0 6mm;height:20mm}
 .wie span{display:flex;gap:2mm;align-items:flex-end}.wie i{flex:1;border-bottom:.3mm solid #000}
-.logo{width:40mm;height:20mm;border:.2mm dashed #888;border-radius:1mm;color:#888;font-size:8.5pt;display:flex;align-items:center;justify-content:center}
+.logo{width:""" + f"{LG.BREED}mm;height:{LG.HOOG}mm" + """;display:flex;align-items:center}.logo img{max-width:100%;max-height:100%}
+.logo.leeg{border:.2mm dashed #888;border-radius:1mm;color:#888;font-size:8.5pt;justify-content:center}
 h2 span{font-weight:normal}h2{font-size:1em;line-height:1.3;margin:5mm 0 2.5mm;break-inside:avoid;break-after:avoid}
 .g>*+*,.g+.g{margin-top:4.5mm}.g2{display:grid;gap:4.5mm 9mm;grid-template-columns:1fr 1fr}.g2>*{margin:0!important}.g3{grid-template-columns:1fr 1fr 1fr;gap:6mm 4mm}
 .dril{display:grid;gap:.4mm 1mm;font-size:10.5pt}.dril>*{margin:0!important}.dril .v{height:7.9mm;gap:2mm;white-space:nowrap}.dril .v>b{font-size:8pt;font-weight:normal;min-width:5.5mm}
@@ -268,6 +268,16 @@ def _antwoorden(blad, stappen):
             f'<div class="g {kolommen}">{"".join(een(i) for g in blad.groepen for i in g.items)}</div></section>')
 
 
+def _kop(logo):
+    """Bovenaan elk blad: het logo van de school (logo.Logo; past altijd in zijn vak, nooit uitgerekt) of een leeg vak, en wat het kind invult."""
+    if logo is None:
+        vak = '<div class="logo leeg">Logo</div>'
+    else:       # zo groot als kan: de zijde die eerst vol is, bepaalt de maat
+        maat = f"width:{LG.BREED}mm" if logo.breed * LG.HOOG >= logo.hoog * LG.BREED else f"height:{LG.HOOG}mm"
+        vak = f'<div class="logo"><img src="{logo.adres}" alt="Logo" style="{maat}"></div>'
+    return f'<div class="kop">{vak}<div class="wie">{WIE}</div></div>'
+
+
 def _titel(blad, titel, *meer):
     """De titel, met eronder het leerjaar, de verfijning en de code: zo hoort een antwoordblad altijd bij zijn blad."""
     wat = " · ".join(filter(None, (leerjaren.NAMEN[blad.keuze.leerjaar], blad.verfijning, *meer)))
@@ -280,10 +290,10 @@ def _met_rand(inhoud):
             f'</tfoot><tbody><tr><td>{inhoud}</td></tr></tbody></table>')
 
 
-def html(blad, antwoordblad=B.STAPPEN, groot=False):
+def html(blad, antwoordblad=B.STAPPEN, groot=False, logo=None):
     """Het hele bestand."""
     namen = len({g.naam for g in blad.groepen}) > 1
-    voorkant = (f'<header>{KOP}{_titel(blad, blad.titel)}</header>{"".join(_groep(g, namen, groot, blad.keuze.drillen) for g in blad.groepen)}')
+    voorkant = (f'<header>{_kop(logo)}{_titel(blad, blad.titel)}</header>{"".join(_groep(g, namen, groot, blad.keuze.drillen) for g in blad.groepen)}')
     achter = "" if antwoordblad == B.GEEN else _antwoorden(blad, antwoordblad == B.STAPPEN and not blad.keuze.drillen)
     return ('<!doctype html><html lang="nl"><head><meta charset="utf-8">'
             f'<title>{_t(blad.titel)} {blad.code}</title><style>{CSS}</style></head><body{" class=groot" if groot else ""}>'

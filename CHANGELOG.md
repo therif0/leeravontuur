@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.45.0 — Het logo van de school
+Het logo van de school kan nu bovenaan elk blad.
+- Zet 1 afbeelding in de map *Logo*, in Documenten › Leeravontuur. Het programma maakt de map zelf, met de eisen in *lees mij.txt*. De naam van het bestand maakt niet uit.
+- De eisen: png of jpg, minstens 480 beeldpunten breed of 240 hoog, en hoogstens 1 MB.
+- Klopt er iets niet, dan zegt *Afdrukken* wat. Je blad wordt toch gemaakt, met een leeg vak.
+
 ## 1.44.0 — Verfijnen, korte sommen en een nieuwe kop
 **Verfijnen:** bij 17 onderwerpen kies je nu wat er precies op het blad komt. Doe je niets, dan is het blad zoals voorheen.
 - *Tafels*: welke tafels (een of meer), en maal of delen. Dan staan er enkel kale sommen op, zonder verhaaltjes.
