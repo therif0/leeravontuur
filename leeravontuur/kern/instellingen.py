@@ -99,6 +99,9 @@ class Instellingen:
     # onderwerpen (menu-ids) die ouder/leraar uitzette: ze staan niet in het menu en niet in Leerstof (nu enkel Zelf schrijven)
     verborgen: list = field(default_factory=list)
 
+    # de leerstof naast een vraag blijft altijd helemaal open, ook als het goed gaat (kern/vervagen.py; ouder/leraar kiest)
+    leerstof_open: bool = False
+
     # wat dit kind bij een toets anders krijgt, bv. {"tijd": 25} (kern/toetsen/aanpassing.py): de maatregel, nooit waarom
     aanpassing: dict = field(default_factory=dict)
 

@@ -74,6 +74,7 @@ class GewoneVraag:
         tip_gebruikt, eerste_fout, klad_ok, analyse = False, None, False, None
         self.blad, self.spiek_open = {}, False
         self.herkansing = False
+        self.begin_leerstof(o, v)
         ses.vraag_getoond()
         lof = random.choice(LOF)
 
@@ -110,6 +111,8 @@ class GewoneVraag:
                 t.tip_nr += 1
                 t.tiptekst = self.volgende_tip(o, v, tips, t.tip_nr, kb, spiek)
                 if t.tiptekst is None:  # na de laatste tip: de spiekbrief (#20)
+                    if self.leerstof:
+                        self.leerstof.spiek()
                     if self.spiek_open:  # ze staat al open: naar het stuk van deze vraag
                         self.blad.pop("leerstof", None)
                         t.tiptekst = SPIEK_TIP
@@ -178,6 +181,8 @@ class GewoneVraag:
             if kb and kb.regels and opl:
                 analyse = analyseer(opl.stappen, opl.paden, kb.gelezen)
                 klad_ok = analyse["eerste"] is None and analyse["compleet"]
+            if self.leerstof:
+                self.leerstof.poging(goed, tip_gebruikt)
             if not goed and tweede and eerste_fout is None:
                 # de tweede kans: een hulpje (als de denkfout herkend is) en de vraag om klad te maken
                 eerste_fout = t.buf.strip()

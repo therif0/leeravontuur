@@ -106,7 +106,7 @@ Kies een kind. Met `↑` `↓` en Enter wijzig je een instelling:
 |---|---|
 | **Naam** | De naam wijzigen (twee kinderen mogen niet dezelfde naam hebben). |
 | **Leerjaar en niveau** | Het leerjaar van het kind en per vak, het niveau per domein, en de voorstellen van het programma. Zie [hieronder](#leerjaar-en-niveau). |
-| **Weergave** | Eenvoudige tekens, muis, typrichting, avatar, animaties, klokvenster, plaatswaarden bij cijferen, en of het kind zijn tijd ziet. Zie [Weergave](opties.md). |
+| **Weergave** | Eenvoudige tekens, muis, typrichting, avatar, animaties, klokvenster, plaatswaarden bij cijferen, of het kind zijn tijd ziet, en of de leerstof naast een vraag mag dichtgaan. Zie [Weergave](opties.md). |
 | **Weergave › Timer zichtbaar voor het kind** | ja / nee. Nee: het kind ziet geen seconden en bij [Snelrekenen](snelrekenen.md) alleen "20 sommen" zonder klok. De tijd staat wel in het rapport. |
 | **Aanpassingen bij een toets** | Meer tijd, in delen met een pauze, een spelfout telt niet (jij beslist bij *bijna juist*), meer lucht in teksten, en 2 vinkjes voor het verslag (voorgelezen, rekenmachine). Elke toets neemt ze over. We bewaren alleen de maatregel, nooit de reden. |
 | **Pincode bij het starten** | Een pincode van 4 cijfers die het kind moet typen als het zijn naam kiest (zodat een broer of zus niet in zijn account oefent). Ook: een nieuwe pincode of de pincode weghalen. |

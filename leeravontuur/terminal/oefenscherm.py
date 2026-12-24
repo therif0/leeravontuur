@@ -168,6 +168,9 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
         of een lang blad), dan staat alleen dat stuk er (1.4.3): de hele Leerstof staat achter F1 na de laatste tip, en
         in het menu Leerstof."""
         s, b = self.s, r.binnen
+        if self.leerstof and (vaag := self.leerstof.regels()) is not None:
+            self.teken_vaag(r, o, vaag)
+            return
         kop = o.kop_op_spiekbrief(v)
         brief, i_kop, vervolg = [], None, []  # de regels, gebroken op de breedte van het vak (met dezelfde inspringing)
         for tekst, ro in FT.leerstof(o, o.spiekbrief()):   # Frans: onderaan "Les consignes" (#180)
@@ -188,6 +191,15 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
                       BL.paginas(leeg[begin:einde], r.h - 2, knip[begin:einde])]
         van, tot, rand = self.pagina("leerstof", bladen, i_kop or 0)
         vak.lijst(s, r.y + 1, r.x + 2, r.h - 2, r.w - 4, getoond[van:tot])
+        rand(r)
+
+    def teken_vaag(self, r, o, vaag):
+        """De leerstof die vervaagt (kern/vervagen.py). Het vak blijft even groot: het scherm verspringt niet."""
+        s = self.s
+        rijen = [(stuk, rol) for tekst, rol in vaag for stuk in regels(tekst, r.w - 4)]
+        vak.teken(s, r.y, r.x, r.h, r.w, "Leerstof", o.naam)
+        van, tot, rand = self.pagina("leerstof", BL.paginas([BL.is_leeg(x) for x in rijen], r.h - 2))
+        vak.lijst(s, r.y + 1, r.x + 2, r.h - 2, r.w - 4, rijen[van:tot])
         rand(r)
 
     def teken_maatje(self, r, goed, tip, gezicht, ballon, spring):

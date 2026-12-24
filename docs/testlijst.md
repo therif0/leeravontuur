@@ -175,6 +175,8 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
   Laat het testkind er een paar maken.
 - [ ] **Franse woorden** (1.36.0): Frans › Woordenschat › *Vrije tijd en op weg*, een reeks op Normaal. Kloppen de nieuwe woorden met wat het testkind op school
   leert? Typ één keer *août* en één keer *aout*: allebei juist.
+- [ ] **De leerstof gaat dicht** (1.39.0): Hoofdrekenen › Slim × en : (splitsen), een week lang, elke dag een reeks. Merkt het testkind dat de leerstof
+  dichtgaat, en wat zegt het erover? Vraagt het ze terug met `F1`? Kijk daarna in het rapport naar *juist zonder voorbeeld*.
 - [ ] **Kijk en Probeer** (1.35.0): Leerstof › Wiskunde › Hoofdrekenen › Slim × en : (splitsen). Laat het testkind zelf kiezen. Begrijpt het wat het moet doen
   zonder uitleg? Wat doet het als het een getal niet weet?
 - [ ] **Automatisch een toets** (1.34.0): kies het testkind, *Automatisch*, Wiskunde, 30 minuten. Kloppen de onderwerpen met wat het nu nodig heeft?

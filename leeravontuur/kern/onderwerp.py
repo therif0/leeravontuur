@@ -222,6 +222,10 @@ class Onderwerp:
 
     les = {}  # Kijk en Probeer in de Leerstof (kern/les.py): {soort: (naam, een voorbeeld)}, voor soorten met een oplossing(v)
 
+    # de leerstof naast een vraag vervaagt als het goed gaat (kern/vervagen.py): {soort: het geheugensteuntje, één zin zonder
+    # getallen van de vraag}; leeg = ze staat er altijd
+    steun = {}
+
     spiek_kop = None  # het kopje op de spiekbrief waar dit onderwerp staat (daar opent ze vanuit de oefening, #20)
 
     def kop_op_spiekbrief(self, v):

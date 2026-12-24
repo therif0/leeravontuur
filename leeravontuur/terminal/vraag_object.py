@@ -63,6 +63,7 @@ class ObjectVraag:
         self.kans_melding = ""  # na een eerste fout: het hulpje (tot de volgende toets), in plaats van obj.melding
         self.blad = {}  # de leerstof opent bij het stuk van de vraag
         self.herkansing = False
+        self.begin_leerstof(o, v)
         ses.vraag_getoond()
         lof = random.choice(LOF)
 
@@ -74,6 +75,8 @@ class ObjectVraag:
                 t.tip = tip_gebruikt = True
                 hulp = obj.hulp(o)
                 if spiek and hulp == t.laatste_hulp:
+                    if self.leerstof:
+                        self.leerstof.spiek()
                     t.laatste_hulp, t.tip = None, False
                     self.spiekbrief(kr + ["Leerstof"], o, v)
                 else:
@@ -88,6 +91,8 @@ class ObjectVraag:
             t.buf, getal = uit
             goed = o.nakijken(v, getal) and not obj.fouten
             d = (obj.diagnose or o.diagnose_rijen(v, obj.rijen())) or o.diagnose(v, getal)
+            if self.leerstof:
+                self.leerstof.poging(goed, tip_gebruikt)
             if not goed and tweede and t.eerste_fout is None:  # de tweede kans (zoals _stel_gewoon)
                 t.eerste_fout = t.buf.strip()
                 self.kans_melding = (d[1] if d else NOG_NIET) + NOG_EENS

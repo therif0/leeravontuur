@@ -16,6 +16,8 @@ de ontwikkelaar of de getallen kloppen met wat hij bij het testkind ziet.
 
 **Voor fase 2** (aanpassen binnen het leerjaar) is nodig: de ontwikkelaar vindt de getallen geloofwaardig, op echte gegevens.
 
+**Ouder en leraar:** wie wat ziet in het rapport, staat in het voorstel [ouder-en-leraar.md](ouder-en-leraar.md) (24/12).
+
 ## Waarom
 - "Leeravontuur", maar er is weinig avontuur (de ontwikkelaar, 4/12). Uit drie voorstellen (dagboek, kaart, expedities)
   koos hij het **ontdekkersdagboek** als basis, maar dat botst op één vraag: **wanneer weet het programma dat een kind

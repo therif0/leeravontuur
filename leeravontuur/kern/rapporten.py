@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 
-from . import catalogus, herhaling, klok, leerjaren, regelmaat, vaardigheden
+from . import catalogus, herhaling, klok, leerjaren, regelmaat, vaardigheden, vervagen
 from . import snelrekenen as SR
 
 DAGEN = ["ma", "di", "wo", "do", "vr", "za", "zo"]
@@ -118,6 +118,11 @@ def maak_rapport(opslag, kind, periode):
         if a["diagnose"]:
             r.denkfouten[a["diagnose"]] += 1
         extra = _extra(a)
+        if extra.get("ls_stap"):  # de leerstof vervaagt (kern/vervagen.py): hoe gaat het zonder voorbeeld ernaast?
+            ls = pv.setdefault("leerstof", Counter())
+            if extra["ls_stap"] >= vervagen.STEUN:
+                ls["zonder"] += 1
+                ls["juist"] += vervagen.zelf_juist(a, extra)
         if extra.get("vraagstuk"):  # vraagstukken: tips, meteen juist, het klad
             vs = pv.setdefault("vraagstuk", Counter())
             vs["aantal"] += 1
@@ -177,6 +182,10 @@ def _onderwerp_regels(label, pv, inspring, woord="vragen", kort=False):
         uit = [(kop, "bold"), (f"{modi} · {gemiddeld}", "dim")]
     else:
         uit = [(kop, "bold"), (modi, "dim"), (f"{inspring}  {gemiddeld}", "dim")]
+    if "leerstof" in pv:
+        ls = pv["leerstof"]
+        uit.append((f"{inspring}  juist zonder voorbeeld: " + (f"{ls['juist']} van {ls['zonder']}" if ls["zonder"] else
+                    "nog niet (het voorbeeld staat er nog bij)"), "dim"))
     if pv.get("vraagstuk"):
         vs = pv["vraagstuk"]
         uit.append((f"{inspring}  gemiddeld {_getal(vs['tips'] / vs['aantal'])} tips per vraagstuk · juist zonder "

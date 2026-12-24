@@ -1101,7 +1101,9 @@ class Ouderdeel:
                      ("Klok in een eigen venster", "aan" if inst.klokvenster else "uit (de klok in de terminal)"),
                      ("Plaatswaarden bij cijferen", "aan (E T H … boven de kolommen)" if inst.plaatswaarden else
                       "uit (het kind zet ze aan met p)"),
-                     ("Timer zichtbaar voor het kind", "ja" if inst.timer_zichtbaar else "nee (alleen in rapport)")]
+                     ("Timer zichtbaar voor het kind", "ja" if inst.timer_zichtbaar else "nee (alleen in rapport)"),
+                     ("Leerstof naast een vraag", "altijd helemaal open" if inst.leerstof_open else
+                      "gaat stap voor stap dicht als het goed gaat")]
             sel = self.lijst(kr, f"Weergave voor {kind.naam}", items, sel, melding)
             if sel is None:
                 return
@@ -1121,6 +1123,8 @@ class Ouderdeel:
                 inst.plaatswaarden = not inst.plaatswaarden
             elif sel == 7:
                 inst.timer_zichtbaar = not inst.timer_zichtbaar
+            elif sel == 8:
+                inst.leerstof_open = not inst.leerstof_open
             self.o.bewaar_instellingen(kind.id, inst)
             self.app.herlaad_kind()
 

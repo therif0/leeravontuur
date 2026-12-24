@@ -1,13 +1,13 @@
 # Leerstof: zelf proberen, en hulp die vervaagt
 
-**Status:** in aanbouw ("actie" voor fase 1 op 23/12/2026).
+**Status:** in aanbouw ("actie" voor fase 1 op 23/12/2026, voor fase 2 op 24/12/2026).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fase 1 is gebouwd (1.35.0, branch `leerstof-kijk-probeer`): *Kijk* en *Probeer* voor *Slim × en : (splitsen)*. Hierna fase 2: vervagen,
-  als proef.
-- **Wacht op de ontwikkelaar:** "actie" voor fase 2 en een ja op de regel in het rapport (*Beslist*, onderaan). De 5 vragen zijn beantwoord (24/12).
-- **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les`, `tests/test_les.py`.
-- **Lees ook:** *Fase 1: gebouwd* hieronder.
+- **Nu:** fase 1 (1.35.0) en fase 2 (1.39.0) zijn gebouwd, voor *Slim × en : (splitsen)*. **Gestopt:** het testkind gebruikt fase 2 een week.
+- **Daarna:** met de ontwikkelaar kijken wat het testkind ermee deed, en dan "actie" vragen voor fase 3 (*Speel*).
+- **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/vervagen.py`, `Onderwerp.steun` (fase 2);
+  `tests/test_les.py`, `tests/test_vervagen.py`.
+- **Lees ook:** *Fase 2: gebouwd* hieronder.
 
 ## Waarom
 De ontwikkelaar (23/12): de leerstof staat op de juiste plaats in het programma, maar ze is saai en niet intuïtief. Er zijn 2 problemen:
@@ -108,7 +108,7 @@ De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zo
 4. **Het geldt ook in Gemengd oefenen en bij de herhaalvragen**, met dezelfde stap per soort vraag.
 5. **De 3 delen heten Kijk, Probeer en Speel.**
 
-**Voorstel voor het rapport** (nog goed te keuren, samen met "actie"): per onderwerp met leerstof die vervaagt één regel, bv.
+**Het rapport** (goedgekeurd, 24/12): per onderwerp met leerstof die vervaagt één regel, bv.
 *"Slim × en : · juist zonder voorbeeld: 14 van 20"*. De vaardigheidspunten zelf komen later in het rapport, volgens [vaardigheidspunten.md](vaardigheidspunten.md).
 
 ## Fase 1: gebouwd (1.35.0)
@@ -117,6 +117,16 @@ De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zo
 - Kleine keuzes: `K` en `P` wisselen tussen *Kijk* en *Probeer*; één gat per regel; `F1` vult het getal in; het waarom van een regel komt bij *Probeer* pas
   na het juiste getal; *Nu oefenen* start de gewone reeks.
 - Vraag 5 is beslist: de namen zijn *Kijk*, *Probeer* en *Speel*.
+
+## Fase 2: gebouwd (1.39.0)
+- Alles uit *In een reeks: 4 stappen*, zonder migratie: elk antwoord bewaart de soort, de stap, of er gespiekt werd en of de eerste poging fout was.
+- Kleine keuzes:
+  - `F1` geeft ook bij een dicht vak eerst de tips en dan pas de leerstof, zoals bij elke andere oefening. In dit onderwerp is dat meestal de 4de `F1`.
+  - Elk gat is even breed, zodat de plaats niets verklapt.
+  - Een vraag met een tip of met spieken verandert niets: ze telt niet als juist, niet als fout, en ze onderbreekt de reeks van 2 niet.
+  - *Welke manier?* heeft geen voorbeeld in stappen: bij *open* staat daar het gewone blad.
+  - Na 7 dagen zegt het vak: *Dit is even geleden. De leerstof staat weer een stukje open.*
+- **Ouder en leraar:** de ontwikkelaar (24/12): hier begint de splitsing. Voorstel in [ouder-en-leraar.md](ouder-en-leraar.md).
 
 ## Fasen (pas na de keuzes en "actie")
 1. **Kijk en Probeer** in het menu, alleen bij *Slim × en : (splitsen)*.
