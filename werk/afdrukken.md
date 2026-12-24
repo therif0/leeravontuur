@@ -80,7 +80,7 @@ De plaats staat er sinds 1.44.0 op elk blad: 40 × 20 mm, links bovenaan. Nu bli
 - **Een lichte of doorzichtige achtergrond**, en leesbaar in zwart-wit.
 - De verhouding blijft: het logo wordt nooit uitgerekt, het past in zijn vak.
 
-**Gekozen (de ontwikkelaar, 24/12):** het logo komt samen met fase 4, met 1 regel op het scherm *Afdrukken*.
+**Gekozen (de ontwikkelaar, 24/12):** het logo komt samen met fase 4. Je kiest het niet in het programma: je zet het in een vaste map, en het programma gebruikt het van daar.
 
 ## Fase 4: het plan (24/12, nog niet gebouwd)
 **Dezelfde toets.** Een gepubliceerde toets heeft al haar vragen, haar punten, haar uitwerking en een variant B. Op papier komt precies die toets, met hetzelfde ID. Er
@@ -103,12 +103,16 @@ verbetersleutel*, of *allebei*. Standaard *de toets*: zo ligt de sleutel nooit p
 Per vraag het antwoord, de punten en de stappen. Bovenaan de titel, het ID en *Alleen voor de leraar*.
 
 ### Het logo
-Op *Afdrukken* (Ouder/leraar) komt 1 regel bij: *Logo van de school*. De leraar geeft het bestand op, en het programma toont wat er scheelt als het niet aan een eis
-voldoet. Het logo wordt bewaard bij de gegevens en staat daarna op elk blad en elke toets. Zonder logo blijft het vak leeg.
+- **De map:** `Documenten/Leeravontuur/Logo`, naast de map *Afdrukken*. Het bestand heet `logo.png` of `logo.jpg`. Het programma maakt de map zelf, met een `lees mij.txt`
+  waarin de eisen staan.
+- **Gebruiken:** staat er een goed logo, dan komt het op elk blad en elke toets. Een nieuw logo = het bestand vervangen. Staat er niets, dan blijft het vak leeg.
+- **Voldoet het bestand niet?** Het blad wordt toch gemaakt, met een leeg vak. Het scherm zegt welke eis, bv. *Je logo is 200 × 90 beeldpunten. Minstens 480 × 240.*
+- *Afdrukken* toont 1 regel uitleg met de map. Er komt geen keuze bij in het menu, en er wordt niets in de databank bewaard.
+- **Meer computers:** zet het bestand op elke computer in die map.
 
 ### In de code
 - `kern/toetsen/papier.py`: van een toets naar groepen vragen (`BV.vorm`), met de punten. Zo blijft de kern zonder HTML.
-- `kern/logo.py`: leest de maten en de soort uit het bestand zelf (de eerste bytes), zonder extra programma.
+- `kern/logo.py`: zoekt het bestand in de map, leest de soort en de maten uit het bestand zelf (niet uit de naam) en geeft het logo of de eis die niet klopt.
 - `papier/pagina.py`: de kop met punten, de punten per vraag en de sleutel. De rest is wat er al is.
 - De tests: elke vraag van een toets staat 1 keer op papier; op de toets staat geen enkel antwoord; de som van de punten klopt; elke eis van het logo wordt geweigerd.
 
