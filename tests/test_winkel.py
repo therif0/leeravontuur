@@ -158,6 +158,15 @@ class TestWinkelSchermen(Basis):
         scherm, _ = self.speel([OK, OK, hm("Mijn avatar"), "w", "7", curses.KEY_DOWN, curses.KEY_DOWN, OK])
         self.assertTrue(self.ergens(scherm, "Sjaal"))
 
+    def test_esc_keert_terug_naar_dezelfde_plaats(self):
+        """Haar bekeken, Esc, ↓ en Enter: de hoeden (niet de kleuren). In Versieringen gaat Esc één stap terug."""
+        winkel = [OK, OK, hm("Mijn avatar"), "w"]
+        scherm, _ = self.speel([*winkel, "5", ESC, curses.KEY_DOWN, OK])
+        self.assertTrue(self.ergens(scherm, "Winkel › Hoeden"))
+        scherm, _ = self.speel([*winkel, "7", OK, ESC, curses.KEY_DOWN, OK, ESC, ESC, curses.KEY_DOWN, OK])
+        paden = [p for p in ("Accessoires", "Gezicht", "Aura's") if self.ergens(scherm, "› " + p)]
+        self.assertEqual(paden, ["Accessoires", "Gezicht", "Aura's"])
+
     def test_lange_namen_volledig_zichtbaar(self):
         """#175: geen naam in het rek wordt afgekapt (Vergrootglas (Speurneus) is de langste)."""
         from leeravontuur.terminal.schermen import winkel as WS
