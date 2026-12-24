@@ -49,7 +49,7 @@ class TestEnkelvoud(unittest.TestCase):
         self.assertEqual([Vraag("x", "x", "?", Decimal(n), "punten").verwacht for n in (1, 2)], ["1 punt", "2 punten"])
 
     def test_elke_eenheid_van_een_grafiek(self):
-        for _, _, eenheid, *_ in data.STAVEN + data.LIJNEN:
+        for eenheid in (g.eenheid for g in data.STAVEN + data.LIJNEN):
             if eenheid.endswith(("en", "s")):
                 self.assertNotEqual(met_eenheid(1, eenheid), f"1 {eenheid}")
 

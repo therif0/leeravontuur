@@ -7,6 +7,7 @@
 
 from decimal import Decimal
 from fractions import Fraction
+from typing import NamedTuple
 
 from ..getal import met_eenheid, telt
 from ..modellen import Diagram, Rasterveld, Tabel, meerkeuze, raster_tekst
@@ -17,36 +18,46 @@ D = Decimal
 # ---- Tabellen en grafieken --------------------------------------------------------------------------------------
 
 DAGEN = ["ma", "di", "wo", "do", "vr"]
-# staafdiagrammen: (titel, labels, eenheid, waarde-vraag, meeste-vraag, verschil-vraag)
+
+
+class Grafiek(NamedTuple):
+    """Waarover een staaf- of lijndiagram gaat. `hoogste_stap` is verplicht: het grootste streepje op de as dat nog echt kan. Een staaf
+    of een punt is hoogstens 8 streepjes hoog, dus met 5 wordt het hoogstens 40 °C."""
+    titel: str
+    labels: list
+    eenheid: str
+    hoogste_stap: int
+    waarde: str
+    meeste: str
+    verschil: str
+
+
 STAVEN = [
-    ("Gelezen boeken per dag", DAGEN, "boeken", "Hoeveel boeken las de klas op {a}?",
-     "Op welke dag las de klas de meeste boeken?", "Hoeveel boeken meer las de klas op {a} dan op {b}?"),
-    ("Met de fiets naar school", DAGEN, "kinderen", "Hoeveel kinderen kwamen op {a} met de fiets?",
-     "Op welke dag kwamen de meeste kinderen met de fiets?", "Hoeveel kinderen meer fietsten er op {a} dan op {b}?"),
-    ("Lievelingsfruit op school", ["appel", "peer", "banaan", "kiwi"], "kinderen",
-     "Hoeveel kinderen kozen {a}?", "Welk fruit kozen de meeste kinderen?",
-     "Hoeveel kinderen meer kozen {a} dan {b}?"),
-    ("Punten op de quiz", ["A", "B", "C", "D", "E"], "punten", "Hoeveel punten haalde team {a}?",
-     "Welk team haalde de meeste punten?", "Hoeveel punten meer haalde team {a} dan team {b}?"),
+    Grafiek("Gelezen boeken per dag", DAGEN, "boeken", 10, "Hoeveel boeken las de klas op {a}?",
+            "Op welke dag las de klas de meeste boeken?", "Hoeveel boeken meer las de klas op {a} dan op {b}?"),
+    Grafiek("Met de fiets naar school", DAGEN, "kinderen", 50, "Hoeveel kinderen kwamen op {a} met de fiets?",
+            "Op welke dag kwamen de meeste kinderen met de fiets?", "Hoeveel kinderen meer fietsten er op {a} dan op {b}?"),
+    Grafiek("Lievelingsfruit op school", ["appel", "peer", "banaan", "kiwi"], "kinderen", 50,
+            "Hoeveel kinderen kozen {a}?", "Welk fruit kozen de meeste kinderen?",
+            "Hoeveel kinderen meer kozen {a} dan {b}?"),
+    Grafiek("Punten op de quiz", ["A", "B", "C", "D", "E"], "punten", 50, "Hoeveel punten haalde team {a}?",
+            "Welk team haalde de meeste punten?", "Hoeveel punten meer haalde team {a} dan team {b}?"),
 ]
-# lijndiagrammen: (titel, labels, eenheid, waarde-vraag, meeste-vraag, verschil-vraag)
 LIJNEN = [
-    ("Temperatuur (°C)", ["8u", "10u", "12u", "14u", "16u"], "°C", "Hoe warm was het om {a}?",
-     "Wanneer was het het warmst?", "Hoeveel graden warmer was het om {a} dan om {b}?"),
-    ("Lengte van de plant (cm)", ["w1", "w2", "w3", "w4", "w5"], "cm", "Hoe lang was de plant in week {n}?",
-     "In welke week was de plant het langst?", "Hoeveel cm groeide de plant van week {n_b} tot week {n}?"),
-    ("Bezoekers van het zwembad", DAGEN, "bezoekers", "Hoeveel bezoekers kwamen er op {a}?",
-     "Op welke dag kwamen de meeste bezoekers?", "Hoeveel bezoekers meer kwamen er op {a} dan op {b}?"),
+    Grafiek("Temperatuur (°C)", ["8u", "10u", "12u", "14u", "16u"], "°C", 5, "Hoe warm was het om {a}?",
+            "Wanneer was het het warmst?", "Hoeveel graden warmer was het om {a} dan om {b}?"),
+    Grafiek("Lengte van de plant (cm)", ["w1", "w2", "w3", "w4", "w5"], "cm", 20, "Hoe lang was de plant in week {n}?",
+            "In welke week was de plant het langst?", "Hoeveel cm groeide de plant van week {n_b} tot week {n}?"),
+    Grafiek("Bezoekers van het zwembad", DAGEN, "bezoekers", 100, "Hoeveel bezoekers kwamen er op {a}?",
+            "Op welke dag kwamen de meeste bezoekers?", "Hoeveel bezoekers meer kwamen er op {a} dan op {b}?"),
 ]
-# het grootste streepje op de as dat nog echt kan: een staaf of een punt is hoogstens 8 streepjes hoog (40 °C, geen 400 °C)
-HOOGSTE_STAP = {"Temperatuur (°C)": 5, "Lengte van de plant (cm)": 20, "Gelezen boeken per dag": 10}
 
 
 def _met_stap(rijen, stappen, rng):
     """Een onderwerp voor het diagram en een streepje op de as dat erbij past."""
     rij, stap = rng.choice(rijen), rng.choice(stappen)
-    if stap > HOOGSTE_STAP.get(rij[0], stap):
-        rij = rng.choice([r for r in rijen if stap <= HOOGSTE_STAP.get(r[0], stap)])
+    if stap > rij.hoogste_stap:
+        rij = rng.choice([r for r in rijen if stap <= r.hoogste_stap])
     return rij, stap
 
 
@@ -106,7 +117,7 @@ class Grafieken(Onderwerp):
 
     def _diagram(self, p, rng, soort):
         rij, stap = _met_stap(STAVEN if soort == "staaf" else LIJNEN, p["stappen"], rng)
-        titel, labels, eenheid, t_waarde, t_meeste, t_verschil = rij
+        titel, labels, eenheid, _, t_waarde, t_meeste, t_verschil = rij
         n = len(labels)
         vraag = rng.choice(p["vragen"])
         groeit = titel.startswith("Lengte")  # de plant groeit: elke week langer
@@ -156,7 +167,8 @@ class Grafieken(Onderwerp):
         """W9 (0.54): zelf een staafdiagram maken op het rasterveld. De gegevens staan in de vraag; elk vakje is één
         streepje van de as (stap); het kind kleurt elke staaf van onder naar boven. Alleen labels van 2 tekens (de
         dagen, de teams): die passen onder een kolom."""
-        (titel, labels, eenheid, *_), stap = _met_stap([r for r in STAVEN if all(len(x) <= 2 for x in r[1])], p["stappen"], rng)
+        rij, stap = _met_stap([r for r in STAVEN if all(len(x) <= 2 for x in r.labels)], p["stappen"], rng)
+        titel, labels, eenheid = rij.titel, rij.labels, rij.eenheid
         while True:
             hoogtes = [rng.randint(1, MAKEN_RIJEN) for _ in labels]
             if len(set(hoogtes)) > 2:

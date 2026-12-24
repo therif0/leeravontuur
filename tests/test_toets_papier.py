@@ -11,6 +11,7 @@ from leeravontuur.kern.toetsen import matrijs as M
 from leeravontuur.kern.toetsen import papier as PP
 from leeravontuur.kern.toetsen import publicatie as PB
 from leeravontuur.kern.toetsen import recept, voorstel
+from leeravontuur.kern.wiskunde.data import LIJNEN, STAVEN, Grafiek
 from leeravontuur.kern.wiskunde.procenten import DINGEN
 from leeravontuur.papier import pagina
 from leeravontuur.terminal import curriculum as CU
@@ -50,16 +51,22 @@ class OpPapier(unittest.TestCase):
                 self.assertIn(f'<div class="score">/ {p.punten}</div>', blad)
 
     def test_grafieken_kunnen_echt(self):
-        """Hoogstens 40 °C, een plant tot 160 cm en 80 boeken per dag, in elk leerjaar. De eenheid blijft naast haar lijn."""
-        meest = {"°C": 40, "cm": 160, "boeken": 80}
+        """Elke grafiek heeft een grens die echt kan (`hoogste_stap` is verplicht), en geen vraag gaat erover, in elk leerjaar."""
+        grenzen = {g.titel: 8 * g.hoogste_stap for g in STAVEN + LIJNEN}
+        self.assertEqual([grenzen[t] for t in ("Temperatuur (°C)", "Lengte van de plant (cm)", "Gelezen boeken per dag")], [40, 160, 80])
+        with self.assertRaises(TypeError):
+            Grafiek("Zonder grens", ["a"], "boeken", waarde="", meeste="", verschil="")
         gezien = set()
         for leerjaar in ("3", "4", "5", "6", "m1", "m2"):
             for zaad in range(150):
                 v = M.maak(M.Regel("wiskunde.data.grafieken"), leerjaar, M.NORMAAL, zaad)
-                if v.eenheid in meest and v.data["vraag"] != "samen":
-                    gezien.add(v.eenheid)
-                    self.assertLessEqual(max(v.data["waarden"]), meest[v.eenheid], v.sleutel)
-        self.assertEqual(gezien, set(meest))
+                titel = v.data.get("titel") or getattr(v.model, "titel", None)
+                if titel in grenzen:
+                    gezien.add(titel)
+                    self.assertLessEqual(max(v.data["waarden"]), grenzen[titel], v.sleutel)
+        self.assertEqual(gezien, set(grenzen))
+
+    def test_de_eenheid_blijft_naast_haar_lijn(self):
         self.assertIn('class="heel"><span class="gat"></span> bezoekers</span>', pagina._t(BV.GAT + " bezoekers"))
 
     def test_prijzen_kunnen_echt(self):

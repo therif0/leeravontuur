@@ -788,24 +788,24 @@ class Tijdsduur(Structuur):
         if duur < 20 or begin + duur >= 24 * 60 or (variant == "twee" and "stuk2" not in item):
             raise Opnieuw("tijd")
         if variant == "duur":
-            b.geg("b", begin, "het begin-uur", "klok")
-            b.geg("e", begin + duur, "het eind-uur", "klok")
+            b.geg("b", begin, "het beginuur", "klok")
+            b.geg("e", begin + duur, "het einduur", "klok")
             b.stap("−", ["e", "b"], "d", "hoe lang het duurt",
                    "Hoe lang? Van het begin tot het einde: tel in stapjes tot het volle uur, en dan verder.",
                    "Van {b} tot {e}: tel tot het volle uur en dan verder.", "duur")
             b.kan(0, 12 * 60, "Het duurt minder dan een halve dag.")
         elif variant == "begin":
-            b.geg("e", begin + duur, "het eind-uur", "klok")
+            b.geg("e", begin + duur, "het einduur", "klok")
             b.geg("d", duur, "hoe lang het duurt", "duur")
-            b.stap("−", ["e", "d"], "b", "het begin-uur", "Tel terug van het einde: eerst tot het volle uur.",
+            b.stap("−", ["e", "d"], "b", "het beginuur", "Tel terug van het einde: eerst tot het volle uur.",
                    "Het eindigt om {e} en duurt {d}: tel {d} terug.", "klok")
             if (begin + duur) % 60 < duur % 60:
                 b.extra.append(("vs_uur_vergeten", F(begin + 60), "Over het volle uur terug: er gaat een uur af."))
             b.kan(0, begin + duur, "Het begint vóór het eindigt.")
         else:
-            b.geg("b", begin, "het begin-uur", "klok")
+            b.geg("b", begin, "het beginuur", "klok")
             b.geg("d", duur, "hoe lang het duurt", "duur")
-            b.stap("+", ["b", "d"], "e", "het eind-uur", "Tel de tijd erbij: eerst de uren, dan de minuten. "
+            b.stap("+", ["b", "d"], "e", "het einduur", "Tel de tijd erbij: eerst de uren, dan de minuten. "
                    "Na 59 minuten komt er een uur bij.", "Vanaf {b}: {d} erbij.", "klok")
             einde = begin + duur
             if begin % 60 + duur % 60 >= 60:
