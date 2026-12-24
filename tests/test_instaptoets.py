@@ -10,8 +10,8 @@ import random
 import unittest
 from unittest import mock
 
+from leeravontuur.kern import foutlog, leerjaren
 from leeravontuur.kern import instaptoets as IT
-from leeravontuur.kern import leerjaren
 from leeravontuur.kern import voor_jou as VJ
 
 from tests.test_ouder import OuderBasis
@@ -132,7 +132,7 @@ class TestScherm(OuderBasis):
     def test_een_fout_voor_het_menu_geeft_oeps(self):
         from leeravontuur.terminal import app as A
         o, _ = self.kind()
-        with mock.patch.object(A, "instap_aanbieden", side_effect=RuntimeError("expres")):
+        with mock.patch.object(A, "instap_aanbieden", side_effect=RuntimeError("expres")), mock.patch.object(foutlog, "streng", False):
             scherm, _ = self.speel([OK, OK, OK, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Oei, er ging iets mis"))
         self.assertTrue(self.ergens(scherm, "Wat wil je doen?"))

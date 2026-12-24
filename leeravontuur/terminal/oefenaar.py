@@ -363,7 +363,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
     @staticmethod
     def uitwerking(o, v):
         """Na het nakijken: "Zo kan het:" met de oplossing in klad-regels, en daaronder het waarom."""
-        opl = o.oplossing_of_niets(v) if o.klad_voor(v) else None
+        opl = o.oplossing_of_niets(v)
         if not opl or not opl.stappen:
             return o.uitleg(v)
         regels = [("Zo kan het:", "bold")] + [("  " + st.reken, "") for st in opl.stappen]

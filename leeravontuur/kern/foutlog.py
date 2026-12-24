@@ -13,6 +13,7 @@ from . import klok, paden
 BESTAND = "fouten.log"
 MAX = 200_000  # tekens
 SCHEIDING = "=== "
+streng = False  # True (met terminal/nepscherm.py): een fout komt boven in plaats van in het logboek, zodat een test rood wordt
 
 
 def pad():
@@ -21,6 +22,8 @@ def pad():
 
 def schrijf(waar, fout=None, extra=""):
     """Bewaart een melding. waar = waar het gebeurde (bv. de broodkruimel), fout = de exception."""
+    if streng and fout is not None:
+        raise fout
     try:
         kop = (f"{SCHEIDING}{klok.iso()} · {NAAM} {VERSIE} · Python {platform.python_version()} · "
                f"{platform.system()} {platform.release()}\n")

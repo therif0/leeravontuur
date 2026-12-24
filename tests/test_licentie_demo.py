@@ -93,7 +93,7 @@ class TestZonderLicentie(DemoBasis):
         rondes = int(os.environ.get("LEERAVONTUUR_AAP_RONDES", "1"))
         with mock.patch.dict(os.environ, {"LEERAVONTUUR_DEBUG": "1"}):
             for seed in range(3 * rondes):
-                rng = random.Random(900 + seed)
+                rng = random.Random(test_stabiliteit.TestAapjes.BEGIN + 900 + seed)
                 o = self.met_wachtwoord(("Anna", "5"), ("Bram", "4"))
                 stappen = [OK, OK] + test_stabiliteit.TestAapjes.gebeurtenissen(self, rng, 400)
                 scherm = NepScherm(stappen + [ESC] * 12)

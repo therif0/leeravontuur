@@ -8,13 +8,17 @@ test juist als een vak verschuift. Is er geen zone met die actie, dan faalt de t
 ("grootte", h, w) maakt het venster h × w (zoals een gebruiker die het venster versleept).
 
 Schrijft een scherm door de rand van zijn kader (Scherm.nieuw), dan is dat een fout (DoorDeRand).
+Een onverwachte fout gaat niet naar het foutenlogboek, maar komt boven (foutlog.streng). Test je het vangnet zelf, zet dat dan uit.
 Tekent een scherm heel vaak zonder op een toets te wachten, dan hangt het: dat geeft een fout (HangtFout).
 """
 
 import curses
 
+from ..kern import foutlog
 from ..kern.schermmaat import MINIMUM
 from .venster import Klokvenster
+
+foutlog.streng = True  # het vangnet mag in een test geen fout verbergen
 
 
 class ToetsenOp(Exception):

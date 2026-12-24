@@ -59,10 +59,11 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     scores; schrijven geeft nooit een fout. Een nieuwe weg naar een onderwerp die niet langs `navigatie.start` gaat,
     meldt het zelf met `app.gebruik.onderwerp(id)`.
   - Vangnet: een fout in een scherm → `App.oeps` (fouten.log via `kern/foutlog.py`, terug naar het hoofdmenu).
-    `--debug` of `LEERAVONTUUR_DEBUG=1` zet het vangnet uit. Slotbestand tegen twee keer openen: `kern/slot.py`.
+    `--debug` of `LEERAVONTUUR_DEBUG=1` zet het vangnet uit. In een test met `terminal/nepscherm.py` staat het altijd uit (`foutlog.streng`): een
+    onverwachte fout maakt de test rood. Test je het vangnet zelf: `mock.patch.object(foutlog, "streng", False)`. Slotbestand tegen twee keer openen: `kern/slot.py`.
   - `tests/test_stabiliteit.py` (elke generator × elk leerjaar, herhaling over leerjaren, databank, vangnet en de
     aapjestest) moet groen blijven. Langer zoeken: `LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=40` en
-    `LEERAVONTUUR_AAP_RONDES=15`.
+    `LEERAVONTUUR_AAP_RONDES=15`. In de CI krijgt elke run nieuwe zaadjes (`tests/ci.py`); naspelen met `LEERAVONTUUR_AAP_BEGIN`, het getal staat in de log.
 - Instellingen staan per kind in de databank. Startargumenten (`--kleurenblind` …) gelden voor die sessie
   en worden niet bewaard (`App.voorrang`).
 - Tijd altijd via `kern/klok.py` (tests zetten de klok vast).

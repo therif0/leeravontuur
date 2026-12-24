@@ -299,9 +299,9 @@ class TestScherm(Basis):
             toetsen += [LETTERS[v2.model.juist], OK]
             if q2.get("waar"):
                 toetsen += [*[curses.KEY_DOWN] * O.vraag(t, q2, random.Random(0), waar=True).antwoord, OK, OK]
-        fout = (w.antwoord + 1) % 3
+        fout = (w.antwoord + 1) % 3   # op de eerste pagina; de juiste zin staat op de tweede
         scherm, a = self.speel_tekst("f5_mer", [*toetsen, LETTERS[v.model.juist], OK, ("klik_op", ("zin", fout)),
-                                                 ("klik_op", ("zin", w.antwoord))])
+                                                 ("klik_op", ("blad", "tekst", 1)), ("klik_op", ("zin", w.antwoord))])
         self.assertTrue(self.ergens(scherm, "Une carte de la mer"))
         self.assertTrue(self.ergens(scherm, "Où est la réponse?"))  # Normaal: de opdracht in het Frans (#180)
         self.assertTrue(self.ergens(scherm, "Chère mamie,"))

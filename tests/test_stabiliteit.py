@@ -20,6 +20,7 @@ from pathlib import Path
 from unittest import mock
 
 from leeravontuur.kern import catalogus, foutlog, klok, leerjaren, verhaal
+from leeravontuur.kern.schermmaat import MINIMUM
 from leeravontuur.kern.wiskunde import vraagstukken
 from leeravontuur.kern.instellingen import Instellingen
 from leeravontuur.kern.opslag import MIGRATIES, Opslag
@@ -108,6 +109,7 @@ class TestGeneratoren(TempData):
                         w = o.maak(doel, data=data)  # zonder vangnet: dit mag gewoon niet mislukken
                         o.uitleg(w)
 
+    @mock.patch.object(foutlog, "streng", False)
     def test_herhaling_met_vreemde_data(self):
         for oid, o in catalogus.ONDERWERPEN.items():
             v = o.maak_herhaling({"soort": "bestaat-niet", "k": "x", "deler": None, "onderwerp": 3}, "5")
@@ -196,7 +198,19 @@ class TestDatabank(TempData):
         o.sluit()
 
 
+@mock.patch.object(foutlog, "streng", False)
 class TestVangnet(Basis):
+    """Wat het kind ziet als er toch iets misgaat. Elders in de tests staat het vangnet uit (foutlog.streng)."""
+
+    def test_in_een_test_komt_een_fout_boven(self):
+        """Het net dat ons bewaakt: een onverwachte fout, ook een die stil in het logboek zou gaan, maakt een test rood."""
+        from leeravontuur.terminal import navigatie
+        with mock.patch.object(foutlog, "streng", True):
+            with mock.patch.object(navigatie, "spiekbrieven", side_effect=RuntimeError("expres")), self.assertRaises(RuntimeError):
+                self.speel([OK, OK, hm("Leerstof"), OK, ESC, ESC])
+            with self.assertRaises(ValueError):
+                foutlog.schrijf("stil", ValueError("expres"))
+
     def test_fout_in_een_scherm_gaat_terug_naar_het_menu(self):
         from leeravontuur.terminal.oefenaar import Oefenaar
         o = self.opslag(("Test", "5"))
@@ -241,7 +255,7 @@ class TestAapjes(Basis):
         for _ in range(n):
             r = rng.random()
             if r < 0.15:
-                uit.append(("klik", rng.randrange(24), rng.randrange(80)))
+                uit.append(("klik", rng.randrange(MINIMUM[1]), rng.randrange(MINIMUM[0])))
             elif r < 0.17:
                 uit.append(("wiel", rng.choice([-1, 1])))
             elif r < 0.18:
@@ -305,8 +319,10 @@ class TestAapjes(Basis):
         rondes = int(os.environ.get("LEERAVONTUUR_AAP_RONDES", "1"))
         with mock.patch.dict(os.environ, {"LEERAVONTUUR_DEBUG": "1"}):
             for ronde in range(rondes):
-                random.seed(99 + ronde)  # ook de vragen: een fout is zo na te spelen
-                self.gericht(onderwerpen, random.Random(99 + ronde))
+                seed = self.BEGIN + 99 + ronde
+                random.seed(seed)  # ook de vragen: een fout is zo na te spelen
+                with self.subTest(aap_begin=self.BEGIN, ronde=ronde):
+                    self.gericht(onderwerpen, random.Random(seed))
         self.assertGreater(self.bereikt, 0.9 * len(onderwerpen) * 2 * 2 * rondes,
                            "de aapjes kwamen niet in de oefeningen")
 

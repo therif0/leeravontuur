@@ -183,7 +183,7 @@ class TestAapjesMetSlot(SlotBasis):
     def test_aapjes_met_slot(self):
         with mock.patch.dict(os.environ, {"LEERAVONTUUR_DEBUG": "1"}):
             for seed in self.SEEDS:
-                rng = random.Random(1000 + seed)
+                rng = random.Random(test_stabiliteit.TestAapjes.BEGIN + 1000 + seed)
                 o = self.met_slot(("Aap", rng.choice(["3", "4", "5", "6", "m1"])), ("Ander", "5"), pin="1234")
                 for k in o.kinderen():  # beide kinderen op slot: ook na Wie ben jij? weer het slot
                     stopslot.zet_slot(o, k.id, True)

@@ -214,7 +214,7 @@ class TestGerichteAap(Basis):
         rondes = int(os.environ.get("LEERAVONTUUR_AAP_RONDES", "1"))
         with mock.patch.dict(os.environ, {"LEERAVONTUUR_DEBUG": "1"}):
             for seed in range(4 * rondes):
-                rng = random.Random(500 + seed)
+                rng = random.Random(TestAapjes.BEGIN + 500 + seed)
                 map_ = tempfile.TemporaryDirectory()  # elke ronde een eigen databank (niet de keuzes van de vorige)
                 self.addCleanup(map_.cleanup)
                 os.environ["LEERAVONTUUR_DATA"] = map_.name
