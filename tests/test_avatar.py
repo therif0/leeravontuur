@@ -104,6 +104,25 @@ class TestAvatar(unittest.TestCase):
         for u in beelden:
             self.assertIn(u, A.TEKSTGEZICHT)
 
+    def test_elk_ontwerp_heeft_een_klein_figuurtje(self):
+        kaal = A.teken_klein({"vorm": "rond", "kleur": "groen"})
+        self.assertEqual((len(kaal), {len(rij) for rij in kaal}), (A.KLEIN_H, {A.KLEIN_B}))
+        for vorm in A.opties("vorm"):
+            for laag in A.LAGEN:
+                for sleutel in A.opties(laag):
+                    beeld = A.teken_klein({"kleur": "groen", "vorm": vorm, laag: sleutel})
+                    self.assertTrue(all(k is None or KLEUR.fullmatch(k) for rij in beeld for k in rij), (laag, sleutel))
+        for laag in ("haar", "hoed", "accessoire", "gezicht", "kleding", "hand", "aura", "huisdier"):
+            beelden = [A.teken_klein({"vorm": "rond", "kleur": "groen", laag: s}) for s in A.opties(laag)]
+            for i, beeld in enumerate(beelden):
+                self.assertNotEqual(beeld, kaal, laag)
+                self.assertNotIn(beeld, beelden[:i], laag)
+
+    def test_haar_onder_een_dichte_hoed(self):
+        met = A.teken({"haar": "krullen", "hoed": "pet"})
+        self.assertEqual(met[0], A.teken({"hoed": "pet"})[0])  # geen krullen boven de pet
+        self.assertNotEqual(met, A.teken({"hoed": "pet"}))      # wel ernaast
+
     def test_geldig(self):
         c = A.geldig({"vorm": "bestaat-niet", "kleur": "rood", "hoed": "kroon"})
         self.assertEqual((c["vorm"], c["kleur"], c["hoed"]), ("vierkant", "rood", "kroon"))

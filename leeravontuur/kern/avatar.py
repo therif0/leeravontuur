@@ -92,8 +92,12 @@ def teken(config=None, uitdrukking="normaal"):
     if c["aura"]:
         _plaats(raster, d["aura"][c["aura"]]["pixels"], 0, 0, kleuren)
     _plaats(raster, vorm["pixels"], 0, 0, kleuren)
-    oor = d["oren"][c["oren"]]["pixels"]
+    oren = d["oren"][c["oren"]]
+    oor = oren["pixels"]
     oy, oxl, oxr = a["oren"]
+    oy += oren.get("dy", 0)
+    if oor:
+        oxr = GROOTTE - oxl - len(oor[0])   # een breder oor blijft aan de buitenkant
     _plaats(raster, oor, oy, oxl, kleuren)
     _plaats(raster, oor, oy, oxr, kleuren, spiegel=True)
 
@@ -112,18 +116,61 @@ def teken(config=None, uitdrukking="normaal"):
     if c["gezicht"]:
         _plaats_item(raster, d["gezicht"][c["gezicht"]], a, kleuren)
     top = a["top"]
+    hoed = d["hoed"][c["hoed"]] if c["hoed"] else None
     if c["haar"]:
-        haar = d["haar"][c["haar"]]["pixels"]
-        _plaats(raster, haar, top - len(haar) + 1, 0, kleuren)
-    if c["hoed"]:
-        hoed = d["hoed"][c["hoed"]]["pixels"]
-        _plaats(raster, hoed, max(0, top - len(hoed) + 1), 0, kleuren)  # nooit boven het raster uit
+        haar = d["haar"][c["haar"]]
+        begin = max(0, top - len(haar["pixels"]) + 1 + haar.get("dy", 0))
+        weg = max(0, top - begin + 1) if hoed and not hoed.get("open") else 0    # onder een dichte hoed: alleen wat eronderuit komt
+        _plaats(raster, haar["pixels"][weg:], begin + weg, 0, kleuren)
+    if hoed:
+        begin = max(0, top - len(hoed["pixels"]) + 1 + hoed.get("dy", 0))  # nooit boven het raster uit
+        _plaats(raster, hoed["pixels"], begin, 0, kleuren)
     for laag in ("accessoire", "kleding", "hand"):
         if c[laag]:
             _plaats_item(raster, d[laag][c[laag]], a, kleuren)
     if c["huisdier"]:   # onderaan links, vóór de avatar (een hand houdt iets vast aan de rechterkant)
         dier = d["huisdier"][c["huisdier"]]
         _plaats(raster, dier["pixels"], GROOTTE - len(dier["pixels"]), 0, dier["palet"])
+    return raster
+
+
+KLEIN_B, KLEIN_H = 14, 10     # het figuurtje op de kaart, met een rand van 1 pixel; links is plaats voor het huisdier
+_KLEIN_X, _KLEIN_Y = 5, 1
+
+
+def teken_klein(config=None, rand="#101018"):
+    """Dezelfde avatar als figuurtje: KLEIN_H rijen van KLEIN_B kleuren (None = doorzichtig).
+
+    Elk onderdeel heeft een eigen kleine tekening ('klein'). Een achtergrond is er niet: het figuurtje staat al ergens.
+    """
+    d = onderdelen()
+    c = geldig(config)
+    lijf = d["kleuren"][c["kleur"]]["rgb"]
+    kleuren = dict(d["palet"], K=lijf, D=_mix(lijf, -0.35), L=_mix(lijf, 0.35))
+    raster = [[None] * KLEIN_B for _ in range(KLEIN_H)]
+
+    def zet(patroon, y, x, palet):
+        for dy, rij in enumerate(patroon):
+            for dx, ch in enumerate(rij):
+                if ch != ".":
+                    raster[y + dy][x + dx] = palet[ch]
+
+    dicht = c["hoed"] and not d["hoed"][c["hoed"]].get("open")
+    for laag in ("vorm", "oren", "ogen", "gezicht", "haar", "hoed", "accessoire", "kleding", "hand"):
+        if c[laag]:
+            klein = d["vormen" if laag == "vorm" else laag][c[laag]]["klein"]
+            weg = max(0, 3 - klein["y"]) if laag == "haar" and dicht else 0
+            zet(klein["pixels"][weg:], _KLEIN_Y + klein["y"] + weg, _KLEIN_X, kleuren)
+    if c["huisdier"]:
+        dier = d["huisdier"][c["huisdier"]]
+        zet(dier["klein"]["pixels"], KLEIN_H - 1 - len(dier["klein"]["pixels"]), 1, dier["palet"])
+
+    vol = {(y, x) for y in range(KLEIN_H) for x in range(KLEIN_B) if raster[y][x]}
+    randen = [kleuren[k] for k in d["aura"][c["aura"]]["klein"]["rand"]] if c["aura"] else [rand]
+    for y in range(KLEIN_H):
+        for x in range(KLEIN_B):
+            if (y, x) not in vol and any((y + i, x + j) in vol for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                raster[y][x] = randen[(x + y) % len(randen)]
     return raster
 
 
