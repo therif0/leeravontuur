@@ -1,6 +1,7 @@
 """Afdrukken (werk/afdrukken.md, fase 1): het blad, de code, het bestand en de schermen in Ouder/leraar."""
 
 import curses
+import math
 import os
 import re
 import tempfile
@@ -12,10 +13,12 @@ from pathlib import Path
 from unittest import mock
 
 from leeravontuur.kern import blad as B
+from leeravontuur.kern import bladfiguren as BF
 from leeravontuur.kern import bladvorm as BV
-from leeravontuur.kern.modellen import Figuur, Kaart, Wijzerklok
+from leeravontuur.kern.modellen import Diagram, Figuur, Hoek, Kaart, Meetschaal, Wijzerklok
 from leeravontuur.kern.sessie import Sessie
 from leeravontuur.kern.toetsen import matrijs as M
+from leeravontuur.kern.wiskunde import figuren
 from leeravontuur.papier import openen, pagina, tekenen
 from leeravontuur.terminal import curriculum as CU
 from leeravontuur.terminal.scherm import Scherm
@@ -121,9 +124,9 @@ class TestHetBlad(unittest.TestCase):
         self.assertEqual({s for s, kan in soorten.items() if not any(kan)}, set())
 
     def test_stand(self):
-        for id_, stand in (("wiskunde.hoofdrekenen.tafels", B.HEEL), ("wiskunde.tijd_geld_snelheid.klok", B.HEEL), ("wiskunde.meetkunde.hoeken", B.DEEL),
+        for id_, stand in (("wiskunde.hoofdrekenen.tafels", B.HEEL), ("wiskunde.tijd_geld_snelheid.klok", B.HEEL), ("wiskunde.meetkunde.hoeken", B.HEEL),
                            ("wiskunde.procenten.honderdveld", B.HEEL), ("wiskunde.meetkunde.schatkaart", B.HEEL), ("wiskunde.meetkunde.spiegelen", B.HEEL),
-                           ("wiskunde.meten.oppervlakte_omtrek", B.HEEL), ("frans.lezen.geheugen", B.SCHERM)):
+                           ("wiskunde.meten.oppervlakte_omtrek", B.HEEL), ("wiskunde.data.kans", B.HEEL), ("frans.lezen.geheugen", B.SCHERM)):
             self.assertEqual(B.stand(BRONNEN[id_]), stand, id_)
         with mock.patch.object(BV, "vorm", return_value=None):
             self.assertEqual(B.stand(BRONNEN["wiskunde.data.kans"]), B.LATER)
@@ -290,6 +293,85 @@ class TestTekeningen(unittest.TestCase):
                 for i in g.items:
                     for s in i.stappen:
                         self.assertNotRegex(s, r"Enter|zoom|Zet de noemer|Groen|aangeduid|↑|↓")
+
+    def test_alles_wat_het_scherm_kan_kan_op_papier(self):
+        """Behalve wat pas zin heeft op een scherm (Van buiten leren, Uit het geheugen, Snel gemengd)."""
+        for b in PER_ONDERWERP:
+            self.assertIn(B.stand(b), (B.HEEL, B.SCHERM), b.id)
+
+    def test_figuren_met_echte_verhoudingen(self):
+        """Even veel tekeningen als op het scherm, en elke figuur klopt met haar naam: het kind mag meten."""
+        self.assertEqual({n: len(x) for n, x in BF.FIGUREN.items()}, {n: len(x) for n, x in figuren.TEKENINGEN.items()})
+        self.assertEqual({n: len(x) for n, x in BF.LIJNEN.items()}, {n: len(x) for n, x in figuren.LIJNEN.items()})
+
+        def zijden(f):
+            return [(x2 - x1, y2 - y1) for (x1, y1), (x2, y2) in f.lijnen]
+
+        def recht(f):
+            z = zijden(f)
+            return sum(ax * bx + ay * by == 0 for (ax, ay), (bx, by) in zip(z, z[1:] + z[:1]))
+
+        def lengtes(f):
+            return len({round(math.hypot(*z), 2) for z in zijden(f)})
+
+        def evenwijdig(f):
+            z = zijden(f)
+            return sum(ax * by == ay * bx for i, (ax, ay) in enumerate(z) for bx, by in z[i + 1:])
+        # (zijden, rechte hoeken, verschillende lengtes, evenwijdige paren)
+        klopt = {"vierkant": (4, 4, 1, 2), "rechthoek": (4, 4, 2, 2), "rechthoekige driehoek": (3, 1, 3, 0), "gelijkbenige driehoek": (3, 0, 2, 0),
+                 "parallellogram": (4, 0, 2, 2), "ruit": (4, 0, 1, 2)}
+        for naam, verwacht in klopt.items():
+            for f in BF.FIGUREN[naam]:
+                self.assertEqual((len(f.lijnen), recht(f), lengtes(f), evenwijdig(f)), verwacht, naam)
+        self.assertEqual([evenwijdig(f) for f in BF.FIGUREN["trapezium"]], [1, 1])
+        self.assertEqual([len(BF.FIGUREN[n][0].lijnen) for n in ("vijfhoek", "zeshoek")], [5, 6])
+        for naam, (ev, lood) in {figuren.EVENWIJDIG: (True, False), figuren.LOODRECHT: (False, True), figuren.GEEN: (False, False)}.items():
+            for f in BF.LIJNEN[naam]:
+                (a, b), (c, d) = zijden(f)
+                self.assertEqual((a * d == b * c, a * c + b * d == 0), (ev, lood), naam)
+
+    def test_ontvouwing_heeft_de_randen_van_6_vakjes(self):
+        """6 vakjes aan elkaar: 24 randen, en 1 minder per rand die 2 vakjes delen."""
+        for v in self.vragen("wiskunde.meetkunde.figuren", "ontvouwing", niveau=3):
+            vast = v.model.vast
+            gedeeld = sum((r, k + 1) in vast for r, k in vast) + sum((r + 1, k) in vast for r, k in vast)
+            self.assertEqual(len(BF.voor(v).lijnen), 24 - gedeeld)
+
+    def test_data_op_papier_zegt_hetzelfde(self):
+        for niveau in range(4):
+            for v in self.vragen("wiskunde.data.kans", "experiment", "6", niveau):
+                self.assertEqual(sum(n for _, n in BF.voor(v).rijen), 20)
+                self.assertIn("De computer trok 20 keer", BV.vorm(v).tekst)
+            for v in self.vragen("wiskunde.data.grafieken", "staaf", "5", niveau) + self.vragen("wiskunde.data.grafieken", "lijn", "5", niveau):
+                m = BV.vorm(v).extra["tekening"]
+                self.assertEqual((m.soort, m.labels, m.waarden), (v.data["soort"], v.data["labels"], v.data["waarden"]))
+        _, _, staven = tekenen.TEKENAAR[Diagram](Diagram("staaf", ["ma", "di"], [4, 8], 2))
+        self.assertEqual([re.search(r'height="([\d.]+)"', d)[1] for d in staven if "<rect" in d], ["12.00", "24.00"])
+
+    def test_de_schaal_wijst_juist(self):
+        """De vulling van de maatbeker komt tot aan het streepje van de waarde."""
+        m = Meetschaal("maatbeker", 0, 500, 100, 100, 300, "ml")
+        _, _, delen = tekenen.TEKENAAR[Meetschaal](m)
+        vol = float(re.search(r' y="([\d.]+)"', next(d for d in delen if "<rect" in d))[1])
+        self.assertIn(f"M14.50 {vol:.2f}L", "".join(delen))
+
+    def test_de_hoek_verraadt_niets(self):
+        """Elke hoek krijgt een even groot vak; een rechte hoek krijgt geen ander teken."""
+        self.assertEqual(len({tekenen.TEKENAAR[Hoek](Hoek(g))[:2] for g in range(5, 181, 5)}), 1)
+        for v in self.vragen("wiskunde.meetkunde.hoeken", "vergelijk", "3"):
+            self.assertEqual(BV.vorm(v).extra["onder"], f"Deze hoek {BV.GAT} een rechte hoek")
+
+    def test_stippen(self):
+        for v in self.vragen("wiskunde.vraagstukken.schatten_controleren", "aantal", "4"):
+            self.assertEqual(tekenen.svg(BF.voor(v)).count("<circle"), v.data["n"])
+            self.assertNotIn("seconden", BV.vorm(v).tekst)
+
+    def test_tekeningen_staan_bij_elkaar_in_een_groep(self):
+        g = next(g for z in range(20) for g in B.maak(B.Keuze((BRONNEN["wiskunde.data.grafieken"],), "5", 1, 30, z)).groepen
+                 if len({"tekening" in i.vorm.extra for i in g.items}) == 2)
+        met = ["tekening" in i.vorm.extra for i in g.items]
+        self.assertEqual(met, sorted(met))
+        self.assertEqual(pagina._groep(g, False, False).count("<h2>"), 1)
 
     def test_honderdveld(self):
         for v in self.vragen("wiskunde.procenten.honderdveld", "kleuren") + self.vragen("wiskunde.procenten.honderdveld", "kleuren_breuk", niveau=2):

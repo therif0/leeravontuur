@@ -204,13 +204,14 @@ def _groepeer(vragen):
     groepen = {}
     for v, f in zip(vragen, vormen):
         stukken, alleen = _stukken(f), f.soort in (BV.ORDEN, BV.TABEL) or "tekening" in f.extra and f.soort != BV.KIES
-        kop = next((s for s in stukken if telt[s] > 1 and s[-1] in "?:." and s[0] != "(" and (alleen or stukken[1:])), "")
+        kop = next((s for s in stukken if telt[s] > 1 and s[-1] in "?:." and s[0] != "(" and (alleen or stukken[1:] or "tekening" in f.extra)), "")
         opdracht = f.opdracht
         if kop:
             f = replace(f, tekst="   ".join(s for s in stukken if s != kop))
             opdracht = kop if alleen else f"{kop.rstrip(':') + '.' if kop.endswith(':') else kop} {opdracht}"
         groepen.setdefault((opdracht, f.soort), []).append((v, f))
-    return [(opdracht, items) for (opdracht, _), items in groepen.items()]
+    # wat een tekening heeft, staat in een groep bij elkaar: dan passen er 2 of 3 naast elkaar
+    return [(opdracht, sorted(items, key=lambda i: "tekening" in i[1].extra)) for (opdracht, _), items in groepen.items()]
 
 
 def _stukken(vorm):

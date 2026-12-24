@@ -51,7 +51,7 @@ bouwen, op hun gewone plaats.
 | [licentie.md](licentie.md) | gebouwd en uitgeschakeld (0.28.1–0.29.1): tijdslicenties en de demo; **open:** aanzetten en gebouwde versies per systeem |
 | [licentietekst.md](licentietekst.md) | de uitgewerkte licentietekst (de ontwikkelaar, 7/12); staat nog niet in `LICENSE` |
 | [leerstof.md](leerstof.md) | in aanbouw: fase 1 gebouwd in 1.35.0 (*Kijk* en *Probeer* in het menu Leerstof); fase 2 in 1.39.0 (de leerstof naast een vraag vervaagt); het testkind gebruikt het nu een week |
-| [afdrukken.md](afdrukken.md) | in aanbouw: fase 1 (het blad) gebouwd in 1.40.0, fase 2a (klok, getallenlijn, breuken) in 1.41.0, fase 2b (roosters en kaarten) in 1.42.0; daarna de andere tekeningen, *Verfijnen*, toetsen, de noodmap en resultaten invoeren |
+| [afdrukken.md](afdrukken.md) | in aanbouw: fase 1 (het blad) gebouwd in 1.40.0, fase 2a (klok, getallenlijn, breuken) in 1.41.0, fase 2b (roosters en kaarten) in 1.42.0, fase 2c (alle andere tekeningen) in 1.43.0; daarna *Verfijnen*, toetsen, de noodmap en resultaten invoeren |
 | [ouder-en-leraar.md](ouder-en-leraar.md) | voorstel (24/12): wie ziet wat in het rapport? Wacht op 4 antwoorden |
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de ontwikkelaar) |
 | [vaardigheidspunten.md](vaardigheidspunten.md) | fase 1 gebouwd in 1.22.0, de rest wacht (4/12: punten per vaardigheid zoals ELO, oefeningen passen zich aan; een grappige rang voor het kind, de echte punten voor de leerkracht) |

@@ -175,6 +175,8 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
   Laat het testkind er een paar maken.
 - [ ] **Franse woorden** (1.36.0): Frans › Woordenschat › *Vrije tijd en op weg*, een reeks op Normaal. Kloppen de nieuwe woorden met wat het testkind op school
   leert? Typ één keer *août* en één keer *aout*: allebei juist.
+- [ ] **De laatste tekeningen op papier** (1.43.0): druk *Hoeken*, *Figuren* en *Tabellen en grafieken* af. Zijn de getallen op de as en op de thermometer goed te lezen,
+  ook op een kopie?
 - [ ] **Roosters op papier** (1.42.0): druk *Oppervlakte en omtrek* af op 100 % en meet na: is een vakje 1 cm? Laat het testkind een figuur spiegelen en een kruisje
   zetten op de schatkaart: zijn de vakjes groot genoeg?
 - [ ] **Tekeningen op papier** (1.41.0): druk een blad *De klok* en een blad *Breuken zien* af. Zijn de streepjes van de klok goed te zien, ook op een kopie? Laat het
