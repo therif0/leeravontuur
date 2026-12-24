@@ -5,7 +5,7 @@
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** fase 1 is gebouwd (1.35.0, branch `leerstof-kijk-probeer`): *Kijk* en *Probeer* voor *Slim × en : (splitsen)*. Hierna fase 2: vervagen,
   als proef.
-- **Wacht op de ontwikkelaar:** fase 1 bekijken met het testkind, de open vragen 1 tot 4, en "actie" voor fase 2.
+- **Wacht op de ontwikkelaar:** "actie" voor fase 2 en een ja op de regel in het rapport (*Beslist*, onderaan). De 5 vragen zijn beantwoord (24/12).
 - **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les`, `tests/test_les.py`.
 - **Lees ook:** *Fase 1: gebouwd* hieronder.
 
@@ -88,7 +88,7 @@ De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zo
 | Kiest (later) | hoe moeilijk de vraag is | hoeveel hulp erbij staat |
 
 - **Nu:** los van elkaar. De punten meten sinds 1.22.0 onzichtbaar en zijn nog niet nagekeken op echte gegevens.
-- **Later:** de punten kiezen de eerste stap van een nieuw onderwerp. Wie er al sterk in staat, begint niet met alles open.
+- **Misschien later** (24/12: voorlopig alleen voor rapporten): de punten kiezen de eerste stap van een nieuw onderwerp. Wie er al sterk in staat, begint niet met alles open.
 - **Eén ding tegelijk:** wordt een vraag moeilijker, dan gaat de hulp niet tegelijk dicht. Anders weet niemand waarom het misging.
 
 ## Technisch (na te kijken vóór het bouwen)
@@ -100,13 +100,16 @@ De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zo
 - De stap ligt vast zodra een vraag begint. Anders klopt het scherm niet meer als een reeks weer opengaat (`kern/lopend.py`).
 - Een kortere leerstof maakt plaats vrij. Aanbeveling: het vak blijft even groot, zodat het scherm niet verspringt.
 
-## Open vragen (met de aanbeveling van Claude)
-1. **Sturen de vaardigheidspunten mee?** Aanbeveling: nog niet, zie "En de vaardigheidspunten?".
-2. **Telt een antwoord met de leerstof open minder voor de vaardigheidspunten?** Aanbeveling: eerst alleen bewaren, daarna beslissen.
-3. **Mag ouder/leraar de leerstof altijd open laten?** Aanbeveling: ja, per kind. Nuttig voor een kind met dyscalculie. Het menu van een kind zit vol
-   (10 keuzes): zet het bij *Weergave*.
-4. **Geldt dit ook in Gemengd oefenen en de herhaalvragen?** Aanbeveling: ja, met dezelfde stap per soort vraag.
-5. **Heten de 3 delen Kijk, Probeer en Speel?** Aanbeveling: ja.
+## Beslist (de ontwikkelaar, 24/12)
+1. **De vaardigheidspunten sturen niet mee.** Ze dienen alleen voor rapporten (gegevens verzamelen).
+2. **Een antwoord met de leerstof open telt niet minder** voor de vaardigheidspunten. Elk antwoord bewaart de stap en of er gespiekt werd, eerst alleen
+   voor het rapport.
+3. **Ouder/leraar mag de leerstof altijd open laten**, per kind, bij *Weergave*. Nuttig voor een kind met dyscalculie.
+4. **Het geldt ook in Gemengd oefenen en bij de herhaalvragen**, met dezelfde stap per soort vraag.
+5. **De 3 delen heten Kijk, Probeer en Speel.**
+
+**Voorstel voor het rapport** (nog goed te keuren, samen met "actie"): per onderwerp met leerstof die vervaagt één regel, bv.
+*"Slim × en : · juist zonder voorbeeld: 14 van 20"*. De vaardigheidspunten zelf komen later in het rapport, volgens [vaardigheidspunten.md](vaardigheidspunten.md).
 
 ## Fase 1: gebouwd (1.35.0)
 - *Leerstof* › *Wiskunde* › *Hoofdrekenen* toont nu eerst het onderwerp en daaronder *Alles op 1 blad*. Met `S` op het onderwerp zelf kom je op dezelfde
