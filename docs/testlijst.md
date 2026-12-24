@@ -166,6 +166,7 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
   nakijken of de uitwerking klopt, wissel een vraag, en doe de proefrit. Open de toets daarna als kind met het ID.
 - [ ] **Maten gemengd** (1.37.1): een paar reeksen, tot je een schaal afleest of bruto en netto krijgt. Antwoord juist, antwoord fout, en doe eens `F5` ›
   *Leg het me uit*: gaat de leerstof over jouw vraag? Nergens *Oei, er ging iets mis*.
+- [ ] **Reservekopie** (1.37.4), op een kopie van de gegevens: sluit het programma, hernoem `leeravontuur.db` en start opnieuw. Alles staat er weer, met een melding.
 - [ ] **Bijwerken** (1.37.2): start met het startbestand, op Windows en op Linux. Na een nieuwe versie zie je even *Bijgewerkt: van versie … naar …*. Doe het
   ook eens zonder internet: het programma start gewoon.
 - [ ] **De spin** (1.37.0): Getallen › Getallenkennis, tot er een spin komt. Kijkt ze naar het vakje waar je typt? Gaan de pijltjes naar waar je ze verwacht?

@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.37.4 — Reservekopieën waar je op kunt rekenen
+- Is het bestand met alle gegevens leeg of weg, dan zet het programma de nieuwste goede reservekopie terug en zegt het dat. Vroeger begon het zonder
+  melding opnieuw, en werd bij het sluiten ook de reservekopie van die dag leeg.
+- Een nieuwe reservekopie wordt eerst nagekeken. Pas dan verdwijnt de vorige. Een volle schijf of een stroompanne maakt een goede kopie dus niet meer stuk.
+- Staat de klok van de computer eens fout, dan weet het programma toch welke kopie de nieuwste is.
+- Moeten de gegevens omgezet worden voor een nieuwe versie, en lukt de reservekopie niet? Dan verandert er niets.
+
 ## 1.37.3 — Fouten kunnen zich niet meer verstoppen
 - Voor jou verandert er niets. Achter de schermen: gaat er iets mis in het programma, dan valt dat nu op bij het testen, ook als het kind er niets van
   zou merken. De test met willekeurige toetsen zoekt elke keer op andere plekken, en over het hele scherm.
