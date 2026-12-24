@@ -141,7 +141,7 @@ def aantallen(keuze):
 
 
 def kan(bron, leerjaar, niveau=M.NORMAAL):
-    return any(_op_papier(r, leerjaar, niveau) for r in bron.regels)
+    return any(_bestaat(r, leerjaar) and _op_papier(r, leerjaar, niveau) for r in bron.regels)
 
 
 def leerjaren_van(bron):

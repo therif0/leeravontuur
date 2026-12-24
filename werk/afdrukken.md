@@ -1,10 +1,10 @@
 # Afdrukken: reeksen, gemengde reeksen en toetsen op A4
 
-**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0; meer schrijfruimte in 1.40.1. Fase 2a (klok, getallenlijn, breuken) in 1.41.0, 2b (roosters en kaarten) in 1.42.0, 2c (de andere tekeningen) in 1.43.0. Fase 3 (*Verfijnen*) in 1.44.0. Fase 4: het logo in 1.45.0, de toets en de verbetersleutel in 1.46.0.
+**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0; meer schrijfruimte in 1.40.1. Fase 2a (klok, getallenlijn, breuken) in 1.41.0, 2b (roosters en kaarten) in 1.42.0, 2c (de andere tekeningen) in 1.43.0. Fase 3 (*Verfijnen*) in 1.44.0. Fase 4: het logo in 1.45.0, de toets en de verbetersleutel in 1.46.0. Fase 5 (de noodmap) in 1.47.0. Fase 6 is geparkeerd.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fase 1, 2 en 3 zijn gebouwd (1.44.0), en fase 4: het logo (1.45.0) en de toets op papier met de verbetersleutel (1.46.0). Helemaal op papier: 123 onderwerpen; alleen op het scherm: 9. **Gestopt.**
-- **Wacht op de ontwikkelaar:** bladen afdrukken (docs/testlijst.md), de vragen onder *Fase 5: het plan*, en "actie" voor de noodmap.
+- **Nu:** fase 1 tot 5 zijn gebouwd; het laatst de noodmap (1.47.0). Helemaal op papier: 123 onderwerpen; alleen op het scherm: 9. **Gestopt.**
+- **Wacht op de ontwikkelaar:** bladen afdrukken en de noodmap testen (docs/testlijst.md), en fase 6: kan er een koppeling met de software van de school?
 - **Bewijs:** `tests/test_afdrukken.py`: elk onderwerp × leerjaar × niveau geeft een blad en komt met de code precies terug. Bladen als pdf bekeken.
 - **Valkuilen:** een nieuwe soort invoer beslis je in `kern/bladvorm.py`. Een andere volgorde of een extra trekking in `kern/blad.py` maakt oude codes
   onbruikbaar (het programma merkt dat en zegt het).
@@ -46,7 +46,7 @@ De keuzes per vak staan onder *Fase 3: het plan*.
 | Reeks of gemengde reeks, met antwoordblad | ja | ja |
 | Een blad volgens wat dit kind moeilijk vindt | ja | ja |
 | Een toets, met variant B | nee | ja |
-| De noodmap voor een klas | nee | ja |
+| De noodmap voor een klas | ja, voorlopig | ja |
 
 ## Gekozen (de ontwikkelaar, 24/12)
 1. Breed is de gewone weg; *Verfijnen* is een extra met hoogstens 3 keuzes per onderwerp.
@@ -70,7 +70,7 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
    - De leraar stelt het logo (png of jpg) en de naam van de school één keer in. Het logo gaat mee in het bestand, dus geen internet nodig. Is er niets ingesteld, dan
      blijft er een leeg vak: voor een stempel of een sticker, of om zelf in te vullen.
    - De gegevens van het kind blijven lijnen om met de hand in te vullen. Later te kiezen: per kind al ingevuld.
-5. **De noodmap:** per klas een map met bladen voor een week en de antwoordbladen, op papier of op een USB-stick. Zie *Fase 5: het plan*.
+5. ✔ **De noodmap** (1.47.0): per klas een map met bladen voor een week en de antwoordbladen, op papier of op een USB-stick. Zie *Fase 5: het plan*.
 6. **Resultaten invoeren:** geparkeerd (de ontwikkelaar, 24/12). Een school houdt haar punten in eigen software bij; hij bekijkt eerst of een koppeling kan.
 
 ## Het logo
@@ -128,7 +128,7 @@ Per vraag het antwoord, de punten en de stappen. Bovenaan de titel, het ID en *A
 
 **Omvang:** 2 versies. Eerst het logo (1.45.0), dan de toets en de sleutel (1.46.0).
 
-## Fase 5: het plan (24/12, nog niet gebouwd)
+## Fase 5: het plan ("actie" op 24/12) ✔ (1.47.0)
 **Waarvoor:** de computers of het internet vallen uit, en de klas moet verder. Dan kan je ook niets meer maken. De noodmap ligt dus op voorhand klaar: bladen voor 5 dagen, met de
 antwoorden. Ze zegt niets over één kind; ze is voor een hele klas van hetzelfde leerjaar.
 
@@ -167,7 +167,13 @@ Vooraan in de antwoorden staat een **overzicht**: per dag de bladen, hun onderwe
 - Geen migratie: de keuzes komen onder 1 nieuwe sleutel per leerjaar in `algemeen`.
 - De tests: 5 dagen per leerjaar; geen vraag 2 keer; niets van wat uitgevinkt is; geen antwoord in `1 bladen.html`; elke code geeft hetzelfde blad terug.
 
-### Vragen voor de ontwikkelaar
+### Anders dan het plan
+- Op dag 3 is het blad Taal een leestekst: op een gemengd blad komen die nooit, dus anders las de klas 5 dagen niets.
+- Een blad neemt 3 domeinen (meer past niet in een code). Zo komt elk domein aan bod voor er een terugkomt. Taal heeft er 6: die komen op 5 dagen 2 keer.
+- *Geen vraag 2 keer* geldt niet als er bijna niets aangevinkt is: dan zijn er te weinig verschillende vragen.
+- De bladen staan niet in de lijst bij *Een blad opnieuw* (12 regels per map zou die lijst vullen); hun codes staan in het overzicht en werken daar wel.
+
+### Gekozen (de ontwikkelaar, 24/12: alle aanbevelingen)
 1. **De leerstof.** In oktober heeft een klas nog niet alles geleerd. *Aanbeveling: aanvinken per domein (Breuken, Cijferen …), alles staat aan. Per onderwerp zou een te lange lijst zijn.*
 2. **Hoeveel per dag?** *Aanbeveling: 2 bladen, en 3 op de dagen met Frans. Dat is ongeveer een uur werk. Geen keuze: wie meer wil, maakt losse bladen bij.*
 3. **Frans in het 3de en 4de leerjaar?** *Aanbeveling: standaard alleen in het 5de en 6de. In het 3de en 4de staat het uit, en kan je het aanvinken.*

@@ -11,6 +11,7 @@ from ...papier import openen, pagina
 from .. import curriculum as CU
 from .. import klembord
 from ..scherm import ENTER, ESC
+from .noodmap import Noodmap
 
 TITEL = "Afdrukken"
 STAND = {B.HEEL: "", B.DEEL: "zonder de vragen met een tekening", B.LATER: "nog niet op papier: dit zijn tekeningen",
@@ -48,7 +49,8 @@ class Afdrukken:
         keuzes = [(v.label, "kies een domein, dan een onderwerp of gemengd", lambda v=v: self.vak(v)) for v in vakken]
         keuzes += [(f"{v.label}, gemengd", "alles door elkaar", lambda v=v: self.instellen(CU.gemengd_blad(v))) for v in vakken]
         keuzes += [("Wat een kind moeilijk vindt", "de onderwerpen waar het laatst het meest fout ging", self.moeilijk),
-                   ("Een blad opnieuw", "alle bladen die je al maakte, of een code typen", self.opnieuw)]
+                   ("Een blad opnieuw", "alle bladen die je al maakte, of een code typen", self.opnieuw),
+                   ("De noodmap", "bladen voor 5 dagen, voor als de computers uitvallen", lambda: Noodmap(self).open())]
         i = 0
         while True:
             k = self.s.menu(self.kr, "Wat wil je afdrukken?", [x[:2] for x in keuzes], start=i, koppen={0: "", len(vakken): "", 2 * len(vakken): ""},
@@ -236,12 +238,19 @@ class Afdrukken:
 
     # ---- maken en tonen ------------------------------------------------------------------------------------------
 
-    def maak(self, maak):
-        """Maakt het blad, bewaart het en opent het. None als het er is, anders wat er scheelt."""
+    def logo(self):
+        return zoek_logo(self.app)
+
+    def mag_niet(self):
+        """Waarom hier nu niets gemaakt mag worden ("" = het scherm zei het al), of None als het mag."""
         if not self.ouder.mag_bewaren(TITEL):
             return ""
-        if not self.app.lic.geldig:      # zonder licentie blijven alleen de rapporten open
-            return "Om af te drukken is een geldige licentie nodig."
+        return None if self.app.lic.geldig else "Om af te drukken is een geldige licentie nodig."      # de rapporten blijven wel open
+
+    def maak(self, maak):
+        """Maakt het blad, bewaart het en opent het. None als het er is, anders wat er scheelt."""
+        if (fout := self.mag_niet()) is not None:
+            return fout
         try:
             blad = maak()
         except B.BladFout as e:

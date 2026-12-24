@@ -34,6 +34,7 @@ body{margin:0;font:12pt/1.4 "DejaVu Sans",Verdana,Arial,sans-serif;color:#000;ba
 body.groot{font-size:15pt}
 table.blad{width:210mm;margin:0 auto;border-collapse:collapse}table.blad>*>tr>td{padding:0 15mm}
 .boven{height:12mm}.onder{height:17mm}
+.overzicht{width:100%;border-collapse:collapse;margin:4mm 0}.overzicht td,.overzicht th{border:.2mm solid #000;padding:1.5mm 2mm;text-align:left;vertical-align:top}.overzicht td:first-child,.overzicht td:last-child{white-space:nowrap}
 footer span+span{float:right}footer{position:fixed;left:50%;margin-left:-90mm;width:180mm;bottom:7mm;
  font-size:8.5pt;border-top:.2mm solid #888;padding-top:1.5mm;background:#fff}
 header{border-bottom:.6mm solid #000;padding-bottom:2.5mm}
@@ -323,6 +324,32 @@ def html(blad, antwoordblad=B.STAPPEN, groot=False, logo=None):
         bladen.append(_antwoorden([i for g in blad.groepen for i in g.items], _titel(blad, "Antwoorden: " + blad.titel, leerjaren.NIVEAUS[k.niveau][0]),
                                   antwoordblad == B.STAPPEN and not k.drillen, k.drillen))
     return _document(f"{blad.titel} {blad.code}", bladen, ONDERAAN, groot)
+
+
+# ---- de noodmap (kern/noodmap.py) -----------------------------------------------------------------------------------------
+
+def _nood_titel(n, voor=""):
+    return f"<h1>{voor}Dag {n.dag} · {_t(n.vaknaam)}</h1><p><span>{_t(leerjaren.NAMEN[n.blad.keuze.leerjaar])} · {_t(n.wat)}</span><span>Code {n.blad.code}</span></p>"
+
+
+def noodmap(bladen, groot=False, logo=None):
+    """De bladen voor de kinderen, zonder antwoorden: elk op een nieuwe bladzijde."""
+    return _document(f"Noodmap {leerjaren.NAMEN[bladen[0].blad.keuze.leerjaar]}: bladen", [
+        f'<header>{_kop(logo)}{_nood_titel(n)}</header>{"".join(_groep(g, len({x.naam for x in n.blad.groepen}) > 1, groot) for g in n.blad.groepen)}'
+        for n in bladen], ONDERAAN, groot)
+
+
+def noodmap_antwoorden(bladen, datum):
+    """Vooraan een overzicht van de 5 dagen, dan van elk blad de antwoorden met alle stappen."""
+    jaar = leerjaren.NAMEN[bladen[0].blad.keuze.leerjaar]
+    rijen = "".join(f"<tr><td>{f'Dag {n.dag}' if not i or bladen[i - 1].dag != n.dag else ''}</td><td>{_t(n.vaknaam)}</td><td>{_t(n.wat)}</td><td>{n.blad.code}</td></tr>"
+                    for i, n in enumerate(bladen))
+    voor = (f'<header><h1>De noodmap: overzicht</h1><p><span>{_t(jaar)} · gemaakt op {datum}</span><span>Alleen voor de leraar</span></p></header>'
+            f'<table class="overzicht"><tr><th></th><th>Blad</th><th>Leerstof</th><th>Code</th></tr>{rijen}</table>'
+            "<p>Kopieer de bladen zonder deze antwoorden. Een blad kwijt? Typ de code in Leeravontuur bij <i>Afdrukken › Een blad opnieuw</i>.</p>")
+    return _document(f"Noodmap {jaar}: antwoorden", [voor, *(
+        _antwoorden([i for g in n.blad.groepen for i in g.items], _nood_titel(n, "Antwoorden: "), True)
+        for n in bladen)], f"<span>{ONDERAAN}</span><span>Alleen voor de leraar</span>", False)
 
 
 # ---- een toets (kern/toetsen/papier.py) ------------------------------------------------------------------------------------

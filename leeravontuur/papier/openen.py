@@ -11,9 +11,13 @@ MAP = "Afdrukken"        # in Documenten › Leeravontuur
 
 def bewaar(map_, naam, tekst):
     """Schrijft het blad en geeft het pad. Dezelfde naam = hetzelfde bestand. OSError als het niet kan."""
-    waar = map_ / MAP
+    return schrijf(map_ / MAP, f"{naam}.html", tekst)
+
+
+def schrijf(waar, naam, tekst):
+    """Eén bestand in deze map; geeft het pad. OSError als het niet kan."""
     waar.mkdir(parents=True, exist_ok=True)
-    pad = waar / f"{naam}.html"
+    pad = waar / naam
     pad.write_text(tekst, encoding="utf-8", newline="\n")
     return pad
 
