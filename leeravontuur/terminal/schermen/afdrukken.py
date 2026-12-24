@@ -101,7 +101,8 @@ class Afdrukken:
             sel = 3 + len(verfijn) + len(uitzicht) if sel is None else sel
             k = self.ouder.lijst([*self.kr, bronnen[0].naam], B.M.opsomming(b.naam for b in bronnen), [
                 ("Leerjaar", leerjaren.NAMEN[keuze.leerjaar]), ("Hoe moeilijk", leerjaren.NIVEAUS[keuze.niveau][0]),
-                ("Aantal vragen", f"{keuze.aantal}{' korte sommen naast elkaar' if keuze.drillen else ''}"), *verfijn, *uitzicht, ("Maak het blad", "en open het in de browser")], sel, melding)
+                ("Aantal vragen", f"{keuze.aantal}{' korte sommen naast elkaar' if keuze.drillen else ''}"), *verfijn, *uitzicht,
+                ("Maak het blad", "en open het in de browser")], sel, melding)
             if k is None:
                 return
             sel, melding = k, info
@@ -120,9 +121,9 @@ class Afdrukken:
 
     def pas_aan(self, keuze, **anders):
         """Een ander leerjaar of niveau: wat daar niet bestaat, valt weg uit de verfijning."""
-        keuze = replace(keuze, **anders)
-        fijn = B.fijn_niveau(keuze)
-        return replace(keuze, fijn=verfijnen.alleen_wat_bestaat(keuze.fijn, *fijn) if fijn else ())
+        nieuw = replace(keuze, **anders)
+        van, naar = B.fijn_niveau(keuze), B.fijn_niveau(nieuw)
+        return replace(nieuw, fijn=verfijnen.verhuis(keuze.fijn, van, naar) if van and naar else ())
 
     # ---- verfijnen (kern/verfijnen.py) ---------------------------------------------------------------------------
 
@@ -206,7 +207,8 @@ class Afdrukken:
             self.ouder.melding("Een blad opnieuw", [f"✘ {e}"])
             return
         sel = 3
-        melding = f"{leerjaren.NAMEN[blad.keuze.leerjaar]} · {leerjaren.NIVEAUS[blad.keuze.niveau][0]} · {blad.aantal} vragen" + (f" · {blad.verfijning}" if blad.verfijning else "")
+        melding = f"{leerjaren.NAMEN[blad.keuze.leerjaar]} · {leerjaren.NIVEAUS[blad.keuze.niveau][0]} · {blad.aantal} vragen"
+        melding += f" · {blad.verfijning}" if blad.verfijning else ""
         while True:
             k = self.ouder.lijst(kr, blad.titel, [*self.uitzicht(blad.keuze.drillen), ("Maak het blad", "precies dezelfde vragen")], sel, melding)
             if k is None:
@@ -241,7 +243,8 @@ class Afdrukken:
     def toon(self, blad, pad, open_):
         regels = [("✔ Het blad opent in de browser. Druk het daar af (Ctrl+P), of bewaar het als pdf." if open_ else
                    "✔ Het blad is klaar. Open dit bestand in een browser om het af te drukken:", "goed"), ("", ""), (str(pad), "accent"), ("", ""),
-                  (f"{blad.titel} · {leerjaren.NAMEN[blad.keuze.leerjaar]} · {blad.aantal} vragen", ""), *([(f"Verfijnd: {blad.verfijning}", "")] if blad.verfijning else []), (f"Code: {blad.code}", "accent"), ("", ""),
+                  (f"{blad.titel} · {leerjaren.NAMEN[blad.keuze.leerjaar]} · {blad.aantal} vragen", ""),
+                  *([(f"Verfijnd: {blad.verfijning}", "")] if blad.verfijning else []), (f"Code: {blad.code}", "accent"), ("", ""),
                   ("Met de code maak je later precies hetzelfde blad opnieuw. Ze staat ook in de lijst bij Een blad opnieuw.", "dim"),
                   ("Een blad mag je vrij kopiëren.", "dim")]
         if blad.aantal < blad.keuze.aantal:

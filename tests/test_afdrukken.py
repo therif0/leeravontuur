@@ -244,8 +244,15 @@ class TestVerfijnen(unittest.TestCase):
 
     def test_een_ander_leerjaar(self):
         """Wat daar niet bestaat, valt weg."""
-        regel = BRONNEN[self.TAFELS].regels[0]
-        self.assertEqual(V.alleen_wat_bestaat(((0, 5), (1,)), regel, "6", 1), ((5,), (1,)))   # geen tafel van 1 in het 6de
+        lijst = afdrukken.Afdrukken(mock.Mock(), [])
+        tafels = B.Keuze((BRONNEN[self.TAFELS],), "3", fijn=((0, 5), (1,)))
+        self.assertEqual(lijst.pas_aan(tafels, leerjaar="6").fijn, ((5,), (1,)))         # geen tafel van 1 in het 6de
+        self.assertEqual(lijst.pas_aan(B.Keuze(tafels.bronnen, "3"), leerjaar="6").fijn, ())
+        tekst = B.Keuze((BRONNEN["taal.lezen.teksten"],), "3", fijn=((8,),))
+        titels = [[o.naam for o in V.keuzes(*B.fijn_niveau(replace(tekst, leerjaar=j)))[0].opties] for j in "345"]
+        for jaar, hier in zip("45", titels[1:]):                                        # dezelfde titel, of geen: nooit een andere tekst
+            (nrs,) = lijst.pas_aan(tekst, leerjaar=jaar).fijn
+            self.assertEqual([hier[i] for i in nrs], [t for t in hier if t == titels[0][8]])
 
     def test_de_letters_van_de_verfijning(self):
         regel = BRONNEN[self.TAFELS].regels[0]

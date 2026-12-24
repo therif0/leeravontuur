@@ -137,10 +137,14 @@ def _bestaan(regel, leerjaar, niveau):
     return tuple(nrs if len(nrs) > 1 else () for nrs in kan)      # 1 mogelijkheid is geen keuze
 
 
-def alleen_wat_bestaat(fijn, regel, leerjaar, niveau):
-    """Na een ander leerjaar of niveau: wat daar niet bestaat, valt weg."""
-    kan = bestaan(regel, leerjaar, niveau)
-    return tuple(tuple(i for i in gekozen if i in k) for gekozen, k in zip(fijn or ((),) * len(kan), kan))
+def verhuis(fijn, van, naar):
+    """Dezelfde keuzes in een ander leerjaar of niveau. van en naar = (regel, leerjaar, niveau). Wat daar niet bestaat, valt weg; een
+    leestekst staat er misschien op een andere plaats, dus de naam telt en niet het nummer."""
+    uit = []
+    for oud, nieuw, kan, nrs in zip(keuzes(*van), keuzes(*naar), bestaan(*naar), fijn):
+        namen = {oud.opties[i].naam for i in nrs}
+        uit.append(tuple(i for i in kan if nieuw.opties[i].naam in namen))
+    return tuple(uit)
 
 
 # ---- toepassen ----------------------------------------------------------------------------------------------------------------
