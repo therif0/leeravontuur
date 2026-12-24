@@ -345,8 +345,11 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   - `tests/oude_deelcodes.json` bewaart oude codes en bestanden; de CI opent ze op Linux en Windows. Een oude code mag ooit weigeren (`anders_vanaf`, en in de
     CHANGELOG), een oud bestand nooit.
 - **De klas** (1.32.0): `kern/toetsen/toetsmap.py` en `terminal/schermen/toetsklas.py`.
-  - In de map heeft elk bestand één schrijver: `<ID>.klas` (de leraar), `<ID>-<kind>-<poging>.werk` (de computer van het kind) en `.terug` (de leraar). Elk
+  - In de map heeft elk bestand één schrijver: `<ID>.klas` en `<ID>.kopie` (de leraar), `<ID>-<kind>-<poging>.werk` (de computer van het kind) en `.terug` (de leraar). Elk
     bestand komt in één keer op zijn plaats. Er is geen slot nodig.
+  - **Elke toets komt vanzelf in de map** (1.46.1) als `.kopie`: `toetsmap.kopieer`, telkens de leraar in zijn menu komt. `Publicatie.kopie` onthoudt in welke map ze
+    staat; `verander` maakt dat leeg. Zonder toetswachtwoord start ze met dat van ouder/leraar op die computer, en `Toezicht(van_elders=True)` laat een kind er
+    nooit zelf een kiezen. Wissen zet `gewist` in de kopie: enkel `kopieen` (terughalen) ziet ze dan nog.
   - Het werk van een kind van elders komt als *gast* in de databank van de leraar (`gast:<kind>` in `algemeen`): `Opslag.kinderen()` geeft geen gasten, dus
     ze staan in geen keuzelijst of rapport. Een kind zonder account is op zijn eigen computer ook een gast.
   - Elke toegang tot de map duurt hoogstens `WACHT` seconden en geeft anders `MapWeg`. `toetspost:…` onthoudt wat al verstuurd is.

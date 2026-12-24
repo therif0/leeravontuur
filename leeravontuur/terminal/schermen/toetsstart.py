@@ -23,7 +23,7 @@ class ToetsStart:
         self.app, self.s, self.p = app, app.s, publicatie
         self.matrijs = publicatie.toets.matrijs
         self.kr = [f"{M.SOORTEN[self.matrijs.soort].naam}: {self.matrijs.titel}"]
-        self.toezicht = Toezicht(app, self.kr, publicatie.wachtwoord)
+        self.toezicht = Toezicht(app, self.kr, publicatie.wachtwoord, van_elders=not publicatie.eigen)
 
     def open(self):
         """True als de toets nu ingeleverd is."""

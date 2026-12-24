@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.46.1 — Elke toets staat vanzelf in de toetsmap
+Is er een toetsmap, dan komt elke toets die je maakt er vanzelf in. Ook de toetsen die je al had. Je hoeft er niets voor te doen.
+- **Een kind opent ze op elke computer** met die map, met het ID. Ze start met het wachtwoord van ouder/leraar op die computer. Wil je overal hetzelfde
+  wachtwoord, kies dan een toetswachtwoord bij *Voor een klas*. Het werk komt in je lijst bij *Resultaten*.
+- **Het is ook een reservekopie.** Een nieuwe computer, of een toets te snel gewist? *Toets openen* › *Een kopie uit de toetsmap* haalt ze terug.
+- Een gewiste toets kan niemand nog openen uit de map, behalve jij.
+- Is de stick er niet in, of het netwerk weg? Dan komt de toets er de volgende keer in.
+
 ## 1.46.0 — Een toets op papier
 Vallen de computers uit, of heeft de klas er te weinig? Dan druk je de toets af.
 - *Leeravontuur Toetsen* › Voor de leraar › Mijn toetsen › je toets › **Afdrukken**: *de toets*, *de verbetersleutel*, of allebei. Met gewone of grote letters.

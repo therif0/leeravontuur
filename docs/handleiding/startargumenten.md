@@ -55,9 +55,12 @@ python3 leeravontuur.py --help
   Wie naast elkaar zit, geef je variant B: *Nieuwe toets hiervan* › *Variant B*. Het [logo van de school](ouderdeel.md#afdrukken) komt er vanzelf op.
 - **In een klas met meer computers:** gebruik een *toetsmap*, een gedeelde map van de school of een USB-stick.
   1. Stel ze op elke computer één keer in: *Voor de leraar* › *De toetsmap*. ICT kan dat ook met `LEERAVONTUUR_TOETSMAP`.
-  2. *Mijn toetsen* › je toets › *Voor een klas*: kies een toetswachtwoord. Daarmee start, pauzeer en hervat je de toets op elke computer.
-  3. Een kind zonder account op zijn computer typt zijn voornaam en klasnummer.
-  4. *Resultaten* toont iedereen in één lijst. Wat je vrijgeeft, haalt de computer van het kind bij de volgende start op.
+  2. Elke toets die je maakt, komt vanzelf in de map. Een kind opent ze met het ID op elke computer met die map. Ze start met het wachtwoord van ouder/leraar daar.
+  3. Liever één wachtwoord voor alle computers? *Mijn toetsen* › je toets › *Voor een klas*: kies een toetswachtwoord. Daarmee start, pauzeer en hervat je de toets
+     op elke computer.
+  4. Een kind zonder account op zijn computer typt zijn voornaam en klasnummer.
+  5. *Resultaten* toont iedereen in één lijst. Wat je vrijgeeft, haalt de computer van het kind bij de volgende start op.
+  - De map is ook een reservekopie van je toetsen: *Toets openen* › *Een kopie uit de toetsmap* haalt een toets terug op een nieuwe computer, of als je ze wiste.
   - Valt het netwerk weg, dan gaat er niets verloren: het programma probeert het later opnieuw.
   - De bestanden zijn onleesbaar voor wie ze gewoon opent, maar het is geen kluis. Laat ICT de rechten van de map instellen, en ruim ze na de toets op:
     alles wat bij het ID hoort, mag weg als de resultaten opgehaald en teruggestuurd zijn.

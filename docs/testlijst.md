@@ -175,6 +175,8 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
   Laat het testkind er een paar maken.
 - [ ] **Franse woorden** (1.36.0): Frans › Woordenschat › *Vrije tijd en op weg*, een reeks op Normaal. Kloppen de nieuwe woorden met wat het testkind op school
   leert? Typ één keer *août* en één keer *aout*: allebei juist.
+- [ ] **De toetsmap vult zichzelf** (1.46.1): stel een toetsmap in en maak een toets. Staat er een bestand met het ID in de map? Open ze op een andere computer met dezelfde
+  map: vraagt ze het wachtwoord? Wis ze daarna, en haal ze terug met *Toets openen*.
 - [ ] **Een toets op papier** (1.46.0): Leeravontuur Toetsen › Mijn toetsen › een toets › *Afdrukken* › *De toets en de sleutel*. Druk ze af en maak ze zelf. Is er genoeg
   plaats om te schrijven? Verbeter ze dan met de sleutel: vind je elke vraag snel terug, en kloppen de punten?
 - [ ] **Het logo** (1.45.0): zet een echt schoollogo in Documenten › Leeravontuur › Logo en druk een blad af. Is het scherp, ook op een kopie? Zet er een 2de bij: zegt het

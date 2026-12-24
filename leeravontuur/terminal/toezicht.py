@@ -9,16 +9,23 @@ from .scherm import ENTER, ENTER_TOETS, ESC
 
 VRAAG_WACHTWOORD = "Wachtwoord van je leraar:"
 MAX_REDEN = 60
+GEEN_SLOT = ("Deze toets kan hier nog niet starten.", "", "Vraag het aan je leraar. Die kiest een toetswachtwoord op zijn computer:",
+             "Mijn toetsen › de toets › Voor een klas. Daarmee start de toets op elke computer.")
 BREED = 60
 
 
 class Toezicht:
-    def __init__(self, app, kruimel, toetswachtwoord=""):
+    def __init__(self, app, kruimel, toetswachtwoord="", van_elders=False):
         self.app, self.s, self.kruimel, self.toetswachtwoord = app, app.s, list(kruimel), toetswachtwoord
+        self.van_elders = van_elders         # de toets komt uit de toetsmap: dit is misschien niet de computer van de leraar
 
     def mag(self):
         """Het toetswachtwoord van deze toets, of dat van ouder/leraar. False bij Esc."""
         sloten = [w for w in (self.toetswachtwoord, self.app.opslag.ouder_wachtwoord()) if w]
+        if not sloten and self.van_elders:   # een kind mag hier zelf geen wachtwoord kiezen
+            self.s.lezer(self.kruimel, [(r, "bold" if not i else "") for i, r in enumerate(GEEN_SLOT)], [("Enter", "ok", ENTER_TOETS)],
+                         {k: None for k in (*ENTER, ESC)})
+            return False
         if not sloten:   # nog nooit een gekozen: dan kiest de leraar er nu een
             from .schermen.ouder import Ouderdeel
             return Ouderdeel(self.app).toegang()
