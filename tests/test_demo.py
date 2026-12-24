@@ -48,7 +48,7 @@ class TestKern(unittest.TestCase):
         self.assertGreater(len(rijen), 100)
         for r in rijen:
             for tekst in (r["gegeven"], r["verwacht"]):
-                self.assertNotRegex(tekst, r"^-?\d+\.\d", r["vraag"])
+                self.assertNotRegex(tekst, r"^-?\d+\.\d+(?! ?u\b|\d)", r["vraag"])   # wel: 14.00 u
             self.assertNotEqual(r["gegeven"], "?", r["vraag"])
         self.assertLess(sum(r["gegeven"] == "…" for r in rijen), len(rijen) * 0.2)
 
