@@ -27,9 +27,18 @@ class Woordcontrole(unittest.TestCase):
                 encoding="utf-8")
             self.assertEqual(set(W.woorden(pad)), {"Een", "prettig", "feest", "voor"})
 
+    def test_teksten_in_de_code(self):
+        """Ook labels van één woord en f-strings; geen docstrings, tags, ids of css."""
+        with tempfile.TemporaryDirectory() as map_:
+            pad = Path(map_) / "x.py"
+            pad.write_text('''"""Uitleg voor makers."""\nA = ["Klaar", "een_id", "<b>Goed</b> zo", "p{color:red;top:1mm}"]\nB = f"Nog {A}en {A} vragen"\n''',
+                           encoding="utf-8")
+            self.assertEqual(set(W.woorden(pad)), {"Klaar", "Goed", "zo", "Nog", "vragen"})
+
     def test_een_onbekend_woord_houdt_de_test_rood(self):
         """Een fout woord krijgt geen vingerafdruk, tot het verbeterd of goedgekeurd is."""
         with tempfile.TemporaryDirectory() as map_, mock.patch.object(W, "INHOUD", Path(map_) / "in"), \
+                mock.patch.object(W, "PROGRAMMA", Path(map_) / "geen"), \
                 mock.patch.object(W, "UITKOMST", Path(map_) / "uit.json"), mock.patch("builtins.print"), \
                 mock.patch.object(W, "onbekend", lambda woorden, _: {"leerlinkje"} & set(woorden)):
             W.INHOUD.mkdir()

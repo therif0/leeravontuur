@@ -590,12 +590,15 @@ class Omtrek(Structuur):
 
 
 DAGEN = ["op maandag", "op dinsdag", "op woensdag", "op donderdag"]
+PER_DAG = ("op ", "'s ")   # zo begint een moment van een dag; "in januari" is geen aantal per dag
 
 
 class Gemiddelde(Structuur):
     id, naam, soort = "gemiddelde", "gemiddelde", "tel"
 
     def bouw(self, b, variant, item):
+        if not item["momenten"][0].startswith(PER_DAG):
+            raise Opnieuw("niet per dag")
         if variant == "terug":
             return self.terug(b, item)
         n = 3 if variant == "drie" else 4
