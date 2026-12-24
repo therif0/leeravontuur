@@ -1,0 +1,204 @@
+"""Een blad als HTML voor A4 (werk/afdrukken.md): zwart-wit, zonder internet of extra programma's. De browser drukt af of maakt er een
+pdf van. Alle tekst gaat door _t(): daar wordt ze veilig voor HTML, en komen de lijnen om te schrijven en de breuken erin."""
+
+import re
+from html import escape
+
+from ..kern import blad as B
+from ..kern import bladvorm as BV
+from ..kern import leerjaren
+from ..kern.modellen import LETTERS
+
+ONDERAAN = "Leeravontuur · Solve It Now"
+SMAL = 34            # tekens: zo kort is een vraag die in een halve kolom past
+SMAL_GROOT = 24      # met grote letters
+OPTIE_KORT = 16      # keuzes naast elkaar in plaats van onder elkaar
+
+CSS = """
+@page{size:A4;margin:0}*{box-sizing:border-box}
+body{margin:0;font:12pt/1.4 "DejaVu Sans",Verdana,Arial,sans-serif;color:#000;background:#fff}
+body.groot{font-size:15pt}
+table.blad{width:210mm;margin:0 auto;border-collapse:collapse}table.blad>*>tr>td{padding:0 15mm}
+.boven{height:12mm}.onder{height:17mm}
+footer{position:fixed;left:50%;margin-left:-90mm;width:180mm;bottom:7mm;display:flex;justify-content:space-between;
+ font-size:8.5pt;border-top:.2mm solid #888;padding-top:1.5mm;background:#fff}
+header{display:flex;justify-content:space-between;gap:8mm;border-bottom:.6mm solid #000;padding-bottom:3mm}
+h1{font-size:1.45em;line-height:1.2;margin:0}header p{margin:1mm 0 0;font-size:.85em}
+.wie{white-space:nowrap;line-height:8mm}.wie i{display:inline-block;width:46mm;border-bottom:.3mm solid #000}
+h2 span{font-weight:normal}h2{font-size:1em;line-height:1.3;margin:5mm 0 2.5mm;break-after:avoid}
+.g{display:grid;gap:3mm 9mm}.g2{grid-template-columns:1fr 1fr}
+.v{display:flex;gap:2.5mm;break-inside:avoid;align-items:baseline}.v>b{min-width:1.6em;text-align:right}.v>div{flex:1;min-width:0}
+.gat{display:inline-block;border-bottom:.3mm solid #000;height:1.3em;width:24mm;vertical-align:baseline}
+.lang .gat{width:48mm}.g2 .lang .gat{width:34mm}.klein{width:15mm!important}.regel{display:block;border-bottom:.3mm solid #000;height:9mm}
+.ruimte{height:32mm}.verhaal .ruimte{height:24mm}
+ul{list-style:none;margin:1mm 0 0;padding:0}ul.naast{display:flex;flex-wrap:wrap;gap:0 8mm}
+pre{font:.95em/1.25 "DejaVu Sans Mono",Consolas,monospace;margin:1.5mm 0}
+.zin{letter-spacing:.02em}.ruim{word-spacing:.5em;padding-bottom:9mm}
+.stuk{display:inline-block;border:.25mm solid #000;border-radius:1mm;padding:.3mm 2.5mm;margin:1mm 2mm 1mm 0}
+.hok{display:inline-block;width:1em;height:1em;border:.3mm solid #000;vertical-align:-.15em}
+.vak{display:inline-block;width:7mm;height:7mm;border:.3mm solid #000;margin:.6mm 3mm .6mm 0;vertical-align:middle}
+table.t{border-collapse:collapse;margin:1.5mm 0}table.t td,table.t th{border:.25mm solid #000;padding:1mm 3mm;min-width:15mm;
+ height:8mm;text-align:center;font-weight:normal}table.t th{text-align:left;background:#eee;font-weight:bold}
+.tekst{border:.3mm solid #000;border-radius:1.5mm;padding:2mm 5mm;margin:0 0 3mm}.tekst h3{margin:1mm 0;font-size:1.05em}
+.tekst p{margin:1.5mm 0}.tekst u{text-underline-offset:.8mm}
+.b{display:inline-block;text-align:center;vertical-align:middle;line-height:1.05;margin:0 .15em}
+.b i{display:block;font-style:normal;padding:0 .15em}.b i+i{border-top:.3mm solid #000}
+table.woorden td{min-width:55mm}
+.vb{border:.3mm dashed #000;border-radius:1.5mm;padding:2mm 4mm;margin:0 0 3mm;break-inside:avoid;break-after:avoid}.vb p{margin:0}
+table.blad+table.blad{break-before:page}.antwoorden{font-size:10.5pt}.antwoorden .g{gap:2mm 9mm}.antwoorden strong{font-size:1.05em}
+.antwoorden small{display:block;font-size:.88em;line-height:1.35;color:#222}
+.scherm{text-align:center;padding:5mm;background:#eee;margin-bottom:6mm}.scherm button{font:inherit;padding:2mm 6mm}
+@media print{.scherm{display:none}}
+"""
+BREUK = re.compile(r"(\d[\d\u00a0\u202f ]*|\?)/(\d[\d\u00a0\u202f ]*\d|\d|\?)")
+
+
+def _t(tekst, v=None):
+    """Tekst veilig in HTML: GAT wordt een lijn, en een breuk staat zoals op papier als de vraag dat zo wil."""
+    uit = escape(tekst)
+    if v is not None and v.gestapeld:
+        uit = BREUK.sub(_breuk, uit)
+    klein = " klein" if v is not None and v.invoer in ("vergelijk", "janee") else ""
+    return uit.replace("▢", '<span class="hok"></span>').replace(BV.GAT, f'<span class="gat{klein}"></span>')
+
+
+def _breuk(m):
+    """Bij 2 3/4 hoort de 2 niet bij de teller."""
+    heel, _, teller = m[1].rstrip().rpartition(" ")
+    return f'{heel + " " if heel else ""}<span class="b"><i>{teller}</i><i>{m[2]}</i></span>'
+
+
+# ---- één vraag -------------------------------------------------------------------------------------------------
+
+def _opties(opties, v=None):
+    naast = ' class="naast"' if all(len(o) <= OPTIE_KORT for o in opties) else ""
+    return f"<ul{naast}>" + "".join(f"<li>{LETTERS[i]}) {_t(o, v)}</li>" for i, o in enumerate(opties)) + "</ul>"
+
+
+def _tabel(koppen, rijen, bovenaan=False, woorden=False):
+    def cel(c):
+        return "<td></td>" if c is None else f"<td>{_t(str(c))}</td>"
+    if bovenaan:
+        kop = "<tr>" + "".join(f"<th>{_t(k)}</th>" for k in koppen) + "</tr>"
+        return f'<table class="t">{kop}' + "".join("<tr>" + "".join(map(cel, r)) + "</tr>" for r in rijen) + "</table>"
+    return f'<table class="t{" woorden" if woorden else ""}">' + "".join(f"<tr><th>{_t(k)}</th>" + "".join(map(cel, r)) + "</tr>" for k, r in zip(koppen, rijen)) + "</table>"
+
+
+def _werk(item):
+    """Wat het kind ziet en waar het schrijft, zonder nummer."""
+    v, f = item.vraag, item.vorm
+    x, tekst = f.extra, _t(f.tekst, v)
+    if f.soort in (BV.KORT, BV.LANG):
+        return (_tabel(x["tabel"].koppen, x["tabel"].rijen, True) if "tabel" in x else "") + tekst
+    if f.soort == BV.KIES:
+        return tekst + (f"<pre>{escape(chr(10).join(x['boven']))}</pre>" if x["boven"] else "") + _opties(x["opties"], v)
+    if f.soort == BV.LEES:
+        return tekst + (_opties(x["opties"]) if x["opties"] else "")
+    if f.soort == BV.CIJFER:
+        return tekst + '<div class="ruimte"></div>'
+    if f.soort == BV.VERHAAL:
+        return f'{tekst}<div class="ruimte"></div>{_t(x["antwoordzin"])}'
+    if f.soort == BV.SPEUR:
+        regels = "".join(f"<li>{i}. {_t(r)}</li>" for i, r in enumerate(x["regels"], 1))
+        return (f'{tekst}<br>Zo loste {_t(x["wie"])} het op:<ul>{regels}</ul>De fout zit in regel <span class="gat klein"></span>'
+                + _opties(x["opties"]))
+    if f.soort == BV.ZIN:
+        return f'<div class="zin{" ruim" if x.get("ruim") else ""}">{tekst}</div>' + ('<span class="regel"></span>' if x.get("schrijf") else "")
+    if f.soort == BV.TABEL:
+        return tekst + _tabel(x["koppen"], x["rijen"], woorden=v.invoer == "frans_tabel")
+    if f.soort == BV.NUMMER:
+        return tekst + "<ul>" + "".join(f'<li><span class="vak"></span>{_t(i)}</li>' for i in x["items"]) + "</ul>"
+    return f'{tekst}{_stukken(x["items"])}' + (f"<div>{_t(x['lijnen'])}</div>" if x["lijnen"] else '<span class="regel"></span>')
+
+
+def _stukken(items):
+    return "<div>" + "".join(f'<span class="stuk">{_t(i)}</span>' for i in items) + "</div>"
+
+
+def _smal(items, groot=False):
+    """Passen deze vragen in 2 kolommen?"""
+    def breed(i):
+        f = i.vorm
+        if f.soort == BV.CIJFER:
+            return len(f.tekst)
+        if f.soort in (BV.KORT, BV.LANG) and "tabel" not in f.extra:
+            return len(f.tekst) + (12 if f.soort == BV.LANG else 6)
+        return SMAL + 1
+    return len(items) > 1 and all(breed(i) <= (SMAL_GROOT if groot else SMAL) for i in items)
+
+
+def _tekstvak(items, eerste):
+    """De leestekst, met een lijn onder de zinnen waar een vraag over gaat (het nummer van de vraag staat erachter)."""
+    m, bij = eerste.vorm.extra["tekst"], {}
+    for i in items:
+        for z in i.vorm.extra["tekst"].licht if BV.zelfde_tekst(i.vorm.extra["tekst"], m) else ():
+            bij.setdefault(z, []).append(str(i.nr))
+    uit, nr = [f"<h3>{_t(m.titel)}</h3>"], 0
+    for lijst, zinnen in m.alineas:
+        stukken = []
+        for zin in zinnen:
+            t = f"<b>{_t(zin)}</b>" if nr in m.koppen else _t(zin)
+            stukken.append(f"<u>{t}</u><sup>{', '.join(bij[nr])}</sup>" if nr in bij else t)
+            nr += 1
+        uit.append("<p>" + ("<br>" if lijst else " ").join(stukken) + "</p>")
+    return f'<div class="tekst">{"".join(uit)}</div>'
+
+
+# ---- het blad --------------------------------------------------------------------------------------------------------
+
+def _voorbeeld(item):
+    stappen = "".join(f"<p>{_t(s, item.vraag)}</p>" for s in item.stappen)
+    f = item.vorm
+    vraag = _t(f.tekst.removesuffix(BV.GAT).replace(BV.GAT, "…"), item.vraag)
+    if f.soort in (BV.KIES, BV.TABEL, BV.NUMMER, BV.SPEUR) or "tabel" in f.extra:       # hier hoort meer bij dan een zin
+        vraag = _werk(item)
+    elif f.soort == BV.ORDEN:
+        vraag += _stukken(f.extra["items"])
+    return f'<div class="vb"><div><b>Voorbeeld</b> &nbsp; {vraag}</div>{stappen}<p>Antwoord: <b>{_t(BV.antwoord(item.vraag), item.vraag)}</b></p></div>'
+
+
+def _groep(g, met_naam, groot):
+    opdracht, _, uitleg = g.opdracht.partition("\n")
+    uit = [f'<h2>{_t(g.naam) + (" " if g.naam.endswith("?") else ": ") if met_naam else ""}{_t(opdracht)}{f"<br><span>{_t(uitleg)}</span>" if uitleg else ""}</h2>']
+    if g.voorbeeld:
+        uit.append(_voorbeeld(g.voorbeeld))
+    delen, vorige = [], None
+    for i in g.items:
+        if i.vorm.soort == BV.LEES and not (vorige and BV.zelfde_tekst(vorige.vorm.extra["tekst"], i.vorm.extra["tekst"])):
+            delen.append(_tekstvak(g.items, i))
+        delen.append(f'<div class="v {i.vorm.soort}"><b>{i.nr}</b><div>{_werk(i)}</div></div>')
+        vorige = i
+    uit.append(f'<div class="g{" g2" if _smal(g.items, groot) else ""}">{"".join(delen)}</div>')
+    return "".join(uit)
+
+
+def _antwoorden(blad, stappen):
+    def een(i):
+        hoe = "".join(f"<small>{_t(s, i.vraag)}</small>" for s in i.stappen) if stappen else ""
+        return f'<div class="v"><b>{i.nr}</b><div><strong>{_t(BV.antwoord(i.vraag), i.vraag)}</strong>{hoe}</div></div>'
+    niveau = leerjaren.NIVEAUS[blad.keuze.niveau][0]
+    return (f'<section class="antwoorden"><header><div><h1>Antwoorden: {_t(blad.titel)}</h1><p>{_jaar(blad)} · {niveau}</p></div></header>'
+            f'<div class="g g2" style="margin-top:4mm">{"".join(een(i) for g in blad.groepen for i in g.items)}</div></section>')
+
+
+def _jaar(blad):
+    return leerjaren.NAMEN[blad.keuze.leerjaar]
+
+
+def _met_rand(inhoud):
+    """Op een nieuwe bladzijde, met boven en onder elke bladzijde een lege rand: de browser herhaalt de kop en de voet van een tabel."""
+    return ('<table class="blad"><thead><tr><td><div class="boven"></div></td></tr></thead><tfoot><tr><td><div class="onder"></div></td></tr>'
+            f'</tfoot><tbody><tr><td>{inhoud}</td></tr></tbody></table>')
+
+
+def html(blad, antwoordblad=B.STAPPEN, groot=False):
+    """Het hele bestand."""
+    namen = len({g.naam for g in blad.groepen}) > 1
+    voorkant = (f'<header><div><h1>{_t(blad.titel)}</h1><p>{_jaar(blad)}</p></div>'
+                f'<div class="wie">Naam <i></i><br>Datum <i></i></div></header>{"".join(_groep(g, namen, groot) for g in blad.groepen)}')
+    achter = "" if antwoordblad == B.GEEN else _antwoorden(blad, antwoordblad == B.STAPPEN)
+    return ('<!doctype html><html lang="nl"><head><meta charset="utf-8">'
+            f'<title>{_t(blad.titel)} {blad.code}</title><style>{CSS}</style></head><body{" class=groot" if groot else ""}>'
+            '<div class="scherm"><button onclick="print()">Afdrukken</button> &nbsp; Papier: A4. Of kies in het afdrukvenster '
+            '<i>Opslaan als pdf</i>.</div>'
+            f'{_met_rand(voorkant)}{_met_rand(achter) if achter else ""}<footer><span>{ONDERAAN}</span><span>Code {blad.code}</span></footer></body></html>')

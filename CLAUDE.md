@@ -13,6 +13,7 @@ Elke laag kent alleen de lagen eronder:
 terminal/curriculum/  leerplan: Vak › Domein › Onderwerp = de menu's (wijst naar kern-ids en schermen)
 terminal/             weergave en invoer (curses): schermen, Oefenaar, navigatie, thema, tekens
 venster/              tkinter-vensters, elk in een eigen proces (klokvenster)
+papier/               een blad op A4 als HTML (Ouder/leraar › Afdrukken); kent alleen de kern
 kern/                 alle logica en opslag: onderwerpen, nakijken, diagnose, klad, punten, rapporten (geen curses)
 inhoud/               data: leerlijnen per vaardigheid, vraagstukwerelden, avatar (JSON)
 ```
@@ -37,7 +38,7 @@ Gouden regels:
   `terminal/curriculum/`.
 
 ## Waar staat wat
-- `docs/architectuur.md`: lagen (kern, venster/klokvenster, terminal) · gegevens, opslag en stabiliteit · de vaste
+- `docs/architectuur.md`: lagen (kern, venster/klokvenster, papier, terminal) · gegevens, opslag en stabiliteit · de vaste
   werkwijze (klad, tips, tweede kans, spiekbrief, stoppen) · nieuwe onderwerpen en soorten invoer · vraagstukken ·
   punten, wachtwoorden, rapporten en het slot · Gemengd oefenen · Taal · Werkwoordspelling · Menu's.
 - `werk/licentie.md`: licentiesleutels en de demo.

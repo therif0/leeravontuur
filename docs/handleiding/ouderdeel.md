@@ -31,7 +31,8 @@ wissen; een ontgrendelcode werkt maar één keer.
 | **6. Opmerkingen (n)** | Wat er met [F12](zeg-het-ons.md) gemeld werd, met waar het kind was en de vraag. |
 | **7. Eigen inhoud** | Een eigen Frans tekstje om van buiten te leren, per kind. |
 | **8. Teksten (n te lezen)** | Lezen wat het kind zelf schreef, en er iets bij schrijven. |
-| **9. Sluiten** | Terug naar "Wie ben jij?". |
+| **9. Afdrukken** | Een [blad op papier](#afdrukken) maken, met een antwoordblad. |
+| **0. Sluiten** | Terug naar "Wie ben jij?". |
 
 Stonden er fouten in het foutenlogboek, dan meldt het deel ouder/leraar dat onderaan (zie
 [Problemen oplossen](problemen-oplossen.md#het-foutenlogboek)).
@@ -190,6 +191,28 @@ Het kind ziet je opmerking bij zijn tekst en krijgt 50 punten, één keer per op
 kind het niet in het menu en niet in de Leerstof. De teksten blijven bewaard.
 
 ![De teksten van een kind](beelden/ouder-teksten.svg)
+
+## Afdrukken
+Een reeks op A4, om zonder computer te oefenen. Alleen achter het wachtwoord, want er hoort een antwoordblad bij.
+
+| Keuze | Wat je krijgt |
+|---|---|
+| **Wiskunde, Taal, Frans** | Kies een domein, dan een onderwerp of *Gemengd*. |
+| **Wiskunde, Taal of Frans, gemengd** | Het hele vak door elkaar. |
+| **Wat een kind moeilijk vindt** | Hoogstens 3 onderwerpen waar het kind bij de laatste 20 vragen minder dan 8 op de 10 juist had. |
+| **Een blad opnieuw** | Typ de code onderaan een blad: je krijgt precies dezelfde vragen. Letters, voorbeeld en antwoordblad kies je opnieuw. |
+
+Daarna kies je het leerjaar, hoe moeilijk, het aantal vragen (10, 15, 20 of 30), gewone of grote letters, een voorbeeld bij elk onderwerp, en het
+antwoordblad: *met alle stappen*, *alleen de antwoorden* of *geen*. Het antwoordblad begint altijd op een nieuwe bladzijde.
+
+Het blad opent in de browser. Druk het daar af (Ctrl+P), of kies *Opslaan als pdf*. Het bestand blijft staan in Documenten/Leeravontuur/Afdrukken. Gaat er
+geen browser open, dan toont het programma waar het bestand staat. Je mag een blad vrij kopiëren.
+
+**Wat nog niet kan:** vragen waar een tekening bij hoort. Zo'n onderwerp staat grijs in het menu, of er staat bij *zonder de vragen met een tekening*. *Uit het
+geheugen* en *Van buiten leren* kunnen alleen op het scherm.
+
+**Een code werkt niet meer?** Een nieuwe versie van het programma kan andere vragen maken. Dan zegt het programma dat, en maakt het geen ander blad. Bewaar
+een blad dat je later nog nodig hebt dus als pdf.
 
 ## Licentie
 

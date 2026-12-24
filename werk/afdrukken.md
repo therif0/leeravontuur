@@ -1,6 +1,13 @@
 # Afdrukken: reeksen, gemengde reeksen en toetsen op A4
 
-**Status:** voorstel, wacht op de keuzes van de ontwikkelaar (24/12/2026). Er wordt nog niets gebouwd.
+**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0.
+
+## Hervatten (na een compact: lees eerst dit)
+- **Nu:** fase 1 is gebouwd (1.40.0). **Gestopt.** Fase 2 (de tekeningen) pas na "actie".
+- **Wacht op de ontwikkelaar:** een blad echt afdrukken (docs/testlijst.md), en "actie" voor fase 2.
+- **Bewijs:** `tests/test_afdrukken.py`: elk onderwerp × leerjaar × niveau geeft een blad en komt met de code precies terug. Bladen als pdf bekeken.
+- **Valkuilen:** een nieuwe soort invoer beslis je in `kern/bladvorm.py`. Een andere volgorde of een extra trekking in `kern/blad.py` maakt oude codes
+  onbruikbaar (het programma merkt dat en zegt het).
 
 ## Waarom
 De ontwikkelaar (24/12): als de computers op school uitvallen, moet een klas verder kunnen. Ook los daarvan is afdrukken de meest gevraagde functie: een reeks,
@@ -48,16 +55,16 @@ uitwerking. Daarom:
 | Een toets, met variant B | nee | ja |
 | De noodmap voor een klas | nee | ja |
 
-## Vragen voor de ontwikkelaar
-1. **Klopt de balans:** breed als gewone weg, en hoogstens 3 keuzes bij *Verfijnen*? Aanbeveling: ja.
-2. **Mag een kind zelf afdrukken?** Aanbeveling: nee, alleen achter het wachtwoord, door het antwoordblad.
-3. **Wat staat er standaard op het antwoordblad?** Aanbeveling: alle stappen. Dan kan een ouder ook uitleggen.
-4. **Mag een blad vrij gekopieerd worden?** Aanbeveling: ja, met *Leeravontuur · Solve It Now* onderaan elke bladzijde.
-5. **Mag een ouder een toets afdrukken?** Aanbeveling: nu niet; de reeksen volstaan thuis.
+## Gekozen (de ontwikkelaar, 24/12)
+1. Breed is de gewone weg; *Verfijnen* is een extra met hoogstens 3 keuzes per onderwerp.
+2. Een kind drukt niet zelf af: alleen achter het wachtwoord, door het antwoordblad.
+3. Het antwoordblad staat standaard op *alle stappen*.
+4. Een blad mag vrij gekopieerd worden, met *Leeravontuur · Solve It Now* onderaan elke bladzijde.
+5. Een ouder drukt voorlopig geen toets af.
 
-## Fasen (pas na de keuzes en "actie")
+## Fasen (elke fase pas na "actie")
 Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
-1. **Het blad:** een reeks en een gemengde reeks met vragen in tekst en cijfers, het antwoordblad en de code. Kan een onderwerp nog niet op papier, dan zegt
+1. ✔ **Het blad** (1.40.0): een reeks en een gemengde reeks met vragen in tekst en cijfers, het antwoordblad en de code. Kan een onderwerp nog niet op papier, dan zegt
    het menu dat.
 2. **De tekeningen:** klok, getallenlijn, breukbalk, cijferraster, en dan de andere.
 3. **Verfijnen:** de keuzes uit de tabel hierboven.
@@ -65,4 +72,16 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
 5. **De noodmap:** per klas een map met bladen voor een week en de antwoordbladen, op papier of op een USB-stick.
 6. **Resultaten invoeren:** de code typen en aanduiden wat fout was. Zo komt papier ook in het rapport.
 
-Sommige oefeningen kunnen alleen op een scherm (bv. *Uit het geheugen*). Fase 1 begint met een lijst: wat kan op papier, wat na een aanpassing, wat niet.
+## Fase 1: gebouwd (1.40.0)
+**Wat kan op papier?** Van de 132 onderwerpen:
+- **106 helemaal.**
+- **13 zonder de vragen met een tekening:** getallenlijn, breuken herkennen, vereenvoudigen, breuk van een getal, maten gemengd, de klok, hoeken, spiegelen,
+  figuren, tabellen en grafieken, kans, logica, schatten en controleren.
+- **4 later, want alles is een tekening:** breuken zien, honderdveld, oppervlakte en omtrek, schatkaart.
+- **9 alleen op het scherm:** snelrekenen gemengd, *Uit het geheugen* en *Van buiten leren* (7).
+
+**Anders dan het plan**
+- Het aantal vragen is 10, 15, 20 of 30. Een drilblad tot 100 sommen past beter bij *Verfijnen* (fase 3).
+- Een gemengd blad neemt een paar vragen na elkaar uit hetzelfde onderwerp: zo staat de opdracht er maar één keer boven.
+- Lange teksten staan niet op een gemengd blad, wel op een blad van dat onderwerp.
+- Het menu Ouder/leraar heeft nu 10 keuzes. Staan de licenties aan, dan valt *Sluiten* weg en sluit Esc.

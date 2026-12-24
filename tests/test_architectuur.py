@@ -20,6 +20,11 @@ class TestArchitectuur(unittest.TestCase):
                 else:
                     self.assertNotRegex(tekst, r"^\s*(import|from)\s+(curses|\.\.terminal)", "venster/ zonder curses")
 
+    def test_papier_kent_alleen_de_kern(self):
+        for pad in (PAKKET / "papier").glob("*.py"):
+            with self.subTest(pad.name):
+                self.assertNotRegex(pad.read_text(encoding="utf-8"), r"(?m)^\s*(import|from)\s+(curses|tkinter|\.\.(terminal|venster))")
+
     def test_kleuren_alleen_in_thema(self):
         for pad in (PAKKET / "terminal").rglob("*.py"):
             if pad.name == "thema.py":

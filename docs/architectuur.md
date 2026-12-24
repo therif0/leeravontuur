@@ -16,6 +16,13 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   rechtsboven, hoogstens een kwart breed; de Oefenaar houdt de tekst dan links van `LINKS`), versleepte plek bewaard
   (`klokvenster_plek` in de databank); F2 = de klok in de terminal. Tests gebruiken `NepKlokvenster`;
   `LEERAVONTUUR_KLOKVENSTER=0` zet het uit (schermafdrukken).
+- `leeravontuur/papier/` = een blad om af te drukken (1.40.0; `werk/afdrukken.md`). Kent alleen de kern, geen curses (een test bewaakt dit). `pagina.html(blad)`
+  maakt HTML voor A4 zonder internet; alle tekst gaat door `_t()` (veilig, lijnen, breuken). `openen.py` bewaart het bestand en opent de browser.
+  - `kern/blad.py` kiest de vragen: `maak(Keuze)` is altijd hetzelfde bij dezelfde keuze. **De code** bevat die keuze, het startgetal, 3 letters per bron (uit de
+    vaste id) en 2 controleletters over de vragen zelf. Er wordt niets in de databank bewaard. Maakt een nieuwe versie andere vragen, dan zegt `van_code` dat.
+  - `kern/bladvorm.py` zegt per vraag hoe ze op papier staat (`Vorm`), of None als er een tekening bij hoort. **Een nieuwe soort invoer** beslis je daar;
+    `tests/test_afdrukken.py` wordt rood als dat vergeten is.
+  - `curriculum.bladen()` geeft de onderwerpen van een domein. Een nieuw onderwerp in het leerplan komt vanzelf in het menu Afdrukken.
 - `leeravontuur/terminal/` = alleen weergave en invoer (curses).
   - Kleuren uitsluitend via rollen uit `terminal/thema.py`. Geen `color_pair`/`COLOR_` elders
     (een test bewaakt dit). Juist/fout krijgt altijd ook een symbool (✔ ✘ !), want er is een
