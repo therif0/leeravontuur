@@ -128,7 +128,7 @@ def stand(antwoorden, soort, vandaag, met_voorbeeld=True):
 
 
 def zelf_juist(a, e):
-    """Meteen juist, zonder hulp (spieken gaat via F1 en telt dus ook als hulp)."""
+    """Meteen juist, zonder hulp (spieken telt in het antwoord ook als hulp)."""
     return bool(a["juist"] and not a["hulp"] and not e.get("ls_fout"))
 
 
