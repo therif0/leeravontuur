@@ -2,6 +2,17 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.46.0 — Een toets op papier
+Vallen de computers uit, of heeft de klas er te weinig? Dan druk je de toets af.
+- *Leeravontuur Toetsen* › Voor de leraar › Mijn toetsen › je toets › **Afdrukken**: *de toets*, *de verbetersleutel*, of allebei. Met gewone of grote letters.
+- Het zijn dezelfde vragen, nummers en punten als op het scherm. Een klas kan dus half op papier werken en half op de computer.
+- Bovenaan het logo, de lijnen voor naam, voornaam, datum en klas, en een vak voor de punten. Naast elke vraag staat plaats voor haar punten.
+- Een examen heeft 2 delen, elk op een nieuwe bladzijde. Bij een toets en een examen staat onderaan een lijn voor de handtekening van een ouder.
+- De verbetersleutel geeft per vraag het antwoord, de punten en de stappen.
+- *Variant B* en *Kopie maken* staan nu samen onder *Nieuwe toets hiervan*.
+
+De punten van een toets op papier kan je nog niet invoeren in het programma.
+
 ## 1.45.0 — Het logo van de school
 Het logo van de school kan nu bovenaan elk blad.
 - Zet 1 afbeelding in de map *Logo*, in Documenten › Leeravontuur. Het programma maakt de map zelf, met de eisen in *lees mij.txt*. De naam van het bestand maakt niet uit.

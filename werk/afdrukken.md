@@ -1,10 +1,10 @@
 # Afdrukken: reeksen, gemengde reeksen en toetsen op A4
 
-**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0; meer schrijfruimte in 1.40.1. Fase 2a (klok, getallenlijn, breuken) in 1.41.0, 2b (roosters en kaarten) in 1.42.0, 2c (de andere tekeningen) in 1.43.0. Fase 3 (*Verfijnen*) in 1.44.0. Fase 4: het logo in 1.45.0.
+**Status:** in aanbouw. Fase 1 (het blad) gebouwd in 1.40.0; meer schrijfruimte in 1.40.1. Fase 2a (klok, getallenlijn, breuken) in 1.41.0, 2b (roosters en kaarten) in 1.42.0, 2c (de andere tekeningen) in 1.43.0. Fase 3 (*Verfijnen*) in 1.44.0. Fase 4: het logo in 1.45.0, de toets en de verbetersleutel in 1.46.0.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fase 1, 2 en 3 zijn gebouwd (1.44.0), en van fase 4 het logo (1.45.0). Nu: de toets op papier en de verbetersleutel (1.46.0). Helemaal op papier: 123 onderwerpen; alleen op het scherm: 9. **Gestopt.**
-- **Wacht op de ontwikkelaar:** bladen afdrukken (docs/testlijst.md), niets: "actie" voor fase 4 (24/12).
+- **Nu:** fase 1, 2 en 3 zijn gebouwd (1.44.0), en fase 4: het logo (1.45.0) en de toets op papier met de verbetersleutel (1.46.0). Helemaal op papier: 123 onderwerpen; alleen op het scherm: 9. **Gestopt.**
+- **Wacht op de ontwikkelaar:** bladen afdrukken (docs/testlijst.md), en daarna "actie" voor fase 5 (de noodmap).
 - **Bewijs:** `tests/test_afdrukken.py`: elk onderwerp × leerjaar × niveau geeft een blad en komt met de code precies terug. Bladen als pdf bekeken.
 - **Valkuilen:** een nieuwe soort invoer beslis je in `kern/bladvorm.py`. Een andere volgorde of een extra trekking in `kern/blad.py` maakt oude codes
   onbruikbaar (het programma merkt dat en zegt het).
@@ -64,7 +64,7 @@ Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
    - ✔ **2b** (1.42.0): honderdveld, cm²-rooster (omtrek en oppervlakte), schatkaart, spiegelen.
    - ✔ **2c** (1.43.0): hoeken, figuren, grafieken, kans, logica, meetschalen, schatten (stippen).
 3. ✔ **Verfijnen** (1.44.0): zie *Fase 3*. Ook de kop, de lijst met gemaakte bladen en de code kopiëren.
-4. **Toetsen en examens**, met variant B: zie *Fase 4: het plan*. ✔ Het logo (1.45.0).
+4. ✔ **Toetsen en examens**, met variant B: zie *Fase 4: het plan*. Het logo in 1.45.0, de rest in 1.46.0.
    - **Een hoofding met plaats voor de school** (de ontwikkelaar, 24/12): links een vak voor het logo, daarnaast de naam van de school, en de gegevens van het
      kind: naam, klas, klasnummer en datum. Rechts een vak voor de punten (*… / 50*), onderaan een lijn voor de handtekening van een ouder.
    - De leraar stelt het logo (png of jpg) en de naam van de school één keer in. Het logo gaat mee in het bestand, dus geen internet nodig. Is er niets ingesteld, dan
@@ -90,16 +90,16 @@ komt dus geen tweede toetsenmaker: `papier/` krijgt de vragen van `kern/toetsen/
 *Leeravontuur Toetsen* › Voor de leraar › Mijn toetsen › een toets › **Afdrukken**. Dan kiest hij: gewone of grote letters, en welk deel hij afdrukt: *de toets*, *de
 verbetersleutel*, of *allebei*. Standaard *de toets*: zo ligt de sleutel nooit per ongeluk in de klas.
 
-### De toets op papier
+### De toets op papier ✔ (1.46.0)
 - **De kop** van elk blad (logo, naam, voornaam, datum, klas), met rechts een vak voor de punten: *… / 50*. Eronder de titel, het leerjaar, de tijd en het ID.
 - **Punten bij elke vraag:** in de rechterkant *… / 2*, zodat de leraar ze meteen kan invullen.
 - **Een examen in 2 delen:** elk deel begint op een nieuwe bladzijde, met zijn eigen punten.
-- **Bladzijde 2 van 4** onderaan, want bladen raken los. Lukt dat niet in elke browser, dan staat het ID op elke bladzijde.
+- **Bladzijde 2 van 4** onderaan, want bladen raken los. Dat lukt niet in elke browser, dus staan de titel en het ID onderaan elke bladzijde.
 - **Onderaan het laatste blad:** een lijn voor de handtekening van een ouder.
 - **Geen voorbeeld, geen tips.** De volgorde is voor iedereen dezelfde (de vaste nummers), want de leraar verbetert met 1 sleutel. Wie naast elkaar zit, krijgt variant B.
 - **Variant B** is al een eigen toets. Hij krijgt een duidelijke *B* naast de titel.
 
-### De verbetersleutel
+### De verbetersleutel ✔ (1.46.0)
 Per vraag het antwoord, de punten en de stappen. Bovenaan de titel, het ID en *Alleen voor de leraar*.
 
 ### Het logo ✔ (1.45.0)

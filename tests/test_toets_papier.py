@@ -1,0 +1,102 @@
+"""Een toets op papier (werk/afdrukken.md, fase 4): dezelfde vragen, nummers en punten als op het scherm, en nooit een antwoord op het blad."""
+
+import re
+import unittest
+from dataclasses import replace
+from unittest import mock
+
+from leeravontuur.kern import bladvorm as BV
+from leeravontuur.kern.blad import BladFout
+from leeravontuur.kern.toetsen import matrijs as M
+from leeravontuur.kern.toetsen import papier as PP
+from leeravontuur.kern.toetsen import publicatie as PB
+from leeravontuur.kern.toetsen import recept, voorstel
+from leeravontuur.papier import pagina
+from leeravontuur.terminal import curriculum as CU
+
+BRONNEN = CU.bladbronnen()
+STOF = ("wiskunde.hoofdrekenen.tafels", "wiskunde.tijd_geld_snelheid.klok", "wiskunde.cijferen.staartdeling", "taal.lezen.teksten",
+        "wiskunde.meten.oppervlakte_omtrek")
+
+
+def toets(soort="toets", stof=STOF, zaad=7, punten=1):
+    m = voorstel.voorstel(soort, "Hoofdstuk 3", "5", [BRONNEN[i].regels[0] for i in stof])
+    return recept.maak(replace(m, regels=tuple(replace(r, punten=punten) for r in m.regels)), zaad)
+
+
+def papier(*a, variant_van="", **k):
+    return PP.maak(PB.Publicatie(toets(*a, **k), variant_van=variant_van))
+
+
+def nummers(html):
+    return [int(n) for n in re.findall(r"<b>(\d+)</b><div>", html)]
+
+
+class OpPapier(unittest.TestCase):
+    def test_dezelfde_vragen_en_nummers_als_op_het_scherm(self):
+        for soort in M.SOORTEN:
+            for zaad in range(3):
+                t = toets(soort, zaad=zaad, punten=2)
+                p = PP.maak(PB.Publicatie(t))
+                items = [i for d in p.delen for i in d.items]
+                self.assertEqual([(i.nr, i.vraag) for i in items], [(n, v) for n, (_, v) in t.vragen])
+                self.assertEqual([i.punten for i in items], list(t.punten()))
+                self.assertEqual(p.punten, sum(t.punten()))
+                self.assertEqual(len(p.delen), len(recept.delen(t)))
+                blad = pagina.toets(p)
+                self.assertEqual(nummers(blad), [i.nr for i in items])
+                self.assertEqual(blad.count('class="pt"'), len(items))
+                self.assertIn(f'<div class="score">/ {p.punten}</div>', blad)
+
+    def test_geen_antwoord_op_de_toets(self):
+        p = papier()
+        blad, sleutel = pagina.toets(p), pagina.toets(p, pagina.SLEUTEL)
+        for woord in ("antwoorden", "Verbetersleutel", "Alleen voor de leraar"):
+            self.assertNotIn(woord, blad.split("</style>")[1])
+        for i in (i for d in p.delen for i in d.items):
+            for stap in i.stappen:
+                self.assertNotIn(pagina._t(stap, i.vraag), blad.split("</style>")[1])
+        self.assertIn("Alleen voor de leraar", sleutel)
+        self.assertEqual(nummers(sleutel.replace("<div><strong>", "<div>")), list(range(1, len(p.delen[0].items) + 1)))
+
+    def test_allebei_begint_met_de_toets(self):
+        p = papier()
+        blad = pagina.toets(p, pagina.ALLEBEI)
+        self.assertLess(blad.index('class="score"'), blad.index("Verbetersleutel"))
+
+    def test_een_examen_heeft_2_delen_met_eigen_punten(self):
+        p = papier("examen", punten=3)
+        blad = pagina.toets(p)
+        self.assertEqual(len(p.delen), 2)
+        for n, d in enumerate(p.delen, 1):
+            self.assertRegex(blad, rf"Deel {n} van 2(</h1><p><span>| · ){d.punten} punten")
+
+    def test_handtekening_niet_bij_een_overhoring(self):
+        for soort in M.SOORTEN:
+            self.assertEqual("Handtekening" in pagina.toets(papier(soort, STOF[:1])), soort != "overhoring", soort)
+
+    def test_variant_b_en_het_id_op_elke_bladzijde(self):
+        p = papier(variant_van="K7M4P")
+        blad = pagina.toets(p)
+        self.assertIn("<h1>Hoofdstuk 3 · B</h1>", blad)
+        self.assertIn(f"Hoofdstuk 3 · B · ID {p.id}</span></footer>", blad)
+
+    def test_wat_niet_op_papier_kan_wordt_genoemd(self):
+        t = toets()
+        weg = t.vragen[4][1][1]
+        echt = BV.vorm
+        with mock.patch.object(BV, "vorm", side_effect=lambda v: None if v is weg else echt(v)):
+            with self.assertRaisesRegex(BladFout, "Vraag 5 kan niet op papier"):
+                PP.maak(PB.Publicatie(t))
+
+    def test_elk_onderwerp_van_een_toets_kan_op_papier(self):
+        """Een nieuw onderwerp dat in een toets mag, heeft ook een vorm op papier."""
+        for bron in BRONNEN.values():
+            if len(bron.regels) == 1 and M.doet_mee(bron.regels[0]):
+                for jaar in "3456":
+                    for niveau in M.niveaus(bron.regels[0], jaar):
+                        self.assertTrue(BV.vorm(M.maak(bron.regels[0], jaar, niveau, 1)), (bron.id, jaar, niveau))
+
+
+if __name__ == "__main__":
+    unittest.main()

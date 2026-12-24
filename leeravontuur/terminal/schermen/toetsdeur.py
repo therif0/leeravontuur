@@ -14,6 +14,7 @@ from .. import nakijkoefenaar as NO
 from ..scherm import TerugNaar
 from . import toetsbouwer as TB
 from . import toetsdelen as TD
+from . import toetsdruk as TP
 from . import toetsklas as TK
 from . import toetsverslag as TV
 from .kinderen import kies_kind
@@ -159,12 +160,10 @@ def een_toets(app, p):
                   ("Voor een klas", TK.klas_info(p), TK.voor_de_klas),
                   ("Aanpassingen", TK.aanpassingen_info(p), TK.aanpassingen),
                   ("Proefrit", "maak ze zelf; er wordt niets bewaard", proefrit),
-                  ("Variant B", "zelfde onderwerpen, andere vragen: voor wie ziek was of ernaast zit", variant_b),
+                  ("Afdrukken", "op papier, met een verbetersleutel", TP.afdrukken),
+                  ("Nieuwe toets hiervan", "een kopie om te veranderen" + ("" if p.variant_van else ", of een variant B"), nieuwe),
                   ("Delen", "met een collega: een deelcode of een bestand", TD.delen),
-                  ("Kopie maken", "om iets te veranderen: een nieuwe toets met een eigen ID", kopie),
                   ("Wissen", "", wis)]
-        if p.variant_van:
-            keuzes.pop(-4)
         k = app.s.menu(kr, f"{PB.naam(p)}  ·  ID {p.id}", [x[:2] for x in keuzes],
                        grijs={len(keuzes) - 1: "Er begonnen al kinderen aan: hun werk blijft bewaard."} if begonnen else None)
         if k is None:
@@ -201,6 +200,15 @@ def wanneer(app, kr, p):
 def proefrit(app, kr, p):
     TB.proefrit(app, p.toets, R.minuten(R.van_toets(p.toets)))
     return p
+
+
+def nieuwe(app, kr, p):
+    if p.variant_van:                 # van een variant B maak je geen variant
+        return kopie(app, kr, p)
+    k = app.s.menu([*kr, "Nieuwe toets hiervan"], PB.naam(p), [
+        ("Variant B", "zelfde onderwerpen, andere vragen: voor wie ziek was of ernaast zit"),
+        ("Kopie maken", "om iets te veranderen: een nieuwe toets met een eigen ID")])
+    return p if k is None else (variant_b, kopie)[k](app, kr, p)
 
 
 def variant_b(app, kr, p):

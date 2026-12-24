@@ -23,6 +23,20 @@ def _volgende(rij, nu):
     return rij[(rij.index(nu) + 1) % len(rij)]
 
 
+def zoek_logo(app):
+    """(het Logo of None, wat erover te zeggen is in regels)."""
+    if app.demo:
+        return None, []
+    LG.zet_klaar(documenten_map())
+    try:
+        logo = LG.zoek(documenten_map())
+    except LG.LogoFout as e:
+        return None, [f"! Het logo staat er niet op. {e}"]
+    if logo:
+        return logo, ["✔ Het logo van de school staat op elk blad."]
+    return None, ["Het logo van de school erbij? Zet het in deze map (de eisen staan erbij):", f"  {documenten_map() / LG.MAP}"]
+
+
 class Afdrukken:
     def __init__(self, ouder, kr):
         self.ouder, self.app, self.s, self.o = ouder, ouder.app, ouder.s, ouder.o
@@ -35,26 +49,14 @@ class Afdrukken:
         keuzes += [(f"{v.label}, gemengd", "alles door elkaar", lambda v=v: self.instellen(CU.gemengd_blad(v))) for v in vakken]
         keuzes += [("Wat een kind moeilijk vindt", "de onderwerpen waar het laatst het meest fout ging", self.moeilijk),
                    ("Een blad opnieuw", "alle bladen die je al maakte, of een code typen", self.opnieuw)]
-        if not self.app.demo:
-            LG.zet_klaar(documenten_map())
         i = 0
         while True:
             k = self.s.menu(self.kr, "Wat wil je afdrukken?", [x[:2] for x in keuzes], start=i, koppen={0: "", len(vakken): "", 2 * len(vakken): ""},
-                            info=["Het blad opent in de browser. Daar druk je het af of bewaar je het als pdf (A4).", *self.logo()[1]])
+                            info=["Het blad opent in de browser. Daar druk je het af of bewaar je het als pdf (A4).", *zoek_logo(self.app)[1]])
             if k is None:
                 return
             i = k
             keuzes[k][2]()
-
-    def logo(self):
-        """(het Logo of None, wat erover te zeggen is in regels)."""
-        try:
-            logo = LG.zoek(documenten_map())
-        except LG.LogoFout as e:
-            return None, [f"! Het logo staat er niet op. {e}"]
-        if logo:
-            return logo, ["✔ Het logo van de school staat op elk blad."]
-        return None, [] if self.app.demo else ["Het logo van de school erbij? Zet het in deze map (de eisen staan erbij):", f"  {documenten_map() / LG.MAP}"]
 
     # ---- kiezen ----------------------------------------------------------------------------------------------
 
@@ -244,10 +246,10 @@ class Afdrukken:
             blad = maak()
         except B.BladFout as e:
             return str(e)
-        logo, over_logo = self.logo()
+        logo, over_logo = zoek_logo(self.app)
         tekst = pagina.html(B.met_voorbeeld(blad) if self.voorbeeld else blad, self.antwoorden(blad.keuze.drillen), self.groot, logo)
         try:
-            pad = openen.bewaar(documenten_map(), blad.code, tekst)
+            pad = openen.bewaar(documenten_map(), f"blad-{blad.code}", tekst)
         except OSError as e:
             return f"Het blad kan niet bewaard worden: {e.strerror or e}."
         B.onthoud(self.o, blad)

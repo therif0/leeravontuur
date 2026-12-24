@@ -13,12 +13,15 @@ from ..kern.modellen import LETTERS, Figuur, Getallenlijn, Honderdveld, Meetscha
 from . import tekenen
 
 ONDERAAN = "Leeravontuur · Solve It Now"
+TOETS, SLEUTEL, ALLEBEI = "toets", "sleutel", "toets-en-sleutel"       # wat je van een toets afdrukt
+PUNTEN = 17                        # zo breed (mm) is de plaats voor de punten naast een vraag
 WIE = "".join(f"<span>{wat}: <i></i></span>" for wat in ("Naam", "Voornaam", "Datum", "Klas"))       # wat het kind zelf invult
 # plaats om te schrijven, in mm: een kind schrijft groter dan de druk
 TEKEN, HAND = 2.5, 5.5             # zo breed is een gedrukt teken, en een geschreven teken
 KOLOM = 74                         # zo breed is een halve kolom, zonder het nummer
 GROOT = 1.25                       # zoveel breder zijn grote letters
 GAT_MINST = {BV.KORT: 32, BV.LANG: 55}
+GAT_TOETS = 22                     # naast de punten van een toets: korter, zodat er 2 sommen naast elkaar passen
 GAT_MEEST = 165                    # een hele regel
 RUIMTE = {"+": 45, "-": 45, "×": 65, ":": 75}       # om te cijferen, volgens de bewerking
 BLAD = 180                         # zo breed is wat er op een blad staat
@@ -31,7 +34,7 @@ body{margin:0;font:12pt/1.4 "DejaVu Sans",Verdana,Arial,sans-serif;color:#000;ba
 body.groot{font-size:15pt}
 table.blad{width:210mm;margin:0 auto;border-collapse:collapse}table.blad>*>tr>td{padding:0 15mm}
 .boven{height:12mm}.onder{height:17mm}
-footer{position:fixed;left:50%;margin-left:-90mm;width:180mm;bottom:7mm;
+footer span+span{float:right}footer{position:fixed;left:50%;margin-left:-90mm;width:180mm;bottom:7mm;
  font-size:8.5pt;border-top:.2mm solid #888;padding-top:1.5mm;background:#fff}
 header{border-bottom:.6mm solid #000;padding-bottom:2.5mm}
 h1{font-size:1.45em;line-height:1.2;margin:0}header p{margin:.5mm 0 0;font-size:.85em;display:flex;justify-content:space-between;gap:6mm}header p span+span{white-space:nowrap}
@@ -46,6 +49,9 @@ h2 span{font-weight:normal}h2{font-size:1em;line-height:1.3;margin:5mm 0 2.5mm;b
 svg.tek{display:block;max-width:100%;height:auto;margin:1.5mm 0 0}.antwoorden svg.tek{margin:1mm 0}
 .v{display:flex;gap:2.5mm;break-inside:avoid;align-items:baseline}.v.met-tek{align-items:flex-start}.v.breed{grid-column:1/-1}.v>b{min-width:1.6em;text-align:right}.v>div{flex:1;min-width:0}
 .v.op-maat{display:block}.v.op-maat>b{margin-right:2.5mm}.v.op-maat>div{display:inline}
+.pt{flex:none!important;width:15mm;text-align:right;font-size:.85em;white-space:nowrap}.v.op-maat .pt{float:right}
+.kop2{display:flex;gap:8mm;align-items:center}.kop2>div:first-child{flex:1}.score{border:.5mm solid #000;border-radius:1mm;width:36mm;height:14mm;display:flex;align-items:flex-end;justify-content:flex-end;padding:1.5mm 3mm;font-size:1.15em}
+.tekenen{margin-top:14mm;break-inside:avoid}.tekenen i{display:inline-block;width:80mm;border-bottom:.3mm solid #000}
 .gat{display:inline-block;border-bottom:.3mm solid #000;height:9mm;width:var(--gat,32mm);max-width:100%;vertical-align:baseline}
 .heel{white-space:nowrap}.klein{width:18mm!important}.kies .gat,.lees .gat,.vb .gat{height:1.3em;width:24mm}
 .regel{display:block;border-bottom:.3mm solid #000;height:12mm}.ruimte{height:45mm}
@@ -150,7 +156,8 @@ def _gat(items):
     niets."""
     def een(i):
         return len(BV.antwoord(i.vraag)) * HAND / max(1, _tekst_van(i.vorm).count(BV.GAT)) + 5
-    return round(min(GAT_MEEST, max(GAT_MINST[items[0].vorm.soort], *map(een, items))))
+    minst = GAT_TOETS if items[0].punten and items[0].vorm.soort == BV.KORT else GAT_MINST[items[0].vorm.soort]
+    return round(min(GAT_MEEST, max(minst, *map(een, items))))
 
 
 def _tekst_van(vorm):
@@ -161,9 +168,10 @@ def _tekst_van(vorm):
 def _kolommen(items, gat, groot):
     """De klasse voor 1, 2 of 3 kolommen. Klokken, honderdvelden en meetschalen staan met 3 naast elkaar, andere tekeningen met 2 als ze passen."""
     modellen = [i.vorm.extra.get("tekening") for i in items]
+    kolom = KOLOM - (PUNTEN if items[0].punten else 0)
     if len(items) > 1 and {type(m) for m in modellen} <= {Wijzerklok, Honderdveld, Meetschaal}:
-        return " g2" if groot else " g2 g3"
-    if len(items) > 1 and all(m and (isinstance(m, Figuur) or tekenen.breedte(m) <= KOLOM) for m in modellen):
+        return " g2" if groot or items[0].punten else " g2 g3"
+    if len(items) > 1 and all(m and (isinstance(m, Figuur) or tekenen.breedte(m) <= kolom) for m in modellen):
         return " g2"
     return " g2" if _smal(items, gat, groot) else ""
 
@@ -178,7 +186,7 @@ def _smal(items, gat, groot=False):
         if f.soort in (BV.KORT, BV.LANG) and not {"tabel", "tekening"} & set(f.extra):
             return letters + gat * f.tekst.count(BV.GAT)
         return KOLOM + 1
-    return len(items) > 1 and all(breed(i) <= KOLOM for i in items)
+    return len(items) > 1 and all(breed(i) <= KOLOM - (PUNTEN if i.punten else 0) for i in items)
 
 
 def _tekstvak(items, eerste):
@@ -252,20 +260,28 @@ def _vragen(items):
             delen.append(_tekstvak(items, i))
         tekening = i.vorm.extra.get("tekening")
         klasse = " op-maat" if isinstance(tekening, Figuur) else " met-tek" if tekening else ""
-        delen.append(f'<div class="v {i.vorm.soort}{klasse}"><b>{i.nr}</b><div>{_werk(i)}</div></div>')
+        delen.append(f'<div class="v {i.vorm.soort}{klasse}">{_punten(i) if klasse == " op-maat" else ""}<b>{i.nr}</b><div>{_werk(i)}</div>{"" if klasse == " op-maat" else _punten(i)}</div>')
         vorige = i
     return "".join(delen)
 
 
-def _antwoorden(blad, stappen):
+def _met_eenheid(punten):
+    return f"{punten} punt{'' if punten == 1 else 'en'}"
+
+
+def _punten(item):
+    return f'<span class="pt">…… / {item.punten}</span>' if item.punten else ""
+
+
+def _antwoorden(items, titel, stappen, dril=False):
+    """Het antwoordblad, of de verbetersleutel van een toets. titel = de HTML bovenaan."""
     def een(i):
         hoe = "".join(f"<small>{_t(s, i.vraag)}</small>" for s in i.stappen) if stappen else ""
+        punten = f'<span class="pt">{_met_eenheid(i.punten)}</span>' if i.punten else ""
         breed = " breed" if isinstance(BV.opgelost(i.vraag), Getallenlijn) else ""
-        return f'<div class="v{breed}"><b>{i.nr}</b><div><strong>{_t(BV.antwoord(i.vraag), i.vraag)}</strong>{_opgelost(i)}{hoe}</div></div>'
-    niveau = leerjaren.NIVEAUS[blad.keuze.niveau][0]
-    kolommen = 'dril" style="margin-top:4mm;grid-template-columns:repeat(5,1fr)' if blad.keuze.drillen else 'g2" style="margin-top:4mm'
-    return (f'<section class="antwoorden"><header>{_titel(blad, "Antwoorden: " + blad.titel, niveau)}</header>'
-            f'<div class="g {kolommen}">{"".join(een(i) for g in blad.groepen for i in g.items)}</div></section>')
+        return f'<div class="v{breed}"><b>{i.nr}</b><div><strong>{_t(BV.antwoord(i.vraag), i.vraag)}</strong>{_opgelost(i)}{hoe}</div>{punten}</div>'
+    kolommen = 'dril" style="margin-top:4mm;grid-template-columns:repeat(5,1fr)' if dril else 'g2" style="margin-top:4mm'
+    return f'<section class="antwoorden"><header>{titel}</header><div class="g {kolommen}">{"".join(map(een, items))}</div></section>'
 
 
 def _kop(logo):
@@ -290,13 +306,51 @@ def _met_rand(inhoud):
             f'</tfoot><tbody><tr><td>{inhoud}</td></tr></tbody></table>')
 
 
-def html(blad, antwoordblad=B.STAPPEN, groot=False, logo=None):
-    """Het hele bestand."""
-    namen = len({g.naam for g in blad.groepen}) > 1
-    voorkant = (f'<header>{_kop(logo)}{_titel(blad, blad.titel)}</header>{"".join(_groep(g, namen, groot, blad.keuze.drillen) for g in blad.groepen)}')
-    achter = "" if antwoordblad == B.GEEN else _antwoorden(blad, antwoordblad == B.STAPPEN and not blad.keuze.drillen)
+def _document(naam, bladen, onderaan, groot):
+    """Het hele bestand. bladen = stukken HTML die elk op een nieuwe bladzijde beginnen."""
     return ('<!doctype html><html lang="nl"><head><meta charset="utf-8">'
-            f'<title>{_t(blad.titel)} {blad.code}</title><style>{CSS}</style></head><body{" class=groot" if groot else ""}>'
+            f'<title>{_t(naam)}</title><style>{CSS}</style></head><body{" class=groot" if groot else ""}>'
             '<div class="scherm"><button onclick="print()">Afdrukken</button> &nbsp; Papier: A4. Of kies in het afdrukvenster '
             '<i>Opslaan als pdf</i>.</div>'
-            f'{_met_rand(voorkant)}{_met_rand(achter) if achter else ""}<footer>{ONDERAAN}</footer></body></html>')
+            f'{"".join(map(_met_rand, bladen))}<footer>{onderaan}</footer></body></html>')
+
+
+def html(blad, antwoordblad=B.STAPPEN, groot=False, logo=None):
+    """Een oefenblad (kern/blad.py)."""
+    namen, k = len({g.naam for g in blad.groepen}) > 1, blad.keuze
+    bladen = [f'<header>{_kop(logo)}{_titel(blad, blad.titel)}</header>{"".join(_groep(g, namen, groot, k.drillen) for g in blad.groepen)}']
+    if antwoordblad != B.GEEN:
+        bladen.append(_antwoorden([i for g in blad.groepen for i in g.items], _titel(blad, "Antwoorden: " + blad.titel, leerjaren.NIVEAUS[k.niveau][0]),
+                                  antwoordblad == B.STAPPEN and not k.drillen, k.drillen))
+    return _document(f"{blad.titel} {blad.code}", bladen, ONDERAAN, groot)
+
+
+# ---- een toets (kern/toetsen/papier.py) ------------------------------------------------------------------------------------
+
+def toets(papier, wat=TOETS, groot=False, logo=None):
+    """De toets, de verbetersleutel, of allebei."""
+    bladen = [] if wat == SLEUTEL else _toetsbladen(papier, groot, logo)
+    if wat != TOETS:
+        kop = f"<h1>Verbetersleutel: {_t(papier.titel)}</h1><p><span>{_over(papier)} · {_met_eenheid(papier.punten)}</span><span>Alleen voor de leraar</span></p>"
+        bladen.append(_antwoorden([i for d in papier.delen for i in d.items], kop, True))
+    onderaan = f"<span>{ONDERAAN}</span><span>{_t(papier.titel)} · ID {papier.id}</span>"      # op elke bladzijde: bladen raken los
+    return _document(f"{papier.titel} {papier.id}", bladen, onderaan, groot)
+
+
+def _over(papier):
+    tijd = f"{papier.minuten} minuten" if papier.minuten else ""
+    return _t(" · ".join(filter(None, (leerjaren.NAMEN[papier.leerjaar], tijd, f"ID {papier.id}"))))
+
+
+def _toetsbladen(papier, groot, logo):
+    """Elk deel van een examen begint op een nieuwe bladzijde, met zijn eigen punten."""
+    uit = []
+    for n, deel in enumerate(papier.delen, 1):
+        kop = "" if len(papier.delen) == 1 else f"<h1>Deel {n} van {len(papier.delen)}</h1><p><span>{_met_eenheid(deel.punten)}</span></p>"
+        if n == 1:
+            kop = (f'{_kop(logo)}<div class="kop2"><div><h1>{_t(papier.titel)}</h1><p><span>{_over(papier)}</span></p></div>'
+                   f'<div class="score">/ {papier.punten}</div></div>{kop and "<p><span>" + f"Deel {n} van {len(papier.delen)} · {_met_eenheid(deel.punten)}" + "</span></p>"}')
+        uit.append(f'<header>{kop}</header>{"".join(_groep(g, False, groot) for g in deel.groepen)}')
+    if papier.handtekening:
+        uit[-1] += '<p class="tekenen">Handtekening van een ouder: <i></i></p>'
+    return uit
