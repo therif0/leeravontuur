@@ -181,6 +181,22 @@ class TestDePagina(unittest.TestCase):
     def test_tekst_is_veilig(self):
         self.assertEqual(pagina._t('<b>"3 < 4" & '), "&lt;b&gt;&quot;3 &lt; 4&quot; &amp; ")
 
+    def test_genoeg_plaats_om_te_schrijven(self):
+        """Een lijn is breed genoeg voor het langste antwoord in haar groep (een kind schrijft ongeveer 5 mm per letter), en alle lijnen
+        in een groep zijn even breed: de lijn verraadt niets."""
+        for id_ in ("wiskunde", "taal", "frans", "frans.lezen.naar_fr"):
+            for g in blad(id_, "6", aantal=30).groepen:
+                if g.items[0].vorm.soort in pagina.GAT_MINST:
+                    breed = pagina._gat(g.items)
+                    self.assertGreaterEqual(breed, 32)
+                    for i in g.items:
+                        nodig = 5 * len(BV.antwoord(i.vraag)) / max(1, i.vorm.tekst.count(BV.GAT))
+                        self.assertGreaterEqual(breed, min(nodig, pagina.GAT_MEEST), i.vorm.tekst)
+
+    def test_een_deling_krijgt_meer_plaats_dan_een_som(self):
+        self.assertLess(pagina._ruimte("812 − 75 ="), pagina._ruimte("812 × 75 ="))
+        self.assertLess(pagina._ruimte("812 × 75 ="), pagina._ruimte("812 : 7 ="))
+
     def test_grote_letters_minder_kolommen(self):
         b = blad("taal.spelling.meervoud", "3", aantal=30)
         self.assertIn('class="g g2"', voorkant(pagina.html(b)))

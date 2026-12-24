@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.40.1 — Meer plaats om te schrijven op papier
+- De lijnen zijn hoger en breder: een kind schrijft groter dan de druk. In elke groep vragen is er plaats voor het langste antwoord, en alle lijnen zijn even
+  lang, zodat de lijn niets verraadt.
+- Meer ruimte om te cijferen (het meest bij een staartdeling), bij vraagstukken, in tabellen, en onder de woorden bij Zinsontleding en Woordsoorten.
+- Een opdracht en haar uitleg blijven samen op één bladzijde, en er komt geen lege bladzijde meer na een tabel.
+
 ## 1.40.0 — Afdrukken op papier
 Voor als de computers het niet doen, of gewoon voor aan de keukentafel. Nieuw in *Ouder/leraar › Afdrukken*:
 - Een blad op A4 van één onderwerp, of gemengd: een domein, of heel Wiskunde, Taal of Frans. Je kiest het leerjaar, hoe moeilijk en hoeveel vragen (10 tot 30).
