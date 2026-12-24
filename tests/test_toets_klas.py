@@ -157,6 +157,80 @@ class DeKlas(Klas):
         TM.verstuur(a, r)
         self.assertTrue(self.lijst(p)[0].vrijgegeven)
 
+    def test_vanzelf_een_kopie(self):
+        """Elke toets krijgt een kopie in de map, 1 keer. Een kind opent ze ook op een andere computer."""
+        p = self.publiceer()
+        TM.kopieer(self.leraar)
+        pad, = self.bestanden()
+        self.assertEqual(pad.name, f"{p.id}.kopie")
+        self.assertNotIn(p.toets.matrijs.titel.encode(), pad.read_bytes())
+        self.assertFalse(PB.laad(self.leraar, p.id).klas)
+        o, = self.computer()
+        daar = TM.zoek(o, p.id)
+        self.assertEqual((daar.toets, daar.eigen, daar.wachtwoord), (p.toets, False, ""))
+        TM.kopieer(o)                                     # een andere computer zet er niets bij
+        pad.unlink()
+        TM.kopieer(self.leraar)                           # zelf gewist: ze komt niet terug
+        self.assertEqual(self.bestanden(), [])
+        PB.verander(self.leraar, PB.laad(self.leraar, p.id), van="2027-01-12T09:00:00+01:00", tot="2027-01-12T10:00:00+01:00")
+        TM.kopieer(self.leraar)                           # veranderd: een nieuwe kopie
+        nieuw, = self.computer()
+        self.assertEqual([k.van for k in TM.kopieen(nieuw)], ["2027-01-12T09:00:00+01:00"])
+
+    def test_het_werk_op_een_kopie(self):
+        """De leraar koos geen toetswachtwoord: het werk van een andere computer komt toch in zijn lijst, en zijn verbetering terug."""
+        p = self.publiceer()
+        TM.kopieer(self.leraar)
+        a, aya = self.computer("Aya")
+        self.werkt(a, p, aya, fout=(5,))
+        r, = self.lijst(p)
+        r.geef_vrij()
+        self.lijst(p)
+        self.assertTrue(TM.werk_bij(a))
+        self.assertEqual(len(RS.nieuw_voor(a, aya.id)), 1)
+
+    def test_een_gewiste_toets_opent_niemand(self):
+        for p in (self.publiceer(), self.klastoets(M.Regel(TAFELS, ((1, 2),)))):
+            TM.kopieer(self.leraar)
+            TM.haal_weg(self.leraar, p)
+            PB.wis(self.leraar, p.id)
+            o, = self.computer()
+            self.assertIsNone(TM.zoek(o, p.id))
+            self.assertIn(p.id, [k.id for k in TM.kopieen(self.leraar)])
+            PB.bewaar(self.leraar, next(k for k in TM.kopieen(self.leraar) if k.id == p.id))
+            TM.kopieer(self.leraar)                       # teruggehaald: ze opent weer
+            self.assertEqual(TM.zoek(o, p.id).id, p.id)
+
+    def test_een_kopie_terughalen(self):
+        """Een nieuwe computer: de toets komt terug zoals ze was, en bij een klastoets ook het werk van de kinderen."""
+        p = self.klastoets(aanpassingen={"7": {"tijd": 30}})
+        a, aya = self.computer("Aya")
+        self.werkt(a, p, aya)
+        TM.kopieer(self.leraar)
+        self.assertEqual(TM.kopieen(self.leraar), [])
+        nieuw, = self.computer()
+        terug, = TM.kopieen(nieuw)
+        echt = PB.laad(self.leraar, p.id)
+        self.assertEqual(terug, PB.replace(echt, kopie=""))
+        PB.bewaar(nieuw, terug)
+        TM.haal_op(nieuw)
+        self.assertEqual([r.kind.naam for r in RS.van_toets(nieuw, p.toets)[0]], ["Aya"])
+
+    def test_kopieen_als_de_map_weg_is(self):
+        p = self.publiceer()
+        weg = self.map.with_name("weg")
+        self.map.rename(weg)
+        self.assertRaises(TM.MapWeg, TM.kopieer, self.leraar)
+        self.assertRaises(TM.MapWeg, TM.kopieen, self.leraar)
+        self.assertFalse(self.map.exists())               # nooit zelf een map maken waar de stick hoort
+        weg.rename(self.map)
+        TM.kopieer(self.leraar)
+        self.assertEqual([x.stem for x in self.bestanden("kopie")], [p.id])
+        (self.map / "ABCDE.kopie").write_bytes(self.bestanden("kopie")[0].read_bytes())     # een andere naam dan het ID
+        (self.map / "FGHJK.kopie").write_bytes(b"onzin")
+        o, = self.computer()
+        self.assertEqual([k.id for k in TM.kopieen(o)], [p.id])
+
     def test_een_ander_uur_of_wachtwoord(self):
         """De computer van een kind neemt altijd wat er nu in de map staat, ook als het de toets al eens opende."""
         p = self.klastoets()
@@ -410,10 +484,38 @@ class Schermen(Klas):
         self.assertEqual(TM.zoek(o, p.id).aanpassingen["7"], {"tijd": 30})
         self.assertIn("26 minuten", self.speel([*typ("Tom"), ENTER, *typ("7"), ENTER], id_=p.id, opslag=o)[-1])
 
+    def test_kopie_op_het_scherm(self):
+        """De map kiezen zet de toetsen die er al waren er meteen in. Een gewiste toets komt terug via Toets openen."""
+        p = self.publiceer()
+        TM.zet_map(self.leraar, None)
+        beelden = self.speel([*self.LERAAR, ord("5"), *typ(str(self.map)), ENTER])
+        self.assertIn("komt vanzelf in de toetsmap", beelden[-1])
+        self.assertEqual([x.stem for x in self.bestanden("kopie")], [p.id])
+        beelden = self.speel([*self.LERAAR, ord("2"), ord("1"), ord("9"), LINKS])
+        self.assertIn("Terughalen kan met Toets openen", beelden[-1])
+        self.speel([*self.LERAAR, ord("2"), ord("1"), ord("9"), LINKS, ENTER])
+        self.assertEqual(PB.alle(self.leraar), [])
+        beelden = self.speel([*self.LERAAR, ord("3"), ord("3"), ord("1")])
+        self.assertEqual([x.id for x in PB.alle(self.leraar)], [p.id])
+        self.assertIn(f"ID {p.id}", beelden[-1])
+        self.assertIn("staan al op deze computer", self.speel([*self.LERAAR, ord("3"), ord("3")])[-1])
+
+    def test_een_kopie_start_met_een_wachtwoord(self):
+        """Zonder toetswachtwoord: het wachtwoord van ouder/leraar op die computer. Is er daar geen, dan kiest een kind er zelf geen."""
+        p = self.publiceer(M.Regel(TAFELS, ((1, 2),)))
+        TM.kopieer(self.leraar)
+        o, = self.computer()
+        kind = [*typ("Tom"), ENTER, *typ("7"), ENTER, ENTER]
+        self.assertIn("Deze toets kan hier nog niet starten", self.speel(kind, id_=p.id, opslag=o)[-1])
+        self.assertIsNone(o.ouder_wachtwoord())
+        o.zet_ouder_wachtwoord(wachtwoord.maak("van hier"))
+        self.assertIn("Niet juist", self.speel([*kind, *typ("geheim"), ENTER], id_=p.id, opslag=o)[-1])
+        self.assertIn("vraag 1 van 2", self.speel([*kind, *typ("van hier"), ENTER], id_=p.id, opslag=o)[-1].lower())
+
     def test_wissen_haalt_ze_uit_de_map(self):
         self.klastoets()
         self.speel([*self.LERAAR, ord("2"), ord("1"), ord("9"), LINKS, ENTER])
-        self.assertEqual((self.bestanden(), PB.alle(self.leraar)), ([], []))
+        self.assertEqual((self.bestanden("klas"), PB.alle(self.leraar)), ([], []))
 
     def test_aap(self):
         """Willekeurige toetsen bij de leraar, terwijl de map komt en gaat: nooit een fout, en het werk van een kind blijft."""

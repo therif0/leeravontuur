@@ -1,10 +1,13 @@
 """Een toets in een klas: één toetsmap voor alle computers (een gedeelde map van de school, of een USB-stick).
 
-In de map staan 3 soorten bestanden, elk van één schrijver, zodat 20 computers elkaar nooit overschrijven:
+In de map staan 4 soorten bestanden, elk van één schrijver, zodat 20 computers elkaar nooit overschrijven:
 - `<ID>.klas`: de toets, haar uur en haar gehashte toetswachtwoord. Geschreven door de leraar.
 - `<ID>-<kind>-<poging>.werk`: wat een kind maakte. Geschreven door zijn computer: bij het begin, bij het stoppen en bij het inleveren.
 - `<ID>-<kind>-<poging>.terug`: wat de leraar ermee deed (verbeterd, vrijgegeven, mag opnieuw). De computer van het kind haalt dat op;
   pas dan telt de toets daar mee.
+- `<ID>.kopie`: elke toets die de leraar maakt, vanzelf. Een reservekopie, en een kind kan ze op elke computer openen. Ze heeft geen
+  toetswachtwoord: ze start met dat van ouder/leraar op die computer (terminal/toezicht.py). Is de toets gewist, dan opent niemand ze nog, maar
+  de leraar kan ze terughalen. Haar naam zegt niets over de toets, want kinderen zien de map misschien ook.
 
 De computer van de leraar zet elk .werk in zijn eigen databank, bij een kind "van elders" (Opslag.gast): zo werkt het verslag er
 precies zoals bij een kind op deze computer. Is de map er even niet, dan gaat er niets verloren: `POST` onthoudt wat al verstuurd is, en
@@ -123,12 +126,22 @@ def probeer_map(pad):
 def zet_klaar(opslag, publicatie):
     """Deze toets in de map zetten, met haar uur, wachtwoord en aanpassingen van nu, en ze hier bewaren als klastoets. MapWeg als het
     niet lukt: dan verandert er niets."""
-    map_, p = map_van(opslag), PB.replace(publicatie, klas=True, eigen=True)
+    map_, p = map_van(opslag), PB.replace(publicatie, klas=True, eigen=True, kopie="")
     if map_ is None:
         raise MapWeg(WEG)
-    _schrijf(map_, f"{p.id}.klas", {"id": p.id, **{v: getattr(p, v) for v in VELDEN}, "toets": pak(p.toets)})
+    _schrijf(map_, f"{p.id}.klas", _gegevens(p))
     PB.bewaar(opslag, p)
     return p
+
+
+def _gegevens(p):
+    return {"id": p.id, **{v: getattr(p, v) for v in VELDEN}, "toets": pak(p.toets)}
+
+
+def _publicatie(d, id_, **velden):
+    """De toets in deze gegevens uit de map, of None als ze niet klopt."""
+    p = d and PB.lees(json.dumps({**{v: d.get(v, "") for v in VELDEN}, "toets": d.get("toets"), **velden}))
+    return p if p and p.id == id_ else None
 
 
 def zoek(opslag, id_):
@@ -138,21 +151,50 @@ def zoek(opslag, id_):
     if map_ is None or al and al.eigen or not DL.id_of_leeg(id_):
         return al
     try:
-        d = _lees(map_, namen=[f"{id_}.klas"]).get(f"{id_}.klas")
+        gevonden = _lees(map_, namen=[f"{id_}.klas", f"{id_}.kopie"])
     except MapWeg:
         return al
-    p = d and PB.lees(json.dumps({**{v: d.get(v, "") for v in VELDEN}, "toets": d.get("toets"), "klas": True, "eigen": False}))
-    if not p or p.id != id_:
+    d = gevonden.get(f"{id_}.klas") or gevonden.get(f"{id_}.kopie")
+    p = _publicatie(d, id_, klas=True, eigen=False) if d and not d.get("gewist") else None
+    if not p:
         return al
     PB.bewaar(opslag, p)
     return p
 
 
 def haal_weg(opslag, publicatie):
-    """De toets uit de map, zodat niemand ze nog opent. Is de map er niet, dan geeft dit MapWeg."""
-    map_ = map_van(opslag)
+    """Niemand opent de toets nog uit de map; haar kopie blijft voor de leraar. Is de map er niet, dan geeft dit MapWeg."""
+    map_, naam = map_van(opslag), f"{publicatie.id}.kopie"
     if map_ is not None:
+        if d := _lees(map_, namen=[naam]).get(naam):
+            _schrijf(map_, naam, {**d, "gewist": True})
         _op_tijd(lambda: (map_ / f"{publicatie.id}.klas").unlink(missing_ok=True))
+
+
+# ---- de reservekopie ---------------------------------------------------------------------------------------------------------
+
+def in_de_map(opslag, p):
+    """Kan er van deze toets iets in de toetsmap staan: zijzelf, of het werk van een kind?"""
+    return p.klas or bool(p.kopie) and p.kopie == str(map_van(opslag))
+
+
+def kopieer(opslag):
+    """Een kopie in de map van elke eigen toets die er nog geen heeft, of die veranderde. Eén keer: wie een kopie zelf wist, krijgt ze niet
+    terug. MapWeg als de map er niet is; dan lukt het de volgende keer."""
+    if (map_ := map_van(opslag)) is None:
+        return
+    for p in PB.alle(opslag):
+        if p.eigen and p.kopie != str(map_):
+            _schrijf(map_, f"{p.id}.kopie", {**_gegevens(p), "klas": p.klas})
+            PB.verander(opslag, p, kopie=str(map_))
+
+
+def kopieen(opslag):
+    """De toetsen in de map die niet op deze computer staan, de nieuwste eerst. MapWeg als de map er niet is."""
+    if (map_ := map_van(opslag)) is None:
+        return []
+    lijst = [_publicatie(d, naam.removesuffix(".kopie"), klas=bool(d.get("klas"))) for naam, d in _lees(map_, "*.kopie").items() if d]
+    return sorted((p for p in lijst if p and not PB.laad(opslag, p.id)), key=lambda p: p.gemaakt, reverse=True)
 
 
 # ---- een kind van een andere computer --------------------------------------------------------------------------------------
@@ -251,9 +293,9 @@ def werk_bij(opslag, kind_id=None):
 # ---- de computer van de leraar -----------------------------------------------------------------------------------------------
 
 def haal_op(opslag, toetsen=None):
-    """Het werk van elk kind uit de map (toetsen None = van alle klastoetsen), en terugschrijven wat de leraar deed. Geeft
+    """Het werk van elk kind uit de map (toetsen None = van alles in de map), en terugschrijven wat de leraar deed. Geeft
     hoeveel bestanden niet te lezen zijn; MapWeg als de map er niet is."""
-    toetsen, map_, stuk = [p for p in (PB.alle(opslag) if toetsen is None else toetsen) if p.klas], map_van(opslag), 0
+    toetsen, map_, stuk = [p for p in (PB.alle(opslag) if toetsen is None else toetsen) if in_de_map(opslag, p)], map_van(opslag), 0
     if not toetsen:
         return 0
     if map_ is None:

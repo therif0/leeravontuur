@@ -5,6 +5,7 @@ from ...kern.paden import van_tekst
 from ...kern.toetsen import deel as DL
 from ...kern.toetsen import matrijs as M
 from ...kern.toetsen import publicatie as PB
+from ...kern.toetsen import toetsmap as TM
 from ...kern.toetsen.recept import AndereVragen, ReceptFout
 from .. import klembord
 from . import toetsbouwer as TB
@@ -51,11 +52,12 @@ def openen(app, kr):
     """Een toets van een collega bij de eigen toetsen zetten. Geeft de Publicatie, of None."""
     kr = [*kr, "Toets openen"]
     while True:
-        k = app.s.menu(kr, "Wat kreeg je van je collega?", [
-            ("Een deelcode", "kopieer ze eerst uit de mail (Ctrl+C)"), ("Een toetsbestand", f"het eindigt op {DL.EINDE}")])
+        k = app.s.menu(kr, "Waar staat de toets?", [
+            ("Een deelcode", "van een collega: kopieer ze eerst uit de mail (Ctrl+C)"), ("Een toetsbestand", f"van een collega: het eindigt op {DL.EINDE}"),
+            *([("Een kopie uit de toetsmap", "een toets die niet op deze computer staat")] if TM.map_van(app.opslag) else [])])
         if k is None:
             return None
-        if p := (van_code if k == 0 else van_bestand)(app, kr):
+        if p := (van_code, van_bestand, van_kopie)[k](app, kr):
             return p
 
 
@@ -85,6 +87,18 @@ def van_bestand(app, kr):
             return None
         pad = van_tekst(tekst)
     return probeer(app, kr, DL.lees_bestand, pad)
+
+
+def van_kopie(app, kr):
+    """Een toets terughalen: op een nieuwe computer, of als ze gewist werd. Geeft de Publicatie, of None."""
+    try:
+        lijst = TM.kopieen(app.opslag)
+    except TM.MapWeg as e:
+        return TB.zeg(app, kr, [f"✘ {e}"])
+    if not lijst:
+        return TB.zeg(app, kr, ["Alle toetsen uit de toetsmap staan al op deze computer."])
+    n = uit_lijst(app, kr, "Welke toets?", lijst, lambda p: (PB.naam(p), f"{p.id} · {leerjaren.NAMEN[p.toets.matrijs.leerjaar]} · {klok.datum(p.gemaakt)}"))
+    return None if n is None else DL.voeg_toe(app.opslag, lijst[n])
 
 
 def probeer(app, kr, lees, wat):

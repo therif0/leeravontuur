@@ -49,14 +49,26 @@ def toetsmap(app, kr):
             uitleg = [f"! In {nieuw} kan het programma niet schrijven.", "Bestaat de map? Is de stick erin, of het netwerk aan?"]
             continue
         TM.zet_map(app.opslag, nieuw)
-        TB.zeg(app, kr, [f"✔ De toetsmap is {nieuw}"])
+        TB.zeg(app, kr, [f"✔ De toetsmap is {nieuw}", "", *kopieer(app)])
         return True
+
+
+def kopieer(app):
+    """Zet de toetsen in de toetsmap die er nog niet in staan. Geeft wat erover te zeggen is, in regels."""
+    if app.demo or not TM.map_van(app.opslag):
+        return []
+    try:
+        TM.kopieer(app.opslag)
+    except TM.MapWeg as e:
+        return [f"! {e}", "  Je toetsen komen er later vanzelf in."]
+    return ["✔ Elke toets die je maakt, komt vanzelf in de toetsmap.",
+            "  Een kind opent ze op elke computer met deze map. Ze start met het wachtwoord van ouder/leraar daar."]
 
 
 # ---- een toets voor de klas -----------------------------------------------------------------------------------------------------
 
 def klas_info(p):
-    return "staat in de toetsmap" if p.klas else "op veel computers, met één lijst van resultaten"
+    return "staat in de toetsmap" if p.klas else "één toetswachtwoord voor alle computers"
 
 
 def voor_de_klas(app, kr, p):

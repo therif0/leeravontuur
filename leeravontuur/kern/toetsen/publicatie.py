@@ -29,6 +29,7 @@ class Publicatie:
     meteen: bool = False      # ziet het kind zijn resultaat meteen na het inleveren? Anders pas als de leraar vrijgeeft
     klas: bool = False        # staat ze in de toetsmap (toetsmap.py)?
     eigen: bool = True        # is dit de computer van de leraar? False = opgehaald uit de toetsmap
+    kopie: str = ""           # de toetsmap waarin haar kopie staat (toetsmap.kopieer), of "" = nog te maken
     aanpassingen: dict = field(default_factory=dict)   # voor één keer anders: {kind-id of klasnummer: aanpassing.Aanpassing.data()}
 
     @property
@@ -65,7 +66,7 @@ def lees(tekst):
     try:
         d = json.loads(tekst or "null")
         p = Publicatie(**{**{v: str(d[v]) for v in ("van", "tot", "wachtwoord", "gemaakt", "versie", "variant_van")}, "meteen": bool(d.get("meteen")),
-                          "klas": bool(d.get("klas")), "eigen": bool(d.get("eigen", True)), "aanpassingen": aanpassing.schoon(d.get("aanpassingen")),
+                          "klas": bool(d.get("klas")), "eigen": bool(d.get("eigen", True)), "kopie": str(d.get("kopie", "")), "aanpassingen": aanpassing.schoon(d.get("aanpassingen")),
                           "toets": pak_uit(d["toets"])})
         goed = isinstance(p.toets, Toets) and (not p.van or moment(p.van) <= moment(p.tot))
         return p if goed else None
@@ -90,8 +91,8 @@ def naam(publicatie):
 
 
 def verander(opslag, publicatie, **velden):
-    """Dezelfde toets met een ander uur, wachtwoord of andere aanpassingen: het ID blijft."""
-    p = replace(publicatie, **velden)
+    """Dezelfde toets met een ander uur, wachtwoord of andere aanpassingen: het ID blijft. Haar kopie in de toetsmap is dan oud."""
+    p = replace(publicatie, **{"kopie": "", **velden})
     bewaar(opslag, p)
     return p
 

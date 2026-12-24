@@ -75,12 +75,13 @@ def leraar(app):
     if not Ouderdeel(app).toegang():
         return
     while True:
+        kopie = TK.kopieer(app)
         ontwerpen, toetsen = OW.alle(app.opslag), PB.alle(app.opslag)
         n = len(ontwerpen) + len(toetsen)
         k = app.s.menu([*KR, "Voor de leraar"], "Toetsen voor de klas of voor thuis",
                        [("Nieuwe toets", "in 6 stappen, je kan altijd terug"),
                         ("Mijn toetsen", TB.hoeveel(n, "toets", "toetsen") if n else ""),
-                        ("Toets openen", "van een collega: een deelcode of een toetsbestand"),
+                        ("Toets openen", "van een collega, of een kopie uit de toetsmap"),
                         ("Resultaten", "wat de kinderen maakten: verbeteren en vrijgeven"),
                         (TK.TITEL, TK.map_info(app))], start=1 if ontwerpen else 0,
                        grijs=None if n else {1: "Je hebt nog geen toetsen."})
@@ -89,7 +90,7 @@ def leraar(app):
         if k == 0:
             bouw(app, nieuw_ontwerp(app))
         elif k == 1:
-            mijn_toetsen(app)
+            mijn_toetsen(app, kopie)
         elif k == 2:
             if p := TD.openen(app, KR):
                 een_toets(app, p)
@@ -110,11 +111,12 @@ def bouw(app, ontwerp):
         TB.zeg(app, [*KR, PB.naam(p)], [
             f"✔ De toets staat klaar. Haar ID is  {p.id}", "", "Zo opent een kind ze op deze computer:",
             "  1. Start Leeravontuur Toetsen.", "  2. Kies Een toets maken.", f"  3. Typ {p.id} en kies je naam.", "",
-            f"Starten: {TB.venster(p.van, p.tot)}.", "", "Voor een klas met meer computers, of delen met een collega: kies ze bij Mijn toetsen."])
+            f"Starten: {TB.venster(p.van, p.tot)}.", "", "Voor een klas met meer computers, of delen met een collega: kies ze bij Mijn toetsen.",
+            *TK.kopieer(app)])
     return p
 
 
-def mijn_toetsen(app):
+def mijn_toetsen(app, uitleg=()):
     """Alle toetsen en ontwerpen, de nieuwste eerst; de ontwerpen bovenaan."""
     n = 0
     while True:
@@ -122,7 +124,7 @@ def mijn_toetsen(app):
         if not lijst:
             return
         n = TV.uit_lijst(app, [*KR, "Mijn toetsen"], "Kies een toets", lijst, lambda x: (titel(x), info(app, x)), n,
-                         "Oudere toetsen", "Nieuwere toetsen")
+                         "Oudere toetsen", "Nieuwere toetsen", info=uitleg)
         if n is None:
             return
         (een_ontwerp if isinstance(lijst[n], OW.Ontwerp) else een_toets)(app, lijst[n])
@@ -224,9 +226,9 @@ def kopie(app, kr, p):
 
 
 def wis(app, kr, p):
-    if not app.s.bevestig(f"{PB.naam(p)} wissen?", "Dan kan niemand deze toets nog openen.", "Wissen", "Houden"):
+    if not app.s.bevestig(f"{PB.naam(p)} wissen?", "Dan kan niemand deze toets nog openen." + (" Terughalen kan met Toets openen." if p.kopie else ""), "Wissen", "Houden"):
         return p
-    if p.klas:
+    if TM.in_de_map(app.opslag, p):
         try:
             TM.haal_weg(app.opslag, p)
         except TM.MapWeg as e:
