@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zevenmijl starten: python3 leeravontuur.py   (hulp: python3 leeravontuur.py --help)
 
-Jij en de leerstof. Elke oefening een stap verder in je avontuur, zonder afleiding.
+Jij en de leerstof, zonder afleiding. Elke oefening een stap verder in je leeravontuur.
 Een leerprogramma van Solve It Now.
 """
 

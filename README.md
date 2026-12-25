@@ -2,7 +2,7 @@
 
 # Zevenmijl
 
-**Jij en de leerstof.** Elke oefening een stap verder in je avontuur, zonder afleiding.
+**Jij en de leerstof, zonder afleiding.** Elke oefening een stap verder in je leeravontuur.
 Een leerprogramma van Solve It Now.
 
 Zevenmijl is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot het 6de leerjaar**. Het kind oefent

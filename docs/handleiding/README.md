@@ -2,7 +2,7 @@
 
 # Handleiding Zevenmijl
 
-Zevenmijl ("Jij en de leerstof.") is een leerprogramma van **Solve It Now** voor kinderen in Vlaanderen, met
+Zevenmijl ("Jij en de leerstof, zonder afleiding.") is een leerprogramma van **Solve It Now** voor kinderen in Vlaanderen, met
 drie vakken: **Wiskunde**, **Taal** en **Frans**. Deze handleiding is voor wie het kind begeleidt: de ouder, de
 leerkracht of de coach. Ze zegt wat elk onderdeel leert, welke keuzes er zijn, hoe je iets doet en welke denkfouten
 het programma herkent. Het kind zelf heeft ze niet nodig: elk scherm zegt onderaan welke toetsen werken.
