@@ -187,7 +187,7 @@ class TestScherm(Basis):
 
     def test_spiekbrief_verliest_geen_letters(self):
         """Een lange regel in de spiekbrief wordt gebroken, nooit afgeknipt (ook met "▸ " ervoor)."""
-        o = ONDERWERPEN["wiskunde.hoofdrekenen.plusmin"]
+        o = ONDERWERPEN["wiskunde.hoofdrekenen.tafels"]     # hier vervaagt ze niet: het hele blad staat er
         with mock.patch.object(OS.I, "SPIEK_BLADEN", 99):
             scherm, _ = self.speel([*naar(o, "Enter"), *[curses.KEY_PPAGE] * 5, *[curses.KEY_NPAGE] * 9],
                                    hoogte=40, breedte=120)
@@ -523,6 +523,10 @@ class TestModellen(Basis):
                 _, app = self.speel_vast(oid, vragen, toetsen)
                 uit = [{k: r[k] for k in velden if k in r.keys()} for r in app.opslag.antwoorden(app.kind.id)]
                 self.assertTrue(uit)
+                for rij in uit:   # wat er sindsdien bij kwam voor de leerstof die vervaagt (kern/vervagen.py), telt niet mee
+                    if '"ls_' in (rij["extra"] or ""):
+                        oud = {k: w for k, w in json.loads(rij["extra"]).items() if not k.startswith("ls_")}
+                        rij["extra"] = json.dumps(oud, ensure_ascii=False) if oud else None
                 zoals_vroeger(self, f"TestModellen.test_bewaard_zoals_op_het_gewone_scherm:{i}:{oid}", uit)
 
     def test_invoer_objecten_in_het_vak_vraag(self):

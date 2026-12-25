@@ -3,7 +3,12 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.53.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.54.0.
+
+## 0ac. Nieuw in 1.54.0: de leerstof gaat overal dicht (gewoon tijdens het oefenen)
+- [ ] Doe een reeks *Optellen en aftrekken*, *Breuk van een getal* en *Formules*. Past het voorbeeld naast de vraag bij wat er gevraagd wordt?
+- [ ] Lees de geheugensteuntjes samen (ze staan er na 4 juiste antwoorden van dezelfde soort). Begrijpt het testkind ze? Zeggen ze te veel, of te weinig?
+- [ ] Vraagt het de leerstof terug met `F1` als het vastzit?
 
 ## 0ab. Nieuw in 1.53.0: de laars als avatar (± 3 minuten, met het kind)
 - [ ] **Badges** (`B` in het hoofdmenu): onderaan staat *Zevenmijl*. Snapt het kind zonder uitleg wat het daarvoor moet doen, en wat het krijgt?

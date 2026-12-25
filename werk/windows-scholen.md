@@ -1,7 +1,10 @@
 # Windows voor scholen: starten, installeren, uitrollen
 
-**Status:** in overleg (de ontwikkelaar, 15/12/2026). Nog niet bouwen: eerst de test op een echte Windows-computer, dan de
-keuzes hieronder, dan "actie".
+**Status:** geparkeerd tot 1.90 (de ontwikkelaar, 25/12/2026): alles rond installeren komt samen, later. Dan eerst de test op een echte
+Windows-computer, de keuzes hieronder, en "actie".
+
+**Hoort er ook bij:** de snelkoppeling in het startmenu van Linux, die zelf niets bijwerkt (therif0/leeravontuur#340). Een AppImage raadt Claude af:
+Zevenmijl draait in een terminal, en die zit er niet in.
 
 ## Waarom
 De ontwikkelaar (15/12) wil dat een school de app makkelijk kan starten, zonder dat de code te zien is, en dat ze kan worden

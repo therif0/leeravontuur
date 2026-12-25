@@ -47,7 +47,6 @@ Na elke 3 versies komt een ronde die alleen nakijkt en opruimt.
 | [x] | 🌍 | **1.14** Frans: de rest (A4), de markeerders met de muis (#179) | [aanvullen](afgewerkt/frans/aanvullen.md) |
 | [x] | | **nakijkronde 3** (in 1.15.0): een databank van 1.4 speelt verder in 1.14, en geen nieuwe dode of dubbele code | |
 | [x] | 🌍 | **1.15** schermen: een kader rond elk scherm zonder eigen vakken (#95) | |
-| wacht | 🌍 | Windows voor scholen: het installatieprogramma en de uitrolgids (eerst de test op een echte Windows-computer en de keuzes) | [windows-scholen](windows-scholen.md) |
 | [x] | 🧒 | **1.16** Taal: scheidbare werkwoorden en het bijvoeglijk voltooid deelwoord (#157) | |
 | [x] | 🌍 | **1.17** Frans: uit het geheugen schrijven en een tekst aanvullen (#168) | |
 | [x] | 🧒 | **1.18** Taal: het taaldossier, een kort verhaal ontleden en in de verleden tijd zetten (#157) | |
@@ -59,6 +58,8 @@ Na elke 3 versies komt een ronde die alleen nakijkt en opruimt.
 | [x] | 🌍 | **1.22** vaardigheidspunten, fase 1: meten uit de bewaarde antwoorden, alleen te zien met een hulpje voor de ontwikkelaar | [vaardigheidspunten](vaardigheidspunten.md) |
 | [x] | | **nakijkronde 5** (tot 1.22.0): een databank van 1.4.1 speelt verder in 1.22, een test die soms door toeval faalde, en Snelrekenen blijft kaal | |
 | [x] | 🧒 | **1.23** Zelf schrijven, gelezen door ouder/leraar (#144) | [zelf-schrijven](afgewerkt/taal/zelf-schrijven.md) |
+| vóór 1.90 | 🧒 | Het avontuur: het eiland met de kaart en het dagboek, als het kan (de ontwikkelaar, 25/12); eerst de proef op papier, dan "actie" | [avontuur](avontuur.md) |
+| 1.90 | 🌍 | Installeren op Windows en Linux: het installatieprogramma, de uitrolgids en de snelkoppeling (therif0/leeravontuur#340); eerst de test op een echte Windows-computer en de keuzes | [windows-scholen](windows-scholen.md) |
 
 Een fout die het kind merkt, gaat altijd voor.
 
@@ -67,5 +68,5 @@ Een fout die het kind merkt, gaat altijd voor.
 - **Releases:** in het weekend `bash tools/uitgave.sh --alles` (Linux), in de week
   `powershell -ExecutionPolicy Bypass -File tools\uitgave.ps1 --alles` (Windows). Met `--proef` erbij zie je eerst wat er gebeurt.
 - Nakijken wat alleen op een echte computer kan: `docs/testlijst.md`.
-- **Windows voor scholen:** de test in [windows-scholen](windows-scholen.md) op een echte Windows-computer, en de keuzes daar. Daarna "actie".
+- **Windows voor scholen** (pas voor 1.90): de test in [windows-scholen](windows-scholen.md) op een echte Windows-computer, en de keuzes daar. Daarna "actie".
 - De officiële Franse woordenlijst (Bijlage 1, #161): zonder die lijst blijven de woordthema's zoals ze zijn.

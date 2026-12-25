@@ -14,13 +14,15 @@ try:
 except ImportError:
     from test_schermen import ESC, OK, Basis, hm, naar
 
-from leeravontuur.kern import catalogus, lopend, rapporten, reeks
+from leeravontuur.kern import catalogus, les, lopend, rapporten, reeks
 from leeravontuur.kern import vervagen as V
 from leeravontuur.kern.leerjaren import LEERJAREN
 from leeravontuur.kern.onderwerp import Vraag
 from leeravontuur.kern.sessie import Sessie
 from leeravontuur.kern.wiskunde.hoofdrekenen import SPLITSEN, TAFELS
+from leeravontuur.terminal.oefenscherm import naast_elkaar
 from leeravontuur.terminal.scherm import HULP, TAB
+from leeravontuur.terminal.tekst import regels
 
 DAG = date(2027, 1, 11)
 MENU = "wiskunde.hoofdrekenen.slim_splitsen"
@@ -95,11 +97,63 @@ class TestStap(unittest.TestCase):
 
 class TestLeerstof(unittest.TestCase):
     def test_wie_meedoet(self):
-        self.assertEqual(MET_STEUN, [SPLITSEN])      # een proef: eerst één onderwerp
+        """Elk onderwerp met lessen (Kijk en Probeer) vervaagt, met een geheugensteuntje voor elke soort vraag die het maakt."""
+        self.assertEqual(MET_STEUN, [o for o in catalogus.ONDERWERPEN.values() if o.les])
         for o in MET_STEUN:
-            soorten = {s for j in LEERJAREN for s in (o.parameters(o.jaar_voor(j)) or {}).get("soorten", ())}
-            self.assertEqual(set(o.steun), soorten)
-            self.assertLessEqual(set(o.les), soorten)
+            gemaakt = {o.les_soort(o.maak(j, rng=random.Random(i))) for j in LEERJAREN for i in range(150)}
+            self.assertEqual(set(o.steun), gemaakt, o.id)
+            self.assertLessEqual({s for k in o.les for s in (k if isinstance(k, tuple) else (k,))}, gemaakt, o.id)
+
+    def test_elk_onderwerp_heeft_een_voorbeeld_van_dezelfde_soort(self):
+        """De 4 stappen, en het voorbeeld toont het antwoord niet (een vast getal zoals 60 minuten of schaal 1 : 100 mag)."""
+        vast = {"1", "60", "100"}
+        for o in MET_STEUN:
+            for jaar in LEERJAREN:
+                for i in range(25):
+                    v = o.maak(jaar, rng=random.Random(i))
+                    soort = o.les_soort(v)
+                    ls, per_stap = V.Leerstof(o, v, O_), []
+                    for ls.stap in (O_, G_, S_, D_):
+                        per_stap.append(ls.regels())
+                    open_, gaten, steun, dicht = per_stap
+                    self.assertEqual(steun, [(o.steun[soort], "")])
+                    self.assertIn("F1", dicht[0][0])
+                    if not les.naam(o, soort):
+                        self.assertIsNone(open_, soort)
+                        continue
+                    vb = ls.voorbeeld
+                    self.assertEqual(o.les_soort(vb.vraag), soort)
+                    self.assertNotEqual(vb.vraag.tekst, v.tekst)
+                    self.assertIn(V.GAT, gaten[-1][0], soort)                  # de uitkomst staat er nooit
+                    antwoord, regels = V._getallen(v.verwacht), V._getallen(" ".join(r.tekst for r in vb.regels))
+                    if not antwoord <= vast | V._getallen(v.tekst):    # (typ bv. 1:500)
+                        self.assertFalse(antwoord <= regels, (soort, v.tekst, v.verwacht, vb.vraag.tekst))
+
+    def test_een_herhaalvraag_uit_een_ander_leerjaar(self):
+        """Ze houdt haar soort, ook als die in het leerjaar van nu niet bestaat (na een overgang, of een lager niveau)."""
+        for o in MET_STEUN:
+            vragen = {o.les_soort(v): v for j in LEERJAREN for i in range(60) for v in [o.maak(j, rng=random.Random(i))]}
+            for v in vragen.values():
+                for jaar in LEERJAREN:
+                    w = o.maak_herhaling(o.herhaal_data(v), jaar)
+                    ls = V.Leerstof(o, w, O_)
+                    self.assertEqual(ls.voorbeeld is not None, bool(les.naam(o, o.les_soort(w))))
+
+    def test_een_gat_staat_niet_in_de_regels_eronder(self):
+        """117 + 30 = ___ en dan 147 − 2 = ___: dan was het eerste gat al ingevuld."""
+        for o in MET_STEUN:
+            for soort in o.steun:
+                if not les.naam(o, soort):
+                    continue
+                jaar = next(j for j in reversed(LEERJAREN) if soort in o.les_soorten(o.parameters(o.jaar_voor(j)) or {}))
+                vb = les.voorbeeld(o, soort, jaar, rng=random.Random(1))
+                regels, bekend = V._met_gaten(vb), set()
+                for regel, r in zip(regels, vb.regels):
+                    if r.gat and r.getal not in bekend:
+                        zichtbaar = V._getallen(" ".join(regels[:vb.regels.index(r) + 1]))
+                        if r.getal not in zichtbaar:
+                            self.assertNotIn(r.getal, V._getallen(" ".join(regels)), (soort, regels))
+                    bekend |= V._getallen(regel)
 
     def test_het_voorbeeld_verklapt_niets(self):
         for jaar in LEERJAREN:
@@ -158,6 +212,20 @@ class TestScherm(Basis):
                 self.assertIn(x, beeld, stap)
             for x in niet:
                 self.assertNotIn(x, beeld, stap)
+
+    def test_het_voorbeeld_staat_op_een_blad(self):
+        """Te veel regels voor het vak: dan naast elkaar, elk voorbeeld, in het smalste vak met maar 4 rijen tekst."""
+        for o in MET_STEUN:
+            for jaar in LEERJAREN:
+                for i in range(20):
+                    v = o.maak(jaar, rng=random.Random(i))
+                    for stap in (O_, G_):
+                        vaag = V.Leerstof(o, v, stap).regels()
+                        if vaag:
+                            naast = naast_elkaar(vaag, 96)
+                            self.assertLessEqual(sum(len(regels(r, 96)) for r, _ in naast), 5, naast)
+                            kaal = [re.sub(r"[ ·]", "", "".join(r for r, _ in x)) for x in (vaag, naast)]
+                            self.assertEqual(*kaal)       # er gaat niets verloren
 
     @staticmethod
     def plaats(beeld):

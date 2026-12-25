@@ -31,8 +31,8 @@ class Leerstof:
     """De leerstof bij één vraag: ze ligt vast zodra de vraag begint."""
 
     def __init__(self, o, v, stap, bericht="", altijd_open=False):
-        self.soort, self.stap, self.bericht, self.altijd_open = v.data["soort"], stap, bericht, altijd_open
-        self.naam = o.les[self.soort][0] if self.soort in o.les else ""
+        self.soort, self.stap, self.bericht, self.altijd_open = o.les_soort(v), stap, bericht, altijd_open
+        self.naam = les.naam(o, self.soort)
         self.steun = o.steun[self.soort]
         self.voorbeeld = _ander_voorbeeld(o, self.soort, v) if self.naam else None
         self.gespiekt = False
@@ -64,37 +64,46 @@ class Leerstof:
         if self.voorbeeld is None:
             return None
         return uit + [(f"▸ {self.naam}", "accent"), (self.steun, "")] + [
-            ("  " + (_met_gat(r) if stap == GATEN else r.tekst), "bold") for r in self.voorbeeld.regels]
+            ("  " + regel, "bold") for regel in (_met_gaten(self.voorbeeld) if stap == GATEN else [r.tekst for r in self.voorbeeld.regels])]
 
 
-def _met_gat(regel):
-    if not regel.gat:
-        return regel.tekst
-    van, tot = regel.gat
-    return regel.tekst[:van] + GAT + regel.tekst[tot:]
+def _met_gaten(voorbeeld):
+    """De regels zoals bij Probeer: een getal dat in een gat hoort, staat ook niet in de regels eronder."""
+    invullen = les.Invullen(voorbeeld)
+    return [GAT.join(invullen.rond_gat(i)) if r.gat else r.tekst for i, r in enumerate(voorbeeld.regels)]
 
 
 def _ander_voorbeeld(o, soort, v):
     """Een andere vraag van dezelfde soort, liefst zonder één getal van de vraag of haar antwoord (anders verklapt ze iets).
+    Kan dat niet (kleine getallen, een vaste schaal), dan telt het antwoord eerst: dat staat liefst in geen enkele regel.
     Het toeval hangt vast aan de vraag: een reeks die weer opengaat, toont hetzelfde voorbeeld."""
     rng, zelf = random.Random(v.sleutel), les.Voorbeeld(v, [])
-    eigen = _getallen(v)
-    pogingen = [les.voorbeeld(o, soort, v.leerjaar, vorige=zelf, rng=rng) for _ in range(POGINGEN)]
-    return min(pogingen, key=lambda vb: len(eigen & _getallen(vb.vraag)))
+    eigen, antwoord = _getallen(f"{v.tekst} {v.verwacht}"), _getallen(v.verwacht)
+    beste, minst, leerjaar = None, None, les.jaar_met(o, soort, v.leerjaar)
+    for _ in range(POGINGEN):
+        vb = les.voorbeeld(o, soort, leerjaar, vorige=zelf, rng=rng)
+        verklapt = (antwoord <= _getallen(" ".join(r.tekst for r in vb.regels)),
+                    len(eigen & _getallen(f"{vb.vraag.tekst} {vb.vraag.verwacht}")))
+        if minst is None or verklapt < minst:
+            beste, minst = vb, verklapt
+        if minst == (False, 0):
+            break
+    return beste
 
 
-def _getallen(v):
-    return set(re.findall(r"\d+(?:,\d+)?", f"{v.tekst} {v.verwacht}"))
+def _getallen(tekst):
+    """De getallen in een tekst; een breuk (3/4) en een uur (9.45) zijn één getal."""
+    return set(re.findall(r"\d+(?:[,./]\d+)?", str(tekst)))
 
 
 def bij_vraag(opslag, kind_id, o, v, altijd_open=False, stap=None):
     """De Leerstof bij deze vraag, of None: dit onderwerp vervaagt niet. stap = van een vraag die weer opengaat."""
-    soort = v.data.get("soort")
+    soort = o.les_soort(v) if o.steun else None
     if soort not in o.steun:
         return None
     if altijd_open:
         return Leerstof(o, v, OPEN, altijd_open=True)
-    nu, bericht = stand(opslag.recente_antwoorden(kind_id, o.id, KIJK_TERUG)[::-1], soort, klok.nu().date(), soort in o.les)
+    nu, bericht = stand(opslag.recente_antwoorden(kind_id, o.id, KIJK_TERUG)[::-1], soort, klok.nu().date(), bool(les.naam(o, soort)))
     return Leerstof(o, v, stap or nu, bericht if stap in (None, nu) else "")
 
 

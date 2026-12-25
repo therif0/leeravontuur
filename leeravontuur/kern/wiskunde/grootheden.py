@@ -238,6 +238,14 @@ class Tijd(_Grootheid):
            "duur": ("Hoelang duurt het?", "van 9.45 u tot 11.10 u"),
            "eindtijd": ("Hoe laat is het dan?", "9.45 u, en 50 min later"),
            "kalender": ("Dagen tellen", "van 25 maart tot 3 april")}
+    steun = {"omrekenen": "Naar een kleinere eenheid: maal. Naar een grotere: gedeeld door.",
+             "gemengd_naar": "Zet eerst de uren om in minuten. Wat komt er nog bij?",
+             "naar_gemengd": "Hoeveel volle uren zitten erin? Wat blijft er over?",
+             "duur": "Ga eerst naar het volgende volle uur, en dan verder.",
+             "eindtijd": "Ga eerst naar het volgende volle uur. Hoeveel moet er dan nog bij?",
+             "kalender": "Tel eerst tot het einde van de maand, en dan verder in de volgende.",
+             "weekdag": "Na een volle week is het weer dezelfde dag. Hoeveel dagen blijven er over?",
+             "eeuw": "De eerste eeuw liep tot en met het jaar 100. Tel zo verder."}
 
     les_getekend = ("duur",)
 
@@ -465,6 +473,12 @@ class Geld(_Grootheid):
            "wisselgeld": ("Wisselgeld", "€ 13,45 betalen met € 20"),
            "samen": ("Verschillende dingen samen", "3 appels en 2 peren"),
            "winst": ("Winst en verlies", "12 ballen: kopen aan € 6, verkopen aan € 9")}
+    steun = {"euro_naar_cent": "Heb je meer centen of meer euro's voor hetzelfde bedrag? Zo weet je of het maal of gedeeld door is.",
+             "cent_naar_euro": "Heb je meer centen of meer euro's voor hetzelfde bedrag? Zo weet je of het maal of gedeeld door is.",
+             "wisselgeld": "Trek de prijs af van wat je betaalt, of tel aan vanaf de prijs.",
+             "samen": "Reken elke soort apart uit. Wat doe je daarna?",
+             "winst": "Hoeveel win of verlies je op één stuk? En op alle stuks samen?",
+             "stukken": "Begin met het grootste briefje dat past. Wat blijft er over?"}
 
     les_getekend = ("samen",)
 
@@ -611,6 +625,10 @@ class Snelheid(_Grootheid):
            "tijd": ("Hoelang?", "90 km aan 60 km/u"),
            "snelheid": ("Hoe snel?", "45 km in 30 min"),
            "omzetten": ("Van km/u naar m/s, en terug", "36 km/u = ? m/s")}
+    steun = {"afstand": "Hoe ver kom je in één uur? Hoeveel uren zijn het?",
+             "tijd": "Hoeveel keer past de afstand van één uur in de hele weg?",
+             "snelheid": "Hoe ver kom je in precies één uur?",
+             "omzetten": "Welk getal is groter, dat van km/u of dat van m/s? Zo weet je of het maal of gedeeld door is."}
 
     les_getekend = ("afstand",)
 

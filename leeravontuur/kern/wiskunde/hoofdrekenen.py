@@ -203,6 +203,13 @@ class PlusMin(Onderwerp):
            "splitsen": ("In stukken", "478 + 256"),
            "schakelen": ("Drie getallen: eerst een rond getal", "37 + 48 + 63"),
            "gelijk_verschil": ("Het verschil blijft gelijk", "74 − 28 = 76 − …")}
+    steun = {"compenseren": "Welk rond getal ligt er vlakbij? Wat moet je daarna nog verbeteren?",
+             "splitsen": "Splits het tweede getal, en begin met het grootste stuk.",
+             "schakelen": "Welke twee getallen geven samen een rond getal? Begin daar.",
+             "gelijk_verschil": "Verander allebei de getallen evenveel: dan blijft het verschil gelijk.",
+             "welke_manier": "Reken elke berekening na. Welke geeft hetzelfde?",
+             "namen": "Welk woord staat er: som of verschil? Welk teken hoort daarbij?",
+             "verhaal": "Komt er iets bij, of gaat er iets af?"}
 
     les_getekend = ("compenseren",)
 
@@ -213,6 +220,9 @@ class PlusMin(Onderwerp):
 
     def les_soorten(self, p):
         return ["compenseren", "splitsen", *p.get("handig", ())]
+
+    def les_soort(self, v):
+        return v.data["strategie"]
 
     def les_data(self, soort):
         return {"strategie": soort}
@@ -493,6 +503,11 @@ class DubbelHelft(Onderwerp):
            "helft": ("De helft", "de helft van 76"),
            "voud": ("Het drievoud, het viervoud, …", "het drievoud van 24"),
            ("van_helft", "van_voud"): ("Zoek het andere getal", "24 is de helft van …")}
+    steun = {"dubbel": "Splits het getal in stukken. Verdubbel elk stuk.",
+             "helft": "Splits het getal in stukken die je makkelijk halveert.",
+             "voud": "Hoeveel keer neem je het getal? Splits het in handige stukken.",
+             "van_helft": "Is het getal dat je zoekt groter of kleiner? Doe dan het dubbel of de helft.",
+             "van_voud": "Is het getal dat je zoekt groter of kleiner? Doe dan maal of gedeeld door."}
 
     les_getekend = ("dubbel", "helft")
 

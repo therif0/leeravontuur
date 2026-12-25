@@ -12,6 +12,7 @@ from fractions import Fraction
 
 from .getal import lees_breuk, lees_getal
 from .klad import lees_regel
+from .leerjaren import LEERJAREN
 from .werkwijze import LEEG, NOG_NIET
 
 _GETAL = re.compile(r"\d{1,2}\.\d\d(?= u)|−?\d+(?:,\d+)?(?:/\d+)?")   # een uur (9.45 u), een getal of een breuk
@@ -195,16 +196,28 @@ def soorten(o, leerjaar):
     return [(s, naam, bv) for s, (naam, bv) in o.les.items() if _leden(o, s, leerjaar)]
 
 
+def naam(o, soort):
+    """De naam van de les waar deze soort vraag bij hoort, of niets: geen les."""
+    return next((n for s, (n, _) in o.les.items() if soort == s or isinstance(s, tuple) and soort in s), "")
+
+
 def _leden(o, soort, leerjaar):
     """De soorten vragen van een les die dit leerjaar aan de beurt komen."""
     kan = o.les_soorten(o.parameters(o.jaar_voor(leerjaar)) or {})
     return [s for s in (soort if isinstance(soort, tuple) else (soort,)) if s in kan]
 
 
+def jaar_met(o, soort, leerjaar):
+    """Dit leerjaar, of het dichtste waarin deze soort aan de beurt komt: een herhaalvraag houdt haar soort, ook als het
+    kind intussen in een ander leerjaar oefent."""
+    hier = LEERJAREN.index(leerjaar) if leerjaar in LEERJAREN else 0
+    return next((j for j in sorted(LEERJAREN, key=lambda j: abs(LEERJAREN.index(j) - hier)) if _leden(o, soort, j)), leerjaar)
+
+
 def voorbeeld(o, soort, leerjaar, vorige=None, rng=random):
     """Een nieuw voorbeeld van deze soort, met andere getallen dan het vorige. Een les met meer soorten toont ze om beurten."""
     vermijd, leden = (vorige.vraag.sleutel,) if vorige else (), _leden(o, soort, leerjaar)
-    nu = vorige.vraag.data.get("soort") if vorige else None
+    nu = o.les_soort(vorige.vraag) if vorige else None
     lid = leden[(leden.index(nu) + 1) % len(leden)] if nu in leden else leden[0]
     for _ in range(POGINGEN):
         v = o.maak(leerjaar, vermijd=vermijd, rng=rng, data=o.les_data(lid))
