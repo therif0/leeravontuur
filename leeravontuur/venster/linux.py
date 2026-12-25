@@ -11,7 +11,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from .. import MAKER, NAAM, NAAM_TOETSEN, VERSIE
+from .. import MAKER, NAAM, NAAM_TOETSEN
 
 PAKKET = Path(__file__).resolve().parents[1]
 STARTER = PAKKET.parent / "zevenmijl-linux.sh"      # niet leeravontuur.py: dit haalt eerst de nieuwste versie op (#340)
