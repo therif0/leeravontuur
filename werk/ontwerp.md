@@ -45,5 +45,22 @@ Voorstel: de uitleg in gewoon wit, met alleen de kop geel. Bij Punten alleen het
 ### E. Rapport voor de ouder
 *zegt: … meet: …* staat 15 keer onder elkaar, soms tegen elkaar aan. Een tabel met 3 kolommen leest sneller. Samen met [ouder-en-leraar.md](ouder-en-leraar.md).
 
+### F. Toegankelijkheid
+Nagekeken met de lijst van WCAG 2.1 AA (tekst: contrast minstens 4,5). Het contrast is berekend voor de 4 gekleurde thema's in 5 kleurenpaletten: onze schermafdrukken, Windows Terminal, GNOME, xterm en een wit venster.
+
+| # | Wat | Gemeten | Voorstel |
+|---|---|---|---|
+| 1 | **Een wit terminalvenster:** het thema neemt de achtergrond van de terminal over. Hoog contrast wordt dan wit op wit | 1,6 | Het programma tekent zijn eigen donkere achtergrond, in elk thema |
+| 2 | **Lijdend voorwerp** in de 2 kleurenblind-thema's: wit op groen | 1,7 tot 2,2 | Zwart op groen, zoals de andere labels |
+| 3 | **Rood voor fout** (standaard en blauw-geel) | 3,0 tot 3,9 | Een lichter rood |
+| 4 | **Grijze hulptekst** (*Typ het getal en druk Enter*), ook in hoog contrast | 3,6 tot 7,4, naargelang de terminal dimt | Een vast, lichter grijs; in hoog contrast gewoon wit. Randen blijven gedimd |
+| 5 | **Tweede kans zonder ✘** (A1): in hoog contrast is er dan geen enkel teken dat het fout was, alleen de woorden | – | ✘ bij fout, ! bij *Typ eerst je antwoord* |
+
+Goed: de vraag, juist, de menu's en de balken halen 4,5 bijna overal op een donker venster. Animaties kunnen uit. Naast *60 seconden* is er *20 sommen* zonder tijdslimiet.
+
+Niet nagekeken: een schermlezer (het programma tekent een heel scherm; dat leest een schermlezer moeilijk voor), en elk scherm met alleen het toetsenbord.
+
+Een test bewaakt daarna het contrast van elke rol in elk thema.
+
 ## Aanbeveling
-Eerst A en B samen, dan C, dan D. E wacht op de antwoorden over het rapport.
+Eerst A en F samen (leesbaarheid), dan B, dan C, dan D. E wacht op de antwoorden over het rapport.
