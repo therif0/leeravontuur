@@ -11,7 +11,7 @@ Een vraag is een `WwZin`: een zin met een gat en het werkwoord tussen haakjes ("
 
 import json
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
 
@@ -588,6 +588,17 @@ def _diagnose_vd(zin, getypt):
     return None
 
 
+def let_op(zin):
+    """[een zin] als de stam op t of d eindigt en dat hier telt: één letter (hij praat, gepraat) of twee (praatte)."""
+    s, zwak = zin.ww["stam"][-1], not sterk(zin)
+    if s not in "td" or zin.vorm != "tt" and not zwak:
+        return []
+    if zin.vorm == "vt":
+        return [f"De stam eindigt op {s} en de uitgang begint met {s}: je schrijft ze allebei."]
+    een_letter = s == "t" and TT_KEUZE[zin.persoon] == 1 if zin.vorm == "tt" else zin.antwoord.endswith(zin.ww["stam"])
+    return [f"De stam eindigt al op {s}: er komt geen tweede {s} bij."] if een_letter else []
+
+
 def uitleg(zin):
     """Na het nakijken: het denkschema voor deze zin, regel per regel, met de vorm op het einde."""
     w = zin.ww
@@ -610,15 +621,7 @@ def uitleg(zin):
     elif zin.vorm == "vd":
         if not w["ge"]:
             regels.append(f"‘{zin.inf}’ begint met een voorvoegsel: er komt geen ge- bij.")
-        if w["stam"][-1] == zin.antwoord[-1] == w["stam"][-1] and w["stam"][-1] in "td" and \
-                zin.antwoord.endswith(w["stam"]):
-            regels.append(f"De stam eindigt al op {w['stam'][-1]}: er komt geen tweede {w['stam'][-1]} bij.")
-    if zin.vorm == "tt" and w["stam"].endswith("t") and TT_KEUZE[zin.persoon] == 1:
-        regels.append("De stam eindigt al op t: er komt geen tweede t bij.")
-    if zin.vorm == "vt" and stamsoort(w) in ("t", "d"):
-        s = stamsoort(w)
-        regels.append(f"De stam eindigt op {s} en de uitgang begint met {s}: je schrijft ze allebei.")
-    return regels + [f"Dus: {zin.antwoord}.  →  {zin.vol()}"]
+    return regels + let_op(zin) + [f"Dus: {zin.antwoord}.  →  {zin.vol()}"]
 
 
 # ---- de spiekbrieven ---------------------------------------------------------------------------------------------
@@ -782,6 +785,7 @@ SPIEKBRIEF_NAAR_VT = [
 # ---- de onderwerpen (voor de Oefenaar: reeks, vrij oefenen, herhaalbak, punten, rapport) ------------------------
 
 from ..onderwerp import Onderwerp, Vraag  # noqa: E402 (onderaan: de functies hierboven hebben dit niet nodig)
+from . import werkwoord_les as WL  # noqa: E402
 
 
 class Werkwoordspelling(Onderwerp):
@@ -814,6 +818,8 @@ class Werkwoordspelling(Onderwerp):
         return self.kandidaten(p)
 
     def maak_met(self, p, rng, data=None):
+        if data and "les" in data:
+            return self.les_vraag(data["les"], p, rng)
         groep = (data or {}).get("onderwerp") or ""
         ww_lijst = self.lijst_voor(p, rng, groep)
         personen, stam = list(p["personen"]), None
@@ -872,6 +878,33 @@ class Werkwoordspelling(Onderwerp):
         koppen = {tekst for tekst, rol in self.brief if rol == "accent"}
         return kop if kop in koppen else self.kop_anders if self.kop_anders in koppen else None
 
+    # ---- Kijk, Probeer en vervagen (kern/taal/werkwoord_les.py): alleen voor wie `les` en `steun` heeft ------------------
+    les_met_regels = True
+    les_wat = "werkwoorden"
+
+    def les_data(self, soort):
+        return {"les": soort}
+
+    def les_soorten(self, p):
+        """Welke soorten er dit leerjaar kunnen komen: elk werkwoord in elke persoon."""
+        return {self.zin_soort(w, self.vorm, q) for w in self.kandidaten(p) for q in p["personen"]}
+
+    def les_soort(self, v):
+        return self.zin_soort(v.model.ww, v.model.vorm, v.model.persoon)
+
+    def zin_soort(self, w, vorm, persoon):
+        return "te" if in_kofschip(w["inf"]) else "de"
+
+    def les_vraag(self, soort, p, rng):
+        """Een vraag van deze soort: dezelfde loting als in een oefening, tot het past."""
+        return next(v for v in (self.maak_met(p, rng) for _ in range(2000)) if self.les_soort(v) == soort)
+
+    def les_regels(self, v, p):
+        zin = v.model
+        kof = zin.omzetten and not sterk(zin)
+        stap = next(s for s in stappen(replace(zin, omzetten=False)) if s.naam == "kofschip") if kof else None
+        return WL.regels(zin, stappen(zin), stap, letter(zin.inf), let_op(zin))
+
 
 class TegenwoordigeTijd(Werkwoordspelling):
     id = "taal.werkwoordspelling.tt"
@@ -880,6 +913,14 @@ class TegenwoordigeTijd(Werkwoordspelling):
     vorm = "tt"
     brief = SPIEKBRIEF_TT
     kop_anders = HOMOFOON_KOP  # (een voltooid deelwoord in deze oefening: verhuist of verhuisd)
+    les, blad_kort = WL.LESSEN["tt"], WL.KORT["tt"]
+    steun = dict.fromkeys((*WL.LESSEN["tt"], "eigen"), WL.STEUN["tt"])     # eigen: zijn en hebben, zonder regel
+
+    def zin_soort(self, w, vorm, persoon):
+        return "homofoon" if vorm == "vd" else "eigen" if w.get("onregelmatig") else WL.TT_SOORT[persoon]
+
+    def les_soorten(self, p):
+        return super().les_soorten(p) | ({"homofoon"} if p.get("homofoon") else set())
 
     def past(self, w, p):
         if w.get("onregelmatig"):
@@ -895,6 +936,8 @@ class TegenwoordigeTijd(Werkwoordspelling):
         return [w for w in alle if homofoon(w)] if p.get("alleen_homofoon") else alle
 
     def maak_met(self, p, rng, data=None):
+        if data and "les" in data:
+            return self.les_vraag(data["les"], p, rng)
         groep = (data or {}).get("onderwerp") or ""
         if p.get("homofoon") and (groep.startswith("vd/") or (not groep and rng.random() * 10 < self.HOMOFOON_OP_TIEN)):
             p = {**p, "alleen_homofoon": True, "personen": ["jij", "hij"], "patronen": ["gewoon", "inversie"]}
@@ -916,6 +959,7 @@ class VerledenTijdZwak(Werkwoordspelling):
     omschrijving = "'t kofschip: werkte, speelde"
     vorm = "vt"
     brief = SPIEKBRIEF_VT
+    les, blad_kort, steun = WL.LESSEN["vt"], WL.KORT["vt"], dict.fromkeys(WL.LESSEN["vt"], WL.STEUN["vt"])
 
     def past(self, w, p):
         return w["vt_soort"] == "zwak"
@@ -948,6 +992,11 @@ class VoltooidDeelwoord(Werkwoordspelling):
     omschrijving = "gewerkt, gespeeld, gelopen"
     vorm = "vd"
     brief = SPIEKBRIEF_VD
+    les, blad_kort = WL.LESSEN["vd"], WL.KORT["vd"]
+    steun = dict.fromkeys((*WL.LESSEN["vd"], "sterk"), WL.STEUN["vd"])     # sterk: dat leer je van buiten
+
+    def zin_soort(self, w, vorm, persoon):
+        return "sterk" if w["vd_soort"] == "sterk" else "zonder_ge" if not w["ge"] else "t" if in_kofschip(w["inf"]) else "d"
 
     def kandidaten(self, p):
         zwak = [w for w in lijst() if w["vd_soort"] == "zwak" and w["niveau"] in p["niveaus"]
@@ -972,6 +1021,10 @@ class ZetInDeVerledenTijd(Werkwoordspelling):
     omzetten = True
     brief = SPIEKBRIEF_NAAR_VT
     kop_anders = KOP["soort"]
+    les, blad_kort, steun = WL.LESSEN["naar_vt"], WL.KORT["naar_vt"], dict.fromkeys(WL.LESSEN["naar_vt"], WL.STEUN["naar_vt"])
+
+    def zin_soort(self, w, vorm, persoon):
+        return "sterk" if w["vt_soort"] == "sterk" else super().zin_soort(w, vorm, persoon)
 
     def kandidaten(self, p):
         return self.zwakke(p) + self.sterke(p)

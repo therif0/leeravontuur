@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.66.0 — Kijk en Probeer bij Werkwoordspelling
+- **Nieuw in Leerstof, met *Kijk* en *Probeer*:** *Tegenwoordige tijd*, *Verleden tijd: zwakke werkwoorden*, *Voltooid deelwoord*, *Zet in de verleden tijd* en *Alle tijden*. Je volgt dezelfde stappen als in de oefening: wie doet het, de stam, 't kofschip, en dan de vorm.
+- **Ook hier gaat de leerstof naast de vraag stap voor stap dicht**, en ze komt terug als het misgaat. De tweede stap is een kort blad met alleen de regels.
+- **Hersteld:** bij sterke werkwoorden op *-d* of *-t* (*vond*, *at*) zei de uitleg dat je twee letters schrijft. Dat geldt alleen voor zwakke werkwoorden (*praatte*).
+- *Sterke werkwoorden* krijgen later een eigen manier: die leer je van buiten.
+
 ## 1.65.0 — Kijk en Probeer bij de rest van Spelling
 - **Nieuw in Leerstof, met *Kijk* en *Probeer*:** *Open en gesloten lettergreep*, *d/t, b/p, ch/g aan het eind*, *De doffe klank*, *Trema, apostrof, koppelteken* en *Leenwoorden*. Bij *d/t* maak je het woord eerst zelf langer.
 - **Ook hier gaat de leerstof naast de vraag stap voor stap dicht**, per regel, en ze komt terug als het misgaat.

@@ -20,7 +20,7 @@ from leeravontuur.kern.taal import spelling as SP
 from leeravontuur.terminal.scherm import HULP
 from leeravontuur.terminal.schermen import les as schermles
 
-REGELS = [o for o in catalogus.ONDERWERPEN.values() if o.les and o.les_met_regels]
+REGELS = [o for o in catalogus.ONDERWERPEN.values() if o.les and isinstance(o, SP.Spelling)]     # Werkwoordspelling: tests/test_les_werkwoorden.py
 
 
 def alle_voorbeelden():
@@ -199,6 +199,17 @@ class TestScherm(Basis):
             self.assertNotIn(niet, beeld, stap)
             extra = json.loads(app.opslag.recente_antwoorden(app.kind.id, SP.VERKLEINWOORD.id, 5)[0]["extra"])
             self.assertEqual((extra["ls_soort"], extra["ls_stap"]), ("pje", stap))
+
+    def test_ook_een_vraag_in_stappen_vervaagt(self):
+        """De foutenjager en de verlengstap bewaren hoe ver de leerstof open stond, en of het kind het zelf kon."""
+        o = SP.EINDLETTERS
+        v = next(v for v in (o.maak("5", rng=random.Random(i)) for i in range(300)) if v.invoer == "spellingstappen" and v.data["vorm"] == "gat")
+        for toetsen, fout in (([*v.antwoord], False), (["q", OK, *v.antwoord], True)):
+            opslag = self.opslag(("Test", "5"))
+            with mock.patch.object(o, "maak", return_value=v):
+                _, app = self.speel([*naar(o), "\t", *toetsen, OK, ESC, ESC, ESC], opslag=opslag)
+            extra = json.loads(app.opslag.recente_antwoorden(app.kind.id, o.id, 5)[0]["extra"])
+            self.assertEqual((extra["ls_soort"], extra["ls_stap"], extra.get("ls_fout", False)), (v.data["regel"], V.OPEN, fout))
 
 
 if __name__ == "__main__":

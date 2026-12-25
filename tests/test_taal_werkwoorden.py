@@ -553,7 +553,7 @@ class TestHetScherm(Basis):
 
     def test_s_in_het_menu_opent_de_spiekbrief(self):
         stappen = naar(VT.id, "Enter", niveau=None)[:-1]  # tot in het menu van Werkwoordspelling
-        scherm, _ = self.speel([*stappen, curses.KEY_DOWN, "s", ESC, ESC, ESC])
+        scherm, _ = self.speel([*stappen, curses.KEY_DOWN, "s", "3", ESC, ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "Verleden tijd van zwakke werkwoorden: 't kofschip"))
 
     def test_moeilijk_typt_meteen(self):

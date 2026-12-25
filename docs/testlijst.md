@@ -239,7 +239,7 @@ Op een kopie van je gegevens, of op een computer zonder Zevenmijl.
 - [ ] **De tekeningen bewegen** (1.51.0): Leerstof › Wiskunde, en dan een paar lessen, bv. Hoofdrekenen › Optellen en aftrekken › *Een getal dat bijna rond is*
   (de kikker), Procenten › Korting en btw › *Korting* (de schaar) en Tijd, geld en snelheid › Geld › *Verschillende dingen samen* (de muur). Is het
   tempo goed: te snel, te traag? Kijkt het testkind naar wat oplicht? Helpt het, of leidt het af?
-- [ ] **Kijk en Probeer bij Spelling** (1.62.0): Leerstof › Taal › Spelling › *Verkleinwoord* en *Meervoud*, en sinds 1.65.0 ook de andere (bij *d/t* maakt het kind het woord eerst langer). Begrijpt het testkind dat het eerst de regel kiest
+- [ ] **Kijk en Probeer bij Spelling** (1.62.0): Leerstof › Taal › Spelling › *Verkleinwoord* en *Meervoud*, en sinds 1.65.0 ook de andere (bij *d/t* maakt het kind het woord eerst langer) en bij *Werkwoordspelling* (1.66.0). Begrijpt het testkind dat het eerst de regel kiest
   en dan het woord schrijft? Oefen daarna een reeks: gaat het blad stap voor stap dicht als het goed gaat?
 - [ ] **Kijk en Probeer met tekeningen** (1.50.0): Leerstof › Wiskunde › Hoofdrekenen › Slim × en : › *Splitsen bij :*, Breuken › Optellen en aftrekken ›
   *Andere noemer*, Tijd, geld en snelheid › Tijd › *Hoelang duurt het?*, Meten › Formules › *Driehoek*. Snapt het testkind de tekening zonder uitleg? Typ ook eens

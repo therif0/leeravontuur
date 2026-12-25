@@ -78,14 +78,15 @@ class Keuzeregel(Regel):
 
 @dataclass(frozen=True)
 class Woordregel(Regel):
-    """Het gat is een woord. Een trema hoeft het kind niet te typen: het ziet hem daarna staan."""
+    """Het gat is een woord. Een trema hoeft het kind niet te typen: het ziet hem daarna staan. ook = andere juiste vormen (rij, rijd)."""
+    ook: tuple = ()
     is_woord = True
 
     def past(self, teken):
         return teken.isalpha() or teken in "'’-. "
 
     def kijk_na(self, tekst):
-        return "" if _kaal(tekst) in (_kaal(self.getal), _kaal(self.getal, True)) else KIJK_ERBOVEN
+        return "" if _kaal(tekst) in (_kaal(self.getal), _kaal(self.getal, True), *map(_kaal, self.ook)) else KIJK_ERBOVEN
 
 
 def met_gat(tekst, uitleg, gat):

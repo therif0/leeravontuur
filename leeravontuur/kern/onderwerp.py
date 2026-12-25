@@ -242,6 +242,7 @@ class Onderwerp:
 
     # een les over regels met voorbeelden (Spelling): naast een vraag vervaagt het blad zelf, en bij Probeer komen de regels door elkaar
     les_met_regels = False
+    blad_kort = ()         # het blad zonder voorbeelden, als je ze er niet gewoon af kan knippen (een tabel met werkwoorden)
     les_wat = "getallen"   # wat er anders is in een ander voorbeeld
 
     def les_regels(self, v, p):
