@@ -1,7 +1,7 @@
 # Spelling: klankzuivere woorden, tweetekenklanken en medeklinkergroepen (L1–L4)
 
 **Status:** idee, niet nu (de kaart van Taal, 9/12/2026): vooral L1–L3, na de demo; geparkeerd in
-therif0/leeravontuur#142. Uit het leerplan Op.stap.
+therif0/Zevenmijl#142. Uit het leerplan Op.stap.
 **Vak › domein:** Taal › Spelling (grijs, "komt binnenkort") · **Leerjaren:** L1–L4 · **Op.stap:** Schrijven › Correct
 schrijven › Woorden schrijven (klankzuivere km/mk/mkm-woorden, woorden eindigend op een klinker, tweetekenklanken,
 aai/oei/ooi/eeuw/ieuw/uw, ng/nk, meerdere medeklinkers) · **Minimumdoel:** 4-1.2.5 (spelling van woordcategorieën)

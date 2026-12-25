@@ -81,7 +81,7 @@ class GitHub:
         self.repo = self.vraag("")["full_name"]   # de naam van nu: een kopie van vóór een naamswijziging heeft nog de oude
 
     def vraag(self, pad, data=None):
-        kop = {"Accept": "application/vnd.github+json", "User-Agent": "leeravontuur-uitgave"}
+        kop = {"Accept": "application/vnd.github+json", "User-Agent": "zevenmijl-uitgave"}
         if self.sleutel:
             kop["Authorization"] = f"Bearer {self.sleutel}"
         try:
