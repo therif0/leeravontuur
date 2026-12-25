@@ -352,8 +352,10 @@ class Klok(Onderwerp):
         if s in ("lezen", "zetten"):
             return "Eerst de korte wijzer (het uur), dan de lange (tel per 5 minuten)."
         if s in ("naar_woorden", "woorden_naar", "anker"):
-            return ("Ankerstap: zoek eerst het vaste punt (half vier = 3.30, vier uur = 4.00) en tel dan 5 of 10 "
-                    "minuten erbij of eraf.")
+            vast = "half vier = 3.30, vier uur = 4.00"
+            if v.verwacht in ("half vier", "vier uur", "3.30 u", "4.00 u"):
+                vast = "half acht = 7.30, acht uur = 8.00"
+            return f"Ankerstap: zoek eerst het vaste punt ({vast}) en tel dan 5 of 10 minuten erbij of eraf."
         if s in ("24uur", "dagdeel"):
             return "Na de middag tel je 12 bij het uur."
         return "Tel in stapjes tot het volle uur. Een uur heeft 60 minuten, geen 100!"

@@ -64,7 +64,7 @@ class TestGetalHintPerOnderwerp(unittest.TestCase):
 
     def test_onbekend_onderwerp_houdt_de_volledige_hint(self):
         from types import SimpleNamespace
-        v = SimpleNamespace(invoer="getal", vaardigheid="bestaat.niet", data={}, leerjaar="5")
+        v = SimpleNamespace(invoer="getal", vaardigheid="bestaat.niet", data={}, leerjaar="5", verwacht="12")
         self.assertEqual(hint_voor(v), HINTS["getal"])
 
 

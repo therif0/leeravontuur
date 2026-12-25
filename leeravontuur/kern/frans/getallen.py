@@ -255,11 +255,17 @@ class Getallen(Onderwerp):
         return uit
 
     def tips(self, v):
+        n = v.data["getal"]                    # een voorbeeld is nooit het antwoord
+        woord, delen, zeven = ("cinquante-huit", "50 + 8", 58) if n in (7, 40, 47) else ("quarante-sept", "40 + 7", 47)
         if v.data["soort"].startswith("lees"):
-            return ["Lees het woord in stukken: eerst het tiental, dan de eenheid (quarante-sept = 40 + 7).",
-                    "-ze is 11 tot 16 (quatorze = 14); -ante of -ente is een tiental (quarante = 40)."]
-        return ["Eerst het tiental, dan de eenheid, met een streepje: 47 = quarante-sept.",
-                "21, 31 … 71 krijgen et: vingt et un. 70 = septante, 80 = quatre-vingts, 90 = nonante."]
+            ze = "seize = 16" if n == 14 else "quatorze = 14"
+            ante = "cinquante = 50" if n == 40 else "quarante = 40"
+            return [f"Lees het woord in stukken: eerst het tiental, dan de eenheid ({woord} = {delen}).",
+                    f"-ze is 11 tot 16 ({ze}); -ante of -ente is een tiental ({ante})."]
+        et = "trente et un" if n in (20, 21) else "vingt et un"
+        tientallen = ", ".join(f"{t} = {belgisch(t)}" for t in (70, 80, 90) if t != n)
+        return [f"Eerst het tiental, dan de eenheid, met een streepje: {zeven} = {woord}.",
+                f"21, 31 … 71 krijgen et: {et}. {tientallen}."]
 
     def tip(self, v):
         return self.tips(v)[0]

@@ -341,6 +341,11 @@ def _wie(zin):
     return F.stappen(F.FrZin(zin.o, zin.persoon, zin.vnw, "parler", zin.rest))[0]
 
 
+def _voorbeeld_avoir(zin):
+    """Een ander werkwoord dan dat van de zin: het voorbeeld is nooit het antwoord."""
+    return "j'ai parlé" if zin.inf == "jouer" else "j'ai joué"
+
+
 def _vorm_stap(zin, direct):
     if zin.tijd == "f":
         tips = ("De nabije toekomst = een vorm van aller + het hele werkwoord (de infinitief).",
@@ -352,11 +357,12 @@ def _vorm_stap(zin, direct):
                 "-er → -é: parler → parlé." if regelmatig(zin.inf) else
                 "Eigen deelwoorden: être → été, avoir → eu, faire → fait, aller → allé.")
         if h == "être":
-            tips += ("Met être past het deelwoord zich aan: elle est allée, ils sont allés.",)
+            vb = "elle est arrivée, ils sont arrivés" if zin.inf == "aller" else "elle est allée, ils sont allés"
+            tips += (f"Met être past het deelwoord zich aan: {vb}.",)
         kop = "DE PASSÉ COMPOSÉ"
     met = ", met je of j' ervoor" if zin.je_mee else ""
     if zin.je_mee:
-        tips += ("Het gat begint met je. Voor een klinker of h wordt je: j' (j'ai joué).",)
+        tips += (f"Het gat begint met je. Voor een klinker of h wordt je: j' ({_voorbeeld_avoir(zin)}).",)
     vraag = (f"Typ de twee woorden van ‘{zin.inf}’ in {TIJD_KORT[zin.tijd]}{met}." if direct
              else f"Typ nu de twee woorden in de zin{met}.")
     met_fr = ", avec je ou j' devant" if zin.je_mee else ""
@@ -396,7 +402,7 @@ def stappen(zin, stap_voor_stap=True):
         uit.append(Stap("hulp", "keuze", f"Avoir of être bij ‘{zin.inf}’?", ("avoir", "être"),
                         0 if h == "avoir" else 1,
                         "Aller en arriver krijgen être." if h == "être" else "De meeste werkwoorden krijgen avoir.",
-                        ("De meeste werkwoorden krijgen avoir: j'ai joué.",
+                        (f"De meeste werkwoorden krijgen avoir: {_voorbeeld_avoir(zin)}.",
                          "Aller en arriver krijgen être: je suis allé, je suis arrivé."), kop="DE PASSÉ COMPOSÉ",
                         vraag_fr=f"Avoir ou être avec ‘{zin.inf}’?"))
         uit.append(Stap("eerste", "typ", f"Typ de vorm van {h} bij {zin.vnw}.", juist=_met_onderwerp(zin, zin.eerste),

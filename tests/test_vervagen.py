@@ -124,9 +124,10 @@ class TestLeerstof(unittest.TestCase):
                     vb = ls.voorbeeld
                     self.assertEqual(o.les_soort(vb.vraag), soort)
                     self.assertNotEqual(vb.vraag.tekst, v.tekst)
+                    self.assertNotIn("typ bv.", vb.regels[0].tekst)   # 1.57.2: dat voorbeeld kan het antwoord zijn
                     self.assertIn(V.GAT, gaten[-1][0], soort)                  # de uitkomst staat er nooit
                     antwoord, regels = V._getallen(v.verwacht), V._getallen(" ".join(r.tekst for r in vb.regels))
-                    if not antwoord <= vast | V._getallen(v.tekst):    # (typ bv. 1:500)
+                    if not antwoord <= vast | V._getallen(v.tekst):
                         self.assertFalse(antwoord <= regels, (soort, v.tekst, v.verwacht, vb.vraag.tekst))
 
     def test_een_herhaalvraag_uit_een_ander_leerjaar(self):

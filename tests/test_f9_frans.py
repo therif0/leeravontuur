@@ -58,7 +58,7 @@ class TestNiveau(unittest.TestCase):
 class TestAscii(unittest.TestCase):
     def test_hint_zonder_snelcodes(self):
         for zn in (False, True):
-            v = SimpleNamespace(invoer="frans", data={"zn": zn})
+            v = SimpleNamespace(invoer="frans", data={"zn": zn}, verwacht="le chat")
             self.assertIn("e'", hint_voor(v))
             with mock.patch.object(SP, "ZONDER_TEKENS", True):
                 self.assertNotIn("e'", hint_voor(v))
@@ -66,7 +66,7 @@ class TestAscii(unittest.TestCase):
                 self.assertTrue(hint_voor(v).endswith("."))
 
     def test_andere_hints_blijven(self):
-        v = SimpleNamespace(invoer="getal", data={})
+        v = SimpleNamespace(invoer="getal", data={}, verwacht="12")
         with mock.patch.object(SP, "ZONDER_TEKENS", True):
             self.assertEqual(hint_voor(v), HINTS["getal"])
 

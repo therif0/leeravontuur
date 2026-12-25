@@ -536,14 +536,6 @@ _VOEGWOORD = {"et": "et: on ajoute quelque chose.", "mais": "mais: le contraire 
 
 # Woordenschat: getallen, woordveld en de noten bij een woord (België en Frankrijk)
 HULP_FR.update({
-    "Lees het woord in stukken: eerst het tiental, dan de eenheid (quarante-sept = 40 + 7).":
-        "Lis le mot en morceaux: d'abord la dizaine, puis l'unité (quarante-sept = 40 + 7).",
-    "-ze is 11 tot 16 (quatorze = 14); -ante of -ente is een tiental (quarante = 40).":
-        "-ze, c'est de 11 à 16 (quatorze = 14); -ante ou -ente, c'est une dizaine (quarante = 40).",
-    "Eerst het tiental, dan de eenheid, met een streepje: 47 = quarante-sept.":
-        "D'abord la dizaine, puis l'unité, avec un trait d'union: 47 = quarante-sept.",
-    "21, 31 … 71 krijgen et: vingt et un. 70 = septante, 80 = quatre-vingts, 90 = nonante.":
-        "21, 31 … 71 prennent et: vingt et un. 70 = septante, 80 = quatre-vingts, 90 = nonante.",
     "80 krijgt een s: quatre-vingts (ook in Frankrijk).": "80 prend un s: quatre-vingts (en France aussi).",
     "Wat betekenen de woorden? Zeg ze in het Nederlands.":
         "Que veut dire chaque mot? Pense à la traduction en néerlandais.",
@@ -582,8 +574,6 @@ HULP_FR.update({
     "Na avoir staat hier geen deelwoord: dat is gewoon de tegenwoordige tijd van avoir.":
         "Après avoir, il n'y a pas de participe ici: c'est le présent d'avoir.",
     "-ons hoort bij nous, -ez bij vous, -ent bij ils of elles.": "-ons va avec nous, -ez avec vous, -ent avec ils ou elles.",
-    "Het gat begint met je. Voor een klinker of h wordt je: j' (j'ai joué).":
-        "Le trou commence par je. Devant une voyelle ou un h, je devient j' (j'ai joué).",
     "Kijk naar de uitgang van het werkwoord: bij wie hoort ze?": "Regarde la terminaison du verbe: elle va avec qui?",
     "Lees de Nederlandse zin. Maar let op: een leeftijd, honger, dorst en koud hébben in het Frans.":
         "Attention: en français, on a un âge, faim, soif et froid (avoir).",
@@ -648,7 +638,6 @@ HULP_FR.update({
     "De stam is het werkwoord zonder -er.": "Le radical, c'est le verbe sans -er.",
     "Aller en arriver krijgen être.": "Aller et arriver prennent être.",
     "De meeste werkwoorden krijgen avoir.": "La plupart des verbes prennent avoir.",
-    "De meeste werkwoorden krijgen avoir: j'ai joué.": "La plupart des verbes prennent avoir: j'ai joué.",
     "Aller en arriver krijgen être: je suis allé, je suis arrivé.":
         "Aller et arriver prennent être: je suis allé, je suis arrivé.",
     "Eigen deelwoorden: été (être), eu (avoir), fait (faire), allé (aller).":
@@ -720,6 +709,17 @@ def _p(patroon):
 
 
 PATRONEN = [
+    # tips met een voorbeeld: het voorbeeld is nooit het antwoord, dus het wisselt (1.57.2)
+    (_p(r"Lees het woord in stukken: eerst het tiental, dan de eenheid \((?P<x>.+)\)\."),
+     lambda m: f"Lis le mot en morceaux: d'abord la dizaine, puis l'unité ({m['x']})."),
+    (_p(r"-ze is 11 tot 16 \((?P<x>.+)\); -ante of -ente is een tiental \((?P<y>.+)\)\."),
+     lambda m: f"-ze, c'est de 11 à 16 ({m['x']}); -ante ou -ente, c'est une dizaine ({m['y']})."),
+    (_p(r"Eerst het tiental, dan de eenheid, met een streepje: (?P<x>.+)\."),
+     lambda m: f"D'abord la dizaine, puis l'unité, avec un trait d'union: {m['x']}."),
+    (_p(r"21, 31 … 71 krijgen et: (?P<x>.+)"), lambda m: f"21, 31 … 71 prennent et: {m['x']}"),
+    (_p(r"Het gat begint met je\. Voor een klinker of h wordt je: j' \((?P<x>.+)\)\."),
+     lambda m: f"Le trou commence par je. Devant une voyelle ou un h, je devient j' ({m['x']})."),
+    (_p(r"De meeste werkwoorden krijgen avoir: (?P<x>.+)\."), lambda m: f"La plupart des verbes prennent avoir: {m['x']}."),
     # voornaamwoorden: de reden onder "Zo kan het"
     (_p(r"(?P<a>.+?): (?P<g>mannelijk|vrouwelijk|meervoud|één ding|mannelijk, en het begint met een klinker of h), "
         r"dus (?P<j>\S+)\."), lambda m: f"{m['a']}: {_G[m['g']]}, donc {m['j']}."),

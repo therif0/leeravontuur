@@ -364,7 +364,8 @@ class Tijd(_Grootheid):
         if s == "kalender":
             return "Hoeveel dagen heeft de maand? Tel eerst tot het einde van de maand, dan verder."
         if s == "eeuw":
-            return "De 1ste eeuw = de jaren 1 tot 100. Dus het jaar 250 ligt in de 3de eeuw."
+            jaar, eeuw = (450, 5) if v.antwoord == 3 else (250, 3)
+            return f"De 1ste eeuw = de jaren 1 tot 100. Dus het jaar {jaar} ligt in de {eeuw}de eeuw."
         if s == "omrekenen":
             groot, _, klein, f = OMREKENEN[v.data["i"]]
             return f"1 {groot} = {f} {klein}. Naar een kleinere eenheid: maal. Naar een grotere: gedeeld door."
@@ -795,7 +796,8 @@ class Snelheid(_Grootheid):
     def tip(self, v):
         if v.data["soort"] == "omzetten":
             return "1 m/s = 3,6 km/u. Naar km/u: × 3,6. Naar m/s: : 3,6."
-        return "km/u = zoveel km in 1 uur. Zet minuten eerst om in uren (30 min = 0,5 u)."
+        omzetten = "15 min = 0,25 u" if v.data["soort"] == "tijd" and v.antwoord == 30 else "30 min = 0,5 u"
+        return f"km/u = zoveel km in 1 uur. Zet minuten eerst om in uren ({omzetten})."
 
     def diagnose(self, v, getal):
         if getal is None or getal == v.antwoord:

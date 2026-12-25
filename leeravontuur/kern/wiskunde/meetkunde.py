@@ -13,6 +13,7 @@ from ..modellen import KOLOMLETTERS, Figuur, Hoek, Kaart, Ordenlijst, fmt_geheel
 from ..onderwerp import Onderwerp, Vraag
 from ..tekeningen.meten import Harmonica
 from ..tekeningen.vormen import Driehoek, Parallellogram
+from ..werkwijze import ander_voorbeeld
 
 D = Decimal
 PI = D("3.14")
@@ -690,7 +691,7 @@ class Coordinaten(_Meetkunde):
             kaart.punten = {(x, y): "✦"}
             vraag = ("Welke coördinaat heeft de schat ✦? Typ bv. (2, −3)" if kaart.assen else
                      "Waar ligt de schat ✦? Typ bv. C4")
-            return Vraag(self.id, f"{self.id}:{soort}:{naam}", vraag, naam, data=d, model=kaart, invoer="plek")
+            return Vraag(self.id, f"{self.id}:{soort}:{naam}", ander_voorbeeld(vraag, naam), naam, data=d, model=kaart, invoer="plek")
         vraag = f"Zet een kruisje op {naam}." if not kaart.assen else f"Zet een kruisje op het punt {naam}."
         return Vraag(self.id, f"{self.id}:{soort}:{naam}", vraag, naam, data=d, model=kaart, invoer="coord")
 
@@ -792,7 +793,8 @@ class Schaal(_Meetkunde):
                          f"Een weg is in het echt {fmt(echt)} {eenheid} lang. Hoeveel cm is dat op een kaart met "
                          f"schaal {schaal_tekst(schaal)}?", D(cm), eenheid="cm", data=d)
         return Vraag(self.id, f"{self.id}:schaal_zoeken:{schaal}:{cm}",
-                     f"Op een kaart is {cm} cm in het echt {fmt(echt)} {eenheid}. Wat is de schaal? (typ bv. 1:500)",
+                     f"Op een kaart is {cm} cm in het echt {fmt(echt)} {eenheid}. Wat is de schaal? "
+                     + ander_voorbeeld("(typ bv. 1:500)", schaal_tekst(schaal)),
                      D(schaal), data=d, verwacht_tekst=schaal_tekst(schaal))
 
     def les_speel(self, v, p):
@@ -864,7 +866,10 @@ class Schaal(_Meetkunde):
                 f"{fmt(D(echt_cm))} : {cm} = {fmt(D(n))}, dus 1 cm op de kaart = {fmt(D(n))} cm: {schaal_tekst(n)}."]
 
     def tip(self, v):
-        return f"{schaal_tekst(v.data['schaal'])} betekent: 1 cm op de kaart = {fmt(D(v.data['schaal']))} cm in het echt."
+        schaal = v.data["schaal"]
+        if v.data["soort"] == "schaal_zoeken":    # het kind zoekt de schaal: een andere tonen
+            schaal = 200 if schaal == 1000 else 1000
+        return f"{schaal_tekst(schaal)} betekent: 1 cm op de kaart = {fmt(D(schaal))} cm in het echt."
 
     def diagnose(self, v, getal):
         if getal is None or getal == v.antwoord:

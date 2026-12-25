@@ -193,10 +193,10 @@ class TestAfname(Kind):
 
     def test_een_andere_volgorde_per_kind(self):
         t = toets_van(TAFELS, OPTELLEN, leerjaar="5")
-        ander = self.opslag.nieuw_kind("Noor", "5")
-        a, b = (AF.Afname.nieuw(self.opslag, k.id, t) for k in (self.kind, ander))
-        self.assertEqual(sorted(a.nummers), sorted(b.nummers))
-        self.assertNotEqual(a.nummers, b.nummers)
+        kinderen = [self.kind, *(self.opslag.nieuw_kind(f"Kind {i}", "5") for i in range(6))]
+        nummers = [AF.Afname.nieuw(self.opslag, k.id, t).nummers for k in kinderen]
+        self.assertEqual(len({tuple(sorted(n)) for n in nummers}), 1)
+        self.assertGreater(len(set(nummers)), 1)      # 2 kinderen kunnen toevallig gelijk zijn (de ids zijn willekeurig), 7 niet
 
     def test_een_kind_wissen_wist_zijn_toetsen(self):
         t = toets_van(TAFELS)

@@ -339,6 +339,8 @@ def _vorm_stap(zin, direct):
     elif sterk(zin):
         ander = w["vd"] if zin.vorm == "vt" else w["vt"][0]
         welke = "het voltooid deelwoord" if zin.vorm == "vt" else "de verleden tijd"
+        if ander == zin.antwoord:     # wij verloren, wij hebben verloren: dan de verleden tijd bij ik
+            ander, welke = w["vt"][0], "de verleden tijd bij ik"
         tips = ("Dit is een sterk werkwoord: de klank verandert. Zeg het rijtje hardop: vandaag …, gisteren …, "
                 "ik heb of ben …",
                 f"Een stukje van het rijtje: {welke} is ‘{ander}’.")

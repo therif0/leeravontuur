@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.57.2 — Een voorbeeld of een tip verklapt het antwoord niet meer
+- **Een voorbeeld is nooit meer toevallig het antwoord.** Bij *Wat is de schaal? (typ bv. 1:500)* was 1:500 soms juist, en bij *Waar ligt de schat? Typ bv. C4* lag hij soms op C4. Dat geldt nu
+  overal: in de vraag, in de regel onder het antwoordvak en in de melding als je antwoord niet te lezen is.
+- **Tips die het antwoord gaven, doen dat niet meer.** Bij *Wat is de schaal?* stond de schaal in de tip. Bij *Tu ___ du vélo (faire)* begon het rijtje met *je fais, tu fais*; nu staat er *…* waar jij
+  moet zoeken. Ook bij de Franse getallen en de passé composé, breuken als deling, eeuwen, snelheid en de klok.
+- In de leerstof naast een vraag staat geen *(typ bv. …)* meer: aan een voorbeeld valt niets te typen.
+
 ## 1.57.1 — De winkel vraagt niets meer als je te weinig punten hebt
 - Was iets te duur, dan moest je toch een som maken: hoeveel je nog moest sparen. Nu zegt de winkel het gewoon.
 
