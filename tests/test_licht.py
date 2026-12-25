@@ -114,6 +114,7 @@ class TestScherm(Basis):
             self.speel([*naar(id_, "v", niveau=OK), *toetsen, *[ESC, "1"] * 4])
         return gezien
 
+    @mock.patch.object(type(ONDERWERPEN["wiskunde.getallen.afronden"]), "steun", {})     # met een les staat er een voorbeeld, geen blad
     def test_een_tip_een_fout_en_het_nakijken(self):
         self.assertEqual(self.standen("wiskunde.getallen.afronden", F1)[:2], [licht.ALTIJD, licht.NA_HULP])
         self.assertEqual(self.standen("wiskunde.getallen.afronden", "7", "7", OK, "7", "7", OK, OK)[:4],

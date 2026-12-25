@@ -89,10 +89,10 @@ class Woordregel(Regel):
 
 
 def met_gat(tekst, uitleg, gat):
-    """Een regel met een gat op de plaats van §. gat = wat het kind daar invult. De uitleg staat er bij Probeer al vóór het kind
+    """Een regel met een gat op de plaats van _. gat = wat het kind daar invult. De uitleg staat er bij Probeer al vóór het kind
     iets invult: ze verklapt het gat dus niet."""
-    van, gat = tekst.index("§"), str(gat)
-    return Regel(tekst.replace("§", gat), uitleg, (van, van + len(gat)), uitleg)
+    van, gat = tekst.index("_"), str(gat)
+    return Regel(tekst.replace("_", gat), uitleg, (van, van + len(gat)), uitleg)
 
 
 def met_keuze(voor, keuze, na, uitleg, keuzes):

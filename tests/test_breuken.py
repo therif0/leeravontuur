@@ -143,6 +143,12 @@ class TestDiagnose(unittest.TestCase):
         self.assertEqual(B.KOMMAGETAL.diagnose(k, D("3.4"))[0], "breuk_als_komma")
 
 
+def vaste_vraag(o, v):
+    """`maak` die altijd vraag v geeft, behalve voor het voorbeeld in de Leerstof (dat vraagt een soort)."""
+    echt = o.maak
+    return lambda *a, **k: echt(*a, **k) if k.get("data") else v
+
+
 class TestModel(unittest.TestCase):
     def test_vereenvoudig(self):
         b = Breukbalk.van(4, 8)
@@ -210,7 +216,7 @@ class TestSchermen(Basis):
         v = Vraag(B.GELIJKWAARDIG.id, f"{B.GELIJKWAARDIG.id}:vereenvoudigen:18/24", "Vereenvoudig 18/24:", F(3, 4),
                   invoer="breuk", data={"soort": "vereenvoudigen", "t": 3, "n": 4, "f": 6, "vereenvoudigd": True,
                                         "onderwerp": "vereenvoudigen"})
-        with mock.patch.object(B.GELIJKWAARDIG, "maak", side_effect=[v, v]):
+        with mock.patch.object(B.GELIJKWAARDIG, "maak", vaste_vraag(B.GELIJKWAARDIG, v)):
             scherm, app = self.speel([*naar(2), *"xx", OK, "\b", "\b", *"6/8", OK, *"6/8", OK, *STOP], opslag=o)
         self.assertTrue(self.ergens(scherm, "Typ een breuk"))
         rij = o.antwoorden(app.kind.id)[0]
@@ -225,7 +231,7 @@ class TestSchermen(Basis):
                   invoer="vergelijk", data={"soort": "ongelijknamig", "a": 2, "b": 3, "c": 3, "d": 5,
                                             "onderwerp": "ongelijknamig"},
                   model_na=B.balken_gelijknamig([F(2, 3), F(3, 5)]))
-        with mock.patch.object(B.VERGELIJKEN, "maak", side_effect=[v, v]):
+        with mock.patch.object(B.VERGELIJKEN, "maak", vaste_vraag(B.VERGELIJKEN, v)):
             scherm, app = self.speel([*naar(3), "<", OK, *STOP], opslag=o)
         self.assertFalse(o.antwoorden(app.kind.id)[0]["juist"])
         self.assertTrue(self.ergens(scherm, "10/15 en 3/5 = 9/15"))
