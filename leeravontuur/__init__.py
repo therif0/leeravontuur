@@ -4,7 +4,7 @@
 NAAM = "Zevenmijl"
 NAAM_TOETSEN = NAAM + " Toetsen"
 OUDE_NAAM = "Leeravontuur"
-VERSIE = "1.62.0"
+VERSIE = "1.63.0"
 MAKER = "Solve It Now"
 MOTTO = "Jij en de leerstof, zonder afleiding."
 ONDERTITEL = "Elke oefening een stap verder in je leeravontuur."

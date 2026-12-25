@@ -287,9 +287,18 @@ class TestNavigatie(TestModiStarten):
         self.assertIn("1. Getallen", beeld)
         self.assertIn("leerstof: De klok, Tijd, geld en snelheid", beeld)
         getallen = next(i for i, d in enumerate(CU.VAKKEN[0].domeinen, 1) if d.id == "wiskunde.getallen")
+        # sinds 1.63 eerst de lessen, en dan alles op 1 blad (de ontwikkelaar, 25/12)
         beeld = self.speel([OK, OK, *spiek, str(getallen)])[-1]
-        self.assertIn("PLAATSWAARDE", beeld)
+        self.assertRegex(beeld, r"\d\. Afronden +kijk hoe het gaat")
         self.assertEqual(self.app.s.kruimel[-3:], ["Leerstof", "Wiskunde", "Getallen"])
+        beeld = self.speel([OK, OK, *spiek, str(getallen), self.blad(beeld)])[-1]
+        self.assertIn("PLAATSWAARDE", beeld)
+        self.assertEqual(self.app.s.kruimel[-4:], ["Leerstof", "Wiskunde", "Getallen", "Alles op 1 blad"])
+
+    @staticmethod
+    def blad(beeld):
+        """Het nummer van het hele blad, onder de lessen."""
+        return re.search(r"(\d+)\. Alles op 1 blad", beeld)[1]
 
     def test_gedeelde_spiekbrief_een_keer(self):
         meten = next(i for i, d in enumerate(CU.VAKKEN[0].domeinen, 1) if d.id == "wiskunde.meten")

@@ -203,7 +203,7 @@ class TestScherm(OuderBasis):
 
     def test_leerstof_en_instaptoets(self):
         o = self.opslag(("Lien", "5", {"instap_klaar": False}))
-        self.speel([OK, OK, "1", ESC, hm("Leerstof"), "1", "1", ESC, ESC, ESC, ESC], opslag=o)
+        self.speel([OK, OK, "1", ESC, hm("Leerstof"), "1", "1", "1", ESC, ESC, ESC, ESC, ESC], opslag=o)
         eerste = self.onderwerpen()
         self.assertEqual(eerste[0], "instaptoets")
         self.assertEqual(len(eerste), 2)

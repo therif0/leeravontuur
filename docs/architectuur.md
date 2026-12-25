@@ -712,6 +712,8 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   `Regel.uitleg`. `Invullen` kijkt na, en zet een ? in een latere regel voor een getal dat het kind nog zoekt (`rond_gat`). `terminal/schermen/les.py` tekent. Geen `Sessie`: het is geen oefening, er
   wordt niets bewaard. `curriculum.Onderwerp.leerstof(app, kr)` opent de les of het blad; ze geeft True als het kind wil oefenen, en wie ze opende,
   start dan de reeks. Een onderwerp erbij = `les` invullen; elke soort moet een `oplossing` hebben (`tests/test_les.py`).
+- **Eigen regels bij rekenen** (1.63.0, `kern/wiskunde/les_regels.py`): is een uitwerking geen ketting van sommen (afronden, vergelijken), dan geeft een functie per
+  onderwerp de regels, met § op de plaats van het gat. Een onderwerp doet mee met de mengklasse `MetRegels`, `les`, `steun` en een regel in `REGELS`.
 - **Kijk en Probeer bij regels** (1.62.0, Spelling): met `les_met_regels = True` geeft het onderwerp zelf de regels van het voorbeeld (`les_regels(v, p)`): een gewone
   `Regel`, een `Keuzeregel` (het kind kiest uit een lijst eronder) of een `Woordregel` (het typt een woord; dan zijn K, N, O en P letters). Bij *Probeer* komen de
   regels vanaf het tweede woord door elkaar (`voorbeeld(door_elkaar=True)`). `kern/taal/spelling_les.py`: wat je aan een woord ziet, per regel. Naast een vraag blijft

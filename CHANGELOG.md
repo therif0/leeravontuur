@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.63.0 — Kijk en Probeer bij 7 onderwerpen van Wiskunde
+- **Nieuw in Leerstof, met *Kijk* en *Probeer*:** *Afronden*, *× en : met 10, 100, 1000*, *Breuken herkennen*, *Vereenvoudigen*, *Breuken vergelijken*, *Breuk en kommagetal* en *Procent, breuk en kommagetal*. Elke uitwerking komt stap per stap, en dan vul je ze zelf aan.
+- Soms kies je bij *Probeer* in plaats van te typen: `<`, `>` of `=`, of naar welke kant de komma schuift.
+- **Bij deze onderwerpen gaat de leerstof naast de vraag nu ook stap voor stap dicht** als het goed gaat, en ze komt terug als het misgaat.
+- **Hersteld:** in een voorbeeld telde bij een groot getal (*5 876*) alleen het laatste stuk als getal.
+
 ## 1.62.0 — Kijk en Probeer bij Meervoud en Verkleinwoord
 - **Leerstof › Taal › Spelling:** *Meervoud* en *Verkleinwoord* hebben nu ook *Kijk* en *Probeer*. Bij *Kijk* komt een woord stap per stap bij zijn regel. Bij *Probeer* kies je zelf de regel en schrijf je het woord. Daarna komen de regels door elkaar.
 - **De leerstof naast de vraag gaat hier ook stap voor stap dicht**, per regel: eerst de regels met voorbeelden, dan alleen de regels, dan een vraag om jezelf te stellen, dan dicht. Gaat het mis, dan komt ze terug. `F1` toont ze altijd.

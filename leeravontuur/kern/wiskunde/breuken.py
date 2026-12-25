@@ -15,6 +15,7 @@ from ..les import Draai, dichtste
 from ..modellen import Breukbalk, Breukbalken, Getallenlijn, Groepjes, Rasterveld, raster_tekst
 from ..onderwerp import Onderwerp, Vraag
 from ..tekeningen.delen import Balk, Reep
+from .les_regels import MetRegels
 
 F = Fraction
 D = Decimal
@@ -139,7 +140,7 @@ DELING_ZINNEN = ["{a} {pizzas} eerlijk verdeeld onder {b} kinderen. Hoeveel pizz
                  "{a} liter limonade wordt eerlijk verdeeld over {b} flessen. Hoeveel liter in elke fles?"]
 
 
-class _Breuken(Onderwerp):
+class _Breuken(MetRegels, Onderwerp):
     gestapeld = True
     vast = ("soort",)
 
@@ -161,6 +162,14 @@ class Herkennen(_Breuken):
     naam = "Breuken herkennen"
     spiek_kop = "DE BREUKBALK"
     omschrijving = "welke breuk is gearceerd? zelf arceren"
+    les = {"geheel": ("Het geheel zoeken", "2/3 is 40"), "onecht": ("Meer dan 1 geheel", "11/2 = 5 1/2"),
+           "deling": ("Een breuk is een deling", "4 : 9 = 4/9")}
+    steun = {"aflezen": "Hoeveel gelijke stukken zijn er samen? Hoeveel zijn er gearceerd?",
+             "arceren": "De noemer: hoeveel stukken zijn er samen? De teller: hoeveel arceer je er?",
+             "geheel": "Hoeveel is één stuk? Hoeveel stukken zitten er in het geheel?",
+             "getallenas": "In hoeveel stukjes is één geheel verdeeld? Hoeveel stukjes staat de pijl na 0?",
+             "onecht": "Hoeveel stukken heb je nodig voor één geheel?",
+             "deling": "Wat verdeel je? In hoeveel delen?"}
     denkfouten = {"teller_noemer_omgewisseld": "teller en noemer omgewisseld",
                   "ongearceerd_geteld": "de stukken die niet gearceerd zijn geteld",
                   "deel_tegen_deel": "gearceerd tegen niet-gearceerd vergeleken (in plaats van tegen het geheel)",
@@ -344,6 +353,10 @@ class Gelijkwaardig(_Breuken):
     naam = "Gelijkwaardig en vereenvoudigen"
     spiek_kop = "GELIJKWAARDIG EN VEREENVOUDIGEN"
     omschrijving = "2/3 = ?/12, vereenvoudigen, met de balk"
+    les = {"aanvullen": ("Aanvullen", "2/3 = ?/12"), "vereenvoudigen": ("Vereenvoudigen", "18/24 = 3/4")}
+    steun = {"aanvullen": "Maal hoeveel is er gedaan? Doe boven en onder de streep hetzelfde.",
+             "vereenvoudigen": "Door welk getal kan je teller en noemer allebei delen? Kan het daarna nog eens?",
+             "balk": "In hoeveel kleinere stukken wordt elk stuk gesneden?"}
     denkfouten = {"niet_vereenvoudigd": "niet volledig vereenvoudigd",
                   "alleen_teller": "alleen de teller (of alleen de noemer) veranderd",
                   "opgeteld_ipv_vermenigvuldigd": "bij teller en noemer iets opgeteld in plaats van vermenigvuldigd"}
@@ -425,6 +438,11 @@ class Vergelijken(_Breuken):
     naam = "Breuken vergelijken"
     spiek_kop = "VERGELIJKEN EN OPTELLEN"
     omschrijving = "groter, kleiner of gelijk? (<, > of =)"
+    les = {"gelijknamig": ("Zelfde noemer", "3/8 en 5/8"), "gelijke_teller": ("Zelfde teller", "1/3 en 1/5"),
+           "ongelijknamig": ("Andere noemers", "1/2 en 3/5")}
+    steun = {"gelijknamig": "De stukken zijn even groot. Van welke breuk heb je er het meest?",
+             "gelijke_teller": "Je hebt evenveel stukken. Welke stukken zijn het grootst?",
+             "ongelijknamig": "Zijn de stukken even groot? Zo niet, maak eerst de noemers gelijk."}
     denkfouten = {"grotere_noemer_groter": "gedacht dat een grotere noemer een grotere breuk geeft",
                   "alleen_tellers": "alleen de tellers vergeleken bij verschillende noemers"}
 
@@ -913,6 +931,9 @@ class Kommagetal(_Breuken):
     naam = "Breuk en kommagetal"
     spiek_kop = "BREUK EN KOMMAGETAL"
     omschrijving = "3/4 = 0,75 en 0,6 = 3/5"
+    les = {"naar_komma": ("Van breuk naar kommagetal", "3/4 = 0,75"), "naar_breuk": ("Van kommagetal naar breuk", "0,6 = 3/5")}
+    steun = {"naar_komma": "Kan je van de noemer 10, 100 of 1000 maken?",
+             "naar_breuk": "Tienden, honderdsten of duizendsten? Kan het daarna eenvoudiger?"}
     denkfouten = {"breuk_als_komma": "de breuk gelezen als kommagetal (3/4 = 3,4)",
                   "tiende_honderdste": "tienden en honderdsten verwisseld"}
 
