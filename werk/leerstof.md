@@ -223,7 +223,7 @@ vrij kleuren. Elke vraag van Spelling bewaart nu al welke regel ze oefent.
 - Een voorbeeld heeft hoogstens 7 regels. Bij *Cijferen* zijn de getallen in een voorbeeld daarom kleiner dan in de oefening (`les_parameters`).
 - Het voorbeeld naast een vraag heeft dezelfde vorm als de vraag (`les_vorm`). "Verklapt het antwoord niet" gaat voor.
 - Geen regels, wel een geheugensteuntje: de spin, *som/product*, het verhaaltje bij de tafels, de Foutenjager en wat je op een tekening afleest.
-- Bij *Cijferen* staat er geen leerstof naast de vraag (het rooster neemt de plaats in): daar zijn er alleen *Kijk* en *Probeer*.
+- Bij *Cijferen* neemt het rooster veel plaats in: de leerstof staat er alleen op een groot scherm onder de vraag.
 
 ### 5 vormen
 | Vorm | Onderwerpen | Hoe vervaagt ze? | Kijk en Probeer |

@@ -124,11 +124,12 @@ class TestLeerstof(unittest.TestCase):
                         continue
                     vb = ls.voorbeeld
                     self.assertEqual(o.les_soort(vb.vraag), soort)
-                    self.assertNotEqual(vb.vraag.tekst, v.tekst)
+                    self.assertNotEqual(vb.vraag.sleutel, v.sleutel)     # "Welk getal is het grootst?" kan 2 keer, met andere getallen
                     self.assertNotIn("typ bv.", vb.regels[0].tekst)   # 1.57.2: dat voorbeeld kan het antwoord zijn
                     self.assertIn(V.GAT, gaten[-1][0], soort)                  # de uitkomst staat er nooit
                     antwoord, regels = V._getallen(v.verwacht), V._getallen(" ".join(r.tekst for r in vb.regels))
-                    if not antwoord <= vast | V._getallen(v.tekst):
+                    # "2 keer meer" staat bij recht en omgekeerd evenredig in elke keuze: die 2 verklapt niets
+                    if soort != "soort_evenredig" and not antwoord <= vast | V._getallen(v.tekst):
                         self.assertFalse(antwoord <= regels, (soort, v.tekst, v.verwacht, vb.vraag.tekst))
 
     def test_het_voorbeeld_heeft_dezelfde_vorm(self):

@@ -5,7 +5,7 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 ## 1.64.0 — Kijk en Probeer bij de rest van het rekenen
 - **Nieuw in Leerstof, met *Kijk* en *Probeer*:** *Plaatswaarde*, *Getallenkennis*, *Getallenlijn*, *Deelbaarheid*, de *Tafels*, *Verhoudingen*, en de 4 van *Cijferen*: optellen, aftrekken, vermenigvuldigen en de staartdeling. Zo hebben nu alle onderwerpen waar je in stappen rekent een uitgewerkt voorbeeld.
 - **Het voorbeeld naast een vraag lijkt nu meer op de vraag.** Naast *42 : 6* staat een deling, en naast *deelbaar door 9* een voorbeeld met 9.
-- **Ook hier gaat de leerstof naast de vraag stap voor stap dicht** (bij *Cijferen* staat er geen naast) als het goed gaat, en ze komt terug als het misgaat.
+- **Ook hier gaat de leerstof naast de vraag stap voor stap dicht** (bij *Cijferen* staat ze er alleen op een groot scherm) als het goed gaat, en ze komt terug als het misgaat.
 - **Hersteld:** bij *Afronden* kon je de vraag krijgen om *351* af te ronden op eenheden. Nu staat er dan altijd een cijfer na de komma.
 
 ## 1.63.0 — Kijk en Probeer bij 7 onderwerpen van Wiskunde

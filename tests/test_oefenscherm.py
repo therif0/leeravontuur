@@ -36,7 +36,22 @@ def zoals_vroeger(test, sleutel, bewaard):
     code."""
     with open(VROEGER, encoding="utf-8") as f:
         verwacht = json.load(f)[sleutel]
-    test.assertEqual(json.loads(json.dumps(bewaard)), verwacht)
+    test.assertEqual(_zonder_leerstof(json.loads(json.dumps(bewaard))), verwacht)
+
+
+def _zonder_leerstof(x):
+    """Hoe ver de leerstof open stond (ls_…, sinds 1.39.0) komt er alleen bij: al de rest moet gelijk blijven."""
+    if isinstance(x, list):
+        return [_zonder_leerstof(y) for y in x]
+    if not isinstance(x, dict) or not x.get("extra"):
+        return x
+    extra = {k: w for k, w in json.loads(x["extra"]).items() if not k.startswith("ls_")}
+    return {**x, "extra": json.dumps(extra, ensure_ascii=False) if extra else None}
+
+
+def met_blad(oid):
+    """Dit onderwerp met het hele blad naast de vraag, zoals een onderwerp zonder les: om het vak Leerstof zelf te testen."""
+    return mock.patch.object(type(ONDERWERPEN[oid]), "steun", {})
 
 
 def zonder_nieuwe_soorten():
@@ -151,7 +166,8 @@ class TestScherm(Basis):
     def test_spiekbrief_onderaan_op_een_groot_scherm_niet_in_een_examen(self):
         from leeravontuur.kern.reeks import Hulp
         o = ONDERWERPEN["wiskunde.cijferen.optellen"]
-        scherm, _ = self.speel([*naar(o, "Enter")], hoogte=46, breedte=150)
+        with met_blad(o.id):
+            scherm, _ = self.speel([*naar(o, "Enter")], hoogte=46, breedte=150)
         beeld = next(b for b in scherm.beelden if "Vraag 1 van 10" in b)
         self.assertIn("┤ Leerstof ├", beeld)
         self.assertIn("▸ OPTELLEN", beeld)
@@ -160,7 +176,7 @@ class TestScherm(Basis):
     def test_bladeren_in_de_leerstof(self):
         """Past de spiekbrief niet: PgDn en het wieltje bladeren."""
         o = ONDERWERPEN["wiskunde.cijferen.vermenigvuldigen"]
-        with mock.patch.object(OS.I, "SPIEK_BLADEN", 99):   # de hele Leerstof, hoeveel pagina's het ook zijn
+        with met_blad(o.id), mock.patch.object(OS.I, "SPIEK_BLADEN", 99):   # de hele Leerstof, hoeveel pagina's het ook zijn
             scherm, _ = self.speel([*naar(o, "Enter"), curses.KEY_NPAGE, ("wiel", 1)], hoogte=34, breedte=120)
         beelden = [b for b in scherm.beelden if "┤ Leerstof ├" in b]
         self.assertRegex(beelden[0], r"pagina \d van \d+")
@@ -173,7 +189,7 @@ class TestScherm(Basis):
         blijft zo als het kind bladert; past ze wel, dan staat ze er helemaal."""
         o = "wiskunde.hoofdrekenen.tafels"
         for bladen, heel in ((1, False), (99, True)):
-            with mock.patch.object(OS.I, "SPIEK_BLADEN", bladen), zonder_nieuwe_soorten():
+            with met_blad(o), mock.patch.object(OS.I, "SPIEK_BLADEN", bladen), zonder_nieuwe_soorten():
                 scherm, _ = self.speel([*naar(o, "Enter"), *[curses.KEY_PPAGE] * 20, *[curses.KEY_NPAGE] * 20])
             beelden = [b for b in scherm.beelden if "┤ Leerstof ├" in b]
             self.assertTrue(any("▸ TAFELS" in b for b in beelden))
@@ -187,8 +203,8 @@ class TestScherm(Basis):
 
     def test_spiekbrief_verliest_geen_letters(self):
         """Een lange regel in de spiekbrief wordt gebroken, nooit afgeknipt (ook met "▸ " ervoor)."""
-        o = ONDERWERPEN["wiskunde.hoofdrekenen.tafels"]     # hier vervaagt ze niet: het hele blad staat er
-        with mock.patch.object(OS.I, "SPIEK_BLADEN", 99):
+        o = ONDERWERPEN["wiskunde.hoofdrekenen.tafels"]
+        with met_blad(o.id), mock.patch.object(OS.I, "SPIEK_BLADEN", 99):
             scherm, _ = self.speel([*naar(o, "Enter"), *[curses.KEY_PPAGE] * 5, *[curses.KEY_NPAGE] * 9],
                                    hoogte=40, breedte=120)
         rijen = [r.split("│")[1] for beeld in scherm.beelden if "┤ Leerstof ├" in beeld
