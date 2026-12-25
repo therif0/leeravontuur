@@ -1,30 +1,29 @@
-# De laars komt terug: de beloning voor alle badges
+# De laars komt terug: de avatar voor wie alle badges heeft
 
-**Status:** voorstel (25/12/2026), nog niet gekozen. Bouwen pas na "actie", en pas na de nieuwe naam (1.52.0).
+**Status:** gebouwd op branch `laars-avatar` (25/12/2026), na de nieuwe naam (1.52.0) als eigen versie naar `main`
 
 ## Waarom
-- De ontwikkelaar (25/12): waar kan het logo terugkomen? En: is er een ultieme avatar, de laarzen voor wie alle badges heeft?
-- Er zijn 12 badges, en bij 5 ervan hoort een item voor de avatar. Wie ze alle 12 heeft, krijgt daar nu niets voor.
+- De ontwikkelaar (25/12): waar kan het logo terugkomen? En: is er een ultieme avatar voor wie alle badges heeft?
+- Er waren 12 badges, en wie ze alle 12 had, kreeg daar niets voor.
 
 ## Het thema: je bent aangekomen
-De laars staat waar je vertrekt (het titelscherm). Ze komt alleen terug waar je **aankomt**. Zo blijft ze bijzonder, en leidt ze niet af.
+De laars staat waar je vertrekt (het titelscherm). Ze komt alleen terug waar je **aankomt**: bij de laatste badge. Later misschien ook op de laatste
+bladzijde van een eiland in het dagboek ([avontuur.md](avontuur.md)). Nooit in oefeningen, menu's of rapporten.
 
-| Waar | Wat | Aanbeveling |
-|---|---|---|
-| Alle 12 badges | de **zevenmijlslaarzen** aan de voeten van de avatar | ja, dit eerst |
-| Dezelfde badge | een achtergrond met de weg bij nacht | ja, samen met de laarzen |
-| Het dagboek ([avontuur.md](avontuur.md)) | de laars als plaats op de kaart, op de laatste bladzijde van een eiland | later, als het dagboek er komt |
-| Oefeningen, menu's, rapporten | niets | blijft zo (gekozen op 25/12) |
+## Gekozen (de ontwikkelaar, 25/12, getekend met Claude Design)
+- Een 13de badge, *Zevenmijl*, voor wie de 12 andere heeft. Ze staat van in het begin op het scherm met de badges.
+- Daarbij horen een **lichaamsvorm** *Laars* en een kleur *Laarzengeel*. Ze zijn niet te koop. De laars kan ook in de 9 andere kleuren.
+- Elke hoed, elk haar, elke uitdrukking en elk huisdier past erop, ook op het kleine figuurtje voor het dagboek.
 
-## Zo werkt het
-1. Een 13de badge, *Zevenmijl*: "alle andere badges verdiend". De balk toont hoe ver je bent, bv. 8 van de 12.
-2. De laarzen en de achtergrond liggen dan meteen in de kast. Ze zijn nooit te koop.
-3. Komt er later een badge bij, dan houdt wie de laarzen al had ze gewoon.
-4. De laarzen krijgen een eigen plaats (*Schoenen*), zodat ze samen gaan met een cape, een hoed en een huisdier.
-5. Geen databankmigratie: een badge en een item staan al zo in de gegevens.
+## Keuzes (anders dan in de code van Claude Design)
+- Het doel van 12 staat nergens als getal: het programma telt de andere badges. Komt er een bij, dan gaat het doel vanzelf mee. Wie de laars al had,
+  houdt ze.
+- De melding noemt allebei: *In je kast: Laars + Laarzengeel!*
+- *De volgende* in het hoofdmenu wijst nooit naar deze badge, maar naar een waar het kind zelf iets voor kan doen.
 
-## Vragen voor de ontwikkelaar
-1. **Alle 12 badges, of al bij 7?** Aanbeveling: alle 12. Eén ervan vraagt 100 dagen oefenen, dus het is echt een einddoel. Al bij 7 past mooi
-   bij de naam, maar dan is er nog altijd niets voor wie alles heeft.
-2. **Ziet het kind vooraf wat het krijgt?** Aanbeveling: ja, zoals bij de andere badges. Dan weet het waarvoor het spaart.
-3. **Laarzen en achtergrond, of enkel de laarzen?** Aanbeveling: allebei.
+## Bewijs
+BEWIJS
+
+## Nog te doen, bij het uitbrengen
+- [ ] `VERSIE`, `CHANGELOG.md`, `docs/testlijst.md`
+- [ ] de schermafdruk van de badges (`avatar-badges`) en de snelgids: daar staat nog *12 badges*

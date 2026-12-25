@@ -56,8 +56,14 @@ def _mix(hexkleur, factor):
 
 def _kleuren(d, c):
     """Het palet, met de lichaamskleur (K) en haar donkere en lichte tint."""
-    lijf = d["kleuren"][c["kleur"]]["rgb"]
-    return dict(d["palet"], K=lijf, D=_mix(lijf, -0.35), L=_mix(lijf, 0.35))
+    kleur = d["kleuren"][c["kleur"]]
+    lijf = kleur["rgb"]   # een kleur mag haar eigen donkere tint hebben (de laars: oranje boord en zool)
+    return dict(d["palet"], K=lijf, D=kleur.get("donker") or _mix(lijf, -0.35), L=_mix(lijf, 0.35))
+
+
+def _op_het_gezicht(d, c, kleuren):
+    """Het palet voor de ogen en het gezicht: gele sterren vallen weg op een geel lijf, dus dat mag een andere kleur zijn."""
+    return {**kleuren, **d["kleuren"][c["kleur"]].get("gezicht", {})}
 
 
 def _plaats(raster, patroon, y, x, kleuren, spiegel=False):
@@ -108,8 +114,9 @@ def teken(config=None, uitdrukking="normaal"):
     gy, gxl, gxr = a["ogen"]
     links = uit.get("ogen") or oog["pixels"]
     rechts = uit.get("ogen") or oog.get("rechts") or oog["pixels"]
-    _plaats(raster, links, gy, gxl, kleuren)
-    _plaats(raster, rechts, gy, gxr, kleuren)
+    gezicht = _op_het_gezicht(d, c, kleuren)
+    _plaats(raster, links, gy, gxl, gezicht)
+    _plaats(raster, rechts, gy, gxr, gezicht)
 
     ny, nx = a["neus"]
     _plaats(raster, d["neus"], ny, nx, kleuren)
@@ -117,7 +124,7 @@ def teken(config=None, uitdrukking="normaal"):
     _plaats(raster, uit["mond"], my, mx, kleuren)
 
     if c["gezicht"]:
-        _plaats_item(raster, d["gezicht"][c["gezicht"]], a, kleuren)
+        _plaats_item(raster, d["gezicht"][c["gezicht"]], a, gezicht)
     top = a["top"]
     hoed = d["hoed"][c["hoed"]] if c["hoed"] else None
     if c["haar"]:
@@ -149,6 +156,7 @@ def teken_klein(config=None, rand="#101018"):
     d = onderdelen()
     c = geldig(config)
     kleuren = _kleuren(d, c)
+    gezicht = _op_het_gezicht(d, c, kleuren)
     raster = [[None] * KLEIN_B for _ in range(KLEIN_H)]
 
     def zet(patroon, y, x, palet):
@@ -162,7 +170,7 @@ def teken_klein(config=None, rand="#101018"):
         if c[laag]:
             klein = d["vormen" if laag == "vorm" else laag][c[laag]]["klein"]
             weg = max(0, 3 - klein["y"]) if laag == "haar" and dicht else 0
-            zet(klein["pixels"][weg:], _KLEIN_Y + klein["y"] + weg, _KLEIN_X, kleuren)
+            zet(klein["pixels"][weg:], _KLEIN_Y + klein["y"] + weg, _KLEIN_X, gezicht if laag in ("ogen", "gezicht") else kleuren)
     if c["huisdier"]:
         dier = d["huisdier"][c["huisdier"]]
         zet(dier["klein"]["pixels"], KLEIN_H - 1 - len(dier["klein"]["pixels"]), 1, dier["palet"])
