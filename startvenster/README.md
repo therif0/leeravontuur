@@ -7,7 +7,7 @@ Een klein venster dat Zevenmijl start in een terminal van de juiste maat. Een ou
 | `Zevenmijl.cs` | het venster (C# 5, .NET Framework 4: zit in elke Windows) |
 | `Zevenmijl.manifest` | scherp op elk scherm; vraagt nooit zelf om rechten van een beheerder |
 | `bouwen.ps1` | maakt `Zevenmijl.exe` met de compiler van Windows zelf |
-| `proef.ps1` | test op een echte Windows: beelden, elke opdracht, en echt op *Start* klikken |
+| `proef.ps1` | test op een echte Windows: beelden, elke opdracht, het wachtwoord wissen met 2 accounts (`tools/startvenster_accounts.py`), en echt op *Start* klikken |
 | `../leeravontuur/inhoud/startvenster.json` | **alle** instellingen, keuzes, argumenten en teksten |
 | `../leeravontuur/kern/beheerder.py` | wist het wachtwoord van ouder/leraar, alleen als beheerder |
 

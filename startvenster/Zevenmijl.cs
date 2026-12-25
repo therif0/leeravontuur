@@ -470,6 +470,7 @@ namespace Zevenmijl
                 + " " + Hulp.KentMaat("Microsoft.WindowsTerminal_1.21.2361.0_x64__8wekyb3d8bbwe"));
             regels.Add("beheerder\t\t\t" + (Windows() ? Hulp.AlsBeheerder().ToString() : "-"));
             File.WriteAllLines(Path.Combine(uit, "opdrachten.txt"), regels);
+            if (Windows()) File.WriteAllLines(Path.Combine(uit, "accounts.txt"), Hulp.Accounts().Select(k => k.Naam + "\t" + k.Id));
         }
 
         static bool Windows() { return Environment.OSVersion.Platform == PlatformID.Win32NT; }
