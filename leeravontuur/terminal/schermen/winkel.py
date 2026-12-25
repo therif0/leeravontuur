@@ -14,6 +14,7 @@ from ..scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, TerugNaar, TijdOp
 
 
 
+GROOT_Y, GROOT_B = 4, 2 * A.GROOTTE   # de grote avatar, rechts op het scherm
 NAAM = 24   # de kolom met de naam in het rek: de langste naam (Vergrootglas (Speurneus)) past volledig (#175)
 
 
@@ -44,56 +45,49 @@ class AvatarSchermen:
 
     # ---- Mijn avatar ----------------------------------------------------------------
 
+    def avatar_rechts(self, config=None, gezicht="blij", onder=""):
+        """De avatar, groot, rechts op het scherm: in Mijn avatar, de winkel en het rek op dezelfde plaats."""
+        x = self.s.maat()[1] - GROOT_B - 4
+        AV.teken_groot(self.s, GROOT_Y, x, config or self.config(), gezicht)
+        self.s.put(GROOT_Y + A.GROOTTE + 1, x, onder.center(GROOT_B).rstrip(), "dim")
+
+    def uitleg_tot(self):
+        return self.s.maat()[1] - GROOT_B - 6
+
     def hub(self):
         s = self.s
         kr = [HOOFD, "Mijn avatar"]
         gezichten = list(A.onderdelen()["uitdrukkingen"])
         i = gezichten.index("blij")
-        knoppen = [("W", "winkel", ord("w")), ("K", "kast", ord("k")), ("B", "badges", ord("b")),
-                   ("L", "schermkleuren", ord("l")),
-                   ("←→", "gezichtje", None), ("Esc", "terug", ESC)]
+
+        def ander(stap):
+            nonlocal i
+            i = (i + stap) % len(gezichten)
+
+        def teken():
+            self.avatar_rechts(gezicht=gezichten[i], onder=f"◀ {gezichten[i]} ▶")
+            x = s.maat()[1] - GROOT_B - 4
+            s.zones.voeg(GROOT_Y, x, A.GROOTTE + 2, GROOT_B, curses.KEY_RIGHT)
+        keuzes = [("Winkel", "koop iets nieuws", self.winkel), ("Kast", "trek iets anders aan", self.kast),
+                  ("Badges", "wat heb je al verdiend?", self.badges), ("Schermkleuren", "kies andere kleuren", self.schermkleuren)]
+        k = 0
         while True:
-            if s.te_klein():
-                continue
-            s.cursor(False)
-            s.nieuw(kr, knoppen)
-            AV.teken_groot(s, 3, 4, self.config(), gezichten[i])
-            s.zones.voeg(3, 4, 16, 32, curses.KEY_RIGHT)
-            x = 40
-            s.put(3, x, self.kind.naam, "accent")
-            s.put(5, x, f"★ {met_eenheid(self.saldo(), 'punten')}", "bold")
-            s.put(7, x, f"Gezichtje: {gezichten[i]}", "")
-            s.put(8, x, "(klik op je avatar of gebruik ← →)", "dim")
-            y = 10
+            info = []
             for b in W.onderweg(self.o, self.kind.id):
                 item = W.zoek(b["laag"], b["sleutel"])
                 gedaan, nodig, eenheid = W.voortgang(self.o, self.kind.id, b)
-                s.put(y, x, f"Pakje onderweg: {item.naam if item else b['sleutel']}", "info")
-                s.put(y + 1, x + 2, f"{'█' * gedaan}{'░' * (nodig - gedaan)} {gedaan}/{nodig} {eenheid}", "dim")
-                y += 3
-            s.put(max(y, 14), x, "[W] naar de winkel: koop iets nieuws", "")
-            s.zones.voeg(max(y, 14), x, 1, 36, ord("w"))
-            s.put(max(y, 14) + 1, x, "[K] naar je kast: trek iets anders aan", "")
-            s.zones.voeg(max(y, 14) + 1, x, 1, 38, ord("k"))
-            s.put(max(y, 14) + 2, x, "[B] je badges: wat heb je al verdiend?", "")
-            s.zones.voeg(max(y, 14) + 2, x, 1, 38, ord("b"))
-            s.put(max(y, 14) + 3, x, "[L] schermkleuren: kies andere kleuren", "")
-            s.zones.voeg(max(y, 14) + 3, x, 1, 38, ord("l"))
-            k = s.toets()
-            if k in (ESC, ord("q")):
+                info += [f"Pakje onderweg: {item.naam if item else b['sleutel']}",
+                         f"  {'█' * gedaan}{'░' * (nodig - gedaan)} {gedaan}/{nodig} {eenheid}"]
+            k = s.menu(kr, f"{self.kind.naam}, je hebt ★ {met_eenheid(self.saldo(), 'punten')}.",
+                       [(naam, uitleg) for naam, uitleg, _ in keuzes], info=info, start=k, extra=teken, uitleg_tot=self.uitleg_tot(),
+                       snel={"w": 0, "k": 1, "b": 2, "l": 3},
+                       doe=(("←→", "gezichtje", None), {curses.KEY_LEFT: lambda: ander(-1), curses.KEY_RIGHT: lambda: ander(1)}))
+            if k is None:
                 return
-            if k == curses.KEY_RIGHT:
-                i = (i + 1) % len(gezichten)
-            elif k == curses.KEY_LEFT:
-                i = (i - 1) % len(gezichten)
-            elif k in (ord("w"), ord("W")):
-                self.winkel()
-            elif k in (ord("k"), ord("K")):
-                self.kast()
-            elif k in (ord("b"), ord("B")):
-                self.app.mijn_badges(kr + ["Badges"])
-            elif k in (ord("l"), ord("L")):
-                self.schermkleuren()
+            keuzes[k][2]()
+
+    def badges(self):
+        self.app.mijn_badges([HOOFD, "Mijn avatar", "Badges"])
 
     def schermkleuren(self):
         """De kleuren van het hele scherm (de thema's, ook kleurenblind en hoog contrast). Een keuze geldt meteen,
@@ -156,7 +150,7 @@ class AvatarSchermen:
         while True:
             k = self.s.menu(kr, f"Wat wil je bekijken? (je hebt {met_eenheid(self.saldo(), 'punten')})",
                             [(naam, _items(sum(len(W.catalogus(l)) for l in lagen)))
-                             for naam, lagen in categorieen], start=k)
+                             for naam, lagen in categorieen], start=k, extra=self.avatar_rechts, uitleg_tot=self.uitleg_tot())
             if k is None:
                 return
             naam, lagen = categorieen[k]
@@ -170,7 +164,7 @@ class AvatarSchermen:
         k = 0
         while True:
             k = self.s.menu(kr, "Welke versiering wil je bekijken?",
-                            [(W.LAGEN[l], _items(len(W.catalogus(l)))) for l in lagen], start=k)
+                            [(W.LAGEN[l], _items(len(W.catalogus(l)))) for l in lagen], start=k, extra=self.avatar_rechts, uitleg_tot=self.uitleg_tot())
             if k is None:
                 return
             self.rek(kr + [W.LAGEN[lagen[k]]], lagen[k])
@@ -193,18 +187,16 @@ class AvatarSchermen:
             kast, bezit = W.in_kast(self.o, self.kind.id), W.gekocht(self.o, self.kind.id)
             s.cursor(False)
             s.nieuw(kr, knoppen)
-            h, w = s.maat()
-            s.put(2, 4, f"Je hebt ★ {met_eenheid(self.saldo(), 'punten')}. Kies iets om het te passen.", "bold")
+            s.put(3, 4, f"Je hebt ★ {met_eenheid(self.saldo(), 'punten')}. Kies iets om het te passen.", "bold")
             for i, item in enumerate(items):
-                y = 4 + i
+                y = 5 + i
                 status, rol = self.status(item, kast, bezit)
                 naam = item.naam if len(item.naam) <= NAAM else item.naam[:NAAM - 1] + "…"
                 s.put(y, 4, f" {naam:<{NAAM}} ", "cursor" if i == sel else "")
                 s.put(y, 4 + NAAM + 4, status, rol)
                 s.zones.voeg(y, 2, 1, NAAM + 22, ("kies", i))
             pas = dict(self.config(), **{laag: items[sel].sleutel})
-            AV.teken(s, 5, w - AV.BREEDTE - 6, pas, "blij")
-            s.put(5 + AV.HOOGTE + 1, w - AV.BREEDTE - 8, "zo zie je eruit", "dim")
+            self.avatar_rechts(pas, onder="zo zie je eruit")
             k = s.toets()
             if isinstance(k, tuple):
                 if k[0] == "kies":
@@ -232,19 +224,21 @@ class AvatarSchermen:
             if s.te_klein():
                 continue
             s.nieuw(kr, knoppen)
-            h, w = s.maat()
-            AV.teken(s, 2, w - AV.BREEDTE - 3, self.config(), gezicht)
+            self.avatar_rechts(gezicht=gezicht)
             y = 3
             for regel in extra:
                 s.put(y, 4, regel, "accent")
                 y += 1
             y += 1
-            for stuk in textwrap.wrap(tekst, 52):
-                s.put(y, 4, stuk, "bold")
-                y += 1
-            s.put(y + 1, 4, "Antwoord:", "bold")
-            s.tekstvak(y + 1, 15, buf, 8, "veld")
-            s.cursor(True, y + 1, 16 + len(buf))
+            stukken = textwrap.wrap(tekst, 52)
+            for r in range(y, y + len(stukken) + 4):   # op een band, zoals een gewone vraag: zo zie je waar je typt
+                s.put(r, 4, " " * 60, "band")
+            for i, stuk in enumerate(stukken, start=y + 1):
+                s.put(i, 6, stuk, "vraag")
+            y += len(stukken) + 2
+            s.put(y, 6, "Antwoord:", "vraag")
+            s.tekstvak(y, 17, buf, 8, "veld")
+            s.cursor(True, y, 18 + len(buf))
             k = s.toets()
             if k == ESC:
                 s.cursor(False)
@@ -341,9 +335,9 @@ class AvatarSchermen:
             config = self.config()
             s.cursor(False)
             s.nieuw(kr, knoppen)
-            s.put(2, 4, "Kies wat je aantrekt. (← → om te wisselen)", "bold")
+            s.put(3, 4, "Kies wat je aantrekt. (← → om te wisselen)", "bold")
             for i, laag in enumerate(lagen):
-                y = 4 + i
+                y = 5 + i
                 naam = A.opties(laag).get(config[laag], "—") if config[laag] else "niets"
                 aantal = len(self.keuzes(laag, kast))
                 s.put(y, 4, f" {W.LAGEN[laag]:<12} ", "cursor" if i == sel else "")
@@ -352,7 +346,7 @@ class AvatarSchermen:
                 s.zones.voeg(y, 2, 1, 16, ("kies", i))
                 s.zones.voeg(y, 19, 1, 2, ("links", i))
                 s.zones.voeg(y, 21 + len(naam), 1, 2, ("rechts", i))
-            AV.teken_groot(s, 3, 44, config, "blij")
+            self.avatar_rechts(config)
             k = s.toets()
             richting = 0
             if isinstance(k, tuple):

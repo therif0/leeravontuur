@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.59.0 — De schermen gebruiken hun plaats
+- **Mijn avatar** is nu een gewoon menu met je avatar groot ernaast. `W`, `K`, `B` en `L` werken nog.
+- **In de winkel** zie je je avatar groot, ook terwijl je een soort kiest, past en betaalt. De som bij een aankoop staat op een band, zodat je ziet waar je typt.
+- **Snelrekenen** ziet er nu uit als elke andere oefening: de tijd en je score bovenaan, de som groot in het midden, je maatje rechts.
+- **Hoofdmenu:** een lege rij tussen je week en *OEFENEN*, zoals bij de andere kopjes. Bij ouder/leraar beginnen de lijsten ook na een lege rij.
+
 ## 1.58.2 — Minder geel
 - **De uitleg na een antwoord staat in gewoon wit;** alleen een kop is nog geel. Alles was geel, en dan valt niets meer op.
 - **Resultaat** gebruikt minder kleuren, en een lage score staat er niet meer in het rood.

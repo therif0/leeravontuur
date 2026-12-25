@@ -4,8 +4,12 @@ import curses
 import time
 
 from ...kern import snelrekenen as SR
-from .. import maatje
+from .. import indeling as I
+from .. import vak
+from ..oefenscherm import OefenScherm
 from ..scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, NIETS, TerugNaar, teken_van
+
+VELD = 10   # de breedte van het antwoordvak
 
 
 class Snelrekenen:
@@ -62,23 +66,7 @@ class Snelrekenen:
                     break
                 if s.te_klein():
                     continue
-                s.nieuw(kr, [("Enter", "ok", ENTER_TOETS), ("Esc", "stoppen", ESC)])
-                if modus == "snel60":
-                    rest = max(0, SR.SECONDEN - int(verstreken))
-                    balk = "█" * (rest // 3) + "░" * ((SR.SECONDEN - rest) // 3)
-                    s.put(2, 4, f"Nog {rest:2d} seconden  {balk}", "accent" if rest > 10 else "fout")
-                else:
-                    tekst = f"Som {juist + fout + 1} van {SR.SOMMEN}"
-                    if zichtbaar:
-                        tekst += f"   ·   {int(verstreken) // 60}:{int(verstreken) % 60:02d}"
-                    s.put(2, 4, tekst, "accent")
-                s.put(4, 4, f"Juist: {juist}    Fout: {fout}", "bold")
-                s.put(7, 6, v.tekst + "  ", "bold")
-                vx = 8 + len(v.tekst)
-                s.tekstvak(7, vx, buf, 10, "veld")
-                s.put(10, 6, laatste, "goed" if laatste.startswith("✔") else "fout")
-                maatje.teken(self.app, gezicht, ruim=True)
-                s.cursor(True, 7, vx + 1 + len(buf))
+                self.teken(kr, v, buf, juist, fout, laatste, gezicht, verstreken, modus, zichtbaar)
                 k = s.toets(wacht_ms=200)
                 if k in (NIETS, curses.KEY_RESIZE):
                     continue
@@ -102,6 +90,35 @@ class Snelrekenen:
                         buf = buf[:-1]
                     elif (teken_van(k) or "x") in "0123456789,-−/ " and len(buf) < 10:
                         buf += teken_van(k)
+
+    def teken(self, kr, v, buf, juist, fout, laatste, gezicht, verstreken, modus, zichtbaar):
+        """Dezelfde vakken als bij een gewone vraag: bovenaan de tijd en de score, dan de som in het midden, rechts het maatje."""
+        s = self.s
+        s.nieuw(kr, [("Enter", "ok", ENTER_TOETS), ("Esc", "stoppen", ESC)], kader=False)
+        ind = I.oefenscherm(*s.maat(), maatje=self.app.inst.avatar)
+        r, b = ind.reeks, ind.links
+        if modus == "snel60":
+            rest = max(0, SR.SECONDEN - int(verstreken))
+            balk = "█" * (rest // 3) + "░" * ((SR.SECONDEN - rest) // 3)
+            tijd, rol = f"Nog {rest:2d} seconden  {balk}", "accent" if rest > 10 else "fout"
+        else:
+            tijd, rol = f"Som {juist + fout + 1} van {SR.SOMMEN}", "accent"
+            if zichtbaar:
+                tijd += f"   ·   {int(verstreken) // 60}:{int(verstreken) % 60:02d}"
+        vak.teken(s, r.y, r.x, r.h, r.w, "Snelrekenen")
+        s.put(r.y + 1, r.x + I.BINNEN_X, tijd, rol)
+        s.put(r.y + 1, r.x + I.BINNEN_X + len(tijd) + 3, f"Juist: {juist}    Fout: {fout}", "")
+        vak.teken(s, b.y, b.x, b.h, b.w, "Som")
+        y = b.y + b.h // 2 - 2
+        for rij in range(y - 1, y + 2):   # de som op een band, in het midden
+            s.put(rij, b.x + 2, " " * (b.w - 4), "band")
+        x = b.x + (b.w - len(v.tekst) - 2 - VELD - 2) // 2
+        s.put(y, x, v.tekst, "vraag")
+        s.tekstvak(y, x + len(v.tekst) + 2, buf, VELD, "veld")
+        s.put(y + 3, b.x + (b.w - len(laatste)) // 2, laatste, "goed" if laatste.startswith("✔") else "fout")
+        if ind.maatje:
+            OefenScherm.teken_maatje(self, ind.maatje, None, False, gezicht, "", 0)
+        s.cursor(True, y, x + len(v.tekst) + 3 + len(buf))
 
     def uitslag(self, kr, modus, soort, ronde, vorig_record, bonussen):
         zichtbaar = self.app.inst.timer_zichtbaar

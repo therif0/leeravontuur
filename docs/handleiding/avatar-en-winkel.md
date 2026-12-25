@@ -10,7 +10,7 @@ nieuwe dingen in de winkel.
 
 - `←` `→` (of een klik op de avatar): de gezichtjes bekijken (blij, trots, verrast, denken …).
 - Een **pakje onderweg** staat er met een balkje: hoeveel je nog moet oefenen tot het aankomt.
-- `W`: naar de **winkel**. `K`: naar je **kast**. `B`: je **badges**. `L`: de **schermkleuren**. `Esc`: terug.
+- Kies de **winkel**, je **kast**, je **badges** of de **schermkleuren** (`W`, `K`, `B` en `L` werken ook). `Esc`: terug.
 
 ## De winkel
 

@@ -556,13 +556,15 @@ class Scherm:
 
     @deelscherm
     def menu(self, kruimel, vraag, opties, info=(), onder="", start=0, extra=None, toetsen=None, uitleg_tot=None,
-             koppen=None, grijs=None, esc="terug", letters=None):
+             koppen=None, grijs=None, esc="terug", letters=None, snel=None, doe=None):
         """Keuzemenu. opties = [(label, uitleg)]. Geeft de index terug, of None bij Esc/terug.
         uitleg_tot = de kolom waar de uitleg moet stoppen (bv. vóór de avatar); te lang = ingekort met '…'.
         koppen = {index: "VAKKEN"}: een kopje vóór die keuze ("" = alleen een lege regel), zoals in een spel.
         grijs = {index: melding}: een keuze die je ziet maar niet kan kiezen (↑↓ slaan ze over; het cijfer of een
         klik toont de melding, bv. "Taal komt binnenkort."). esc = wat er bij [Esc] in de voetregel staat.
         letters = {"b": "badges"}: een extra toets voor het hele menu, ook in de voetregel; geeft de letter terug.
+        snel = {"w": 0}: een letter die hetzelfde doet als die keuze. doe = (knop in de voetregel, {toets of actie: functie}):
+        de functie wordt opgeroepen en het menu blijft staan (bv. ←→ = een ander gezichtje).
 
         toetsen (de aanroeper bepaalt ze per keuze): [[("Enter", uitleg), ("v", uitleg), …], …], de eerste is
         altijd Enter. Dan is de terugwaarde (index, toets): "Enter" bij Enter, een cijfer of een klik op de keuze,
@@ -575,7 +577,7 @@ class Scherm:
         breed = max(len(o[0]) for o in opties)
         letters = {ord(x): (x, uitleg) for x, uitleg in (letters or {}).items()}
         knoppen = [("↑↓", "kiezen", None), ("Enter", "ok", ENTER_TOETS),
-                   *((x.upper(), uitleg, k) for k, (x, uitleg) in letters.items()), ("Esc", esc, ESC)]
+                   *((x.upper(), uitleg, k) for k, (x, uitleg) in letters.items()), *([doe[0]] if doe else []), ("Esc", esc, ESC)]
         melding = ""
 
         def gekozen(i, toets="Enter"):
@@ -604,7 +606,8 @@ class Scherm:
                 rest = len(regels) + 1 if regels else 0
                 ruim = nodig + rest <= h - 3  # anders zonder lege regels
                 stap = 2 if nodig + rest + len(opties) <= h - 3 else 1  # een groot venster: om de andere rij
-                rijen, y = [], 5
+                lucht = nodig + rest + (len(opties) if stap == 2 else 0) < h - 3   # ook een lege rij boven het eerste kopje
+                rijen, y = [], 6 if lucht else 5
                 for i in range(len(opties)):
                     if i in koppen:
                         y += 1 if ruim and i and stap == 1 else 0
@@ -639,6 +642,11 @@ class Scherm:
                 extra()
             k = self.toets()
             melding = ""
+            if doe and k in doe[1]:
+                doe[1][k]()
+                continue
+            if snel and (teken_van(k) or "").lower() in snel:
+                return gekozen(snel[teken_van(k).lower()])
             if isinstance(k, tuple):
                 if k[0] == "kies" and k[1] in grijs:
                     melding = grijs[k[1]]

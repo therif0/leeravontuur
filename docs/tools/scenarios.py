@@ -992,7 +992,7 @@ def _(d):
 @scenario("avatar")
 def _(d):
     d.toets("8")
-    d.wacht("winkel")
+    d.wacht("koop iets nieuws")
     d.foto("avatar-hub", "Mijn avatar")
     d.toets("w")
     d.wacht("Wat wil je bekijken")
@@ -1012,7 +1012,7 @@ def _(d):
 @scenario("avatar-kast")
 def _(d):
     d.toets("8")
-    d.wacht("winkel")
+    d.wacht("koop iets nieuws")
     d.toets("k")
     d.wacht("Kies wat je aantrekt")
     d.toets("Down", "Down", "Down", "Down", "Down", "Left")

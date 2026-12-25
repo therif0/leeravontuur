@@ -374,9 +374,9 @@ class TestMuis(Basis):
         self.assertTrue(self.ergens(scherm, "Aflezen met de komma achter m: 4 m"))
 
     def test_schermkleuren_met_de_muis(self):
-        """Hoofdmenu › Mijn avatar (klik) › klik op de regel [L] schermkleuren › klik op het 2de thema."""
+        """Hoofdmenu › Mijn avatar (klik) › klik op Schermkleuren › klik op het 2de thema."""
         o = self.opslag(("Test", "5"))
-        toetsen = [OK, OK, hm_klik("Mijn avatar"), ("klik_op", ord("l")), ("klik_op", ("kies", 1)), ESC, ESC]
+        toetsen = [OK, OK, hm_klik("Mijn avatar"), ("klik_op", ("kies", 3)), ("klik_op", ("kies", 1)), ESC, ESC]
         scherm, app = self.speel(toetsen, opslag=o)
         self.assertEqual(app.inst.thema, "rood-groen")
         self.assertEqual(o.instellingen_van(app.kind.id).thema, "rood-groen")
@@ -385,10 +385,12 @@ class TestMuis(Basis):
 
     def test_voetbalk_van_mijn_avatar(self):
         scherm, _ = self.speel([OK, OK, hm("Mijn avatar")])
-        y, x = plek(scherm, "[L] schermkleuren  ")
+        y, _ = plek(scherm, "[←→] gezichtje  [Esc] terug")
         self.assertEqual(y, 29)  # in de voetregel
-        scherm, _ = self.speel([OK, OK, hm("Mijn avatar"), ("klik", y, x + 1), ESC, ESC])
-        self.assertTrue(self.ergens(scherm, "Welke kleuren wil je op het scherm?"))
+        for toets in ("4", "l", "L", ("klik_op", ("kies", 3))):   # het cijfer, de letter van vroeger en een klik: hetzelfde
+            with self.subTest(toets=toets):
+                scherm, _ = self.speel([OK, OK, hm("Mijn avatar"), toets, ESC, ESC])
+                self.assertTrue(self.ergens(scherm, "Welke kleuren wil je op het scherm?"))
 
     def test_knop_in_voetbalk(self):
         scherm2, _ = self.speel([OK, OK, hm("Wiskunde"), ("klik_op", 27)])
@@ -457,10 +459,10 @@ class TestMuis(Basis):
         domeinen die nog niet gebouwd zijn, staan grijs in het menu van Taal), Frans sinds 0.66 (Stoppen = 0)."""
         scherm, _ = self.speel([OK, OK])
         menu = next(b for b in scherm.beelden if "Wat wil je doen?" in b).split("\n")
-        for kop, rij in (("OEFENEN", 5), ("VAKKEN", 10), ("JIJ", 16)):
+        for kop, rij in (("OEFENEN", 6), ("VAKKEN", 11), ("JIJ", 17)):  # een lege rij onder de week, zoals boven elk kopje (1.59)
             self.assertEqual(menu[rij][:40].strip(" │"), kop)  # (rechts staan de avatar en de punten)
         self.assertEqual(len(menu), 30)
-        self.assertTrue(menu[20].strip(" │").startswith("0. Stoppen"))
+        self.assertTrue(menu[21].strip(" │").startswith("0. Stoppen"))
         self.assertTrue(menu[27].strip(" │").startswith("F12 (of Fn + F12) = zeg het ons, overal"))
         groot, _ = self.speel([OK, OK], hoogte=40, breedte=120)   # veel plaats: om de andere rij
         rijen = next(b for b in groot.beelden if "Wat wil je doen?" in b).split("\n")
