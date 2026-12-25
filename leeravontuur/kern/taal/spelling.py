@@ -24,6 +24,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from .. import licht
 from ..modellen import meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from ..werkwijze import hoofdletter
@@ -559,6 +560,26 @@ TIPS = {
 KOP = {"mv": "MEERVOUD", "vk": "VERKLEINWOORD", "lg": "OPEN EN GESLOTEN LETTERGREEP",
        "el": "D/T, B/P, CH/G AAN HET EIND", "ei": "EI/IJ, AU/OU", "dk": "DE DOFFE KLANK",
        "hl": "HOOFDLETTERS", "tk": "APOSTROF", "lw": "LEENWOORDEN"}  # het kopje waar de Leerstof opent
+
+# hoe de regel van een woord op het blad begint (kern/licht.py); een regel die er niet bij staat, heeft geen eigen plaats op het blad
+REGEL_OP_BLAD = {
+    "mv": {"en": "Meestal", "s": "-s na", "eren": "Soms", "verdubbel": "Een korte klank", "open": "Een lange klank", "f_v": "Vóór -en",
+           "s_z": "Vóór -en", "apostrof": "Op a, o", "ie_ee": "Op -ie", "afwijkend": "Uitzonderingen"},
+    "vk": {"je": "Op p, t", "tje": "Na een klank", "pje": "Na m", "etje": "Korte klank", "kje": "Op -ing", "klinker": "Op a, o",
+           "onregelmatig": "Uitzonderingen"},
+    "lg": {"open": ("Open:", "Een lange klank"), "gesloten": ("Gesloten:", "Een korte klank"), "vrije_klinker": "Op het eind"},
+    "el": {**dict.fromkeys(("d", "t", "b", "p", "g"), "Maak het woord langer"), "cht": "Vóór een t", "ds": "Komt het"},
+    "ei": {"ei": "ei (", "ij": "ij (", "au": "au:", "ou": "ou:"},
+    "dk": {"ig": "-ig", "lijk": "-lijk", "heid": "-heid", "voorvoegsel": "be-"},
+    "tk": {"bezit_apostrof": "Bezit op", "bezit_s": "Anders alleen", "bezit_sklank": "Op een s-klank", "weglating": "Er valt iets",
+           "accent": "crêpe", "trema": "De klinkers", "koppelteken": "Klinkers botsen", "aardrijkskunde": "Samengestelde",
+           "afkorting": "Voluit", "initiaal": "Letter per letter"},
+    "lw": {"c_s": "s als c", "c_k": "k als c", "cc_k": "k als c", "cc_ks": "ks als", "x": "ks als", "ch_sj": "sj als", "ge_zj": "zj als",
+           "j_zj": "zj als", "eau": "o als eau", "ou_oe": "oe als", "i": "ie als", "y": "ie als", "th": "t als th", "q": "kw als",
+           **dict.fromkeys(("tie", "teit", "eum", "ium"), "-tie"), **dict.fromkeys(("isch", "air", "ieel", "iaal", "eaal", "ueel"), "-isch")},
+}
+# Bij deze onderwerpen moet het kind met de regel nog zelf iets doen. Bij de andere is de regel al het antwoord (ei of ij, d of t).
+REGEL_IS_HULP = ("mv", "vk", "tk")
 
 SPIEKBRIEF = {
     "mv": [
@@ -1141,6 +1162,13 @@ class Spelling(Onderwerp):
 
     def kop_op_spiekbrief(self, v):
         return KOP[self.soort]
+
+    def regels_bij(self, v):
+        begin = REGEL_OP_BLAD.get(self.soort, {}).get(v.data["regel"], ())
+        return (begin,) if isinstance(begin, str) else begin
+
+    def regels_vanaf(self, v):
+        return licht.NA_HULP if self.soort in REGEL_IS_HULP else licht.NAGEKEKEN
 
 
 class Meervoud(Spelling):

@@ -134,12 +134,15 @@ MEDIAAN
 KANS
   zeker: het gebeurt altijd · onmogelijk: het kan niet gebeuren
   mogelijk: het kan gebeuren, maar niet altijd
+  De grootste kans: de kleur waarvan er het meest in de zak zitten.
 
-  De kans als breuk = wat je wil / alle mogelijkheden
+DE KANS ALS BREUK
+  De kans = wat je wil / alle mogelijkheden
   3 rode en 2 blauwe knikkers: de kans op rood = 3/5
   Een dobbelsteen: de kans op een 6 = 1/6
 
-  Een experiment: hoe vaker je trekt, hoe dichter je bij de kans komt.
+EEN EXPERIMENT
+  Hoe vaker je trekt, hoe dichter je bij de kans komt.
   3 rode van 5 → bij 20 keer trekken ongeveer 12 keer rood.
 ```
 <!-- /auto -->

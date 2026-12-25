@@ -491,6 +491,10 @@ class Hoeken(_Meetkunde):
                   "omgekeerd_geordend": "de hoeken in de omgekeerde volgorde gezet",
                   "samenstellen_afgetrokken": "bij hoeken samenstellen afgetrokken in plaats van opgeteld"}
 
+    def regels_bij(self, v):
+        return {"driehoek": ("De 3 hoeken",), "nevenhoek": ("De 3 hoeken",),
+                "samenstellen": ("scherp", "gestrekt", "Hoeken samenstellen")}.get(v.data["soort"], ("scherp", "gestrekt"))
+
     def maak_met(self, p, rng, data=None):
         soort = self.soort(p, rng, data)
         d = {"soort": soort, "onderwerp": soort}
@@ -668,6 +672,10 @@ class Coordinaten(_Meetkunde):
     id = "wiskunde.meetkunde.coordinaten"
     naam = "Schatkaart"
     spiek_kop = "COÖRDINATEN"
+
+    def regels_bij(self, v):
+        s = v.data["soort"]
+        return (("Assenstelsel",) if s.startswith("assen") else ("Schatkaart", "Rij 1")) + (("Een route",) if s.endswith("route") else ())
     omschrijving = "coördinaten: waar ligt de schat?"
     denkfouten = {"coord_omgewisseld": "kolom en rij (x en y) omgewisseld",
                   "rij_van_boven": "de rijen van boven geteld in plaats van van onder",

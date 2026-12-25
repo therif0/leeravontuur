@@ -382,6 +382,12 @@ class Deelbaarheid(_Getallen):
     denkfouten = {"kenmerk": "het kenmerk van deelbaarheid verkeerd toegepast"}
     vast = ("soort", "deler")
 
+    def regels_bij(self, v):
+        s = v.data["soort"]
+        if s in ("deelbaar", "rest"):
+            return (f"{v.data['deler']}:",)
+        return {"priem": ("Priemgetal",), "ggd": ("ggd",), "kgv": ("ggd",)}.get(s, ())
+
     def maak_met(self, p, rng, data=None):
         soort = data["soort"] if data and "soort" in data else rng.choice(p["soorten"])
         d = {"soort": soort, "onderwerp": soort}
@@ -875,6 +881,9 @@ class _VergelijkSoorten:
 
 # ---- de getallenlijn ----------------------------------------------------------------------------
 
+VERGELIJK_KOP = "VERGELIJKEN EN ORDENEN (bij de getallenlijn)"
+
+
 class GetallenlijnOnderwerp(_TelSoorten, _VergelijkSoorten, _Getallen):
     id = "wiskunde.getallen.getallenlijn"
     naam = "Getallenlijn"
@@ -887,6 +896,15 @@ class GetallenlijnOnderwerp(_TelSoorten, _VergelijkSoorten, _Getallen):
                   "patroon_vaste_sprong": "een patroon (× 2, een groeiende sprong) verdergezet met een vaste sprong",
                   **figuurpatronen.DENKFOUTEN, **_VergelijkSoorten.denkfouten}
     vast = ("soort",)
+    REGELS_BIJ = {"aflezen": ("Hoeveel is één", "Tussen twee"), "aanduiden": ("Hoeveel is één", "Tussen twee"),
+                  "sprong": ("Hoeveel is één", "Onder nul"), "temperatuur": ("Onder nul",), "rij": ("Een getallenrij",),
+                  "patroon": ("Een patroon",), "figuur": ("Een patroon",), "voor_na": ("Net na",), "afstand": ("Afstand over nul",)}
+
+    def kop_op_spiekbrief(self, v):
+        return VERGELIJK_KOP if v.data["soort"] in VERGELIJK_SOORTEN else self.spiek_kop
+
+    def regels_bij(self, v):
+        return self.REGELS_BIJ.get(v.data["soort"], ())
 
     def maak_met(self, p, rng, data=None):
         soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
@@ -1040,7 +1058,7 @@ SPIEKBRIEF = [
     ("  Net na 999 komt 1 000; net vóór 4 komt 3,9 als je in tienden telt.", ""),
     ("  Afstand over nul: van −3 tot 5 = 3 + 5 = 8.", ""),
     ("", ""),
-    ("VERGELIJKEN EN ORDENEN (bij de getallenlijn)", "accent"),
+    (VERGELIJK_KOP, "accent"),
     ("  < kleiner dan · > groter dan · = gelijk aan", "bold"),
     ("  ≤ kleiner dan of gelijk aan (typ <=) · ≥ groter dan of gelijk aan (typ >=)", ""),
     ("  Eerst het aantal cijfers voor de komma, dan cijfer per cijfer van links.", ""),

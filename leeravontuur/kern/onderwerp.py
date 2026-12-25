@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from fractions import Fraction
 
-from . import foutlog, leerlijnen
+from . import foutlog, leerlijnen, licht
 from .leerjaren import LEERJAREN, NAMEN
 from .modellen import LETTERS
 from .getal import ENKELVOUD, GetypteBreuk, fmt, fmt_breuk, lees_breuk, lees_getal, met_punt_als_komma
@@ -277,6 +277,14 @@ class Onderwerp:
     def kop_op_spiekbrief(self, v):
         """Het kopje van de spiekbrief bij deze vraag (de spiekbrief opent daar), of None (bovenaan)."""
         return self.spiek_kop
+
+    def regels_bij(self, v):
+        """Hoe de regels van dat stuk beginnen die bij precies deze vraag horen (kern/licht.py), of () = het hele stuk."""
+        return ()
+
+    def regels_vanaf(self, v):
+        """Wanneer die regels oplichten: meteen, of pas na een tip of het nakijken als ze iets verklappen (kern/licht.py)."""
+        return licht.ALTIJD
 
     # ---- algemeen ----------------------------------------------------------------
     def parameters(self, leerjaar):

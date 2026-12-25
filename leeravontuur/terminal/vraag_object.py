@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from . import digitaal as DG
 from . import indeling as I
 from . import tekens, vak
+from ..kern import licht
 from ..kern.werkwijze import (GEEN_TIPS, KORT_HULP, LOF, NOG_EENS, NOG_EENS_MAATJE, kop_fout, kop_goed,
                               kop_onderweg, tweede_kans)
 from .scherm import HULP
@@ -73,6 +74,7 @@ class ObjectVraag:
                 if not self.hulp.tips:
                     return
                 t.tip = tip_gebruikt = True
+                self.licht_stand = licht.NA_HULP
                 hulp = obj.hulp(o)
                 if spiek and hulp == t.laatste_hulp:
                     if self.leerstof:
@@ -83,6 +85,8 @@ class ObjectVraag:
                     t.laatste_hulp = hulp
                 return
             uit = obj.toets(k)
+            if obj.fouten:   # een fout onderweg (stap voor stap)
+                self.licht_stand = licht.NA_HULP
             if getattr(obj, "plaatswaarden", None) not in (None, self.plaatswaarden):
                 self.zet_plaatswaarden(obj.plaatswaarden)
             if uit is None or self.zet_alleen:
@@ -95,6 +99,7 @@ class ObjectVraag:
                 self.leerstof.poging(goed, tip_gebruikt)
             if not goed and tweede and t.eerste_fout is None:  # de tweede kans (zoals _stel_gewoon)
                 t.eerste_fout = t.buf.strip()
+                self.licht_stand = licht.NA_HULP
                 self.kans_melding = tweede_kans(o.hint_bij_fout(v, d)) + NOG_EENS
                 t.gezicht, t.ballon = "denken", NOG_EENS_MAATJE
                 return

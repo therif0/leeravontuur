@@ -184,6 +184,9 @@ class Omzetten(_Procenten):
                   "niet_vereenvoudigd": "niet volledig vereenvoudigd",
                   "cijfers_overnemen": "de cijfers van de breuk overgenomen (1/4 = 14 %)"}
 
+    def kop_op_spiekbrief(self, v):
+        return "PROCENT = PER HONDERD" if v.data["soort"] in ("komma_naar_procent", "procent_naar_komma") else self.spiek_kop
+
     vast = ("soort", "paraat")
 
     def maak_met(self, p, rng, data=None):

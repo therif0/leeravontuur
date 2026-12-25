@@ -254,6 +254,12 @@ DE BREUKBALK
   3/4: de noemer (4) zegt in hoeveel gelijke stukken je verdeelt,
   de teller (3) hoeveel stukken je neemt.   ███│███│███│░░░
 
+WAT EEN BREUK NOG ZEGT
+  Het geheel zoeken: 2/3 is 40. Dan is 1/3 = 40 : 2 = 20 en 3/3 = 3 × 20 = 60.
+  Getallenlijn: de stukjes van 0 tot 1 = de noemer, van 0 tot de pijl = de teller.
+  Meer dan 1 geheel: 1 = 2/2, dus 11/2 = 10/2 + 1/2 = 5 1/2.
+  Een breuk is een deling: 4 liter in 9 flessen = 4 : 9 = 4/9 liter per fles.
+
 BREUKEN ZIEN
   1/3  ███████████│░░░░░░░░░░░│░░░░░░░░░░░   Snijd elk stuk in 3: 3 keer zoveel stukken,
   3/9  ███│███│███│░░░│░░░│░░░│░░░│░░░│░░░   maar 3 keer zo klein. Even lang!
