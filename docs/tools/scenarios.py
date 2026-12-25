@@ -1598,5 +1598,5 @@ def _(d):
         d.toets("1", "Escape", "Escape")
         d.wacht("Wat wil je doen")
     d.toets("8")
-    d.wacht("Gezichtje")
+    d.wacht("koop iets nieuws")
     d.foto("avatar-huisdier", "Een avatar met een achtergrond en een huisdier")
