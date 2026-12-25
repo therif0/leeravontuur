@@ -42,6 +42,7 @@ Gouden regels:
   werkwijze (klad, tips, tweede kans, spiekbrief, stoppen) · nieuwe onderwerpen en soorten invoer · vraagstukken ·
   punten, wachtwoorden, rapporten en het slot · Gemengd oefenen · Taal · Werkwoordspelling · Menu's.
 - `werk/licentie.md`: licentiesleutels en de demo.
+- `docs/website.md`: wat er op de website moet veranderen, en de prompt voor Claude Design.
 
 ## Menu's
 Alle menu's komen uit het leerplan `terminal/curriculum/` (`Vak` › `Domein` › `Onderwerp`). Bewaarde ids nooit
@@ -115,6 +116,11 @@ dubbelklikbestand per systeem: `zevenmijl-win.bat`, `zevenmijl-linux.sh` (`.gita
     als iets ontbreekt;
   - de schermafdrukken (`python3 docs/tools/schermafdrukken.py [naam…]`, tmux nodig, beelden in
     `docs/tools/scenarios.py`) tonen het voorbeeldkind Mila; bij een nieuw scherm alleen die beelden opnieuw maken.
+- **De website volgt de release** (de ontwikkelaar, 25/12; details in `docs/website.md`). Claude Design bouwt ze, niet Claude Code:
+  - verandert een versie iets dat ook op de website staat (onderwerpen, schermen, starten, licentie, hulp, naam), zet het dan in dezelfde
+    pull request in `docs/website.md` onder *Nog op de website*;
+  - bij elke release krijgt de ontwikkelaar, zonder dat hij het vraagt, de prompt voor Claude Design in één blok;
+  - de website draagt het nummer van de release: `zevenmijl-site-X.Y.0.zip`, met hetzelfde nummer in `versie.txt`. Alleen de website verbeterd: `X.Y.0-2`.
 - Na een nieuwe versie doorloopt de ontwikkelaar `docs/testlijst.md`; opmerkingen van het kind staan in `feedback.txt`
   (ouderdeel › Opmerkingen).
 
