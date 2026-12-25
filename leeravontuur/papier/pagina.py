@@ -364,7 +364,7 @@ def toets(papier, wat=TOETS, groot=False, logo=None):
     """De toets, de verbetersleutel, of allebei."""
     bladen = [] if wat == SLEUTEL else _toetsbladen(papier, groot, logo)
     if wat != TOETS:
-        kop = f"<h1>Verbetersleutel: {_t(papier.titel)}</h1><p><span>{_over(papier)} · {_met_eenheid(papier.punten)}</span><span>Alleen voor de leraar</span></p>"
+        kop = f"<h1>Verbetersleutel: {_t(papier.titel)}</h1><p><span>{_over(papier)} · {_met_eenheid(papier.punten)}</span><span>Alleen voor ouder of leraar</span></p>"
         bladen.append(_antwoorden([i for d in papier.delen for i in d.items], kop, True))
     voet = f"<span>{onderaan()}</span><span>{_t(papier.titel)} · ID {papier.id}</span>"      # op elke bladzijde: bladen raken los
     return _document(f"{papier.titel} {papier.id}", bladen, voet, groot)

@@ -7,13 +7,20 @@ import os
 import subprocess
 import sys
 
-from .. import NAAM
+from .. import MAKER, NAAM, VERSIE
 from ..kern import beheerder
 from ..kern.startkeuze import KLEIN, Start, accounts
 from . import linux
 
-ACHTER, VAK, TEKST, ZACHT, GOUD, RAND = "#1e1e1e", "#303030", "#f0f0f0", "#c0c0c0", "#ffd700", "#8a8a8a"
-BREED = 440
+# het ontwerp: werk/startvenster.md; Windows gebruikt dezelfde kleuren en maten (startvenster/Zevenmijl.cs)
+ACHTER, VAK, VAK_OP, TEKST, ZACHT, GOUD, GOUD_OP, RAND, RING = (
+    "#1e1e1e", "#303030", "#454545", "#f0f0f0", "#c8c8c8", "#ffd700", "#ffe97a", "#8a8a8a", "#ffffff")
+LINKS, RECHTS, MARGE, ONDER = 440, 430, 28, 12            # in beeldpunten bij 100 %
+BLOK = 4                                                  # zo groot is een blokje van het beeld bovenaan
+RINGDIK, SPLEET = 3, 2                                    # de ring om wat gekozen is, en de donkere spleet ernaast
+START, KNOP, LIJST, WOORD = 54, 38, 32, 76                # hoe hoog; WOORD = hoe breed het woord voor een lijst is
+GROOT, GEWOON, FIJN = 21, 15, 13                          # letters
+DICHT, OPEN = "  ›", "  ‹"                                 # waar Geavanceerd heen gaat
 PROGRAMMA = str(linux.PAKKET.parent / "leeravontuur.py")
 
 
@@ -31,28 +38,20 @@ class Venster:
         self.wortel = w = tk.Tk(className=NAAM)
         w.withdraw()
         self.schaal = max(1.0, w.winfo_fpixels("1i") / 96)
-        self.letters = {n: font.Font(root=w, family=font.nametofont("TkDefaultFont", root=w).actual("family"), size=n, weight=d)
-                        for n, d in ((10, "normal"), (11, "normal"), (16, "bold"), (22, "normal"))}
+        familie = font.nametofont("TkDefaultFont", root=w).actual("family")
+        self.letters = {n: font.Font(root=w, family=familie, size=-self.px(n), weight="bold" if n == GROOT else "normal") for n in (GROOT, GEWOON, FIJN)}
         w.title(NAAM)
-        w.configure(bg=ACHTER, padx=self.px(28), pady=self.px(22))
+        w.configure(bg=ACHTER)
         w.resizable(False, False)
-        self.icoon = tk.PhotoImage(master=w, file=str(linux.PAKKET / "inhoud" / "icoon" / "zevenmijl.png"))
-        w.iconphoto(True, self.icoon)
+        w.iconphoto(True, tk.PhotoImage(master=w, file=str(linux.PAKKET / "inhoud" / "icoon" / "zevenmijl.png")))
         self._stijl()
-        self._kop()
-        self._knoppen()
+        self._beeld()
+        self.links, self.rechts = self._kolom(0, LINKS - 2 * MARGE), self._kolom(1, RECHTS - MARGE - self.ruim)
         self.lijsten = {}
-        self.lang = max(len(k["naam"]) for i in start.instellingen for k in i["keuzes"])
-        for i in start.instellingen:
-            if not i["geavanceerd"]:
-                self._lijst(i, w)
-        self._geavanceerd()
-        if bericht:
-            self.regel(bericht, 10, ZACHT, w).pack(anchor="w", pady=(self.px(12), 0))
+        self._links(bericht)
+        self._rechts()
         w.bind("<Escape>", lambda e: w.destroy())
-        w.update_idletasks()
-        x, y = (w.winfo_screenwidth() - w.winfo_reqwidth()) // 2, (w.winfo_screenheight() - w.winfo_reqheight()) // 3
-        w.geometry(f"+{max(0, x)}+{max(0, y)}")
+        self._op_het_scherm(midden=True)
         w.deiconify()
 
     def px(self, n):
@@ -65,53 +64,72 @@ class Venster:
         s = self.ttk.Style(self.wortel)
         s.theme_use("clam")
         s.configure("TCombobox", fieldbackground=VAK, background=VAK, foreground=TEKST, arrowcolor=TEKST, bordercolor=RAND, lightcolor=VAK, darkcolor=VAK,
-                    selectbackground=VAK, selectforeground=TEKST, padding=self.px(5), arrowsize=self.px(14))
-        s.map("TCombobox", fieldbackground=[("readonly", VAK)], foreground=[("readonly", TEKST)], bordercolor=[("focus", GOUD)])
+                    selectbackground=VAK, selectforeground=TEKST, padding=self.px(5), arrowsize=self.px(18))
+        s.map("TCombobox", fieldbackground=[("readonly", VAK)], foreground=[("readonly", TEKST)], background=[("active", VAK_OP)])
         for wat, kleur in (("background", VAK), ("foreground", TEKST), ("selectBackground", GOUD), ("selectForeground", ACHTER)):
             self.wortel.option_add(f"*TCombobox*Listbox.{wat}", kleur)
-        self.wortel.option_add("*TCombobox*Listbox.font", self.letters[11])
+        self.wortel.option_add("*TCombobox*Listbox.font", self.letters[GEWOON])
 
-    def regel(self, tekst, grootte, kleur, waar):
-        return self.tk.Label(waar, text=tekst, font=self.letters[grootte], fg=kleur, bg=ACHTER, justify="left", wraplength=self.px(BREED), padx=0)
+    def _beeld(self):
+        """Hele blokjes, bij elke vergroting. Het beeld is breed genoeg voor het open venster, en wordt rechts afgeknipt."""
+        pad, lucht = self.start.beeld()
+        klein = self.tk.PhotoImage(master=self.wortel, file=str(pad))
+        b, h = klein.width(), klein.height()
+        self.wortel.tk.call(klein, "copy", klein, "-from", b - 1, 0, b, h, "-to", b, 0, b + 30, h)       # bij 110 of 130 % is het net te smal
+        self.beeld = klein.zoom(round(BLOK * self.schaal))
+        kop = self.tk.Canvas(self.wortel, width=1, height=self.beeld.height(), bg=lucht, highlightthickness=0, bd=0)
+        kop.create_image(0, 0, image=self.beeld, anchor="nw")
+        kop.grid(row=0, column=0, columnspan=2, sticky="ew")
 
-    def _kop(self):
-        rij = self.tk.Frame(self.wortel, bg=ACHTER)
-        rij.pack(anchor="w", pady=(0, self.px(18)))
-        deel = max(1, round(self.icoon.width() / self.px(72)))
-        self.beeld = self.icoon.subsample(deel)
-        self.tk.Label(rij, image=self.beeld, bg=ACHTER).pack(side="left", padx=(0, self.px(16)))
-        naam = self.tk.Frame(rij, bg=ACHTER)
-        naam.pack(side="left")
-        self.regel(NAAM, 22, GOUD, naam).pack(anchor="w")
-        self.regel(self.start.teksten["motto"], 10, ZACHT, naam).pack(anchor="w")
+    ruim = RINGDIK + SPLEET             # de plaats voor de ring is er altijd: zo verspringt er niets
 
-    def knop(self, waar, sleutel, klik, groot=False):
+    def _kolom(self, nr, breed):
+        k = self.tk.Frame(self.wortel, bg=ACHTER)
+        rand = self.px(MARGE - self.ruim)
+        k.grid(row=1, column=nr, sticky="n", padx=(0 if nr else rand, rand), pady=self.px(ONDER))
+        k.breed = breed + 2 * self.ruim
+        return k
+
+    def ring(self, waar, breed, hoog, maak):
+        """Een vak met de ring om wat maak(ouder) geeft."""
+        ring = self.tk.Frame(waar, bg=ACHTER, width=self.px(breed), height=self.px(hoog) + 2 * self.px(RINGDIK) + 2 * self.px(SPLEET))
+        ring.pack_propagate(False)
+        spleet = self.tk.Frame(ring, bg=ACHTER)
+        spleet.pack(fill="both", expand=True, padx=self.px(RINGDIK), pady=self.px(RINGDIK))
+        ding, buiten = maak(spleet)
+        buiten.pack(fill="both", expand=True, padx=self.px(SPLEET), pady=self.px(SPLEET))
+        ding.bind("<FocusIn>", lambda e: ring.configure(bg=RING), add="+")
+        ding.bind("<FocusOut>", lambda e: ring.configure(bg=ACHTER), add="+")
+        return ring, ding
+
+    def knop(self, waar, sleutel, breed, klik, groot=False, achteraan=""):
         tekst, plaats = _knopnaam(self.start.teksten[sleutel])
-        voor, achter = (ACHTER, GOUD) if groot else (TEKST, VAK)
-        b = self.tk.Button(waar, text=tekst, underline=plaats, command=klik, font=self.letters[16 if groot else 11], fg=voor, bg=achter, relief="flat",
-                           activeforeground=voor, activebackground="#ffe34d" if groot else "#424242", highlightthickness=self.px(2),
-                           highlightbackground=GOUD if groot else RAND, highlightcolor=TEKST if groot else GOUD, borderwidth=0, pady=self.px(10 if groot else 6))
+        voor, achter, op = (ACHTER, GOUD, GOUD_OP) if groot else (TEKST, VAK, VAK_OP)
+
+        def maak(ouder):
+            rand = self.tk.Frame(ouder, bg=GOUD if groot else RAND)
+            b = self.tk.Button(rand, text=tekst + achteraan, underline=plaats, command=klik, font=self.letters[GROOT if groot else GEWOON], fg=voor, bg=achter,
+                               activeforeground=voor, activebackground=op, relief="flat", bd=0, highlightthickness=0)
+            b.pack(fill="both", expand=True, padx=self.px(1), pady=self.px(1))
+            return b, rand
+        ring, b = self.ring(waar, breed, START if groot else KNOP, maak)
         b.bind("<Return>", lambda e: b.invoke() and None)
         self.wortel.bind(f"<Alt-{tekst[plaats].lower()}>", lambda e: b.winfo_ismapped() and b.invoke())
-        return b
+        return ring, b
 
-    def _knoppen(self):
-        start = self.knop(self.wortel, "start", lambda: self.klaar(), groot=True)
-        start.pack(fill="x", pady=(0, self.px(10)))
-        start.focus_set()
-        rij = self.tk.Frame(self.wortel, bg=ACHTER)
-        rij.pack(fill="x", pady=(0, self.px(10)))
-        for kolom, (sleutel, extra) in enumerate((("toetsen", "--toets"), ("ouder", "--ouder"))):
-            rij.columnconfigure(kolom, weight=1, uniform="knoppen")
-            self.knop(rij, sleutel, lambda e=extra: self.klaar(e)).grid(row=0, column=kolom, sticky="ew", padx=(self.px(10) if kolom else 0, 0))
+    def regel(self, waar, tekst, letter, kleur):
+        return self.tk.Label(waar, text=tekst, font=self.letters[letter], fg=kleur, bg=ACHTER, justify="left", wraplength=self.px(LINKS - 2 * MARGE), padx=0, pady=0, bd=0)
 
     def _lijst(self, i, waar):
         rij = self.tk.Frame(waar, bg=ACHTER)
-        rij.pack(fill="x", pady=self.px(4))
-        self.tk.Label(rij, text=i["naam"], font=self.letters[11], fg=TEKST, bg=ACHTER, anchor="w").pack(side="left")
-        namen = [k["naam"] for k in i["keuzes"]]
-        c = self.ttk.Combobox(rij, values=namen, state="readonly", font=self.letters[11], width=self.lang)
-        c.pack(side="right", padx=(self.px(16), 0))
+        rij.pack(fill="x")
+        self.regel(rij, i["naam"], GEWOON, TEKST).place(x=self.px(self.ruim), rely=.5, anchor="w")
+
+        def maak(ouder):
+            c = self.ttk.Combobox(ouder, values=[k["naam"] for k in i["keuzes"]], state="readonly", font=self.letters[GEWOON])
+            return c, c
+        ring, c = self.ring(rij, waar.breed - WOORD, LIJST, maak)
+        ring.pack(side="right")
 
         def gekozen(_):
             self.start.kies(i["id"], i["keuzes"][c.current()])
@@ -123,26 +141,52 @@ class Venster:
     def _toon(self, i):
         self.lijsten[i["id"]].current(i["keuzes"].index(self.start.gekozen[i["id"]]))
 
-    def _geavanceerd(self):
-        self.open = self.tk.BooleanVar(self.wortel, False)
-        self.meer = self.tk.Frame(self.wortel, bg=ACHTER)
-        plaats = self.tk.Frame(self.wortel, bg=ACHTER)      # houdt de plaats van het stuk dat open en dicht gaat
-        tekst, letter = _knopnaam(self.start.teksten["geavanceerd"])
-        self.vinkje = self.tk.Checkbutton(self.wortel, text=tekst, underline=letter, variable=self.open, font=self.letters[11], fg=TEKST, bg=ACHTER, selectcolor=VAK,
-                                          activeforeground=TEKST, activebackground=ACHTER, highlightthickness=self.px(1), highlightbackground=ACHTER, highlightcolor=GOUD, padx=0,
-                                          command=lambda: self.meer.pack(in_=plaats, fill="x") if self.open.get() else self._dicht(plaats))
-        self.vinkje.pack(anchor="w", pady=(self.px(10), self.px(4)))
-        plaats.pack(fill="x")
-        self.meer.lift(plaats)
-        self.wortel.bind(f"<Alt-{tekst[letter].lower()}>", lambda e: self.vinkje.invoke())
+    def _links(self, bericht):
+        k, t = self.links, self.start.teksten
+        tussen, rand = self.px(4), self.px(self.ruim)
+        self.regel(k, t["motto"], GEWOON, ZACHT).pack(anchor="w", padx=rand, pady=(0, 2 * tussen))
+        ring, start = self.knop(k, "start", k.breed, lambda: self.klaar(), groot=True)
+        ring.pack(pady=(0, tussen))
+        start.focus_set()
+        rij = self.tk.Frame(k, bg=ACHTER)
+        rij.pack(fill="x", pady=(0, tussen))
+        for sleutel, extra, kant in (("toetsen", "--toets", "left"), ("ouder", "--ouder", "right")):
+            self.knop(rij, sleutel, k.breed / 2, lambda e=extra: self.klaar(e))[0].pack(side=kant)
+        for i in self.start.instellingen:
+            if not i["geavanceerd"]:
+                self._lijst(i, k)
+        ring, self.meer = self.knop(k, "geavanceerd", k.breed, self.wissel, achteraan=DICHT)
+        ring.pack(pady=(tussen, 0))
+        if bericht:
+            self.regel(k, bericht, FIJN, TEKST).pack(anchor="w", padx=rand, pady=(tussen, 0))
+        self.regel(k, f"{VERSIE} · © {MAKER}", FIJN, ZACHT).pack(anchor="w", padx=rand, pady=(self.px(7), 0))
+
+    def _rechts(self):
         for i in self.start.instellingen:
             if i["geavanceerd"]:
-                self._lijst(i, self.meer)
-        self.knop(self.meer, "standaard", self._alles_aanbevolen).pack(fill="x", pady=(self.px(10), 0))
+                self._lijst(i, self.rechts)
+        self.knop(self.rechts, "standaard", self.rechts.breed, self._alles_aanbevolen)[0].pack(pady=(self.px(6), 0))
+        self.rechts.grid_remove()
 
-    def _dicht(self, plaats):
-        self.meer.pack_forget()
-        plaats.configure(height=1)       # een leeg kader houdt anders zijn laatste hoogte
+    def wissel(self):
+        """Geavanceerd gaat naar rechts open: naar onder past het niet op een kleine laptop."""
+        open_ = not self.rechts.winfo_ismapped()
+        if open_:
+            self.rechts.grid()
+        else:
+            self.rechts.grid_remove()
+            self.meer.focus_set()
+        self.meer.configure(text=_knopnaam(self.start.teksten["geavanceerd"])[0] + (OPEN if open_ else DICHT))
+        self._op_het_scherm()
+
+    def _op_het_scherm(self, midden=False):
+        w = self.wortel
+        w.update_idletasks()
+        over_x, over_y = w.winfo_screenwidth() - w.winfo_reqwidth(), w.winfo_screenheight() - w.winfo_reqheight()
+        if midden:
+            w.geometry(f"+{max(0, over_x // 2)}+{max(0, over_y // 3)}")
+        elif w.winfo_x() > over_x:      # het open venster zou rechts van het scherm vallen
+            w.geometry(f"+{max(0, over_x)}+{w.winfo_y()}")
 
     def _alles_aanbevolen(self):
         self.start.standaard()

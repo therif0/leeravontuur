@@ -102,7 +102,7 @@ class App:
         return {i for menu in self.toets_dicht() for i in CU.zoek(menu).opslag}
 
     def nog_een_toets(self, kr):
-        self.s.lezer(kr, [("Je toets is nog niet klaar.", "bold"), ("Vraag je leraar om verder te doen.", "")],
+        self.s.lezer(kr, [("Je toets is nog niet klaar.", "bold"), ("Vraag je ouder of leraar om verder te doen.", "")],
                      [("Enter", "terug", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
 
     def leerstof(self):

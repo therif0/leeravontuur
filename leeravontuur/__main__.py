@@ -25,7 +25,7 @@ def maak_parser():
                    help="de wijzerklok in de terminal tekenen, niet in een eigen venster")
     p.add_argument("--ouder", action="store_true", help="meteen naar het deel ouder/leraar (rapporten, kinderen, Stoppen op slot openen)")
     p.add_argument("--toets", action="store_true",
-                   help="de toetsen, los van het oefenen: een toets maken met een ID, of als leraar toetsen klaarzetten")
+                   help="de toetsen, los van het oefenen: een toets maken met een ID, of als ouder of leraar toetsen klaarzetten")
     p.add_argument("--toetsid", metavar="ID", help="meteen de toets met dit ID openen (bv. K7M4P)")
     p.add_argument("--demo", action="store_true",
                    help="de demo: alles is open en er wordt niets bewaard (met een demokind of een democlas om te tonen)")

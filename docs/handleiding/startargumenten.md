@@ -49,7 +49,7 @@ python3 leeravontuur.py --help
 
 - **Weinig tijd?** Kies bij *Waarover gaat de toets?* voor *Automatisch*: je geeft een vak en een duur, het programma kiest de onderwerpen uit wat het kind
   oefende. Alles blijft te veranderen.
-- **De resultaten** staan bij *Voor de leraar* › *Resultaten*, en ook bij *Ouder/leraar* › *Rapporten* › *Toetsen*. Het kind ziet zijn resultaat pas als je
+- **De resultaten** staan bij *Voor ouder of leraar* › *Resultaten*, en ook bij *Ouder/leraar* › *Rapporten* › *Toetsen*. Het kind ziet zijn resultaat pas als je
   het vrijgeeft, tenzij je bij het maken van de toets iets anders koos.
 - **Delen met een collega:** *Mijn toetsen* › je toets › *Delen* geeft een deelcode of een toetsbestand. Je collega opent ze met *Toets openen*. Wie de code
   heeft, heeft de antwoorden: kinderen krijgen alleen het ID.
@@ -57,7 +57,7 @@ python3 leeravontuur.py --help
   scherm, dus een klas kan half op papier en half op de computer werken. De sleutel toont alle antwoorden: wis het bestand als kinderen deze computer gebruiken.
   Wie naast elkaar zit, geef je variant B: *Nieuwe toets hiervan* › *Variant B*. Het [logo van de school](ouderdeel.md#afdrukken) komt er vanzelf op.
 - **In een klas met meer computers:** gebruik een *toetsmap*, een gedeelde map van de school of een USB-stick.
-  1. Stel ze op elke computer één keer in: *Voor de leraar* › *De toetsmap*. ICT kan dat ook met `LEERAVONTUUR_TOETSMAP`.
+  1. Stel ze op elke computer één keer in: *Voor ouder of leraar* › *De toetsmap*. ICT kan dat ook met `LEERAVONTUUR_TOETSMAP`.
   2. Elke toets die je maakt, komt vanzelf in de map. Een kind opent ze met het ID op elke computer met die map. Ze start met het wachtwoord van ouder/leraar daar.
   3. Liever één wachtwoord voor alle computers? *Mijn toetsen* › je toets › *Voor een klas*: kies een toetswachtwoord. Daarmee start, pauzeer en hervat je de toets
      op elke computer.

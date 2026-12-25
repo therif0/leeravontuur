@@ -33,7 +33,7 @@ STIL_BREED = 60                       # zo breed is de vraag in het midden minst
 UIT = (HULP, NIET_GELEERD)    # deze toetsen doen niets in een toets
 TEKEN = {AF.INGEVULD: "●", AF.OVERGESLAGEN: "○", AF.NIET_GEZIEN: "·"}
 PAUZE = curses.KEY_F9
-WEG = ("Wil je stoppen?", "Als je stopt, kan alleen je leraar je weer laten beginnen.", "Stoppen", "Verder werken")
+WEG = ("Wil je stoppen?", "Als je stopt, kan alleen je ouder of leraar je weer laten beginnen.", "Stoppen", "Verder werken")
 STOP = "stop"
 
 

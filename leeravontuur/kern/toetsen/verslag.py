@@ -21,7 +21,7 @@ TEKEN = {RS.GOED: ("✔", "goed"), RS.HALF: ("½", "accent"), RS.FOUT: ("✘", "
 HOE = {RS.GOED: "alsnog goed", RS.HALF: "half goed", RS.FOUT: "toch fout", RS.SPELFOUT: "bijna juist, misschien een spelfout"}
 GEBEURTENIS = {
     AF.GESTART: "gestart", AF.PAUZE: "pauze", AF.GESTOPT: "gestopt", AF.WEG: "venster gesloten", AF.HERVAT: "hervat",
-    AF.TIJD_OP: "de tijd is om", AF.INGELEVERD_ZELF: "ingeleverd", AF.AFGESLOTEN: "afgesloten door de leraar",
+    AF.TIJD_OP: "de tijd is om", AF.INGELEVERD_ZELF: "ingeleverd", AF.AFGESLOTEN: "afgesloten door ouder of leraar",
     AF.SLIEP: "de computer sliep"}
 MOEILIJK_VANAF = 2      # zoveel kinderen moeten een vraag gemaakt hebben voor ze iets over de les zegt
 
@@ -238,7 +238,7 @@ def exporteer(resultaten, map_, titel):
     with open(tabel, "w", newline="", encoding="utf-8-sig") as f:   # met BOM: Excel leest dan UTF-8
         w = csv.writer(f, delimiter=";")
         w.writerow(["kind", "poging", "vraag nr", "onderwerp", "vraag", "antwoord", "juist antwoord", "resultaat", "punten", "op",
-                    "verbeterd door de leraar", "denkfout", "tijd (s)"])
+                    "verbeterd door ouder of leraar", "denkfout", "tijd (s)"])
         for r in resultaten:
             for x in r.regels:
                 a = x.staat.antwoord or {}

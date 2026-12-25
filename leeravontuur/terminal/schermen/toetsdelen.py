@@ -32,7 +32,7 @@ def delen(app, kr, p):
 def kopieer(app, kr, p):
     if klembord.kopieer(DL.code(p)):
         TB.zeg(app, kr, ["✔ De deelcode staat op het klembord.", "", "Plak ze in een mail aan je collega (Ctrl+V).",
-                         f"Hij opent ze in {NAAM_TOETSEN} › Voor de leraar › Toets openen.", "", *GEHEIM])
+                         f"Hij opent ze in {NAAM_TOETSEN} › Voor ouder of leraar › Toets openen.", "", *GEHEIM])
     else:
         TB.zeg(app, kr, ["! Het klembord werkt niet op deze computer.", "", "Maak een toetsbestand: dat werkt altijd."])
 

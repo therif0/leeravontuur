@@ -31,8 +31,8 @@ def open_deur(app, id_=""):
         return kind_toets(app, id_)
     while True:
         try:
-            k = app.s.menu(KR, "Wat wil je doen?", [("Een toets maken", "met het ID van je leraar"),
-                                                    ("Voor de leraar", "toetsen klaarzetten, met wachtwoord")], esc="stoppen")
+            k = app.s.menu(KR, "Wat wil je doen?", [("Een toets maken", "met het ID van je ouder of leraar"),
+                                                    ("Voor ouder of leraar", "toetsen klaarzetten, met wachtwoord")], esc="stoppen")
             if k is None:
                 return None
             if k == 0:
@@ -57,13 +57,13 @@ def kind_toets(app, id_=""):
 
 def zoek(app, id_=""):
     """De toets met dit ID, of het kind typt een ander. None bij Esc."""
-    uitleg = ["Je krijgt het ID van je leraar. Het heeft 5 letters en cijfers, bijvoorbeeld K7M4P."]
+    uitleg = ["Je krijgt het ID van je ouder of leraar. Het heeft 5 letters en cijfers, bijvoorbeeld K7M4P."]
     while True:
         id_ = "".join(id_.split()).upper()
         if id_ and (p := TM.zoek(app.opslag, id_)):
             return p
         if id_:
-            uitleg = [f"! De toets {id_} staat niet op deze computer{' of in de toetsmap' if TM.map_van(app.opslag) else ''}.", "Kijk of je het ID juist typte, of vraag het aan je leraar."]
+            uitleg = [f"! De toets {id_} staat niet op deze computer{' of in de toetsmap' if TM.map_van(app.opslag) else ''}.", "Kijk of je het ID juist typte, of vraag het aan je ouder of leraar."]
         id_ = app.s.invoer([*KR, "Een toets maken"], "Welk ID heeft je toets?", "", ID_LENGTE, uitleg=uitleg)
         if id_ is None:
             return None
@@ -79,7 +79,7 @@ def leraar(app):
         kopie = TK.kopieer(app)
         ontwerpen, toetsen = OW.alle(app.opslag), PB.alle(app.opslag)
         n = len(ontwerpen) + len(toetsen)
-        k = app.s.menu([*KR, "Voor de leraar"], "Toetsen voor de klas of voor thuis",
+        k = app.s.menu([*KR, "Voor ouder of leraar"], "Toetsen voor de klas of voor thuis",
                        [("Nieuwe toets", "in 6 stappen, je kan altijd terug"),
                         ("Mijn toetsen", TB.hoeveel(n, "toets", "toetsen") if n else ""),
                         ("Toets openen", "van een collega, of een kopie uit de toetsmap"),

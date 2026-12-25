@@ -227,7 +227,7 @@ Op een kopie van je gegevens, of op een computer zonder Zevenmijl.
 - [ ] **Een bestaande installatie:** je kinderen, punten en rapporten zijn er nog. Het wachtwoord wordt eerst gevraagd.
 - [ ] **Een uitdaging** (1.0.11): maak 20 vragen van één domein op Heel moeilijk (minstens 17 juist) en een reeks af:
   ★ Voor jou toont een uitdaging. ▶ Verder gaat gewoon door met de vorige oefening.
-- [ ] **Een toets maken** (1.29.0): start *Zevenmijl Toetsen* › *Voor de leraar* › *Nieuwe toets*. Lukt het in 5 minuten, zonder uitleg? Kijk bij het
+- [ ] **Een toets maken** (1.29.0): start *Zevenmijl Toetsen* › *Voor ouder of leraar* › *Nieuwe toets*. Lukt het in 5 minuten, zonder uitleg? Kijk bij het
   nakijken of de uitwerking klopt, wissel een vraag, en doe de proefrit. Open de toets daarna als kind met het ID.
 - [ ] **Maten gemengd** (1.37.1): een paar reeksen, tot je een schaal afleest of bruto en netto krijgt. Antwoord juist, antwoord fout, en doe eens `F5` ›
   *Leg het me uit*: gaat de leerstof over jouw vraag? Nergens *Oei, er ging iets mis*.

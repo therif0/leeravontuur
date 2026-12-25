@@ -5,9 +5,11 @@ import json
 import os
 from pathlib import Path
 
+from . import klok
 from .opslag import BESTAND
 from .paden import data_map
 
+INHOUD = Path(__file__).resolve().parents[1] / "inhoud"
 SYSTEEM = "linux"
 GROOT, KLEIN = "120x40", "120x30"
 GROOT_VANAF = (1180, 840)     # zo breed en hoog moet het scherm zijn (zonder schaling), zoals in C#
@@ -15,7 +17,8 @@ GROOT_VANAF = (1180, 840)     # zo breed en hoog moet het scherm zijn (zonder sc
 
 class Start:
     def __init__(self, ini=None):
-        gegevens = json.loads((Path(__file__).resolve().parents[1] / "inhoud" / "startvenster.json").read_text(encoding="utf-8"))
+        gegevens = json.loads((INHOUD / "startvenster.json").read_text(encoding="utf-8"))
+        self.momenten = gegevens["momenten"]
         self.instellingen = [i for i in gegevens["instellingen"] if i.get("systeem", SYSTEEM) == SYSTEEM]
         self.teksten = {**gegevens["teksten"], **gegevens["teksten_linux"]}
         self.ini = ini or data_map() / "zevenmijl.ini"
@@ -24,6 +27,11 @@ class Start:
 
     def standaard(self):
         self.gekozen = {i["id"]: i["keuzes"][0] for i in self.instellingen}
+
+    def beeld(self):
+        """(het beeld bovenaan, de kleur van de lucht) voor dit moment van de dag."""
+        nu = [m for m in self.momenten if m["vanaf"] <= klok.nu().hour][-1]
+        return INHOUD / "startvenster" / f"{nu['beeld']}.png", nu["lucht"]
 
     def kies(self, id_, keuze):
         self.gekozen[id_] = keuze

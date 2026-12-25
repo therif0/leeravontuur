@@ -166,7 +166,7 @@ class DeToetsStarten(Toezicht):
     def test_geen_venster(self):
         self.publiceer()
         self.assertIsNone(self.speel(["\n"]))
-        self.assertIn("Wachtwoord van je leraar", self.beeld)
+        self.assertIn("Wachtwoord van je ouder of leraar", self.beeld)
         self.assertEqual(self.speel(["\n", *WW]).gebeurd[0]["wat"], AF.GESTART)
 
     def test_een_andere_reden_typen(self):
@@ -276,7 +276,7 @@ class HetToezicht(Toezicht):
 
     def test_stoppen(self):
         self.speel(["\n", ESC])
-        self.assertIn("Als je stopt, kan alleen je leraar je weer laten beginnen.", self.beeld)
+        self.assertIn("Als je stopt, kan alleen je ouder of leraar je weer laten beginnen.", self.beeld)
         self.speel(["\n", *WW, "4", "1", ESC, "\n"])   # Verder werken staat klaar
         self.assertIn("vraag 1 van 4", self.beeld)
         self.assertEqual(self.einde, "dicht")
@@ -299,7 +299,7 @@ class HetToezicht(Toezicht):
     def test_hervatten_bij_dezelfde_vraag(self):
         self.speel(["\n", "7", "\n", VOLGENDE, "4"])
         self.assertIsNotNone(self.speel(["\n"]))
-        self.assertIn("Wachtwoord van je leraar", self.beeld)
+        self.assertIn("Wachtwoord van je ouder of leraar", self.beeld)
         af = self.speel(["\n", *WW, "4", "1"])
         self.assertIn("vraag 3 van 4", self.beeld)
         self.assertEqual((af.nu, af.standen()[:2]), (2, [AF.INGEVULD, AF.OVERGESLAGEN]))
@@ -383,7 +383,7 @@ class ZolangDeToetsNietAfIs(Toezicht):
         beeld = self.scherm(lambda app: navigatie.start(app, self.menu, "Enter", [NAAM, self.menu.label]))
         self.assertIn("Je toets is nog niet klaar.", beeld)
         beeld = self.scherm(lambda app: navigatie.start(app, self.menu, CU.SPIEK_TOETS, [NAAM, self.menu.label]))
-        self.assertIn("Vraag je leraar om verder te doen.", beeld)
+        self.assertIn("Vraag je ouder of leraar om verder te doen.", beeld)
 
     def test_leerstof_is_dicht(self):
         beeld = self.scherm(lambda app: app.leerstof())
