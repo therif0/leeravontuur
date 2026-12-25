@@ -271,3 +271,28 @@ def pixel(voor, achter=None):
         return _paar(omzet(voor), omzet(achter) if achter else -1)
     except curses.error:
         return 0
+
+
+# ---- pixels van een beeld in xterm-nummers (het dagboek) ---------------------------
+
+def nummer(hexkleur):
+    """Het nummer in het 256-palet dat het dichtst bij deze kleur ligt."""
+    return _naar_256(hexkleur)
+
+
+def vakje(voor, achter):
+    """Curses-attribuut voor tekst op een beeld, met kleurnummers uit het 256-palet."""
+    return _paar(voor, achter)
+
+
+def halfblok(boven, onder):
+    """(teken, attribuut) voor 2 pixels boven elkaar, met kleurnummers uit het 256-palet. Zuinig met kleurparen: het omgekeerde paar
+    is ook goed (▄), en voor 2 gelijke pixels volstaat elk paar waar die kleur in zit. Teken dus eerst de ongelijke."""
+    if boven != onder:
+        if (boven, onder) not in _paren and (onder, boven) in _paren:
+            return "▄", _paren[onder, boven]
+        return "▀", _paar(boven, onder)
+    for (voor, achter), attr in _paren.items():
+        if boven in (voor, achter):
+            return " ", attr if boven == achter else attr | curses.A_REVERSE
+    return " ", _paar(255 if boven != 255 else 16, boven)

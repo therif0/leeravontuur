@@ -3,7 +3,15 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.55.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.56.0.
+
+## 0ae. Nieuw in 1.56.0: het eiland (elke dag 2 minuten, met het kind)
+- [ ] Laat het kind gewoon een reeks maken en zeg niets. Ziet het zelf de regel over de nieuwe bladzijde, en vindt het `D`?
+- [ ] Kan het de bladzijde vlot lezen? Welke woorden kent het niet?
+- [ ] Snapt het dat het kiest voor de *volgende* keer? Is het duidelijk waar het nu staat op de kaart?
+- [ ] Na enkele dagen: maakt het niet meer fouten en antwoordt het niet sneller dan ervoor? Anders haast het zich naar het verhaal.
+- [ ] Vraagt het zelf hoe het verdergaat?
+- [ ] **Op Windows:** zijn de kaart en de tekeningen mooi, zonder strepen of vreemde kleuren?
 
 ## 0ad. Nieuw in 1.55.0: Speel (± 10 minuten, met het kind)
 - [ ] Leerstof › Wiskunde › Hoofdrekenen › Slim × en : (splitsen) › *Splitsen bij :*, en dan `S`. Zeg niets: vindt het kind zelf hoe je een getal verandert?

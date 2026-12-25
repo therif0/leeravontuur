@@ -58,6 +58,7 @@ class Instellingen:
     typrichting: int = 1  # in roosters: 1 = naar rechts, -1 = naar links
     timer_zichtbaar: bool = True  # de ouder kiest of het kind zijn tijd ziet (bewaard wordt ze altijd)
     avatar: bool = True
+    dagboek: bool = True  # elke oefendag een bladzijde erbij (kern/dagboek.py)
     animaties: bool = True
     winkel_straf: str = "pakje"  # bij 2x een foute som in de winkel: pakje / tijd / kosten / geen
     klokvenster: bool = True  # de wijzerklok in een eigen venster (tkinter), als dat kan
@@ -185,7 +186,7 @@ class Instellingen:
                         if isinstance(t, str) and isinstance(n, int) and not isinstance(n, bool) and 0 <= n <= 3}
         from .frans.uit_het_hoofd import schoon   # hier: de kern van Frans laadt pas als het nodig is
         self.eigen_tekst = schoon([r for r in self.eigen_tekst if isinstance(r, str)])
-        for veld in ("timer_zichtbaar", "avatar", "animaties", "klokvenster", "plaatswaarden", "rustig", "stoppen_slot",
+        for veld in ("timer_zichtbaar", "avatar", "dagboek", "animaties", "klokvenster", "plaatswaarden", "rustig", "stoppen_slot",
                      "nieuwe_schermen", "winkel_na_doel"):
             if not isinstance(getattr(self, veld), bool):
                 setattr(self, veld, getattr(std, veld))

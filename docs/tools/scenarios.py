@@ -1562,6 +1562,23 @@ def _(d):
     d.foto("avatar-badges", "Mijn badges")
 
 
+@scenario("dagboek")
+def _(d):
+    d.toets("d")
+    d.wacht("Waar ga je nu naartoe")
+    d.foto("dagboek-kiezen", "Kiezen waar je naartoe gaat")
+    d.toets("1")
+    d.wacht("lees de nieuwe bladzijde")
+    d.toets("Enter")
+    d.wacht("dag 4")
+    d.toets("k")
+    d.wacht("Wie steekt elke avond de lamp aan")
+    d.foto("dagboek-kaart", "De kaart van het eiland na 4 bladzijden")
+    d.toets("Up", "Up", "Up", "Right", "Right", "Right", "Enter")
+    d.wacht("dag 1")
+    d.foto("dagboek-bladzijde", "De eerste bladzijde van het dagboek")
+
+
 @scenario("avatar-huisdier")
 def _(d):
     for soort in ("9", "0"):    # een achtergrond en een huisdier: telkens het eerste, en meteen aantrekken

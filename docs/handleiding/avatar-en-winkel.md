@@ -96,6 +96,25 @@ knie) en **proberen** (elk vak, een uitdaging). Bij elke badge staat hoe ver je 
 - Ook bij vier andere badges hoort een **item dat niet te koop is**: het ligt meteen in je kast.
 - Wat het kind vroeger al deed, telt mee. Zonder dagdoel telt een dag van 20 minuten oefenen.
 
+## Dagboek
+
+![De eerste bladzijde van het dagboek](beelden/dagboek-bladzijde.svg)
+
+Een boot zet je af op een onbekend eiland. Wie steekt daar elke avond de lamp aan? Dat zoek je uit in je dagboek: 12 bladzijden met een tekening, een stukje
+verhaal en iets dat echt waar is.
+
+- Elke dag dat je oefent, komt er **één bladzijde** bij, zodra je eerste reeks af is. Je score telt daarvoor niet, en je krijgt er geen punten voor.
+- **Niets loopt af.** Oefen je een dag niet, dan wacht het eiland gewoon.
+- `D` in het hoofdmenu of na een reeks opent de nieuwe bladzijde. Is er geen nieuwe, dan zie je de **kaart**: kies een plaats om ze opnieuw te lezen.
+
+![Kiezen waar je naartoe gaat](beelden/dagboek-kiezen.svg)
+
+Na een bladzijde kies je waar je de volgende keer naartoe gaat. De andere plaats blijft op de kaart staan voor later.
+
+![De kaart van het eiland](beelden/dagboek-kaart.svg)
+
+Ouder of leraar kan het dagboek uitzetten bij [Weergave](opties.md).
+
 ## Schermkleuren
 
 Met `L` kiest het kind de kleuren van het hele scherm: standaard, kleurenblind (rood-groen), kleurenblind (blauw-

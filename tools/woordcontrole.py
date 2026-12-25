@@ -27,7 +27,7 @@ UITKOMST = Path(__file__).resolve().with_suffix(".json")
 NIET = ("leerlijnen",)  # alleen instellingen en ids
 TECHNISCH = {"kern/opslag.py", "kern/paden.py", "kern/klembord.py", "kern/toetsen/afdruk.py", "terminal/tekens.py"}  # sql, paden, codes
 # geen tekst voor het kind (ids, bronnen in het Engels), of met opzet fout geschreven
-ALLEEN = {"avatar/onderdelen.json": {"naam"}}  # de rest zijn pixels en kleuren
+ALLEEN = {"avatar/onderdelen.json": {"naam"}, "dagboek.json": {"naam", "verhaal", "vraag", "echt_waar"}}  # de rest zijn pixels en kleuren
 OVERSLAAN = {"id", "bron_feiten", "extra", "afleiders", "fout", "fouten"}
 WOORD = re.compile(r"[^\W\d_²³]+(?:['’-][^\W\d_²³]+)*")
 NEP = "xqzxqz"  # moet hunspell altijd melden: zo weten we dat het echt nakeek

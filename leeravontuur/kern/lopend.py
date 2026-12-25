@@ -16,7 +16,7 @@ speelt ze opnieuw af (Oefenaar.vraag_lus)."""
 import json
 import time
 
-from . import badges, klok, reeks
+from . import badges, dagboek, klok, reeks
 from . import punten as P
 from .bewaarvorm import Onleesbaar, pak, pak_uit
 from .getal import met_eenheid
@@ -284,6 +284,7 @@ class Lopend(Stand):
         with self.opslag.samen():
             if self.volledig:
                 badges.reeks_af(self.opslag, self.kind_id, self.in_een_keer)
+                dagboek.reeks_af(self.opslag, self.kind_id)
             self.betaal_uit()
         return bonus
 

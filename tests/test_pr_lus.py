@@ -52,6 +52,9 @@ BEWAARD = {
     ("kern/toetsen/toetsmap.py", "sleutel"),
     ("kern/badges.py", "f'{BADGE}:{kind_id}:{b.id}'"),
     ("kern/badges.py", "sleutel"),
+    ("kern/dagboek.py", "self._sleutel(f'blad:{len(self.bladen) + 1:04}')"),   # de id van een plaats op de kaart van het verhaal
+    ("kern/dagboek.py", "self._sleutel('keuze')"),
+    ("kern/dagboek.py", "self._sleutel('verdiend')"),
     ("kern/feedback.py", "_OUD"),
     ("kern/herstel.py", "_SLEUTEL"),
     ("kern/blad.py", "GEMAAKT + blad.code"),     # de code van een afgedrukt blad, voor de lijst bij Een blad opnieuw

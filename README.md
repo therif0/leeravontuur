@@ -18,7 +18,7 @@ internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenste
 | **Niveaus** | Makkelijk (een jaar lager), Normaal (het eigen leerjaar), Moeilijk en Heel moeilijk (een of twee jaar hoger) |
 | **Oefenen** | een reeks van 10, vrij oefenen, gemengd oefenen, herhalen, snelrekenen |
 | **Hulp** | een klad dat meteen meekijkt, tips met F1 (nooit het antwoord), een tweede kans, de leerstof bij elk onderwerp |
-| **Motivatie** | punten, een eigen pixel-avatar, een winkel waar je met een rekenvraag betaalt, een dagdoel met de week in het hoofdmenu, en badges die je verdient |
+| **Motivatie** | punten, een eigen pixel-avatar, een winkel waar je met een rekenvraag betaalt, een dagdoel met de week in het hoofdmenu, badges die je verdient, en een eiland met een dagboek: elke oefendag een bladzijde erbij |
 | **Ouder of leraar** | rapporten, elk antwoord met de denkfout, een kalender, export naar CSV, kinderen beheren |
 | **Privacy** | alles blijft op de computer; er wordt niets verstuurd |
 

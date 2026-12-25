@@ -18,7 +18,7 @@
 haastiger?
 
 ## Eerst: De vuurtoren
-Een boot zet je af op een onbekend eiland. *"Ik kom terug!"* roept de schipper. Gisterennacht zag je hier een licht. Je klimt naar boven in de vuurtoren.
+Een boot zet je af op een onbekend eiland. *"Ik kom terug!"* roept de schipper. Je draagt haar gele laarzen. Ze zijn te groot. ZEVENMIJL staat erin. Gisterennacht zag je hier een licht. Je klimt naar boven in de vuurtoren.
 De lamp is uit, maar het glas is nog warm. Binnenin zit een vreemd zwart staafje. Op de trap ligt een dikke laag stof. Er staat maar één paar
 voetstappen in: die van jou. **Wie stak de lamp aan?**
 
@@ -82,7 +82,7 @@ Enkele minuten later is de zon terug, en gaat de lamp weer uit.
 nooit naar de zon zonder eclipsbril.*
 
 ### De kreek
-In het riet blinkt een fles met een brief erin. *Ik was hier 30 jaar wachter. Nu woon ik ver weg, aan de andere kant van de zee. Ik mis mijn eiland. Brandt
+In het riet blinkt een fles met een brief erin. *Ik was hier 30 jaar wachter. Nu woon ik ver weg. Mijn ogen worden oud, en ik zie mijn eiland niet meer. Brandt
 mijn lamp nog altijd?*
 
 *Echt waar: in Australië vond iemand in 2018 een fles met een brief van meer dan 130 jaar oud.*
@@ -93,7 +93,7 @@ mijn lamp nog altijd?*
 Een toeter! De schipper is terug, met een boot vol gasflessen. *"Eén keer per jaar breng ik gas voor de lamp"*, zegt ze. *"De flessen sluit ik beneden
 aan, dus naar boven ga ik nooit."* *"En wie steekt ze aan?"* vraag je. Ze lacht. *"Niemand! Zag je dat zwarte staafje? Overdag wordt het warm van de zon.
 Dan wordt het langer, en het duwt de kraan dicht. In het donker krimpt het, en gaat de kraan weer open. Een klein vlammetje dat altijd brandt, steekt het
-gas aan. De zon doet het licht uit."* De lamp springt aan. Jij en de schipper varen naar huis. En ver op zee zie je nog een licht, waar op de kaart geen
+gas aan. De zon doet het licht uit."* De lamp springt aan. Jij en de schipper varen weg. En ver op zee zie je nog een licht, waar op de kaart geen
 land staat …
 
 *Echt waar: de Zweed Gustaf Dalén vond die kraan uit in 1907. Hij kreeg er de Nobelprijs voor. Eén van zijn kranen werkte van 1912 tot 1980.*

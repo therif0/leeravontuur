@@ -12,7 +12,7 @@ from decimal import Decimal
 from types import SimpleNamespace
 
 from ..kern import avatar as A
-from ..kern import badges, herhaling, leerjaren, lopend, reeks, selectie
+from ..kern import badges, dagboek, herhaling, leerjaren, lopend, reeks, selectie
 from ..kern import punten as P
 from ..kern import vervagen as VV
 from ..kern.frans import taalniveau as FT
@@ -663,6 +663,9 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
         if self.in_een_keer:
             regels.append((f"In één keer afgemaakt: {self.in_een_keer} punten extra (al meegeteld).", "goed"))
         regels += [(f"★ {tekst}", "goed") for tekst in self.regelmaat + badges.melding(self.app.nieuwe_badges())]
+        blad = self.app.inst.dagboek and dagboek.Dagboek(self.app.opslag, self.app.kind.id).wacht
+        if blad:
+            regels.append((dagboek.NIEUW, "bold"))
         if self.app.inst.timer_zichtbaar and totaal:
             gem = round(sum(r['tijd'] for r in resultaten) / totaal / 1000)
             regels.append((f"Gemiddeld {seconden(gem)} per vraag.", "info"))
@@ -688,10 +691,16 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
             toetsen.update({ord("f"): "fouten", ord("F"): "fouten", ("fouten",): "fouten",
                             ord("g"): "gelijkaardig", ord("G"): "gelijkaardig", ("gelijk",): "gelijkaardig"})
             knoppen = [("F", "fouten opnieuw", ("fouten",)), ("G", "gelijkaardig", ("gelijk",))] + knoppen
+        if blad:   # vóór Enter: die blijft "nieuw" (of "verder")
+            toetsen.update({k: "dagboek" for k in (ord("d"), ord("D"), ("dagboek",))})
+            knoppen.insert(-1, ("D", "dagboek", ("dagboek",)))
         knoppen.append(("Esc", "menu", ("menu",)))
         if wacht:  # achteraan: in een smal venster valt deze knop weg, niet Esc
             knoppen.append(("N", "nieuw", ("nieuw",)))
-        return self.s.lezer(kr + ["Resultaat"], regels, knoppen, toetsen)
+        kr = kr + ["Resultaat"]
+        while (keuze := self.s.lezer(kr, regels, knoppen, toetsen)) == "dagboek":   # daarna weer hetzelfde resultaat
+            self.app.mijn_dagboek(kr)
+        return keuze
 
     @staticmethod
     def weetje_van(resultaten):

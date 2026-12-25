@@ -11,7 +11,7 @@ from datetime import timedelta
 
 from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE, webadres
 from .. import NAAM as HOOFD
-from ..kern import badges, feedback, foutlog, herhaling, klok, leerjaren, licentie, reeks, regelmaat, schermmaat, stopslot
+from ..kern import badges, dagboek, feedback, foutlog, herhaling, klok, leerjaren, licentie, reeks, regelmaat, schermmaat, stopslot
 from ..kern import gebruikslog as GL
 from ..kern import instaptoets as IT
 from ..kern import niet_geleerd as NG
@@ -399,9 +399,12 @@ class App:
                                 onder="F12 (of Fn + F12) = zeg het ons, overal: leuk, moeilijk of kapot?",
                                 extra=self.teken_hoofdmenu,
                                 uitleg_tot=self.avatar_links(), koppen=koppen, grijs=grijs, esc="stoppen",
-                                letters={"b": "badges"})
+                                letters={"b": "badges", **({"d": "dagboek"} if self.inst.dagboek else {})})
                 if k == "b":
                     self.mijn_badges([HOOFD, "Badges"])
+                    continue
+                if k == "d":
+                    self.mijn_dagboek([HOOFD])
                     continue
                 if k is None or keuzes[k][2] is None:  # Esc of Stoppen: naar het titelscherm
                     if stopslot.heeft_slot(self.opslag, self.kind.id) and not self.slotscherm():
@@ -509,7 +512,9 @@ class App:
             for tekst, rol in regelmaat.regel(w):
                 self.s.put(4, x, tekst, rol)
                 x += len(tekst)
-        self.teken_badges_menu(self.teken_avatar_menu(5 if w else 4))
+        y = self.teken_badges_menu(self.teken_avatar_menu(5 if w else 4))
+        if self.inst.dagboek:
+            self.teken_rechts(y + 1, dagboek.Dagboek(self.opslag, self.kind.id).balk(), ord("d"))
 
     def teken_avatar_menu(self, y):
         """Rechts in het hoofdmenu: de avatar en de punten. Met de week erboven een rij lager (een hoed is tot boven).
@@ -524,10 +529,15 @@ class App:
 
     def teken_badges_menu(self, y):
         """De trofeeënbalk onder de avatar (kern/badges.py). Een klik erop doet hetzelfde als B."""
+        return self.teken_rechts(y, self.badge_balk, ord("b"))
+
+    def teken_rechts(self, y, regels, toets):
+        """Regels in de rechterkolom van het hoofdmenu; een klik erop doet hetzelfde als de toets. Geeft de rij eronder."""
         x = self.avatar_links() + 1
-        for i, (tekst, rol) in enumerate(self.badge_balk):
+        for i, (tekst, rol) in enumerate(regels):
             self.s.put(y + i, x, tekst, rol)
-        self.s.zones.voeg(y, x, len(self.badge_balk), self.s.maat()[1] - x, ord("b"))
+        self.s.zones.voeg(y, x, len(regels), self.s.maat()[1] - x, toets)
+        return y + len(regels)
 
     # ---- badges (kern/badges.py, 1.6.0) --------------------------------------------------------
 
@@ -541,6 +551,11 @@ class App:
     def mijn_badges(self, kr):
         self.s.lezer(kr, badges.scherm(self.badges()), [("Enter", "terug", ("ok",))],
                      {k: None for k in (*ENTER, ESC, ("ok",))})
+
+    def mijn_dagboek(self, kr):
+        """Het dagboek (kern/dagboek.py), vanuit het hoofdmenu of het resultaat van een reeks."""
+        from .schermen.dagboek import DagboekSchermen
+        DagboekSchermen(self, kr).open()
 
     def mijn_avatar(self):
         from .schermen.winkel import AvatarSchermen

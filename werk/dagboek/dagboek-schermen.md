@@ -126,8 +126,8 @@ komt er zonder kleur, met maar 8 kleuren, of met minder dan 256 kleurparen.
 | plaats | 3 | 63 | 1 | 12 | 187, vet |
 | dag | 3 | 111 | 1 | 5 | 144 |
 | lijn | 4 | 63 | 1 | 53 | 101 |
-| verhaal | 6 | 63 | 7 | 53 | 252 |
-| vraag | 14 | 63 | 1 | 53 | 208, vet |
+| verhaal | 6 | 63 | 8 | 53 | 252 |
+| vraag | 15 | 63 | 1 | 53 | 208, vet |
 | stippellijn | 20 | 63 | 1 | 53 | 101 |
 | kopje | 22 | 63 | 1 | 10 | 220, vet |
 | echt waar | 23 | 63 | 2 | 53 | 252 |

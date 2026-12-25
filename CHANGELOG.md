@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.56.0 — Een eiland met een dagboek
+- **Een avontuur, naast het oefenen.** Een boot zet je af op een onbekend eiland, en je weet niet wie er elke avond de lamp van de vuurtoren aansteekt. Dat zoek je uit in je
+  **dagboek**: 12 bladzijden met een tekening, een stukje verhaal en iets dat echt waar is.
+- **Elke dag dat je oefent, komt er één bladzijde bij,** zodra je eerste reeks af is. Je score telt daarvoor niet. Een dag niet oefenen kost niets: het eiland wacht.
+- **Jij kiest de weg:** na elke bladzijde kies je uit 2 plaatsen waar je de volgende keer naartoe gaat. De andere blijft op de kaart staan.
+- **De kaart** toont waar je al was, met je eigen avatar erop. Je kan elke bladzijde opnieuw lezen.
+- Druk op `D` in het hoofdmenu of na een reeks. Tijdens een vraag zie je er niets van, en je krijgt er geen punten voor.
+- **Voor ouder of leraar:** uitzetten kan bij Kinderen › Weergave › *Dagboek*.
+
 ## 1.55.0 — Speel met de getallen
 - **Een derde deel in de Leerstof: *Speel*,** naast *Kijk* en *Probeer*. Je kiest een getal in de som en maakt het groter of kleiner, met de pijltjes, het wieltje
   of een klik. Alle stappen veranderen meteen mee, en wat veranderde, krijgt een andere kleur. Bij *Splitsen bij :* verandert ook de tekening.
