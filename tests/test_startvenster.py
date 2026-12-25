@@ -5,6 +5,8 @@ import io
 import json
 import os
 import re
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -114,6 +116,13 @@ class TestWissen(unittest.TestCase):
         with tempfile.TemporaryDirectory() as leeg:
             self.assertEqual(self.wis(map_=leeg)[::2], (beheerder.MISLUKT, True))
             self.assertEqual(os.listdir(leeg), [])
+
+    def test_de_proef_met_2_accounts(self):
+        """De 3 stappen van proef.ps1: het kind maakt gegevens, de ouder wist het wachtwoord, het kind werkt verder."""
+        proef = Path(__file__).resolve().parent.parent / "tools" / "startvenster_accounts.py"
+        for stap in ("kind-maakt", "beheerder-wist", "kind-kijkt"):
+            klaar = subprocess.run([sys.executable, str(proef), stap, os.path.join(self.map, "kind")], capture_output=True, text=True)
+            self.assertEqual(klaar.returncode, 0, klaar.stderr)
 
 
 if __name__ == "__main__":

@@ -77,8 +77,9 @@ hoofdmenu. **De punten en antwoorden zijn bewaard.** De fout komt in het foutenl
 1. Sluit Zevenmijl.
 2. Klik met de rechtermuisknop op `Zevenmijl.exe` en kies *Als administrator uitvoeren*. Windows vraagt of het mag: *Ja*, of het wachtwoord van
    de beheerder van de computer.
-3. Klik op *Wis het wachtwoord* en sluit het venster. De gegevens van de kinderen blijven.
-4. Start Zevenmijl weer gewoon en open Ouder/leraar: je kiest meteen een nieuw wachtwoord.
+3. Staat er een lijst *Windows-account*? Kies de account waarop je kind met Zevenmijl werkt. Klik op *Wis het wachtwoord* en sluit het venster. De
+   gegevens van de kinderen blijven.
+4. Start Zevenmijl weer gewoon, op de account van je kind, en open Ouder/leraar: je kiest meteen een nieuw wachtwoord.
 
 Een kind met een gewone Windows-account kan dit niet. Is het kind zelf beheerder van de computer, dan kan het dit wel: geef het beter
 [een eigen, gewone account](#het-kind-een-eigen-windows-account-geven).
