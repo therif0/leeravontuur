@@ -700,6 +700,8 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
         kr = kr + ["Resultaat"]
         while (keuze := self.s.lezer(kr, regels, knoppen, toetsen)) == "dagboek":   # daarna weer hetzelfde resultaat
             self.app.mijn_dagboek(kr)
+            if not dagboek.Dagboek(self.app.opslag, self.app.kind.id).wacht:   # gelezen: dan is ze niet meer nieuw
+                regels = [r for r in regels if r[0] != dagboek.NIEUW]
         return keuze
 
     @staticmethod

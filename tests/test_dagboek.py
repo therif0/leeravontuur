@@ -304,3 +304,23 @@ class TestSchermen(DagboekBasis):
         resultaat = next(b for b in s.beelden if "Resultaat" in b)
         self.assertIn(D.NIEUW, resultaat)
         self.assertIn("[D] dagboek", resultaat)
+
+    def test_na_het_lezen_is_de_bladzijde_niet_meer_nieuw(self):
+        class TotResultaat(NepScherm):
+            """Antwoordt tot het resultaat er staat, en doet dan de rest."""
+            rest = ["d", "\n", "1", ESC]       # lezen, kiezen, de kaart dicht
+
+            def get_wch(self):
+                if not self.toetsen:
+                    if "Resultaat" not in self.beelden[-1] and self.rest:
+                        self.toetsen = ["1", "\n"]
+                    else:
+                        self.toetsen, self.rest = self.rest, []
+                return super().get_wch()
+        s = TotResultaat(naar(TAFELS, "Enter"))
+        with self.assertRaises(ToetsenOp):
+            App(s, self.o).start()
+        self.assertEqual(len(self.d.bladen), 1)
+        self.assertIn("Resultaat", s.laatste)
+        self.assertIn("[D] dagboek", s.laatste)
+        self.assertNotIn(D.NIEUW, s.laatste)
