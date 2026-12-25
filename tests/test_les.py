@@ -2,6 +2,7 @@
 
 import curses
 import random
+import re
 import unittest
 from types import SimpleNamespace
 from unittest import mock
@@ -10,6 +11,7 @@ from leeravontuur.kern import catalogus, les as L
 from leeravontuur.kern.getal import lees_getal
 from leeravontuur.kern.klad import lees_regel
 from leeravontuur.kern.leerjaren import LEERJAREN
+from leeravontuur.kern.modellen import invul_waarden
 from leeravontuur.kern.onderwerp import Onderwerp
 from leeravontuur.kern.wiskunde.hoofdrekenen import SPLITSEN
 from leeravontuur.terminal import curriculum as CU
@@ -21,13 +23,26 @@ from test_schermen import ESC, OK, Basis, hm
 
 def antwoord_klopt(test, o, vb):
     """De laatste regel is het antwoord van de vraag, en elke regel is evenveel als wat ervoor staat."""
-    slot = vb.regels[-1].getal
-    antwoord = lees_getal(slot) if vb.vraag.invoer == "duur" else o.lees_vraag(vb.vraag, slot)     # 135 min = 2 u 15 min: in minuten
+    slot, v = vb.regels[-1].getal, vb.vraag
+    if v.invoer == "rest":                     # 7 rest 2: elk stuk staat op zijn regel
+        test.assertEqual(f"{vb.regels[-2].getal} rest {slot}", v.antwoord)
+        slot = None
+    elif v.invoer == "invultabel":             # één regel per leeg vakje
+        lege = invul_waarden(v.antwoord)
+        test.assertEqual([r.getal for r in vb.regels[-len(lege):]], lege)
+        slot = None
+    elif v.invoer == "orden":                  # de laatste regel is de hele rij
+        test.assertEqual(vb.regels[-1].tekst, v.antwoord)
+        slot = None
+    elif vb.regels[-1].keuzes:
+        test.assertTrue(v.antwoord.startswith(slot), vb.regels[-1])     # "recht evenredig (2 keer meer …)"
+        slot = None
+    antwoord = v.antwoord if slot is None else lees_getal(slot) if vb.vraag.invoer == "duur" else o.lees_vraag(vb.vraag, slot)     # 135 min = 2 u 15 min: in minuten
     test.assertEqual(getattr(antwoord, "waarde", antwoord), vb.vraag.antwoord, vb.regels[-1])
     som = ""
     for r in vb.regels[1:]:
         som = f"{som} {r.tekst}".strip() if r.tekst.startswith("=") else r.tekst
-        if "≈" not in som:
+        if "≈" not in som and not re.search(r"\d ([A-Z]|mil)", som):        # 5 H is hier 500, geen maat
             test.assertIsNot(lees_regel(som).juist, False, som)
 
 
@@ -58,6 +73,8 @@ class TestKern(unittest.TestCase):
         self.assertEqual({o.id.split(".", 1)[1] for o in MET_LES}, {
             "breuken.herkennen", "breuken.gelijkwaardig", "breuken.vergelijken", "breuken.kommagetal", "procenten.omzetten",
             "hoofdrekenen.maaldeel10", "getallen.afronden",
+            "getallen.plaatswaarde", "getallen.getallenkennis", "getallen.deelbaarheid", "getallen.getallenlijn", "hoofdrekenen.tafels",
+            "cijferen.optellen", "cijferen.aftrekken", "cijferen.vermenigvuldigen", "cijferen.delen", "vraagstukken.verhoudingen",
             "hoofdrekenen.plusmin", "hoofdrekenen.dubbelhelft", "hoofdrekenen.splitsen", "breuken.optellen", "breuken.van",
             "procenten.van", "procenten.korting", "eenheden.tijd", "eenheden.geld", "eenheden.snelheid", "meetkunde.formules",
             "meetkunde.schaal"})
@@ -88,6 +105,17 @@ class TestKern(unittest.TestCase):
                     self.assertEqual(r.kijk_na(r.getal), "", r.tekst)
                     self.assertEqual(r.kijk_na("7777"), L.KIJK_ERBOVEN)
                 antwoord_klopt(self, o, vb)
+
+    def test_het_past_op_een_scherm(self):
+        """Hoogstens 7 regels onder de vraag, ook bij de staartdeling; een keuze staat in haar lijst, en maar één keer."""
+        for _, _, vb in voorbeelden(30):
+            with self.subTest(vb.vraag.tekst):
+                self.assertLessEqual(len(vb.regels), 8)
+                self.assertLessEqual(max(len(r.tekst) for r in vb.regels[1:]), 70)
+                for r in vb.regels:
+                    if r.keuzes:
+                        self.assertIn(r.getal, r.keuzes)
+                        self.assertEqual(len(set(r.keuzes)), len(r.keuzes))
 
     def test_het_gat_is_nieuw_in_zijn_regel(self):
         """91 : 7 = 70 : 7 + __ : 7: het gat is de 21, niet de 7 die er al stond."""

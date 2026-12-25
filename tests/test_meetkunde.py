@@ -10,10 +10,10 @@ from leeravontuur.kern.wiskunde import meetkunde as MK
 from leeravontuur.terminal import modellen as TM
 
 try:
-    from .test_schermen import ESC, OK, Basis, naar_spiekbrief
+    from .test_schermen import ESC, OK, Basis, naar_spiekbrief, vaste_vraag
     from .test_schermen import naar as naar_onderwerp
 except ImportError:
-    from test_schermen import ESC, OK, Basis, naar_spiekbrief
+    from test_schermen import ESC, OK, Basis, naar_spiekbrief, vaste_vraag
     from test_schermen import naar as naar_onderwerp
 
 D = Decimal
@@ -178,7 +178,7 @@ STOP = [ESC] * 7
 class TestSchermen(Basis):
     def test_kruisje_met_een_klik(self):
         o = self.opslag(("Test", "5"))
-        with mock.patch.object(MK.COORDINATEN, "maak", side_effect=[kruis_vraag(), kruis_vraag()]):  # C2
+        with mock.patch.object(MK.COORDINATEN, "maak", vaste_vraag(MK.COORDINATEN, [kruis_vraag(), kruis_vraag()])):  # C2
             scherm, app = self.speel([*naar(4), ("klik_op", ("punt", 3, 2)), ("klik_op", ("punt", 3, 2)), *STOP],
                                      opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
@@ -191,7 +191,7 @@ class TestSchermen(Basis):
         o = self.opslag(("Test", "5"))
         # de cursor begint in het midden (E5); naar B3 = 3 × links, 2 × omlaag
         toetsen = [curses.KEY_LEFT] * 3 + [curses.KEY_DOWN] * 2
-        with mock.patch.object(MK.COORDINATEN, "maak", side_effect=[kruis_vraag(), kruis_vraag()]):
+        with mock.patch.object(MK.COORDINATEN, "maak", vaste_vraag(MK.COORDINATEN, [kruis_vraag(), kruis_vraag()])):
             scherm, app = self.speel([*naar(4), *toetsen, OK, *STOP], opslag=o)
         self.assertTrue(o.antwoorden(app.kind.id)[0]["juist"])
 
@@ -202,7 +202,7 @@ class TestSchermen(Basis):
                   eenheid="cm", model=fig, model_na=Figuur(5, 8, fig.vakjes, rand=True),
                   data={"soort": "omtrek", "vorm": "L", "onderwerp": "omtrek", "vol": 5, "half": 0, "omtrek": 12,
                         "binnen": 4})
-        with mock.patch.object(MK.ROOSTER, "maak", side_effect=[v, v]):
+        with mock.patch.object(MK.ROOSTER, "maak", vaste_vraag(MK.ROOSTER, [v, v])):
             scherm, app = self.speel([*naar(1), *"5", OK, *"5", OK, *STOP], opslag=o)
         self.assertEqual(o.antwoorden(app.kind.id)[0]["diagnose"], "omtrek_oppervlakte")
         self.assertTrue(self.ergens(scherm, "███ = 1 cm²"))

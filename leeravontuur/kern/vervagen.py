@@ -19,8 +19,7 @@ OPEN, GATEN, STEUN, DICHT = 1, 2, 3, 4
 NODIG = 2      # zoveel keer na elkaar juist (of fout)
 DAGEN = 7
 GAT = "___"    # altijd even breed: de plaats verklapt niets
-POGINGEN = 12
-POGINGEN_VORM = 60   # als het voorbeeld ook dezelfde vorm moet hebben (Onderwerp.les_vorm)
+POGINGEN = 60
 KIJK_TERUG = 200   # antwoorden van het onderwerp; de oudste zegt zelf op welke stap ze stond
 
 DICHTER = "Dit kan je al goed. De leerstof gaat een stukje dicht."
@@ -89,10 +88,10 @@ def _ander_voorbeeld(o, soort, v):
     rng, zelf = random.Random(v.sleutel), les.Voorbeeld(v, [])
     eigen, antwoord = _getallen(f"{v.tekst} {v.verwacht}"), _getallen(v.verwacht)
     beste, minst, leerjaar, vorm = None, None, les.jaar_met(o, soort, v.leerjaar), o.les_vorm(v)
-    for _ in range(POGINGEN if vorm is None else POGINGEN_VORM):
+    for _ in range(POGINGEN):
         vb = les.voorbeeld(o, soort, leerjaar, vorige=zelf, rng=rng)
-        verklapt = (o.les_vorm(vb.vraag) != vorm,
-                    antwoord <= _getallen(" ".join(r.tekst for r in vb.regels)),
+        verklapt = (antwoord <= _getallen(" ".join(r.tekst for r in vb.regels)),
+                    o.les_vorm(vb.vraag) != vorm,
                     len(eigen & _getallen(f"{vb.vraag.tekst} {vb.vraag.verwacht}")))
         if minst is None or verklapt < minst:
             beste, minst = vb, verklapt

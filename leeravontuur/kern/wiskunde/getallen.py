@@ -342,7 +342,7 @@ class Afronden(_Getallen):
     def maak_met(self, p, rng, data=None):
         k = data["k"] if data and "k" in data else rng.choice(p["plaatsen"])
         cijfers = max(k + 2, rng.randint(2, p["max_cijfers"])) if k >= 0 else rng.randint(1, 3)
-        dec = max(0, -k + 1) if k < 0 else rng.randint(0, p["decimalen"])
+        dec = max(0, -k + 1) if k <= 0 else rng.randint(0, p["decimalen"])
         g = _getal(rng, cijfers, dec, verschillend=False)
         uit = (g.scaleb(-k)).quantize(D(1), rounding=ROUND_HALF_UP).scaleb(k)
         d = {"getal": str(g), "k": k, "onderwerp": NAAM[k]}

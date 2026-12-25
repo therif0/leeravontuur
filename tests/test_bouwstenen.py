@@ -15,10 +15,10 @@ from leeravontuur.kern.werkwijze import HINTS, soort_hint
 from leeravontuur.kern.wiskunde import getallen as G
 
 try:
-    from .test_schermen import ESC, OK, Basis
+    from .test_schermen import ESC, OK, Basis, vaste_vraag
     from .test_schermen import naar as naar_onderwerp
 except ImportError:
-    from test_schermen import ESC, OK, Basis
+    from test_schermen import ESC, OK, Basis, vaste_vraag
     from test_schermen import naar as naar_onderwerp
 
 D = Decimal
@@ -101,7 +101,7 @@ class TestKern(unittest.TestCase):
 class TestSchermen(Basis):
     def speel_vraag(self, v, toetsen):
         o = self.opslag(("Test", "5"))
-        with mock.patch.object(O, "maak", side_effect=[v, v]):
+        with mock.patch.object(O, "maak", vaste_vraag(O, [v, v])):
             scherm, app = self.speel([*naar_onderwerp(O), *toetsen, *STOP], opslag=o)
         return scherm, o.antwoorden(app.kind.id)
 

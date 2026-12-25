@@ -713,7 +713,9 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   wordt niets bewaard. `curriculum.Onderwerp.leerstof(app, kr)` opent de les of het blad; ze geeft True als het kind wil oefenen, en wie ze opende,
   start dan de reeks. Een onderwerp erbij = `les` invullen; elke soort moet een `oplossing` hebben (`tests/test_les.py`).
 - **Eigen regels bij rekenen** (1.63.0, `kern/wiskunde/les_regels.py`): is een uitwerking geen ketting van sommen (afronden, vergelijken), dan geeft een functie per
-  onderwerp de regels, met § op de plaats van het gat. Een onderwerp doet mee met de mengklasse `MetRegels`, `les`, `steun` en een regel in `REGELS`.
+  onderwerp de regels, met `_` op de plaats van het gat. Een onderwerp doet mee met de mengklasse `MetRegels`, `les`, `steun` en een regel in `REGELS`.
+  Een regel met een gat komt van `les.met_gat` (de `_` is het gat) of `les.met_keuze`. Sinds 1.64.0 ook `les_getallen.py` en `les_bewerkingen.py`;
+  `Onderwerp.les_parameters` maakt de getallen van een voorbeeld kleiner, `Onderwerp.les_vorm` zegt wat het voorbeeld naast een vraag met die vraag deelt.
 - **Kijk en Probeer bij regels** (1.62.0, Spelling): met `les_met_regels = True` geeft het onderwerp zelf de regels van het voorbeeld (`les_regels(v, p)`): een gewone
   `Regel`, een `Keuzeregel` (het kind kiest uit een lijst eronder) of een `Woordregel` (het typt een woord; dan zijn K, N, O en P letters). Bij *Probeer* komen de
   regels vanaf het tweede woord door elkaar (`voorbeeld(door_elkaar=True)`). `kern/taal/spelling_les.py`: wat je aan een woord ziet, per regel. Naast een vraag blijft

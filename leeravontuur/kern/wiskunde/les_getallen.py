@@ -57,7 +57,8 @@ def _groepen(n):
 def _schrijven(v):
     groepen = _groepen(v.data["getal"])
     if len(groepen) == 1:
-        return [_r(f"{in_woorden(v.data['getal'])} = _", "Elk groepje na de duizend heeft 3 cijfers. Is er niets te zeggen? Dan staan er nullen.", g(v.antwoord))]
+        return [_r(f"{in_woorden(v.data['getal'])} = _", "Hoor je geen tiental of geen eenheid? Dan staat daar een 0." if groepen[0] < 1000 else
+                   "Na de duizend komen altijd 3 cijfers. Hoor je er niets? Dan zijn het nullen.", g(v.antwoord))]
     return [_r(f"{in_woorden(deel)} = _", "Schrijf dit stuk in cijfers.", g(deel)) for deel in groepen] + [
         _som(groepen, v.antwoord, "Zet ze samen. Na de duizend komen altijd 3 cijfers.")]
 

@@ -131,6 +131,14 @@ class TestLeerstof(unittest.TestCase):
                     if not antwoord <= vast | V._getallen(v.tekst):
                         self.assertFalse(antwoord <= regels, (soort, v.tekst, v.verwacht, vb.vraag.tekst))
 
+    def test_het_voorbeeld_heeft_dezelfde_vorm(self):
+        """Naast 42 : 6 staat een deling, naast "deelbaar door 9" een voorbeeld met 9."""
+        for oid in ("hoofdrekenen.tafels", "getallen.deelbaarheid", "getallen.getallenkennis", "breuken.herkennen"):
+            o = catalogus.ONDERWERPEN["wiskunde." + oid]
+            zelfde = [o.les_vorm(ls.voorbeeld.vraag) == o.les_vorm(v) for v in (o.maak("5", rng=random.Random(i)) for i in range(60))
+                      if (ls := V.Leerstof(o, v, O_)).voorbeeld]
+            self.assertGreater(sum(zelfde) / len(zelfde), 0.9, oid)     # heel soms gaat "verklapt niets" voor
+
     def test_een_herhaalvraag_uit_een_ander_leerjaar(self):
         """Ze houdt haar soort, ook als die in het leerjaar van nu niet bestaat (na een overgang, of een lager niveau)."""
         for o in MET_STEUN:
@@ -277,7 +285,8 @@ class TestScherm(Basis):
 
     def test_een_ander_onderwerp_blijft_zoals_het_was(self):
         o = self.opslag(("Test", "5"))
-        self.assertIsNone(V.bij_vraag(o, o.kinderen()[0].id, TAFELS, TAFELS.maak("5")))
+        with mock.patch.object(type(TAFELS), "steun", {}):
+            self.assertIsNone(V.bij_vraag(o, o.kinderen()[0].id, TAFELS, TAFELS.maak("5")))
 
     def test_de_stap_blijft_bij_een_vraag_die_weer_opengaat(self):
         """Stoppen midden in een vraag; intussen verandert de stap. De vraag gaat open zoals ze was, de volgende niet."""

@@ -15,10 +15,10 @@ from leeravontuur.kern.wiskunde import verhoudingen as VH
 from leeravontuur.terminal.invultabel import VUL_ALLES
 
 try:
-    from .test_schermen import ESC, OK, Basis
+    from .test_schermen import ESC, OK, Basis, vaste_vraag
     from .test_schermen import naar as naar_onderwerp
 except ImportError:
-    from test_schermen import ESC, OK, Basis
+    from test_schermen import ESC, OK, Basis, vaste_vraag
     from test_schermen import naar as naar_onderwerp
 
 D = Decimal
@@ -102,7 +102,7 @@ class TestKern(unittest.TestCase):
 class TestInvultabel(Basis):
     def speel_vraag(self, v, toetsen):
         o = self.opslag(("Test", "5"))
-        with mock.patch.object(O, "maak", side_effect=[v, v]):
+        with mock.patch.object(O, "maak", vaste_vraag(O, [v, v])):
             scherm, app = self.speel([*naar_onderwerp(O), *toetsen, *STOP], opslag=o)
         return scherm, o.antwoorden(app.kind.id)
 
