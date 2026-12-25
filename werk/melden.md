@@ -1,6 +1,6 @@
 # Melden met F12: een tekst van een paar regels, en een pakje om te mailen
 
-**Status:** voorstel (25/12/2026). Wacht op "actie" van de ontwikkelaar.
+**Status:** klaar voor actie (25/12/2026: akkoord van de ontwikkelaar). Eerst de wachtende versies samenvoegen en de foutenronde, dan bouwen.
 
 ## Waarom
 De ontwikkelaar (25/12): eerst een soort kiezen, dan vrije tekst; de tekst mag over meer dan 1 regel; en F12 neemt eerst een schermafdruk van alleen
@@ -21,11 +21,11 @@ de terminal. Gaat het kind door tot het einde, dan komt er een zip om te mailen.
 4. **Mailen:** een mailprogramma kan je openen met een adres en een tekst, maar niet met een bijlage: dat laat geen enkel systeem toe. Het programma opent daarom de map met het
    pakje en de mail, en zegt: sleep het bestand in de mail.
 
-## Open vragen
-1. **Wie maakt het pakje?** Aanbeveling: ouder/leraar, bij Opmerkingen › `V`, met alle nieuwe meldingen in één pakje. Dan blijft de regel van 1.0.2 gelden: een kind verstuurt
-   niets zelf. Anders: meteen na elke F12, één pakje per melding in Documenten.
-2. **`.zip` of `.zm`?** Aanbeveling: `.zip`. Een `.zm` opent niet met een dubbelklik, en een mailfilter vertrouwt een onbekend soort bestand minder.
-3. **De naam van het kind** staat soms op het scherm (*Hallo Mila!*). Aanbeveling: in het pakje overal *het kind*.
+## Gekozen (de ontwikkelaar, 25/12)
+1. **Ouder/leraar maakt het pakje**, bij Opmerkingen › `V`, met alle nieuwe meldingen in één pakje. Een kind verstuurt niets zelf.
+2. **Een gewone `.zip` met een vaste, herkenbare naam:** `zevenmijl-melding-<datum>.zip` (bv. `zevenmijl-melding-2026-12-25.zip`). Bestaat die al, dan `-2`, `-3`. Geen
+   `.zm` of `.dat`: die openen niet met een dubbelklik.
+3. **De naam van het kind** wordt in het pakje overal *het kind*.
 
 ## Opslag
 De afdruk past in de context van een opmerking (JSON): geen migratie nodig.
