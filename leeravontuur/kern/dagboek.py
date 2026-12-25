@@ -54,6 +54,7 @@ class Gebied:
     laat: tuple
     plaatsen: tuple
     land: tuple               # rijen van de kaart: # = land, . = water
+    bewaard: str              # wat je van dit gebied meenam: het staat onder de grote kaart zodra het uit is
     lamp: bool                # brandt er in het donker een lamp op de eerste plaats?
 
     @property
@@ -102,7 +103,7 @@ def gebieden():
     for g in json.loads(BESTAND.read_text(encoding="utf-8"))["gebieden"]:
         p = {d["id"]: _plaats(d) for d in g["plaatsen"]}
         uit.append(Gebied(g["id"], g["naam"], g["vraag"], p[g["eerst"]], p[g["laatst"]], tuple(p[i] for i in g["laat"]), tuple(p.values()),
-                          tuple(g["land"]), g.get("lamp", False)))
+                          tuple(g["land"]), g["bewaard"], g.get("lamp", False)))
     return tuple(uit)
 
 

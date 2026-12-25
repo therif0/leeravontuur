@@ -228,17 +228,24 @@ class DagboekSchermen:
         plekken = [p for p in z.plekken if p.gebied in bekend]
         van = next(p for p in plekken if p.gebied is d.bekend[-1])
         vak.teken(self.s, self.y, self.x, BLOK_H, BLOK_B, "De zee")
+        klaar, weg, waar = [g for g in bekend if d.klaar(g)], (van, naar) if naar else None, waar or EK.naast(naar or van)
         if self.beelden:
-            self.beeld(1, 1, EK.zee(z, bekend, [g for g in bekend if d.klaar(g)], (van, naar) if naar else None, self.figuur(), waar or EK.boven(naar or van)))
+            self.beeld(1, 1, EK.zee(z, bekend, klaar, weg, self.figuur(), waar))
+        else:
+            for i, rij in enumerate(EK.zee_in_tekens(z, bekend, klaar, waar, weg)):
+                self.put(1 + i, 1, rij)
         for p in plekken:
             self.naam(p, p is gekozen, ("gebied", p.gebied.id), "" if self.beelden or p is not (naar or van) else " (jij bent hier)")
+        for i, g in enumerate(klaar[-2:]):
+            self.put(25 + i, 3, g.bewaard)
         return plekken
 
     def zee(self, g):
         """De grote kaart: kies een gebied om er opnieuw rond te kijken. Geeft het gebied, of None."""
         gekozen = next(p for p in DB.zee().plekken if p.gebied is g)
+        knoppen = [("← ↑ ↓ →", "ander gebied", None), ("Enter", "bekijk de kaart", ENTER_TOETS), SLUIT]
         while True:
-            if not self.begin("De grote kaart", [("← ↑ ↓ →", "ander gebied", None), ("Enter", "bekijk de kaart", ENTER_TOETS), SLUIT]):
+            if not self.begin("De grote kaart", knoppen):
                 continue
             plekken = self.teken_zee(gekozen)
             k = self.s.toets()
@@ -259,7 +266,7 @@ class DagboekSchermen:
             a, b = EK.staat(van), EK.staat(naar)
         else:
             plek = {p.gebied: p for p in DB.zee().plekken}
-            a, b = EK.boven(plek[self.d.bekend[-1]]), EK.boven(plek[g])
+            a, b = EK.naast(plek[self.d.bekend[-1]]), EK.naast(plek[g])
 
         def teken(waar=None):
             if not bezocht:

@@ -5,6 +5,7 @@ Elke pixel land hoort bij de dichtste plaats. Zo klopt de kaart bij elke volgord
 
 import math
 import random
+from dataclasses import replace
 from functools import lru_cache
 
 BREED, HOOG = 116, 48        # in pixels: 116 x 24 tekens
@@ -16,12 +17,17 @@ MAAN = 7, 7, 5
 MIDDEN = 8, 5                # het midden van het lijf in het figuurtje (avatar.teken_klein)
 
 
+def _water(land, x, y):
+    """Loopt het land door over de rand van de kaart, dan is daar geen kust."""
+    return (x, y) not in land and 0 <= x < BREED and 0 <= y < HOOG
+
+
 @lru_cache(maxsize=4)
 def _land(g):
     """({pixel: [(afstand, nummer van de plaats)], de dichtste eerst}, de pixels aan de kust)."""
     land = {(x, y): sorted((round(math.hypot((p.x - x) * 76 / BREED, (p.y - y) * 52 / HOOG * 1.2), 3), i) for i, p in enumerate(g.plaatsen))
             for y in range(HOOG) for x in range(BREED) if g.land[y][x] == "#"}
-    return land, {(x, y) for x, y in land if any((x + a, y + b) not in land for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+    return land, {(x, y) for x, y in land if any(_water(land, x + a, y + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
 
 
 def _stempel(p, x, y, rijen):
@@ -115,14 +121,29 @@ def zee(z, bekend, klaar, weg=None, figuur=None, waar=None):
     return p
 
 
+def zee_in_tekens(z, bekend, klaar, waar, weg=None):
+    """De grote kaart in gewone tekens: # = een gebied, . = een lijn, @ = jij, ~ = de zee."""
+    leeg = replace(z, beeld=((None,) * BREED,) * HOOG)
+    land, lijn = zee(leeg, bekend, ()), zee(leeg, (), klaar, weg)
+
+    def teken(x, y):
+        if (x, y) == (waar[0], waar[1] // 2):
+            return "@"
+        for p, t in ((land, "#"), (lijn, ".")):
+            if p[2 * y][x] is not None or p[2 * y + 1][x] is not None:
+                return t
+        return "~" if (x + y * 3) % 7 == 0 else " "
+    return ["".join(teken(x, y) for x in range(BREED)) for y in range(HOOG // 2)]
+
+
 def staat(plaats):
     """Waar het figuurtje staat bij deze plaats."""
     return plaats.x + plaats.figuur[0], plaats.y + plaats.figuur[1]
 
 
-def boven(plek):
-    """Waar het figuurtje staat op de grote kaart: net boven de tekening van het gebied."""
-    return plek.x, plek.y - len(plek.tekening) // 2 - 5
+def naast(plek):
+    """Waar het figuurtje staat op de grote kaart: rechts van de tekening van het gebied."""
+    return plek.x + len(plek.tekening[0]) // 2 + MIDDEN[0], plek.y
 
 
 def lamp(g):
@@ -149,7 +170,7 @@ def in_tekens(g, breed, hoog, bezocht, hier):
             if q not in land:
                 r[y][x] = "~" if (x + y * 3) % 7 == 0 else " "
                 continue
-            kust = any(pixel(x + i, y + j) not in land for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            kust = any(_water(land, *pixel(x + i, y + j)) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))
             plaats = g.plaatsen[land[q][0][1]]
             if plaats in bezocht:
                 r[y][x] = "#" if kust else plaats.letter if (x + y) % 2 == 0 else " "

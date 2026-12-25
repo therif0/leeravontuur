@@ -59,6 +59,7 @@ class TestInhoud(unittest.TestCase):
     def test_elke_bladzijde_is_volledig_en_past(self):
         for g in D.gebieden():
             self.assertLessEqual(len(g.vraag), S.TEKST_B)
+            self.assertLessEqual(len(g.bewaard), S.BLOK_B - 6)
             self.assertEqual(len({p.id for p in g.plaatsen}), len(g.plaatsen))
             for p in g.plaatsen:
                 with self.subTest(p.id):
@@ -203,10 +204,19 @@ class TestKaart(unittest.TestCase):
         self.assertLessEqual(set(z.lijnen), {g.id for g in D.gebieden()})
         namen = [{(EK.naam_plek(p)[0], EK.naam_plek(p)[1] - 1 + i) for i in range(len(p.naam) + 2)} for p in z.plekken]
         for i, p in enumerate(z.plekken):
-            x, y = EK.boven(p)
+            x, y = EK.naast(p)
             figuur = {(j // 2, k) for j in range(y - EK.MIDDEN[1], y + 5) for k in range(x - EK.MIDDEN[0], x + 6)}
             self.assertTrue(all(0 <= r < EK.HOOG // 2 and 0 <= k < EK.BREED for r, k in figuur | namen[i]), p.naam)
             self.assertFalse([1 for j, n in enumerate(namen) if figuur & n or j != i and namen[i] & n], p.naam)
+
+    def test_de_grote_kaart_in_gewone_tekens(self):
+        z, alle = D.zee(), D.gebieden()
+        begin, eind = (EK.zee_in_tekens(z, alle, klaar, EK.naast(z.plekken[-1])) for klaar in ((), alle))
+        for r in (begin, eind):
+            self.assertEqual((len(r), {len(rij) for rij in r}), (EK.HOOG // 2, {EK.BREED}))
+            self.assertEqual("".join(r).count("@"), 1)
+            self.assertTrue(all(r[p.y // 2][p.x] == "#" for p in z.plekken))
+        self.assertEqual(("." in "".join(begin), "." in "".join(eind)), (False, True))
 
     def test_de_kaart_is_altijd_even_groot_en_de_lamp_klopt(self):
         for dag, kleur in ((True, EK.LAMP_UIT), (False, EK.LAMP_AAN)):
@@ -223,7 +233,7 @@ class TestKaart(unittest.TestCase):
         for g in D.gebieden():
             beelden[f"kaart {g.id}"] = EK.pixels(g, g.plaatsen, True, (g.plaatsen[3], g.laatst), figuur, EK.staat(g.laatst))
         z = D.zee()
-        beelden["zee"] = EK.zee(z, D.gebieden(), D.gebieden(), z.plekken[-2:], figuur, EK.boven(z.plekken[-1]))
+        beelden["zee"] = EK.zee(z, D.gebieden(), D.gebieden(), z.plekken[-2:], figuur, EK.naast(z.plekken[-1]))
         beelden["nacht"] = EK.pixels(EILAND, EILAND.plaatsen, False, None, figuur, EK.staat(EILAND.laatst))
         with mock.patch.object(curses, "COLORS", 256, create=True), mock.patch.object(curses, "COLOR_PAIRS", 256, create=True), \
                 mock.patch.object(curses, "init_pair", side_effect=lambda n, v, a: gemaakt.__setitem__(n, (v, a))), \

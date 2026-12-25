@@ -270,7 +270,7 @@ verhouding (`Tabel`, `Drie`) en elk item in `werelden.json` hebben een verplicht
 - **Dagboek** (1.56.0, `kern/dagboek.py`, de plaatsen in `inhoud/dagboek.json`): `Lopend.antwoord` roept bij een volle reeks `dagboek.reeks_af` op, zonder de
   score. In `algemeen` staat per kind `dagboek:<kind>:blad:<nr>` (de id van een gelezen plaats), `:verdiend` (hoeveel, en op welke dag) en `:keuze`. Er
   wacht hoogstens één bladzijde. Een gebied heeft een eerste en een laatste plaats, en `laat` = plaatsen die bijna de oplossing verklappen. Een nieuw gebied
-  is een blok in de JSON, met ids die met de naam van het gebied beginnen. De kaart rekent `terminal/eilandkaart.py` uit (kleurnummers of gewone tekens),
+  is een blok in de JSON, met ids die met de naam van het gebied beginnen, een tekening van het land (`land`) en een plek op de grote kaart (`zee`, 1.75.0). De kaart rekent `terminal/eilandkaart.py` uit (kleurnummers of gewone tekens),
   `terminal/schermen/dagboek.py` tekent. `thema.halfblok` tekent zuinig met kleurparen.
 - Punten: regels in `kern/punten.py`; een `Sessie` kent de punten per antwoord toe; elk punt staat in het logboek.
 - **De pot** (1.3.0): in een reeks gaan de punten eerst naar `Sessie.pot` (een `lopend.Lopend`) en pas als de reeks af is naar

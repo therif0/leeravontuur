@@ -9,7 +9,7 @@ Zevenmijl is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot he
 **Wiskunde**, **Taal** en **Frans** volgens de Vlaamse leerplannen, in rust: geen reclame, geen filmpjes, geen
 internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenster dat je ook met de muis bedient.
 
-**Versie 1.74.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
+**Versie 1.75.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
 
 ## In het kort
 | | |
@@ -18,7 +18,7 @@ internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenste
 | **Niveaus** | Makkelijk (een jaar lager), Normaal (het eigen leerjaar), Moeilijk en Heel moeilijk (een of twee jaar hoger) |
 | **Oefenen** | een reeks van 10, vrij oefenen, gemengd oefenen, herhalen, snelrekenen |
 | **Hulp** | een klad dat meteen meekijkt, tips met F1 (nooit het antwoord), een tweede kans, de leerstof bij elk onderwerp |
-| **Motivatie** | punten, een eigen pixel-avatar, een winkel waar je met een rekenvraag betaalt, een dagdoel met de week in het hoofdmenu, badges die je verdient, en een eiland met een dagboek: elke oefendag een bladzijde erbij |
+| **Motivatie** | punten, een eigen pixel-avatar, een winkel waar je met een rekenvraag betaalt, een dagdoel met de week in het hoofdmenu, badges die je verdient, en een dagboek met een verhaal: elke oefendag een bladzijde erbij |
 | **Ouder of leraar** | rapporten, elk antwoord met de denkfout, een kalender, export naar CSV, kinderen beheren |
 | **Privacy** | alles blijft op de computer; er wordt niets verstuurd |
 

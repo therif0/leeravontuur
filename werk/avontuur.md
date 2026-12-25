@@ -1,14 +1,12 @@
 # Avontuur: een eiland met een dagboek
 
-**Status:** in aanbouw. Fase 1, het eiland, is gebouwd in 1.56.0 (25/12/2026, na "actie" van de ontwikkelaar); fase 2, het dorp, is in aanbouw ("actie" op 25/12). De bladzijden staan in
-[avontuur-eiland.md](avontuur-eiland.md), het ontwerp van de schermen in [dagboek/](dagboek/dagboek-schermen.md). Dit is één plan uit 2 voorstellen: het
+**Status:** in aanbouw. Fase 1, het eiland, is gebouwd in 1.56.0 (25/12/2026, na "actie" van de ontwikkelaar); fase 2, het dorp, in 1.75.0 (25/12/2026). De bladzijden staan in
+[avontuur-eiland.md](avontuur-eiland.md) en [avontuur-dorp.md](avontuur-dorp.md), het ontwerp van de schermen in [dagboek/](dagboek/dagboek-schermen.md). Dit is één plan uit 2 voorstellen: het
 dagboek met een weetje per onderwerp, en het tegenvoorstel met het eiland (#332).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fase 2 op de branch `dorp` (bouwt op 1.74.0). De code voor meer gebieden en de grote kaart is klaar. De tekeningen maakt Claude Design (gevraagd op 25/12): 12 beelden, de
-  kaart van het dorp en de grote kaart. Komen ze, zet ze dan in `inhoud/dagboek.json` (`gebieden` en `zee`). De teksten staan klaar in [dagboek/dorp.json](dagboek/dorp.json).
-- **Daarna:** de tests in `tests/test_dagboek.py` (6 ervan wachten op het dorp), de woordcontrole, de schermen bekijken, CHANGELOG en versie, en pas dan een pull request.
-- **Wacht op de ontwikkelaar:** de zip met de tekeningen. De oplossing van het dorp mag in deze openbare repo staan (25/12).
+- **Nu:** fase 2 staat in een pull request (branch `dorp`, 1.75.0). Nog open van fase 2: de herkenningspunten op de kaart.
+- **Een volgend gebied** is een blok bij `gebieden` in `inhoud/dagboek.json` en een plek bij `zee`. De code hoeft niet te veranderen.
 - **Bewijs:** `python3 -m unittest tests.test_dagboek`, `python3 werk/dagboek/dagboek_demo.py controle`, en de beelden met
   `python3 docs/tools/schermafdrukken.py dagboek`.
 - **Valkuilen:** de teksten staan op 3 plaatsen (avontuur-eiland.md, `dagboek_beelden.json`, `inhoud/dagboek.json`); `controle` vergelijkt ze.
@@ -70,8 +68,7 @@ dagboek met een weetje per onderwerp, en het tegenvoorstel met het eiland (#332)
    ([avontuur-eiland.md](avontuur-eiland.md)). De tekening mag de bladzijden nog veranderen.
 1. ✔ **Eén eiland in het programma** (1.56.0): 12 bladzijden, de kaart, de regel na een reeks, de keuze voor ouder/leraar. `kern/dagboek.py` (geen scherm) en
    `inhoud/dagboek.json`; bewaard zoals de badges, dus zonder migratie.
-2. **Een tweede plaats** (het dorp met de foute klok; een pagina per dag, en daarna de grote kaart met toets `Z`), klaar **vóór** andere kinderen het krijgen: één eiland is na 12 oefendagen uit. Ook de
-   herkenningspunten.
+2. ✔ **Een tweede plaats** (1.75.0): het dorp met de foute klok, en de grote kaart (`Z`) zodra het eiland uit is. Nog niet: de herkenningspunten.
 3. **Meer afwisseling:** vraagstukken die zich op het eiland afspelen, een leestekst als gevonden brief, het huisdier dat meegaat, een eigen zin in het
    dagboek die niemand nakijkt.
 
@@ -80,6 +77,11 @@ dagboek met een weetje per onderwerp, en het tegenvoorstel met het eiland (#332)
 - Fase 0 (op papier) is overgeslagen: de ontwikkelaar zei meteen "actie". Een tekening van het testkind kan nog altijd in een volgende plaats.
 - Wacht er een bladzijde en koos het kind nog niets, dan staat er *Waar ga je nu naartoe?* in plaats van *de volgende keer*.
 - Het figuurtje op de kaart is de avatar van het kind, ook als de avatar in het hoofdmenu uit staat.
+
+## Fase 2: gebouwd (1.75.0)
+- Is een gebied uit, dan brengt de volgende oefendag de eerste bladzijde van het volgende. De telling loopt door: na dag 12 komt dag 13.
+- Zolang het eiland niet uit is, is er niets te zien van wat daarna komt: geen grote kaart en geen knop.
+- Onder de grote kaart staat wat het kind meenam: hoogstens de 2 laatste, zonder lege plaatsen en zonder telling.
 
 ## Klaar als
 - Een test bewaakt dat er tijdens een vraag niets van het eiland of het dagboek op het scherm staat.
