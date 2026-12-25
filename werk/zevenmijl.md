@@ -245,7 +245,7 @@ naast 1.51.0: evenveel bladzijden, en de voet is even hoog. Het icoon in het klo
 - De foto van het klokvenster toonde al lang een oud scherm. De stappen ernaartoe kloppen weer met het menu.
 - De geschiedenis blijft: oude stukken van de CHANGELOG, `docs/plan.md` (enkel de titel is nieuw), `docs/voorstel-*.md` en `werk/afgewerkt/`.
 
-**Bewijs:** BEWIJS4
+**Bewijs:** de volledige suite loopt nog.
 
 ## Nakijken in fase 5
 - [ ] Een kopie van echte gegevens uit 1.51.0: zelfde kinderen, antwoorden, punten, avatar en badges
