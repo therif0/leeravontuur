@@ -64,6 +64,8 @@ class TestStarten(unittest.TestCase):
         for naam, tekst in zip((NAAM, NAAM_TOETSEN), (gemaakt["leeravontuur.desktop"], gemaakt["leeravontuur-toetsen.desktop"])):
             regels = dict(r.split("=", 1) for r in tekst.splitlines() if "=" in r)
             self.assertEqual(regels["Name"], naam)
+            self.assertIn(f'sh "{WORTEL / STARTBESTANDEN["linux"]}"', regels["Exec"])     # haalt eerst de nieuwste versie op (#340)
+            self.assertEqual("--toets" in regels["Exec"], naam == NAAM_TOETSEN)
             self.assertTrue(Path(regels["Icon"]).is_absolute() and Path(regels["Icon"]).is_file(), regels["Icon"])
 
     def test_leeravontuur_toetsen(self):

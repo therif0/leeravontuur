@@ -2,6 +2,10 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.56.2 — Twee foutjes weg
+- **Windows:** het vinkje bij *juist* was paars en plakte aan het volgende woord. Nu is het gewoon groen, met een spatie erna.
+- **Linux:** wie Zevenmijl via het startmenu start, krijgt voortaan ook de nieuwste versie. Voer daarvoor nog één keer `python3 leeravontuur.py --snelkoppeling` uit.
+
 ## 1.56.1 — Een nieuwe slogan
 - Op het titelscherm staat nu: **Jij en de leerstof, zonder afleiding.** *Elke oefening een stap verder in je leeravontuur.* Zo leeft de oude naam verder, als gewoon woord.
 

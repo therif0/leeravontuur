@@ -11,7 +11,7 @@ import unicodedata
 _ASCII = {
     "─": "-", "│": "|", "┌": "+", "┐": "+", "└": "+", "┘": "+", "├": "+", "┤": "+",
     "┬": "+", "┴": "+", "┼": "+", "═": "=", "║": "|", "╭": "+", "╮": "+", "╰": "+", "╯": "+",
-    "✔": "v", "✘": "x", "●": "*", "○": "o", "◉": "@", "◷": "@", "•": "*", "·": "-", "½": "~", "›": ">",
+    "✔": "v", "✓": "v", "✘": "x", "●": "*", "○": "o", "◉": "@", "◷": "@", "•": "*", "·": "-", "½": "~", "›": ">",
     "▼": "v", "▲": "^", "▶": ">", "◀": "<", "→": ">", "←": "<", "↑": "^", "↓": "v", "×": "x",
     "█": "#", "━": "=", "╋": "#", "░": ".", "▀": '"', "▄": "_", "“": '"', "”": '"', "‘": "'", "’": "'",
     # … na een spatie, vooraan of na een teken is een gat ("0,2 is … van 1", "wij …"): in ASCII een _ (een punt leek
@@ -86,6 +86,15 @@ def naar_ascii(s):
     if s.isascii():
         return s
     return "".join(_gewoon(c) for c in s)
+
+
+# Windows Terminal toont ✔ als een emoji: paars in plaats van groen, en zo breed dat de spatie erna wegvalt (#273). ✓ is er geen.
+_WINDOWS = str.maketrans({"✔": "✓"})
+
+
+def voor_windows(s):
+    """Dezelfde tekst, zonder tekens die Windows als emoji toont. Even lang."""
+    return s.translate(_WINDOWS)
 
 
 def ascii_nodig():

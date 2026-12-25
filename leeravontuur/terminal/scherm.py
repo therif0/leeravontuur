@@ -156,6 +156,7 @@ class Scherm:
         self.ascii = tekens.ascii_nodig() if self.inst.ascii is None else self.inst.ascii
         self.c = thema.maak(self.inst.thema, self.kleuren)
         self.muis = False
+        self.windows = sys.platform == "win32" and not getattr(self.win, "nep", False)   # een test ziet overal hetzelfde beeld
         if getattr(self.win, "nep", False):
             self.muis = self.inst.muis
             return
@@ -184,8 +185,9 @@ class Scherm:
             s = tekens.oe_uitschrijven(s)   # #177: soeur, niet sour (vóór het afknippen aan de rand)
         s = s[:max(0, w - x - (1 if y == h - 1 else 0))]
         for i, stuk, op in tekens.stukken(s):  # een gemarkeerd teken (tekens.markeer): omgekeerd
+            stuk = tekens.naar_ascii(stuk) if self.ascii else tekens.voor_windows(stuk) if self.windows else stuk
             try:
-                self.win.addstr(y, x + i, tekens.naar_ascii(stuk) if self.ascii else stuk,
+                self.win.addstr(y, x + i, stuk,
                                 attr ^ curses.A_REVERSE if op else attr)
             except curses.error:
                 pass

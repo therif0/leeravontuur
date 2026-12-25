@@ -49,8 +49,7 @@ def snelkoppeling():
     if not sys.platform.startswith("linux"):
         print("Een menu-snelkoppeling maken kan voorlopig alleen op Linux.")
         return 1
-    starter = Path(__file__).resolve().parent.parent / "leeravontuur.py"
-    starter.chmod(starter.stat().st_mode | 0o111)
+    starter = Path(__file__).resolve().parent.parent / "zevenmijl-linux.sh"   # niet leeravontuur.py: dit haalt eerst de nieuwste versie op (#340)
     map_ = Path.home() / ".local" / "share" / "applications"
     map_.mkdir(parents=True, exist_ok=True)
     oud = map_ / "eenheden-oefenen.desktop"
@@ -61,7 +60,7 @@ def snelkoppeling():
     # de bestanden houden hun oude naam: zo vervangt de nieuwe snelkoppeling de oude, en staan er geen 2 in het menu
     for bestand, naam, argument in (("leeravontuur", NAAM, ""),
                                     ("leeravontuur-toetsen", NAAM_TOETSEN, " --toets")):
-        opdracht = f'python3 "{starter}"{argument}'
+        opdracht = f'sh "{starter}"{argument}'
         (map_ / f"{bestand}.desktop").write_text(
             f"[Desktop Entry]\nType=Application\nName={naam}\n"
             f"Comment=Leerprogramma van {MAKER}\n"
