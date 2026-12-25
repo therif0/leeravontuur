@@ -19,7 +19,7 @@ BLOK_B, BLOK_H = 118, 28
 TEKST_X, TEKST_B = 62, 53          # de tekst op het rechterblad
 STAP_MS = 700                      # elk beeld van de wandeling
 NAAM_OP_KAART, ONBEKEND = (255, 233), (187, 237)
-KAART, SLUIT = ("K", "kaart", ord("k")), ("Esc", "sluiten", ESC)
+KAART, ZEE, SLUIT = ("K", "kaart", ord("k")), ("Z", "de grote kaart", ord("z")), ("Esc", "sluiten", ESC)
 RICHTING = {curses.KEY_LEFT: (-1, 0), curses.KEY_RIGHT: (1, 0), curses.KEY_UP: (0, -1), curses.KEY_DOWN: (0, 1)}
 
 
@@ -80,12 +80,12 @@ class DagboekSchermen:
     def figuur(self):
         return [[k and thema.nummer(k) for k in rij] for rij in A.teken_klein(self.app.avatar_config())]
 
-    def linkerblad(self, plaats, bezocht):
+    def linkerblad(self, g, plaats, bezocht):
         vak.teken(self.s, self.y, self.x, BLOK_H, 58)
         if self.beelden:
             self.beeld(1, 1, plaats.beeld)
             return
-        for i, rij in enumerate(EK.in_tekens(self.d.gebied, 54, 20, bezocht, plaats)):
+        for i, rij in enumerate(EK.in_tekens(g, 54, 20, bezocht, plaats)):
             self.put(2 + i, 2, rij, "bold")
         self.put(23, 3, "@ = deze plaats      * = hier was je al")
         self.put(24, 3, "? = nog niet gevonden")
@@ -99,8 +99,9 @@ class DagboekSchermen:
             knoppen = [("Enter", "waar ga je naartoe?" if kiezen else "sluiten", ENTER_TOETS), KAART, SLUIT]
             if not self.begin(plaats.naam, knoppen):
                 continue
-            hier = self.d.hier
-            self.linkerblad(plaats, hier[:hier.index(plaats) + 1])
+            g = next(g for g in DB.gebieden() if plaats in g.plaatsen)
+            hier = self.d.bezocht(g)
+            self.linkerblad(g, plaats, hier[:hier.index(plaats) + 1])
             vak.teken(self.s, self.y, self.x + 58, BLOK_H, 60)
             dag = f"dag {self.d.dag(plaats)}"
             self.put(2, TEKST_X, plaats.naam, "bold")
@@ -152,9 +153,9 @@ class DagboekSchermen:
 
     # ---- de kaart -----------------------------------------------------------------------------
 
-    def teken_kaart(self, bezocht, hier, gekozen=None, dag=True, weg=None, waar=None):
+    def teken_kaart(self, g, bezocht, hier, gekozen=None, dag=True, weg=None, waar=None):
         """Het vak met de kaart. hier = waar het figuurtje staat, gekozen = de plaats met ▸ ◂."""
-        s, g = self.s, self.d.gebied
+        s = self.s
         vak.teken(s, self.y, self.x, BLOK_H, BLOK_B, g.naam)
         if self.beelden:
             self.beeld(1, 1, EK.pixels(g, bezocht, dag, weg, self.figuur(), waar or EK.staat(hier)))
@@ -167,31 +168,41 @@ class DagboekSchermen:
                     self.put(1 + p.y // 2, p.x, " ? ", thema.vakje(*ONBEKEND))
                 continue
             extra = "" if self.beelden or p is not hier else " (jij bent hier)"
-            y, x = EK.naam_plek(p, extra)
-            tekst = p.naam + extra
-            if p is gekozen:
-                self.put(1 + y, x, f"▸{tekst}◂", "cursor")
-            else:
-                self.put(1 + y, x, f" {tekst} ", thema.vakje(*NAAM_OP_KAART) if self.beelden else "bold")
-            s.zones.voeg(self.y + p.y // 2, self.x + p.x - 3, 3, 8, ("lees", p.id))
-            s.zones.voeg(self.y + 1 + y, self.x + x, 1, len(tekst) + 2, ("lees", p.id))
+            self.naam(p, p is gekozen, ("lees", p.id), extra)
+
+    def naam(self, p, gekozen, actie, extra=""):
+        """De naam van een plaats of een gebied op de kaart. Een klik op de naam of op de tekening doet hetzelfde."""
+        y, x = EK.naam_plek(p, extra)
+        tekst = p.naam + extra
+        if gekozen:
+            self.put(1 + y, x, f"▸{tekst}◂", "cursor")
+        else:
+            self.put(1 + y, x, f" {tekst} ", thema.vakje(*NAAM_OP_KAART) if self.beelden else "bold")
+        self.s.zones.voeg(self.y + p.y // 2, self.x + p.x - 3, 3, 8, actie)
+        self.s.zones.voeg(self.y + 1 + y, self.x + x, 1, len(tekst) + 2, actie)
 
     def kaart(self):
-        """De kaart met de plaatsen waar het kind al was: kies er een om ze opnieuw te lezen."""
-        s, g = self.s, self.d.gebied
-        gekozen, dag = self.d.hier[-1], True
+        """Rondkijken, te beginnen bij het gebied van de laatste bladzijde. De grote kaart geeft telkens het gebied om daarna te bekijken."""
+        g = self.d.bekend[-1]
+        while g and self.kaart_van(g) == "zee":
+            g = self.zee(g)
+
+    def kaart_van(self, g):
+        """De kaart met de plaatsen waar het kind al was: kies er een om ze opnieuw te lezen. Geeft "zee" als het de grote kaart wil."""
+        s = self.s
+        gekozen, dag, uit = self.d.bezocht(g)[-1], True, self.d.klaar(g)
         while True:
-            hier = self.d.hier
-            knoppen = [("← ↑ ↓ →", "andere plaats", None), ("Enter", "lees opnieuw", ENTER_TOETS), SLUIT]
+            hier = self.d.bezocht(g)
+            knoppen = [("← ↑ ↓ →", "andere plaats", None), ("Enter", "lees opnieuw", ENTER_TOETS), *([ZEE] if self.d.klaar(DB.gebieden()[0]) else []), SLUIT]
             if not self.begin("Kaart", knoppen):
                 continue
-            self.teken_kaart(hier, hier[-1], gekozen, dag, (hier[-2], hier[-1]) if len(hier) > 1 else None)
-            if not self.d.uit:
+            self.teken_kaart(g, hier, hier[-1], gekozen, dag, (hier[-2], hier[-1]) if len(hier) > 1 else None)
+            if not uit:
                 self.put(26, 3, g.vraag, "vraagzin")
                 if straks := self.d.gekozen:
                     tekst = f"Volgende keer: {straks.naam}"
                     self.put(26, BLOK_B - 3 - len(tekst), tekst, "bold")
-            elif self.beelden:                       # een grapje om zelf te vinden: het staat nergens op het scherm
+            elif self.beelden and g.lamp:                 # een grapje om zelf te vinden: het staat nergens op het scherm
                 y, x, h, b = EK.lamp(g)
                 s.zones.voeg(self.y + 1 + y, self.x + 1 + x, h, b, ord("l"))
             k = s.toets()
@@ -203,26 +214,71 @@ class DagboekSchermen:
                 if isinstance(k, tuple):
                     gekozen = next(p for p in hier if p.id == k[1])
                 self.bladzijde(gekozen)
-            elif k in (ord("l"), ord("L")) and self.d.uit and self.beelden:
+            elif k in (ord("z"), ord("Z")) and ZEE in knoppen:
+                return "zee"
+            elif k in (ord("l"), ord("L")) and uit and self.beelden and g.lamp:
                 dag = not dag
+
+    # ---- de grote kaart -----------------------------------------------------------------------
+
+    def teken_zee(self, gekozen=None, naar=None, waar=None):
+        """Alle gebieden waar het kind al was. naar = het gebied waar het nu naartoe vaart."""
+        z, d = DB.zee(), self.d
+        bekend = [*d.bekend, *([naar.gebied] if naar else [])]
+        plekken = [p for p in z.plekken if p.gebied in bekend]
+        van = next(p for p in plekken if p.gebied is d.bekend[-1])
+        vak.teken(self.s, self.y, self.x, BLOK_H, BLOK_B, "De zee")
+        if self.beelden:
+            self.beeld(1, 1, EK.zee(z, bekend, [g for g in bekend if d.klaar(g)], (van, naar) if naar else None, self.figuur(), waar or EK.boven(naar or van)))
+        for p in plekken:
+            self.naam(p, p is gekozen, ("gebied", p.gebied.id), "" if self.beelden or p is not (naar or van) else " (jij bent hier)")
+        return plekken
+
+    def zee(self, g):
+        """De grote kaart: kies een gebied om er opnieuw rond te kijken. Geeft het gebied, of None."""
+        gekozen = next(p for p in DB.zee().plekken if p.gebied is g)
+        while True:
+            if not self.begin("De grote kaart", [("← ↑ ↓ →", "ander gebied", None), ("Enter", "bekijk de kaart", ENTER_TOETS), SLUIT]):
+                continue
+            plekken = self.teken_zee(gekozen)
+            k = self.s.toets()
+            if k == ESC:
+                return None
+            if k in RICHTING:
+                gekozen = buur(gekozen, plekken, RICHTING[k])
+            elif k in ENTER or isinstance(k, tuple) and k[0] == "gebied":
+                return next(p.gebied for p in plekken if p.gebied.id == k[1]) if isinstance(k, tuple) else gekozen.gebied
 
     # ---- de nieuwe bladzijde ------------------------------------------------------------------
 
     def wandeling(self, van, naar):
-        """3 stille beelden: hier, halfweg, daar. Elke toets gaat verder. Zonder animaties of beelden: alleen het laatste."""
-        bezocht = self.d.hier
-        a, b = EK.staat(van), EK.staat(naar)
+        """3 stille beelden: hier, halfweg, daar. Elke toets gaat verder. Zonder animaties of beelden: alleen het laatste.
+        Naar een nieuw gebied gaat het over de grote kaart."""
+        g, bezocht = self.d.gebied, self.d.hier
+        if bezocht:
+            a, b = EK.staat(van), EK.staat(naar)
+        else:
+            plek = {p.gebied: p for p in DB.zee().plekken}
+            a, b = EK.boven(plek[self.d.bekend[-1]]), EK.boven(plek[g])
+
+        def teken(waar=None):
+            if not bezocht:
+                self.teken_zee(naar=plek[g], waar=waar)
+            elif waar:
+                self.teken_kaart(g, bezocht, van, weg=(van, naar), waar=waar)
+            else:
+                self.teken_kaart(g, [*bezocht, naar], naar, naar, weg=(van, naar))
         beweegt = self.beelden and self.app.inst.animaties
         for waar in (a, ((a[0] + b[0]) // 2, (a[1] + b[1]) // 2)) if beweegt else ():
             if self.begin("Kaart", [("Enter", "verder", ENTER_TOETS)]):
-                self.teken_kaart(bezocht, van, weg=(van, naar), waar=waar)
+                teken(waar)
                 if self.s.toets(STAP_MS) not in (NIETS, curses.KEY_RESIZE):
                     break
         while True:
             if self.begin("Kaart", [("Enter", "lees de nieuwe bladzijde", ENTER_TOETS)]):
-                self.teken_kaart([*bezocht, naar], naar, naar, weg=(van, naar))
+                teken()
                 k = self.s.toets()
-                if k in (*ENTER, ESC) or isinstance(k, tuple) and k[0] == "lees":
+                if k in (*ENTER, ESC) or isinstance(k, tuple) and k[0] in ("lees", "gebied"):
                     return
 
     def laatste_vraag(self):
@@ -231,7 +287,7 @@ class DagboekSchermen:
         while True:
             if not self.begin("De laatste bladzijde", [("Enter", "lees de laatste bladzijde", ENTER_TOETS), KAART, ("Esc", "later", ESC)]):
                 continue
-            self.linkerblad(g.eerst, self.d.hier)
+            self.linkerblad(g, g.eerst, self.d.hier)
             vak.teken(self.s, self.y, self.x + 58, BLOK_H, 60)
             self.put(8, TEKST_X, g.vraag, "vraagzin")
             self.put(11, TEKST_X, "Denk even na. Wat zag je onderweg?")
@@ -249,11 +305,11 @@ class DagboekSchermen:
         d = self.d
         if d.volgende is None and self.kiezen() is None:
             return None
-        naar, hier = d.volgende, d.hier
+        naar, gelezen = d.volgende, d.bladen
         if naar is d.gebied.laatst and not self.laatste_vraag():
             return None
-        if hier:
-            self.wandeling(hier[-1], naar)
+        if gelezen:
+            self.wandeling(gelezen[-1], naar)
         d.lees(naar)
         return self.bladzijde(naar, nieuw=True)
 

@@ -1,6 +1,6 @@
 """Het dagboek (1.56.0, werk/avontuur.md): na de eerste volle reeks van een dag komt er één bladzijde bij. Zonder curses.
 
-- De plaatsen, de verhalen en de beelden staan in inhoud/dagboek.json, per gebied (nu één: het eiland).
+- De plaatsen, de verhalen en de beelden staan in inhoud/dagboek.json, per gebied. Is een gebied uit, dan begint het volgende vanzelf, en `zee` is de grote kaart met alle gebieden.
 - **De score telt niet:** `reeks_af` weet niet eens hoe de reeks ging. Er zijn ook geen punten voor een bladzijde.
 - **Niets loopt af:** er wacht hoogstens één bladzijde, en ze blijft wachten. Wie wegblijft, verliest niets.
 - De eerste en de laatste plaats van een gebied liggen vast. Daartussen kiest het kind telkens uit 2; `laat` komt pas als er geen 2 andere
@@ -53,6 +53,8 @@ class Gebied:
     laatst: Plaats
     laat: tuple
     plaatsen: tuple
+    land: tuple               # rijen van de kaart: # = land, . = water
+    lamp: bool                # brandt er in het donker een lamp op de eerste plaats?
 
     @property
     def midden(self):
@@ -60,11 +62,37 @@ class Gebied:
         return [p for p in self.plaatsen if p not in (self.eerst, self.laatst)]
 
 
+@dataclass(frozen=True, eq=False)
+class Plek:
+    """Een gebied op de grote kaart."""
+    gebied: Gebied
+    x: int
+    y: int
+    naam_onder: int
+    tekening: tuple
+
+    @property
+    def naam(self):
+        return self.gebied.naam
+
+
+@dataclass(frozen=True, eq=False)
+class Zee:
+    """De grote kaart. Een lijn wijst van een gebied naar het licht in de verte, zodra dat gebied uit is."""
+    beeld: tuple
+    plekken: tuple
+    lijnen: dict              # {id van het gebied: ((x, y), (x, y))}
+
+
+def _tekening(d):
+    return tuple(tuple(d["kleuren"].get(c) for c in rij) for rij in d["tekening"])
+
+
 def _plaats(d):
     k = d["kaart"]
     return Plaats(d["id"], d["naam"], d["verhaal"], d["echt_waar"], tuple(d["bron"]), tuple(tuple(d["kleuren"][c] for c in rij) for rij in d["beeld"]),
                   k["x"], k["y"], k["grond"], k["letter"], k["naam_onder"], tuple(k["figuur"]),
-                  tuple(tuple(k["kleuren"].get(c) for c in rij) for rij in k["tekening"]), d.get("vraag", ""),
+                  _tekening(k), d.get("vraag", ""),
                   tuple(d["uitsnede"]) if "uitsnede" in d else None, {int(a): b for a, b in d.get("nog_uit", {}).items()}, tuple(d.get("verklapt", ())))
 
 
@@ -73,8 +101,18 @@ def gebieden():
     uit = []
     for g in json.loads(BESTAND.read_text(encoding="utf-8"))["gebieden"]:
         p = {d["id"]: _plaats(d) for d in g["plaatsen"]}
-        uit.append(Gebied(g["id"], g["naam"], g["vraag"], p[g["eerst"]], p[g["laatst"]], tuple(p[i] for i in g["laat"]), tuple(p.values())))
+        uit.append(Gebied(g["id"], g["naam"], g["vraag"], p[g["eerst"]], p[g["laatst"]], tuple(p[i] for i in g["laat"]), tuple(p.values()),
+                          tuple(g["land"]), g.get("lamp", False)))
     return tuple(uit)
+
+
+@lru_cache(maxsize=1)
+def zee():
+    d = json.loads(BESTAND.read_text(encoding="utf-8"))["zee"]
+    g = {x.id: x for x in gebieden()}
+    return Zee(tuple(tuple(d["kleuren"][c] for c in rij) for rij in d["beeld"]),
+               tuple(Plek(g[k["id"]], k["x"], k["y"], k["naam_onder"], _tekening(k)) for k in d["gebieden"]),
+               {i: tuple(map(tuple, lijn)) for i, lijn in d["lijnen"].items()})
 
 
 class Dagboek:
@@ -98,11 +136,22 @@ class Dagboek:
         gelezen = self.bladen
         return next((g for g in gebieden() if g.laatst not in gelezen), gebieden()[-1])
 
+    def bezocht(self, gebied):
+        """De gelezen bladzijden van een gebied, in volgorde."""
+        return [p for p in self.bladen if p in gebied.plaatsen]
+
     @property
     def hier(self):
-        """De gelezen bladzijden van dit gebied."""
-        g = self.gebied
-        return [p for p in self.bladen if p in g.plaatsen]
+        return self.bezocht(self.gebied)
+
+    @property
+    def bekend(self):
+        """De gebieden waar het kind al was. Het laatste is dat van de laatste bladzijde."""
+        gelezen = self.bladen
+        return [g for g in gebieden() if any(p in gelezen for p in g.plaatsen)]
+
+    def klaar(self, gebied):
+        return gebied.laatst in self.bladen
 
     @property
     def uit(self):
