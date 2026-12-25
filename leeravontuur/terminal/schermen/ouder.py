@@ -289,7 +289,8 @@ class Ouderdeel:
             if lic.geldig and lic.reden == "geldig":
                 regels += [(f"Voor:       {lic.klant or '-'}", ""), (f"Looptijd:   {licentie.looptijd(lic)}", ""),
                            (f"Kinderen:   {lic.kinderen or 'geen grens'}", ""), (f"Nummer:     {lic.nummer or '-'}", "dim")]
-            regels += [("", ""), ("Een licentiesleutel krijg je van Solve It Now. Ze begint met LA1-.", "dim")]
+            regels += [("", ""), ("Een licentiesleutel krijg je van Solve It Now. Ze begint met LA1-.", "dim"),
+                       (f"De licentie is voor thuis. Voor een school of een bedrijf: mail naar {MAILADRES}.", "dim")]
             if melding:
                 regels += [("", ""), (melding, "goed" if melding.startswith("✔") else "fout")]
             keuze = self.s.lijst_lezer(kr, regels, [("S", "sleutel invoeren", ("sleutel",)), ("Esc", "terug", ("terug",))],

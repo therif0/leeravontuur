@@ -11,6 +11,7 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 - **Geen sleutel?** Kies dan *Demo*: alles is open, maar er wordt niets bewaard.
 - **Loopt een licentie af?** Je krijgt 30 dagen vooraf een melding. Er wordt niets gewist, en de rapporten blijven te bekijken. Met een nieuwe sleutel gaat je kind verder waar het stopte.
 - Een sleutel kan ook voor altijd gelden.
+- De licentie is voor thuis, in het gezin. Voor een school, een praktijk of een bedrijf: mail naar hallo@zevenmijl.be.
 - De volledige licentietekst staat in `LICENSE`.
 
 ## 1.71.0 — Onthouden wat geen regel heeft

@@ -48,7 +48,8 @@ ontwikkelaar mag de licentie vrij veranderen.
 - ✔ **A · 0.28.1** de teksten (`LICENSE`, `LICENTIE`, titelscherm, `--versie`, README, CLAUDE.md, koers, handleiding).
 - ✔ **B · 0.29.0** `kern/ed25519.py`, `kern/licentie.py`, `tools/licentie_maken.py`, tests. Uitgeschakeld.
 - ✔ **C · 0.29.1** de demo en Ouders › Licentie, `--licentie BESTAND`. Uitgeschakeld.
-- ✔ **E · 1.72.0** de licenties aan.
+- ✔ **E · 1.72.0** de licenties aan. De ontwikkelaar (25/12): de licentie is voor thuis; een school of een bedrijf vraagt een aparte. De maanden tellen vanaf
+  de dag dat de sleutel gemaakt wordt. Er komt geen versie zonder sleutel.
 - ✔ **D · 1.7.0** de demo zonder licentie, die niets bewaart (vervangt de demo van C).
 - **Later:** gebouwde versies per systeem (Nuitka);
 
