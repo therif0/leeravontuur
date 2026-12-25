@@ -88,6 +88,15 @@ def naar_ascii(s):
     return "".join(_gewoon(c) for c in s)
 
 
+# Windows Terminal toont ✔ als een emoji: paars in plaats van groen, en zo breed dat de spatie erna wegvalt (#273). ✓ is er geen.
+_WINDOWS = str.maketrans({"✔": "✓"})
+
+
+def voor_windows(s):
+    """Dezelfde tekst, zonder tekens die Windows als emoji toont. Even lang."""
+    return s.translate(_WINDOWS)
+
+
 def ascii_nodig():
     """True als de terminal waarschijnlijk geen UTF-8 kan tonen."""
     codering = (getattr(sys.stdout, "encoding", None) or locale.getpreferredencoding(False) or "").lower()
