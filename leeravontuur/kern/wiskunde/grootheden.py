@@ -475,7 +475,7 @@ class Geld(_Grootheid):
            "winst": ("Winst en verlies", "12 ballen: kopen aan € 6, verkopen aan € 9")}
     steun = {"euro_naar_cent": "Heb je meer centen of meer euro's voor hetzelfde bedrag? Zo weet je of het maal of gedeeld door is.",
              "cent_naar_euro": "Heb je meer centen of meer euro's voor hetzelfde bedrag? Zo weet je of het maal of gedeeld door is.",
-             "wisselgeld": "Tel aan van de prijs tot wat je betaalt.",
+             "wisselgeld": "Trek de prijs af van wat je betaalt, of tel aan vanaf de prijs.",
              "samen": "Reken elke soort apart uit. Wat doe je daarna?",
              "winst": "Hoeveel win of verlies je op één stuk? En op alle stuks samen?",
              "stukken": "Begin met het grootste briefje dat past. Wat blijft er over?"}
