@@ -22,7 +22,9 @@ bladzijde van een eiland in het dagboek ([avontuur.md](avontuur.md)). Nooit in o
 - *De volgende* in het hoofdmenu wijst nooit naar deze badge, maar naar een waar het kind zelf iets voor kan doen.
 
 ## Bewijs
-BEWIJS
+- De volledige suite met de lange aapjestest is groen (146 testbestanden, 2657 tests).
+- 4000 willekeurige avatars, elk met de 8 uitdrukkingen en het kleine figuurtje: precies gelijk aan 1.51.0.
+- In tmux 120×30: een kind met 11 badges, dan de 12de. *Zevenmijl* en de laars komen er meteen bij, en de laars staat in de kast en het hoofdmenu.
 
 ## Nog te doen, bij het uitbrengen
 - [ ] `VERSIE`, `CHANGELOG.md`, `docs/testlijst.md`
