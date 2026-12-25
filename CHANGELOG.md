@@ -2,6 +2,21 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.52.0 — Leeravontuur heet nu Zevenmijl
+- **Een nieuwe naam:** *Zevenmijl*, naar de laarzen waarmee je met één stap 7 mijl ver komt. Het is hetzelfde programma, van dezelfde maker, Solve It Now.
+- **Een nieuw titelscherm:** een landschap met een gele laars en 7 mijlstenen. Druk op een toets, en de laars zet een stap.
+- **Je bent niets kwijt.** Kinderen, antwoorden, punten, avatars en badges blijven gewoon staan. Ook je toetsen en de codes van bladen en toetsen van
+  vroeger werken nog.
+- **De laars** staat ook onderaan elk afgedrukt blad, op het klokvenster en op `Zevenmijl.exe`.
+- **Voor de ouder of leraar:**
+  - Nieuwe bestanden komen in *Documenten/Zevenmijl*. Wat in *Documenten/Leeravontuur* staat, blijft daar. Het logo van de school in die map werkt nog, tot je
+    er een in de nieuwe map zet.
+  - De map met de gegevens houdt haar oude naam. Hernoem ze niet.
+  - De startbestanden heten nu `zevenmijl-win.bat` en `zevenmijl-linux.sh`. Je oude snelkoppeling blijft werken. Wil je op Linux ook de nieuwe naam en de laars in het
+    menu, voer dan nog eens `python3 leeravontuur.py --snelkoppeling` uit.
+  - Gebruik je de zip voor Windows? Die heet nu `Zevenmijl-1.52.0-Windows.zip`, met `Zevenmijl.exe` erin. Maak daarvoor een nieuwe snelkoppeling, en gooi de
+    oude map met het programma weg. De gegevens staan ergens anders en blijven.
+
 ## 1.51.0 — De tekeningen bewegen
 - **10 lessen erbij met een tekening.** Nu heeft elk van de 12 onderwerpen met *Kijk* en *Probeer* er minstens één:
   - *Een getal dat bijna rond is* — een kikker die alleen ronde sprongen maakt, en dan een stukje terugspringt.
