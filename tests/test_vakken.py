@@ -162,8 +162,11 @@ class TestIndeling(unittest.TestCase):
     def test_verdeel_tip_en_spiekbrief(self):
         links = I.oefenscherm(40, 120).links
         vraag, tip, spiek = I.verdeel(links, 12)
-        self.assertEqual((vraag.onder, tip.h, tip.onder), (tip.y, I.TIP_H, spiek.y))
+        self.assertEqual((vraag.onder, tip.h, tip.onder), (tip.y, 3, spiek.y))  # een dichte tip: één regel
         self.assertEqual(spiek.onder, links.onder)
+        for nodig in range(3, links.h - 12 - I.SPIEK_MIN + 1):  # zo hoog als de tekst, nooit een lege rij erin
+            _, tip, spiek = I.verdeel(links, 12, nodig)
+            self.assertEqual((tip.h, spiek.h), (nodig, links.h - 12 - nodig))
         self.assertIsNone(I.verdeel(links, 12, spiek=False)[2])  # een examen: geen spiekbrief
         klein = I.oefenscherm(30, 120).links
         self.assertIsNone(I.verdeel(klein, 20)[2])  # een hoge vraag: geen plaats, F1 opent hem over het hele scherm

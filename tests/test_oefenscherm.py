@@ -183,7 +183,7 @@ class TestScherm(Basis):
         """Vrij oefenen heeft geen lijst met resultaten: de regel Reeks mag daar niet op vastlopen."""
         o = ONDERWERPEN["wiskunde.cijferen.optellen"]
         scherm, _ = self.speel([*naar(o, "v")])
-        self.assertTrue(self.ergens(scherm, "╭─┤ Vrij oefenen: 0 van 0 juist ├"))
+        self.assertTrue(self.ergens(scherm, "╭─┤ Vraag 1 ├"))
 
     def test_spiekbrief_verliest_geen_letters(self):
         """Een lange regel in de spiekbrief wordt gebroken, nooit afgeknipt (ook met "▸ " ervoor)."""
@@ -359,7 +359,7 @@ class TestGewoneVraag(Basis):
 
     def test_vrij_oefenen(self):
         scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.tafels", ["0", OK, "0", OK], vorm="v")
-        self.assertTrue(self.ergens(scherm, "╭─┤ Vrij oefenen: 0 van 0 juist ├"))
+        self.assertTrue(self.ergens(scherm, "╭─┤ Vraag 1 ├"))
         self.assertEqual(len(app.opslag.antwoorden(app.kind.id)), 1)
 
     def test_examen_geen_tips_geen_tweede_kans_niets_verklappen(self):
@@ -581,7 +581,7 @@ class TestEenheden(Basis):
                 self.setUp()
                 scherm, app = self.speel_maat(menu, vorm, toetsen)
                 uit = [{k: r[k] for k in velden} for r in app.opslag.antwoorden(app.kind.id)]
-                self.assertTrue(self.ergens(scherm, "╭─┤ Vraag 1 van 10 ├") or self.ergens(scherm, "╭─┤ Vrij oefenen: "))
+                self.assertTrue(self.ergens(scherm, "╭─┤ Vraag 1 "))
                 self.assertTrue(uit)
                 zoals_vroeger(self, f"TestEenheden.test_in_vakken_en_bewaard_zoals_op_het_gewone_scherm:{menu}", uit)
 

@@ -44,9 +44,9 @@ class TestTipGaatVoor(Basis):
 
     def test_verdeel_tip(self):
         links = I.Rechthoek(2, 0, 21, 58)
-        kort = OefenScherm.verdeel_tip(None, links, 12, True, "F1 = tip 1 van 3")
+        kort = OefenScherm.verdeel_tip(links, 12, True, "F1 = tip 1 van 3")
         self.assertIsNotNone(kort[2])  # past de tip, dan blijft de Leerstof open
-        lang = OefenScherm.verdeel_tip(None, links, 12, True, "woord " * 60)
+        lang = OefenScherm.verdeel_tip(links, 12, True, "woord " * 60)
         self.assertIsNone(lang[2])
         self.assertGreater(lang[1].h, kort[1].h)
 

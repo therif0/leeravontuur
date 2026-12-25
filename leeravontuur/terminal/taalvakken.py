@@ -74,7 +74,8 @@ class TaalVakken:
         self.teken_reeks(ind, ses, nr, resultaten, vrij, goed)
         titel, niveau = self.vraag_titel(links, soort, nr, vrij, goed)
         open_ = spiek and (not bezig or getattr(o, "leerstof_tijdens_vraag", True))  # Frans: het rijtje verklapt het
-        vraag_r, tip_r, spiek_r = I.verdeel(links, min(hoogte(), links.h), bezig, open_)
+        inhoud = self.taal_tip(obj, spiek) if bezig else ("", "", "", "")
+        vraag_r, tip_r, spiek_r = self.verdeel_tip(links, min(hoogte(), links.h), open_, inhoud[2])
         if self.hulp.stil:
             vraag_r, tip_r = kader, None
         rand = obj.tab_tekst() if bezig else ""
@@ -90,8 +91,6 @@ class TaalVakken:
         vak.melding_hint(s, y, b.x, mel, obj.melding_rol, hint)
         if bezig:
             v.data["spiek_kop"] = obj.spiek_kop()  # de leerstof staat open: ▸ bij de stap van nu
-            inhoud = self.taal_tip(obj, spiek)
-            tip_r, spiek_r = self.groei_tip(tip_r, spiek_r, inhoud[2])
             if tip_r and tip_r.h >= 3:
                 self.teken_tipvak(tip_r, *inhoud)
         else:
@@ -116,12 +115,12 @@ class TaalVakken:
             tekst = regel[0] if isinstance(regel, tuple) else regel
             inhoud.append(regel if isinstance(regel, tuple) else
                           (tekst, "goed" if tekst.startswith("✔") else "fout" if tekst.startswith("✘") else "accent"))
-        y, rest = vraag_r.onder, links.onder - vraag_r.onder
-        nodig = sum(len(regels(t, links.binnen.w)) for t, _ in inhoud) + 2
-        uh = min(nodig, rest) if inhoud else 0
-        if uh >= 3:
-            self.teken_uitleg(Rechthoek(y, links.x, uh, links.w), rol, inhoud)
-        else:
-            uh = 0
-        over = rest - uh
-        return Rechthoek(y + uh, links.x, over, links.w) if spiek and over >= I.SPIEK_MIN else None
+        return self.uitleg_en_spiek(Rechthoek(vraag_r.onder, links.x, links.onder - vraag_r.onder, links.w), rol, inhoud, spiek)
+
+    def uitleg_en_spiek(self, plek, rol, inhoud, spiek):
+        """De uitleg in plek (onder Vraag), zo hoog als nodig; geeft de rechthoek van de spiekbrief eronder (of None)."""
+        if not inhoud or plek.h < 3:
+            return plek if spiek and plek.h >= I.SPIEK_MIN else None
+        _, uitleg_r, spiek_r = self.verdeel_uitleg(plek, 0, spiek, inhoud)
+        self.teken_uitleg(uitleg_r, rol, inhoud)
+        return spiek_r

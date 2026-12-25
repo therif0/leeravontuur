@@ -480,7 +480,8 @@ class GewoneVraag:
                 links, vraag_h, spiek and not rustig and getattr(o, "leerstof_tijdens_vraag", True),
                 self.taal(self.open_tip(t)))
         elif uitleg:
-            vraag_r, tip_r, spiek_r = self.verdeel_uitleg(links, vraag_h, spiek and not rustig, uitleg)
+            vraag_r, tip_r, spiek_r = self.verdeel_uitleg(links, vraag_h, spiek and not rustig, uitleg,
+                                                          getattr(v, "gestapeld", False))
         else:  # een examen, Rustig zonder tip, of niets uit te leggen: de vraag krijgt de vrije plaats
             vraag_r = ind.links
         if spiek_r and ind.klad:  # de Leerstof over de hele breedte; het klad stopt erboven (#127)

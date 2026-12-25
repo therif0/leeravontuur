@@ -670,8 +670,8 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   Speurneus (`"speur"`, `SpeurInvoer`) en Schatten en controleren (`"keuze"`, `KeuzeInvoer`) gaan door dezelfde lus
   (`INVOER[v.invoer]`) en worden getekend door `teken_keuzevraag`: het verhaal en `vak_regels` in Vraag, Stappen alleen
   bij de Speurneus (`SpeurInvoer.stappen_regels`; een klik op stap 1 = de actie `("terug",)` = Backspace), zonder
-  Stappen krijgt het maatje de hele kolom (`vraagstuk_indeling(klad=False, stappen=...)`). Een lange tip groeit in de
-  spiekbrief (`groei_tip`); na het nakijken is de uitleg zo hoog als nodig (tot `UITLEG_H`).
+  Stappen krijgt het maatje de hele kolom (`vraagstuk_indeling(klad=False, stappen=...)`). Tip en de uitleg na het
+  nakijken zijn op elk vraagscherm zo hoog als hun tekst (`indeling.verdeel`, 1.58.1); de spiekbrief krijgt de rest, en wijkt als ze niet samen passen.
   Zinsdelen (`"zinsdelen"`, `ZinsdelenInvoer`, fase 6a) gaat door dezelfde lus (de Oefenaar zet `tweede_kans` en
   `spiekbrief_aan` op het object) en wordt getekend door `TaalVakken.teken_taal` (`terminal/taalvakken.py`). Het
   object geeft de stukken: `opdracht_regels`, `teken_zin(..., x0, breed)` (met `breed` breekt de zin af, 3 rijen per

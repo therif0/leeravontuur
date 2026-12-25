@@ -85,8 +85,8 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
 
     def vraag_titel(self, links, soort, nr, vrij, goed):
         """De titel van het vak Vraag (de hoeveelste vraag) en rechts in de rand het niveau."""
-        titel = (f"Vrij oefenen: {self.vrij_goed + bool(goed)} van {self.vrij_aantal + (goed is not None)} juist"
-                 if vrij else f"Vraag {nr + 1} van {self.totaal}")
+        # vrij oefenen: de score staat al in het vak erboven (teken_reeks)
+        titel = f"Vraag {self.vrij_aantal + 1}" if vrij else f"Vraag {nr + 1} van {self.totaal}"
         niveau = soort.split(" · ")[-1]  # het onderwerp staat al in de broodkruimel
         if self.toon_soort and not vrij:
             # Gemengd oefenen: dezelfde broodkruimel voor elke vraag, dus het thema · het onderwerp in de rand; past
@@ -250,21 +250,26 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
         eerst zijn lege rijen en dan de hint voor op, nooit de vraag zelf (PDCA 2: de klok, Venndiagram, grafieken)."""
         return max(3, 2 + len(regels(tekst, I.Rechthoek(0, links.x, 3, links.w).binnen.w))) if tekst else 3
 
-    def verdeel_tip(self, links, vraag_h, spiek, tekst):
-        """Tijdens de vraag: Vraag, Tip en Spiekbrief. Past een open tip niet in het vak, dan wijkt de Spiekbrief, net
-        als bij de uitleg: de tip waar het kind om vroeg, gaat voor (PDCA 1: bij cijferen was ze in het kleinste venster één rij)."""
-        vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, True, spiek)
-        if spiek_r and tekst and len(regels(tekst, tip_r.binnen.w)) > tip_r.h - 2:
-            return I.verdeel(links, vraag_h, True, False)
-        return vraag_r, tip_r, spiek_r
+    @staticmethod
+    def verdeel_tip(links, vraag_h, spiek, *teksten):
+        """Tijdens de vraag: Vraag, Tip en Spiekbrief. teksten = wat er in Tip komt, de volledigste eerst: de eerste die
+        naast de Spiekbrief past, telt. Een dichte tip is dus één regel, en na F1 groeit het vak."""
+        for tekst in teksten or ("",):
+            uit = I.verdeel(links, vraag_h, OefenScherm.tip_rijen(links, tekst), spiek)
+            if uit[2]:
+                break
+        return uit
 
-    def verdeel_uitleg(self, links, vraag_h, spiek, uitleg):
-        """Na het nakijken: Vraag, de uitleg en de Spiekbrief. Past de uitleg niet naast de Spiekbrief, dan wijkt de
-        Spiekbrief: wat er misging, gaat voor (0.37.1; vroeger bleef er bij een hoog model één rij "…" over)."""
-        vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, False, spiek)
-        if spiek_r and len(uitleg_regels(uitleg, tip_r.binnen.w)) > tip_r.h - 2:
-            return I.verdeel(links, vraag_h, False, False)
-        return vraag_r, tip_r, spiek_r
+    @staticmethod
+    def verdeel_uitleg(links, vraag_h, spiek, uitleg, gestapeld=False):
+        """Na het nakijken: Vraag, de uitleg en de Spiekbrief. gestapeld: breuken zoals op papier (teken_uitleg), als de
+        Spiekbrief er plaats voor laat."""
+        rijen = uitleg_regels(uitleg, links.binnen.w)
+        nodig = 2 + len(rijen)
+        if gestapeld:
+            hoog = 2 + sum(len(BR.stapel(tekst)) for tekst, _ in rijen)
+            nodig = max(nodig, min(hoog, links.h - vraag_h - (I.SPIEK_MIN if spiek else 0)))
+        return I.verdeel(links, vraag_h, nodig, spiek)
 
     def teken_uitleg(self, r, rol, uitleg, gestapeld=False):
         """Na het nakijken: "Wat ging er mis?" (of "Goed!") met de uitleg. Past ze niet, dan blader je

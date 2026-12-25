@@ -18,7 +18,7 @@ GRENS_B, GRENS_H = BESTE    # de beste maat: tot hier groeien de vakken mee
 REEKS_H = 3                  # het vak Reeks
 MAATJE_B, MAATJE_H = 20, 11  # de kolom van het maatje; zijn vak: 8 rijen pixels, het tekstje en de rand
 KLAD_MIN, KLAD_MAX = 24, 34  # de kolom van het klad: zoveel kolommen moeten over zijn, en hoogstens zo breed
-TIP_H, UITLEG_H = 6, 14      # het vak Tip (tijdens de vraag) en de uitleg (na het nakijken): hoogstens zo hoog
+LEEG_MAX = 14                # zonder spiekbrief: zo hoog mag Tip of de uitleg worden om de kolom te vullen
 SPIEK_MIN = 6                # de spiekbrief komt onderaan als er zoveel rijen over zijn (met de rand: 4 regels tekst)
 SPIEK_BLADEN = 3             # past de hele Leerstof niet in zoveel pagina's: alleen het stuk van de vraag
 BINNEN_X = 3                 # tekst in een vak: de rand, dan twee spaties
@@ -90,17 +90,16 @@ def oefenscherm(h, w, maatje=True, klokvenster=False, klad=False, vraag_b=36):
     return Oefenscherm(b, reeks, Rechthoek(onder, b.x, hoog, links_b), klad_r, m)
 
 
-def verdeel(links, vraag_h, bezig=True, spiek=True):
-    """De kolom links: Vraag (vraag_h rijen, met de rand), daaronder Tip (of de uitleg na het nakijken) en, als er
-    plaats is, de Spiekbrief tot onderaan. Geeft (vraag, tip, spiek of None)."""
+def verdeel(links, vraag_h, nodig=3, spiek=True):
+    """De kolom links: Vraag (vraag_h rijen, met de rand), daaronder Tip (of de uitleg na het nakijken), zo hoog als haar
+    tekst (nodig rijen, met de rand), en de Spiekbrief met alles wat overblijft. Past dat niet samen, dan wijkt de Spiekbrief: de
+    tip waar het kind om vroeg en wat er misging, gaan voor. Geeft (vraag, tip, spiek of None)."""
     vraag = Rechthoek(links.y, links.x, vraag_h, links.w)
-    rest = links.onder - vraag.onder
-    th = min(rest, TIP_H if bezig else UITLEG_H)
-    if not spiek:  # geen spiekbrief (een examen): een groot scherm krijgt geen groot leeg vak
-        th = min(rest, 8 if bezig else UITLEG_H)
-    elif rest - th < SPIEK_MIN:  # te weinig plaats: de tip krijgt 3 rijen, de spiekbrief de rest
-        th = max(3, rest - SPIEK_MIN) if rest >= 3 + SPIEK_MIN else rest
+    rest, nodig = links.onder - vraag.onder, max(3, nodig)
+    open_ = spiek and rest - nodig >= SPIEK_MIN
+    if open_:
+        th = nodig
+    else:  # zonder spiekbrief tot onderaan, maar een groot scherm krijgt geen groot leeg vak
+        th = rest if rest <= LEEG_MAX else min(rest, max(8, nodig))
     tip = Rechthoek(vraag.onder, links.x, th, links.w)
-    sh = links.onder - tip.onder
-    sp = Rechthoek(tip.onder, links.x, sh, links.w) if spiek and sh >= SPIEK_MIN else None
-    return vraag, tip, sp
+    return vraag, tip, Rechthoek(tip.onder, links.x, rest - th, links.w) if open_ else None
