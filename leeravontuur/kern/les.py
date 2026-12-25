@@ -82,7 +82,7 @@ class Woordregel(Regel):
     is_woord = True
 
     def past(self, teken):
-        return teken.isalpha() or teken in "'’-"
+        return teken.isalpha() or teken in "'’-. "
 
     def kijk_na(self, tekst):
         return "" if _kaal(tekst) in (_kaal(self.getal), _kaal(self.getal, True)) else KIJK_ERBOVEN
@@ -98,6 +98,11 @@ def met_gat(tekst, uitleg, gat):
 def met_keuze(voor, keuze, na, uitleg, keuzes):
     """Een regel waar het kind kiest."""
     return Keuzeregel(f"{voor}{keuze}{na}", uitleg, (len(voor), len(voor) + len(keuze)), uitleg, tuple(keuzes))
+
+
+def zonder_voorbeeld(tekst):
+    """Een regel van het blad zonder het voorbeeld dat er ver achter staat: "Op een s-klank alleen '.     Klaas' fiets"."""
+    return re.split(r"(?<=\S) {3,}(?=\S)", tekst)[0]
 
 
 def _kaal(tekst, zonder_trema=False):
@@ -370,7 +375,7 @@ def voorbeeld(o, soort, leerjaar, vorige=None, rng=random, door_elkaar=False):
         soort = rng.choice([s for s, _, _ in soorten(o, leerjaar)])
     vermijd, leden = (vorige.vraag.sleutel,) if vorige else (), _leden(o, soort, leerjaar)
     nu = o.les_soort(vorige.vraag) if vorige else None
-    lid = leden[(leden.index(nu) + 1) % len(leden)] if nu in leden else leden[0]
+    lid = rng.choice(leden) if door_elkaar else leden[(leden.index(nu) + 1) % len(leden)] if nu in leden else leden[0]
     p = o.les_parameters(o.parameters(o.jaar_voor(leerjaar)), lid)
     for _ in range(POGINGEN):
         v = o.maak(leerjaar, vermijd=vermijd, rng=rng, data=o.les_data(lid), p=p)

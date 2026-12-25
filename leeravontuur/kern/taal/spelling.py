@@ -21,6 +21,7 @@ Hoofdletters en leestekens (T4) heeft zinnen in plaats van woorden: zie het blok
 """
 
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -207,6 +208,12 @@ def gatwoord(w):
     woord = w["antwoord"]
     keuzes = tuple(sorted((goed, fout), key=len))
     return woord[:begin] + GAT + woord[begin + lengte:], goed, keuzes
+
+
+def gatvraag(w):
+    """"de kra_  (b of p?)": het lidwoord zegt welk woord."""
+    gat_, _, keuzes = gatwoord(w)
+    return f"{w.get('lidw', '')} {gat_}  ({' of '.join(keuzes)}?)".strip()
 
 
 def _lettergreep_fouten(w):
@@ -572,10 +579,10 @@ REGEL_OP_BLAD = {
     "el": {**dict.fromkeys(("d", "t", "b", "p", "g"), "Maak het woord langer"), "cht": "Vóór een t", "ds": "Komt het"},
     "ei": {"ei": "ei (", "ij": "ij (", "au": "au:", "ou": "ou:"},
     "dk": {"ig": "-ig", "lijk": "-lijk", "heid": "-heid", "voorvoegsel": "be-"},
-    "tk": {"bezit_apostrof": "Bezit op", "bezit_s": "Anders alleen", "bezit_sklank": "Op een s-klank", "weglating": "Er valt iets",
-           "accent": "crêpe", "trema": "De klinkers", "koppelteken": "Klinkers botsen", "aardrijkskunde": "Samengestelde",
-           "afkorting": "Voluit", "initiaal": "Letter per letter"},
-    "lw": {"c_s": "s als c", "c_k": "k als c", "cc_k": "k als c", "cc_ks": "ks als", "x": "ks als", "ch_sj": "sj als", "ge_zj": "zj als",
+    "tk": {"bezit_apostrof": "Bezit op", "bezit_s": "Bezit op iets", "bezit_sklank": "Bezit op een", "weglating": "Er valt iets",
+           "accent": "Klemtoon", "trema": "Klinkers apart", "koppelteken": "Klinkers botsen", "aardrijkskunde": "Naam uit",
+           "afkorting": "Voluit", "initiaal": "Letter per letter", "letterwoord": "Als woord"},
+    "lw": {"a_open": "lange a", "er": "ee als", "e_accent": "ee als", "c_s": "s als c", "c_k": "k als c", "cc_k": "k als c", "cc_ks": "ks als", "x": "ks als", "ch_sj": "sj als", "ge_zj": "zj als",
            "j_zj": "zj als", "eau": "o als eau", "ou_oe": "oe als", "i": "ie als", "y": "ie als", "th": "t als th", "q": "kw als",
            **dict.fromkeys(("tie", "teit", "eum", "ium"), "-tie"), **dict.fromkeys(("isch", "air", "ieel", "iaal", "eaal", "ueel"), "-isch")},
 }
@@ -672,29 +679,32 @@ SPIEKBRIEF = {
     "tk": [
         ("Trema, apostrof, koppelteken", "accent"), ("", ""),
         ("APOSTROF", "accent"),
-        ("  Bezit op a, i, o, u, y: 's.     Nora's jas", ""),
-        ("  Anders alleen -s.               Jans fiets", ""),
-        ("  Op een s-klank alleen '.        Klaas' fiets", ""),
-        ("  Er valt iets weg.               's ochtends, m'n", ""),
-        ("ACCENT", "accent"), ("  crêpe, première, privé", ""),
-        ("TREMA", "accent"), ("  De klinkers lees je apart.      egoïst, Israël", ""),
+        ("  Bezit op a, i, o, u, y: 's.          Nora's jas", ""),
+        ("  Bezit op iets anders: alleen -s.     Jans fiets", ""),
+        ("  Bezit op een s-klank: alleen '.      Klaas' fiets", ""),
+        ("  Er valt iets weg: een apostrof.      's ochtends, m'n", ""),
+        ("ACCENT", "accent"), ("  Klemtoon, andere klank: accent.      crêpe, privé", ""),
+        ("TREMA", "accent"), ("  Klinkers apart lezen: een trema.     egoïst, Israël", ""),
         ("KOPPELTEKEN", "accent"),
-        ("  Klinkers botsen.                foto-album, mee-eten", ""),
-        ("  Samengestelde namen.            Zuid-Amerika", ""),
+        ("  Klinkers botsen: koppelteken.        foto-album", ""),
+        ("  Naam uit 2 stukken: koppelteken.     Zuid-Amerika", ""),
         ("AFKORTINGEN", "accent"),
-        ("  Voluit lezen: punt.             vb., nl., tel.", ""),
-        ("  Letter per letter: geen punt.   pc, gsm, btw", ""),
+        ("  Voluit lezen: een punt.              vb., nl., tel.", ""),
+        ("  Letter per letter: geen punt.        pc, gsm, btw", ""),
+        ("  Als woord lezen: geen punt.          vip, laser", ""),
     ],
     "lw": [
         ("Leenwoorden", "accent"), ("", ""),
         ("LEENWOORDEN", "accent"),
         ("  Uit een andere taal: schrijf niet wat je hoort.", ""),
+        ("  lange a als één a         farao, opera", ""),
         ("  s als c (vóór e, i)       precies, cinema, cel", ""),
         ("  k als c                   clown, cultuur, cabine", ""),
         ("  ks als x of cc            maximum, accessoire", ""),
         ("  sj als ch                 chalet, parachute", ""),
         ("  zj als ge of j            reportage, collage", ""),
         ("  o als eau                 tableau", ""),
+        ("  ee als er of é            diner, logé", ""),
         ("  oe als ou                 bouillon, mousse", ""),
         ("  ie als i of y             mini, sushi, teddy", ""),
         ("  t als th                  methode, sympathiek", ""),
@@ -1069,7 +1079,7 @@ class Spelling(Onderwerp):
         if w is None:
             w = rng.choice([x for x in self.woorden(p) if regel and x["regel"] == regel] or self.woorden(p))
         if regel and vorm:             # een voorbeeld in de Leerstof
-            return self.vraag(w, vorm, p, rng)
+            return self.vraag(w, self.les_vraagvorm(w), p, rng)
         vormen = [f for f in p["vormen"] if past(self.soort, w, p, f)]
         if p.get("foutenjager_op_tien") and "foutenjager" in vormen and rng.random() < p["foutenjager_op_tien"] / 10:
             vorm = "foutenjager"
@@ -1096,12 +1106,11 @@ class Spelling(Onderwerp):
             return Vraag(self.id, sleutel, zin.tekst, goed, "", d, invoer="spellingstappen", model=zin,
                          verwacht_tekst=goed)
         if vorm == "gat":
-            gat_, letters, keuzes = gatwoord(w)
+            letters = gatwoord(w)[1]
             if w.get("basis"):        # bomen of bommen: allebei een woord
-                voor = f"{w['basis']} → {w['doel']} "
-            else:                     # "de kra_": het lidwoord zegt welk woord (krab, geen krap)
-                voor = f"{w['lidw']} " if w.get("lidw") else ""
-            tekst = f"{voor}{gat_}  ({' of '.join(keuzes)}?)"
+                tekst = f"{w['basis']} → {w['doel']} {gatvraag(w)}"
+            else:
+                tekst = gatvraag(w)
             if p.get("stap_voor_stap") and met_stap(self.soort, w):
                 return Vraag(self.id, sleutel, tekst, letters, "", d, invoer="spellingstappen", verwacht_tekst=goed)
             return Vraag(self.id, sleutel, tekst, letters, "", d, invoer="spelling", verwacht_tekst=goed,
@@ -1184,10 +1193,17 @@ class Spelling(Onderwerp):
     def les_data(self, soort):
         return {"regel": soort, "vorm": "typ"}
 
+    def les_vraagvorm(self, w):
+        """De vorm van de vraag achter een voorbeeld."""
+        return "typ"
+
+    def les_zinnen(self, w):
+        """(de vraag, de zin met het juiste woord op _, het woord waar je naar kijkt) van een voorbeeld."""
+        return self.typ_tekst(w) + " ?", self.typ_tekst(w).rpartition("→ ")[2] + " _", w["woord"]
+
     def les_regels(self, v, p):
         w = self.w(v)
-        return SL.regels(self.soort, w, juist(w), self.typ_tekst(w) + " ?", self.typ_tekst(w).rpartition("→ ")[2], self.spiekbrief(),
-                         REGEL_OP_BLAD[self.soort], self.les_soorten(p))
+        return SL.regels(self.soort, w, juist(w), *self.les_zinnen(w), self.spiekbrief(), REGEL_OP_BLAD[self.soort], self.les_soorten(p))
 
     def regels_vanaf(self, v):
         return licht.NA_HULP if self.soort in REGEL_IS_HULP else licht.NAGEKEKEN
@@ -1228,6 +1244,16 @@ class Lettergreep(Spelling):
     naam = "Open en gesloten lettergreep"
     omschrijving = "bomen of bommen? verenkelen en verdubbelen"
     soort = "lg"
+    les = SL.lessen("lg", SPIEKBRIEF["lg"], REGEL_OP_BLAD["lg"])
+    steun = dict.fromkeys(REGEL_UITLEG["lg"], SL.STEUN["lg"])
+
+    def les_vraagvorm(self, w):
+        return "gat"
+
+    def les_zinnen(self, w):
+        if w.get("basis"):
+            return f"{w['basis']} → {w['doel']} ?", f"{w['doel']} _", w["basis"].split()[-1]
+        return gatvraag(w), "_", gatwoord(w)[0]
 
     def typ_tekst(self, w):
         return f"{w['basis']} → {w['doel']}"
@@ -1248,12 +1274,20 @@ class _MetGat(Spelling):
             return f"Welke schrijfwijze past? {zin}"
         return w.get("vraag") or "Welke schrijfwijze is juist?"
 
+    def les_vraagvorm(self, w):
+        return "gat" if "gat" in w else "kies"
+
+    def les_zinnen(self, w):
+        return gatvraag(w), f"{w.get('lidw', '')} _".strip(), gatwoord(w)[0]
+
 
 class Eindletters(_MetGat):
     id = "taal.spelling.eindletters"
     naam = "d/t, b/p, ch/g aan het eind"
     omschrijving = "maak het woord langer: hond → honden, web → webben"
     soort = "el"
+    les = SL.lessen("el", SPIEKBRIEF["el"], REGEL_OP_BLAD["el"])
+    steun = dict.fromkeys(REGEL_UITLEG["el"], SL.STEUN["el"])
 
     def typ_tekst(self, w):
         return f"twee {w['verlengd']} → één" if w["lang"] == "twee" else f"{w['lang']} {w['verlengd']} → ik"
@@ -1271,6 +1305,8 @@ class DoffeKlank(_MetGat):
     naam = "De doffe klank (-ig, -lijk)"
     omschrijving = "-ig, -lijk, -heid en be-, ge-, ver-"
     soort = "dk"
+    les = SL.lessen("dk", SPIEKBRIEF["dk"], REGEL_OP_BLAD["dk"])
+    steun = dict.fromkeys(REGEL_UITLEG["dk"], SL.STEUN["dk"])
 
 
 MEERVOUD = Meervoud()
@@ -1283,6 +1319,20 @@ class Tekens(_MetGat):
     naam = "Trema, apostrof, koppelteken"
     omschrijving = "Mila's, ruïne, zee-egel, één, bv. en tv"
     soort = "tk"
+    les = SL.lessen("tk", SPIEKBRIEF["tk"], REGEL_OP_BLAD["tk"])
+    steun = dict.fromkeys(REGEL_UITLEG["tk"], SL.STEUN["tk"])
+
+    def les_zinnen(self, w):
+        typ, goed = w.get("typ"), juist(w)
+        if typ and "___" in typ:         # de sleutel van papa = ___ sleutel
+            return typ, typ.rpartition("= ")[2].replace("___", "_"), _gat_delen(w["gat"])[0]
+        if typ:                          # zee + egel =
+            return typ + " ?", "_", typ.removesuffix(" =").partition(",")[0]
+        if "gat" in w:
+            betekent = re.search(r"\(= .*\)", w.get("vraag", ""))
+            return gatvraag(w) + (f"  {betekent[0]}" if betekent else ""), "_", gatwoord(w)[0]
+        keuzes = " of ".join(sorted((goed, foute_vormen(self.soort, w)[0][0])))
+        return f"{keuzes}?", "_", keuzes
 
     def typ_tekst(self, w):
         """"de jas van Mila = ___ jas. Wat komt op ___?" (het antwoordvak staat achteraan)."""
@@ -1294,6 +1344,8 @@ class Leenwoorden(_MetGat):
     naam = "Leenwoorden"
     omschrijving = "cadeau, chauffeur, cirkel, logisch: niet schrijven wat je hoort"
     soort = "lw"
+    les = SL.lessen("lw", SPIEKBRIEF["lw"], REGEL_OP_BLAD["lw"])
+    steun = dict.fromkeys(REGEL_UITLEG["lw"], SL.STEUN["lw"])
 
     def tips(self, v):
         """De tweede tip noemt de klank van dit woord (de Leerstof heeft de hele tabel)."""

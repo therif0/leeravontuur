@@ -7,7 +7,7 @@ voor het vervagen bij de andere 11, voor *Speel* en voor *Speel* bij de andere 1
 - **Nu:** *Kijk* en *Probeer* zijn gebouwd voor alle 12 onderwerpen (1.35.0 en 1.50.0), 15 lessen met een tekening die beweegt
   en oplicht (1.51.0). Fase 2 en 3 (vervagen) draaien bij alle 12 onderwerpen (1.39.0 en 1.54.0): het testkind deed het heel goed met *Slim × en :*.
   Fase 4, *Speel*, bij *Slim × en : (splitsen)* (1.55.0) en bij de andere 11 (1.57.0). **Gestopt:** kijken wat het testkind ermee doet.
-- **Fase 5:** "actie" voor alle delen (25/12), na elkaar, zonder stop. 5a = 1.61.1. 5b = 1.62.0. 5c = 1.63.0 en 1.64.0. Daarna 5d.
+- **Fase 5:** "actie" voor alle delen (25/12), na elkaar, zonder stop. 5a = 1.61.1. 5b = 1.62.0. 5c = 1.63.0 en 1.64.0. 5d = 1.65.0 (Spelling), daarna Werkwoordspelling, de andere van Taal en Frans.
 - **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/tekeningen/`, `terminal/tekening.py`,
   `Onderwerp.les_tekening` (de tekeningen); `kern/vervagen.py`, `Onderwerp.steun` (fase 2);
   `tests/test_les.py`, `tests/test_tekeningen.py`, `tests/test_vervagen.py`.
@@ -224,6 +224,12 @@ vrij kleuren. Elke vraag van Spelling bewaart nu al welke regel ze oefent.
 - Het voorbeeld naast een vraag heeft dezelfde vorm als de vraag (`les_vorm`). "Verklapt het antwoord niet" gaat voor.
 - Geen regels, wel een geheugensteuntje: de spin, *som/product*, het verhaaltje bij de tafels, de Foutenjager en wat je op een tekening afleest.
 - Bij *Cijferen* neemt het rooster veel plaats in: de leerstof staat er alleen op een groot scherm onder de vraag.
+
+### 5d: eerste deel gebouwd (1.65.0)
+- *Open en gesloten lettergreep*, *Eindletters*, *Doffe klank*, *Trema, apostrof, koppelteken*, *Leenwoorden*. De tabel staat in `kern/taal/spelling_les.py`.
+- Bij *Eindletters* maakt het kind het woord eerst langer (*twee honden*) en kiest dan de letter die het hoort.
+- Er staan hoogstens 7 regels om uit te kiezen. Woorden zonder regel (*pech*, *chaos*) hebben geen les, alleen het geheugensteuntje.
+- *ei/ij, au/ou* hoort bij vorm E (5f). *Hoofdletters en leestekens* werkt met zinnen: dat komt bij vorm D (5e).
 
 ### 5 vormen
 | Vorm | Onderwerpen | Hoe vervaagt ze? | Kijk en Probeer |

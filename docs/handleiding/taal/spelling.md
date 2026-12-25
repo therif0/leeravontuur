@@ -460,20 +460,21 @@ LEESTEKENS
 Trema, apostrof, koppelteken
 
 APOSTROF
-  Bezit op a, i, o, u, y: 's.     Nora's jas
-  Anders alleen -s.               Jans fiets
-  Op een s-klank alleen '.        Klaas' fiets
-  Er valt iets weg.               's ochtends, m'n
+  Bezit op a, i, o, u, y: 's.          Nora's jas
+  Bezit op iets anders: alleen -s.     Jans fiets
+  Bezit op een s-klank: alleen '.      Klaas' fiets
+  Er valt iets weg: een apostrof.      's ochtends, m'n
 ACCENT
-  crêpe, première, privé
+  Klemtoon, andere klank: accent.      crêpe, privé
 TREMA
-  De klinkers lees je apart.      egoïst, Israël
+  Klinkers apart lezen: een trema.     egoïst, Israël
 KOPPELTEKEN
-  Klinkers botsen.                foto-album, mee-eten
-  Samengestelde namen.            Zuid-Amerika
+  Klinkers botsen: koppelteken.        foto-album
+  Naam uit 2 stukken: koppelteken.     Zuid-Amerika
 AFKORTINGEN
-  Voluit lezen: punt.             vb., nl., tel.
-  Letter per letter: geen punt.   pc, gsm, btw
+  Voluit lezen: een punt.              vb., nl., tel.
+  Letter per letter: geen punt.        pc, gsm, btw
+  Als woord lezen: geen punt.          vip, laser
 ```
 <!-- /auto -->
 
@@ -485,12 +486,14 @@ Leenwoorden
 
 LEENWOORDEN
   Uit een andere taal: schrijf niet wat je hoort.
+  lange a als één a         farao, opera
   s als c (vóór e, i)       precies, cinema, cel
   k als c                   clown, cultuur, cabine
   ks als x of cc            maximum, accessoire
   sj als ch                 chalet, parachute
   zj als ge of j            reportage, collage
   o als eau                 tableau
+  ee als er of é            diner, logé
   oe als ou                 bouillon, mousse
   ie als i of y             mini, sushi, teddy
   t als th                  methode, sympathiek

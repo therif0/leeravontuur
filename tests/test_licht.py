@@ -79,7 +79,7 @@ class TestKern(unittest.TestCase):
 
 
 class TestSpelling(unittest.TestCase):
-    ZONDER_PLAATS = {"tk": {"letterwoord"}, "el": {"ch"}, "lw": {"a_open", "er", "e_accent", "grieks"}}
+    ZONDER_PLAATS = {"el": {"ch"}, "lw": {"grieks"}}
 
     def test_elke_regel_heeft_zijn_plaats_op_het_blad(self):
         for soort, op_blad in SP.REGEL_OP_BLAD.items():
