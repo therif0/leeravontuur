@@ -8,9 +8,11 @@ import math
 from decimal import Decimal as D
 
 from ..getal import fmt, fmt_groot
-from ..les import Keuzeregel, Regel, vraagtekst
+from ..les import Regel, met_gat as _r, met_keuze as _k, vraagtekst
+from . import les_bewerkingen, les_getallen
 
 TEKENS = "<", ">", "="
+VORM = "vorm", "richting", "vraag", "delen", "veelvoud", "terug", "na"   # wat er in v.data zegt hoe de vraag in elkaar zit
 
 
 class MetRegels:
@@ -18,18 +20,15 @@ class MetRegels:
 
     def les_regels(self, v, p):
         maak = REGELS.get(self.id)
-        return [Regel(vraagtekst(v)), *maak(v)] if maak else None
+        return [Regel(self.les_vraag(v)), *maak(v)] if maak else None
 
+    def les_vraag(self, v):
+        """De vraag boven het voorbeeld."""
+        return vraagtekst(v)
 
-def _r(tekst, uitleg, gat):
-    """Een regel met een gat op de plaats van §. gat = wat het kind daar invult."""
-    van, gat = tekst.index("§"), str(gat)
-    return Regel(tekst.replace("§", gat), uitleg, (van, van + len(gat)), uitleg)
-
-
-def _k(voor, keuze, na, uitleg, keuzes):
-    """Een regel waar het kind kiest."""
-    return Keuzeregel(f"{voor}{keuze}{na}", uitleg, (len(voor), len(voor) + len(keuze)), uitleg, tuple(keuzes))
+    def les_vorm(self, v):
+        d = v.data
+        return (*(w for w in map(d.get, VORM) if not isinstance(w, list)), "vormen" in d)
 
 
 # ---- breuken ---------------------------------------------------------------------------------------------------
@@ -152,6 +151,7 @@ def _afronden(v):
 
 
 REGELS = {
+    **les_getallen.REGELS, **les_bewerkingen.REGELS,
     "wiskunde.breuken.herkennen": _herkennen,
     "wiskunde.breuken.gelijkwaardig": _gelijkwaardig,
     "wiskunde.breuken.vergelijken": _vergelijken,

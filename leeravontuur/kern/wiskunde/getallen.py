@@ -52,6 +52,12 @@ LEES_TIPS = {
 }
 
 
+RELATIE_LES = {"relatie": ("Keer, meer en minder", "7 500 is … keer 2 500"), "stap": ("Een stap meer of minder", "8 T minder dan 410")}
+RELATIE_STEUN = {"relatie": "Is het getal dat je zoekt groter of kleiner? Reken je met keer, of met meer en minder?",
+                 "spin": "Elke regel moet het getal in het midden geven. Is het lege getal dan groter of kleiner?",
+                 "stap": "Hoeveel is 1 H, 1 T of 1 D? Is het getal dat je zoekt groter of kleiner?"}
+
+
 def _met_nullen(rng, cijfers):
     """Een natuurlijk getal met `cijfers` cijfers en liefst nullen ertussen (daar zit de denkfout: 4 070)."""
     tekst = str(rng.randint(1, 9)) + "".join(str(rng.randint(1, 9)) if rng.random() < 0.45 else "0"
@@ -101,6 +107,18 @@ class Plaatswaarde(_Getallen):
     naam = "Plaatswaarde"
     spiek_kop = "PLAATSWAARDE"
     omschrijving = "elk cijfer, lezen en schrijven, miljoen"
+    les = {("cijfer", "waarde"): ("Plaats en waarde", "de 4 in 8 043"),
+           ("samenstellen", "herstructureren"): ("Een getal samenstellen", "4 H + 13 T + 5 E"),
+           ("schrijven", "lezen"): ("Getallen in woorden", "4 070 = vierduizend zeventig"),
+           "miljoen": ("Miljoen en miljard", "2,5 miljoen"), "romeins": ("Romeinse cijfers", "XIV = 14"), **RELATIE_LES}
+    steun = {"cijfer": "Welke plaats vraagt men? Tel vanaf de eenheden.",
+             "waarde": "Op welke plaats staat dat cijfer? Hoeveel is 1 op die plaats waard?",
+             "samenstellen": "Staan ze op volgorde? Ontbreekt er een plaats?",
+             "herstructureren": "Hoeveel is elk stuk waard? Tel ze dan samen.",
+             "schrijven": "Welke stukken hoor je: miljoen, duizend, de rest? Hoeveel cijfers komen er na de duizend?",
+             "lezen": "Verdeel het getal in groepjes van 3 cijfers. Welke 0 zeg je niet?",
+             "miljoen": "Hoeveel nullen heeft een miljoen? En een miljard?",
+             "romeins": "Staat er een kleiner teken vóór een groter? Wat doe je dan?", **RELATIE_STEUN}
     denkfouten = {"cijfer_ipv_waarde": "het cijfer gegeven in plaats van zijn waarde",
                   "verkeerde_plaats": "een plaats ernaast gekeken",
                   "nul_vergeten": "een 0 vergeten op een lege plaats",
@@ -111,6 +129,9 @@ class Plaatswaarde(_Getallen):
 
     def kop_op_spiekbrief(self, v):
         return relaties.kop(v) or self.spiek_kop
+
+    def les_parameters(self, p, soort):
+        return {**p, "max_cijfers": min(p["max_cijfers"], 6), "decimalen": min(p["decimalen"], 2)}
 
     def maak_met(self, p, rng, data=None):
         soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
@@ -388,8 +409,19 @@ class Deelbaarheid(_Getallen):
     naam = "Deelbaarheid"
     spiek_kop = "DEELBAAR DOOR …"
     omschrijving = "kenmerken, delers, priemgetallen, ggd, kgv"
+    les = {"deelbaar": ("Deelbaar door …", "517 door 3"), "rest": ("De rest met het kenmerk", "717 : 9"), "delers": ("Alle delers zoeken", "delers van 24"),
+           "priem": ("Priemgetallen", "17"), "ggd": ("Grootste gemene deler", "van 24 en 18"), "kgv": ("Kleinste gemeen veelvoud", "van 4 en 6")}
+    steun = {"deelbaar": "Kijk je bij deze deler naar de laatste cijfers, of naar de som van de cijfers?",
+             "rest": "Welk stuk van het getal telt bij deze deler? Welke rest geeft dat stuk?",
+             "delers": "Zoek per 2: welke 2 getallen geven samen dit getal? Begin bij 1.",
+             "priem": "Past er een getal in tussen 1 en het getal zelf? Probeer 2, 3, 5 en 7.",
+             "ggd": "Welke delers hebben ze samen? Welke is de grootste?",
+             "kgv": "Neem de tafel van het grootste getal. Welk getal zit ook in de andere tafel?"}
     denkfouten = {"kenmerk": "het kenmerk van deelbaarheid verkeerd toegepast"}
     vast = ("soort", "deler")
+
+    def les_vorm(self, v):
+        return v.data.get("deler")
 
     def regels_bij(self, v):
         s = v.data["soort"]
@@ -905,6 +937,17 @@ class GetallenlijnOnderwerp(_TelSoorten, _VergelijkSoorten, _Getallen):
                   "patroon_vaste_sprong": "een patroon (× 2, een groeiende sprong) verdergezet met een vaste sprong",
                   **figuurpatronen.DENKFOUTEN, **_VergelijkSoorten.denkfouten}
     vast = ("soort",)
+    les = {"rij": ("Een getallenrij", "250, 500, 750 …"), "patroon": ("Een patroon", "3, 6, 12, 24 …"), "voor_na": ("Net voor en net na", "net na 999"),
+           ("sprong", "temperatuur"): ("Springen, ook over 0", "−3 + 8"), "afstand": ("De afstand over 0", "van −3 tot 5"),
+           ("vergelijk", "klopt"): ("Vergelijken", "0,5 > 0,45"), ("grootste", "orden"): ("Op volgorde zetten", "0,45 < 0,5 < 0,6")}
+    steun = {"aflezen": "Hoeveel is één streepje waard?", "aanduiden": "Hoeveel is één streepje waard? Ligt het getal tussen 2 streepjes?",
+             "sprong": "Ga je naar links of naar rechts? Kom je voorbij 0?", "temperatuur": "Wordt het warmer of kouder? Kom je voorbij 0?",
+             "rij": "Hoeveel komt er telkens bij, of gaat er telkens af?", "patroon": "Is de sprong altijd even groot? Hoe verandert ze?",
+             "figuur": "Wat komt er bij elke figuur bij?", "voor_na": "Tel je verder of terug? Hoe groot is één stap?",
+             "afstand": "Hoe ver is het tot 0? En dan van 0 verder?",
+             "vergelijk": "Zijn de getallen even lang? Staan ze in dezelfde vorm?", "klopt": "Welk getal is groter? Wat zegt het streepje onder het teken?",
+             "grootste": "Welk getal heeft de meeste cijfers voor de komma? Zijn er mintekens?",
+             "orden": "Welk getal komt eerst? En welk daarna?"}
     REGELS_BIJ = {"aflezen": ("Hoeveel is één", "Tussen twee"), "aanduiden": ("Hoeveel is één", "Tussen twee"),
                   "sprong": ("Hoeveel is één", "Onder nul"), "temperatuur": ("Onder nul",), "rij": ("Een getallenrij",),
                   "patroon": ("Een patroon",), "figuur": ("Een patroon",), "voor_na": ("Net na",), "afstand": ("Afstand over nul",)}
@@ -914,6 +957,11 @@ class GetallenlijnOnderwerp(_TelSoorten, _VergelijkSoorten, _Getallen):
 
     def regels_bij(self, v):
         return self.REGELS_BIJ.get(v.data["soort"], ())
+
+    def les_vraag(self, v):
+        """Bij kiezen en ordenen horen de getallen bij de vraag."""
+        getallen = v.data.get("vormen") or [fmt_groot(D(x)) for x in v.data.get("getallen", ())]
+        return " ".join([super().les_vraag(v), " · ".join(getallen)]) if v.data["soort"] in ("grootste", "orden") else super().les_vraag(v)
 
     def maak_met(self, p, rng, data=None):
         soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
@@ -1084,6 +1132,7 @@ class Getallenkennis(Plaatswaarde):
     naam = "Getallenkennis"
     spiek_kop = "GETALLENKENNIS"
     omschrijving = "75 000 is … minder dan 100 000, de spin"
+    les, steun = RELATIE_LES, RELATIE_STEUN
 
 
 PLAATSWAARDE = Plaatswaarde()

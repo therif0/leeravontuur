@@ -88,6 +88,18 @@ class Woordregel(Regel):
         return "" if _kaal(tekst) in (_kaal(self.getal), _kaal(self.getal, True)) else KIJK_ERBOVEN
 
 
+def met_gat(tekst, uitleg, gat):
+    """Een regel met een gat op de plaats van §. gat = wat het kind daar invult. De uitleg staat er bij Probeer al vóór het kind
+    iets invult: ze verklapt het gat dus niet."""
+    van, gat = tekst.index("§"), str(gat)
+    return Regel(tekst.replace("§", gat), uitleg, (van, van + len(gat)), uitleg)
+
+
+def met_keuze(voor, keuze, na, uitleg, keuzes):
+    """Een regel waar het kind kiest."""
+    return Keuzeregel(f"{voor}{keuze}{na}", uitleg, (len(voor), len(voor) + len(keuze)), uitleg, tuple(keuzes))
+
+
 def _kaal(tekst, zonder_trema=False):
     tekst = tekst.strip().lower().replace("’", "'")
     return "".join(c for c in unicodedata.normalize("NFD", tekst) if not unicodedata.combining(c)) if zonder_trema else tekst
@@ -359,8 +371,9 @@ def voorbeeld(o, soort, leerjaar, vorige=None, rng=random, door_elkaar=False):
     vermijd, leden = (vorige.vraag.sleutel,) if vorige else (), _leden(o, soort, leerjaar)
     nu = o.les_soort(vorige.vraag) if vorige else None
     lid = leden[(leden.index(nu) + 1) % len(leden)] if nu in leden else leden[0]
+    p = o.les_parameters(o.parameters(o.jaar_voor(leerjaar)), lid)
     for _ in range(POGINGEN):
-        v = o.maak(leerjaar, vermijd=vermijd, rng=rng, data=o.les_data(lid))
+        v = o.maak(leerjaar, vermijd=vermijd, rng=rng, data=o.les_data(lid), p=p)
         eigen = o.les_regels(v, o.parameters(o.jaar_voor(leerjaar)))
         if eigen:
             return Voorbeeld(v, eigen, wat=o.les_wat)

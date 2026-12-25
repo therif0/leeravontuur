@@ -10,6 +10,7 @@ from ..klad import oplossing_van
 from ..modellen import Invultabel, invul_tekst, invul_waarden, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from ..werkwijze import hoofdletter
+from .les_regels import MetRegels
 from .procenten import geld
 from .vraagstukken import _naam
 
@@ -108,8 +109,16 @@ def _getal(x, eenheid=""):
     return f"€ {geld(x)}" if eenheid == "euro" else f"{fmt(x)}" + (f" {eenheid}" if eenheid else "")
 
 
-class Verhoudingen(Onderwerp):
+class Verhoudingen(MetRegels, Onderwerp):
     id = "wiskunde.vraagstukken.verhoudingen"
+    les = {"tabel": ("De verhoudingstabel", "1 → 2, 3 → 6"), "regel_van_drie": ("De regel van drie", "4 kg = € 6, en 6 kg?"),
+           "gelijke_verhouding": ("Gelijke verhoudingen", "2 : 5 = 6 : ?"), "soort_evenredig": ("Recht of omgekeerd", "schilders en tijd"),
+           "relatief": ("Verhoudingsgewijs", "12 van de 24")}
+    steun = {"tabel": "Welke kolom is helemaal ingevuld? Maal hoeveel is het van boven naar onder?",
+             "regel_van_drie": "Hoeveel is het voor 1? En dan voor het gevraagde aantal?",
+             "gelijke_verhouding": "Welk paar ken je helemaal? Maal hoeveel is het van links naar rechts?",
+             "soort_evenredig": "Het ene wordt 2 keer groter. Wat gebeurt er met het andere?",
+             "relatief": "Hoeveel is dat op 100?"}
     naam = "Verhoudingen"
     spiek_kop = "VERHOUDINGSTABEL"
     omschrijving = "verhoudingstabel, regel van drie, recht en omgekeerd evenredig"
@@ -117,6 +126,12 @@ class Verhoudingen(Onderwerp):
                   "vh_omgekeerd": "recht en omgekeerd evenredig verwisseld (gedeeld waar het maal moest, of omgekeerd)"}
     klad = "ja"
     vast = ("soort",)
+
+    def les_vraag(self, v):
+        """Bij de tabel horen haar 2 rijen, met een ? in elk leeg vakje."""
+        if v.data["soort"] != "tabel":
+            return super().les_vraag(v)
+        return "     ".join(f"{kop}: " + " · ".join("?" if cel is None else cel for cel in rij) for kop, rij in zip(v.model.koppen, v.model.rijen))
 
     # ---- de verhoudingstabel (invultabel) ----------------------------------------------------------------------
     def _tabel(self, p, rng):
