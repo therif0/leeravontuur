@@ -16,6 +16,10 @@ from leeravontuur.kern.opslag import Opslag
 from leeravontuur.terminal import curriculum as CU
 from leeravontuur.terminal.app import App
 from leeravontuur.terminal.nepscherm import NepScherm, ToetsenOp
+try:
+    from . import hulp  # noqa: F401 (zet de licenties uit)
+except ImportError:
+    import hulp  # noqa: F401
 
 PAKKET = Path(__file__).resolve().parent.parent / "leeravontuur"
 OK = "\n"
