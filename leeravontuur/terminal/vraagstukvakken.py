@@ -22,6 +22,7 @@ from . import spellingstappen as ST
 from . import werkwoord as WW
 from . import woordsoorten as WS
 from . import zinsdelen as ZD
+from ..kern import licht
 from ..kern import verhaal as V
 from ..kern.werkwijze import (GEEN_TIPS, KORT_HULP, LOF, hoofdletter, kop_fout, kop_goed, met_symbool, tip_titel,
                               tip_zonder_nummer)
@@ -86,20 +87,30 @@ class VraagstukVakken:
         tip_gebruikt = False
         self.blad = {}
         self.herkansing = False
+        self.begin_leerstof(o, v)
         ses.vraag_getoond()
         lof = random.choice(LOF)
+
+        def fout_onderweg():
+            """Was een stap of een eerste poging al fout?"""
+            return any(getattr(obj, naam, None) for naam in ("fouten", "eerste_fout", "eerste", "mislukt"))
 
         def toets(k):
             nonlocal tip_gebruikt
             if k == HULP:
                 if not self.hulp.tips:
                     return
+                self.licht_stand = licht.NA_HULP
                 if spiek and obj.tips_op:  # alle tips gegeven: de spiekbrief (zoals _stel_gewoon)
                     t.tip = tip_gebruikt = True
+                    if self.leerstof:
+                        self.leerstof.spiek()
                     obj.spiekbrief_bekeken()
                     self.spiekbrief(kr + ["Leerstof"], o, v)
                     return
             uit = obj.toets(k)  # ook F1 (de volgende tip) en een klik
+            if fout_onderweg():
+                self.licht_stand = licht.NA_HULP
             if uit is None or self.zet_alleen:
                 return
             t.buf, getal = uit
@@ -113,6 +124,8 @@ class VraagstukVakken:
                 self.herkansing = obj.extra.get("eerste_fout") is not None
                 if goed:
                     d = None
+            if self.leerstof:
+                self.leerstof.poging(goed and not fout_onderweg(), tip_gebruikt)
             tijd, punten = self.bewaar_antwoord(ses, o, v, t, t.buf, goed, d, tip_gebruikt, extra_data or None)
             extra = tijd + punten
             t.kop, t.rol = ((kop_goed(lof, extra), "goed") if goed else  # Taal: het juiste antwoord staat eronder

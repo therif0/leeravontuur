@@ -10,7 +10,7 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
 ## 1.61.1 — De juiste leerstof bij elke vraag
 - **Naast een vraag licht nu het stuk van de *Leerstof* op dat over díe vraag gaat.** Bij *Getallenlijn*, *Sorteren en logica*, *Kans* en *Procent, breuk en kommagetal* was dat soms een ander stuk. Bij *Deelbaarheid*, *Hoeken* en *Schatkaart* is het nu alleen de regel die je nodig hebt.
-- **Spelling:** na een tip of een fout licht bij *Meervoud*, *Verkleinwoord* en *Trema, apostrof, koppelteken* de juiste regel op. Bij de andere pas na het nakijken: daar is de regel al het antwoord.
+- **Spelling:** na een tip of een fout licht bij *Meervoud*, *Verkleinwoord* en *Trema, apostrof, koppelteken* de juiste regel op. Bij de andere pas na het nakijken: daar is de regel al het antwoord. Dat geldt ook voor de vragen in stappen.
 - **Breuken herkennen:** de *Leerstof* zegt nu ook iets over het geheel zoeken, de getallenlijn, meer dan 1 geheel en een breuk als deling.
 
 ## 1.61.0 — Hulp vragen: hallo@zevenmijl.be
