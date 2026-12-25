@@ -282,7 +282,9 @@ class TestNavigatie(TestModiStarten):
         beeld = self.speel([OK, OK, spiek, "2", "1", "1", self.blad(beeld)])[-1]
         self.assertIn("Zinsontleding: zo vind je de zinsdelen", beeld)
         self.assertEqual(self.app.s.kruimel[-3:], ["Zinsontleding", "Zinsdelen", "Alles op 1 blad"])
-        beeld = self.speel([OK, OK, spiek, "2", "2", "2"])[-1]
+        beeld = self.speel([OK, OK, spiek, "2", "2", "2"])[-1]   # sinds 1.66 eerst de lessen, zoals bij Getallen
+        self.assertIn("1. Met -te of -ten", beeld)
+        beeld = self.speel([OK, OK, spiek, "2", "2", "2", self.blad(beeld)])[-1]
         self.assertIn("Verleden tijd van zwakke werkwoorden: 't kofschip", beeld)
         spiek = [spiek, "1"]
         beeld = self.speel([OK, OK, *spiek])[-1]
@@ -292,7 +294,7 @@ class TestNavigatie(TestModiStarten):
         getallen = next(i for i, d in enumerate(CU.VAKKEN[0].domeinen, 1) if d.id == "wiskunde.getallen")
         # sinds 1.63 eerst de lessen, en dan alles op 1 blad (de ontwikkelaar, 25/12)
         beeld = self.speel([OK, OK, *spiek, str(getallen)])[-1]
-        self.assertIn("1. Afronden", beeld)
+        self.assertRegex(beeld, r"\d\. Afronden +kijk hoe het gaat")
         self.assertEqual(self.app.s.kruimel[-3:], ["Leerstof", "Wiskunde", "Getallen"])
         beeld = self.speel([OK, OK, *spiek, str(getallen), self.blad(beeld)])[-1]
         self.assertIn("PLAATSWAARDE", beeld)
