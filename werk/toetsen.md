@@ -393,7 +393,7 @@ niet. De *Servermodus* (docs/koers.md) lost dit later helemaal op; de toetsmap i
 - Een test in de CI bewaart enkele oude deelcodes en toetsbestanden. Breekt een versie ze, dan staat dat in de CHANGELOG.
 - *Snelrekenen* en *van buiten leren* doen niet mee (een andere manier van meten), en *Uit het geheugen* (Frans) ook niet: wie vrij mag bladeren, kan de
   zin opnieuw lezen. *Zelf schrijven* kan later, met punten door de leraar.
-- Windows: een 2de snelkoppeling **Leeravontuur Toetsen**. Een leraar typt geen argumenten.
+- Windows: een 2de snelkoppeling **Zevenmijl Toetsen**. Een leraar typt geen argumenten.
 - Een toets heet nooit een voorspelling van de [Vlaamse toetsen](https://www.vlaanderen.be/onderwijs-en-vorming/vlaamse-toetsen).
 
 ## Onderwerpen door elkaar (E11, gebouwd in 1.48.0)

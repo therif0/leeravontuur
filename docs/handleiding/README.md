@@ -1,6 +1,8 @@
-# Handleiding Leeravontuur
+<img src="../../leeravontuur/inhoud/icoon/zevenmijl.svg" width="72" alt="Een gele laars">
 
-Leeravontuur ("Jij en de leerstof.") is een leerprogramma van **Solve It Now** voor kinderen in Vlaanderen, met
+# Handleiding Zevenmijl
+
+Zevenmijl ("Jij en de leerstof.") is een leerprogramma van **Solve It Now** voor kinderen in Vlaanderen, met
 drie vakken: **Wiskunde**, **Taal** en **Frans**. Deze handleiding is voor wie het kind begeleidt: de ouder, de
 leerkracht of de coach. Ze zegt wat elk onderdeel leert, welke keuzes er zijn, hoe je iets doet en welke denkfouten
 het programma herkent. Het kind zelf heeft ze niet nodig: elk scherm zegt onderaan welke toetsen werken.
@@ -87,7 +89,7 @@ Meetkunde, Data, kans en logica, Vraagstukken)
 ## Starten en een kind kiezen
 
 Start het programma met `python3 leeravontuur.py` in de map van het programma (op Windows: dubbelklik op
-`leeravontuur-win.bat`, of `python leeravontuur.py`). Hoe je het installeert, staat in de [README](../../README.md).
+`zevenmijl-win.bat`, of `python leeravontuur.py`). Hoe je het installeert, staat in de [README](../../README.md).
 
 Het venster moet minstens 120 × 30 tekens groot zijn. Is het kleiner, dan vraagt het programma zelf een groter venster. Kan dat niet, dan zegt het eerste scherm (**Venster**) hoe groot het nu is.
 Maak de letters kleiner (`Ctrl` en `-`), sleep de rand groter of zet het venster op volledig scherm: zodra het past, gaat het programma vanzelf
@@ -183,7 +185,7 @@ Ouder/leraar krijgt ook voorstellen, voor het [leerjaar en het niveau](ouderdeel
 
 ## Bedienen: toetsen en muis
 
-Bovenaan staat de **kruimel**: waar je bent (bv. `Leeravontuur › Wiskunde › Hoofdrekenen › Tafels › Vrij
+Bovenaan staat de **kruimel**: waar je bent (bv. `Zevenmijl › Wiskunde › Hoofdrekenen › Tafels › Vrij
 oefenen`). Klik op een stuk van de kruimel om daarheen terug te gaan. Onderaan staat de **knoppenbalk** met de
 toetsen die nu werken. Elke knop kun je ook **aanklikken**.
 

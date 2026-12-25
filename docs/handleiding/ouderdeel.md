@@ -72,7 +72,7 @@ volgende maand.
 ![De kalender](beelden/ouder-kalender.svg)
 
 **Exporteren** (`E`): het rapport als tekstbestand (`.txt`) en alle antwoorden van die periode als `.csv` (opent in
-Excel of LibreOffice Calc). Ze komen in de map **Documenten/Leeravontuur** (of `Documents/Leeravontuur`).
+Excel of LibreOffice Calc). Ze komen in de map **Documenten/Zevenmijl** (of `Documents/Zevenmijl`).
 
 ![Een rapport exporteren](beelden/ouder-export.svg)
 
@@ -82,7 +82,7 @@ gebruikte, en welke onderwerpen het opende. Een stilte van meer dan 5 minuten te
 ![Het gebruik](beelden/ouder-gebruik.svg)
 
 Het programma houdt dat zelf bij in een **gebruikslog** op deze computer, zonder namen, antwoorden of scores. Er wordt niets
-verstuurd. Wil je het delen met Solve It Now, dan bewaart `B` een kopie in Documenten/Leeravontuur, die je zelf mailt. Ze
+verstuurd. Wil je het delen met Solve It Now, dan bewaart `B` een kopie in Documenten/Zevenmijl, die je zelf mailt. Ze
 gaat over alle kinderen op de computer.
 
 ## Antwoorden
@@ -111,12 +111,12 @@ Kies een kind. Met `↑` `↓` en Enter wijzig je een instelling:
 | **Weergave › Timer zichtbaar voor het kind** | ja / nee. Nee: het kind ziet geen seconden en bij [Snelrekenen](snelrekenen.md) alleen "20 sommen" zonder klok. De tijd staat wel in het rapport. |
 | **Aanpassingen bij een toets** | Meer tijd, in delen met een pauze, een spelfout telt niet (jij beslist bij *bijna juist*), meer lucht in teksten, en 2 vinkjes voor het verslag (voorgelezen, rekenmachine). Elke toets neemt ze over. We bewaren alleen de maatregel, nooit de reden. |
 | **Pincode bij het starten** | Een pincode van 4 cijfers die het kind moet typen als het zijn naam kiest (zodat een broer of zus niet in zijn account oefent). Ook: een nieuwe pincode of de pincode weghalen. |
-| **Stoppen op slot** | ja / nee. Ja: bij de volgende start opent Leeravontuur meteen bij dit kind, en **Stoppen** kan alleen met de **pin van ouder/leraar**. Voor een klas of als het kind niet zomaar mag stoppen. De eerste keer kies je een pin voor ouder/leraar (4 cijfers). |
+| **Stoppen op slot** | ja / nee. Ja: bij de volgende start opent Zevenmijl meteen bij dit kind, en **Stoppen** kan alleen met de **pin van ouder/leraar**. Voor een klas of als het kind niet zomaar mag stoppen. De eerste keer kies je een pin voor ouder/leraar (4 cijfers). |
 | **Gemengd oefenen** | Wie de thema's van [Gemengd oefenen](herhalen.md#gemengd-oefenen) kiest: *het kind* (standaard), *vast* (altijd de thema's die jij aanvinkt) of *één keer* (alleen de volgende reeks). |
 | **Dagdoel en winkel** | Het dagdoel (10, 20, 30, 40 minuten of uit) en wanneer de winkel open is: *altijd open*, *open na het dagdoel* of *dicht, de kast ook*. De punten tellen altijd verder. |
 | **Dagdoel en winkel › Tijd in de winkel en de kast** | Hoelang de winkel en de kast samen open zijn per dag: 3, 5 (standaard), 10 of 15 minuten, of geen grens. |
 | **Dagdoel en winkel › Winkel: 2x een foute som** | Wat er gebeurt als het kind bij het kopen 2 keer een foute som maakt: pakje na 10 juiste antwoorden, pakje na 15 minuten oefenen, 5 punten verzendkosten of geen straf. Zie [de winkel](avatar-en-winkel.md#kopen-eerst-even-rekenen). |
-| **Gegevens exporteren** | Alle antwoorden ooit, als `.csv` en `.json` (in Documenten/Leeravontuur). |
+| **Gegevens exporteren** | Alle antwoorden ooit, als `.csv` en `.json` (in Documenten/Zevenmijl). |
 | **Alles van dit kind wissen** | Het account, de instellingen, alle antwoorden en opmerkingen, en zijn regels in het gebruikslog, ook in de reservekopieën. Rapporten die je zelf bewaarde en het werk in een gedeelde toetsmap blijven staan. Typ ter controle de naam van het kind. Dit kan niet ongedaan gemaakt worden: exporteer eerst. |
 
 **Voor een klas** (onderaan de lijst met kinderen) zet voor alle kinderen samen de *klasstand* aan of uit: de avatar blijft, maar de winkel en de
@@ -163,7 +163,7 @@ rij, record, gekocht …). Met `B` geef je **bonuspunten** (een aantal en een re
 Wat het kind of de ouder met [F12](zeg-het-ons.md) liet weten, de nieuwste eerst, met de naam, de datum, waar het was en
 bij welke vraag. Bij *Er klopt iets niet* staat er ook hoe het programma rekent. Er wordt niets vanzelf verstuurd: jij beslist.
 
-Met **V** bewaar je alle nieuwe opmerkingen in één tekstbestand in Documenten/Leeravontuur (**Als bestand bewaren**), dat
+Met **V** bewaar je alle nieuwe opmerkingen in één tekstbestand in Documenten/Zevenmijl (**Als bestand bewaren**), dat
 je zelf mailt naar wie het programma maakt. Kent jouw versie het adres van Solve It Now, dan kan je ook meteen je
 e-mailprogramma openen, met de mail klaar; je kijkt ze na en drukt zelf op Verzenden. **Opzijzetten** = niet versturen.
 Een verstuurde of opzijgezette opmerking blijft in de lijst staan, maar gaat niet opnieuw mee.
@@ -223,11 +223,12 @@ Zijn er minder verschillende sommen (de tafel van 7), dan zegt het programma hoe
 **De kop** heeft een plaats voor het logo van de school en lijnen voor naam, voornaam, datum en klas. De code staat rechts. Klik op het scherm op de code, of druk op `C`,
 om ze te kopiëren.
 
-**Het logo van de school:** zet 1 afbeelding in de map *Logo* (in Documenten/Leeravontuur). Ze staat dan op elk blad. De naam van het bestand maakt niet uit. Het moet een png
-of jpg zijn, minstens 480 beeldpunten breed of 240 hoog, en hoogstens 1 MB. Een witte achtergrond kopieert het best. *Afdrukken* zegt of het logo goed is. Zonder logo blijft
+**Het logo van de school:** zet 1 afbeelding in de map *Logo* (in Documenten/Zevenmijl). Ze staat dan op elk blad. De naam van het bestand maakt niet uit. Het moet een png
+of jpg zijn, minstens 480 beeldpunten breed of 240 hoog, en hoogstens 1 MB. Een witte achtergrond kopieert het best. *Afdrukken* zegt of het logo goed is, en uit
+welke map het komt: stond het al in de map van vroeger (Documenten/Leeravontuur), dan blijft het gewoon werken. Zonder logo blijft
 er een leeg vak, bijvoorbeeld voor een stempel.
 
-Het blad opent in de browser. Druk het daar af (Ctrl+P), of kies *Opslaan als pdf*. Het bestand blijft staan in Documenten/Leeravontuur/Afdrukken. Gaat er
+Het blad opent in de browser. Druk het daar af (Ctrl+P), of kies *Opslaan als pdf*. Het bestand blijft staan in Documenten/Zevenmijl/Afdrukken. Gaat er
 geen browser open, dan toont het programma waar het bestand staat. Je mag een blad vrij kopiëren.
 
 **Tekeningen:** klokken, getallenlijnen, breukbalken, roosters, kaarten, hoeken, figuren en grafieken staan getekend op het blad. Soms tekent het kind zelf: de wijzers, een pijltje, of het arceert een balk. Bij *Oppervlakte en omtrek* is 1 vakje echt 1 cm²: druk af op 100 %.
@@ -242,7 +243,7 @@ geheugen* en *Van buiten leren* kunnen alleen op het scherm.
 | **Leerstof** | Vink uit wat de klas nog niet leerde. Alles staat aan; enkel Frans staat uit in het 3de en 4de leerjaar. |
 | **Hoe moeilijk**, **Letters** | Zoals bij een blad. |
 
-Je krijgt een map *Noodmap* in Documenten/Leeravontuur, met per leerjaar 3 bestanden:
+Je krijgt een map *Noodmap* in Documenten/Zevenmijl, met per leerjaar 3 bestanden:
 - `1 bladen.html`: van *Dag 1* tot *Dag 5* een blad Wiskunde en een blad Taal, en op dag 2 en 4 ook Frans. Geen vraag staat er 2 keer in, tenzij je bijna alles uitvinkt.
 - `2 antwoorden.html`: alleen voor de leraar. Vooraan een overzicht per dag, daarna alle antwoorden met de stappen.
 - `lees mij.txt`: hoe je de map gebruikt.

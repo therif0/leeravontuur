@@ -28,7 +28,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     Nieuwe tekening in `wiskunde/figuren.py`? Dan ook een in `bladfiguren.py`; `tests/test_afdrukken.py` bewaakt dat.
   - **Verfijnen** (1.44.0): `kern/verfijnen.py` heeft per onderwerp hoogstens 3 `Keus`en; elke `Optie` heeft een naam en `past(vraag)`. `blad._los` zeeft daarmee de vragen
     van het gewone onderwerp. De code krijgt er 4 letters bij, alleen als er verfijnd is. **De volgorde van de opties ligt dus vast**: een nieuwe komt achteraan.
-  - **Het logo** (1.45.0): `kern/logo.py` leest 1 afbeelding uit `Documenten/Leeravontuur/Logo` en kijkt de eisen na in het bestand zelf (geen svg: daar kan een script in
+  - **Het logo** (1.45.0): `kern/logo.py` leest 1 afbeelding uit `Documenten/Zevenmijl/Logo` en kijkt de eisen na in het bestand zelf (geen svg: daar kan een script in
     zitten). Het zit als tekst in de HTML. Er wordt niets van bewaard in de databank.
   - **Een toets op papier** (1.46.0): `kern/toetsen/papier.py` maakt van een `Publicatie` een `Papier` (delen, groepen, punten) met de vaste nummers van de toets;
     `pagina.toets` tekent het, `terminal/schermen/toetsdruk.py` is het scherm. Elk onderwerp dat in een toets mag, moet op papier kunnen
@@ -94,6 +94,18 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - Instellingen staan per kind in de databank. Startargumenten (`--kleurenblind` …) gelden voor die sessie
   en worden niet bewaard (`App.voorrang`).
 - Tijd altijd via `kern/klok.py` (tests zetten de klok vast).
+- **De naam:** `NAAM` in `leeravontuur/__init__.py`, en nergens anders (`tests/test_oude_naam.py`). Tot 1.51.0 heette het programma Leeravontuur. Wat
+  je niet ziet, houdt de oude naam, want anders raakt iemand zijn werk kwijt:
+
+  | Blijft | Waarom |
+  |---|---|
+  | het pakket `leeravontuur/`, `leeravontuur.py`, de repo | elke snelkoppeling, kopie van git en oude versie wijst ernaar |
+  | de gegevensmap, `leeravontuur.db`, de reservekopieën | daar staat het werk van het kind |
+  | `leeravontuur.lock` | zo kunnen een oude en een nieuwe versie nooit samen open |
+  | `LEERAVONTUUR-TOETS-1`, `LEERAVONTUUR-KLAS-1`, `leeravontuur-herstel-1:` | oude toetsen en ontgrendelcodes blijven werken |
+  | alle `LEERAVONTUUR_…` | scholen, CI en tests gebruiken ze |
+  | `leeravontuur-win.bat` en de 3 andere oude startbestanden | ze starten enkel `zevenmijl-…` |
+  | de map `Documenten/Leeravontuur` | wordt nog gelezen (logo, toetsen); nieuwe bestanden komen in `Documenten/Zevenmijl` |
 - De laars: de tekening staat één keer in `kern/laars.py`, in 2 kleuren en apart in één kleur. Daaruit komen het titelscherm, de laars
   onderaan elk blad, het icoon van het klokvenster en, met `python3 tools/icoon.py`, de bestanden in `inhoud/icoon/`
   (`tests/test_laars.py` wordt rood als die niet meer kloppen).

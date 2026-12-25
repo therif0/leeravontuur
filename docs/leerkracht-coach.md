@@ -43,7 +43,7 @@ nodig heeft (deelpakket, focusplan, eigen inhoud) gebruikt de klasleerkracht lat
 ### 1. Deelpakket: van de ouder naar de coach
 - In het ouderdeel: **"Delen met de coach"**. De ouder kiest de periode, de vakken, en of de naam erin staat
   (anders een schuilnaam).
-- Het programma maakt één bestand (`.leeravontuur`, JSON, met een versie en een controlecode). Dat gaat via
+- Het programma maakt één bestand (`.zevenmijl`, JSON, met een versie en een controlecode). Dat gaat via
   e-mail, Smartschool of een USB-stick.
 - Daarin: het rapport, de antwoorden met denkfouten en klad, de instellingen die ertoe doen (leerjaar, niveau).
   Geen avatar, winkel, punten of wachtwoorden.

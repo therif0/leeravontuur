@@ -1,6 +1,6 @@
-# De Bijbel van Leeravontuur
+# De Bijbel van Zevenmijl
 
-Alles wat je moet weten om Leeravontuur te begrijpen, te beslissen en verder te bouwen, op één plaats. Dit boek zegt **waarom**. Hoe iets precies werkt, staat
+Alles wat je moet weten om Zevenmijl te begrijpen, te beslissen en verder te bouwen, op één plaats. Dit boek zegt **waarom**. Hoe iets precies werkt, staat
 in de documenten waar het naar verwijst; staat er iets anders, dan geldt het document.
 
 **Inhoud:** [Waarom](#1-waarom-het-bestaat) · [Voor wie](#2-voor-wie) · [Wat we geloven](#3-wat-we-geloven-over-leren) ·

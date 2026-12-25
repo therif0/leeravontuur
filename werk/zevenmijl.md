@@ -1,10 +1,10 @@
 # Leeravontuur wordt Zevenmijl
 
-**Status:** in aanbouw (25/12/2026): fasen 1 tot 3 klaar, fase 4 wacht op "actie"
+**Status:** in aanbouw (25/12/2026): fasen 1 tot 4 klaar, fase 5 wacht op "actie"
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fasen 1 tot 3 klaar op branch `zevenmijl` (vanaf 1.51.0, `f0576d4`), nog geen pull request. Daarna fase 4, de documenten.
-- **Wacht op de ontwikkelaar:** 1.51.0 uitbrengen, en "actie" voor fase 4.
+- **Nu:** fasen 1 tot 4 klaar op branch `zevenmijl` (vanaf 1.51.0, `f0576d4`), nog geen pull request. Daarna fase 5, nakijken en uitbrengen.
+- **Wacht op de ontwikkelaar:** 1.51.0 uitbrengen, en "actie" voor fase 5.
 - **Bewijs:** per fase de volledige suite en de PR-lus; vanaf fase 1 ook de test die de oude naam bewaakt.
 - **Valkuilen:** nooit gewoon zoeken en vervangen. Fasen 1 tot 4 gaan samen naar `main`, niet vroeger.
 
@@ -231,6 +231,21 @@ naast 1.51.0: evenveel bladzijden, en de voet is even hoog. Het icoon in het klo
 - Een `.bat` kan op Windows geen eigen icoon hebben. De `.exe` uit de zip wel.
 
 **Bewijs:** de volledige suite met de lange aapjestest is groen (145 testbestanden, 2651 tests). De Windows-bouw op GitHub loopt nog.
+
+## Fase 4: gebouwd
+- De README, de licentie, de handleiding, de snelgids, de testlijst en de andere actieve documenten hebben de nieuwe naam. De README, de
+  handleiding en de snelgids hebben bovenaan de laars.
+- Een korte uitleg over de vroegere naam staat in de README en in *Problemen oplossen*: niets is weg, en de gegevensmap houdt haar naam.
+- `docs/architectuur.md` heeft een tabel met alles wat de oude naam houdt, en waarom.
+- Alle schermafdrukken zijn opnieuw gemaakt (182 beelden en het klokvenster), met de versie van nu.
+- `tests/test_oude_naam.py` kijkt nu ook de documenten en de beelden na.
+
+**Keuzes**
+- De schermafdruk van het titelscherm is altijd overdag, hoe laat ze ook gemaakt wordt.
+- De foto van het klokvenster toonde al lang een oud scherm. De stappen ernaartoe kloppen weer met het menu.
+- De geschiedenis blijft: oude stukken van de CHANGELOG, `docs/plan.md` (enkel de titel is nieuw), `docs/voorstel-*.md` en `werk/afgewerkt/`.
+
+**Bewijs:** BEWIJS4
 
 ## Nakijken in fase 5
 - [ ] Een kopie van echte gegevens uit 1.51.0: zelfde kinderen, antwoorden, punten, avatar en badges

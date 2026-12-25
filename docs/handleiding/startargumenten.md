@@ -40,8 +40,8 @@ python3 leeravontuur.py --help
 
 ## Toetsen: `--toets` en `--toetsid`
 
-`--toets` opent **Leeravontuur Toetsen**, los van het oefenen. Dat doet ook een dubbelklik op `leeravontuur-toetsen-win.bat` (Windows) of
-`leeravontuur-toetsen-linux.sh` (Linux). Het kind typt het ID van zijn toets; de leraar of ouder typt zijn wachtwoord en maakt een toets. Met
+`--toets` opent **Zevenmijl Toetsen**, los van het oefenen. Dat doet ook een dubbelklik op `zevenmijl-toetsen-win.bat` (Windows) of
+`zevenmijl-toetsen-linux.sh` (Linux). Het kind typt het ID van zijn toets; de leraar of ouder typt zijn wachtwoord en maakt een toets. Met
 `--toetsid K7M4P` staat het kind meteen bij die toets.
 
 - **Weinig tijd?** Kies bij *Waarover gaat de toets?* voor *Automatisch*: je geeft een vak en een duur, het programma kiest de onderwerpen uit wat het kind
@@ -89,12 +89,12 @@ Deze doen één ding in de terminal en starten het programma niet:
 
 | Argument | Wat je ziet |
 |---|---|
-| `--versie` | bv. `Leeravontuur 0.28.1 · een leerprogramma van Solve It Now · alle rechten voorbehouden` |
+| `--versie` | bv. `Zevenmijl 1.52.0 · een leerprogramma van Solve It Now · alle rechten voorbehouden` |
 | `--licentie BESTAND` | De licentiesleutel uit dat bestand wordt ingevoerd; je ziet of ze geldig is en tot wanneer (zie [werk/licentie.md](../../werk/licentie.md)). |
 | `--test` | Alle automatische tests lopen (een paar honderd); op het einde `OK` of wat er misliep. |
 | `--fouten` | De laatste 3 meldingen uit het foutenlogboek, en waar het bestand staat. Zie [Problemen oplossen](problemen-oplossen.md#het-foutenlogboek). |
 | `--wachtwoord-vergeten` | Toont een vraagcode (`HV-…`) om naar Solve It Now te sturen en vraagt de ontgrendelcode (`HO1-…`) die je terugkrijgt; klopt ze, dan is het wachtwoord van ouder/leraar gewist (de gegevens blijven). |
-| `--snelkoppeling` | Linux: maakt "Leeravontuur" in het startmenu (bij Onderwijs/Education). |
+| `--snelkoppeling` | Linux: maakt "Zevenmijl" en "Zevenmijl Toetsen" in het startmenu (bij Onderwijs/Education), met de laars als icoon. |
 
 `--demo` start de demo: alles is open en er wordt niets bewaard. Je kiest een demokind (Mila, 5de leerjaar, ± 3 weken geoefend), een
 democlas (5 kinderen) of leeg beginnen. Je eigen gegevens blijven ongemoeid; exporteren kan in de demo niet.
@@ -107,7 +107,7 @@ opent de ouder ook Stoppen op slot (Ouder/leraar › Kinderen › kind › Stopp
 `--debug` zet het vangnet uit: bij een fout stopt het programma met de volledige foutmelding in plaats van "Oei, er
 ging iets mis". Alleen nodig om een fout te zoeken.
 
-`--_klokvenster` is **intern**: alleen de Windows-uitgave (`Leeravontuur.exe`) gebruikt het om het
+`--_klokvenster` is **intern**: alleen de Windows-uitgave (`Zevenmijl.exe`) gebruikt het om het
 [klokvenster](wiskunde/tijd-geld-snelheid.md#het-klokvenster) als eigen proces te starten. Zelf heb je het nooit nodig.
 
 ## Omgevingsvariabelen (voor gevorderden)

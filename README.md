@@ -1,9 +1,11 @@
-# Leeravontuur
+<img src="leeravontuur/inhoud/icoon/zevenmijl.svg" width="88" alt="Een gele laars">
+
+# Zevenmijl
 
 **Jij en de leerstof.** Elke oefening een stap verder in je avontuur, zonder afleiding.
 Een leerprogramma van Solve It Now.
 
-Leeravontuur is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot het 6de leerjaar**. Het kind oefent
+Zevenmijl is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot het 6de leerjaar**. Het kind oefent
 **Wiskunde**, **Taal** en **Frans** volgens de Vlaamse leerplannen, in rust: geen reclame, geen filmpjes, geen
 internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenster dat je ook met de muis bedient.
 
@@ -110,8 +112,8 @@ Bij de eerste start stelt een ouder of leraar het programma in (± 2 minuten): e
 zegt daarna zelf wat het moeilijk vindt.
 
 ### Windows (het eenvoudigst)
-Download de zip met `Leeravontuur.exe` bij de [laatste release](https://github.com/therif0/leeravontuur/releases/latest),
-pak hem uit en start `Leeravontuur.exe`. Python is niet nodig.
+Download de zip met `Zevenmijl.exe` bij de [laatste release](https://github.com/therif0/leeravontuur/releases/latest),
+pak hem uit en start `Zevenmijl.exe`. Python is niet nodig.
 
 ### Windows met Python
 1. Installeer **Python 3.10 of nieuwer** via [python.org](https://www.python.org/downloads/) of de Microsoft Store.
@@ -122,24 +124,25 @@ cd leeravontuur
 py -m pip install -r requirements.txt
 py leeravontuur.py
 ```
-Daarna start je het ook met een **dubbelklik op `leeravontuur-win.bat`**, en de toetsen met `leeravontuur-toetsen-win.bat`.
+Daarna start je het ook met een **dubbelklik op `zevenmijl-win.bat`**, en de toetsen met `zevenmijl-toetsen-win.bat`.
 
 ### Linux
 ```bash
 git clone https://github.com/therif0/leeravontuur.git
 cd leeravontuur
-./leeravontuur-linux.sh
+./zevenmijl-linux.sh
 ```
 Een snelkoppeling in het startmenu maken (eenmalig): `python3 leeravontuur.py --snelkoppeling`. De toetsen starten met
-`./leeravontuur-toetsen-linux.sh`. De wijzerklok
-gebruikt tkinter; installeer het zo nodig met `sudo apt install python3-tk` (Ubuntu, Debian) of
+`./zevenmijl-toetsen-linux.sh`. De wijzerklok gebruikt tkinter; installeer het zo nodig met `sudo apt install python3-tk` (Ubuntu, Debian) of
 `sudo dnf install python3-tkinter` (Fedora). Zonder tkinter tekent het programma de klok zelf.
 
 ### Goed om te weten
 - Het venster moet minstens **120×30** tekens groot zijn; het best is **120×40**. Is het te klein, dan vraagt het programma zelf een groter
   venster. Lukt dat niet, maak dan de letters kleiner (`Ctrl` en `-`) of zet het venster op volledig scherm.
-- Bijwerken: met een kopie van git haalt het startbestand (`leeravontuur-win.bat` of `leeravontuur-linux.sh`) bij elke start zelf de nieuwste versie op.
+- Bijwerken: met een kopie van git haalt het startbestand (`zevenmijl-win.bat` of `zevenmijl-linux.sh`) bij elke start zelf de nieuwste versie op.
   Met de zip: pak de nieuwe zip uit. De gegevens van de kinderen blijven bewaard.
+- **Vroeger Leeravontuur:** tot versie 1.51.0 heette het programma zo. Alles wat bewaard is, blijft, en een oude snelkoppeling start gewoon de
+  nieuwe versie. Wil je op Linux ook de nieuwe naam en de laars in het startmenu? Doe dan nog eens `--snelkoppeling`.
 - Opties bij het starten (kleurenblindheid, hoog contrast, zonder muis …): `python3 leeravontuur.py --help` of de
   [startargumenten](docs/handleiding/startargumenten.md).
 

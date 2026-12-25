@@ -69,7 +69,7 @@ OPNIEUW = [_opnieuw]  # een stap voor d.toets en d.zoek
 
 # ---- basis -----------------------------------------------------------------------------------------------
 
-@scenario("basis-start", kind=False)
+@scenario("basis-start", kind=False, uur=12)
 def _(d):
     d.foto("basis-start", "Het startscherm")
     d.toets("Enter")
