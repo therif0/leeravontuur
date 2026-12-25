@@ -45,7 +45,7 @@ class TestInstellingen(unittest.TestCase):
         self.assertEqual([i["id"] for i in GEGEVENS["instellingen"] if not i["geavanceerd"]], ["kleuren"])
 
     def test_elke_tekst_bestaat_en_wordt_gebruikt(self):
-        gebruikt = set(re.findall(r'"(\w+)"', " ".join(re.findall(r'Teksten\[([^]]+)\]', CODE))))
+        gebruikt = set(re.findall(r'"(\w+)"', " ".join(re.findall(r'(?:Teksten\[|Knop\()([^],]+)', CODE))))
         self.assertEqual(gebruikt, set(GEGEVENS["teksten"]))
         self.assertEqual(GEGEVENS["teksten"]["motto"], MOTTO)
 

@@ -19,4 +19,6 @@ Een klein venster dat Zevenmijl start in een terminal van de juiste maat. Een ou
 - **Linux** (1.73.0): `sh zevenmijl-linux.sh` zonder argumenten. `kern/startkeuze.py` (de keuzes en de ini), `venster/startvenster.py` (het venster met tkinter,
   of dezelfde keuzes als tekst) en `venster/linux.py` (welke terminal, en het menu van de computer). Met `sudo` alleen het wachtwoord: `kern/beheerder.py`
   gaat dan verder als de eigenaar van de gegevens. Bewijs: `tools/startvenster_linux.py`, op GitHub op 5 soorten Linux (`tools/startvenster_distros.sh`).
-- Zonder Windows kijken: `mcs` en `mono` (met `xvfb-run`) bouwen en tekenen het venster ook op Linux, met `Zevenmijl.exe --proef MAP`.
+- **Het uiterlijk** (1.74.0): `werk/startvenster.md`. Kleuren en maten staan in `Zevenmijl.cs` en `venster/startvenster.py`; verander ze in allebei. Alles rekent zelf mee met
+  de vergroting van het scherm (`Px`).
+- Zonder Windows kijken: `mcs` en `mono` (met `xvfb-run`) bouwen en tekenen het venster ook op Linux, met `Zevenmijl.exe --proef MAP`. Neem de bronnen van `bouwen.ps1` mee.

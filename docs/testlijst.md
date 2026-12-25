@@ -3,7 +3,13 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.73.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.74.0.
+
+## 0ak. Nieuw in 1.74.0: het nieuwe startvenster (± 5 minuten, op Windows en op Linux)
+- [ ] Is het beeld bovenaan scherp, en staat alles netjes onder elkaar? Klik op *Geavanceerd*: past het open venster op je scherm?
+- [ ] Alleen met het toetsenbord: `Tab` tot je alles gehad hebt. Zie je altijd waar je bent? Sluit `Esc` het venster?
+- [ ] Windows: zet even *Hoog contrast* aan (links Alt + links Shift + PrtSc). Is alles leesbaar?
+- [ ] *Toetsen*: klopt "ouder of leraar" overal, ook op een afgedrukte verbetersleutel?
 
 ## 0aj. Nieuw in 1.73.0: het startvenster op Linux (± 10 minuten, op je eigen Linux)
 - [ ] Open een terminal in de map en doe `sh zevenmijl-linux.sh`. Is het venster scherp en mooi? Staat Zevenmijl daarna in het menu, met de laars?

@@ -27,7 +27,7 @@ python3 leeravontuur.py --help
 | `--geen-muis` | muis uitzetten (tekst selecteren werkt dan gewoon) |
 | `--zonder-klokvenster` | de wijzerklok in de terminal tekenen, niet in een eigen venster |
 | `--ouder` | meteen naar het deel ouder/leraar (rapporten, kinderen, Stoppen op slot openen) |
-| `--toets` | de toetsen, los van het oefenen: een toets maken met een ID, of als leraar toetsen klaarzetten |
+| `--toets` | de toetsen, los van het oefenen: een toets maken met een ID, of als ouder of leraar toetsen klaarzetten |
 | `--toetsid` | meteen de toets met dit ID openen (bv. K7M4P) |
 | `--demo` | de demo: alles is open en er wordt niets bewaard (met een demokind of een democlas om te tonen) |
 | `--wachtwoord-vergeten` | het wachtwoord van ouder/leraar ontgrendelen met een code van Solve It Now |
@@ -44,7 +44,7 @@ python3 leeravontuur.py --help
 ## Toetsen: `--toets` en `--toetsid`
 
 `--toets` opent **Zevenmijl Toetsen**, los van het oefenen. Dat doet ook een dubbelklik op `zevenmijl-toetsen-win.bat` (Windows) of
-`zevenmijl-toetsen-linux.sh` (Linux). Het kind typt het ID van zijn toets; de leraar of ouder typt zijn wachtwoord en maakt een toets. Met
+`zevenmijl-toetsen-linux.sh` (Linux). Het kind typt het ID van zijn toets; de ouder of leraar typt zijn wachtwoord en maakt een toets. Met
 `--toetsid K7M4P` staat het kind meteen bij die toets.
 
 - **Weinig tijd?** Kies bij *Waarover gaat de toets?* voor *Automatisch*: je geeft een vak en een duur, het programma kiest de onderwerpen uit wat het kind
@@ -67,8 +67,8 @@ python3 leeravontuur.py --help
   - Valt het netwerk weg, dan gaat er niets verloren: het programma probeert het later opnieuw.
   - De bestanden zijn onleesbaar voor wie ze gewoon opent, maar het is geen kluis. Laat ICT de rechten van de map instellen, en ruim ze na de toets op:
     alles wat bij het ID hoort, mag weg als de resultaten opgehaald en teruggestuurd zijn.
-- **Pauze tijdens een toets:** `F9`, en dan het wachtwoord van de leraar. Die toets staat niet op het scherm.
-- **Wat het programma niet kan:** een ander venster of de browser blokkeren. Tijdens een toets houdt de leraar dat zelf in het oog.
+- **Pauze tijdens een toets:** `F9`, en dan het wachtwoord van ouder of leraar. Die toets staat niet op het scherm.
+- **Wat het programma niet kan:** een ander venster of de browser blokkeren. Tijdens een toets houdt de ouder of leraar dat zelf in het oog.
 
 ## Weergave: voor één keer
 

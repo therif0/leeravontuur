@@ -1,15 +1,26 @@
 # Het startvenster
 
-**Status:** gebouwd voor Windows in 1.67.0 en voor Linux in 1.73.0 ("actie" van de ontwikkelaar op 25/12/2026). Open: de proef met een dubbelklik op een
+**Status:** gebouwd voor Windows in 1.67.0 en voor Linux in 1.73.0 ("actie" van de ontwikkelaar op 25/12/2026). Nieuw uiterlijk in 1.74.0. Open: de proef met een dubbelklik op een
 echte Windows-computer, en een klik in het menu op de Linux van de ontwikkelaar.
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** allebei gebouwd. Hoe het werkt: [`startvenster/README.md`](../startvenster/README.md).
-- **Wacht op de ontwikkelaar:** de proeven in `docs/testlijst.md` (0ag en 0aj).
+- **Wacht op de ontwikkelaar:** de proeven in `docs/testlijst.md` (0ag, 0aj en 0ak).
 - **Bewijs:** `tests/test_startvenster.py`; op GitHub `startvenster/proef.ps1` op elke Windows-bouw, met beelden (`startvenster-beelden`), en
   `tools/startvenster_distros.sh` op 5 soorten Linux.
 - **Valkuilen:** GitHub kan de vraag van Windows om toestemming niet beantwoorden: dat deel test alleen een mens. Het wissen in de gegevens van een andere
   account (het kind gewoon, de ouder beheerder) testen `proef.ps1` en `startvenster_linux.py` wel.
+
+## Het uiterlijk (gebouwd in 1.74.0, "actie" op 25/12)
+Het ontwerp is van Claude Design; hier staat wat de code moet bewaren. Maten in beeldpunten bij 100 %.
+- **Bovenaan** een beeld over de hele breedte, 112 hoog: `inhoud/startvenster/*.png`, één beeldpunt per blokje van 4. Welk beeld en welke kleur lucht bij welk uur
+  hoort, staat in `startvenster.json` (`momenten`) en volgt het titelscherm.
+- **Links** 440 breed: de slogan, *Start* (54 hoog, geel), *Toetsen* en *Ouder of leraar*, *Kleuren*, *Geavanceerd*, en klein het versienummer. **Rechts** 430 breed: de
+  rest van de keuzes. Marge 28.
+- **De ring:** 3 wit met 2 donker ertussen, om wat het toetsenbord gekozen heeft. De plaats is er altijd, zodat niets verspringt.
+- **Kleuren en maten** staan in `Zevenmijl.cs` en in `venster/startvenster.py`; een test houdt ze gelijk. Bij hoog contrast neemt Windows zijn eigen kleuren.
+- **Het open venster past op 1366 × 768 bij 150 %** (nog een test). Een zesde lijst onder *Geavanceerd* past daar niet meer bij.
+- **Later:** de link *Voorwaarden en privacy* naast het versienummer, zodra `voorwaarden.html` online staat.
 
 ## Linux (gebouwd in 1.73.0, "actie" op 25/12)
 De ontwikkelaar wil Windows en Linux gelijk behandelen: een eenvoudig startvenster dat op elke Linux werkt.
