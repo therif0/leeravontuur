@@ -1,5 +1,5 @@
 """Het logo van de school op een blad (werk/afdrukken.md, fase 4). Er is geen keuze in het programma: ouder/leraar zet 1 afbeelding in de
-map Documenten › Leeravontuur › Logo. De soort en de maten komen uit het bestand zelf, want een naam kan liegen."""
+map Documenten › Zevenmijl › Logo. De soort en de maten komen uit het bestand zelf, want een naam kan liegen."""
 
 import base64
 import struct
@@ -76,6 +76,17 @@ def zoek(documenten):
     except OSError:
         raise LogoFout("Je logo kan niet gelezen worden.") from None
     return lees(inhoud)
+
+
+def kies(mappen):
+    """(het Logo, de map ervan, wat er fout is): het logo uit de eerste van deze mappen waar iets in staat. (None, None, "") = nergens een."""
+    for documenten in mappen:
+        try:
+            if logo := zoek(documenten):
+                return logo, documenten / MAP, ""
+        except LogoFout as e:
+            return None, documenten / MAP, str(e)
+    return None, None, ""
 
 
 def lees(inhoud):

@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from leeravontuur import NAAM
 from leeravontuur import __main__ as hoofd
 from leeravontuur.kern import foutlog
 from leeravontuur.kern import werkwijze as W
@@ -166,7 +167,7 @@ class TestScherm(Basis):
 
     def test_elk_scherm_waarschuwt(self):
         scherm, _ = self.speel_vol([OK, OK, hm("Leerstof")])
-        self.assertTrue(all(W.NIET_BEWAARD_KORT in b.splitlines()[0] for b in scherm.beelden if " Leeravontuur ›" in b or "Hallo" in b))
+        self.assertTrue(all(W.NIET_BEWAARD_KORT in b.splitlines()[0] for b in scherm.beelden if f" {NAAM} ›" in b or "Hallo" in b))
 
     def test_oei(self):
         """Het vangnet belooft niets wat niet waar is."""

@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 
+from .. import NAAM
 from . import catalogus, herhaling, klok, leerjaren, regelmaat, vaardigheden, vervagen
 from .getal import met_eenheid
 from . import snelrekenen as SR
@@ -342,7 +343,7 @@ def kalender_regels(jaar, maand, dagen):
 
 def bestandsnaam(r):
     naam = re.sub(r"[^\w\- ]", "", r.kind.naam).strip() or "kind"
-    return f"Leeravontuur - {naam} - {r.periode.van.isoformat()} tot {r.periode.tot.isoformat()}"
+    return f"{NAAM} - {naam} - {r.periode.van.isoformat()} tot {r.periode.tot.isoformat()}"
 
 
 def exporteer(r, map_, indeling=None):
@@ -372,7 +373,7 @@ def exporteer_alles(opslag, kind, map_):
     map_ = Path(map_)
     map_.mkdir(parents=True, exist_ok=True)
     naam = re.sub(r"[^\w\- ]", "", kind.naam).strip() or "kind"
-    pad = map_ / f"Leeravontuur - {naam} - alle gegevens.json"
+    pad = map_ / f"{NAAM} - {naam} - alle gegevens.json"
     data = {"kind": {"naam": kind.naam, "leerjaar": kind.leerjaar},
             "sessies": opslag.sessies(kind.id), "antwoorden": opslag.antwoorden(kind.id)}
     pad.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

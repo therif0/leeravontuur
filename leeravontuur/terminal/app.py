@@ -9,7 +9,8 @@ from contextlib import contextmanager
 from dataclasses import replace
 from datetime import timedelta
 
-from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE
+from .. import LICENTIE, MAKER, MOTTO, NAAM, ONDERTITEL, VERSIE, webadres
+from .. import NAAM as HOOFD
 from ..kern import badges, feedback, foutlog, herhaling, klok, leerjaren, licentie, reeks, regelmaat, schermmaat, stopslot
 from ..kern import gebruikslog as GL
 from ..kern import instaptoets as IT
@@ -37,8 +38,6 @@ from .schermen import reeksen as RS
 from .schermen.toetsverslag import nieuwe_resultaten
 from .tekst import klein
 from .venster import Klokvenster
-
-HOOFD = "Leeravontuur"
 
 # Ctrl-C (stoppen), Ctrl-\ (stoppen) en Ctrl-Z (stilzetten): niet zolang Stoppen op slot staat. Op Windows bestaat
 # alleen SIGINT.
@@ -329,7 +328,7 @@ class App:
             y = max(2, (h - 14) // 2)
             regels = [
                 ("", ""),
-                ("L E E R A V O N T U U R", "accent"),
+                (" ".join(NAAM.upper()), "accent"),
                 ("", ""),
                 (MOTTO, "bold"),
                 (ONDERTITEL, ""),
@@ -344,7 +343,7 @@ class App:
             vak.teken(s, y, x, len(regels) + 2, breedte, rand="accent2")
             for i, (tekst, rol) in enumerate(regels, 1):
                 s.put(y + i, x + 1 + (breedte - 2 - len(tekst)) // 2, tekst, rol)
-            s.put(y + len(regels) + 3, x, f"versie {VERSIE} · {MAKER} · {LICENTIE}", "dim")
+            s.put(y + len(regels) + 3, x, f"versie {VERSIE} · {MAKER} · {LICENTIE}{webadres(' · ')}", "dim")
             s.zones.voeg(1, 0, h - 2, w, ENTER_TOETS)
             k = s.toets()
             if k == curses.KEY_RESIZE:

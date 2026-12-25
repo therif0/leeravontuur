@@ -31,7 +31,7 @@ python3 leeravontuur.py --help
 | `--demo` | de demo: alles is open en er wordt niets bewaard (met een demokind of een democlas om te tonen) |
 | `--wachtwoord-vergeten` | het wachtwoord van ouder/leraar ontgrendelen met een code van Solve It Now |
 | `--licentie` | een licentiesleutel uit dit bestand invoeren en tonen of ze geldig is |
-| `--snelkoppeling` | snelkoppelingen in het menu maken: Leeravontuur en Leeravontuur Toetsen (Linux) |
+| `--snelkoppeling` | snelkoppelingen in het menu maken: Zevenmijl en Zevenmijl Toetsen (Linux) |
 | `--fouten` | de laatste fouten uit het foutenlogboek tonen |
 | `--debug` | bij een fout meteen stoppen met de volledige melding |
 | `--test` | de automatische tests uitvoeren |

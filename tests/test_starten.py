@@ -6,7 +6,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from leeravontuur import VERSIE
+from leeravontuur import NAAM, VERSIE
 
 WORTEL = Path(__file__).resolve().parent.parent
 STARTBESTANDEN = {"win32": "leeravontuur-win.bat", "linux": "leeravontuur-linux.sh"}  # macOS niet meer (4/12/2026)
@@ -23,10 +23,10 @@ def versie(opdracht):
 
 class TestStarten(unittest.TestCase):
     def test_leeravontuur_py(self):
-        self.assertIn(f"Leeravontuur {VERSIE}", versie([sys.executable, str(WORTEL / "leeravontuur.py")]))
+        self.assertIn(f"{NAAM} {VERSIE}", versie([sys.executable, str(WORTEL / "leeravontuur.py")]))
 
     def test_oude_naam_werkt_nog(self):
-        self.assertIn(f"Leeravontuur {VERSIE}", versie([sys.executable, str(WORTEL / "oefeningen.py")]))
+        self.assertIn(f"{NAAM} {VERSIE}", versie([sys.executable, str(WORTEL / "oefeningen.py")]))
 
     def test_elk_startbestand_bestaat_en_start_leeravontuur_py(self):
         for naam in STARTBESTANDEN.values():
@@ -67,7 +67,7 @@ class TestStarten(unittest.TestCase):
         # op Windows kiest `py` misschien een andere Python dan die van de tests (zonder windows-curses): dan meldt
         # leeravontuur.py dat curses ontbreekt. Ook dat bewijst dat het .bat-bestand Python vond en het juiste
         # bestand startte.
-        self.assertTrue(f"Leeravontuur {VERSIE}" in uit or (sys.platform == "win32" and "(curses)" in uit), uit)
+        self.assertTrue(f"{NAAM} {VERSIE}" in uit or (sys.platform == "win32" and "(curses)" in uit), uit)
 
 
 if __name__ == "__main__":

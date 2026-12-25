@@ -1,12 +1,13 @@
 """De eerste start (kern/onboarding.py): welkom, ouder of leraar, het wachtwoord, de kinderen; en voor een nieuw kind
 één keer *Wat heb je nog niet geleerd?* en *Wat vind je moeilijk?*. Overal mag je overslaan."""
 
+from ... import NAAM as HOOFD
 from ...kern import niet_geleerd as NG
 from ...kern import onboarding as OB
 from .. import curriculum as CU
 from ..scherm import ENTER, ESC
 
-KR = ["Leeravontuur", "Welkom"]
+KR = [HOOFD, "Welkom"]
 
 
 def _lees(app, kr, regels, knoppen, toetsen):
@@ -24,7 +25,7 @@ def eerste_start(app):
     stappen = ([("  1. wie je bent (ouder of leraar),", ""),
                 ("  2. het wachtwoord van ouder/leraar " + ("(dat je al hebt)," if heeft_ww else "kiezen,"), ""),
                 ("  3. de kinderen die oefenen.", "")])
-    regels = [("Welkom bij Leeravontuur!", "bold"), ("", ""),
+    regels = [(f"Welkom bij {HOOFD}!", "bold"), ("", ""),
               ("Wiskunde, Taal en Frans, van het 3de tot het 6de leerjaar.", ""),
               ("Rustig oefenen, zonder reclame en zonder internet.", ""), ("", ""),
               ("Eerst stelt een ouder of leraar het programma in (± 2 minuten):", ""), *stappen, ("", ""),
@@ -35,7 +36,7 @@ def eerste_start(app):
     deel = Ouderdeel(app)
     if heeft_ww and not deel.toegang():  # een bestaande installatie: eerst het wachtwoord (geen kind)
         return False
-    k = app.s.menu(KR + ["Wie ben je?"], "Wie stelt Leeravontuur in?",
+    k = app.s.menu(KR + ["Wie ben je?"], f"Wie stelt {HOOFD} in?",
                    [("Een ouder", "voor mijn kind(eren) thuis"), ("Een leraar", "voor mijn leerlingen")])
     if k is None:
         return False
@@ -57,7 +58,7 @@ def eerste_start(app):
             break
         namen.append(kind.naam)
     OB.klaar(opslag)
-    regels = [("✔ Leeravontuur is ingesteld.", "goed"), ("", "")]
+    regels = [(f"✔ {HOOFD} is ingesteld.", "goed"), ("", "")]
     if namen:
         regels.append((f"Wie oefent: {', '.join(namen)}.", ""))
     regels += [("", ""),
@@ -90,7 +91,7 @@ def _bedankt(app, kruimel, titel, niet, moeilijk):
 NIET, MOEILIJK = "Nog niet geleerd", "Wat vind je moeilijk?"
 
 
-def eerste_vragen(app, kruimel=("Leeravontuur",)):
+def eerste_vragen(app, kruimel=(HOOFD,)):
     """Elk kind één keer: eerst wat het nog niet leerde in de klas, dan wat het van de rest moeilijk vindt. Esc = die vraag
     overslaan. Wie vroeger al iets moeilijk noemde, krijgt alleen de vraag wat het daarvan nog niet leerde."""
     if OB.geleerd_vragen(app.inst):
@@ -113,7 +114,7 @@ def eerste_vragen(app, kruimel=("Leeravontuur",)):
     _bedankt(app, kruimel, MOEILIJK, niet, k)
 
 
-def intussen_geleerd(app, kruimel=("Leeravontuur",)):
+def intussen_geleerd(app, kruimel=(HOOFD,)):
     """Om de 4 weken, vóór het hoofdmenu: heeft het kind dit intussen geleerd? Hoogstens 3 regels tegelijk."""
     inst = app.inst
     regels = NG.te_vragen(inst.niet_geleerd, inst.niet_geleerd_gevraagd, CU.te_leren())

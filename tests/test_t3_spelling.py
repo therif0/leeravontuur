@@ -8,6 +8,7 @@ import textwrap
 import unittest
 from collections import Counter
 
+from leeravontuur import NAAM
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import reeks
 from leeravontuur.kern.taal import spelling as S
@@ -366,7 +367,7 @@ class TestGemengd(Basis):
         o = self.met_spelling()
         scherm, app = self.speel([*naar("taal.spelling.gemengd", "Enter", niveau=None), ESC, OK], opslag=o)
         self.assertTrue(self.ergens(scherm, "Vraag 1 van 10"))
-        self.assertTrue(self.ergens(scherm, "Leeravontuur › Taal › Spelling › Gemengd"))
+        self.assertTrue(self.ergens(scherm, f"{NAAM} › Taal › Spelling › Gemengd"))
         kop = next(r for b in scherm.beelden for r in b.splitlines() if "Vraag 1 van 10" in r)
         labels = [CU.van_opslag(i)[0].label for i in SPELLING]   # het onderwerp staat boven de vraag
         self.assertTrue(any(label in kop for label in labels), kop)

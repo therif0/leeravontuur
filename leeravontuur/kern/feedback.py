@@ -8,7 +8,7 @@ De oude opmerkingen in `feedback.txt` blijven leesbaar. Bewaren mag nooit crashe
 
 import platform
 
-from .. import VERSIE
+from .. import NAAM, VERSIE
 from . import klok, paden
 
 MAX_REGELS = 40      # zoveel regels van het scherm gaan mee
@@ -152,8 +152,8 @@ def te_versturen(opmerkingen):
 
 def mail(opmerkingen, kind_naam=""):
     """(onderwerp, tekst) voor één mail met deze opmerkingen en hun context."""
-    onderwerp = f"Leeravontuur {VERSIE}: {len(opmerkingen)} opmerking" + ("en" if len(opmerkingen) != 1 else "")
-    delen = [f"Opmerkingen uit Leeravontuur {VERSIE}, doorgestuurd door ouder/leraar.", ""]
+    onderwerp = f"{NAAM} {VERSIE}: {len(opmerkingen)} opmerking" + ("en" if len(opmerkingen) != 1 else "")
+    delen = [f"Opmerkingen uit {NAAM} {VERSIE}, doorgestuurd door ouder/leraar.", ""]
     for i, m in enumerate(opmerkingen, 1):
         c = m.get("context") or {}
         delen.append(f"--- {i}. {m.get('tijdstip', '')[:16].replace('T', ' ')} · {m.get('naam', '')}")
@@ -184,7 +184,7 @@ def mailto(adres, onderwerp, tekst, maximum=MAX_MAILTO):
     while len(quote(body)) > maximum and len(body) > 200:
         body, ingekort = body[: int(len(body) * 0.8)], True
     if ingekort:
-        body += "\n\n(… ingekort; het volledige bericht staat in het bestand dat Leeravontuur bewaarde)"
+        body += f"\n\n(… ingekort; het volledige bericht staat in het bestand dat {NAAM} bewaarde)"
     return f"mailto:{quote(adres)}?subject={quote(onderwerp)}&body={quote(body)}", ingekort
 
 

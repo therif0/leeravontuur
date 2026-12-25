@@ -9,7 +9,7 @@ from pathlib import Path
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if len(argv) != 1:
-        raise SystemExit("Gebruik: windows_bundle_smoke.py PAD_NAAR_LEERAVONTUUR.EXE")
+        raise SystemExit("Gebruik: windows_bundle_smoke.py PAD_NAAR_ZEVENMIJL.EXE")
 
     executable = Path(argv[0])
     if not executable.is_file():

@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
+from leeravontuur import NAAM
 from leeravontuur import __main__ as main
 from leeravontuur.kern import klok, lopend, slot, wachtwoord
 from leeravontuur.kern.onderwerp import ONDERWERPEN
@@ -379,9 +380,9 @@ class ZolangDeToetsNietAfIs(Toezicht):
         return app.s.win.beelden[-1]
 
     def test_de_onderwerpen_zijn_dicht(self):
-        beeld = self.scherm(lambda app: navigatie.start(app, self.menu, "Enter", ["Leeravontuur", self.menu.label]))
+        beeld = self.scherm(lambda app: navigatie.start(app, self.menu, "Enter", [NAAM, self.menu.label]))
         self.assertIn("Je toets is nog niet klaar.", beeld)
-        beeld = self.scherm(lambda app: navigatie.start(app, self.menu, CU.SPIEK_TOETS, ["Leeravontuur", self.menu.label]))
+        beeld = self.scherm(lambda app: navigatie.start(app, self.menu, CU.SPIEK_TOETS, [NAAM, self.menu.label]))
         self.assertIn("Vraag je leraar om verder te doen.", beeld)
 
     def test_leerstof_is_dicht(self):
@@ -394,7 +395,7 @@ class ZolangDeToetsNietAfIs(Toezicht):
         self.assertNotIn(OPTELLEN, [i for *_, ids in app.geleerd() for i in ids])
 
     def test_een_ander_onderwerp_blijft_open(self):
-        beeld = self.scherm(lambda app: navigatie.start(app, self.ander, "Enter", ["Leeravontuur", self.ander.label]))
+        beeld = self.scherm(lambda app: navigatie.start(app, self.ander, "Enter", [NAAM, self.ander.label]))
         self.assertNotIn("Je toets", beeld)
 
     def test_na_7_dagen_vanzelf_open(self):

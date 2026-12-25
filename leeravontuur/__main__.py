@@ -1,4 +1,4 @@
-"""Leeravontuur starten: python3 leeravontuur.py (of python3 -m leeravontuur)."""
+"""Zevenmijl starten: python3 leeravontuur.py (of python3 -m leeravontuur)."""
 
 import argparse
 import os
@@ -8,7 +8,7 @@ from pathlib import Path
 
 os.environ.setdefault("ESCDELAY", "25")  # Esc meteen laten reageren (moet vóór curses starten)
 
-from . import LICENTIE, MAKER, MOTTO, NAAM, VERSIE  # noqa: E402
+from . import LICENTIE, MAKER, MOTTO, NAAM, NAAM_TOETSEN, VERSIE, webadres  # noqa: E402
 
 
 def maak_parser():
@@ -33,7 +33,7 @@ def maak_parser():
                    help="het wachtwoord van ouder/leraar ontgrendelen met een code van Solve It Now")
     p.add_argument("--licentie", metavar="BESTAND",
                    help="een licentiesleutel uit dit bestand invoeren en tonen of ze geldig is")
-    p.add_argument("--snelkoppeling", action="store_true", help="snelkoppelingen in het menu maken: Leeravontuur en Leeravontuur Toetsen (Linux)")
+    p.add_argument("--snelkoppeling", action="store_true", help=f"snelkoppelingen in het menu maken: {NAAM} en {NAAM_TOETSEN} (Linux)")
     p.add_argument("--fouten", action="store_true", help="de laatste fouten uit het foutenlogboek tonen")
     p.add_argument("--debug", action="store_true", help="bij een fout meteen stoppen met de volledige melding")
     p.add_argument("--test", action="store_true", help="de automatische tests uitvoeren")
@@ -57,8 +57,8 @@ def snelkoppeling():
     if oud.exists():
         oud.unlink()
     konsole = shutil.which("konsole")
-    for bestand, naam, argument in (("leeravontuur", "Leeravontuur", ""),
-                                    ("leeravontuur-toetsen", "Leeravontuur Toetsen", " --toets")):
+    for bestand, naam, argument in (("leeravontuur", NAAM, ""),
+                                    ("leeravontuur-toetsen", NAAM_TOETSEN, " --toets")):
         opdracht = f'python3 "{starter}"{argument}'
         (map_ / f"{bestand}.desktop").write_text(
             f"[Desktop Entry]\nType=Application\nName={naam}\n"
@@ -66,7 +66,7 @@ def snelkoppeling():
             f"Exec={'konsole --hide-menubar -e ' if konsole else ''}{opdracht}\nTerminal={'false' if konsole else 'true'}\n"
             "Icon=accessories-calculator\nCategories=Education;\n", encoding="utf-8")
         print(f"Snelkoppeling gemaakt: {map_ / bestand}.desktop")
-    print("Je vindt 'Leeravontuur' en 'Leeravontuur Toetsen' nu in het startmenu (bij Onderwijs/Education).")
+    print(f"Je vindt '{NAAM}' en '{NAAM_TOETSEN}' nu in het startmenu (bij Onderwijs/Education).")
     return 0
 
 
@@ -156,7 +156,7 @@ def draai_tests():
 def main(argv=None):
     args = lees_argumenten(sys.argv[1:] if argv is None else argv)
     if args.versie:
-        print(f"{NAAM} {VERSIE} · een leerprogramma van {MAKER} · {LICENTIE}")
+        print(f"{NAAM} {VERSIE} · een leerprogramma van {MAKER} · {LICENTIE}{webadres(' · ')}")
         return 0
     if args.test:
         return draai_tests()

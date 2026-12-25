@@ -21,6 +21,8 @@ from pathlib import Path
 
 WORTEL = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(WORTEL))
+from leeravontuur import NAAM  # noqa: E402
+
 BEELDEN = WORTEL / "docs" / "handleiding" / "beelden"
 BREED, HOOG = 120, 30
 SESSIE = "handleiding"
@@ -273,7 +275,7 @@ class Draai:
                     f"LEERAVONTUUR_DOCUMENTEN={self.map / 'Documenten'}")
         opdracht = f"cd {WORTEL} && {omgeving} {sys.executable} leeravontuur.py {' '.join(argumenten)}"
         tmux("new-session", "-d", "-s", SESSIE, "-x", str(BREED), "-y", str(HOOG), opdracht)
-        self.wacht("Leeravontuur")
+        self.wacht(NAAM)
         if re.search(r"[›>] Venster", scherm()):  # onder 120×40 eerst het scherm Venster (0.44.0; --ascii: >)
             self.toets("Enter")
             self.wacht("Druk op een toets")

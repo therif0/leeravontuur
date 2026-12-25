@@ -4,6 +4,7 @@ zijn vak, op elke grootte (120×30, 120×40 en 240×67: de tty van het testkind)
 import random
 import unittest
 
+from leeravontuur import NAAM
 from leeravontuur.kern import catalogus  # laadt alle onderwerpen
 from leeravontuur.kern import overzicht as OZ
 from leeravontuur.kern.instellingen import Instellingen
@@ -95,24 +96,24 @@ class TestKader(unittest.TestCase):
     def test_naam_in_de_rand(self):
         for h, b in GROOTTES:
             win, s = self.scherm(h, b)
-            s.nieuw(["Leeravontuur", "Winkel"], [("Esc", "terug", 27)])
+            s.nieuw([NAAM, "Winkel"], [("Esc", "terug", 27)])
             rijen = win.tekst().split("\n")
             self.assertTrue(rijen[1].startswith("╭─┤ Winkel ├─"))
             self.assertTrue(rijen[h - 2].startswith("╰"))
-            s.nieuw(["Leeravontuur"])                       # het hoofdmenu: de naam staat al in de titelbalk
+            s.nieuw([NAAM])                       # het hoofdmenu: de naam staat al in de titelbalk
             self.assertNotIn("┤", win.tekst())
-            s.nieuw(["Leeravontuur", "Winkel"], kader=False)
+            s.nieuw([NAAM, "Winkel"], kader=False)
             self.assertNotIn("╭", win.tekst())
 
     def test_een_tekst_door_de_rand_is_een_fout(self):
         for x, tekst in ((100, "x" * 19), (1, "plakt"), (0, "x"), (4, "x" * 115)):
             win, s = self.scherm()
-            s.nieuw(["Leeravontuur", "Winkel"])
+            s.nieuw([NAAM, "Winkel"])
             s.put(5, x, tekst)
             with self.assertRaises(DoorDeRand):
                 win.refresh()
         win, s = self.scherm()
-        s.nieuw(["Leeravontuur", "Winkel"])
+        s.nieuw([NAAM, "Winkel"])
         s.put(5, 4, "x" * 112)
         s.in_de_rand("▼ meer")
         win.refresh()

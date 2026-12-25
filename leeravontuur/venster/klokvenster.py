@@ -26,9 +26,10 @@ import re
 import sys
 import threading
 
+from leeravontuur import NAAM
 from leeravontuur.venster.klokbeeld import KLEUR, vormen
 
-TITEL = "Leeravontuur · de klok"
+TITEL = f"{NAAM} · de klok"
 TOETSEN = {"Return": "Enter", "KP_Enter": "Enter", "Escape": "Escape", "Left": "Left", "Right": "Right",
            "Up": "Up", "Down": "Down", "BackSpace": "BackSpace", "Tab": "Tab", "Delete": "BackSpace", "F1": "F1"}
 MARGE = 16

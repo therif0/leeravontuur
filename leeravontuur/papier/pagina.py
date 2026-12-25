@@ -5,6 +5,7 @@ import re
 from html import escape
 from itertools import groupby
 
+from .. import MAKER, NAAM, webadres
 from ..kern import blad as B
 from ..kern import bladvorm as BV
 from ..kern import leerjaren
@@ -12,7 +13,6 @@ from ..kern import logo as LG
 from ..kern.modellen import LETTERS, Figuur, Getallenlijn, Honderdveld, Meetschaal, Wijzerklok
 from . import tekenen
 
-ONDERAAN = "Leeravontuur · Solve It Now"
 TOETS, SLEUTEL, ALLEBEI = "toets", "sleutel", "toets-en-sleutel"       # wat je van een toets afdrukt
 PUNTEN = 17                        # zo breed (mm) is de plaats voor de punten naast een vraag
 WIE = "".join(f"<span>{wat}: <i></i></span>" for wat in ("Naam", "Voornaam", "Datum", "Klas"))       # wat het kind zelf invult
@@ -316,6 +316,11 @@ def _document(naam, bladen, onderaan, groot):
             f'{"".join(map(_met_rand, bladen))}<footer>{onderaan}</footer></body></html>')
 
 
+def onderaan():
+    """Wat onderaan elke bladzijde staat."""
+    return f"{NAAM} · {MAKER}{webadres(' · ')}"
+
+
 def html(blad, antwoordblad=B.STAPPEN, groot=False, logo=None):
     """Een oefenblad (kern/blad.py)."""
     namen, k = len({g.naam for g in blad.groepen}) > 1, blad.keuze
@@ -323,7 +328,7 @@ def html(blad, antwoordblad=B.STAPPEN, groot=False, logo=None):
     if antwoordblad != B.GEEN:
         bladen.append(_antwoorden([i for g in blad.groepen for i in g.items], _titel(blad, "Antwoorden: " + blad.titel, leerjaren.NIVEAUS[k.niveau][0]),
                                   antwoordblad == B.STAPPEN and not k.drillen, k.drillen))
-    return _document(f"{blad.titel} {blad.code}", bladen, ONDERAAN, groot)
+    return _document(f"{blad.titel} {blad.code}", bladen, onderaan(), groot)
 
 
 # ---- de noodmap (kern/noodmap.py) -----------------------------------------------------------------------------------------
@@ -336,7 +341,7 @@ def noodmap(bladen, groot=False, logo=None):
     """De bladen voor de kinderen, zonder antwoorden: elk op een nieuwe bladzijde."""
     return _document(f"Noodmap {leerjaren.NAMEN[bladen[0].blad.keuze.leerjaar]}: bladen", [
         f'<header>{_kop(logo)}{_nood_titel(n)}</header>{"".join(_groep(g, len({x.naam for x in n.blad.groepen}) > 1, groot) for g in n.blad.groepen)}'
-        for n in bladen], ONDERAAN, groot)
+        for n in bladen], onderaan(), groot)
 
 
 def noodmap_antwoorden(bladen, datum):
@@ -346,10 +351,10 @@ def noodmap_antwoorden(bladen, datum):
                     for i, n in enumerate(bladen))
     voor = (f'<header><h1>De noodmap: overzicht</h1><p><span>{_t(jaar)} · gemaakt op {datum}</span><span>Alleen voor de leraar</span></p></header>'
             f'<table class="overzicht"><tr><th></th><th>Blad</th><th>Leerstof</th><th>Code</th></tr>{rijen}</table>'
-            "<p>Kopieer de bladen zonder deze antwoorden. Een blad kwijt? Typ de code in Leeravontuur bij <i>Afdrukken › Een blad opnieuw</i>.</p>")
+            f"<p>Kopieer de bladen zonder deze antwoorden. Een blad kwijt? Typ de code in {NAAM} bij <i>Afdrukken › Een blad opnieuw</i>.</p>")
     return _document(f"Noodmap {jaar}: antwoorden", [voor, *(
         _antwoorden([i for g in n.blad.groepen for i in g.items], _nood_titel(n, "Antwoorden: "), True)
-        for n in bladen)], f"<span>{ONDERAAN}</span><span>Alleen voor de leraar</span>", False)
+        for n in bladen)], f"<span>{onderaan()}</span><span>Alleen voor de leraar</span>", False)
 
 
 # ---- een toets (kern/toetsen/papier.py) ------------------------------------------------------------------------------------
@@ -360,8 +365,8 @@ def toets(papier, wat=TOETS, groot=False, logo=None):
     if wat != TOETS:
         kop = f"<h1>Verbetersleutel: {_t(papier.titel)}</h1><p><span>{_over(papier)} · {_met_eenheid(papier.punten)}</span><span>Alleen voor de leraar</span></p>"
         bladen.append(_antwoorden([i for d in papier.delen for i in d.items], kop, True))
-    onderaan = f"<span>{ONDERAAN}</span><span>{_t(papier.titel)} · ID {papier.id}</span>"      # op elke bladzijde: bladen raken los
-    return _document(f"{papier.titel} {papier.id}", bladen, onderaan, groot)
+    voet = f"<span>{onderaan()}</span><span>{_t(papier.titel)} · ID {papier.id}</span>"      # op elke bladzijde: bladen raken los
+    return _document(f"{papier.titel} {papier.id}", bladen, voet, groot)
 
 
 def _over(papier):

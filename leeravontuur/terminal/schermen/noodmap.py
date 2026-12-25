@@ -2,6 +2,7 @@
 
 from dataclasses import replace
 
+from ... import NAAM
 from ...kern import klok, leerjaren
 from ...kern import noodmap as NM
 from ...kern.blad import BladFout
@@ -14,14 +15,14 @@ TITEL = "De noodmap"
 MAP = "Noodmap"
 BLADEN, ANTWOORDEN, LEES_MIJ = "1 bladen", "2 antwoorden", "lees mij.txt"
 UITLEG = "Bladen voor 5 dagen, voor als de computers uitvallen. Druk ze nu al af: bij een panne kan dat niet meer."
-TEKST = """De noodmap van Leeravontuur
+TEKST = """De noodmap van {naam}
 
 Voor als de computers of het internet uitvallen. Druk ze nu af, niet pas bij een panne.
 
 1. "{bladen}.html": de bladen voor de kinderen, van dag 1 tot dag 5. Druk ze 1 keer af en kopieer ze.
 2. "{antwoorden}.html": alleen voor de leraar. Vooraan staat een overzicht van elke dag.
 
-De bestanden openen in een browser, ook op een computer zonder Leeravontuur en zonder internet.
+De bestanden openen in een browser, ook op een computer zonder {naam} en zonder internet.
 Zet deze map dus gerust ook op een USB-stick.
 """
 
@@ -87,13 +88,13 @@ class Noodmap:
         logo, over_logo = self.af.logo()
         nu = klok.iso()
         try:
-            openen.schrijf(waar, LEES_MIJ, TEKST.format(bladen=BLADEN, antwoorden=ANTWOORDEN))
+            openen.schrijf(waar, LEES_MIJ, TEKST.format(naam=NAAM, bladen=BLADEN, antwoorden=ANTWOORDEN))
             antwoorden = openen.schrijf(waar, f"{ANTWOORDEN}.html", pagina.noodmap_antwoorden(bladen, klok.datum(nu)))
             pad = openen.schrijf(waar, f"{BLADEN}.html", pagina.noodmap(bladen, k.groot, logo))
         except OSError as e:
             return f"De noodmap kan niet bewaard worden: {e.strerror or e}."
         NM.bewaar(self.o, jaar, replace(k, gemaakt=nu))
-        self.toon(waar, pad, antwoorden, len(bladen), [r for r in over_logo if r[0] == "!"])
+        self.toon(waar, pad, antwoorden, len(bladen), self.af.logo_fout(over_logo))
         return ""
 
     def toon(self, waar, pad, antwoorden, hoeveel, fouten):

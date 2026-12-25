@@ -1,12 +1,12 @@
 """De reeksen die nog niet af zijn (1.3.0, kern/lopend.py): ▶ Verder in het hoofdmenu, en kiezen welke reeks stopt als
 alle plaatsen vol zijn. Eén weg terug voor elke reeks: open_weer maakt het juiste scherm en speelt ze af."""
 
+from ... import NAAM as HOOFD
 from ...kern import lopend
 from ...kern.getal import met_eenheid
 from ..kladblad import kort
 from ..scherm import ENTER, ESC
 
-HOOFD = "Leeravontuur"
 UITLEG_X = 25  # in het hoofdmenu begint de uitleg op deze kolom: de plaats in de reeks moet er altijd bij passen
 
 
@@ -94,6 +94,7 @@ def open_weer(app, st):
     lp = haal(app, st)
     if lp is None:
         return
+    lp.kader = {**lp.kader, "kr": [HOOFD, *lp.kader["kr"][1:]]}     # een reeks van vroeger bewaarde de oude naam van het programma
     if lp.begin:
         app.onthoud_oefening(dict(lp.begin, af=False))
     app.gebruik.onderwerp(app.log_id(lp.begin) if lp.begin else "herhalen")

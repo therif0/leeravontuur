@@ -4,6 +4,7 @@ import curses
 import textwrap
 from datetime import date
 
+from ... import NAAM as HOOFD
 from ...kern import (feedback, foutlog, instellingen, klok, leerjaren, licentie, rapporten, reeks, regelmaat, stopslot,
                      wachtwoord, winkeltijd)
 from ...kern import gebruikslog as GL
@@ -26,7 +27,6 @@ from .schrijven import tekst_regels
 from .toetsklas import kies_aanpassing
 from .toetsverslag import toetsen
 
-HOOFD = "Leeravontuur"
 KR = [HOOFD, "Ouder/leraar"]
 SLOT_SECONDEN = 600
 PIN_ITERATIES = 100_000  # een pincode van 4 cijfers is toch snel te raden; snel controleren is hier belangrijker
@@ -235,7 +235,7 @@ class Ouderdeel:
     def mag_bewaren(self, titel):
         """Rapporten, kopieën en opmerkingen als bestand: in de demo niet, daar wordt niets bewaard."""
         if self.app.demo:
-            self.melding(titel, [NIETS_BEWAARD, "", "Met een licentie komt dit bestand in Documenten › Leeravontuur."])
+            self.melding(titel, [NIETS_BEWAARD, "", f"Met een licentie komt dit bestand in Documenten › {HOOFD}."])
         return not self.app.demo
 
     @staticmethod
@@ -339,7 +339,7 @@ class Ouderdeel:
         onderwerp, tekst = feedback.mail(nieuw)
         adres = feedback.ADRES
         keuzes = ([("Met je e-mailprogramma", f"naar {adres}; je ziet de mail eerst")] if adres else []) + \
-                 [("Als bestand bewaren", "in Documenten/Leeravontuur, om zelf te mailen"),
+                 [("Als bestand bewaren", f"in Documenten/{HOOFD}, om zelf te mailen"),
                   ("Opzijzetten", "niet versturen (ze blijven hier staan)")]
         k = self.s.menu(kr + ["Versturen"], f"{len(nieuw)} opmerking" + ("en" if len(nieuw) != 1 else "")
                         + " versturen?", keuzes)
@@ -1163,7 +1163,7 @@ class Ouderdeel:
             if not self.nieuwe_ouderpin(kr):
                 return "Er is niets veranderd: er is geen pin voor ouder/leraar."
         stopslot.zet_slot(self.o, kind.id, True)
-        return f"Bij de volgende start opent Leeravontuur meteen bij {kind.naam}. Stoppen kan alleen met de pin van ouder/leraar."
+        return f"Bij de volgende start opent {HOOFD} meteen bij {kind.naam}. Stoppen kan alleen met de pin van ouder/leraar."
 
     def exporteer_alles(self, kind):
         if not self.mag_bewaren("Exporteren"):

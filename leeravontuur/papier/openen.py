@@ -6,7 +6,7 @@ import subprocess
 import sys
 import webbrowser
 
-MAP = "Afdrukken"        # in Documenten › Leeravontuur
+MAP = "Afdrukken"        # in Documenten › Zevenmijl
 
 
 def bewaar(map_, naam, tekst):

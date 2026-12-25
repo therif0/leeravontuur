@@ -2,6 +2,7 @@
 
 Het kind typt het ID van zijn leraar en kiest zijn naam. De leraar typt zijn wachtwoord en maakt, bekijkt of verandert toetsen."""
 
+from ... import NAAM_TOETSEN
 from ...kern import klok, leerjaren
 from ...kern.toetsen import afname as AF
 from ...kern.toetsen import matrijs as M
@@ -110,7 +111,7 @@ def bouw(app, ontwerp):
     if p:
         TB.zeg(app, [*KR, PB.naam(p)], [
             f"✔ De toets staat klaar. Haar ID is  {p.id}", "", "Zo opent een kind ze op deze computer:",
-            "  1. Start Leeravontuur Toetsen.", "  2. Kies Een toets maken.", f"  3. Typ {p.id} en kies je naam.", "",
+            f"  1. Start {NAAM_TOETSEN}.", "  2. Kies Een toets maken.", f"  3. Typ {p.id} en kies je naam.", "",
             f"Starten: {TB.venster(p.van, p.tot)}.", "", "Voor een klas met meer computers, of delen met een collega: kies ze bij Mijn toetsen.",
             *TK.kopieer(app)])
     return p

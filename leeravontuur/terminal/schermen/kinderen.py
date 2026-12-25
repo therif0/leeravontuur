@@ -1,14 +1,15 @@
 """Schermen om een kind te kiezen of een nieuw kind aan te maken."""
 
+from ... import NAAM as HOOFD
 from ...kern import leerjaren, onboarding, wachtwoord
 from ..scherm import TerugNaar
 
-KRUIMEL = ["Leeravontuur", "Wie ben jij?"]
+KRUIMEL = [HOOFD, "Wie ben jij?"]
 
 
 def kies_kind(app):
     """Geeft het gekozen Kind, of None als er niets gekozen werd (Esc). Een klik op de broodkruimel ("Wie ben
-    jij?") brengt terug naar de keuze; op "Leeravontuur" terug naar het hoofdmenu (of, bij het starten, hier)."""
+    jij?") brengt terug naar de keuze; op HOOFD terug naar het hoofdmenu (of, bij het starten, hier)."""
     while True:
         try:
             return _kies_kind(app)
@@ -76,7 +77,7 @@ def nieuw_kind(app, door_volwassene=False):
     """Naam en leerjaar vragen en het kind aanmaken. None bij Esc. door_volwassene: ouder/leraar maakt het aan (bij de
     eerste start), anders het kind zelf. Elk kind krijgt één keer *Wat vind je moeilijk?* (kern/onboarding.py)."""
     s, opslag = app.s, app.opslag
-    kr = (["Leeravontuur", "Welkom", "Kinderen"] if door_volwassene else KRUIMEL + ["Nieuw kind"])
+    kr = ([HOOFD, "Welkom", "Kinderen"] if door_volwassene else KRUIMEL + ["Nieuw kind"])
     vraag = "Hoe heet het kind?" if door_volwassene else "Hallo! Hoe heet je?"
     bestaand = {k.naam.lower() for k in opslag.kinderen()}
     while True:
