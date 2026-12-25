@@ -20,7 +20,7 @@ from leeravontuur.kern.taal import spelling as SP
 from leeravontuur.terminal.scherm import HULP
 from leeravontuur.terminal.schermen import les as schermles
 
-REGELS = [o for o in catalogus.ONDERWERPEN.values() if o.les and o.les_met_regels]
+REGELS = [o for o in catalogus.ONDERWERPEN.values() if o.les and isinstance(o, SP.Spelling)]     # Werkwoordspelling: tests/test_les_werkwoorden.py
 
 
 def alle_voorbeelden():

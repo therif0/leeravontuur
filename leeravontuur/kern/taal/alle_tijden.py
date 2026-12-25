@@ -167,6 +167,12 @@ def _hulp_tijd(vorm):
 
 def nakijken_zet(data, getypt):
     """De werkwoorden juist? De volgorde mag ook omgekeerd (gefietst heeft)."""
+    goed, t = goede_vormen(data), tuple(normaal(getypt).split())
+    return t in goed or t[::-1] in goed
+
+
+def goede_vormen(data):
+    """{de werkwoorden}: alles wat juist is in deze zin."""
     w = ww(data["inf"])
     goed = {delen(w, data["tijd"], data["persoon"])}
     if data["tijd"] == "ottt" and data["persoon"] == "jij":
@@ -174,8 +180,7 @@ def nakijken_zet(data, getypt):
     if data["tijd"] in ("vtt", "vvt") and w.get("hulp_beide"):  # reizen, klimmen …: hebben en zijn mogen allebei
         ander = "zijn" if w["hulp"] == "hebben" else "hebben"
         goed.add((vorm_van(ww(ander), "tt" if data["tijd"] == "vtt" else "vt", data["persoon"]), w["vd"]))
-    t = tuple(normaal(getypt).split())
-    return t in goed or t[::-1] in goed
+    return goed
 
 
 def diagnose(data, getypt):
@@ -321,8 +326,43 @@ SPIEKBRIEF = [
 ]
 
 
+from ..les import Regel  # noqa: E402
 from ..onderwerp import Onderwerp, Vraag  # noqa: E402
 from ..modellen import meerkeuze  # noqa: E402
+from . import werkwoord_les as WL  # noqa: E402
+
+# Kijk en Probeer (kern/taal/werkwoord_les.py): waaruit elke tijd bestaat, en wanneer je hebben of zijn kiest
+BOUW = {"ott": "één werkwoord, van nu", "ovt": "één werkwoord, van vroeger", "vtt": "heeft of is + een voltooid deelwoord",
+        "vvt": "had of was + een voltooid deelwoord", "ottt": "zal, zult of zullen + het hele werkwoord"}
+HULPKEUZE = ("het onderwerp doet iets: hebben", "het verandert van plaats of toestand: zijn")
+
+
+def les_regels(v, p):
+    """De regels van een voorbeeld, per soort vraag."""
+    d, soort = v.data, v.data["soort"]
+    w, waarom, uit = ww(d["inf"]), uitleg(d), [Regel(v.tekst)]
+    if soort == "bevel":
+        return uit + [WL.woord("ik ", w["stam"], "Een bevel is de stam: de ik-vorm.", f"Wat is de stam van ‘{w['inf']}’? Zeg: ik …"),
+                      WL.woord("", hoofdletter(w["stam"]), f"{hoofdletter(w['stam'])} {d['rest']}!", "Schrijf nu het bevel.")]
+    tijd, persoon = d["tijd"], d["persoon"]
+    vorm, zin = " ".join(delen(w, tijd, persoon)), zin_in(w, tijd, d["o"], persoon, d["rest"])
+    if soort == "welke_tijd":
+        return uit + [WL.woord("", vorm, "Dat zijn alle werkwoorden in de zin." if " " in vorm else "Dat is het enige werkwoord in de zin.", "Welk werkwoord staat er in de zin, of welke 2 werkwoorden?"),
+                      WL.keuze("", [BOUW[t] for t in _tijden(v)], _tijden(v).index(tijd), waarom[0], "Wat zie je?"),
+                      WL.keuze("", [NAAM[t] for t in _tijden(v)], _tijden(v).index(tijd), f"Dat is de {tijd}.", "Welke tijd is dat?")]
+    if soort == "hulp":
+        zijn = w["hulp"] == "zijn"
+        return uit + [WL.keuze("", HULPKEUZE, int(zijn), waarom[0], "Doet het onderwerp iets, of verandert er iets aan het onderwerp?"),
+                      WL.keuze("", v.model.opties, v.model.juist, zin, "Welke vorm past in de zin?")]
+    tijden = [t for t in TIJDEN if t in p["tijden"]]
+    ook = [" ".join(t) for t in goede_vormen(d) if " ".join(t) != vorm]
+    return uit + [WL.keuze("", [BOUW[t] for t in tijden], tijden.index(tijd), f"Zo maak je de {tijd} ({NAAM[tijd]}).", f"Waaruit bestaat de {tijd}?"),
+                  WL.woord("", vorm, zin, "Schrijf nu het werkwoord, of de 2 werkwoorden.", ook)]
+
+
+def _tijden(v):
+    """De tijden waaruit het kind bij deze vraag kiest."""
+    return [t for t, tekst in zip(TIJDEN, OPTIES) if tekst in v.model.opties]
 
 
 class AlleTijden(Onderwerp):
@@ -331,6 +371,22 @@ class AlleTijden(Onderwerp):
     naam = "Alle tijden"
     omschrijving = "ott, ovt, vtt, vvt, ottt, hebben of zijn, de gebiedende wijs"
     denkfouten = DENKFOUTEN
+    les_met_regels, les_wat = True, "zinnen"
+    les = {"welke_tijd": ("Welke tijd is het?", "Lien puzzelde aan tafel."), "zet": ("Zet in een andere tijd", "puzzelt → puzzelde"),
+           "hulp": ("Hebben of zijn?", "Opa is gevallen."), "bevel": ("De gebiedende wijs", "Sluit de deur!")}
+    steun = {"welke_tijd": "Welke werkwoorden staan er? Staat er een hulpwerkwoord bij? Is het van nu, van vroeger of van later?",
+             "zet": "Hoeveel werkwoorden heeft die tijd? Is het van nu, van vroeger of van later?",
+             "hulp": "Doet het onderwerp iets, of verandert het van plaats of toestand?",
+             "bevel": "Wat is de stam? Zeg: ik …"}
+    blad_kort = [
+        ("Alle tijden: zo zie je de tijd van een zin", "accent"), ("", ""), ("DE TIJDEN", "accent"),
+        *((f"  {t:4} {BOUW[t]}{' (6de)' if t == 'ottt' else ''}", "") for t in TIJDEN), ("", ""),
+        ("HEBBEN OF ZIJN?", "accent"), ("  Het onderwerp doet iets: hebben.", ""), ("  Het verandert van plaats of toestand: zijn.", ""), ("", ""),
+        ("DE GEBIEDENDE WIJS (een bevel)", "accent"), ("  Een bevel is de stam (de ik-vorm), zonder t.", ""),
+    ]
+
+    def les_regels(self, v, p):
+        return les_regels(v, p)
 
     def kies_onderwerp(self, gewichten, p, rng):
         groepen = [f"{s}/{t}" for s in p["soorten"] for t in (["bevel"] if s == "bevel" else p["tijden"])]
@@ -339,6 +395,8 @@ class AlleTijden(Onderwerp):
     def maak_met(self, p, rng, data=None):
         groep = (data or {}).get("onderwerp") or ""
         soort, _, tijd = groep.partition("/")
+        if (data or {}).get("soort") in p["soorten"]:      # een voorbeeld in de Leerstof
+            soort = data["soort"]
         if soort not in p["soorten"]:
             soort, tijd = rng.choice(list(p["soorten"])), None
         tekst, antwoord, d, invoer, opties = maak(soort, p, rng, tijd)

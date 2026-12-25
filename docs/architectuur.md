@@ -719,7 +719,8 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
 - **Kijk en Probeer bij regels** (1.62.0, Spelling): met `les_met_regels = True` geeft het onderwerp zelf de regels van het voorbeeld (`les_regels(v, p)`): een gewone
   `Regel`, een `Keuzeregel` (het kind kiest uit een lijst eronder) of een `Woordregel` (het typt een woord; dan zijn K, N, O en P letters). Bij *Probeer* komen de
   regels vanaf het tweede woord door elkaar (`voorbeeld(door_elkaar=True)`). Een voorbeeld achteraan op dezelfde regel van het blad valt weg met
-  `les.zonder_voorbeeld`. `kern/taal/spelling_les.py`: wat je aan een woord ziet, per regel. Naast een vraag blijft
+  `les.zonder_voorbeeld`; is het blad een tabel, dan geeft het onderwerp zelf een kort blad (`Onderwerp.blad_kort`). `kern/taal/werkwoord_les.py`: de
+  stappen van het denkschema als regels. `kern/taal/spelling_les.py`: wat je aan een woord ziet, per regel. Naast een vraag blijft
   het gewone blad staan (`Leerstof.blad`): met voorbeelden, dan zonder, dan het geheugensteuntje, dan dicht. `tests/test_les_regels.py`.
 - **Speel in de Leerstof** (1.55.0, sinds 1.57.0 bij elke les): een onderwerp met `Onderwerp.les_speel` geeft per getal dat kan veranderen een `les.Draai`: de waarden, de waarde van nu, en hoe
   je de vraag met een andere waarde maakt. Alleen waarden die uitkomen; past het andere getal er niet meer bij, dan schuift het mee (`les.dichtste`). `Draai.tekst` =
