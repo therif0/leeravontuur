@@ -624,6 +624,20 @@ class TestOpenen(unittest.TestCase):
         with mock.patch("sys.platform", "win32"), mock.patch("webbrowser.open", side_effect=OSError):
             self.assertFalse(openen.toon(self.map / "a.html"))
 
+    def test_een_bestand_in_zijn_map(self):
+        """Op Windows is het bestand aangeduid; elders, of als dat niet lukt, gaat de map open."""
+        pad = self.map / "een map" / "a.zip"
+        with mock.patch("sys.platform", "win32"), mock.patch("subprocess.Popen") as start:
+            self.assertTrue(openen.toon_in_map(pad))
+            self.assertEqual(start.call_args[0][0], f'explorer.exe /select,"{pad.absolute()}"')
+            start.side_effect = OSError
+            with mock.patch.object(openen, "toon", return_value=True) as toon:
+                self.assertTrue(openen.toon_in_map(pad))
+                toon.assert_called_once_with(pad.parent)
+        with mock.patch("sys.platform", "linux"), mock.patch.object(openen, "toon", return_value=True) as toon:
+            self.assertTrue(openen.toon_in_map(pad))
+            toon.assert_called_once_with(pad.parent)
+
 
 class TestSchermen(test_ouder.OuderBasis):
     NAAR = [OK, "3", *WW, OK, "9"]          # Ouder/leraar › Afdrukken

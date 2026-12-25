@@ -2,6 +2,10 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.72.1 — Het pakje staat klaar
+- Maak je een pakje van je opmerkingen (**F12**), dan gaat op Windows de map open met **de zip al aangeduid**. Je sleept ze zo in je mail.
+- Staan je Documenten in OneDrive, dan komt het pakje daar ook. Wat je vroeger bewaarde, vindt het programma nog.
+
 ## 1.72.0 — Een licentiesleutel
 - **Zevenmijl werkt voortaan met een licentiesleutel.** Je krijgt ze van Solve It Now en plakt ze één keer, bij het starten. Internet is er niet voor nodig.
 - **Geen sleutel?** Kies dan *Demo*: alles is open, maar er wordt niets bewaard.

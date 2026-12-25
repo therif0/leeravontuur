@@ -22,11 +22,21 @@ def data_map():
     return Path(basis) / "leeravontuur"
 
 
+def _windows_documenten():
+    """De echte map Documenten op Windows, ook als OneDrive of een school ze verplaatst heeft. None als Windows het niet zegt."""
+    if sys.platform != "win32":
+        return None
+    import ctypes
+    pad = ctypes.create_unicode_buffer(260)
+    fout = ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, pad)       # 5 = CSIDL_PERSONAL: Documenten
+    return Path(pad.value) if not fout and pad.value else None
+
+
 def _documenten():
     """De map Documenten van de gebruiker, of zijn thuismap. Op Linux volgen we ~/.config/user-dirs.dirs, zodat een Nederlandstalig
     systeem 'Documenten' krijgt."""
     thuis = Path.home()
-    kandidaten = []
+    kandidaten = [k for k in (_windows_documenten(),) if k]
     if sys.platform.startswith("linux"):
         try:
             for regel in (thuis / ".config" / "user-dirs.dirs").read_text(encoding="utf-8").splitlines():
@@ -46,10 +56,13 @@ def documenten_map():
 
 
 def documenten_mappen():
-    """Waar we een bestand van ouder/leraar zoeken: eerst de map van nu, dan die met de oude naam van het programma, als ze er nog is.
-    In de oude map verandert het programma nooit iets."""
-    oud = _documenten() / OUDE_NAAM
-    return [documenten_map()] + ([oud] if not os.environ.get("LEERAVONTUUR_DOCUMENTEN") and oud.is_dir() else [])
+    """Waar we een bestand van ouder/leraar zoeken: eerst de map van nu, dan waar oudere versies bewaarden, als die map er nog is: met de
+    oude naam van het programma, of naast de Documenten van OneDrive (tot 1.72). In een oude map verandert het programma nooit iets."""
+    nu = documenten_map()
+    if os.environ.get("LEERAVONTUUR_DOCUMENTEN"):
+        return [nu]
+    mappen = dict.fromkeys(d / naam for d in (_documenten(), Path.home() / "Documents", Path.home() / "Documenten") for naam in (NAAM, OUDE_NAAM))
+    return [nu] + [m for m in mappen if m != nu and m.is_dir()]
 
 
 def van_tekst(tekst):

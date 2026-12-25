@@ -3,7 +3,11 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.72.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.72.1.
+
+## 0ai. Nieuw in 1.72.1: het pakje (± 2 minuten, op een echte Windows-computer)
+- [ ] **F12**, een opmerking, en dan Ouder/leraar › Opmerkingen › `V`. Gaat de verkenner open met de zip aangeduid, vóór de mail? Staat hij in de Documenten die
+  je zelf ziet, ook met OneDrive?
 
 ## 0ah. Nieuw in 1.72.0: de licentie (± 10 minuten)
 **Doe dit vóór je deze versie op een computer zet waar een kind op oefent.** Zonder sleutel start daar alleen de demo; het bewaarde werk blijft wel staan.

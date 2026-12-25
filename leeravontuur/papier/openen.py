@@ -27,6 +27,17 @@ def toon(pad):
     return link(str(pad) if sys.platform.startswith("linux") else pad.absolute().as_uri())
 
 
+def toon_in_map(pad):
+    """Opent de map met het bestand erin. Op Windows is het al aangeduid in de verkenner. False als dat niet kan."""
+    if sys.platform != "win32":
+        return toon(pad.parent)
+    try:        # één tekst en geen lijst: de verkenner wil de aanhalingstekens alleen rond het pad
+        subprocess.Popen(f'explorer.exe /select,"{pad.absolute()}"')
+        return True
+    except OSError:
+        return toon(pad.parent)
+
+
 def link(doel):
     """Opent een link (bv. mailto:) of een pad met het programma dat er op deze computer voor dient. False als dat niet kan."""
     try:

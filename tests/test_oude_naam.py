@@ -3,6 +3,7 @@ wordt, houdt de oude. Deze tests bewaken allebei. Rood omdat je een oude naam "v
 
 import json
 import re
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -143,6 +144,12 @@ class WatBlijft(unittest.TestCase):
         self.assertTrue(wachtwoord.controleer(oud["wachtwoord"], p.wachtwoord))
 
 
+class WindowsZegtHet(unittest.TestCase):
+    @unittest.skipUnless(sys.platform == "win32", "alleen Windows")
+    def test_de_echte_map(self):
+        self.assertTrue(paden._windows_documenten().is_absolute())
+
+
 class DeMapInDocumenten(unittest.TestCase):
     def setUp(self):
         tijdelijk = tempfile.TemporaryDirectory()
@@ -151,7 +158,8 @@ class DeMapInDocumenten(unittest.TestCase):
         self.docs = self.thuis / "Documents"
         self.docs.mkdir()
         self.oud, self.nieuw = self.docs / OUDE_NAAM, self.docs / NAAM
-        for m in (mock.patch.object(paden.Path, "home", return_value=self.thuis), mock.patch.dict("os.environ", {}, clear=True)):
+        for m in (mock.patch.object(paden.Path, "home", return_value=self.thuis), mock.patch.dict("os.environ", {}, clear=True),
+                  mock.patch.object(paden, "_windows_documenten", return_value=None)):
             m.start()
             self.addCleanup(m.stop)
 
@@ -165,6 +173,16 @@ class DeMapInDocumenten(unittest.TestCase):
         self.assertEqual((paden.documenten_map(), paden.documenten_mappen()), (self.nieuw, [self.nieuw, self.oud]))
         with mock.patch.dict("os.environ", LEERAVONTUUR_DOCUMENTEN="/eigen"):
             self.assertEqual((paden.documenten_map(), paden.documenten_mappen()), (Path("/eigen"), [Path("/eigen")]))
+
+    def test_documenten_in_onedrive(self):
+        """Windows zegt waar Documenten echt staat. Wat een oudere versie naast OneDrive bewaarde, wordt nog gevonden."""
+        echt = self.thuis / "OneDrive" / "Documenten"
+        echt.mkdir(parents=True)
+        with mock.patch.object(paden, "_windows_documenten", return_value=echt):
+            self.assertEqual((paden.documenten_map(), paden.documenten_mappen()), (echt / NAAM, [echt / NAAM]))
+            self.nieuw.mkdir()
+            self.oud.mkdir()
+            self.assertEqual(paden.documenten_mappen(), [echt / NAAM, self.nieuw, self.oud])
 
     def test_het_logo_in_de_oude_map(self):
         """Een school die niets doet, houdt haar logo. Zet ze er een in de nieuwe map, dan gaat dat voor."""
