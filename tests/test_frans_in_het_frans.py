@@ -271,6 +271,14 @@ class TestHulp(unittest.TestCase):
         T.wissel(v)
         self.assertEqual(T.toon(t, v), regels)
 
+    def test_vervagen_in_het_frans(self):
+        """Elk geheugensteuntje van Frans en elke melding bij het vervagen heeft een Franse vorm (Moeilijk; F4 toont het Nederlands)."""
+        from leeravontuur.kern import vervagen as VV
+        teksten = [VV.DICHTER, VV.TERUG, VV.LANG_GELEDEN, VV.NOG_LASTIG, VV.LEERSTOF_DICHT]
+        met_les = [ONDERWERPEN[oid] for oid in FRANS if ONDERWERPEN[oid].steun]
+        self.assertGreaterEqual(len(met_les), 16)
+        self.assertEqual([t for t in teksten + [s for o in met_les for s in o.steun.values()] if not T.frans_van(t)], [])
+
     def test_franse_hulp_zonder_de_voor_een_klinker(self):
         from leeravontuur.kern.frans.hulp_fr import HULP_FR
         fout = [t for t in HULP_FR.values() if re.search(r"\bde [‘']?[aeiouéèêâîôûh]", re.sub(r"\([^)]*\)", "", t))

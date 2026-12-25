@@ -12,7 +12,9 @@ Elke foute keuze is een denkfout met haar eigen uitleg (die het antwoord niet ze
 
 import re
 
+from ..kaart_les import met_les
 from ..kaartjes import juiste, _woorden
+from . import lessen as L
 from . import consignes as C
 from . import taalniveau as T
 from .kaartjes import FransKaartjes, invullen
@@ -136,6 +138,7 @@ class Bouwen(_Zinnen):
 
 
 # ---- Ne … pas --------------------------------------------------------------------------------------------------------
+@met_les(**L.ONTKENNEN)
 class Ontkennen(_Zinnen):
     id = "frans.zinnen.ontkennen"
     naam = "Ne … pas"
@@ -193,6 +196,7 @@ class Ontkennen(_Zinnen):
 
 
 # ---- Vragen stellen --------------------------------------------------------------------------------------------------
+@met_les(**L.VRAGEN)
 class Vragen(_Zinnen):
     id = "frans.zinnen.vragen"
     naam = "Vragen stellen"
@@ -256,6 +260,7 @@ REDEN = (("Où", "Où = waar: een plaats."), ("Quand", "Quand = wanneer: een tij
          ("Qu'est-ce que", "Qu'est-ce que = wat: een ding."))
 
 
+@met_les(**L.ANTWOORDEN)
 class Antwoorden(_Zinnen):
     id = "frans.zinnen.antwoorden"
     naam = "Antwoorden"
@@ -317,6 +322,7 @@ class Antwoorden(_Zinnen):
 
 
 # ---- Zinnen verbinden ------------------------------------------------------------------------------------------------
+@met_les(**L.VERBINDEN)
 class Verbinden(_Zinnen):
     id = "frans.zinnen.verbinden"
     naam = "Et, mais, parce que"

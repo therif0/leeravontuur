@@ -13,6 +13,8 @@ from ..onderwerp import Vraag
 from ..taal import spelling as SP
 from ..taal.aanduiden import Aanduiden, posities, zin_van
 from ..taal.werkwoorden import Stap
+from ..kaart_les import met_les
+from . import lessen as L
 from . import taalniveau as T
 from .kaartjes import FransKaartjes
 
@@ -39,6 +41,7 @@ def zonder(k):
     return k["mannelijk"] if k["soort"] == "vrouwelijk" else k["enkelvoud"]
 
 
+@met_les(**L.MARKEERDERS)
 class Markeerders(Aanduiden, FransKaartjes):
     id = "frans.lidwoorden.markeerders"
     naam = "De -e en de -s"

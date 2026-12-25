@@ -11,7 +11,9 @@ geslacht komt altijd uit de lijst en staat tussen haakjes, het kind moet nooit r
 Altijd kiezen met één klik; elke foute keuze is een denkfout met haar eigen uitleg (die het antwoord niet zegt).
 """
 
+from ..kaart_les import met_les
 from ..kaartjes import opties
+from . import lessen as L
 from . import consignes as C
 from . import taalniveau as T
 from .kaartjes import FransKaartjes, invullen
@@ -92,6 +94,7 @@ def _fr(lidwoord):
 
 
 # ---- Il, elle, ils, elles --------------------------------------------------------------------------------------------
+@met_les(**L.ONDERWERP)
 class Onderwerpen(_Voornaamwoorden):
     id = "frans.voornaamwoorden.onderwerp"
     naam = "Il, elle, ils, elles"
@@ -145,6 +148,7 @@ class Onderwerpen(_Voornaamwoorden):
 
 
 # ---- Moi, toi, lui ---------------------------------------------------------------------------------------------------
+@met_les(**L.BEKLEMTOOND)
 class Beklemtoond(_Voornaamwoorden):
     id = "frans.voornaamwoorden.beklemtoond"
     naam = "Moi, toi, lui"
@@ -184,6 +188,7 @@ class Beklemtoond(_Voornaamwoorden):
 
 # ---- Mon, ma, mes ----------------------------------------------------------------------------------------------------
 
+@met_les(**L.BEZITTELIJK)
 class Bezittelijk(_Voornaamwoorden):
     id = "frans.voornaamwoorden.bezittelijk"
     naam = "Mon, ma, mes"
@@ -244,6 +249,7 @@ class Bezittelijk(_Voornaamwoorden):
 
 
 # ---- Ce, cet, cette, ces ---------------------------------------------------------------------------------------------
+@met_les(**L.AANWIJZEND)
 class Aanwijzend(_Voornaamwoorden):
     id = "frans.voornaamwoorden.aanwijzend"
     naam = "Ce, cet, cette, ces"
@@ -284,6 +290,7 @@ class Aanwijzend(_Voornaamwoorden):
 
 
 # ---- Quel, quelle ----------------------------------------------------------------------------------------------------
+@met_les(**L.VRAGEND)
 class Vragend(_Voornaamwoorden):
     id = "frans.voornaamwoorden.vragend"
     naam = "Quel, quelle"
@@ -332,6 +339,7 @@ class Vragend(_Voornaamwoorden):
 
 
 # ---- Le, la, les (lijdend voorwerp) ----------------------------------------------------------------------------------
+@met_les(**L.LIJDEND)
 class Lijdend(_Voornaamwoorden):
     id = "frans.voornaamwoorden.lijdend"
     naam = "Le, la, les"

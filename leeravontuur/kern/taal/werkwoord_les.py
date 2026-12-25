@@ -1,7 +1,8 @@
 """Kijk, Probeer en vervagen bij Werkwoordspelling (werk/leerstof.md, vorm B). De regels van een voorbeeld zijn de stappen van het
 denkschema (werkwoorden.stappen): bij Kijk staat elk antwoord er met de reden, bij Probeer kiest of typt het kind het zelf."""
 
-from ..les import Keuzeregel, Regel, Woordregel
+from ..kaart_les import keuze, woord
+from ..les import Regel
 
 # het geheugensteuntje naast een vraag, per onderwerp (het verklapt niets)
 STEUN = {
@@ -63,15 +64,6 @@ def uit_stap(st, vol, letter=""):
     if st.soort == "typ":
         return woord(f"{st.voor} ".lstrip(), st.juist[0], st.uitleg, hint, st.juist[1:])
     return keuze(f"de {letter} in 't kofschip? " if st.naam == "kofschip" else VOOR[st.naam], st.opties, st.juist, st.uitleg, hint)
-
-
-def keuze(voor, opties, juist, uitleg, hint):
-    tekst = voor + opties[juist]
-    return Keuzeregel(tekst, uitleg, (len(voor), len(tekst)), hint, tuple(opties))
-
-
-def woord(voor, juist, uitleg, hint, ook=()):
-    return Woordregel(voor + juist, uitleg, (len(voor), len(voor) + len(juist)), hint, tuple(ook))
 
 
 def regels(zin, stappen, kofschip, letter, let_op):

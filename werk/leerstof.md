@@ -7,7 +7,7 @@ voor het vervagen bij de andere 11, voor *Speel* en voor *Speel* bij de andere 1
 - **Nu:** *Kijk* en *Probeer* zijn gebouwd voor alle 12 onderwerpen (1.35.0 en 1.50.0), 15 lessen met een tekening die beweegt
   en oplicht (1.51.0). Fase 2 en 3 (vervagen) draaien bij alle 12 onderwerpen (1.39.0 en 1.54.0): het testkind deed het heel goed met *Slim × en :*.
   Fase 4, *Speel*, bij *Slim × en : (splitsen)* (1.55.0) en bij de andere 11 (1.57.0). **Gestopt:** kijken wat het testkind ermee doet.
-- **Fase 5:** "actie" voor alle delen (25/12), na elkaar, zonder stop. 5a = 1.61.1. 5b = 1.62.0. 5c = 1.63.0 en 1.64.0. 5d = 1.65.0 (Spelling) en 1.66.0 (Werkwoordspelling), daarna de andere van Taal en Frans.
+- **Fase 5:** "actie" voor alle delen (25/12), na elkaar, zonder stop. 5a = 1.61.1. 5b = 1.62.0. 5c = 1.63.0 en 1.64.0. 5d = 1.65.0 (Spelling) 1.66.0 (Werkwoordspelling) en 1.68.0 (Frans en *Bijzondere vormen*). Nu 5e.
 - **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/tekeningen/`, `terminal/tekening.py`,
   `Onderwerp.les_tekening` (de tekeningen); `kern/vervagen.py`, `Onderwerp.steun` (fase 2);
   `tests/test_les.py`, `tests/test_tekeningen.py`, `tests/test_vervagen.py`.
@@ -236,6 +236,13 @@ vrij kleuren. Elke vraag van Spelling bewaart nu al welke regel ze oefent.
 - De regels van een voorbeeld zijn de stappen van het denkschema, zodat *Kijk* en de oefening hetzelfde zeggen. Dezelfde bouwstenen passen bij Frans.
 - Het blad is een tabel: de tweede stap is daarom een eigen, kort blad (`Onderwerp.blad_kort`).
 - *Sterke werkwoorden* hoort bij vorm E (5f). *Bijzondere vormen* werkt met kaartjes, zoals Frans: dat komt samen met Frans.
+
+### 5d: derde deel gebouwd (1.68.0)
+- 16 onderwerpen van Frans (`kern/frans/lessen.py`) en *Bijzondere vormen* (`kern/taal/bijzondere_les.py`), samen op `kern/kaart_les.py`.
+- De stappen komen uit het kaartje: het juiste antwoord of de code van een denkfout zegt welke regel erbij hoort. Een test bewaakt dat 2 kaartjes met
+  dezelfde stappen nooit een ander antwoord hebben. Een nieuw kaartje heeft dus vanzelf zijn les.
+- *Een gesprekje* heeft geen regel: alleen een geheugensteuntje. *Zinnen bouwen* en *Korte teksten* komen bij vorm D (5e).
+- Op *Moeilijk* staan het geheugensteuntje en de meldingen in het Frans; `F4` toont het Nederlands. *Kijk* en *Probeer* leggen uit in het Nederlands.
 
 ### 5 vormen
 | Vorm | Onderwerpen | Hoe vervaagt ze? | Kijk en Probeer |

@@ -850,3 +850,63 @@ HULP_FR.update({
     "Welk soort woord past op het gat: iets dat je doet, een ding, of hoe iets is?":
         "Quel mot va dans le trou: une action, une chose, ou comment est quelque chose?",
 })
+
+# ---- 1.68.0: het geheugensteuntje en de meldingen als de leerstof vervaagt (kern/frans/lessen.py, kern/vervagen.py) ----
+HULP_FR.update({
+    "Dit kan je al goed. De leerstof gaat een stukje dicht.": "Tu sais déjà bien le faire. La leçon se ferme un peu.",
+    "Hier is de leerstof terug.": "Voici de nouveau la leçon.",
+    "Dit is even geleden. De leerstof staat weer een stukje open.": "Ça fait un moment. La leçon est de nouveau un peu ouverte.",
+    "Nog lastig? In het menu Leerstof kan je dit rustig bekijken en proberen.":
+        "Encore difficile? Dans le menu Leerstof, tu peux regarder et essayer sans te presser.",
+    "Dicht: je kan het al zelf. Toch nodig? F1 geeft eerst een tip, en dan de leerstof.":
+        "Fermé: tu sais déjà le faire. Besoin d'aide? F1 donne d'abord un indice, puis la leçon.",
+    # lidwoorden en naamwoorden
+    "Is het woord mannelijk, vrouwelijk of meervoud? En wat is de eerste letter?":
+        "Le mot est masculin, féminin ou pluriel? Et quelle est la première lettre?",
+    "Is het woord mannelijk of vrouwelijk? Is het er één, of meer?": "Le mot est masculin ou féminin? Il y en a un, ou plusieurs?",
+    "Welk lidwoord hoort bij het woord: le, la, l' of les? Welk woord maak je er dan van?":
+        "Quel article va avec le mot: le, la, l' ou les? Et que devient cet article?",
+    "Staat er pas of een hoeveelheid? Wat blijft er dan over van het lidwoord?": "Tu vois pas ou une quantité? Que reste-t-il de l'article?",
+    "Gaat het over een deel, of over iets in het algemeen?": "On parle d'une partie, ou d'une chose en général?",
+    "Welk lidwoord hoort bij het woord? Welke 2 smelten samen met à?": "Quel article va avec le mot? Quels sont les 2 qui se collent à ‘à’?",
+    "Welk lidwoord hoort bij het woord? Welke 2 smelten samen met de?": "Quel article va avec le mot? Quels sont les 2 qui se collent à ‘de’?",
+    "Is het woord mannelijk of vrouwelijk? Is het er één, of meer? Welke letter komt er dan bij?":
+        "Le mot est masculin ou féminin? Un ou plusieurs? Quelle lettre faut-il ajouter?",
+    "Is het een van de 5 korte woorden, of een ander, zoals een kleur?": "C'est un des 5 petits mots, ou un autre, comme une couleur?",
+    "Zit je óp iets, of ín iets?": "Tu es sur quelque chose, ou dans quelque chose?",
+    "Is het een seizoen, een maand, een uur of een deel van de dag?": "C'est une saison, un mois, une heure ou une partie du jour?",
+    "Bén je het in het Frans, of héb je het? En wie?": "En français, c'est avec être ou avec avoir? Et qui?",
+    "Zeg je hoe het weer is, wat er is, of hoe laat het is?": "Tu dis quel temps il fait, ce qu'il y a, ou quelle heure il est?",
+    "Is het een stad, een land of een vaste uitdrukking?": "C'est une ville, un pays ou une expression?",
+    "Haal de -e weg. Blijft er een goed mannelijk woord over?": "Enlève le -e. Est-ce qu'il reste un bon mot masculin?",
+    "Staat de -s er omdat er meer dan één is?": "Le -s est là parce qu'il y en a plusieurs?",
+    # voornaamwoorden
+    "Is het er één, of meer? En is het mannelijk of vrouwelijk?": "Il y en a un, ou plusieurs? Et c'est masculin ou féminin?",
+    "Is het er één, of meer? En is het mannelijk of vrouwelijk? Telt de hele groep mee?":
+        "Il y en a un, ou plusieurs? Et c'est masculin ou féminin? Regarde tout le groupe.",
+    "Wie hoort er bij de groep: ik of jij?": "Qui est dans le groupe: moi ou toi?",
+    "Over wie gaat het? Welke sterke vorm hoort daarbij?": "On parle de qui? Quelle est la forme forte?",
+    "Van wie is het? En is het woord mannelijk, vrouwelijk of meervoud?": "C'est à qui? Et le mot est masculin, féminin ou pluriel?",
+    "Kijk naar het woord, niet naar wie het heeft. Is het mannelijk, vrouwelijk of meervoud?":
+        "Regarde le mot, pas la personne. Il est masculin, féminin ou pluriel?",
+    "Van wie is het? Is het er één, of zijn het er meer?": "C'est à qui? Il y en a un, ou plusieurs?",
+    "Is het woord mannelijk, vrouwelijk of meervoud? Begint een mannelijk woord met een klinker?":
+        "Le mot est masculin, féminin ou pluriel? Un mot masculin commence par une voyelle?",
+    "Bij welk woord hoort het? Is dat mannelijk of vrouwelijk, één of meer?": "Ça va avec quel mot? Il est masculin ou féminin, un ou plusieurs?",
+    "Welk woord vervang je? En met welke letter begint het werkwoord?": "Quel mot est-ce que tu remplaces? Et le verbe commence par quelle lettre?",
+    "Waar staat het kleine woord in het Frans: voor of na het werkwoord?": "En français, où va le petit mot: devant ou après le verbe?",
+    # zinnen
+    "Waar staat het werkwoord? Wat komt er vlak voor, en wat vlak na?": "Où est le verbe? Qu'est-ce qui va juste devant, et juste après?",
+    "Welk lidwoord staat er in de zin? Verandert het na pas?": "Quel article y a-t-il dans la phrase? Est-ce qu'il change après pas?",
+    "Is het niet, niet meer of nooit?": "C'est ne … pas, ne … plus ou ne … jamais?",
+    "Waarover gaat het antwoord: een plaats, een tijd, een persoon, een getal, een reden?":
+        "De quoi parle la réponse: un lieu, un moment, une personne, un nombre, une raison?",
+    "Waar zet je est-ce que? Verandert de rest van de zin?": "Où mets-tu est-ce que? Le reste de la phrase change?",
+    "Is het antwoord ja of nee, of is het een ding?": "La réponse, c'est oui ou non, ou c'est une chose?",
+    "Is het ja of nee? En over wie gaat het antwoord?": "C'est oui ou non? Et la réponse parle de qui?",
+    "Welk vraagwoord staat er? Waarover gaat het dus?": "Quel est le mot de la question? On parle donc de quoi?",
+    "Wat zei de andere net? Wat zeg jij dan?": "Qu'est-ce que l'autre vient de dire? Et toi, que dis-tu?",
+    "Hoe hangen de twee delen samen: en, maar, of, omdat of dus?":
+        "Quel est le lien entre les deux parties: une chose en plus, le contraire, un choix, une raison ou un résultat?",
+    "Gaat het over een tijd, of over een voorwaarde?": "On parle d'un moment, ou d'une condition?",
+})

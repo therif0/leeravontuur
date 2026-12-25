@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.68.0 — Kijk en Probeer bij Frans
+- **Nieuw in Leerstof, met *Kijk* en *Probeer*:** 16 onderwerpen van Frans, bij *Lidwoorden en naamwoorden*, *Voornaamwoorden* en *Zinnen*. Je stelt jezelf eerst de juiste vraag (is het mannelijk, begint het met een klinker, is het er meer dan één?), en kiest dan pas het antwoord.
+- **Ook *Bijzondere vormen* bij Werkwoordspelling** (*ruimt … op*, *de gebakken taart*) heeft nu *Kijk* en *Probeer*.
+- **Ook hier gaat de leerstof naast de vraag stap voor stap dicht**, en ze komt terug als het misgaat. Op *Moeilijk* staat het geheugensteuntje van Frans in het Frans; met *F4* zie je het in het Nederlands.
+
 ## 1.67.0 — Een startvenster voor Windows
 - **Dubbelklik op *Zevenmijl* en er opent een gewoon venster**, met een grote knop *Start*. Zevenmijl start dan in een venster van de juiste grootte. Alles staat al goed.
 - Liever andere kleuren, bijvoorbeeld voor een kleurenblind kind? Kies ze in dat venster. Al de rest staat onder *Geavanceerd*.
