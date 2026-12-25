@@ -19,6 +19,7 @@ Kijk na of de versie iets verandert dat op de website staat. Zo ja: een regel er
 | installeren, starten, het startvenster, wat de computer nodig heeft | de downloadpagina en de hulp |
 | het wachtwoord, meldingen (F12), de gegevens | de hulp |
 | de toetsen of het afdrukken | de startpagina, de hulp |
+| `LICENSE` | `voorwaarden.html`: daar staat woord voor woord dezelfde tekst |
 | de licentie of de demo | de downloadpagina, de veelgestelde vragen |
 | een antwoord in `veelgestelde-vragen.md` | de veelgestelde vragen |
 | de naam, de slogan, een kleur, de laars, een adres | alle pagina's |
@@ -27,7 +28,7 @@ Kijk na of de versie iets verandert dat op de website staat. Zo ja: een regel er
 1. Claude maakt de prompt: de vaste tekst hieronder, met het nummer, de datum en alles onder *Nog op de website*. Hij staat in het bericht aan de
    ontwikkelaar, in één blok om te kopiëren. Is er niets veranderd, dan vraagt de prompt alleen het nieuwe nummer en de datum.
 2. De ontwikkelaar geeft de prompt aan Claude Design en krijgt de zip terug.
-3. Claude kijkt de zip na: het nummer op de 3 plaatsen, de links, de afspraken, en of alles wat er staat klopt met het programma.
+3. Claude kijkt de zip na: het nummer op de 3 plaatsen, de links, de afspraken, of `voorwaarden.html` gelijk is aan `LICENSE`, en of alles wat er staat klopt met het programma.
 4. De ontwikkelaar zet ze online, **na** de release: de downloadpagina mag nooit naar iets wijzen dat er nog niet is.
 5. Claude maakt de lijst leeg en past *Online* aan.
 

@@ -195,4 +195,4 @@ korte [testlijst](docs/testlijst.md).
 
 ## Licentie
 Alle rechten voorbehouden ([LICENSE](LICENSE)). Wie een geldige licentiesleutel van Solve It Now heeft, mag het programma gebruiken binnen de voorwaarden
-van die sleutel. Zonder sleutel mag je de demo gebruiken. Kopiëren, verspreiden of aanpassen mag niet. Versies tot en met 0.28.0 stonden onder CC BY-NC-SA 4.0.
+van die sleutel. Zonder sleutel mag je de demo gebruiken. Kopiëren, verspreiden of aanpassen mag niet.
