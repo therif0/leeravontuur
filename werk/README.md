@@ -90,7 +90,7 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 | [issues.md](afgewerkt/issues.md) | 0.40.1–0.45.0: de open GitHub-issues van december opgelost (#95 blijft een issue) |
 | [windows-uitgave.md](afgewerkt/windows-uitgave.md) | 0.75.0 (PR #174): Windows-zip met PyInstaller; oudere tags zijn niet geschikt voor de klok in een gebouwde `.exe` |
 | [opruimen.md](afgewerkt/opruimen.md) | 16/11: drie pull requests, een audit van main |
-| [schermen.md](afgewerkt/schermen.md) | 0.27.0–0.40.0: schermen 1.0, elke oefening in vakken (het kader rond de andere schermen: therif0/leeravontuur#95) |
+| [schermen.md](afgewerkt/schermen.md) | 0.27.0–0.40.0: schermen 1.0, elke oefening in vakken (het kader rond de andere schermen: therif0/Zevenmijl#95) |
 | [schermen-inventaris.md](afgewerkt/schermen-inventaris.md) | 22/11: de inventaris (fase 0) van schermen 1.0 |
 | [vraagstukken-scherm.md](afgewerkt/vraagstukken-scherm.md) | 0.33.0–0.34.0: Vraagstukken in vakken (fase 5 van schermen 1.0) |
 | [werkwoord-scherm.md](afgewerkt/werkwoord-scherm.md) | 0.36.0: Werkwoordspelling in vakken (fase 6b van schermen 1.0) |

@@ -112,15 +112,15 @@ Bij de eerste start stelt een ouder of leraar het programma in (± 2 minuten): e
 zegt daarna zelf wat het moeilijk vindt.
 
 ### Windows (het eenvoudigst)
-Download de zip met `Zevenmijl.exe` bij de [laatste release](https://github.com/therif0/leeravontuur/releases/latest),
+Download de zip met `Zevenmijl.exe` bij de [laatste release](https://github.com/therif0/Zevenmijl/releases/latest),
 pak hem uit en start `Zevenmijl.exe`. Python is niet nodig.
 
 ### Windows met Python
 1. Installeer **Python 3.10 of nieuwer** via [python.org](https://www.python.org/downloads/) of de Microsoft Store.
 2. Open **Windows Terminal** en doe:
 ```bat
-git clone https://github.com/therif0/leeravontuur.git
-cd leeravontuur
+git clone https://github.com/therif0/Zevenmijl.git
+cd Zevenmijl
 py -m pip install -r requirements.txt
 py leeravontuur.py
 ```
@@ -128,8 +128,8 @@ Daarna start je het ook met een **dubbelklik op `zevenmijl-win.bat`**, en de toe
 
 ### Linux
 ```bash
-git clone https://github.com/therif0/leeravontuur.git
-cd leeravontuur
+git clone https://github.com/therif0/Zevenmijl.git
+cd Zevenmijl
 ./zevenmijl-linux.sh
 ```
 Een snelkoppeling in het startmenu maken (eenmalig): `python3 leeravontuur.py --snelkoppeling`. De toetsen starten met
