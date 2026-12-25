@@ -12,6 +12,7 @@ from ..les import Draai, dichtste
 from ..modellen import Honderdveld, Procentstrook
 from ..onderwerp import Onderwerp, Vraag
 from ..tekeningen.delen import Batterij, Prijskaartje
+from .les_regels import MetRegels
 
 D = Decimal
 F = Fraction
@@ -100,7 +101,7 @@ def deel_uitleg(p, totaal):
     return f"1 % = {t} : 100 = {fmt(D(totaal) / 100)}, dus {p} % = {p} × {fmt(D(totaal) / 100)} = {fmt(deel)}."
 
 
-class _Procenten(Onderwerp):
+class _Procenten(MetRegels, Onderwerp):
     gestapeld = True
     vast = ("soort",)
 
@@ -180,6 +181,13 @@ class Omzetten(_Procenten):
     naam = "Procent, breuk en kommagetal"
     spiek_kop = "HANDIG OM TE KENNEN"
     omschrijving = "25 % = 1/4 = 0,25"
+    les = {"breuk_naar_procent": ("Van breuk naar procent", "2/5 = 40 %"), "procent_naar_breuk": ("Van procent naar breuk", "40 % = 2/5"),
+           "komma_naar_procent": ("Van kommagetal naar procent", "0,35 = 35 %"),
+           "procent_naar_komma": ("Van procent naar kommagetal", "35 % = 0,35")}
+    steun = {"breuk_naar_procent": "Hoeveel is dat op de honderd? Maak de noemer 100.",
+             "procent_naar_breuk": "Procent is per honderd. Kan de breuk daarna eenvoudiger?",
+             "komma_naar_procent": "Hoeveel honderdsten zijn dat?",
+             "procent_naar_komma": "Procent is per honderd: honderdsten. Hoeveel cijfers staan er na de komma?"}
     denkfouten = {"komma_procent": "kommagetal en procent: de komma 2 plaatsen verkeerd",
                   "niet_vereenvoudigd": "niet volledig vereenvoudigd",
                   "cijfers_overnemen": "de cijfers van de breuk overgenomen (1/4 = 14 %)"}

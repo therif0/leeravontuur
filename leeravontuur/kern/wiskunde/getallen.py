@@ -12,6 +12,7 @@ from ..getalwoorden import ROMEINS, in_woorden, romeins
 from ..modellen import PLAATSWAARDEN, Getallenlijn, Ordenlijst, meerkeuze, orden_tekst
 from ..onderwerp import Onderwerp, Vraag, teken_klopt
 from . import figuurpatronen, relaties
+from .les_regels import MetRegels
 
 D = Decimal
 
@@ -33,7 +34,7 @@ def _cijfer_op(getal, k):
     return int(abs(getal).scaleb(-k) // 1 % 10)
 
 
-class _Getallen(Onderwerp):
+class _Getallen(MetRegels, Onderwerp):
     def spiekbrief(self):
         return SPIEKBRIEF
 
@@ -308,6 +309,14 @@ class Afronden(_Getallen):
     omschrijving = "op tientallen, honderdtallen … en tienden"
     denkfouten = {"afgekapt": "afgekapt in plaats van afgerond", "verkeerde_plaats_afronden": "op de verkeerde plaats afgerond"}
     vast = ("k",)
+    les = {"afronden": ("Afronden", "5 876 ≈ 5 900")}
+    steun = {"afronden": "Welk cijfer staat net rechts van de plaats waarop je afrondt? Is het 5 of meer?"}
+
+    def les_soort(self, v):
+        return "afronden"
+
+    def les_soorten(self, p):
+        return ("afronden",)
 
     def maak_met(self, p, rng, data=None):
         k = data["k"] if data and "k" in data else rng.choice(p["plaatsen"])

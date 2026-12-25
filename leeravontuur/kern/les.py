@@ -16,7 +16,7 @@ from .klad import lees_regel
 from .leerjaren import LEERJAREN
 from .werkwijze import LEEG, NOG_NIET
 
-_GETAL = re.compile(r"\d{1,2}\.\d\d(?= u)|−?\d+(?:,\d+)?(?:/\d+)?")   # een uur (9.45 u), een getal of een breuk
+_GETAL = re.compile(r"\d{1,2}\.\d\d(?= u)|−?\d{1,3}(?: \d{3})+(?:,\d+)?(?![\d/])|−?\d+(?:,\d+)?(?:/\d+)?")   # een uur (9.45 u), een groot getal (5 876), een getal of een breuk
 POGINGEN = 60     # zoveel keer zoeken naar getallen die in de tekening passen; anders komt er een voorbeeld zonder tekening
 TEKENS = "0123456789,.-/: "
 KLAAR = "Dat is de uitkomst."
@@ -361,8 +361,9 @@ def voorbeeld(o, soort, leerjaar, vorige=None, rng=random, door_elkaar=False):
     lid = leden[(leden.index(nu) + 1) % len(leden)] if nu in leden else leden[0]
     for _ in range(POGINGEN):
         v = o.maak(leerjaar, vermijd=vermijd, rng=rng, data=o.les_data(lid))
-        if o.les_met_regels:
-            return Voorbeeld(v, o.les_regels(v, o.parameters(o.jaar_voor(leerjaar))), wat=o.les_wat)
+        eigen = o.les_regels(v, o.parameters(o.jaar_voor(leerjaar)))
+        if eigen:
+            return Voorbeeld(v, eigen, wat=o.les_wat)
         tekening = o.les_tekening(v) if lid in o.les_getekend else None
         vb = Voorbeeld(v, _regels(o, v, tekening), tekening)
         if lid not in o.les_getekend or tekening and not vb.verklapt():
@@ -370,12 +371,18 @@ def voorbeeld(o, soort, leerjaar, vorige=None, rng=random, door_elkaar=False):
     return Voorbeeld(v, _regels(o, v), None)
 
 
-_TYP_BV = re.compile(r" \(typ bv\. [^)]*\)")   # hoe je antwoordt: dat hoort niet bij een voorbeeld, en naast een vraag kan het haar antwoord zijn
+_TYP_BV = re.compile(r" \(typ bv\. [^)]*\)| +Typ <, > of =")   # hoe je antwoordt: dat hoort niet bij een voorbeeld, en naast een vraag kan het haar antwoord zijn
+
+
+def vraagtekst(v):
+    """De vraag boven een voorbeeld."""
+    tekst = _TYP_BV.sub("", v.tekst).rstrip(" =")
+    return f"{tekst} {v.eenheid}" if tekst.endswith("= ?") and v.eenheid else tekst
 
 
 def _regels(o, v, tekening=None):
     """De oplossing regel per regel, onder de vraag."""
-    vraag, stappen = _TYP_BV.sub("", v.tekst).rstrip(" ="), o.oplossing(v).stappen
+    vraag, stappen = vraagtekst(v), o.oplossing(v).stappen
     teksten = _teksten(vraag, [st.reken for st in stappen])
     waarom = " ".join(st.waarom for st in stappen if st.waarom)
     eigen = o.les_uitleg(v, teksten)     # ze verklapt niets; het waarom van een oplossing wel

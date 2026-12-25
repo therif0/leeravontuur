@@ -13,6 +13,7 @@ from ..modellen import Oplossing
 from ..onderwerp import Onderwerp, Vraag
 from ..tekeningen.getallen import Dubbel, Helft, Kikker, Meeuwen
 from . import inzicht as I
+from .les_regels import MetRegels, maaldeel_soort
 
 D = Decimal
 
@@ -455,7 +456,7 @@ def _splits(b):
 
 # ---- × en : met 10, 100, 1000 -------------------------------------------------------------
 
-class MaalDeel10(Onderwerp):
+class MaalDeel10(MetRegels, Onderwerp):
     id = "wiskunde.hoofdrekenen.maaldeel10"
     naam = "× en : met 10, 100, 1000"
     spiek_kop = "× EN : MET 10, 100, 1000"
@@ -463,12 +464,29 @@ class MaalDeel10(Onderwerp):
     denkfouten = {"verkeerde_richting_10": "de komma de verkeerde kant op geschoven",
                   "plaatsen_10": "de komma te ver of te weinig geschoven"}
     vast = ("op", "m")
+    les = {"maal": ("Maal 10, 100 of 1000", "4,7 × 100 = 470"), "deel": ("Gedeeld door 10, 100 of 1000", "47 : 10 = 4,7"),
+           "klein": ("Met 0,1, 0,01 of 0,001", "47 × 0,1 = 4,7")}
+    steun = {"maal": "Hoeveel nullen? Naar welke kant schuift de komma als het getal groter wordt?",
+             "deel": "Hoeveel nullen? Naar welke kant schuift de komma als het getal kleiner wordt?",
+             "klein": "Met welke som met 10, 100 of 1000 is dit hetzelfde?"}
+
+    def les_soort(self, v):
+        return maaldeel_soort(v.data["op"], v.data["m"])
+
+    def les_soorten(self, p):
+        return {maaldeel_soort(op, str(m)) for m in p["machten"] for op in "×:"}
+
+    def les_data(self, soort):
+        return {"les": soort}
 
     def maak_met(self, p, rng, data=None):
         machten = [D(str(m)) for m in p["machten"]]  # str: 0.1 uit JSON is een float (D(0.1) is niet precies 0,1)
+        les = (data or {}).get("les")                # een voorbeeld in de Leerstof
         for _ in range(200):
             m = D(data["m"]) if data and "m" in data else rng.choice(machten)
             op = data["op"] if data and "op" in data else rng.choice("×:")
+            if les and maaldeel_soort(op, m) != les:
+                continue
             n = rng.randint(1, 3)
             getal = D(rng.randint(10 ** (n - 1), 10 ** n - 1)).scaleb(-rng.randint(0, p["decimalen"]))
             if getal >= p["max"]:

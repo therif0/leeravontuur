@@ -240,13 +240,13 @@ class Onderwerp:
 
     les = {}  # Kijk en Probeer in de Leerstof (kern/les.py): {soort: (naam, een voorbeeld)}, voor soorten met een oplossing(v)
 
-    # een les over regels met voorbeelden (Spelling) in plaats van een oplossing in stappen: het onderwerp geeft zelf de regels
+    # een les over regels met voorbeelden (Spelling): naast een vraag vervaagt het blad zelf, en bij Probeer komen de regels door elkaar
     les_met_regels = False
     les_wat = "getallen"   # wat er anders is in een ander voorbeeld
 
     def les_regels(self, v, p):
-        """De regels van het voorbeeld v ([kern.les.Regel]), als les_met_regels. p = de parameters van het leerjaar."""
-        raise NotImplementedError
+        """Eigen regels voor het voorbeeld v ([kern.les.Regel]), of None: ze komen uit oplossing(v). p = de parameters van het leerjaar."""
+        return None
 
     les_getekend = ()   # de soorten met een tekening per regel (kern/tekeningen/)
 

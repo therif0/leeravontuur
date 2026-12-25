@@ -10,6 +10,7 @@ from leeravontuur.kern import catalogus, les as L
 from leeravontuur.kern.getal import lees_getal
 from leeravontuur.kern.klad import lees_regel
 from leeravontuur.kern.leerjaren import LEERJAREN
+from leeravontuur.kern.onderwerp import Onderwerp
 from leeravontuur.kern.wiskunde.hoofdrekenen import SPLITSEN
 from leeravontuur.terminal import curriculum as CU
 from leeravontuur.terminal import navigatie
@@ -26,10 +27,12 @@ def antwoord_klopt(test, o, vb):
     som = ""
     for r in vb.regels[1:]:
         som = f"{som} {r.tekst}".strip() if r.tekst.startswith("=") else r.tekst
-        test.assertIsNot(lees_regel(som).juist, False, som)
+        if "≈" not in som:
+            test.assertIsNot(lees_regel(som).juist, False, som)
 
 
 MET_LES = [o for o in catalogus.ONDERWERPEN.values() if o.les and not o.les_met_regels]   # rekenen; regels: tests/test_les_regels.py
+MET_SPEEL = [o for o in MET_LES if type(o).les_speel is not Onderwerp.les_speel]
 ALLE_LESSEN = [o for o in catalogus.ONDERWERPEN.values() if o.les]
 
 
@@ -51,8 +54,10 @@ class TestKern(unittest.TestCase):
             gezien = {s for jaar in LEERJAREN for s, _, _ in L.soorten(o, jaar)}
             self.assertEqual(gezien, set(o.les), o.id)
 
-    def test_de_twaalf_onderwerpen(self):
+    def test_de_onderwerpen(self):
         self.assertEqual({o.id.split(".", 1)[1] for o in MET_LES}, {
+            "breuken.herkennen", "breuken.gelijkwaardig", "breuken.vergelijken", "breuken.kommagetal", "procenten.omzetten",
+            "hoofdrekenen.maaldeel10", "getallen.afronden",
             "hoofdrekenen.plusmin", "hoofdrekenen.dubbelhelft", "hoofdrekenen.splitsen", "breuken.optellen", "breuken.van",
             "procenten.van", "procenten.korting", "eenheden.tijd", "eenheden.geld", "eenheden.snelheid", "meetkunde.formules",
             "meetkunde.schaal"})
@@ -172,7 +177,7 @@ class TestSpelen(unittest.TestCase):
     @staticmethod
     def beurten():
         """(onderwerp, leerjaar, les, Voorbeeld): elke soort vraag van elke les in elk leerjaar."""
-        for o in MET_LES:
+        for o in MET_SPEEL:
             for jaar in LEERJAREN:
                 for soort, _, _ in L.soorten(o, jaar):
                     vb = None
@@ -185,8 +190,8 @@ class TestSpelen(unittest.TestCase):
         return [*d.waarden[::max(1, len(d.waarden) // n)], d.waarden[-1]]
 
     def test_elke_les_speelt(self):
-        """Sinds 1.57.0 bij alle 12 onderwerpen, en vanaf elk voorbeeld: wat er staat, is altijd een van de waarden."""
-        for o in MET_LES:
+        """Sinds 1.57.0 bij 12 onderwerpen, en vanaf elk voorbeeld: wat er staat, is altijd een van de waarden."""
+        for o in MET_SPEEL:
             for jaar in LEERJAREN:
                 for soort, _, _ in L.soorten(o, jaar):
                     p, rng = o.parameters(o.jaar_voor(jaar)), random.Random(4)
@@ -265,19 +270,23 @@ class TestSpelen(unittest.TestCase):
         self.assertIsNotNone(sp.voorbeeld.tekening)
 
 
+# de plaats van Splitsen bij de lessen van Hoofdrekenen
+PLEK = str([o.label for o in next(d for d in CU.VAKKEN[0].domeinen if d.label == "Hoofdrekenen").onderwerpen if o.les].index("Slim × en : (splitsen)") + 1)
+
+
 class TestScherm(Basis):
     NAAR = [OK, OK, hm("Leerstof"), "1", "2"]   # Wiskunde › Hoofdrekenen
 
     def les(self, toetsen, jaar="5"):
         """Speelt toetsen in Splitsen bij :, met telkens hetzelfde eerste voorbeeld (594 : 9). Geeft (scherm, app)."""
         random.seed(5)
-        return self.speel([*self.NAAR, "3", "2", *toetsen], opslag=self.opslag(("Test", jaar)))
+        return self.speel([*self.NAAR, PLEK, "2", *toetsen], opslag=self.opslag(("Test", jaar)))
 
     def test_het_menu(self):
         scherm, _ = self.speel(self.NAAR)
-        self.assertIn("3. Slim × en : (splitsen)", scherm.laatste)
-        self.assertIn("4. " + ALLES_OP_1_BLAD, scherm.laatste)
-        scherm, _ = self.speel([*self.NAAR, "4"])
+        self.assertIn(PLEK + ". Slim × en : (splitsen)", scherm.laatste)
+        self.assertIn(f"{int(PLEK) + 1}. " + ALLES_OP_1_BLAD, scherm.laatste)
+        scherm, _ = self.speel([*self.NAAR, str(int(PLEK) + 1)])
         self.assertIn("HANDIG REKENEN", scherm.laatste)
         self.assertIn("› " + ALLES_OP_1_BLAD, scherm.laatste.splitlines()[0])
 
@@ -292,7 +301,7 @@ class TestScherm(Basis):
         vast = L.voorbeeld(SPLITSEN, "deel_splitsen", "5", rng=random.Random(1))
         getallen = [r.getal for r in vast.regels if r.gat]
         with mock.patch.object(schermles.L, "voorbeeld", return_value=vast):
-            scherm, app = self.speel([*self.NAAR, "3", "2", OK, OK, OK, OK, *getallen[0], OK, ("klik_op", ("gat", 3)), *getallen[2], OK,
+            scherm, app = self.speel([*self.NAAR, PLEK, "2", OK, OK, OK, OK, *getallen[0], OK, ("klik_op", ("gat", 3)), *getallen[2], OK,
                                       *getallen[1], OK], opslag=o)
         self.assertIn("✔ " + L.ALLES_JUIST, scherm.laatste)
         self.assertEqual(app.opslag.recente_antwoorden(app.kind.id, SPLITSEN.id, 5), [])   # er wordt niets bewaard
@@ -319,7 +328,7 @@ class TestScherm(Basis):
         o = self.opslag(("Test", "5"))
         with mock.patch.object(schermles.L, "voorbeeld", return_value=vast):
             def speel(*toetsen):
-                return self.speel([*self.NAAR, "3", "2", "s", *toetsen], opslag=o)
+                return self.speel([*self.NAAR, PLEK, "2", "s", *toetsen], opslag=o)
             a, app = speel(curses.KEY_DOWN)
             b, _ = speel(("klik_op", ("draai", 0, -1)))
             self.assertEqual(a.laatste, b.laatste)

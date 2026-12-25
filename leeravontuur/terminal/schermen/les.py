@@ -167,8 +167,8 @@ class Les:
         elif keuzes and k in (curses.KEY_DOWN, curses.KEY_UP):
             inv.schuif(self.nu, 1 if k == curses.KEY_DOWN else -1)
             self.melding = "", ""
-        elif keuzes and (letter := (teken_van(k) or "").lower()) and letter in LETTERS[:len(keuzes)]:
-            self.kies_regel(LETTERS.index(letter))
+        elif keuzes and (letter := (teken_van(k) or "").lower()) and letter in (*LETTERS[:len(keuzes)], *keuzes):
+            self.kies_regel((keuzes if letter in keuzes else LETTERS).index(letter))    # een < mag het kind ook gewoon typen
         elif k in (TAB, curses.KEY_DOWN, curses.KEY_UP):
             p = inv.plaatsen
             self.nu = p[(p.index(self.nu) + (-1 if k == curses.KEY_UP else 1)) % len(p)]
@@ -180,9 +180,15 @@ class Les:
                 inv.typ(self.nu, ch)
                 self.melding = "", ""
 
+    def keuzeplek(self):
+        """De regel waar de lijst onderaan bij hoort: die van nu, anders de eerste waar het kind nog moet kiezen, of None."""
+        plekken = [i for i, r in enumerate(self.voorbeeld.regels) if r.keuzes]
+        open_ = [i for i in plekken if i not in self.invullen.juist]
+        return self.nu if self.nu in plekken else (open_ or plekken[-1:] or [None])[0]
+
     def kies_regel(self, n):
         """Een letter en een klik op een regel uit de lijst kiezen ze."""
-        self.nu = next(i for i, r in enumerate(self.voorbeeld.regels) if r.keuzes)
+        self.nu = self.keuzeplek()
         self.invullen.kies(self.nu, n)
         self.melding = "", ""
 
@@ -240,8 +246,8 @@ class Les:
             self.teken_speel(b)
             return
         regels = self.voorbeeld.regels
-        lijst = [] if self.deel == KIJK else next((r.keuzes for r in regels if r.keuzes), [])
-        hoog = 2 + RIJ_H * len(regels) + 2 + (len(lijst) + 1 if lijst else 0)
+        lijst = 0 if self.deel == KIJK else max(len(r.keuzes) for r in regels)
+        hoog = 2 + RIJ_H * len(regels) + 2 + (lijst + 1 if lijst else 0)
         vak.teken(s, b.y, b.x, b.h if self.voorbeeld.tekening else hoog, b.w, self.deel, focus=True)
         x, y, ux = b.x + 5, b.y + 2, b.x + self.uitleg_x()
         kijk = self.deel == KIJK
@@ -267,13 +273,14 @@ class Les:
             symbool = {"goed": "✔ ", "fout": "✘ "}.get(rol, "! ")
             s.put(y + RIJ_H * len(regels), x, symbool + tekst, rol)
         if lijst:
-            self.teken_keuzes(y + RIJ_H * len(regels) + 2, x, lijst)
+            self.teken_keuzes(y + RIJ_H * len(regels) + 2, x)
         if not kijk and not self.invullen.klaar and not regels[self.nu].keuzes:
             s.cursor(True, *self.cursor_plek)
 
-    def teken_keuzes(self, y, x, keuzes):
+    def teken_keuzes(self, y, x):
         """De regels waaruit het kind kiest: een letter, ↑↓ of een klik."""
-        i = next(i for i, r in enumerate(self.voorbeeld.regels) if r.keuzes)
+        i = self.keuzeplek()
+        keuzes = self.voorbeeld.regels[i].keuzes
         gekozen, open_ = self.invullen.getypt.get(i), i not in self.invullen.juist
         for n, keuze in enumerate(keuzes):
             rol = "dim" if not open_ else "accent" if keuze == gekozen else ""
