@@ -56,6 +56,7 @@ bouwen, op hun gewone plaats.
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de ontwikkelaar) |
 | [vaardigheidspunten.md](vaardigheidspunten.md) | fase 1 gebouwd in 1.22.0, de rest wacht (4/12: punten per vaardigheid zoals ELO, oefeningen passen zich aan; een grappige rang voor het kind, de echte punten voor de leerkracht) |
 | [avontuur.md](avontuur.md) | in aanbouw: fase 1, het eiland met het dagboek, gebouwd in 1.56.0; daarna fase 2, een tweede plaats |
+| [melden.md](melden.md) | voorstel (25/12): bij F12 een tekst van een paar regels, een schermafdruk en een zip om te mailen; wacht op "actie" |
 | [vraagstukkenbouwer.md](vraagstukkenbouwer.md) | idee (24/12): ouder of leraar maakt een eigen wereld voor de vraagstukken; na de mijlpaal van de examens |
 
 ## Afgewerkt (`werk/afgewerkt/`)
