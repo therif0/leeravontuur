@@ -265,18 +265,31 @@ def diagnose_verhaal(d, gekozen):
 def maak_schakelen_plus(oid, rng):
     x = rng.choice([n for n in range(11, 90) if n % 10])
     y, m = 100 - x, rng.randint(11, 99)
-    getallen = [x, m, y] if rng.random() < 0.5 else [y, m, x]
-    d = {"soort": "schakelen", "strategie": "schakelen", "op": "+", "getallen": getallen, "paar": [x, y],
+    return vraag_schakelen_plus(oid, [x, m, y] if rng.random() < 0.5 else [y, m, x], (x, y))
+
+
+def vraag_schakelen_plus(oid, getallen, paar):
+    d = {"soort": "schakelen", "strategie": "schakelen", "op": "+", "getallen": getallen, "paar": list(paar),
          "onderwerp": "plus schakelen"}
     tekst = " + ".join(map(str, getallen))
-    return Vraag(oid, f"{oid}:plus schakelen:{tekst}", f"{tekst} =", D(x + y + m), data=d)
+    return Vraag(oid, f"{oid}:plus schakelen:{tekst}", f"{tekst} =", D(sum(getallen)), data=d)
+
+
+VERSCHIL_ROND = (30, 40, 50, 60, 70, 80, 90, 100, 200)
 
 
 def maak_gelijk_verschil(oid, rng):
     c = rng.choice([1, 1, 2])
-    rond = rng.choice([30, 40, 50, 60, 70, 80, 90, 100, 200])
-    b = rond - c
-    a = rng.randint(b + 11, b + 150)
+    b = rng.choice(VERSCHIL_ROND) - c
+    return vraag_gelijk_verschil(oid, rng.choice(gelijk_verschil_eerste(b)), b, c)
+
+
+def gelijk_verschil_eerste(b):
+    """Wat er vóór − b past."""
+    return range(b + 11, b + 151)
+
+
+def vraag_gelijk_verschil(oid, a, b, c):
     d = {"soort": "gelijk_verschil", "strategie": "gelijk_verschil", "op": "−", "a": a, "b": b, "c": c,
          "onderwerp": "min gelijk_verschil"}
     return Vraag(oid, f"{oid}:min gelijk_verschil:{a}-{b}", f"Het verschil blijft gelijk: {a} − {b} = {a + c} − …",

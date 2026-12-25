@@ -242,6 +242,8 @@ class PlusMin(Onderwerp):
                     f"Je telde {verschil} te veel bij. Trek dat er weer af." if plus else
                     f"Je nam {verschil} te veel weg. Tel dat er weer bij."]
         delen = [fmt(x) for x in _splits(D(d["b"]))]
+        if len(delen) == 1:
+            return [f"{delen[0]} is maar één stuk: dat kan in één keer."]
         return [f"Splits {fmt(D(d['b']))} in stukken. Begin met het grootste stuk: {delen[0]}.",
                 *(f"Dan het volgende stuk: {x}." for x in delen[1:-1]), f"En het laatste stuk: {delen[-1]}."]
 
@@ -269,7 +271,7 @@ class PlusMin(Onderwerp):
 
     def maak_met(self, p, rng, data=None):
         schaal = 10 ** p["decimalen"]
-        maximum = p["max"] * schaal if not p["decimalen"] else p["max"] * schaal // 10
+        maximum = self._maximum(p)
         op = data["op"] if data and "op" in data else rng.choice("+−")
         handig = p["handig"]
         if data and "strategie" in data:
@@ -290,7 +292,7 @@ class PlusMin(Onderwerp):
                 b, rond, verschil = 9, 10, 1
             d.update(rond=rond, verschil=verschil)
         else:
-            b = rng.randint(max(11, maximum // 50), max(12, maximum // 3))
+            b = rng.choice(self._om_te_splitsen(maximum))
         if op == "+":
             a = rng.randint(max(1, maximum // 20), max(2, maximum - b))
         else:
@@ -299,12 +301,59 @@ class PlusMin(Onderwerp):
                 a, b = rng.randint(1, max(2, b - 1)), b  # uitkomst onder nul
         if p["negatief"] and op == "+" and rng.random() < 0.3:
             a = -a
-        uitkomst = a + b if op == "+" else a - b
-        A_, B_, U = D(a) / schaal, D(b) / schaal, D(uitkomst) / schaal
+        return self._som(strategie, op, a, b, schaal, **d)
+
+    @staticmethod
+    def _maximum(p):
+        """Het grootste getal, zonder de komma gelezen."""
+        return p["max"] * 10 ** p["decimalen"] // (10 if p["decimalen"] else 1)
+
+    @staticmethod
+    def _om_te_splitsen(maximum):
+        return range(max(11, maximum // 50), max(12, maximum // 3) + 1)
+
+    def _som(self, strategie, op, a, b, schaal, **d):
+        """a en b zijn zonder komma: 347 met schaal 100 is 3,47. d = het ronde getal en het verschil, bij compenseren."""
+        A_, B_, U = D(a) / schaal, D(b) / schaal, D(a + b if op == "+" else a - b) / schaal
         d.update(a=str(A_), b=str(B_), op=op, strategie=strategie, schaal=schaal,
                  onderwerp=f"{'plus' if op == '+' else 'min'} {strategie}")
         return Vraag(self.id, f"{self.id}:{d['onderwerp']}:{fmt(A_)}{op}{fmt(B_)}", f"{fmt(A_)} {op} {fmt(B_)} =",
                      U, data=d)
+
+    def les_speel(self, v, p):
+        d, s = v.data, v.data["strategie"]
+        if s == "schakelen":
+            links, midden, rechts = d["getallen"]
+            rand = [n for n in range(11, 90) if n % 10]
+            maak = lambda x, m: I.vraag_schakelen_plus(self.id, [x, m, 100 - x], (x, 100 - x))   # noqa: E731
+            return ("Zoek eens: welke 2 getallen veranderen altijd samen? Waarom die?",
+                    [Draai(rand, links, lambda w: maak(w, midden)), Draai(range(11, 100), midden, lambda w: maak(links, w)),
+                     Draai(rand, rechts, lambda w: maak(100 - w, midden))])
+        if s == "gelijk_verschil":
+            a, b, c, eerste = d["a"], d["b"], d["c"], I.gelijk_verschil_eerste
+            bij = {rond - n: n for rond in I.VERSCHIL_ROND for n in (1, 2)}
+            return ("Zoek eens: hoeveel komt er bij allebei de getallen bij? Naar welk getal kijk je dan?",
+                    [Draai(eerste(b), a, lambda w: I.vraag_gelijk_verschil(self.id, w, b, c)),
+                     Draai(sorted(bij), b, lambda w: I.vraag_gelijk_verschil(self.id, dichtste(eerste(w), a), w, bij[w]))])
+        if s not in ("compenseren", "splitsen"):
+            return None
+        op, schaal, maximum, onder_nul = d["op"], d["schaal"], self._maximum(p), p["negatief"]
+        a, b = (int(D(d[k]) * schaal) for k in "ab")
+        rond = {r - n: {"rond": r, "verschil": n} for macht in range(1, max(1, len(str(maximum)) - 2) + 1)
+                for r in range(10 ** macht, 5 * 10 ** macht, 10 ** macht) for n in (1, 2, 10 ** (macht - 1), 2 * 10 ** (macht - 1))}
+
+        def eerste(b):
+            if op == "+":
+                return range(-maximum if onder_nul else max(1, maximum // 20), max(2, maximum - b) + 1)
+            return range(1 if onder_nul else b + 1, max(b + 2, maximum) + 1)
+
+        def maak(a, b):
+            return self._som(s, op, a, b, schaal, **(rond[b] if s == "compenseren" else {}))
+        zoek, tweede = (("Zoek eens: verander het tweede getal. Hoeveel moet je op het einde nog verbeteren?", sorted(rond))
+                        if s == "compenseren" else
+                        ("Zoek eens: wanneer splits je het tweede getal in 3 stukken? En wanneer in minder?", self._om_te_splitsen(maximum)))
+        return zoek, [Draai(eerste(b), a, lambda w: maak(w, b), fmt(D(a) / schaal)),
+                      Draai(tweede, b, lambda w: maak(dichtste(eerste(w), a), w), fmt(D(b) / schaal))]
 
     def _maak_handig(self, strategie, p, rng, op):
         if strategie == "schakelen":
@@ -532,7 +581,14 @@ class DubbelHelft(Onderwerp):
     def _woorden(self, p, rng, soort):
         """Rekentaal (1.21): het drievoud van 40, 750 is de helft van …, 120 is het drievoud van …"""
         f = 2 if soort == "van_helft" else rng.choice([x for x in VOUD if soort != "voud" or x > 2])
-        klein = D(rng.randint(2, max(10, 2 * p["max"] // f)))
+        return self._woord_vraag(soort, f, rng.choice(self._klein(p, f)))
+
+    @staticmethod
+    def _klein(p, f):
+        return range(2, max(10, 2 * p["max"] // f) + 1)
+
+    def _woord_vraag(self, soort, f, klein):
+        klein = D(klein)
         groot = klein * f
         d = {"soort": soort, "f": f, "klein": str(klein), "onderwerp": soort}
         if soort == "voud":
@@ -568,10 +624,38 @@ class DubbelHelft(Onderwerp):
         if soort in WOORD_SOORTEN:
             return self._woorden(p, rng, soort)
         schaal = 10 ** p["decimalen"]
-        n = rng.randint(max(11, p["max"] // 20), p["max"]) * (1 if not p["decimalen"] else 1)
+        n = rng.randint(max(11, p["max"] // 20), p["max"])
         getal = D(n) / schaal if p["decimalen"] and rng.random() < 0.5 else D(n)
         if soort == "helft" and not p["decimalen"] and getal % 2:
             getal += 1
+        return self._getal_vraag(soort, getal)
+
+    def les_speel(self, v, p):
+        s, d = v.data["soort"], v.data
+        if s in WOORD_SOORTEN:
+            f, klein = d["f"], int(d["klein"])
+            maak = lambda f, k: self._woord_vraag(s, f, k)   # noqa: E731
+            if s == "van_helft":
+                return ("Zoek eens: is de uitkomst altijd groter dan het getal dat er staat?",
+                        [Draai(self._klein(p, 2), klein, lambda w: maak(2, w))])
+            vouden = tuple(x for x in VOUD if s == "van_voud" or x > 2)
+            if s == "voud":
+                return ("Zoek eens: vind 2 keer dezelfde uitkomst, met een ander woord.",
+                        [Draai(vouden, f, lambda w: maak(w, dichtste(self._klein(p, w), klein)), VOUD[f]),
+                         Draai(self._klein(p, f), klein, lambda w: maak(f, w))])
+            return ("Zoek eens: bij welk woord is de uitkomst het kleinst?",
+                    [Draai([f * k for k in self._klein(p, f)], f * klein, lambda w: maak(f, w // f)),
+                     Draai(vouden, f, lambda w: maak(w, dichtste(self._klein(p, w), D(f * klein) / w)), VOUD[f])])
+        getal, laag = D(d["getal"]), max(11, p["max"] // 20)
+        schaal, stap = 10 ** p["decimalen"] if getal % 1 else 1, 2 if s == "helft" and not p["decimalen"] else 1
+        waarden = range(laag + laag % stap, p["max"] + 1, stap)
+        if schaal > 1:      # een kommagetal blijft er een: gehele getallen hebben hun eigen rij
+            waarden = [D(n) / schaal for n in waarden if n % schaal]
+        return ("Zoek eens: wanneer is het dubbel van de losse stukjes 10 of meer?" if s == "dubbel" else
+                "Zoek eens: wanneer moet je een staaf breken, en wanneer niet?",
+                [Draai(waarden, getal, lambda w: self._getal_vraag(s, D(w)))])
+
+    def _getal_vraag(self, soort, getal):
         uit = getal * 2 if soort == "dubbel" else getal / 2
         d = {"getal": str(getal), "soort": soort, "onderwerp": soort}
         tekst = f"Het dubbel van {fmt(getal)} =" if soort == "dubbel" else f"De helft van {fmt(getal)} ="
@@ -743,8 +827,10 @@ class Splitsen(Onderwerp):
         """Het middelste getal verandert alleen, de 2 andere samen: anders is het product van dat paar niet meer rond."""
         links, midden, rechts = d["getallen"]
         paren = tuple(sorted({*I.RONDE_PAREN, *(p[::-1] for p in I.RONDE_PAREN)}))
-        paar = Draai(paren, (links, rechts), lambda p: I.vraag_schakelen_maal(self.id, [p[0], midden, p[1]], sorted(p)))
-        return [paar, Draai(I.SCHAKEL_MIDDEN, midden, lambda m: I.vraag_schakelen_maal(self.id, [links, m, rechts], d["paar"])), paar]
+        paar = lambda getal: Draai(paren, (links, rechts), lambda p: I.vraag_schakelen_maal(   # noqa: E731
+            self.id, [p[0], midden, p[1]], sorted(p)), str(getal))
+        return [paar(links), Draai(I.SCHAKEL_MIDDEN, midden, lambda m: I.vraag_schakelen_maal(self.id, [links, m, rechts], d["paar"])),
+                paar(rechts)]
 
     def kies_onderwerp(self, gewichten, p, rng):
         w = [gewichten.get(s, 1.0) for s in p["soorten"]]

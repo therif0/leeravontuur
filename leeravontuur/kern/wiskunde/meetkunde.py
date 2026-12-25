@@ -8,6 +8,7 @@ from decimal import Decimal
 
 from ..getal import fmt, fmt_groot, lees_getal
 from ..klad import oplossing_van
+from ..les import Draai, dichtste
 from ..modellen import KOLOMLETTERS, Figuur, Hoek, Kaart, Ordenlijst, fmt_geheel, meerkeuze, orden_tekst
 from ..onderwerp import Onderwerp, Vraag
 from ..tekeningen.meten import Harmonica
@@ -137,6 +138,20 @@ FIGUREN = {  # figuur: (naam, wat, eenheid)
     "ruit_opp": ("ruit", "oppervlakte", "cm²"), "veelhoek_omtrek": ("veelhoek", "omtrek", "cm"),
     "balk_opp": ("balk", "oppervlakte", "cm²"), "kubus_opp": ("kubus", "oppervlakte", "cm²"),
     "cilinder_volume": ("cilinder", "volume", "cm³")}
+# figuur: (wat er gegeven is, [(maat, kleinste, grootste)]). Grootste leeg = het maximum van het leerjaar; een andere maat = kleiner dan die
+GEGEVEN = {
+    "rechthoek": ("Een rechthoek is {l} cm lang en {b} cm breed.", [("l", 3, None), ("b", 2, "l")]),
+    "vierkant": ("Een vierkant heeft zijden van {z} cm.", [("z", 2, None)]),
+    "kubus": ("Een kubus heeft zijden van {z} cm.", [("z", 2, 10)]),
+    "driehoek": ("Een driehoek heeft een basis van {b} cm en een hoogte van {h} cm.", [("b", 2, None), ("h", 2, None)]),
+    "parallellogram": ("Een parallellogram heeft een basis van {b} cm en een hoogte van {h} cm.", [("b", 2, None), ("h", 2, None)]),
+    "trapezium": ("Een trapezium: grote basis {B} cm, kleine basis {b} cm, hoogte {h} cm.", [("B", 4, None), ("b", 2, "B"), ("h", 2, None)]),
+    "ruit": ("Een ruit heeft diagonalen van {D} cm en {d} cm.", [("D", 4, None), ("d", 2, "D")]),
+    "veelhoek": ("Een regelmatige {n} heeft zijden van {z} cm.", [("z", 2, None)]),
+    "balk": ("Een balk is {l} cm lang, {b} cm breed en {h} cm hoog.", [("l", 2, 12), ("b", 2, 10), ("h", 2, 10)]),
+    "cirkel": ("Een cirkel heeft een {straal} van {r} cm. Neem π = 3,14.", [("r", 1, 10)]),
+    "cilinder": ("Een cilinder heeft een straal van {r} cm en een hoogte van {h} cm. Neem π = 3,14.", [("r", 1, 5), ("h", 2, 10)])}
+HEEL = ("cirkel", "cilinder")      # met π erbij zijn halve centimeters te lastig
 MATEN = ("l", "b", "h", "z", "B", "r", "D", "d", "n")  # de maten in de data van een vraag
 LIDWOORD = {"oppervlakte": "de oppervlakte", "omtrek": "de omtrek", "volume": "het volume"}
 VEELHOEKEN = {5: "vijfhoek", 6: "zeshoek", 8: "achthoek", 10: "tienhoek"}
@@ -187,57 +202,32 @@ class Formules(_Meetkunde):
         soort = self.soort(p, rng, data)
         if soort == "formule_woorden":
             return self._woorden(p, rng)
+        fig, d = FIGUREN[soort][0], {}
+        if fig == "veelhoek":
+            d["n"] = rng.choice(list(VEELHOEKEN))
+        for k, laag, _ in GEGEVEN[fig][1]:
+            hoog = self._grootste(fig, k, d, p)
+            half = p["komma"] and fig not in HEEL and rng.random() < 0.3
+            d[k] = str(D(rng.randint(laag * 2, hoog * 2)) / 2 if half else D(rng.randint(laag, hoog)))
+        if fig in HEEL:
+            d["diameter"] = fig == "cirkel" and rng.random() < 0.5
+        return self._vraag(soort, d)
+
+    @staticmethod
+    def _grootste(fig, k, d, p):
+        """De grootste waarde van deze maat, bij de maten die er al zijn."""
+        laag, hoog = next(x[1:] for x in GEGEVEN[fig][1] if x[0] == k)
+        return max(laag, int(D(d[hoog])) - 1) if isinstance(hoog, str) else hoog or p["max"]
+
+    def _vraag(self, soort, maten):
         fig, wat, eenheid = FIGUREN[soort]
-        d = {"soort": soort, "onderwerp": soort}
-
-        def maat(laag=2, hoog=None):
-            hoog = hoog or p["max"]
-            if p["komma"] and rng.random() < 0.3:
-                return D(rng.randint(laag * 2, hoog * 2)) / 2
-            return D(rng.randint(laag, hoog))
-
-        if fig == "rechthoek":
-            l = maat(3)
-            b = maat(2, max(2, int(l) - 1))
-            d.update(l=str(l), b=str(b))
-            tekst = f"Een rechthoek is {fmt(l)} cm lang en {fmt(b)} cm breed."
-        elif fig in ("vierkant", "kubus"):
-            z = maat(2, min(p["max"], 10 if fig == "kubus" else p["max"]))
-            d.update(z=str(z))
-            tekst = f"Een {fig} heeft zijden van {fmt(z)} cm."
-        elif fig in ("driehoek", "parallellogram"):
-            b, h = maat(2), maat(2)
-            d.update(b=str(b), h=str(h))
-            tekst = f"Een {fig} heeft een basis van {fmt(b)} cm en een hoogte van {fmt(h)} cm."
-        elif fig == "trapezium":
-            B = maat(4)
-            b = maat(2, max(2, int(B) - 1))
-            h = maat(2)
-            d.update(B=str(B), b=str(b), h=str(h))
-            tekst = f"Een trapezium: grote basis {fmt(B)} cm, kleine basis {fmt(b)} cm, hoogte {fmt(h)} cm."
-        elif fig == "cirkel":
-            r = D(rng.randint(1, 10))
-            diameter = rng.random() < 0.5
-            d.update(r=str(r), diameter=diameter)
-            tekst = (f"Een cirkel heeft een diameter van {fmt(2 * r)} cm." if diameter else
-                     f"Een cirkel heeft een straal van {fmt(r)} cm.") + " Neem π = 3,14."
-        elif fig == "ruit":
-            gd = maat(4)
-            kd = maat(2, max(2, int(gd) - 1))
-            d.update(D=str(gd), d=str(kd))
-            tekst = f"Een ruit heeft diagonalen van {fmt(gd)} cm en {fmt(kd)} cm."
-        elif fig == "veelhoek":
-            n, z = rng.choice(list(VEELHOEKEN)), maat(2)
-            d.update(n=n, z=str(z))
-            tekst = f"Een regelmatige {VEELHOEKEN[n]} heeft zijden van {fmt(z)} cm."
-        elif fig == "cilinder":
-            r, h = D(rng.randint(1, 5)), D(rng.randint(2, 10))
-            d.update(r=str(r), h=str(h), diameter=False)
-            tekst = f"Een cilinder heeft een straal van {fmt(r)} cm en een hoogte van {fmt(h)} cm. Neem π = 3,14."
-        else:  # balk
-            l, b, h = maat(2, 12), maat(2, 10), maat(2, 10)
-            d.update(l=str(l), b=str(b), h=str(h))
-            tekst = f"Een balk is {fmt(l)} cm lang, {fmt(b)} cm breed en {fmt(h)} cm hoog."
+        d = {"soort": soort, "onderwerp": soort, **maten}
+        vol = {k: fmt(D(w)) for k, w in maten.items() if k in MATEN}
+        if fig == "veelhoek":
+            vol["n"] = VEELHOEKEN[d["n"]]
+        if fig == "cirkel":
+            vol.update(straal="diameter", r=fmt(2 * D(d["r"]))) if d["diameter"] else vol.update(straal="straal")
+        tekst = GEGEVEN[fig][0].format(**vol)
         antwoord = self.bereken(soort, d)
         maten = "x".join(f"{k}{d[k]}" for k in MATEN if k in d)
         return Vraag(self.id, f"{self.id}:{soort}:{maten}{'d' if d.get('diameter') else ''}", f"{tekst} Wat is {LIDWOORD[wat]}?",
@@ -270,6 +260,44 @@ class Formules(_Meetkunde):
             "balk_opp": lambda: 2 * (g["l"] * g["b"] + g["l"] * g["h"] + g["b"] * g["h"]),
             "kubus_opp": lambda: 6 * g["z"] * g["z"], "cilinder_volume": lambda: PI * g["r"] * g["r"] * g["h"],
         }[soort]()
+
+    ZOEK = {"rechthoek_omtrek": "wat gebeurt er met de omtrek als een zijde 1 cm langer wordt?",
+            "vierkant_omtrek": "wat gebeurt er met de omtrek als de zijde 1 cm langer wordt?",
+            "rechthoek_opp": "vind 2 rechthoeken met dezelfde oppervlakte.",
+            "vierkant_opp": "wat gebeurt er met de oppervlakte als de zijde 2 keer zo lang wordt?",
+            "driehoek_opp": "vind 2 driehoeken met dezelfde oppervlakte.",
+            "parallellogram_opp": "vind 2 parallellogrammen met dezelfde oppervlakte.",
+            "ruit_opp": "vind 2 ruiten met dezelfde oppervlakte.",
+            "trapezium_opp": "wat gebeurt er met de oppervlakte als de hoogte 2 keer zo groot wordt?",
+            "veelhoek_omtrek": "vind 2 veelhoeken met dezelfde omtrek.",
+            "cirkel_omtrek": "wat gebeurt er met de omtrek als de cirkel 2 keer zo breed wordt?",
+            "cirkel_opp": "wat gebeurt er met de oppervlakte als de cirkel 2 keer zo breed wordt?",
+            "balk_volume": "vind 2 balken met hetzelfde volume.",
+            "kubus_volume": "wat gebeurt er met het volume als de zijde 2 keer zo lang wordt?",
+            "cilinder_volume": "wat helpt meer, de straal of de hoogte 2 keer zo groot?",
+            "balk_opp": "wanneer zijn alle zijvlakken even groot?",
+            "kubus_opp": "wat gebeurt er met de oppervlakte als de zijde 2 keer zo lang wordt?"}
+
+    def les_speel(self, v, p):
+        s = v.data["soort"]
+        if s not in self.ZOEK:
+            return None
+        fig, maten = FIGUREN[s][0], {k: w for k, w in v.data.items() if k not in ("soort", "onderwerp")}
+        draaien = [Draai(list(VEELHOEKEN), maten["n"], lambda w: self._vraag(s, {**maten, "n": w}), VEELHOEKEN[maten["n"]])] if fig == "veelhoek" else []
+        deel = 2 if p["komma"] and fig not in HEEL else 1       # ook halve centimeters
+
+        def verander(k, w):
+            """Wat kleiner moet zijn dan deze maat, wordt mee kleiner als het niet meer past."""
+            d = {**maten, k: str(w)}
+            for x, _, hoog in GEGEVEN[fig][1]:
+                if hoog == k:
+                    d[x] = str(min(D(d[x]), D(self._grootste(fig, x, d, p))))
+            return self._vraag(s, d)
+        for k, laag, _ in GEGEVEN[fig][1]:
+            waarden = [D(n) / deel for n in range(laag * deel, self._grootste(fig, k, maten, p) * deel + 1)]
+            nu = D(maten[k])
+            draaien.append(Draai(waarden, nu, lambda w, k=k: verander(k, w), fmt(2 * nu) if maten.get("diameter") else ""))
+        return f"Zoek eens: {self.ZOEK[s]}", draaien
 
     les = {("rechthoek_omtrek", "vierkant_omtrek"): ("Rechthoek en vierkant: omtrek", "rondom"),
            ("rechthoek_opp", "vierkant_opp"): ("Rechthoek en vierkant: oppervlakte", "alles binnenin"),
@@ -747,8 +775,12 @@ class Schaal(_Meetkunde):
     def maak_met(self, p, rng, data=None):
         soort = self.soort(p, rng, data)
         schaal = rng.choice(p["schalen"])
+        return self._vraag(soort, schaal, rng.choice(self.CM))
+
+    CM = range(2, 13)      # zo lang is de weg op de kaart
+
+    def _vraag(self, soort, schaal, cm):
         eenheid, per = ("km", 100000) if schaal >= 50000 else ("m", 100)
-        cm = rng.randint(2, 12)
         echt = D(cm * schaal) / per  # in m of km
         d = {"soort": soort, "onderwerp": soort, "schaal": schaal, "cm": cm, "eenheid": eenheid, "per": per}
         if soort == "naar_echt":
@@ -762,6 +794,21 @@ class Schaal(_Meetkunde):
         return Vraag(self.id, f"{self.id}:schaal_zoeken:{schaal}:{cm}",
                      f"Op een kaart is {cm} cm in het echt {fmt(echt)} {eenheid}. Wat is de schaal? (typ bv. 1:500)",
                      D(schaal), data=d, verwacht_tekst=schaal_tekst(schaal))
+
+    def les_speel(self, v, p):
+        s, schaal, cm, per = (v.data[k] for k in ("soort", "schaal", "cm", "per"))
+        schalen, maak = sorted(p["schalen"]), lambda schaal, cm: self._vraag(s, schaal, cm)
+        if s == "naar_echt":
+            return ("Zoek eens: wat gebeurt er met de weg in het echt als het getal van de schaal 2 keer zo groot wordt?",
+                    [Draai(schalen, schaal, lambda w: maak(w, cm)), Draai(self.CM, cm, lambda w: maak(schaal, w))])
+        echt = D(cm * schaal) / per
+        if s == "naar_kaart":       # de weg in het echt blijft als het kan
+            return ("Zoek eens: op welke kaart is dezelfde weg het langst?",
+                    [Draai([D(x * schaal) / per for x in self.CM], echt, lambda w: maak(schaal, int(w * per / schaal))),
+                     Draai(schalen, schaal, lambda w: maak(w, dichtste(self.CM, D(cm * schaal) / w)))])
+        return ("Zoek eens: vind 2 keer dezelfde schaal, met andere getallen.",
+                [Draai(self.CM, cm, lambda w: maak(schaal, w)),
+                 Draai(schalen, schaal, lambda w: maak(w, cm), fmt(echt))])     # van m naar km: daarom de schaal, niet de weg
 
     les = {"naar_echt": ("Van de kaart naar het echt", "4 cm op 1 : 200"),
            "naar_kaart": ("Van het echt naar de kaart", "8 m op 1 : 200"),

@@ -8,6 +8,7 @@ from fractions import Fraction
 
 from ..getal import GetypteBreuk, fmt, lees_getal, telt
 from ..klad import oplossing_van
+from ..les import Draai, dichtste
 from ..modellen import Honderdveld, Procentstrook
 from ..onderwerp import Onderwerp, Vraag
 from ..tekeningen.delen import Batterij, Prijskaartje
@@ -260,6 +261,17 @@ class Omzetten(_Procenten):
 
 # ---- procent van een getal ----------------------------------------------------------------------------------
 
+def _stap(pct):
+    """Van een veelvoud hiervan is het procent een geheel getal: 25 % → 4."""
+    return 100 // math.gcd(pct, 100)
+
+
+def _veelvouden(stap, laag, hoog):
+    """De veelvouden van stap tussen laag en hoog, en altijd minstens het eerste vanaf laag."""
+    eerste = -(-laag // stap) * stap
+    return range(eerste, max(eerste, hoog) + 1, stap)
+
+
 GEHEEL_ZINNEN = ["{pct} % is {deel}. Hoeveel is 100 %?",
                  "{pct} % van de kinderen komt met de fiets: dat {zijn} er {deel}. Hoeveel kinderen zijn er?",
                  "Je spaarde al {pct} % van het geld voor {ding}: € {deel}. Hoeveel heb je nodig (in euro)?"]
@@ -279,14 +291,16 @@ class ProcentVan(_Procenten):
         soort = self.soort(p, rng, data)
         pct = rng.choice(p["procenten"])
         # een totaal waarbij het deel een mooi getal is
-        stap = 100 // math.gcd(pct, 100)
+        stap = _stap(pct)
         totaal = stap * rng.randint(1, max(1, p["max"] // stap))
         while totaal < 10:
             totaal += stap
+        return self._vraag(soort, pct, totaal, (data or {}).get("zin", rng.randrange(len(GEHEEL_ZINNEN))) if soort == "geheel" else None)
+
+    def _vraag(self, soort, pct, totaal, zin=None):
         deel = D(totaal) * pct / 100
         d = {"soort": soort, "pct": pct, "totaal": totaal, "onderwerp": soort}
         if soort == "geheel":  # het geheel zoeken (B8): 20 % is 12, hoeveel is 100 %?
-            zin = (data or {}).get("zin", rng.randrange(len(GEHEEL_ZINNEN)))
             d["zin"] = zin
             return Vraag(self.id, f"{self.id}:geheel:{pct}:{fmt(deel)}",
                          GEHEEL_ZINNEN[zin].format(pct=pct, deel=fmt(deel), ding="een fiets" if totaal >= DINGEN["een fiets"][0] else "een cadeau", zijn="is" if deel == 1 else "zijn"), D(totaal), data=d,
@@ -312,6 +326,24 @@ class ProcentVan(_Procenten):
             return [f"Maak er een breuk van: {fmt(deel)}/{totaal} = {f.numerator}/{f.denominator}.",
                     f"{f.numerator}/{f.denominator} = {pct}/100 = {pct} %."]
         return [deel_uitleg(pct, totaal)]
+
+    def les_speel(self, v, p):
+        s, d, procenten = v.data["soort"], v.data, sorted(p["procenten"])
+        pct, totaal, zin = d["pct"], d["totaal"], d.get("zin")
+        deel = D(totaal) * pct / 100
+        totalen = lambda pct: _veelvouden(_stap(pct), 10, p["max"])   # noqa: E731
+        maak = lambda pct, totaal: self._vraag(s, pct, int(totaal), zin)   # noqa: E731
+        if s == "geheel":       # het deel blijft als het kan: dan verandert het hele getal
+            return ("Zoek eens: wat gebeurt er met het hele getal als het procent groter wordt?",
+                    [Draai(procenten, pct, lambda w: maak(w, dichtste(totalen(w), deel * 100 / w))),
+                     Draai([D(t) * pct / 100 for t in totalen(pct)], deel, lambda w: maak(pct, w * 100 / pct))])
+        heel = Draai(totalen(pct), totaal, lambda w: maak(pct, w))
+        if s == "welk_procent":
+            return ("Zoek eens: vind 2 keer hetzelfde procent, met andere getallen.",
+                    [Draai([D(totaal) * x / 100 for x in procenten if totaal % _stap(x) == 0], deel, lambda w: maak(int(w * 100 / totaal), totaal)),
+                     heel])
+        return ("Zoek eens: vind 2 keer dezelfde uitkomst, met een ander procent.",
+                [Draai(procenten, pct, lambda w: maak(w, dichtste(totalen(w), totaal))), heel])
 
     les = {"van": ("Procent van een getal", "30 % van 80"),
            "geheel": ("Zoek het hele getal", "20 % is 12. Hoeveel is 100 %?"),
@@ -403,32 +435,35 @@ class Korting(_Procenten):
     def maak_met(self, p, rng, data=None):
         soort = self.soort(p, rng, data)
         ding = rng.choice(list(DINGEN))
-        d = {"soort": soort, "ding": ding, "onderwerp": soort}
         if soort == "korting":
             pct = rng.choice([10, 20, 25, 30, 40, 50])
-            stap = 100 // math.gcd(pct, 100)
+            stap = _stap(pct)
             prijs = stap * rng.randint(max(1, 20 // stap), 400 // stap)
+            return self._prijs(soort, pct, prijs, _ding_van(prijs, ding, rng))
+        if soort == "btw":
+            pct = rng.choice([6, 21])
+            prijs = rng.choice([10, 20, 50, 100]) * rng.randint(1, 5) if pct == 21 else 50 * rng.randint(1, 8)
+            return self._prijs(soort, pct, prijs, _ding_van(prijs, ding, rng))
+        # procentuele verandering (stijging of daling)
+        pct = rng.choice([10, 20, 25, 50])
+        return self._verandering(soort, pct, _stap(pct) * rng.randint(1, 20), ding)
+
+    def _prijs(self, soort, pct, prijs, ding):
+        d = {"soort": soort, "ding": ding, "onderwerp": soort, "pct": pct, "prijs": prijs}
+        if soort == "korting":
             nieuw = D(prijs) * (100 - pct) / 100
-            ding = _ding_van(prijs, ding, rng)
-            d.update(pct=pct, prijs=prijs, ding=ding)
             return Vraag(self.id, f"{self.id}:korting:{pct}:{prijs}",
                          f"{ding.capitalize()} kost € {prijs}. Je krijgt {pct} % korting. Wat betaal je?", nieuw,
                          eenheid="euro", data=d, model_na=Procentstrook(D(prijs), D(pct), "euro", toon_deel=True),
                          verwacht_tekst=f"{geld(nieuw)} euro")
-        if soort == "btw":
-            pct = rng.choice([6, 21])
-            prijs = rng.choice([10, 20, 50, 100]) * rng.randint(1, 5) if pct == 21 else 50 * rng.randint(1, 8)
-            nieuw = D(prijs) * (100 + pct) / 100
-            ding = _ding_van(prijs, ding, rng)
-            d.update(pct=pct, prijs=prijs, ding=ding)
-            return Vraag(self.id, f"{self.id}:btw:{pct}:{prijs}",
-                         f"{ding.capitalize()} kost € {prijs} zonder btw. Er komt {pct} % btw bij. Prijs met btw?",
-                         nieuw, eenheid="euro", data=d, verwacht_tekst=f"{geld(nieuw)} euro")
-        # procentuele verandering (stijging of daling)
-        pct = rng.choice([10, 20, 25, 50])
-        oud = (100 // math.gcd(pct, 100)) * rng.randint(1, 20)
+        nieuw = D(prijs) * (100 + pct) / 100
+        return Vraag(self.id, f"{self.id}:btw:{pct}:{prijs}",
+                     f"{ding.capitalize()} kost € {prijs} zonder btw. Er komt {pct} % btw bij. Prijs met btw?",
+                     nieuw, eenheid="euro", data=d, verwacht_tekst=f"{geld(nieuw)} euro")
+
+    def _verandering(self, soort, pct, oud, ding):
         nieuw = D(oud) * (100 + pct if soort == "stijging" else 100 - pct) / 100
-        d.update(pct=pct, oud=oud, nieuw=str(nieuw))
+        d = {"soort": soort, "ding": ding, "onderwerp": soort, "pct": pct, "oud": oud, "nieuw": str(nieuw)}
         woord = "duurder" if soort == "stijging" else "goedkoper"
         return Vraag(self.id, f"{self.id}:{soort}:{oud}:{fmt(nieuw)}",
                      f"De prijs gaat van € {oud} naar € {geld(nieuw)}. Hoeveel procent {woord}?", D(pct), eenheid="%",
@@ -448,6 +483,26 @@ class Korting(_Procenten):
         verschil = abs(D(d["nieuw"]) - d["oud"])
         return [f"Het verschil is € {geld(verschil)}. Vergelijk met de oude prijs: {geld(verschil)}/{d['oud']}.",
                 f"{geld(verschil)}/{d['oud']} = {d['pct']}/100 = {d['pct']} %."]
+
+    def les_speel(self, v, p):
+        s, d, pct = v.data["soort"], v.data, v.data["pct"]
+        if s in ("stijging", "daling"):
+            oud = d["oud"]
+            nieuwe = {D(oud) * (100 + x) / 100: x for x in (-50, -25, -20, -10, 10, 20, 25, 50) if oud % _stap(x) == 0}
+            return ("Zoek eens: ga van € 40 naar € 50, en van € 50 naar € 40. Is dat evenveel procent?",
+                    [Draai(_veelvouden(_stap(pct), 1, 200), oud, lambda w: self._verandering(s, pct, w, d["ding"])),
+                     Draai(list(nieuwe), D(d["nieuw"]), lambda w: self._verandering(
+                         "stijging" if nieuwe[w] > 0 else "daling", abs(nieuwe[w]), oud, d["ding"]), geld(D(d["nieuw"])))])
+        prijs, (van, tot) = d["prijs"], DINGEN[d["ding"]]      # het ding blijft, dus de prijs blijft er een voor dat ding
+        if s == "korting":
+            zoek, procenten = "Zoek eens: bij welke korting betaal je de helft? En bij welke drie vierde?", (10, 20, 25, 30, 40, 50)
+            prijzen = lambda pct: _veelvouden(_stap(pct), max(20, van), min(400, tot))   # noqa: E731
+        else:
+            zoek, procenten = "Zoek eens: hoeveel scheelt 6 % of 21 % btw bij dezelfde prijs?", (6, 21)
+            prijzen = lambda pct: _veelvouden(50 if pct == 6 else 10, van, tot)   # noqa: E731
+        maak = lambda pct, prijs: self._prijs(s, pct, prijs, d["ding"])   # noqa: E731
+        return zoek, [Draai(prijzen(pct), prijs, lambda w: maak(pct, w)),
+                      Draai(procenten, pct, lambda w: maak(w, dichtste(prijzen(w), prijs)))]
 
     les = {"korting": ("Korting", "€ 80 met 25 % korting"),
            "btw": ("Btw", "€ 50 zonder btw, 21 % btw"),

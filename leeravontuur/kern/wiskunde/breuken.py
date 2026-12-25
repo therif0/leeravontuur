@@ -11,6 +11,7 @@ from fractions import Fraction
 
 from ..getal import GetypteBreuk, fmt, fmt_breuk
 from ..klad import oplossing_van
+from ..les import Draai, dichtste
 from ..modellen import Breukbalk, Breukbalken, Getallenlijn, Groepjes, Rasterveld, raster_tekst
 from ..onderwerp import Onderwerp, Vraag
 from ..tekeningen.delen import Balk, Reep
@@ -53,6 +54,15 @@ def _waarde(getal):
     if isinstance(getal, Decimal):
         return F(getal)
     return None
+
+
+def _draai_breuk(breuk, noemers, maak, mag=lambda w: True):
+    """Speel in de Leerstof: een Draai voor de teller en een voor de noemer. Alleen breuken in hun eenvoudigste vorm, anders
+    staat er iets anders dan het kind koos. mag(breuk) = past ze bij de rest van de vraag?"""
+    t, n = breuk.numerator, breuk.denominator
+    tellers = lambda n: [t for t in range(1, n) if math.gcd(t, n) == 1 and mag(F(t, n))]   # noqa: E731
+    return [Draai(tellers(n), t, lambda w: maak(F(w, n))),
+            Draai([x for x in noemers if tellers(x)], n, lambda w: maak(F(dichtste(tellers(w), t), w)))]
 
 
 def _breuk(rng, noemer_max, eenvoudig=True, echt=True, noemer_min=2):
@@ -507,19 +517,55 @@ class Optellen(_Breuken):
             if x == y and op == "−":
                 continue
             break
+        return self._som(soort, op, x, y, p, n if soort == "gelijknamig" else None)
+
+    def _som(self, soort, op, x, y, p, n=None):
+        """n = de noemer van een gelijknamige som: die staat er zoals ze is, niet vereenvoudigd (2/6 + 3/6)."""
         uit = x + y if op == "+" else x - y
         gemengd = soort == "gemengd"
         tx, ty = _b(x, gemengd), _b(y, gemengd)
         d = {"soort": soort, "x": str(x), "y": str(y), "op": op, "onderwerp": soort,
              "vereenvoudigd": p["vereenvoudigd"]}
-        if soort == "gelijknamig":  # zoals getoond: zelfde noemer, niet vereenvoudigd
-            tx, ty = f"{a}/{n}", f"{c}/{n}"
+        if n:
+            tx, ty = f"{x * n}/{n}", f"{y * n}/{n}"
             d["n"] = n
         tekst = f"{tx} {op} {ty} ="
         return Vraag(self.id, f"{self.id}:{soort}:{tx}{op}{ty}", tekst, uit, data=d, invoer="breuk",
                      verwacht_tekst=_b(uit, gemengd or abs(uit) > 1) if uit.denominator != 1 else _b(uit),
-                     model_na=balken_gelijknamig([(a, n), (c, n), uit] if soort == "gelijknamig" else [x, y, uit])
+                     model_na=balken_gelijknamig([(int(x * n), n), (int(y * n), n), uit] if n else [x, y, uit])
                      if 0 <= uit <= 1 and x >= 0 and y >= 0 else None)
+
+    def les_speel(self, v, p):
+        s, op, (x, y), nm = v.data["soort"], v.data["op"], self.xy(v), p["noemer_max"]
+        plus = op == "+"
+        if s == "gelijknamig":
+            n = v.data["n"]
+            a, c = int(x * n), int(y * n)
+            maak = lambda a, c, n: self._som(s, op, F(a, n), F(c, n), p, n)   # noqa: E731
+
+            def met_noemer(n):      # bij − blijft de eerste teller de grootste
+                teller = min(a, n - 1)
+                return maak(teller, min(c, n - 1 if plus else teller - 1), n)
+            noemer = Draai(range(3, nm + 1), n, met_noemer)
+            return ("Zoek eens: wat gebeurt er met de uitkomst als je alleen de noemer verandert?",
+                    [Draai(range(1 if plus else 2, n), a, lambda w: maak(w, c if plus else min(c, w - 1), n)), noemer,
+                     Draai(range(1, n if plus else n - 1), c, lambda w: maak(a if plus else max(a, w + 1), w, n)), noemer])
+        if s == "ongelijknamig":
+            grens = 3 * nm if p["kgv"] else nm      # niet te grote nieuwe noemers
+            noemers = lambda ander: [n for n in range(2, nm + 1) if n != ander and _kgv(n, ander) <= grens]   # noqa: E731
+            return ("Zoek eens: wanneer is de nieuwe noemer gewoon de grootste van de 2 noemers?",
+                    [*_draai_breuk(x, noemers(y.denominator), lambda w: self._som(s, op, w, y, p), lambda w: plus or w > y),
+                     *_draai_breuk(y, noemers(x.denominator), lambda w: self._som(s, op, x, w, p), lambda w: plus or w < x)])
+        if s != "gemengd":
+            return None
+        draaien, noemers = [], range(2, min(nm, 8) + 1)
+        for getal, maak, mag in ((x, lambda w: self._som(s, op, w, y, p), lambda w: plus or w > y),
+                                 (y, lambda w: self._som(s, op, x, w, p), lambda w: plus or w < x)):
+            helen, rest = divmod(getal, 1)
+            draaien += [Draai([h for h in (1, 2, 3) if mag(h + rest)], helen, lambda w, maak=maak, rest=rest: maak(w + rest)),
+                        *_draai_breuk(rest, noemers, lambda w, maak=maak, helen=helen: maak(helen + w),
+                                      lambda w, mag=mag, helen=helen: mag(helen + w))]
+        return "Zoek eens: wanneer is de uitkomst een heel getal?", draaien
 
     def xy(self, v):
         return F(v.data["x"]), F(v.data["y"])
@@ -639,35 +685,56 @@ class BreukVan(_Breuken):
             if math.gcd(t, n) != 1:
                 t = 1
             m = rng.randint(2, max(2, p["max"] // n))
-            g = n * m
-            d.update(t=t, n=n, g=g)
-            return Vraag(self.id, f"{self.id}:van:{t}/{n}:{g}", f"{t}/{n} van {g} =", D(t * m), data=d,
-                         model=Groepjes(g, n), model_na=Groepjes(g, n, t))
+            return self._van(t, n, n * m)
         if soort == "maal_raster":
             return self._maal_raster(rng, d)
         if soort == "maal_nat":
-            t, n = _breuk(rng, nm)
-            k = rng.randint(2, 9)
-            x, y = F(k), F(t, n)
-            tekst = f"{k} × {t}/{n} ="
-            uit = x * y
-        elif soort == "maal_breuk":
-            x, y = F(*_breuk(rng, nm)), F(*_breuk(rng, nm))
-            tekst, uit = f"{_b(x)} × {_b(y)} =", x * y
+            y = F(*_breuk(rng, nm))
+            x = F(rng.randint(2, 9))
         elif soort == "deel_nat":
-            x, k = F(*_breuk(rng, nm)), rng.randint(2, 6)
-            y = F(k)
-            tekst, uit = f"{_b(x)} : {k} =", x / k
+            x, y = F(*_breuk(rng, nm)), F(rng.randint(2, 6))
         elif soort == "nat_deel":  # een natuurlijk getal : een breuk (hoeveel keer past 1/4 in 3?)
-            k, y = rng.randint(2, 6), F(*_breuk(rng, min(nm, 8)))
-            x = F(k)
-            tekst, uit = f"{k} : {_b(y)} =", x / y
-        else:  # deel_breuk
+            x, y = F(rng.randint(2, 6)), F(*_breuk(rng, min(nm, 8)))
+        else:  # maal_breuk, deel_breuk
             x, y = F(*_breuk(rng, nm)), F(*_breuk(rng, nm))
-            tekst, uit = f"{_b(x)} : {_b(y)} =", x / y
-        d.update(x=str(x), y=str(y))
+        return self._bewerking(soort, x, y)
+
+    def _van(self, t, n, g):
+        d = {"soort": "van", "onderwerp": "van", "vereenvoudigd": True, "t": t, "n": n, "g": g}
+        return Vraag(self.id, f"{self.id}:van:{t}/{n}:{g}", f"{t}/{n} van {g} =", D(t * g // n), data=d,
+                     model=Groepjes(g, n), model_na=Groepjes(g, n, t))
+
+    def _bewerking(self, soort, x, y):
+        maal = soort.startswith("maal")
+        tekst, uit = f"{_b(x)} {'×' if maal else ':'} {_b(y)} =", x * y if maal else x / y
+        d = {"soort": soort, "onderwerp": soort, "vereenvoudigd": True, "x": str(x), "y": str(y)}
         return Vraag(self.id, f"{self.id}:{soort}:{tekst}", tekst, uit, data=d, invoer="breuk",
                      verwacht_tekst=_b(uit, abs(uit) > 1))
+
+    def les_speel(self, v, p):
+        s, d, nm = v.data["soort"], v.data, p["noemer_max"]
+        if s == "van":
+            t, n, g, stam = d["t"], d["n"], d["g"], p["stambreuk"]
+            gehelen = lambda n: range(2 * n, max(2, p["max"] // n) * n + 1, n)   # noqa: E731
+            breuk = _draai_breuk(F(t, n), range(2, min(nm, 10) + 1), lambda w: self._van(
+                w.numerator, w.denominator, dichtste(gehelen(w.denominator), g)), lambda w: not stam or w.numerator == 1)
+            geheel = Draai(gehelen(n), g, lambda w: self._van(t, n, w))
+            if stam:                # de teller is altijd 1
+                return "Zoek eens: in hoeveel stukken wordt het getal verdeeld? Welk getal zegt dat?", [breuk[1], geheel]
+            return "Zoek eens: wat verandert er als je de teller verandert? En als je de noemer verandert?", [*breuk, geheel]
+        zoek = {"maal_nat": "wanneer is de uitkomst een heel getal?",
+                "maal_breuk": "is de uitkomst ooit groter dan de eerste breuk?",
+                "deel_nat": "wat gebeurt er met de noemer als je door een groter getal deelt?",
+                "nat_deel": "is de uitkomst ooit kleiner dan het eerste getal?",
+                "deel_breuk": "wanneer is de uitkomst groter dan 1, en wanneer kleiner?"}.get(s)
+        if not zoek:
+            return None
+        x, y = F(d["x"]), F(d["y"])
+        noemers, draaien = range(2, (min(nm, 8) if s == "nat_deel" else nm) + 1), []
+        for getal, maak in (x, lambda w: self._bewerking(s, F(w), y)), (y, lambda w: self._bewerking(s, x, F(w))):
+            draaien += ([Draai(range(2, 10 if s == "maal_nat" else 7), int(getal), maak)] if getal.denominator == 1 else
+                        _draai_breuk(getal, noemers, maak))
+        return f"Zoek eens: {zoek}", draaien
 
     def _maal_raster(self, rng, d):
         """W9 (0.54): breuk × breuk op het rasterveld. De kolommen links van de stippellijn zijn de tweede breuk

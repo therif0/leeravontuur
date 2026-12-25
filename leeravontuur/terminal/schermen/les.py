@@ -180,8 +180,8 @@ class Les:
 
     def knoppen(self):
         if self.deel == SPEEL:
-            return [("↑", "groter", curses.KEY_UP), ("↓", "kleiner", curses.KEY_DOWN), ("→", "volgend getal", curses.KEY_RIGHT),
-                    ("K", "kijk", ord("k")), ("P", "probeer", ord("p")), ("N", "andere getallen", ord(ANDERE)),
+            return [("↑", "groter", curses.KEY_UP), ("↓", "kleiner", curses.KEY_DOWN),
+                    *([("→", "volgend getal", curses.KEY_RIGHT)] if len(self.spelen.draaien) > 1 else []), ("K", "kijk", ord("k")), ("P", "probeer", ord("p")), ("N", "andere getallen", ord(ANDERE)),
                     ("O", "nu oefenen", ord(OEFENEN)), ("Esc", "terug", ESC)]
         kijk = self.deel == KIJK
         if kijk:
@@ -257,8 +257,9 @@ class Les:
         if t:
             stap = t.speel % len(regels)
             raster = t.raster(stap)
-            tekening.teken(s, b.y + TEKENING_Y, b.x + TEKENING_X, raster)
-            self.teken_uitleg(b.y + TEKENING_Y + len(raster.vakjes) + 1, b.x + TEKENING_X, b.x + TEKENING_X + 66,
+            ty = b.y + TEKENING_Y + 1       # onder de pijltjes van een lange vraag
+            tekening.teken(s, ty, b.x + TEKENING_X, raster)
+            self.teken_uitleg(ty + len(raster.vakjes) + 1, b.x + TEKENING_X, b.x + TEKENING_X + 66,
                               tekening.tekst(s, regels[stap].uitleg), "")
 
     def teken_draaien(self, y, x, tekst):

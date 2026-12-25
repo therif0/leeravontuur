@@ -9,6 +9,7 @@ from decimal import Decimal
 
 from ..getal import fmt, lees_getal, met_eenheid, rang
 from ..klad import oplossing_van
+from ..les import Draai, dichtste
 from ..modellen import Invultabel, invul_tekst, invul_waarden, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from ..tekeningen.meten import Linialen, Muur, Trein
@@ -121,29 +122,43 @@ class Tijd(_Grootheid):
         if soort in KALENDER:
             return getattr(self, "_" + soort)(rng, d)
         if soort == "omrekenen":
-            i = rng.randrange(p["omrekenen"])
-            groot, mv, klein, f = OMREKENEN[i]
-            n = rng.randint(2, 9)
-            d.update(i=i, n=n, richting=rng.choice(["naar_klein", "naar_groot"]))
-            if d["richting"] == "naar_klein":
-                return Vraag(self.id, f"{self.id}:omrekenen:{n}{groot}>{klein}", f"{n} {mv} = ? {klein}",
-                             D(n * f), eenheid=klein, data=d)
-            return Vraag(self.id, f"{self.id}:omrekenen:{n * f}{klein}>{groot}", f"{n * f} {klein} = ? {mv}",
-                         D(n), eenheid=mv, data=d)
+            i, n = rng.randrange(p["omrekenen"]), rng.randint(2, 9)
+            return self._omrekenen(i, n, rng.choice(["naar_klein", "naar_groot"]))
         if soort in ("gemengd_naar", "naar_gemengd"):
-            u, m = rng.randint(1, 4), rng.randrange(stap, 60, stap)
-            totaal = u * 60 + m
-            d.update(u=u, m=m)
-            if soort == "gemengd_naar":
-                return Vraag(self.id, f"{self.id}:gemengd_naar:{u}u{m}", f"{u} u {m} min = ? min", D(totaal),
-                             eenheid="min", data=d)
-            return Vraag(self.id, f"{self.id}:naar_gemengd:{totaal}", f"{totaal} min = ? u ? min", D(totaal),
-                         data=d, invoer="duur", verwacht_tekst=duur_tekst(totaal))
-        # tijdsduur of eindtijdstip, met tijdstippen overdag
-        stap = max(stap, 5)
-        begin = rng.randrange(7 * 60, 17 * 60, stap)
-        duur = rng.randrange(2 * stap, p["max_duur"] + 1, stap)
-        d.update(begin=begin, duur=duur)
+            return self._gemengd(soort, rng.randint(1, 4), rng.randrange(stap, 60, stap))
+        begin = rng.choice(self._begin(p))
+        return self._van_tot(soort, begin, rng.choice(self._duren(p)))
+
+    # tijdsduur of eindtijdstip, met tijdstippen overdag
+    @staticmethod
+    def _begin(p):
+        return range(7 * 60, 17 * 60, max(p["stap"], 5))
+
+    @staticmethod
+    def _duren(p):
+        stap = max(p["stap"], 5)
+        return range(2 * stap, p["max_duur"] + 1, stap)
+
+    def _omrekenen(self, i, n, richting):
+        groot, mv, klein, f = OMREKENEN[i]
+        d = {"soort": "omrekenen", "onderwerp": "omrekenen", "i": i, "n": n, "richting": richting}
+        if richting == "naar_klein":
+            return Vraag(self.id, f"{self.id}:omrekenen:{n}{groot}>{klein}", f"{n} {mv} = ? {klein}",
+                         D(n * f), eenheid=klein, data=d)
+        return Vraag(self.id, f"{self.id}:omrekenen:{n * f}{klein}>{groot}", f"{n * f} {klein} = ? {mv}",
+                     D(n), eenheid=mv, data=d)
+
+    def _gemengd(self, soort, u, m):
+        totaal = u * 60 + m
+        d = {"soort": soort, "onderwerp": soort, "u": u, "m": m}
+        if soort == "gemengd_naar":
+            return Vraag(self.id, f"{self.id}:gemengd_naar:{u}u{m}", f"{u} u {m} min = ? min", D(totaal),
+                         eenheid="min", data=d)
+        return Vraag(self.id, f"{self.id}:naar_gemengd:{totaal}", f"{totaal} min = ? u ? min", D(totaal),
+                     data=d, invoer="duur", verwacht_tekst=duur_tekst(totaal))
+
+    def _van_tot(self, soort, begin, duur):
+        d = {"soort": soort, "onderwerp": soort, "begin": begin, "duur": duur}
         if soort == "duur":
             return Vraag(self.id, f"{self.id}:duur:{begin}+{duur}",
                          f"Van {klok_tekst(begin)} tot {klok_tekst(begin + duur)}: hoeveel minuten is dat?", D(duur),
@@ -163,12 +178,20 @@ class Tijd(_Grootheid):
                      f"Vandaag is het {DAGEN[start]}. Welke dag is het over {n} dagen?", invoer="meerkeuze", data=d,
                      **meerkeuze(opties, DAGEN[j], rng))
 
-    def _kalender(self, rng, d):
+    def _kalender(self, rng, _d):
         """Hoeveel dagen van 25 maart tot 3 april? Over het einde van de maand heen."""
         m = rng.randrange(12)
+        dag1 = rng.choice(self._einde(m))
+        return self._dagen(m, dag1, rng.randint(1, 12))
+
+    @staticmethod
+    def _einde(m):
+        """De laatste dagen van de maand, zonder de allerlaatste."""
+        return range(MAANDEN[m][1] - 9, MAANDEN[m][1])
+
+    def _dagen(self, m, dag1, dag2):
         naam, lengte = MAANDEN[m]
-        dag1 = rng.randint(lengte - 9, lengte - 1)
-        dag2 = rng.randint(1, 12)
+        d = {"soort": "kalender", "onderwerp": "kalender"}
         volgende = MAANDEN[(m + 1) % 12][0]
         d.update(m=m, dag1=dag1, dag2=dag2)
         return Vraag(self.id, f"{self.id}:kalender:{dag1}{naam}>{dag2}",
@@ -246,6 +269,39 @@ class Tijd(_Grootheid):
              "kalender": "Tel eerst tot het einde van de maand, en dan verder in de volgende.",
              "weekdag": "Na een volle week is het weer dezelfde dag. Hoeveel dagen blijven er over?",
              "eeuw": "De eerste eeuw liep tot en met het jaar 100. Tel zo verder."}
+
+    def les_speel(self, v, p):
+        d, s = v.data, v.data["soort"]
+        if s == "omrekenen":
+            i, n, richting = d["i"], d["n"], d["richting"]
+            f = 1 if richting == "naar_klein" else OMREKENEN[i][3]
+            return ("Zoek eens: met welk getal reken je altijd, ook als je het getal verandert?",
+                    [Draai(range(2 * f, 10 * f, f), n * f, lambda w: self._omrekenen(i, w // f, richting))])
+        if s == "gemengd_naar":
+            u, m = d["u"], d["m"]
+            return ("Zoek eens: wat gebeurt er met de uitkomst als er één uur bij komt?",
+                    [Draai(range(1, 5), u, lambda w: self._gemengd(s, w, m)),
+                     Draai(range(p["stap"], 60, p["stap"]), m, lambda w: self._gemengd(s, u, w))])
+        if s == "naar_gemengd":
+            return ("Zoek eens: wanneer komt er een uur bij?",
+                    [Draai([u * 60 + m for u in range(1, 5) for m in range(p["stap"], 60, p["stap"])], d["u"] * 60 + d["m"],
+                           lambda w: self._gemengd(s, *divmod(w, 60)))])
+        if s == "kalender":
+            m, dag1, dag2 = d["m"], d["dag1"], d["dag2"]
+            return ("Zoek eens: verander de maand. Wanneer wordt de uitkomst anders?",
+                    [Draai(self._einde(m), dag1, lambda w: self._dagen(m, w, dag2)),
+                     Draai(range(12), m, lambda w: self._dagen(w, dichtste(self._einde(w), dag1), dag2), MAANDEN[m][0]),
+                     Draai(range(1, 13), dag2, lambda w: self._dagen(m, dag1, w))])
+        if s not in ("duur", "eindtijd"):
+            return None
+        begin, duur, duren = d["begin"], d["duur"], self._duren(p)
+        if s == "eindtijd":
+            return ("Zoek eens: wanneer verandert het uur, en wanneer veranderen alleen de minuten?",
+                    [Draai(self._begin(p), begin, lambda w: self._van_tot(s, w, duur), klok_tekst(begin)),
+                     Draai(duren, duur, lambda w: self._van_tot(s, begin, w), duur_tekst(duur))])
+        return ("Zoek eens: wanneer duurt het precies een uur?",    # het andere tijdstip blijft als het kan
+                [Draai(self._begin(p), begin, lambda w: self._van_tot(s, w, dichtste(duren, begin + duur - w)), klok_tekst(begin)),
+                 Draai([begin + x for x in duren], begin + duur, lambda w: self._van_tot(s, begin, w - begin), klok_tekst(begin + duur))])
 
     les_getekend = ("duur",)
 
@@ -381,34 +437,52 @@ class Geld(_Grootheid):
 
     def maak_met(self, p, rng, data=None):
         soort = self.soort(p, rng, data)
-        d = {"soort": soort, "onderwerp": soort}
         if soort == "stukken":
-            return self._stukken(p, rng, d)
+            return self._stukken(p, rng, {"soort": soort, "onderwerp": soort})
         if soort == "winst":
-            return self._winst(rng, d)
+            return self._winst(rng)
         if soort in ("euro_naar_cent", "cent_naar_euro"):
-            cent = rng.randint(101, p["max_cent"])
-            d["cent"] = cent
-            euro = D(cent) / 100
-            if soort == "euro_naar_cent":
-                return Vraag(self.id, f"{self.id}:euro_naar_cent:{cent}", f"€ {geld(euro)} = ? cent", D(cent),
-                             eenheid="cent", data=d)
-            return Vraag(self.id, f"{self.id}:cent_naar_euro:{cent}", f"{cent} cent = ? euro", euro, eenheid="euro",
-                         data=d, verwacht_tekst=f"{geld(euro)} euro")
+            return self._euro_cent(soort, rng.randint(101, p["max_cent"]))
         if soort == "wisselgeld":
             ding, laag, hoog = rng.choice(DINGEN)
-            prijs = D(rng.randint(laag * 20, hoog * 20) * 5) / 100
-            briefje = next(b for b in (5, 10, 20, 50, 100) if b > prijs)
-            terug = briefje - prijs
-            d.update(ding=ding, prijs=str(prijs), briefje=briefje)
-            return Vraag(self.id, f"{self.id}:wisselgeld:{prijs}:{briefje}",
-                         f"Je koopt {ding} van € {geld(prijs)} en betaalt met € {briefje}. Hoeveel krijg je terug?",
-                         terug, eenheid="euro", data=d, verwacht_tekst=f"{geld(terug)} euro")
-        (a, amv, la, ha), (b, bmv, lb, hb) = rng.sample(FRUIT, 2)
-        pa, pb = D(rng.randint(la // 5, ha // 5) * 5) / 100, D(rng.randint(lb // 5, hb // 5) * 5) / 100
-        na, nb = rng.randint(2, 6), rng.randint(2, 5)
+            prijs = rng.choice(self._prijzen(laag * 100, hoog * 100))
+            return self._wisselgeld(ding, prijs, self._briefjes(prijs)[0])
+        (a, _, la, ha), (b, _, lb, hb) = rng.sample(FRUIT, 2)
+        pa, pb = rng.choice(self._prijzen(la, ha)), rng.choice(self._prijzen(lb, hb))
+        return self._samen(a, b, pa, pb, rng.randint(2, 6), rng.randint(2, 5))
+
+    @staticmethod
+    def _prijzen(laag, hoog):
+        """In cent, per 5 cent."""
+        return range(laag, hoog + 1, 5)
+
+    @staticmethod
+    def _briefjes(cent):
+        """De briefjes waarmee je dit kan betalen, met iets terug."""
+        return [b for b in (5, 10, 20, 50, 100) if b * 100 > cent]
+
+    def _euro_cent(self, soort, cent):
+        d, euro = {"soort": soort, "onderwerp": soort, "cent": cent}, D(cent) / 100
+        if soort == "euro_naar_cent":
+            return Vraag(self.id, f"{self.id}:euro_naar_cent:{cent}", f"€ {geld(euro)} = ? cent", D(cent),
+                         eenheid="cent", data=d)
+        return Vraag(self.id, f"{self.id}:cent_naar_euro:{cent}", f"{cent} cent = ? euro", euro, eenheid="euro",
+                     data=d, verwacht_tekst=f"{geld(euro)} euro")
+
+    def _wisselgeld(self, ding, cent, briefje):
+        prijs = D(cent) / 100
+        terug = briefje - prijs
+        d = {"soort": "wisselgeld", "onderwerp": "wisselgeld", "ding": ding, "prijs": str(prijs), "briefje": briefje}
+        return Vraag(self.id, f"{self.id}:wisselgeld:{prijs}:{briefje}",
+                     f"Je koopt {ding} van € {geld(prijs)} en betaalt met € {briefje}. Hoeveel krijg je terug?",
+                     terug, eenheid="euro", data=d, verwacht_tekst=f"{geld(terug)} euro")
+
+    def _samen(self, a, b, pa, pb, na, nb):
+        """a en b = de vruchten, pa en pb = hun prijs in cent, na en nb = hoeveel."""
+        meer = {een: mv for een, mv, _, _ in FRUIT}
+        amv, bmv, pa, pb = meer[a], meer[b], D(pa) / 100, D(pb) / 100
         totaal = na * pa + nb * pb
-        d.update(a=a, b=b, pa=str(pa), pb=str(pb), na=na, nb=nb)
+        d = {"soort": "samen", "onderwerp": "samen", "a": a, "b": b, "pa": str(pa), "pb": str(pb), "na": na, "nb": nb}
         return Vraag(self.id, f"{self.id}:samen:{na}{a}{pa}:{nb}{b}{pb}",
                      f"Een {a} kost € {geld(pa)}, een {b} € {geld(pb)}. Wat betaal je voor {na} {amv} en "
                      f"{nb} {bmv}?", totaal, eenheid="euro", data=d, verwacht_tekst=f"{geld(totaal)} euro")
@@ -431,14 +505,18 @@ class Geld(_Grootheid):
                      f"Betaal € {bedrag} met zo weinig mogelijk briefjes en munten. Hoeveel van elk? (0 = geen)",
                      invul_tekst(str(a) for a in aantallen), invoer="invultabel", model=model, data=d)
 
-    def _winst(self, rng, d):
+    def _winst(self, rng):
         """Winst en verlies: een winkelier koopt n dingen en verkoopt ze duurder (of goedkoper)."""
-        ding, mv = rng.choice(HANDEL)
+        ding, _ = rng.choice(HANDEL)
         n, inkoop = rng.randint(3, 25), rng.randint(4, 30)
         verlies = rng.random() < 0.25
         verkoop = inkoop - rng.randint(1, 3) if verlies else inkoop + rng.randint(2, 9)
+        return self._handel(ding, n, inkoop, verkoop)
+
+    def _handel(self, ding, n, inkoop, verkoop):
+        verlies, mv = verkoop < inkoop, dict(HANDEL)[ding]
         verschil = abs(verkoop - inkoop) * n
-        d.update(n=n, inkoop=inkoop, verkoop=verkoop, ding=ding, verlies=verlies)
+        d = {"soort": "winst", "onderwerp": "winst", "n": n, "inkoop": inkoop, "verkoop": verkoop, "ding": ding, "verlies": verlies}
         woord = "verlies" if verlies else "winst"
         return Vraag(self.id, f"{self.id}:winst:{n}:{inkoop}>{verkoop}",
                      f"Een winkelier koopt {n} {mv} aan € {inkoop} en verkoopt ze aan € {verkoop} per stuk. "
@@ -479,6 +557,37 @@ class Geld(_Grootheid):
              "samen": "Reken elke soort apart uit. Wat doe je daarna?",
              "winst": "Hoeveel win of verlies je op één stuk? En op alle stuks samen?",
              "stukken": "Begin met het grootste briefje dat past. Wat blijft er over?"}
+
+    def les_speel(self, v, p):
+        d, s = v.data, v.data["soort"]
+        if s in ("euro_naar_cent", "cent_naar_euro"):
+            cent = d["cent"]
+            return (f"Zoek eens: wat gebeurt er met de komma als je van {'euro naar cent' if s == 'euro_naar_cent' else 'cent naar euro'} gaat?",
+                    [Draai(range(101, p["max_cent"] + 1), cent, lambda w: self._euro_cent(s, w),
+                           geld(D(cent) / 100) if s == "euro_naar_cent" else "")])
+        if s == "wisselgeld":
+            ding, prijs, briefje = d["ding"], int(D(d["prijs"]) * 100), d["briefje"]
+            laag, hoog = next(x[1:] for x in DINGEN if x[0] == ding)
+            return ("Zoek eens: wanneer krijg je precies € 5 terug?",
+                    [Draai(self._prijzen(laag * 100, hoog * 100), prijs,
+                           lambda w: self._wisselgeld(ding, w, dichtste(self._briefjes(w), briefje)), geld(D(prijs) / 100)),
+                     Draai(self._briefjes(prijs), briefje, lambda w: self._wisselgeld(ding, prijs, w))])
+        if s == "winst":
+            n, inkoop, verkoop = d["n"], d["inkoop"], d["verkoop"]
+            verkopen = lambda inkoop: [inkoop + x for x in (-3, -2, -1, *range(2, 10))]   # noqa: E731
+            maak = lambda n, i, w: self._handel(d["ding"], n, i, w)   # noqa: E731
+            return ("Zoek eens: wanneer is er verlies?",
+                    [Draai(range(3, 26), n, lambda w: maak(w, inkoop, verkoop)),
+                     Draai(range(4, 31), inkoop, lambda w: maak(n, w, dichtste(verkopen(w), verkoop))),
+                     Draai(verkopen(inkoop), verkoop, lambda w: maak(n, inkoop, w))])
+        if s != "samen":
+            return None
+        nu = {"pa": int(D(d["pa"]) * 100), "pb": int(D(d["pb"]) * 100), "na": d["na"], "nb": d["nb"]}
+        prijzen = {een: self._prijzen(laag, hoog) for een, _, laag, hoog in FRUIT}
+        waarden = {"pa": prijzen[d["a"]], "pb": prijzen[d["b"]], "na": range(2, 7), "nb": range(2, 6)}
+        return ("Zoek eens: wanneer kosten de 2 soorten evenveel?",
+                [Draai(waarden[k], nu[k], lambda w, k=k: self._samen(d["a"], d["b"], **{**nu, k: w}),
+                       geld(D(nu[k]) / 100) if k[0] == "p" else "") for k in nu])
 
     les_getekend = ("samen",)
 
@@ -566,6 +675,7 @@ def munt_tekst(cent):
 
 REIZIGERS = [("Een fietser", "fietst", 12, 24, 4), ("Een auto", "rijdt", 60, 120, 10),
              ("Een trein", "rijdt", 80, 160, 10), ("Een wandelaar", "wandelt", 4, 6, 1)]
+MS = (5, 10, 15, 20, 25, 30)      # m/s die in km/u mooi uitkomen
 
 
 class Snelheid(_Grootheid):
@@ -579,20 +689,24 @@ class Snelheid(_Grootheid):
 
     def maak_met(self, p, rng, data=None):
         soort = self.soort(p, rng, data)
-        d = {"soort": soort, "onderwerp": soort}
         if soort == "omzetten":  # km/u ↔ m/s
-            ms = rng.choice([5, 10, 15, 20, 25, 30])
-            kmu = D(ms) * D("3.6")
-            d.update(richting=rng.choice(["naar_ms", "naar_kmu"]), kmu=str(kmu), ms=ms)
-            if d["richting"] == "naar_ms":
-                return Vraag(self.id, f"{self.id}:omzetten:{fmt(kmu)}kmu", f"{fmt(kmu)} km/u = ? m/s", D(ms),
-                             eenheid="m/s", data=d)
-            return Vraag(self.id, f"{self.id}:omzetten:{ms}ms", f"{ms} m/s = ? km/u", kmu, eenheid="km/u", data=d)
-        wie, werkw, laag, hoog, stap = rng.choice(REIZIGERS)
+            ms = rng.choice(MS)
+            return self._omzetten(rng.choice(["naar_ms", "naar_kmu"]), ms)
+        wie, _, laag, hoog, stap = rng.choice(REIZIGERS)
         snel = rng.randrange(laag, hoog + 1, stap)
-        minuten = rng.choice(p["tijden"])
-        afstand = D(snel) * minuten / 60
-        d.update(wie=wie, v=snel, min=minuten, km=str(afstand))
+        return self._reis(soort, wie, snel, rng.choice(p["tijden"]))
+
+    def _omzetten(self, richting, ms):
+        kmu = D(ms) * D("3.6")
+        d = {"soort": "omzetten", "onderwerp": "omzetten", "richting": richting, "kmu": str(kmu), "ms": ms}
+        if richting == "naar_ms":
+            return Vraag(self.id, f"{self.id}:omzetten:{fmt(kmu)}kmu", f"{fmt(kmu)} km/u = ? m/s", D(ms),
+                         eenheid="m/s", data=d)
+        return Vraag(self.id, f"{self.id}:omzetten:{ms}ms", f"{ms} m/s = ? km/u", kmu, eenheid="km/u", data=d)
+
+    def _reis(self, soort, wie, snel, minuten):
+        afstand, werkw = D(snel) * minuten / 60, next(r[1] for r in REIZIGERS if r[0] == wie)
+        d = {"soort": soort, "onderwerp": soort, "wie": wie, "v": snel, "min": minuten, "km": str(afstand)}
         if soort == "afstand":
             return Vraag(self.id, f"{self.id}:afstand:{snel}:{minuten}",
                          f"{wie} {werkw} {snel} km/u. Hoe ver is dat in {duur_tekst(minuten)}?", afstand,
@@ -620,6 +734,26 @@ class Snelheid(_Grootheid):
         if s == "tijd":
             return ["tijd = afstand : snelheid", f"{km} : {d['v']} = {uren} u = {d['min']} min."]
         return ["snelheid = afstand : tijd", f"{omzetten}{km} : {uren} = {d['v']} km/u."]
+
+    def les_speel(self, v, p):
+        d, s = v.data, v.data["soort"]
+        if s == "omzetten":
+            return ("Zoek eens: welk getal is altijd het grootst, dat van km/u of dat van m/s?",
+                    [Draai(MS, d["ms"], lambda w: self._omzetten(d["richting"], w), fmt(D(d["kmu"])) if d["richting"] == "naar_ms" else "")])
+        wie, snel, minuten, km, tijden = d["wie"], d["v"], d["min"], D(d["km"]), sorted(p["tijden"])
+        laag, hoog, stap = next(r[2:] for r in REIZIGERS if r[0] == wie)
+        snelheden = range(laag, hoog + 1, stap)
+        maak = lambda v, m: self._reis(s, wie, v, m)   # noqa: E731
+        if s == "afstand":
+            return ("Zoek eens: wat gebeurt er met de afstand als je 2 keer zo lang reist?",
+                    [Draai(snelheden, snel, lambda w: maak(w, minuten)), Draai(tijden, minuten, lambda w: maak(snel, w), duur_tekst(minuten))])
+        if s == "tijd":     # de weg blijft als het kan
+            return ("Zoek eens: wanneer duurt het precies 2 uur?",
+                    [Draai(snelheden, snel, lambda w: maak(w, dichtste(tijden, km * 60 / w))),
+                     Draai([D(snel) * t / 60 for t in tijden], km, lambda w: maak(snel, int(w * 60 / snel)))])
+        return ("Zoek eens: wanneer is het getal van de snelheid even groot als dat van de afstand?",
+                [Draai([D(x) * minuten / 60 for x in snelheden], km, lambda w: maak(int(w * 60 / minuten), minuten)),
+                 Draai(tijden, minuten, lambda w: maak(dichtste(snelheden, km * 60 / w), w), duur_tekst(minuten))])
 
     les = {"afstand": ("Hoe ver?", "60 km/u, 30 min lang"),
            "tijd": ("Hoelang?", "90 km aan 60 km/u"),
