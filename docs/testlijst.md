@@ -12,7 +12,7 @@ de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.52.0.
   Zevenmijl? Doe het nog eens: gaat het ook de tweede keer?
 - [ ] **Het titelscherm:** is de laars mooi gevormd, zonder strepen tussen de blokjes? Zet ze een stap als je op een toets drukt? Kijk ook eens met *Animaties* uit.
 - [ ] **De klok:** open Tijd, geld en snelheid › De klok. Heeft het klokvenster de naam *Zevenmijl* en de laars?
-- [ ] **Een blad:** druk er een af. Staat de laars onderaan scherp? Stond er een schoollogo in Documenten › Leeravontuur › Logo, dan staat het nog op het blad.
+- [ ] **Een blad:** druk er een af. Staat de laars onderaan scherp? Stond er een schoollogo in Documenten/Leeravontuur/Logo, dan staat het nog op het blad.
 - [ ] **Zevenmijl Toetsen:** open het, en open een toets die je met een vorige versie maakte.
 
 ## 0z. Nieuw in 1.24.0 (± 10 minuten, met het kind)
