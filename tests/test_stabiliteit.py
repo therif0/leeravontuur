@@ -440,7 +440,7 @@ class TestAapjes(Basis):
                     except Exception as e:  # noqa: BLE001
                         raise AssertionError(f"{o.id} {toets}: {type(e).__name__}: {e}\n"
                                              f"{scherm.tekst()}") from e
-                    self.bereikt += any("Vrij oefenen:" in bl or "Vraag 1 van" in bl for bl in scherm.beelden)
+                    self.bereikt += any("─┤ Vraag " in bl for bl in scherm.beelden)
 
 if __name__ == "__main__":
     unittest.main()
