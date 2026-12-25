@@ -205,15 +205,15 @@ class Ouderdeel:
             s.cursor(False)
             s.nieuw(kr, knoppen)
             h, w = s.maat()
-            s.put(2, 4, titel, "bold")
-            stap = 2 if 5 + 2 * len(items) <= h - 3 else 1  # veel items: dichter bij elkaar (alles in het kleinste venster)
+            s.put(3, 4, titel, "bold")
+            stap = 2 if 6 + 2 * len(items) <= h - 3 else 1  # veel items: dichter bij elkaar (alles in het kleinste venster)
             for i, (label, waarde) in enumerate(items):
-                y = 4 + stap * i
+                y = 5 + stap * i
                 s.put(y, 6, f" {label:<28} ", "cursor" if i == sel else "")
                 s.put(y, 37, waarde, "accent")
                 s.zones.voeg(y, 4, 1, w - 6, ("kies", i))
             for j, regel in enumerate(textwrap.wrap(melding, w - 8)[:3]):  # een lange melding past op 3 regels
-                s.put(5 + stap * len(items) + j, 4, regel, "info")
+                s.put(6 + stap * len(items) + j, 4, regel, "info")
             k = s.toets()
             if isinstance(k, tuple):
                 if k[0] == "kies":
@@ -517,14 +517,14 @@ class Ouderdeel:
             s.cursor(False)
             s.nieuw(kr, knoppen)
             h, w = s.maat()
-            s.put(2, 4, f"Laatste antwoorden van {kind.naam} (nieuwste eerst)", "bold")
+            s.put(3, 4, f"Laatste antwoorden van {kind.naam} (nieuwste eerst)", "bold")
             if not lijst:
-                s.put(4, 4, "Nog geen antwoorden.", "dim")
-            zicht = h - 8
+                s.put(5, 4, "Nog geen antwoorden.", "dim")
+            zicht = h - 9
             sel = max(0, min(sel, len(lijst) - 1))
             top = min(max(top, sel - zicht + 1), sel)
             for i, a in enumerate(lijst[top:top + zicht]):
-                nr, y = top + i, 4 + i
+                nr, y = top + i, 5 + i
                 tekst = rapporten.antwoord_tekst(a, w - 23)
                 s.put(y, 4, f" {a['wanneer']}  ", "cursor" if nr == sel else "dim")
                 s.put(y, 18, "✔" if a["juist"] else "✘",
