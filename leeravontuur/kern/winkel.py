@@ -125,12 +125,11 @@ def challenge(saldo, prijs, leerjaar, rng=random):
                      saldo - prijs, prijs, _lesje_aftrekken(saldo, prijs))
 
 
-def spaar_vraag(saldo, prijs):
-    """Als het kind te weinig punten heeft: hoeveel moet je nog sparen?"""
-    return Challenge(f"Je hebt {met_eenheid(saldo, 'punten')}. Dit kost {prijs} punten. Hoeveel punten moet je nog sparen?",
-                     prijs - saldo, 0, [f"{prijs} − {saldo} = {prijs - saldo}",
-                                        f"Nog {met_eenheid(prijs - saldo, 'punten')}, dat is ongeveer "
-                                        f"{telt(-(-(prijs - saldo) // 10), 'juist antwoord', 'juiste antwoorden')}."])
+def te_duur(item, saldo):
+    """Wat de winkel zegt als het kind te weinig punten heeft. Geen rekenvraag: er valt niets te kopen."""
+    nog = item.prijs - saldo
+    return ["Dat is nog te duur.", "", f"{item.naam} kost {item.prijs} punten. Je hebt {met_eenheid(saldo, 'punten')}.",
+            f"Nog {met_eenheid(nog, 'punten')} sparen: dat is ongeveer {telt(-(-nog // 10), 'juist antwoord', 'juiste antwoorden')}."]
 
 
 # ---- kopen en leveren -------------------------------------------------------------
