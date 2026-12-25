@@ -86,7 +86,8 @@ class TestStapVoorStap(Basis):
     def test_s_in_het_menu_opent_de_spiekbrief(self):
         from leeravontuur.terminal import curriculum as CU
         stappen = naar(ONDERWERP, "Enter", niveau=None)[:-1]  # tot in het menu van Zinsontleding
-        scherm, _ = self.speel([*stappen, "s", ESC, ESC, ESC])
+        scherm, _ = self.speel([*stappen, "s", "2", ESC, ESC, ESC, ESC])     # 1. de les, 2. alles op 1 blad
+        self.assertTrue(self.ergens(scherm, "De zinsdelen zoeken"))
         self.assertTrue(self.ergens(scherm, "Zinsontleding: zo vind je de zinsdelen"))
         self.assertTrue(CU.zoek(ONDERWERP).spiek)
 
