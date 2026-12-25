@@ -34,11 +34,11 @@ De datums van het testkind (examens vóór juni, dagtaak, schooljaarwissel op 1/
 | 22/12/2026 | 🧒 🌍 | ✔ **1.3.0**: verdergaan in dezelfde vraag, de pot en de bonus in één keer ([werk/afgewerkt/hervatten.md](../werk/afgewerkt/hervatten.md)). ✔ **1.3.1**: tien nieuwe leesteksten voor het 5de, zelf kiezen ([werk/afgewerkt/taal/leesteksten.md](../werk/afgewerkt/taal/leesteksten.md)). ✔ **1.4.0**: regelmaat (dagdoel en week) · **vanaf 1.4.3 tot hoogstens 1.99** werkt Claude zelfstandig de rij in [werk/zelfstandig.md](../werk/zelfstandig.md) af |
 | ± augustus 2027 | 🌍 | **de demo** (6 maanden later dan gepland; de ontwikkelaar, 9/12) |
 | na de demo | 🌍 | **Wiskunde L1–L2** (1ste graad; de 2de graad L3–L4 is er al): `L1` en `L2` in `kern/leerjaren.py`, elke leerlijn L1–L2 of "pas vanaf" |
-| daarna | 🌍 | **Taal L1–L2** (technisch lezen, klanken; samen met Wiskunde L1–L2) |
 | daarna | 🌍 | **Leerlingen:** vaardigheidspunten, rapporten voor de leerkracht, het niveau per leerling, een wachtwoord per leerling |
 | daarna | 🌍 | **Servermodus** (een eigen werkbestand): het programma op één server, leerlingen loggen in via SSH (PuTTY) of een webterminal |
 | daarna | 🌍 | **Beveiliging voor scholen** (zodra hun eisen er zijn), met de licentie |
-| geparkeerd | 🧒 | examens, rekenpuzzels, dagtaak/vakantiewerk, schooljaarwissel en leerlijnen tot 2de middelbaar, coach, Avontuur, dictee, handleidingproject, publicatie |
+| geparkeerd | 🧒 | examens, rekenpuzzels, dagtaak/vakantiewerk, schooljaarwissel en leerlijnen tot 2de middelbaar, coach, handleidingproject, publicatie |
+| niet gepland | 🌍 | alles met geluid: dictee, luisteren, spreken en Taal L1–L2 (klanken, technisch lezen). Dat vraagt opnames met een goede microfoon en een uitstekende stem; alleen als er vraag naar is (de ontwikkelaar, 25/12; #142, #143) |
 
 ## De bouwstenen (waarom deze volgorde)
 **Eerst wat overal terugkomt, dan de onderwerpen.** De 42 wiskundebestanden overlappen sterk; daarom komen eerst
