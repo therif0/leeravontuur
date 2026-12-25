@@ -1,8 +1,8 @@
-Leeravontuur
+Zevenmijl
 Copyright © 2026 Solve It Now. Alle rechten voorbehouden.
 
 1. Eigendom
-Leeravontuur, met inbegrip van de broncode, de oefeningen, de inhoud en de
+Zevenmijl, met inbegrip van de broncode, de oefeningen, de inhoud en de
 documentatie (samen "de software"), is eigendom van Solve It Now en wordt
 beschermd door het auteursrecht. Deze licentie draagt geen eigendomsrechten
 over; ze verleent alleen het gebruiksrecht uit artikel 2.

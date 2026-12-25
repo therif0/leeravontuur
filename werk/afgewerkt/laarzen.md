@@ -1,6 +1,6 @@
 # De laars komt terug: de avatar voor wie alle badges heeft
 
-**Status:** gebouwd op branch `laars-avatar` (25/12/2026), na de nieuwe naam (1.52.0) als eigen versie naar `main`
+**Status:** afgewerkt: 1.53.0 (25/12/2026)
 
 ## Waarom
 - De ontwikkelaar (25/12): waar kan het logo terugkomen? En: is er een ultieme avatar voor wie alle badges heeft?
@@ -8,7 +8,7 @@
 
 ## Het thema: je bent aangekomen
 De laars staat waar je vertrekt (het titelscherm). Ze komt alleen terug waar je **aankomt**: bij de laatste badge. Later misschien ook op de laatste
-bladzijde van een eiland in het dagboek ([avontuur.md](avontuur.md)). Nooit in oefeningen, menu's of rapporten.
+bladzijde van een eiland in het dagboek ([avontuur.md](../avontuur.md)). Nooit in oefeningen, menu's of rapporten.
 
 ## Gekozen (de ontwikkelaar, 25/12, getekend met Claude Design)
 - Een 13de badge, *Zevenmijl*, voor wie de 12 andere heeft. Ze staat van in het begin op het scherm met de badges.
@@ -25,7 +25,3 @@ bladzijde van een eiland in het dagboek ([avontuur.md](avontuur.md)). Nooit in o
 - De volledige suite met de lange aapjestest is groen (146 testbestanden, 2657 tests).
 - 4000 willekeurige avatars, elk met de 8 uitdrukkingen en het kleine figuurtje: precies gelijk aan 1.51.0.
 - In tmux 120×30: een kind met 11 badges, dan de 12de. *Zevenmijl* en de laars komen er meteen bij, en de laars staat in de kast en het hoofdmenu.
-
-## Nog te doen, bij het uitbrengen
-- [ ] `VERSIE`, `CHANGELOG.md`, `docs/testlijst.md`
-- [ ] de schermafdruk van de badges (`avatar-badges`) en de snelgids: daar staat nog *12 badges*

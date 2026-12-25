@@ -2,7 +2,7 @@
 
 [← terug naar de inhoud](README.md)
 
-Leeravontuur is gemaakt om nooit werk te verliezen: elk antwoord wordt meteen bewaard en er zijn elke dag
+Zevenmijl is gemaakt om nooit werk te verliezen: elk antwoord wordt meteen bewaard en er zijn elke dag
 reservekopieën. Hier staat waar alles staat en wat je doet als er toch iets misloopt.
 
 ## Waar staan de gegevens?
@@ -25,7 +25,10 @@ Met de omgevingsvariabele `LEERAVONTUUR_DATA` kies je een andere map (zie [Start
 | `feedback.txt` | Oude opmerkingen, van vóór versie 1.0.2 (de nieuwe staan in de databank). |
 | `leeravontuur.lock` | Het slotbestand: zo merkt het programma dat het al openstaat. Het mag blijven staan. |
 
-Geëxporteerde rapporten komen in **Documenten/Leeravontuur** (zie [het deel ouder/leraar](ouderdeel.md#rapporten)).
+Geëxporteerde rapporten komen in **Documenten/Zevenmijl** (zie [het deel ouder/leraar](ouderdeel.md#rapporten)).
+
+**Vroeger Leeravontuur:** tot versie 1.51.0 heette het programma zo. De gegevensmap en de bestanden erin houden die naam, zodat niets verloren
+gaat: hernoem ze niet. Wat al in Documenten/Leeravontuur stond, blijft daar staan. Nieuwe bestanden komen in Documenten/Zevenmijl.
 
 **Naar een andere computer?** Kopieer de hele gegevensmap naar dezelfde plaats op de nieuwe computer (terwijl het
 programma gesloten is).
@@ -42,19 +45,19 @@ programma gesloten is).
 - Lukt bewaren niet (bv. een volle schijf), dan blijft het programma werken, maar staat er rechts bovenaan elk scherm
   **! Er wordt nu niets bewaard**. Maak plaats op de schijf: de waarschuwing verdwijnt zodra bewaren weer lukt.
 
-## "Leeravontuur staat al open"
+## "Zevenmijl staat al open"
 
 Twee keer tegelijk openen kan antwoorden doen verloren gaan. Daarom zie je dan in de terminal:
 
 ```text
-Leeravontuur staat al open (sinds …).
+Zevenmijl staat al open (sinds …).
 Twee keer tegelijk openen kan antwoorden doen verloren gaan.
 Toch starten? Typ j en Enter (anders stopt het):
 ```
 
-Kijk of er nog een venster met Leeravontuur openstaat en sluit het. Weet je zeker dat het nergens meer openstaat,
+Kijk of er nog een venster met Zevenmijl openstaat en sluit het. Weet je zeker dat het nergens meer openstaat,
 typ dan `j`. Na een crash of een stroompanne verschijnt deze vraag niet: het slot van een programma dat niet meer
-draait, neemt Leeravontuur vanzelf over.
+draait, neemt Zevenmijl vanzelf over.
 
 ## "Oei, er ging iets mis"
 
@@ -84,7 +87,7 @@ verwijderen; dan is ook al het werk van het kind weg. De beste bescherming, thui
 - geef het kind een **standaard** Windows-account (Instellingen → Accounts → Gezin of Andere gebruikers);
 - houd het **beheerdersaccount** voor jezelf, met een eigen wachtwoord.
 
-Elk Windows-account heeft zijn eigen gegevensmap: installeer en start Leeravontuur in het account van het kind.
+Elk Windows-account heeft zijn eigen gegevensmap: installeer en start Zevenmijl in het account van het kind.
 
 ## Het scherm ziet er raar uit
 

@@ -19,7 +19,7 @@ uitgerold, bijvoorbeeld met Intune. Ook: start de app meteen in de beste grootte
 
 ## Nu testen (de ontwikkelaar, op de Windows-computer)
 De zip van 0.99.4 staat bij de build van PR #192 (Actions › Windows-uitgave › de run van 15/12 › Artifacts ›
-`windows-uitgave`; blijft tot 22/12). Uitpakken en `Leeravontuur.exe` dubbelklikken. Noteer per punt ✔ of ✘:
+`windows-uitgave`; blijft tot 22/12). Uitpakken en `Zevenmijl.exe` dubbelklikken. Noteer per punt ✔ of ✘:
 1. Welke Windows (10 of 11)? Opent de app in **Windows Terminal** (tabbladen bovenaan) of in het **klassieke
    venster**?
 2. Hoe groot is het venster bij de start (het scherm Venster toont het)? Wordt het groter als je het maximaliseert?
@@ -27,7 +27,7 @@ De zip van 0.99.4 staat bij de build van PR #192 (Actions › Windows-uitgave �
 4. Werken de muis (klikken, wiel), de kleuren, de ronde hoeken en F1/F2?
 5. Opent F2 de klok in een eigen venster?
 6. Na het stoppen: staat er een map `%APPDATA%\Leeravontuur`?
-7. Als het kan: hetzelfde vanuit een map waar je niet mag schrijven (bv. naar `C:\Program Files\Leeravontuur`
+7. Als het kan: hetzelfde vanuit een map waar je niet mag schrijven (bv. naar `C:\Program Files\Zevenmijl`
    kopiëren als beheerder, dan starten als gewone gebruiker).
 
 ## Open vragen (aanbeveling van Claude tussen haakjes)
@@ -38,7 +38,7 @@ De zip van 0.99.4 staat bij de build van PR #192 (Actions › Windows-uitgave �
 
    (Doen. Eerst de snelkoppeling van het installatieprogramma, daarna de app zelf voor het klassieke venster.)
 2. **Installeren.**
-   - Een installatieprogramma `Leeravontuur-setup.exe` (Inno Setup, gratis), gebouwd door de workflow. Het bevat:
+   - Een installatieprogramma `Zevenmijl-setup.exe` (Inno Setup, gratis), gebouwd door de workflow. Het bevat:
      - de installatie in Program Files;
      - een snelkoppeling in het Startmenu (en eventueel op het bureaublad);
      - verwijderen via Instellingen;

@@ -1,12 +1,10 @@
 # Leeravontuur wordt Zevenmijl
 
-**Status:** in aanbouw (25/12/2026): fasen 1 tot 3 klaar, fase 4 wacht op "actie"
+**Status:** afgewerkt: 1.52.0 (25/12/2026)
 
-## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fasen 1 tot 3 klaar op branch `zevenmijl` (vanaf 1.51.0, `f0576d4`), nog geen pull request. Daarna fase 4, de documenten.
-- **Wacht op de ontwikkelaar:** 1.51.0 uitbrengen, en "actie" voor fase 4.
-- **Bewijs:** per fase de volledige suite en de PR-lus; vanaf fase 1 ook de test die de oude naam bewaakt.
-- **Valkuilen:** nooit gewoon zoeken en vervangen. Fasen 1 tot 4 gaan samen naar `main`, niet vroeger.
+## Stand
+- **Nu:** alles is gebouwd. Pas samenvoegen als 1.51.0 uitgebracht is.
+- **Nog voor de ontwikkelaar:** op een echte Windows-computer kijken (`docs/testlijst.md`, 0aa).
 
 ## Waarom
 De naam is beslist. Wat een kind, ouder of leraar ziet, krijgt de nieuwe naam en de laars. Wat het programma vanbinnen gebruikt, blijft.
@@ -230,19 +228,42 @@ naast 1.51.0: evenveel bladzijden, en de voet is even hoog. Het icoon in het klo
   het menu wil, voert `--snelkoppeling` één keer opnieuw uit. Tot dan blijft de oude gewoon werken.
 - Een `.bat` kan op Windows geen eigen icoon hebben. De `.exe` uit de zip wel.
 
-**Bewijs:** de volledige suite met de lange aapjestest is groen (145 testbestanden, 2651 tests). De Windows-bouw op GitHub loopt nog.
+**Bewijs:** de volledige suite met de lange aapjestest is groen (145 testbestanden, 2651 tests). Niveau Maximum op GitHub is
+helemaal groen, op Linux en Windows: `Zevenmijl.exe` start en heeft de laars.
 
-## Nakijken in fase 5
-- [ ] Een kopie van echte gegevens uit 1.51.0: zelfde kinderen, antwoorden, punten, avatar en badges
-- [ ] Een toetsbestand, toetscode, bladcode, klasmap en ontgrendelcode uit 1.51.0 werken nog
-- [ ] Een reeks die in 1.51.0 halfweg stopte, gaat verder met de nieuwe naam bovenaan
-- [ ] Een schoollogo in `Documenten/Leeravontuur/Logo` staat nog op een nieuw blad
-- [ ] De oude `leeravontuur-win.bat` en een oude Linux-snelkoppeling starten het programma, ook tijdens de update zelf
-- [ ] De oude en nieuwe versie kunnen niet tegelijk open op dezelfde gegevens
-- [ ] Het aantal vragen en bladzijden op papier is hetzelfde als in 1.51.0
-- [ ] Elk hoofdscherm bekeken in tmux 120×30, ook ouder/leraar, *Zevenmijl Toetsen* en de demo
-- [ ] Nergens het webadres of het e-mailadres zolang de schakelaar uit staat
-- [ ] Op een echte Windows-computer: naam, icoon, starten (de ontwikkelaar; komt in `docs/testlijst.md`)
+## Fase 4: gebouwd
+- De README, de licentie, de handleiding, de snelgids, de testlijst en de andere actieve documenten hebben de nieuwe naam. De README, de
+  handleiding en de snelgids hebben bovenaan de laars.
+- Een korte uitleg over de vroegere naam staat in de README en in *Problemen oplossen*: niets is weg, en de gegevensmap houdt haar naam.
+- `docs/architectuur.md` heeft een tabel met alles wat de oude naam houdt, en waarom.
+- Alle schermafdrukken zijn opnieuw gemaakt (182 beelden en het klokvenster), met de versie van nu.
+- `tests/test_oude_naam.py` kijkt nu ook de documenten en de beelden na.
+
+**Keuzes**
+- De schermafdruk van het titelscherm is altijd overdag, hoe laat ze ook gemaakt wordt.
+- De foto van het klokvenster toonde al lang een oud scherm. De stappen ernaartoe kloppen weer met het menu.
+- De geschiedenis blijft: oude stukken van de CHANGELOG, `docs/plan.md` (enkel de titel is nieuw), `docs/voorstel-*.md` en `werk/afgewerkt/`.
+
+**Bewijs:** de volledige suite met de lange aapjestest is groen (145 testbestanden, 2652 tests). De tekst van elk beeld is vergeleken met het vorige beeld,
+en een deel van de beelden is ook echt bekeken, met de snelgids op een computer en op een gsm.
+
+## Nagekeken in fase 5
+Er zijn geen echte gegevens in deze werkomgeving: alles is nagekeken met voorbeeldgegevens die 1.51.0 zelf gemaakt heeft.
+- [x] Na de overstap zijn alle 555 rijen van de databank er nog. Eén veranderde: de reeks die verderging.
+- [x] 103 toetsbestanden, evenveel toetsen in een klasmap en 298 bladcodes uit 1.51.0 openen met dezelfde vragen, en omgekeerd ook. Een deelcode
+      en een ontgrendelcode uit 1.51.0 werken.
+- [x] Een reeks die in 1.51.0 halfweg stopte, gaat verder met de nieuwe naam bovenaan.
+- [x] Een schoollogo in `Documenten/Leeravontuur/Logo` staat nog op een nieuw blad, en *Afdrukken* zegt uit welke map het komt.
+- [x] Een kopie van git met 1.51.0, gestart met `leeravontuur-linux.sh`: ze haalt 1.52.0 op en opent, en de keer daarna ook. Voor Windows bewaakt
+      `test_bijwerken` dat.
+- [x] De oude en de nieuwe versie kunnen niet samen open, wie ook eerst start.
+- [x] 150 bladen zijn gelijk aan die van 1.51.0, op de naam en de laars na.
+- [x] In tmux 120×30 zijn alle schermen gelijk op de naam na, ook ouder/leraar, *Zevenmijl Toetsen* en de demo. Alleen het titelscherm en de regel met de
+      map van het logo zijn anders.
+- [x] Nergens het webadres of het e-mailadres zolang de schakelaar uit staat (`tests/test_oude_naam.py`).
+- [ ] Op een echte Windows-computer: naam, icoon, starten (de ontwikkelaar, `docs/testlijst.md`).
+
+**Gevonden, en al zo in 1.51.0:** een snelkoppeling uit het startmenu van Linux haalt zelf geen nieuwe versie op (issue 340).
 
 ## Buiten deze opdracht
 De website, de repo hernoemen, nieuwe functies, andere teksten verbeteren, prijzen of verkoop.

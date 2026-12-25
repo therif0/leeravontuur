@@ -3,7 +3,21 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.25.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.53.0.
+
+## 0ab. Nieuw in 1.53.0: de laars als avatar (± 3 minuten, met het kind)
+- [ ] **Badges** (`B` in het hoofdmenu): onderaan staat *Zevenmijl*. Snapt het kind zonder uitleg wat het daarvoor moet doen, en wat het krijgt?
+- [ ] Heeft een kind alle andere badges, dan ligt de laars in de kast. Doe er ook eens een hoed, haar en een andere kleur bij.
+
+## 0aa. Nieuw in 1.52.0: de naam Zevenmijl (± 10 minuten, op een echte Windows-computer)
+- [ ] **De zip:** pak `Zevenmijl-1.52.0-Windows.zip` uit. Heeft `Zevenmijl.exe` de laars als icoon, in de map, in de taakbalk en als snelkoppeling?
+- [ ] **Alles is er nog:** start `Zevenmijl.exe` op de computer waar vroeger Leeravontuur stond. Staan de kinderen, de punten en de avatars er nog?
+- [ ] **De oude snelkoppeling:** heb je een kopie van git, start dan met de snelkoppeling van vroeger (`leeravontuur-win.bat`). Haalt ze de nieuwe versie op, en opent
+  Zevenmijl? Doe het nog eens: gaat het ook de tweede keer?
+- [ ] **Het titelscherm:** is de laars mooi gevormd, zonder strepen tussen de blokjes? Zet ze een stap als je op een toets drukt? Kijk ook eens met *Animaties* uit.
+- [ ] **De klok:** open Tijd, geld en snelheid › De klok. Heeft het klokvenster de naam *Zevenmijl* en de laars?
+- [ ] **Een blad:** druk er een af. Staat de laars onderaan scherp? Stond er een schoollogo in Documenten/Leeravontuur/Logo, dan staat het nog op het blad.
+- [ ] **Zevenmijl Toetsen:** open het, en open een toets die je met een vorige versie maakte.
 
 ## 0z. Nieuw in 1.24.0 (± 10 minuten, met het kind)
 - [ ] **Een nieuw kind:** maak het aan en vink bij de eerste vraag Breuken aan (nog niet geleerd). Staat Breuken niet meer bij de tweede vraag, en
@@ -100,7 +114,7 @@ de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.25.0.
 ## 0i. Nieuw in 1.7.0 (± 10 minuten)
 - [ ] **De demo:** start met `--demo` en kies *Een democlas*. Oefen als een van de kinderen, bekijk een rapport bij Ouder/leraar en sluit af. Start
   gewoon: alleen je eigen kinderen staan er, met hun punten. Start weer met `--demo`: wat je in de demo deed, is weg.
-- [ ] **De demo naast een oefening:** laat Leeravontuur openstaan en start in een tweede venster met `--demo`. Er komt geen melding dat het al open is.
+- [ ] **De demo naast een oefening:** laat Zevenmijl openstaan en start in een tweede venster met `--demo`. Er komt geen melding dat het al open is.
 - [ ] **De snelgids:** open `docs/handleiding/snelgids.html` in je browser en op je telefoon. Klopt elke zin?
 
 ## 0h. Nieuw in 1.6.0 (± 5 minuten, op een kopie van je gegevens)
@@ -156,13 +170,13 @@ de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.25.0.
 - [ ] **Vrij oefenen** (V) geeft de punten meteen.
 
 ## 0. Nieuw in 1.2.0 (± 15 minuten, in de Windows-`.exe`)
-Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
+Op een kopie van je gegevens, of op een computer zonder Zevenmijl.
 - [ ] **De eerste start:** welkom, ouder of leraar, het wachtwoord, een kind. Kies het kind: *Wat vind je moeilijk?* en de
   instaptoets. Doe één vak van de instaptoets.
 - [ ] **Een bestaande installatie:** je kinderen, punten en rapporten zijn er nog. Het wachtwoord wordt eerst gevraagd.
 - [ ] **Een uitdaging** (1.0.11): maak 20 vragen van één domein op Heel moeilijk (minstens 17 juist) en een reeks af:
   ★ Voor jou toont een uitdaging. ▶ Verder gaat gewoon door met de vorige oefening.
-- [ ] **Een toets maken** (1.29.0): start *Leeravontuur Toetsen* › *Voor de leraar* › *Nieuwe toets*. Lukt het in 5 minuten, zonder uitleg? Kijk bij het
+- [ ] **Een toets maken** (1.29.0): start *Zevenmijl Toetsen* › *Voor de leraar* › *Nieuwe toets*. Lukt het in 5 minuten, zonder uitleg? Kijk bij het
   nakijken of de uitwerking klopt, wissel een vraag, en doe de proefrit. Open de toets daarna als kind met het ID.
 - [ ] **Maten gemengd** (1.37.1): een paar reeksen, tot je een schaal afleest of bruto en netto krijgt. Antwoord juist, antwoord fout, en doe eens `F5` ›
   *Leg het me uit*: gaat de leerstof over jouw vraag? Nergens *Oei, er ging iets mis*.
@@ -176,14 +190,14 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
 - [ ] **Franse woorden** (1.36.0): Frans › Woordenschat › *Vrije tijd en op weg*, een reeks op Normaal. Kloppen de nieuwe woorden met wat het testkind op school
   leert? Typ één keer *août* en één keer *aout*: allebei juist.
 - [ ] **De noodmap** (1.47.0): Ouder/leraar › *Afdrukken* › *De noodmap*. Vink bij *Leerstof* iets uit en maak de map. Druk dag 1 af: is dat genoeg werk voor een dag, of te
-  veel? Open de map ook eens vanaf een USB-stick, op een computer zonder Leeravontuur.
+  veel? Open de map ook eens vanaf een USB-stick, op een computer zonder Zevenmijl.
 - [ ] **De toetsmap vult zichzelf** (1.46.1): stel een toetsmap in en maak een toets. Staat er een bestand met het ID in de map? Open ze op een andere computer met dezelfde
   map: vraagt ze het wachtwoord? Wis ze daarna, en haal ze terug met *Toets openen*.
 - [ ] **Onderwerpen door elkaar** (1.48.0): maak een examen met 4 onderwerpen. Kijk bij *Opties* naar *Volgorde*, druk het examen 2 keer af (*door elkaar* en *per
   onderwerp*) en doe de proefrit. Welke volgorde verkies je? Vink bij de onderwerpen ook eens een heel domein aan (**D**, of klik op de titel).
-- [ ] **Een toets op papier** (1.46.0): Leeravontuur Toetsen › Mijn toetsen › een toets › *Afdrukken* › *De toets en de sleutel*. Druk ze af en maak ze zelf. Is er genoeg
+- [ ] **Een toets op papier** (1.46.0): Zevenmijl Toetsen › Mijn toetsen › een toets › *Afdrukken* › *De toets en de sleutel*. Druk ze af en maak ze zelf. Is er genoeg
   plaats om te schrijven? Verbeter ze dan met de sleutel: vind je elke vraag snel terug, en kloppen de punten?
-- [ ] **Het logo** (1.45.0): zet een echt schoollogo in Documenten › Leeravontuur › Logo en druk een blad af. Is het scherp, ook op een kopie? Zet er een 2de bij: zegt het
+- [ ] **Het logo** (1.45.0): zet een echt schoollogo in Documenten › Zevenmijl › Logo en druk een blad af. Is het scherp, ook op een kopie? Zet er een 2de bij: zegt het
   programma dat?
 - [ ] **Verfijnen** (1.44.0): druk 100 korte sommen af (*Tafels*, *Aantal vragen* 100): is er genoeg plaats voor de hand van het testkind? Kies daarna bij *Verfijnen* 2 tafels.
 - [ ] **De kop en de code** (1.44.0): is er plaats genoeg voor naam, voornaam, datum en klas? Klik op de code: kan je ze plakken (Ctrl+V)? Staat het blad in de lijst bij
@@ -222,17 +236,17 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
   een domein: ★ Voor jou toont bovenaan "Korte check". Zet de datum daarna terug.
 - [ ] **Gebruik** (1.0.10, ook in de Windows-`.exe`): oefen enkele minuten als kind en sluit het venster met het kruisje.
   Start opnieuw en open Rapporten › je kind › Vandaag › `G`: de tijd klopt op ongeveer een minuut na en de onderwerpen
-  staan er. `B` bewaart een bestand in Documenten/Leeravontuur; open het: geen naam, geen antwoorden.
+  staan er. `B` bewaart een bestand in Documenten/Zevenmijl; open het: geen naam, geen antwoorden.
 - [ ] **★ Voor jou** (2 in het hoofdmenu): de voorstellen, de instaptoets en *Wat vind je moeilijk?*; elk is te kiezen.
 - [ ] **F12** midden in een oefening: kies *Er klopt iets niet*, typ iets, Enter; je komt terug bij dezelfde vraag en zag
   het antwoord niet. Doe het opnieuw na het nakijken: nu zie je hoe het programma rekent. Bij Ouder/leraar › Opmerkingen staat
-  het met de vraag erbij; **V** › Als bestand bewaren maakt een bestand in Documenten/Leeravontuur.
+  het met de vraag erbij; **V** › Als bestand bewaren maakt een bestand in Documenten/Zevenmijl.
 - [ ] **Leerjaar en niveau** (Kinderen › je kind): zet Wiskunde een jaar hoger; bij *Hoe moeilijk?* schuiven de leerjaren mee.
 
 ## 1. Starten en kind
-- [ ] Dubbelklik op **leeravontuur-win.bat** (Windows) of **leeravontuur-linux.sh** (Linux): het programma start.
+- [ ] Dubbelklik op **zevenmijl-win.bat** (Windows) of **zevenmijl-linux.sh** (Linux): het programma start.
   `py oefeningen.py` (de oude naam) start ook nog.
-- [ ] Het startscherm toont "Leeravontuur" en "Solve It Now"; Enter gaat verder, Esc sluit het programma.
+- [ ] Het titelscherm toont "Zevenmijl" in grote letters, de laars en 7 mijlstenen, en onderaan "Solve It Now"; Enter gaat verder, Esc sluit het programma.
 - [ ] "Wie ben jij?" toont je kind(eren). Kies je kind: het hoofdmenu zegt "Hallo …!".
 - [ ] Rechts staat de avatar met het aantal punten.
 
@@ -443,7 +457,7 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
 - [ ] **Opmerkingen:** wat met F12 gemeld werd, staat hier.
 - [ ] **Stoppen op slot** (op een kopie, `LEERAVONTUUR_DATA`):
   - [ ] Kinderen › kind › **Stoppen op slot**: zonder pin vraagt het eerst een pin voor ouder/leraar (4 cijfers, twee keer).
-    Daarna: "Bij de volgende start opent Leeravontuur meteen bij …". In de lijst van de kinderen staat "op slot".
+    Daarna: "Bij de volgende start opent Zevenmijl meteen bij …". In de lijst van de kinderen staat "op slot".
   - [ ] Herstart het programma: het opent meteen het hoofdmenu van dat kind (geen titelscherm, geen pincode).
   - [ ] **Esc** (of Stoppen): "Stoppen staat op slot. Vraag een ouder of leraar." Esc = terug naar het
     hoofdmenu; 3 keer een foute pin = terug; de juiste pin = het titelscherm.

@@ -66,7 +66,7 @@ De vraag is nog niet nagekeken. Wat het kind getypt heeft (antwoord en klad) is 
 | Ouderdeel, 10 minuten niets gedaan | "vergrendeld", terug naar "Wie ben jij?" | ✔ |
 
 - [x] **Esc in het hoofdmenu:** een kind dat een paar keer te veel Esc drukt (om "terug" te gaan), zit plots buiten
-  het programma. Dat overkwam mij ook bij het testen in tmux. **?** Een kader "Wil je stoppen met Leeravontuur?"
+  het programma. Dat overkwam mij ook bij het testen in tmux. **?** Een kader "Wil je stoppen met Zevenmijl?"
   (Nee gekozen), net als bij een vraag?
 
 ## 4. Dezelfde werkwijze overal? (lees, klad, antwoord)

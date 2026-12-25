@@ -1,4 +1,4 @@
-"""Zevenmijl heette vroeger Leeravontuur (werk/zevenmijl.md). Wat iemand ziet, heeft de nieuwe naam; wat bewaard is of door anderen gebruikt
+"""Zevenmijl heette vroeger Leeravontuur (werk/afgewerkt/zevenmijl.md). Wat iemand ziet, heeft de nieuwe naam; wat bewaard is of door anderen gebruikt
 wordt, houdt de oude. Deze tests bewaken allebei. Rood omdat je een oude naam "verbeterde"? Zet ze terug: er staan gegevens op."""
 
 import json
@@ -43,6 +43,12 @@ MAG = {
     "een tijdelijke map": r"leeravontuur-(demo|foto|voorbeeld)|/tmp/leeravontuur\b",
     "de vroegere naam zelf": r'OUDE_NAAM = "Leeravontuur"',
 }
+# in de documenten mag ook nog:
+MAG_DOCUMENT = {
+    "uitleg over de vroegere naam": r"[Vv]roeger Leeravontuur|(Tot|tot versie) 1\.51\.0 heette het programma Leeravontuur",
+    "de map van vroeger, die nog gelezen wordt": r"Documenten/Leeravontuur",
+}
+GESCHIEDENIS = {"docs/plan.md", "werk/vaardigheidspunten.md"}       # en docs/voorstel-*.md, CHANGELOG.md en werk/<map>/
 SOORTEN = (".py", ".json", ".sh", ".bat", ".ps1", ".yml")
 
 
@@ -53,17 +59,32 @@ def nagekeken():
         yield from (p for p in (WORTEL / map_).rglob("*") if p.is_file() and p.suffix in SOORTEN)
 
 
+def documenten():
+    """Wat iemand vandaag leest: de README, de licentie, docs/, de handleiding met haar beelden, en het lopende werk."""
+    lijst = [WORTEL / n for n in ("README.md", "CLAUDE.md", "LICENSE")]
+    lijst += [*(WORTEL / "docs").glob("*.md"), *(WORTEL / "werk").glob("*.md")]
+    lijst += [p for p in (WORTEL / "docs" / "handleiding").rglob("*") if p.suffix in (".md", ".html", ".svg")]
+    return [p for p in lijst if p.relative_to(WORTEL).as_posix() not in GESCHIEDENIS and not p.name.startswith("voorstel-")]
+
+
 class DeNieuweNaam(unittest.TestCase):
-    def test_de_oude_naam_staat_nergens_meer(self):
-        gevonden = []
-        for pad in nagekeken():
+    def oude_namen(self, paden_, toegelaten):
+        mag, gevonden = re.compile("|".join(f"(?:{m})" for m in toegelaten)), []
+        for pad in paden_:
             naam = pad.relative_to(WORTEL).as_posix()
             for nr, regel in enumerate(pad.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-                for mag in MAG.values():
-                    regel = re.sub(mag, "", regel)
+                regel = mag.sub("", regel)
                 if re.search("leeravontuur|l e e r a v", regel, re.I):
                     gevonden.append(f"{naam}:{nr}: {regel.strip()[:100]}")
-        self.assertEqual(gevonden, [], "Gebruik NAAM uit leeravontuur/__init__.py. Moet de oude naam blijven? Zet ze met een reden in MAG.")
+        return gevonden
+
+    def test_de_oude_naam_staat_nergens_meer(self):
+        self.assertEqual(self.oude_namen(nagekeken(), MAG.values()), [], "Gebruik NAAM uit leeravontuur/__init__.py. Moet de oude naam blijven? Zet ze met een reden in MAG.")
+
+    @unittest.skipUnless((WORTEL / "docs").is_dir(), "de documenten zijn niet meegeleverd")
+    def test_ook_niet_in_de_documenten(self):
+        self.assertEqual(self.oude_namen(documenten(), [*MAG.values(), *MAG_DOCUMENT.values()]), [], "Het programma heet Zevenmijl.")
+        self.assertTrue((WORTEL / "docs" / "plan.md").read_text(encoding="utf-8").startswith("# Plan voor Zevenmijl"))
 
     def test_de_naam_staat_op_een_plaats(self):
         """In de code nooit letterlijk in een tekst: altijd NAAM. In een uitleg voor makers mag het wel."""
@@ -204,8 +225,9 @@ class DeWebsite(unittest.TestCase):
     def test_alleen_langs_de_schakelaar(self):
         """Wie WEBADRES zelf gebruikt, toont het ook als het uit staat."""
         self.assertEqual([p.name for p in (WORTEL / "leeravontuur").rglob("*.py") if "WEBADRES" in p.read_text(encoding="utf-8")], ["__init__.py"])
-        for pad in [WORTEL / "README.md", *(WORTEL / "docs" / "handleiding").rglob("*.md")]:
-            self.assertNotIn(leeravontuur.WEBADRES, pad.read_text(encoding="utf-8"), pad.name)
+        for pad in [WORTEL / "README.md", *(WORTEL / "docs" / "handleiding").rglob("*.*")]:
+            if pad.suffix in (".md", ".html", ".svg"):
+                self.assertNotIn(leeravontuur.WEBADRES, pad.read_text(encoding="utf-8"), pad.name)
 
 
 if __name__ == "__main__":
