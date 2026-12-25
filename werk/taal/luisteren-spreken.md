@@ -1,6 +1,6 @@
 # Luisteren, spreken en gesprekken (mondeling taalgebruik)
 
-**Status:** geparkeerd (4/12/2026; therif0/leeravontuur#143): het programma heeft geen geluid en geen microfoon. Tot een
+**Status:** geparkeerd (4/12/2026; therif0/Zevenmijl#143): het programma heeft geen geluid en geen microfoon. Tot een
 keuze over geluid (zie [overzicht.md](../overzicht.md)).
 **Vak › domein:** Taal · **Leerjaren:** L1–L6 · **Op.stap:** Mondeling taalgebruik › Luisterbegrip; Spreken,
 presenteren en vertellen; Mondelinge interactievaardigheden · **Minimumdoelen:** 4-1.3.1–1.3.14, 6-1.3.1–1.3.10
