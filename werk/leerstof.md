@@ -7,7 +7,7 @@ voor het vervagen bij de andere 11, voor *Speel* en voor *Speel* bij de andere 1
 - **Nu:** *Kijk* en *Probeer* zijn gebouwd voor alle 12 onderwerpen (1.35.0 en 1.50.0), 15 lessen met een tekening die beweegt
   en oplicht (1.51.0). Fase 2 en 3 (vervagen) draaien bij alle 12 onderwerpen (1.39.0 en 1.54.0): het testkind deed het heel goed met *Slim × en :*.
   Fase 4, *Speel*, bij *Slim × en : (splitsen)* (1.55.0) en bij de andere 11 (1.57.0). **Gestopt:** kijken wat het testkind ermee doet.
-- **Daarna:** "actie" vragen voor fase 5.
+- **Wacht op de ontwikkelaar:** de 5 vragen onder *Fase 5: voorstel*, en "actie" voor 5a.
 - **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/tekeningen/`, `terminal/tekening.py`,
   `Onderwerp.les_tekening` (de tekeningen); `kern/vervagen.py`, `Onderwerp.steun` (fase 2);
   `tests/test_les.py`, `tests/test_tekeningen.py`, `tests/test_vervagen.py`.
@@ -172,11 +172,82 @@ De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zo
   kant van 5: alleen dan klopt de tekening van de denkfout.
 - Zonder tekening: aftrekken van breuken, een duur binnen één uur of vanaf een vol uur, 1 % en 5 % korting, een schaal boven 1 : 2000, en alle andere lessen.
 
+## Fase 5: voorstel (25/12/2026, nog niets gebouwd)
+De ontwikkelaar (25/12): toont de leerstof wat bij de oefening van nu hoort, of nog het algemene van de hele reeks?
+
+### Nagekeken in de code (1.60.0)
+| Onderwerpen | Wat staat er naast de vraag? |
+|---|---|
+| 12 (Wiskunde) | Een voorbeeld van deze soort vraag, dat vervaagt. Klaar. |
+| 39 | Het blad, met het stuk van deze soort vraag (of deze stap) in het licht. *Zinsdelen* en *Woordsoorten* horen hierbij: ze volgen de stap. |
+| 41 | Bij elke vraag hetzelfde stuk in het licht. |
+| 34 (Frans) | Dicht, want ze verklapt het antwoord. |
+
+Die 41 zijn niet allemaal fout:
+
+| Hoeveel | Wat is er? | Welke? |
+|---|---|---|
+| 25 | **Goed zo:** één korte regel past bij elke vraag | bv. *Afronden*, *Staartdeling*, *Ce, cet, cette, ces* |
+| 3 | **Het verkeerde stuk** licht op | *Getallenlijn* (3 of 4 op de 10 vragen gaan over vergelijken en ordenen), *Sorteren en logica* (1 op de 3 is redeneren), *Kans* (de kans als breuk en het experiment) |
+| 1 | **Het blad zegt er niets over** | *Breuken herkennen*: breuken op een getallenas, groter dan 1, als deling, het geheel zoeken |
+| 4 | **Te veel** soorten in één stuk | *Deelbaarheid*, *Hoeken*, *Schatkaart*, *Procent, breuk en kommagetal* |
+| 8 | **Alle regels** tegelijk in het licht (10 tot 19 regels) | Spelling: *Meervoud*, *Verkleinwoord*, *Open en gesloten lettergreep*, *d/t, b/p, ch/g*, *ei/ij, au/ou*, *De doffe klank*, *Trema, apostrof, koppelteken*, *Leenwoorden* |
+
+### Het probleem bij Spelling: de juiste regel verklapt het antwoord
+Bij *naam → ?* de regel *Na m: -pje* laten oplichten, is het antwoord geven. De regel kiezen **is** daar de oefening. Bij Wiskunde is dat niet zo.
+
+Voorstel: de juiste regel licht pas op **na een tip, na een eerste fout en na het nakijken**. Daarvoor staan alle regels er even helder. *Woordsoorten* doet dat al bij
+vrij kleuren. Elke vraag van Spelling bewaart nu al welke regel ze oefent.
+
+### 5 vormen
+| Vorm | Onderwerpen | Hoe vervaagt ze? | Kijk en Probeer |
+|---|---|---|---|
+| **A. Rekenen in stappen** (bv. *Afronden*, *Cijferen*, *Tafels*) | 17 | zoals nu: voorbeeld, met gaten, geheugensteun, dicht | zoals nu |
+| **B. Regel met voorbeelden** (Spelling, Werkwoorden, Frans) | 33 | alle regels met voorbeeld, dan alleen de regels, dan de vraag die je jezelf stelt, dan dicht | een woord krijgt zijn regel, stap per stap; dan kiest het kind zelf de regel en schrijft het woord |
+| **C. Beeld** (*Hoeken*, *Schatkaart*, *Klok*, *Grafieken*) | 12 | de tekening met uitleg, dan zonder uitleg, dan de geheugensteun, dan dicht | de tekening wordt stap per stap uitgelegd; dan duidt het kind zelf aan |
+| **D. Stappenplan** (*Zinsdelen*, *Vraagstukken*, *Teksten*) | 11 | elke stap met zijn proef, dan alleen de namen van de stappen, dan dicht | één zin of verhaal helemaal uitgewerkt; dan vult het kind een stap aan |
+| **E. Onthouden** (*Sterke werkwoorden*, *ei/ij*, *Uitdrukkingen*) | 7 | niet: dit leer je door te herhalen | kijken, bedekken, zelf zeggen, nakijken |
+
+Voorbeeld van B bij *Verkleinwoord*:
+
+| Stap | In het vak Leerstof |
+|---|---|
+| 1. Open | *Na m: -pje. naam → naampje, helm → helmpje* (en de andere regels) |
+| 2. Alleen de regels | *Na m: -pje* (en de andere regels) |
+| 3. Geheugensteun | *Welke klank hoor je op het einde? Is de klinker ervoor kort of lang?* |
+| 4. Dicht | `[F1] toon de leerstof` |
+
+- Bij B telt de stap **per regel** (de verdubbeling, de *-pje*), niet per woord. Zo ziet de leraar later ook welke regel nog lastig is.
+- Stap 1 toont nooit het woord van de vraag zelf als voorbeeld.
+- De rest blijft: 2 keer juist = dichter, 2 fouten = opener, spieken mag altijd, *altijd open* bij *Weergave*, toetsen zonder leerstof.
+- Geen migratie: elk antwoord kan soort, stap en spieken al bewaren.
+
+### Fasen
+| Fase | Wat | Waarom daar |
+|---|---|---|
+| **5a** | **Het juiste stuk:** de 3 verkeerde stukken, het ontbrekende bij *Breuken herkennen*, de 4 te grote stukken, en bij Spelling de juiste regel na een tip of fout | klein, en het kind heeft er meteen iets aan |
+| **5b** | **Proef met vorm B:** vervagen, *Kijk* en *Probeer* bij *Verkleinwoord* en *Meervoud*. Dan stoppen | de grootste groep; eerst zien of het werkt |
+| **5c** | Vorm A bij de andere 17 van Wiskunde | bekende vorm; eerst hun uitwerking in stappen schrijven |
+| **5d** | Vorm B bij de rest van Taal, dan bij Frans | na wat we uit 5b leren |
+| **5e** | Vorm C en D | elk onderwerp vraagt eigen werk; tekeningen misschien met Claude Design |
+| **5f** | Vorm E | klein; mag ook vroeger |
+
+*Speel* hoort hier niet bij: dat past alleen bij getallen. Voor A kan het later.
+
+Test bij 5a: voor elke soort vraag bestaat er een stuk op het blad dat over die soort gaat, en een regel van Spelling licht nooit op vóór een tip, een fout of het nakijken.
+
+### Vragen voor de ontwikkelaar
+1. **Wanneer licht bij Spelling de juiste regel op?** Aanbeveling: na een tip, na een eerste fout en na het nakijken.
+2. **Eerst 5a, dan de proef 5b met *Verkleinwoord* en *Meervoud*?** Aanbeveling: ja, en na 5b stoppen om te kijken wat het testkind ermee doet.
+3. **Vervaagt vorm E niet?** Aanbeveling: nee, ze blijft zoals ze is. De herhaalvragen doen daar het werk.
+4. **Frans dat nu dicht is (34), blijft dicht?** Aanbeveling: ja.
+5. **Bij Frans op Moeilijk: de geheugensteun in het Frans, met `F4` voor Nederlands?** Aanbeveling: ja, zoals bij de tips.
+
 ## Fasen (pas na de keuzes en "actie"; volgorde van 24/12)
 1. ✔ **Kijk en Probeer** in het menu, eerst bij *Slim × en : (splitsen)*, dan bij de andere 11 onderwerpen van Wiskunde.
 2. ✔ **Vervagen, als proef:** bij *Slim × en : (splitsen)*. Het testkind gebruikt het een week.
 3. ✔ **Vervagen** bij de andere 11 (1.54.0).
 4. ✔ **Speel**, eerst voor *Slim × en : (splitsen)* (1.55.0), dan de andere 11 (1.57.0).
-5. **De rest van Wiskunde, Taal en Frans:** eerst per soort leerstof een vorm kiezen.
+5. **De rest van Wiskunde, Taal en Frans:** zie *Fase 5: voorstel*.
 
 Na elke fase: stoppen, en kijken wat het testkind ermee doet.
