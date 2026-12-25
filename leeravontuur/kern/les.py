@@ -106,6 +106,17 @@ def zonder_voorbeeld(tekst):
     return re.split(r"(?<=\S) {3,}(?=\S)", tekst)[0]
 
 
+def zonder_voorbeelden(brief):
+    """Het blad zonder de voorbeelden: geen grijze regels, en niets dat ver achter een regel staat.
+    Een regel met een eigen kleur (de kleuren van de zinsdelen) is een sleutel, geen voorbeeld."""
+    uit = []
+    for (tekst, rol), (_, volgende) in zip(brief, [*brief[1:], ("", "")]):
+        if rol != "dim":
+            tekst = tekst if rol else zonder_voorbeeld(tekst)
+            uit.append((tekst[:-1] + "." if volgende == "dim" and tekst.endswith(":") else tekst, rol))
+    return uit
+
+
 def _kaal(tekst, zonder_trema=False):
     tekst = tekst.strip().lower().replace("’", "'")
     return "".join(c for c in unicodedata.normalize("NFD", tekst) if not unicodedata.combining(c)) if zonder_trema else tekst

@@ -16,7 +16,9 @@ Tekst ordenen en verbeteren (Begrijpend lezen; inhoud/taal/lezen/tekst_ordenen.j
 - beter:      welke versie van het stukje is het best? (L5+)
 """
 
+from ..kaart_les import met_les
 from ..kaartjes import TEKEN, Kaartjes, juiste
+from . import zinnen_les as ZL
 
 # ---- Zinnen verbinden -----------------------------------------------------------------------------------------------
 
@@ -42,6 +44,7 @@ TEKST_ZV = {
 }
 
 
+@met_les(**ZL.VERBINDEN, stappen=ZL.verbinden)
 class ZinnenVerbinden(Kaartjes):
     id = "taal.zinsontleding.verbinden"
     naam = "Zinnen verbinden"
@@ -150,6 +153,7 @@ class TekstOrdenen(Kaartjes):
     }
     KOP = {"volgorde": "EEN TEKST", "bms": "EEN TEKST", "kernidee": "HET KERNIDEE", "verbeteren": "HERLEZEN",
            "beter": "HERLEZEN"}
+    steun = ZL.TEKST_ORDENEN
     SPIEKBRIEF = [
         ("Tekst ordenen en verbeteren", "accent"),
         ("", ""),

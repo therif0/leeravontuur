@@ -20,7 +20,8 @@ from leeravontuur.kern.taal import spelling as SP
 from leeravontuur.terminal.scherm import HULP
 from leeravontuur.terminal.schermen import les as schermles
 
-REGELS = [o for o in catalogus.ONDERWERPEN.values() if o.les and isinstance(o, SP.Spelling)]     # Werkwoordspelling: tests/test_les_werkwoorden.py
+# Werkwoordspelling: tests/test_les_werkwoorden.py; hoofdletters en leestekens (een zin): tests/test_les_zinnen.py
+REGELS = [o for o in catalogus.ONDERWERPEN.values() if o.les and isinstance(o, SP.Spelling) and not o.alleen_zin]
 
 
 def alle_voorbeelden():
@@ -119,7 +120,7 @@ class TestScherm(Basis):
     def test_het_menu_toont_elk_blad_een_keer(self):
         scherm, _ = self.speel(self.LES)
         self.assertEqual(scherm.laatste.count("Meervoud"), 1)
-        self.assertIn("7. Leenwoorden", scherm.laatste)
+        self.assertIn("8. Leenwoorden", scherm.laatste)
         scherm, _ = self.speel([*self.LES, "2"])
         self.assertIn("Alles op 1 blad", scherm.laatste)
         self.assertIn("Met -pje", scherm.laatste)
@@ -150,7 +151,7 @@ class TestScherm(Basis):
 
     def test_een_woord_met_een_apostrof_een_punt_of_een_spatie(self):
         """Bij Trema, apostrof, koppelteken en bij d/t typt het kind ook '  .  -  en een spatie."""
-        for o, woord, plek, stappen in ((SP.TEKENS, "o.a.", "6", ["o.a."]), (SP.TEKENS, "'s avonds", "6", ["'s avonds"]),
+        for o, woord, plek, stappen in ((SP.TEKENS, "o.a.", "7", ["o.a."]), (SP.TEKENS, "'s avonds", "7", ["'s avonds"]),
                                         (SP.EINDLETTERS, "hond", "4", ["honden", "d", "hond"])):
             p = o.parameters("6")
             w = next(x for x in o.woorden(p) if SP.juist(x) == woord)

@@ -273,6 +273,7 @@ del _s
 # ---- het onderwerp (voor de Oefenaar: reeks, vrij oefenen, herhaalbak, punten, rapport) ------------------------
 
 from ..onderwerp import Onderwerp, Vraag  # noqa: E402 (onderaan: de functies hierboven hebben dit niet nodig)
+from . import zinnen_les as ZL  # noqa: E402
 from . import zinsontleding as ZO  # noqa: E402
 
 POGINGEN = 40  # zoveel zinnen probeert de machine voor een zin met alleen gevraagde woordsoorten
@@ -286,6 +287,22 @@ class Woordsoorten(Onderwerp):
     naam = "Woordsoorten aanduiden"
     omschrijving = "elk woord van een zin zijn woordsoort geven (zn, lidw, bn, ww …)"
     denkfouten = DENKFOUTEN
+    les, steun, les_wat, les_met_regels = ZL.WOORDSOORTEN["lessen"], ZL.WOORDSOORTEN["steun"], "zinnen", True
+
+    def les_soorten(self, p):
+        return tuple(self.les)
+
+    def les_soort(self, v):
+        return "zin"
+
+    def les_data(self, soort):
+        return None
+
+    def les_parameters(self, p, soort):
+        return {**p, "twee_op_tien": 0}
+
+    def les_regels(self, v, p):
+        return ZL.woordsoorten(v.model, p["soorten"], SOORTEN, NAAM, PROEF)
     vast = ("zinsbouw",)
 
     def kies_onderwerp(self, gewichten, p, rng):

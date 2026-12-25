@@ -13,6 +13,7 @@ from . import spelling as SP
 from .aanduiden import Aanduiden, posities, posities_samen, zin_van
 from .lezen import TekstenLezen, laad, PAD as TEKSTEN_PAD
 from .werkwoorden import Stap
+from . import zinnen_les as ZL
 
 PAD = TEKSTEN_PAD.parent.parent / "zinsontleding" / "taaldossier.json"
 REEKS_A, REEKS_B = ("o", "bn", "pv", "o", "bn"), ("bn", "pv", "o", "bn", "o")   # wat het kind per zin aanduidt
@@ -50,6 +51,7 @@ class Taaldossier(Aanduiden, TekstenLezen):
     omschrijving = "een kort verhaal: onderwerp, persoonsvorm, bijvoeglijke naamwoorden, dan de verleden tijd"
     prefix = "td"
     pad = PAD
+    les, steun, les_wat, les_met_regels = ZL.TAALDOSSIER["lessen"], ZL.TAALDOSSIER["steun"], "zinnen", True
     denkfouten = DENKFOUTEN
     TIPS = {
         "o": ["Wie of wat doet het? Dat is het onderwerp.",
@@ -118,6 +120,20 @@ class Taaldossier(Aanduiden, TekstenLezen):
 
     def toon(self, z, soort):
         return z["o"] if soort == "o" else ", ".join(self.woorden(z, soort))
+
+    # ---- Kijk en Probeer (zinnen_les.py) ---------------------------------------------
+    def les_soorten(self, p):
+        return tuple(self.les)
+
+    def maak_met(self, p, rng, data=None):
+        soort = (data or {}).get("soort")
+        if not soort:
+            return super().maak_met(p, rng, data)
+        t = rng.choice(self.teksten_voor(p))
+        return self.vraag(t, rng.choice([q for q in (*t["vragen"], *t["vragen_b"]) if q["soort"] == soort]), rng)
+
+    def les_regels(self, v, p):
+        return ZL.taaldossier(v, self.zin(v))
 
     # ---- het aanduiden (terminal/spellingstappen.py) --------------------------------
     def stappen(self, v, direct=False):

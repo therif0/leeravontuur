@@ -908,5 +908,8 @@ HULP_FR.update({
     "Wat zei de andere net? Wat zeg jij dan?": "Qu'est-ce que l'autre vient de dire? Et toi, que dis-tu?",
     "Hoe hangen de twee delen samen: en, maar, of, omdat of dus?":
         "Quel est le lien entre les deux parties: une chose en plus, le contraire, un choix, une raison ou un résultat?",
+    "Wie doet het? Wat is het werkwoord? En dan de rest.": "Qui fait l'action? Quel est le verbe? Et puis le reste.",
+    "Waarmee begint een vraag? Wat komt er dan?": "Une question commence par quoi? Et après?",
+    "Uit welke 2 delen bestaat de zin? Wat staat ertussen?": "Quelles sont les deux parties de la phrase? Qu'est-ce qu'il y a entre les deux?",
     "Gaat het over een tijd, of over een voorwaarde?": "On parle d'un moment, ou d'une condition?",
 })

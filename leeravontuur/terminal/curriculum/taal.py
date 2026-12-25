@@ -41,7 +41,7 @@ TAAL = Vak("taal", "Taal", (
         Onderwerp("taal.zinsontleding.taaldossier", TD.TAALDOSSIER.naam,
                   {"reeks": M.oefenaar(TD.TAALDOSSIER.id, "reeks", ZINSONTLEDING)},
                   Spiekbrief(TD.TAALDOSSIER.naam, M.spiek_oefenaar(TD.TAALDOSSIER.id)), (TD.TAALDOSSIER.id,),
-                  "een verhaal zoals in het taaldossier van school", gemengd=False),
+                  "een verhaal zoals in het taaldossier van school", gemengd=False, les=M.les(TD.TAALDOSSIER)),
         gemengd_onderwerp("taal.zinsontleding", "Zinsontleding"),
     ), "zinsdelen, soorten zinnen, zin bouwen, verbinden"),
     Domein("taal.werkwoordspelling", WERKWOORDSPELLING, (

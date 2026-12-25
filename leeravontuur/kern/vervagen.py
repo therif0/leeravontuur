@@ -59,7 +59,7 @@ class Leerstof:
     def blad(self, brief):
         """Het gewone blad bij deze vraag: met de melding erboven, en op stap GATEN zonder de voorbeelden."""
         if self.op_blad and self.stap == GATEN and not (self.gespiekt or self.klaar):
-            brief = list(self.kort) or [(les.zonder_voorbeeld(tekst), rol) for tekst, rol in brief if rol != "dim"]
+            brief = list(self.kort) or les.zonder_voorbeelden(brief)
         return [(self.bericht, "info"), ("", "")] + brief if self.bericht and not self.klaar else brief
 
     def regels(self):
