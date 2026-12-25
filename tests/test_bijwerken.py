@@ -1,6 +1,7 @@
 """1.37.2: de startbestanden halen eerst de nieuwste versie op (tools/bijwerken.py). Starten gaat altijd door."""
 
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -40,7 +41,8 @@ class TestBijwerken(unittest.TestCase):
     def uitbrengen(self, versie):
         """Een nieuwe versie in de bron."""
         (self.bron / "leeravontuur").mkdir(exist_ok=True)
-        (self.bron / "leeravontuur" / "__init__.py").write_text(f'VERSIE = "{versie}"\n', encoding="utf-8")
+        (self.bron / "leeravontuur" / "__init__.py").write_text(
+            re.sub('VERSIE = ".*"', f'VERSIE = "{versie}"', (WORTEL / "leeravontuur" / "__init__.py").read_text(encoding="utf-8")), encoding="utf-8")
         (self.bron / "leeravontuur.py").write_text(f'print("start {versie}")\n', encoding="utf-8")
         self.git(self.bron, "add", "-A")
         self.git(self.bron, "commit", "-qm", versie)

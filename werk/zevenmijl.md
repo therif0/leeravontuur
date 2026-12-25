@@ -1,10 +1,10 @@
 # Leeravontuur wordt Zevenmijl
 
-**Status:** in overleg (25/12/2026): fase 0 klaar, wacht op de antwoorden en op "actie" voor fase 1
+**Status:** in aanbouw (25/12/2026): fase 1 klaar, fase 2 wacht op "actie"
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fase 0 (deze inventaris) op branch `zevenmijl`, gemaakt op 1.51.0 (`f0576d4`). Daarna fase 1.
-- **Wacht op de ontwikkelaar:** de open vragen, en "actie".
+- **Nu:** fase 1 klaar op branch `zevenmijl` (vanaf 1.51.0, `f0576d4`), nog geen pull request. Daarna fase 2, de laars.
+- **Wacht op de ontwikkelaar:** 1.51.0 uitbrengen, en "actie" voor fase 2.
 - **Bewijs:** per fase de volledige suite en de PR-lus; vanaf fase 1 ook de test die de oude naam bewaakt.
 - **Valkuilen:** nooit gewoon zoeken en vervangen. Fasen 1 tot 4 gaan samen naar `main`, niet vroeger.
 
@@ -21,26 +21,33 @@ Geen enkel kind verliest werk, en elke oude code en map blijft werken.
 - *Solve It Now* blijft de maker. De 2 zinnen van het motto blijven letterlijk zo.
 - De naam staat op één plaats: `NAAM` in `leeravontuur/__init__.py`.
 
-**De laars**
-- 12 × 14, één kleur, op één plaats bewaard. Het titelscherm, de iconen en het papier worden daaruit gemaakt. Niet hertekenen.
+**De laars** (gekozen op 25/12: *Classic*, getekend met Claude Design; dit vervangt de laars van de website uit de opdracht)
+- 15 × 16, dus 8 regels in de terminal. De tekening staat op één plaats. Het titelscherm, de iconen en het papier worden daaruit gemaakt.
+  Niet hertekenen.
+- `#` is geel (220, `#ffd700`), `+` is donkerder geel voor de boord en de zool (172, `#d78700`).
+- In één kleur is er een eigen tekening: lege rijen scheiden de boord en de zool. Nooit elke `+` in een `#` veranderen, want dan verdwijnen ze.
+  Die versie is er voor papier, `--geen-kleur`, `--contrast` en een terminal die de 2 gelen niet uit elkaar houdt.
 - Wel: titelscherm, icoon van het programma en de snelkoppelingen, papier, handleiding.
-- Niet: oefeningen, menu's, rapporten, winkel. Geen nieuwe kleuren, geen "mijlen".
+- Niet: oefeningen, menu's, rapporten, winkel. Geen "mijlen".
 
 ```
-...#####....
-...#####....
-...#####....
-...#####....
-...#####....
-...#####....
-...#####....
-...#####....
-...#######..
-..##########
-..##########
-............
-..###.######
-..###.......
+2 kleuren          1 kleur
+++++++++.......    ########.......
+++++++++.......    ########.......
+.######........    ...............
+.######........    .######........
+.######........    .######........
+.######........    .######........
+.######........    .######........
+.######........    .######........
+.#######.......    .#######.......
+.#########.....    .#########.....
+.############..    .############..
+.##############    .##############
+.##############    .##############
+.##############    ...............
+.++++++++++++++    .##############
+.++++...+++++++    .####...#######
 ```
 
 **Website en e-mail:** constanten naast `NAAM`, met een schakelaar die uit staat. Uit = niemand ziet ze. Aan = het webadres op het
@@ -131,7 +138,7 @@ Oude stukken in `CHANGELOG.md`, `werk/afgewerkt/`, `docs/voorstel-*.md` (samen 1
 `werk/wiskunde/splitsen.md` 77: daar staat wat de ontwikkelaar toen zei.
 
 ### F. Niet in de opdracht genoemd
-`docs/plan.md` 1, 27, 575, 588 · `docs/todo.md` 1 · `docs/taal.md` 86 · `docs/werkwijzen.md` 69 · `docs/leerkracht-coach.md` 46: zie vraag 8.
+`docs/plan.md` 1, 27, 575, 588 · `docs/todo.md` 1 · `docs/taal.md` 86 · `docs/werkwijzen.md` 69 · `docs/leerkracht-coach.md` 46: zie antwoord 8.
 
 ## Wat ik vond in de code
 Dit lost de opdracht niet vanzelf op. Het zit in de fasen, tenzij de ontwikkelaar anders beslist.
@@ -145,25 +152,18 @@ Dit lost de opdracht niet vanzelf op. Het zit in de fasen, tenzij de ontwikkelaa
    Dat krijgt een test, van 1.51.0 naar de nieuwe versie.
 5. **`Documenten` met `LEERAVONTUUR_DOCUMENTEN`:** die map gaat voor, dan is er geen oude en nieuwe.
 6. **`--ascii`:** de halve blokjes worden daar `_` en `"`. Dat is geen laars meer. Voorstel: daar geen laars.
-7. **De kleur op het titelscherm:** kleuren gaan via een rol. De laars krijgt de rol *accent*, dezelfde als de naam. Dat is het geel van de
-   terminal, niet precies het geel van de website. In hoog contrast is ze wit.
+7. **De kleur op het titelscherm:** kleuren gaan via een rol. De 2 gelen krijgen elk een rol in `terminal/thema.py`, alleen voor de laars.
+   Kent de terminal ze niet, dan komt de tekening in één kleur.
 
-## Open vragen
-1. **Welke laars?** Op het beeld van 25/12 staat ook *Seven* (13 × 16, 3 kleuren), nog niet gebruikt. **Aanbeveling:** beslis vóór fase 2.
-   Fase 1 hangt er niet van af. Kies je *Seven*, dan is er ook een versie in één kleur nodig voor papier en `--geen-kleur`.
-2. **Eerst 1.51.0 uitbrengen?** De laatste release is 1.25.0. **Aanbeveling:** ja, vóór de nieuwe naam op `main` komt. Dan is er een
-   nagekeken laatste *Leeravontuur* om op terug te vallen.
-3. **Het adres in de code.** De repo is openbaar, dus een constante is leesbaar, ook met de schakelaar uit. **Aanbeveling:** het webadres
-   mag erin. Het e-mailadres blijft leeg tot de mailbox bestaat. Daarom staan ze ook niet voluit in dit bestand.
-4. **Een logo wissen.** Haalt een school haar logo uit de nieuwe map, dan komt een oud logo uit de oude map terug. **Aanbeveling:** zo laten,
-   en op het scherm *Afdrukken* altijd de map tonen waar het logo echt uit komt.
-5. **Toetsbestanden zoeken: "eerst in de nieuwe map".** Nu staat het nieuwste bestand bovenaan, uit welke map het ook komt.
-   **Aanbeveling:** dat zo houden, met beide mappen erbij. Bij het logo gaat de nieuwe map wel voor.
-6. **Kleine iconen.** In de svg is de laars 12 van 20 breed. Op 16, 32 of 48 pixels komt dat niet op hele pixels uit en wordt ze wazig.
-   **Aanbeveling:** in png en ico elk vakje een heel aantal pixels (1, 2, 3 en 12). De rand is dan iets smaller of breder.
-7. **Het nummer van de versie.** **Aanbeveling:** 1.52.0.
-8. **De 5 documenten bij F.** **Aanbeveling:** `todo.md`, `taal.md`, `werkwijzen.md` en `leerkracht-coach.md` krijgen de nieuwe naam. In
-   `plan.md` alleen de titel, met de zin dat het vroeger Leeravontuur heette: de rest is een oud plan.
+## Antwoorden (de ontwikkelaar, 25/12: akkoord met alle aanbevelingen)
+1. **De laars:** *Classic* (hierboven).
+2. **1.51.0** wordt eerst uitgebracht, vóór de nieuwe naam op `main` komt. Dat doet de ontwikkelaar.
+3. **Het webadres** mag in de code. Het e-mailadres komt er pas in als de mailbox bestaat.
+4. **Een logo wissen:** dan geldt weer het logo in de oude map. Het scherm toont altijd uit welke map het logo komt.
+5. **Toetsbestanden:** het nieuwste bovenaan, uit welke map het ook komt. Bij het logo gaat de nieuwe map voor.
+6. **Kleine iconen:** elk vakje een heel aantal pixels.
+7. **De versie:** 1.52.0.
+8. **De 5 documenten bij F:** 4 krijgen de nieuwe naam, van `plan.md` alleen de titel.
 
 ## Fasen
 | Fase | Wat | Klaar als |
@@ -177,6 +177,23 @@ Dit lost de opdracht niet vanzelf op. Het zit in de fasen, tenzij de ontwikkelaa
 
 **De test op de oude naam** zoekt in het programma, de startbestanden, `tools/`, `.github/` en de actieve documenten. Wat mag blijven, staat
 in één lijst met een reden. Tot fase 4 klaar is, staan de documenten en de startbestanden daar tijdelijk ook in.
+
+## Fase 1: gebouwd
+- `NAAM`, `NAAM_TOETSEN` en `OUDE_NAAM` in `leeravontuur/__init__.py`. Elk scherm, elke export, elk blad en elke mail gebruikt ze.
+- `paden.documenten_mappen()`: eerst `Documenten/Zevenmijl`, dan de oude map. `logo.kies()` zegt ook uit welke map het logo komt.
+- `webadres()` met de schakelaar `WEB_AAN` (uit).
+- `tests/test_oude_naam.py` met `tests/oude_namen.json`: een klastoets, 3 bladcodes en een ontgrendelcode, gemaakt met 1.51.0.
+
+**Keuzes**
+- Er is nog geen constante voor het e-mailadres: een lege die niemand gebruikt, keurt `test_opgeruimd` af. Ze komt erbij met de mailbox.
+- Oude toetsbestanden stonden al in `tests/oude_deelcodes.json`. Een oude databank komt niet in `tests/`; die vergelijking is met de hand
+  gedaan en komt in fase 5 opnieuw.
+- De startbestanden en `.github/` staan nog in de lijst `LATER` van de test, tot fase 3. Tot dan is de Windows-bouw op deze branch rood.
+
+**Bewijs:** 143 testbestanden met 2639 tests, met de lange aapjestest. Eén was rood door de proef zelf (`test_bijwerken` bouwde een kopie
+zonder naam); verbeterd en opnieuw gedraaid. In tmux 120×30 deden 1.51.0 en deze versie dezelfde stappen op dezelfde gegevens: alle
+schermen zijn gelijk op de naam na, en de regel met de map van het logo. Elke rij in de databank is dezelfde. Een reeks die in 1.51.0
+halfweg stopte, gaat verder met de nieuwe naam. De 2 versies kunnen niet ongemerkt samen open.
 
 ## Nakijken in fase 5
 - [ ] Een kopie van echte gegevens uit 1.51.0: zelfde kinderen, antwoorden, punten, avatar en badges
