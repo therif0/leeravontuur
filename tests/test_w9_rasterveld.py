@@ -18,10 +18,10 @@ from leeravontuur.terminal.rasterveld import RasterInvoer, lees_juist
 from leeravontuur.terminal.scherm import ENTER_TOETS, Scherm
 
 try:
-    from .test_schermen import ESC, OK, Basis
+    from .test_schermen import ESC, OK, Basis, vaste_vraag
     from .test_schermen import naar as naar_onderwerp
 except ImportError:
-    from test_schermen import ESC, OK, Basis
+    from test_schermen import ESC, OK, Basis, vaste_vraag
     from test_schermen import naar as naar_onderwerp
 
 JAREN = ("3", "4", "5", "6", "m1")
@@ -89,7 +89,7 @@ class TestBreukRaster(unittest.TestCase):
         b.setUp()
         try:
             o = b.opslag(("Test", "5"))
-            with mock.patch.object(self.O, "maak", side_effect=[v, v]):
+            with mock.patch.object(self.O, "maak", vaste_vraag(self.O, [v, v])):
                 scherm, app = b.speel([*naar_onderwerp(self.O), *klikken, OK, *[ESC] * 7], opslag=o)
             rij = o.antwoorden(app.kind.id)[0]
             self.assertTrue(rij["juist"])

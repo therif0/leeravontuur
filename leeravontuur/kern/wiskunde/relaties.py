@@ -109,7 +109,7 @@ def _relatie(rng, s, vorm):
         som = a * u25 + b * u20
         if som > top:
             return None
-        d.update(a=a, b=b)
+        d.update(a=a, b=b, u25=str(u25), u20=str(u20))
         return f"{a} keer {g(u25)} en {b} keer {g(u20)} is samen …", som, None, None, d
     if vorm == "meer_dan_keer":  # 10 000 is _ meer dan 3 keer 2500
         if top / u < 3:

@@ -266,6 +266,14 @@ class Onderwerp:
         """De data waarmee `maak` een vraag van deze soort maakt."""
         return {"soort": soort}
 
+    def les_parameters(self, p, soort):
+        """De parameters voor een voorbeeld van deze soort: kleinere getallen als de uitwerking anders te lang wordt (Cijferen)."""
+        return p
+
+    def les_vorm(self, v):
+        """Wat het voorbeeld naast een vraag met die vraag gemeen moet hebben, buiten de soort (42 : 6 krijgt een deling, geen maal)."""
+        return None
+
     def les_uitleg(self, v, regels):
         """Wat er in elke regel van het voorbeeld gebeurt ([tekst], korter mag), of None: de tip en het waarom van de
         oplossing. Bij Probeer staat dit er al vóór het kind het getal invult: verklap het niet."""
@@ -318,9 +326,9 @@ class Onderwerp:
                 return jaar
         return leerjaar
 
-    def maak(self, leerjaar, vermijd=(), gewichten=None, rng=random, data=None):
+    def maak(self, leerjaar, vermijd=(), gewichten=None, rng=random, data=None, p=None):
         leerjaar = self.jaar_voor(leerjaar)
-        p = self.parameters(leerjaar)
+        p = p or self.parameters(leerjaar)
         laatste = None
         for poging in range(400):
             v = self.maak_met(p, rng, data or (self.kies_onderwerp(gewichten, p, rng) if gewichten else None))

@@ -13,10 +13,10 @@ from leeravontuur.kern.wiskunde import breuken as B
 from leeravontuur.terminal import modellen as M
 
 try:
-    from .test_schermen import ESC, OK, Basis, naar_spiekbrief
+    from .test_schermen import ESC, OK, Basis, naar_spiekbrief, vaste_vraag
     from .test_schermen import naar as naar_onderwerp
 except ImportError:
-    from test_schermen import ESC, OK, Basis, naar_spiekbrief
+    from test_schermen import ESC, OK, Basis, naar_spiekbrief, vaste_vraag
     from test_schermen import naar as naar_onderwerp
 
 F = Fraction
@@ -143,12 +143,6 @@ class TestDiagnose(unittest.TestCase):
         self.assertEqual(B.KOMMAGETAL.diagnose(k, D("3.4"))[0], "breuk_als_komma")
 
 
-def vaste_vraag(o, v):
-    """`maak` die altijd vraag v geeft, behalve voor het voorbeeld in de Leerstof (dat vraagt een soort)."""
-    echt = o.maak
-    return lambda *a, **k: echt(*a, **k) if k.get("data") else v
-
-
 class TestModel(unittest.TestCase):
     def test_vereenvoudig(self):
         b = Breukbalk.van(4, 8)
@@ -185,7 +179,7 @@ STOP = [ESC] * 7
 class TestSchermen(Basis):
     def test_arceren_met_toetsen_en_klik(self):
         o = self.opslag(("Test", "5"))
-        with mock.patch.object(B.HERKENNEN, "maak", side_effect=[arceer_vraag(), arceer_vraag()]):
+        with mock.patch.object(B.HERKENNEN, "maak", vaste_vraag(B.HERKENNEN, [arceer_vraag(), arceer_vraag()])):
             scherm, app = self.speel([*naar(1), " ", RECHTS, " ", ("klik_op", ("stuk", 2)), OK, *STOP], opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
         self.assertEqual(rij["gegeven"], "3/5")
@@ -195,7 +189,7 @@ class TestSchermen(Basis):
     def test_noemer_kiezen(self):
         o = self.opslag(("Test", "5"))
         toetsen = [OP] * 4 + [" ", RECHTS] * 6
-        with mock.patch.object(B.GELIJKWAARDIG, "maak", side_effect=[toon_vraag(), toon_vraag()]):
+        with mock.patch.object(B.GELIJKWAARDIG, "maak", vaste_vraag(B.GELIJKWAARDIG, [toon_vraag(), toon_vraag()])):
             scherm, app = self.speel([*naar(2), *toetsen, OK, *STOP], opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
         self.assertEqual(rij["gegeven"], "6/8")
@@ -204,7 +198,7 @@ class TestSchermen(Basis):
     def test_vereenvoudigen_met_v(self):
         o = self.opslag(("Test", "5"))
         toetsen = [OP] * 4 + [" ", RECHTS] * 4 + ["v", "v"]  # 4/8 → 2/4 → 1/2
-        with mock.patch.object(B.GELIJKWAARDIG, "maak", side_effect=[toon_vraag(), toon_vraag()]):
+        with mock.patch.object(B.GELIJKWAARDIG, "maak", vaste_vraag(B.GELIJKWAARDIG, [toon_vraag(), toon_vraag()])):
             scherm, app = self.speel([*naar(2), *toetsen, OK, OK, *STOP], opslag=o)  # fout: tweede kans, nog eens
         self.assertTrue(self.ergens(scherm, "Samengevoegd: 4/8 = 2/4"))
         rij = o.antwoorden(app.kind.id)[0]
@@ -216,7 +210,7 @@ class TestSchermen(Basis):
         v = Vraag(B.GELIJKWAARDIG.id, f"{B.GELIJKWAARDIG.id}:vereenvoudigen:18/24", "Vereenvoudig 18/24:", F(3, 4),
                   invoer="breuk", data={"soort": "vereenvoudigen", "t": 3, "n": 4, "f": 6, "vereenvoudigd": True,
                                         "onderwerp": "vereenvoudigen"})
-        with mock.patch.object(B.GELIJKWAARDIG, "maak", vaste_vraag(B.GELIJKWAARDIG, v)):
+        with mock.patch.object(B.GELIJKWAARDIG, "maak", vaste_vraag(B.GELIJKWAARDIG, [v] * 2)):
             scherm, app = self.speel([*naar(2), *"xx", OK, "\b", "\b", *"6/8", OK, *"6/8", OK, *STOP], opslag=o)
         self.assertTrue(self.ergens(scherm, "Typ een breuk"))
         rij = o.antwoorden(app.kind.id)[0]
@@ -231,7 +225,7 @@ class TestSchermen(Basis):
                   invoer="vergelijk", data={"soort": "ongelijknamig", "a": 2, "b": 3, "c": 3, "d": 5,
                                             "onderwerp": "ongelijknamig"},
                   model_na=B.balken_gelijknamig([F(2, 3), F(3, 5)]))
-        with mock.patch.object(B.VERGELIJKEN, "maak", vaste_vraag(B.VERGELIJKEN, v)):
+        with mock.patch.object(B.VERGELIJKEN, "maak", vaste_vraag(B.VERGELIJKEN, [v] * 2)):
             scherm, app = self.speel([*naar(3), "<", OK, *STOP], opslag=o)
         self.assertFalse(o.antwoorden(app.kind.id)[0]["juist"])
         self.assertTrue(self.ergens(scherm, "10/15 en 3/5 = 9/15"))

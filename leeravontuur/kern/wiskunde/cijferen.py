@@ -9,6 +9,7 @@ from ..getal import decimalen, fmt, fmt_groot, lees_getal
 from ..modellen import Rooster, Staartdeling, Stap, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from .getallen import AFK, NAAM, _getal
+from .les_regels import MetRegels
 
 D = Decimal
 
@@ -67,9 +68,16 @@ SPIEKBRIEF = [
 ]
 
 
-class _Cijferen(Onderwerp):
+class _Cijferen(MetRegels, Onderwerp):
     def spiekbrief(self):
         return SPIEKBRIEF
+
+    def les_soorten(self, p):
+        return ("natuurlijk",) + (("komma",) if p.get("decimalen") else ())
+
+    def les_parameters(self, p, soort):
+        """Een voorbeeld past op één scherm: hoogstens 3 cijfers voor de komma en 2 erna."""
+        return {**p, **{k: min(p[k], 3) for k in ("cijfers", "cijfers_a") if k in p}, "decimalen": min(p["decimalen"], 2)}
 
     def tip(self, v):
         return "Begin rechts. Druk F1 terwijl je in een vakje staat voor hulp bij die kolom."
@@ -77,6 +85,7 @@ class _Cijferen(Onderwerp):
 
 # ---- Foutenjager (0.48): een uitgewerkte som met één fout; in welke kolom ging het mis? ---------------------
 
+STEUN_FJ = "Reken zelf mee. Waar is jouw cijfer voor het eerst anders?"
 DENK_FJ = {"foutenjager_kolom": "bij de Foutenjager niet de eerste kolom gekozen die niet klopt"}
 
 
@@ -293,6 +302,9 @@ class Optellen(_MetFoutenjager):
     naam = "Cijferend optellen"
     spiek_kop = "OPTELLEN"
     omschrijving = "onder elkaar, met onthouden; Foutenjager"
+    les = {"natuurlijk": ("Met onthouden", "478 + 256"), "komma": ("Met een komma", "4,7 + 2,56")}
+    steun = {"natuurlijk": "Begin rechts. Is het 10 of meer? Wat schrijf je, en wat onthoud je?",
+             "komma": "Staan de komma's onder elkaar? Wat doe je met een lege plaats?", "foutenjager": STEUN_FJ}
     denkfouten = {"onthouden_vergeten": "onthouden vergeten bij het optellen", **DENK_FJ}
     vast = ("soort",)
 
@@ -417,6 +429,9 @@ class Aftrekken(_MetFoutenjager):
     naam = "Cijferend aftrekken"
     spiek_kop = "AFTREKKEN"
     omschrijving = "onder elkaar, met lenen; Foutenjager"
+    les = {"natuurlijk": ("Met lenen", "452 − 178"), "komma": ("Met een komma", "5,2 − 1,75")}
+    steun = {"natuurlijk": "Begin rechts. Is het bovenste cijfer groot genoeg? Bij wie leen je dan?",
+             "komma": "Staan de komma's onder elkaar? Wat doe je met een lege plaats?", "foutenjager": STEUN_FJ}
     denkfouten = {"kleinste_van_grootste": "per kolom de kleinste van de grootste afgetrokken",
                   "lenen_vergeten": "geleend, maar de kolom links niet 1 kleiner gemaakt", **DENK_FJ}
     vast = ("soort",)
@@ -533,11 +548,20 @@ def maal_rij(A, cijfer, r):
     return uit
 
 
+def zonder_komma(d):
+    """(A, B, cijfers na de komma samen) van een × met data d: 1,47 × 2,3 → 147, 23, 3."""
+    a, b = D(d["a"]), D(d["b"])
+    return int(a.scaleb(_decimalen(a))), int(b.scaleb(_decimalen(b))), _decimalen(a) + _decimalen(b)
+
+
 class Vermenigvuldigen(_Cijferen):
     id = "wiskunde.cijferen.vermenigvuldigen"
     naam = "Cijferend vermenigvuldigen"
     spiek_kop = "VERMENIGVULDIGEN"
     omschrijving = "onder elkaar, ook met 2 cijfers en kommagetallen"
+    les = {"natuurlijk": ("Zonder komma", "147 × 23"), "komma": ("Met een komma", "1,47 × 2,3")}
+    steun = {"natuurlijk": "Begin rechts. Wat schrijf je, en wat onthoud je? Hoe begint de tweede rij?",
+             "komma": "Reken eerst zonder komma. Hoeveel cijfers na de komma zijn er samen?", "foutenjager": STEUN_FJ}
     denkfouten = {"niet_opgeschoven": "de tweede rij niet opgeschoven (de 0 vergeten)",
                   "komma_product": "de komma op de verkeerde plaats in het product", **DENK_FJ_STAP}
     vast = ("soort",)
@@ -574,9 +598,7 @@ class Vermenigvuldigen(_Cijferen):
         return Vraag(self.id, f"{self.id}:{ta}x{tb}", f"{ta} × {tb} =", a * b, data=d, invoer="rooster", model=model)
 
     def ABr(self, v):
-        a, b = D(v.data["a"]), D(v.data["b"])
-        A, B = int(a.scaleb(_decimalen(a))), int(b.scaleb(_decimalen(b)))
-        return A, B, _decimalen(a) + _decimalen(b)
+        return zonder_komma(v.data)
 
     def tip(self, v):
         return FJ_STAP_TIP if v.data.get("soort") == "foutenjager" else super().tip(v)
@@ -758,6 +780,10 @@ class Delen(_Cijferen):
     lang = True
     spiek_kop = "STAARTDELING"
     omschrijving = "stap voor stap: deel, maal, min, neer"
+    les = {("rest", "opgaand"): ("Stap voor stap", "174 : 3"), "komma": ("Verder na de komma", "17 : 2 = 8,5")}
+    _STEUN = "Deel, maal, min, haal neer. Is de rest kleiner dan de deler?"
+    steun = {"rest": _STEUN, "opgaand": _STEUN, "komma": "Deel, maal, min, haal neer. Wanneer zet je de komma in de uitkomst?",
+             "foutenjager": STEUN_FJ}
     denkfouten = {"staart_te_veel": "bij de staartdeling te veel keer geschat",
                   "staart_te_weinig": "bij de staartdeling te weinig keer geschat (rest te groot)",
                   "staart_maal": "een maalfout in de staartdeling", "staart_min": "een aftrekfout in de staartdeling",
@@ -794,6 +820,13 @@ class Delen(_Cijferen):
              "onderwerp": {"rest": "met rest", "opgaand": "zonder rest", "komma": "kommagetal"}[soort]}
         return Vraag(self.id, f"{self.id}:{fmt(deeltal)}:{deler}", f"{fmt(deeltal)} : {deler} =", quotient, data=d,
                      invoer="staart", model=model, verwacht_tekst=toon)
+
+    def les_soorten(self, p):
+        return ("rest" if p["rest"] else "opgaand",) + (("komma",) if p["decimalen"] else ())
+
+    def les_parameters(self, p, soort):
+        """Hoogstens 3 cijfers in het quotiënt: meer stappen passen niet op één scherm."""
+        return {**p, "cijfers": 2 if soort == "komma" else 3, "decimalen": min(p["decimalen"], 1)}
 
     def stap_fout(self, v, stap, gegeven):
         return staart_fout(stap, gegeven, v.model.deler)

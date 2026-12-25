@@ -11,10 +11,10 @@ from leeravontuur.kern.wiskunde import getallen as G
 from leeravontuur.terminal import modellen as M
 
 try:
-    from .test_schermen import ESC, OK, Basis, naar_spiekbrief
+    from .test_schermen import ESC, OK, Basis, naar_spiekbrief, vaste_vraag
     from .test_schermen import naar as naar_onderwerp
 except ImportError:
-    from test_schermen import ESC, OK, Basis, naar_spiekbrief
+    from test_schermen import ESC, OK, Basis, naar_spiekbrief, vaste_vraag
     from test_schermen import naar as naar_onderwerp
 
 D = Decimal
@@ -253,7 +253,7 @@ class TestSchermen(Basis):
 
     def test_aanduiden_met_inzoomen(self):
         o = self.opslag(("Test", "5"))
-        with mock.patch.object(G.GETALLENLIJN, "maak", side_effect=[aanduid_vraag(), aanduid_vraag()]):
+        with mock.patch.object(G.GETALLENLIJN, "maak", vaste_vraag(G.GETALLENLIJN, [aanduid_vraag(), aanduid_vraag()])):
             scherm, app = self.speel([*NAAR_LIJN, RECHTS, RECHTS, RECHTS, "+", *[RECHTS] * 7, OK, ESC, ESC, ESC,
                                       ESC, ESC, ESC], opslag=o)
         rijen = o.antwoorden(app.kind.id)
@@ -265,7 +265,7 @@ class TestSchermen(Basis):
 
     def test_klikken_en_niet_ingezoomd(self):
         o = self.opslag(("Test", "5"))
-        with mock.patch.object(G.GETALLENLIJN, "maak", side_effect=[aanduid_vraag(), aanduid_vraag()]):
+        with mock.patch.object(G.GETALLENLIJN, "maak", vaste_vraag(G.GETALLENLIJN, [aanduid_vraag(), aanduid_vraag()])):
             scherm, app = self.speel([*NAAR_LIJN, ("klik_op", ("lijn", 4)), OK, OK, ESC, ESC, ESC, ESC, ESC, ESC], opslag=o)
         rijen = o.antwoorden(app.kind.id)
         self.assertEqual(rijen[0]["gegeven"], "24")
@@ -275,7 +275,7 @@ class TestSchermen(Basis):
 
     def test_uitzoomen(self):
         o = self.opslag(("Test", "5"))
-        with mock.patch.object(G.GETALLENLIJN, "maak", side_effect=[aanduid_vraag(), aanduid_vraag()]):
+        with mock.patch.object(G.GETALLENLIJN, "maak", vaste_vraag(G.GETALLENLIJN, [aanduid_vraag(), aanduid_vraag()])):
             scherm, app = self.speel([*NAAR_LIJN, RECHTS, RECHTS, "+", "-", RECHTS, OK, OK, ESC, ESC, ESC, ESC, ESC, ESC],
                                      opslag=o)
         self.assertEqual(o.antwoorden(app.kind.id)[0]["gegeven"], "23")
@@ -286,7 +286,7 @@ class TestSchermen(Basis):
                         "ja" if n % 9 == 0 else "nee", invoer="janee",
                         data={"soort": "deelbaar", "deler": 9, "n": n, "onderwerp": "deelbaar door 9"})
                   for n in (2853, 2854, 18)]
-        with mock.patch.object(G.DEELBAARHEID, "maak", side_effect=vragen):
+        with mock.patch.object(G.DEELBAARHEID, "maak", vaste_vraag(G.DEELBAARHEID, vragen)):
             scherm, app = self.speel([*naar_onderwerp(G.DEELBAARHEID), *"misschien", OK,
                                       *"\b" * 9, *"ja", OK, OK, *"ja", OK, OK, ESC, ESC, ESC, ESC, ESC, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Typ ja of nee."))

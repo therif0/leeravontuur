@@ -7,9 +7,9 @@ from unittest import mock
 from leeravontuur.kern.catalogus import ONDERWERPEN
 
 try:
-    from .test_schermen import ESC, F1, OK, Basis, naar
+    from .test_schermen import ESC, F1, OK, Basis, naar, vaste_vraag
 except ImportError:
-    from test_schermen import ESC, F1, OK, Basis, naar
+    from test_schermen import ESC, F1, OK, Basis, naar, vaste_vraag
 
 STOP = [ESC] * 7
 
@@ -32,7 +32,7 @@ class TestDeHeleTip(Basis):
     def tip_op_scherm(self, oid, menu, jaar, zoek, toetsen, einde):
         v = vraag(oid, jaar, zoek)
         o = self.opslag(("Test", jaar))
-        with mock.patch.object(ONDERWERPEN[oid], "maak", side_effect=[v] * 5):
+        with mock.patch.object(ONDERWERPEN[oid], "maak", vaste_vraag(ONDERWERPEN[oid], [v] * 5)):
             scherm, _ = self.speel([*naar(menu), *toetsen, *STOP], opslag=o)
         begin = ONDERWERPEN[oid].tip(v)[:30]
         met_tip = [b for b in scherm.beelden if begin in b]
@@ -65,7 +65,7 @@ class TestDeHeleUitleg(Basis):
     def test_de_klok_zetten_fout(self):
         v = vraag("wiskunde.eenheden.klok", "6", "wijzers")
         o = self.opslag(("Test", "6"))
-        with mock.patch.object(ONDERWERPEN["wiskunde.eenheden.klok"], "maak", side_effect=[v] * 5):
+        with mock.patch.object(ONDERWERPEN["wiskunde.eenheden.klok"], "maak", vaste_vraag(ONDERWERPEN["wiskunde.eenheden.klok"], [v] * 5)):
             scherm, _ = self.speel([*naar("wiskunde.tijd_geld_snelheid.klok"), OK, OK, *STOP], opslag=o)
         beeld = [b for b in scherm.beelden if "✘" in b][-1]
         self.assertIn("De korte wijzer staat bij", beeld)
@@ -76,7 +76,7 @@ class TestDeHeleUitleg(Basis):
         """Naast een hoge klok met een klad-kolom staat de uitleg naast de klok, niet in een vak van één rij "…"."""
         v = vraag("wiskunde.eenheden.klok", "6", "vroeger?")
         o = self.opslag(("Test", "6"))
-        with mock.patch.object(ONDERWERPEN["wiskunde.eenheden.klok"], "maak", side_effect=[v] * 5):
+        with mock.patch.object(ONDERWERPEN["wiskunde.eenheden.klok"], "maak", vaste_vraag(ONDERWERPEN["wiskunde.eenheden.klok"], [v] * 5)):
             scherm, _ = self.speel([*naar("wiskunde.tijd_geld_snelheid.klok"), "1", OK, "1", OK, *STOP], opslag=o)
         beeld = [b for b in scherm.beelden if "✘" in b][-1]
         self.assertIn("┤ Zo kan het ├", beeld)

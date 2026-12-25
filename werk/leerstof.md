@@ -7,7 +7,7 @@ voor het vervagen bij de andere 11, voor *Speel* en voor *Speel* bij de andere 1
 - **Nu:** *Kijk* en *Probeer* zijn gebouwd voor alle 12 onderwerpen (1.35.0 en 1.50.0), 15 lessen met een tekening die beweegt
   en oplicht (1.51.0). Fase 2 en 3 (vervagen) draaien bij alle 12 onderwerpen (1.39.0 en 1.54.0): het testkind deed het heel goed met *Slim × en :*.
   Fase 4, *Speel*, bij *Slim × en : (splitsen)* (1.55.0) en bij de andere 11 (1.57.0). **Gestopt:** kijken wat het testkind ermee doet.
-- **Fase 5:** "actie" voor alle delen (25/12), na elkaar, zonder stop. 5a = 1.61.1. 5b = 1.62.0. 5c loopt: 1.63.0 = 7 van de 17.
+- **Fase 5:** "actie" voor alle delen (25/12), na elkaar, zonder stop. 5a = 1.61.1. 5b = 1.62.0. 5c = 1.63.0 en 1.64.0. Daarna 5d.
 - **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/tekeningen/`, `terminal/tekening.py`,
   `Onderwerp.les_tekening` (de tekeningen); `kern/vervagen.py`, `Onderwerp.steun` (fase 2);
   `tests/test_les.py`, `tests/test_tekeningen.py`, `tests/test_vervagen.py`.
@@ -217,7 +217,13 @@ vrij kleuren. Elke vraag van Spelling bewaart nu al welke regel ze oefent.
   *Breuk en kommagetal*, *Procent, breuk en kommagetal*. De regels staan in `kern/wiskunde/les_regels.py`.
 - Wat je op een tekening afleest (een balk, een getallenlijn), krijgt geen uitwerking in regels: daar staat het gewone blad, dan het geheugensteuntje, dan dicht.
 - Geen *Speel*: dat kan later.
-- Nog te doen: *Plaatswaarde*, *Getallenkennis*, *Deelbaarheid*, *Getallenlijn*, *Tafels*, *Verhoudingen* en de 4 van *Cijferen*.
+
+### 5c: tweede deel gebouwd (1.64.0)
+- *Plaatswaarde*, *Getallenkennis*, *Deelbaarheid*, *Getallenlijn* (`les_getallen.py`), *Tafels*, *Verhoudingen* en de 4 van *Cijferen* (`les_bewerkingen.py`).
+- Een voorbeeld heeft hoogstens 7 regels. Bij *Cijferen* zijn de getallen in een voorbeeld daarom kleiner dan in de oefening (`les_parameters`).
+- Het voorbeeld naast een vraag heeft dezelfde vorm als de vraag (`les_vorm`). "Verklapt het antwoord niet" gaat voor.
+- Geen regels, wel een geheugensteuntje: de spin, *som/product*, het verhaaltje bij de tafels, de Foutenjager en wat je op een tekening afleest.
+- Bij *Cijferen* neemt het rooster veel plaats in: de leerstof staat er alleen op een groot scherm onder de vraag.
 
 ### 5 vormen
 | Vorm | Onderwerpen | Hoe vervaagt ze? | Kijk en Probeer |

@@ -79,6 +79,12 @@ def leerstof_vak(vak):
     return [str(vakken.index(vak) + 1)] if len(vakken) > 1 else []
 
 
+def vaste_vraag(o, vragen):
+    """`maak` die om de beurt deze vragen geeft, behalve voor het voorbeeld in de Leerstof (dat vraagt een soort)."""
+    echt, rij = o.maak, iter(vragen)
+    return lambda *a, **k: echt(*a, **k) if k.get("data") else next(rij)
+
+
 class Basis(unittest.TestCase):
     vangnet = False  # na 3 eerste fouten vraagt het programma "al geleerd?" (terminal/nog_niet.py); hier uit, zodat een test
     # die met opzet fout antwoordt, over haar eigen onderwerp gaat. tests/test_niet_geleerd.py zet het aan.

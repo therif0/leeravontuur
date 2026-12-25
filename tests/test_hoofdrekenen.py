@@ -14,9 +14,9 @@ from leeravontuur.kern.wiskunde import hoofdrekenen as H
 from leeravontuur.terminal.schermen.snelrekenen import Snelrekenen
 
 try:
-    from .test_schermen import ESC, OK, Basis, hm, naar
+    from .test_schermen import ESC, OK, Basis, hm, naar, vaste_vraag
 except ImportError:
-    from test_schermen import ESC, OK, Basis, hm, naar
+    from test_schermen import ESC, OK, Basis, hm, naar, vaste_vraag
 
 
 def reken(tekst):
@@ -125,7 +125,7 @@ class TestSchermen(Basis):
         antwoorden = []
         for i in range(1, 11):
             antwoorden += [*str(7 * i), OK, OK] if i != 6 else [*"41", OK, *"41", OK, OK]  # fout: tweede kans
-        with mock.patch.object(H.TAFELS, "maak", side_effect=vragen):
+        with mock.patch.object(H.TAFELS, "maak", vaste_vraag(H.TAFELS, vragen)):
             scherm, app = self.speel([*naar(H.TAFELS, "Enter"), *antwoorden,
                                       ESC, ESC, ESC, ESC, ESC, ESC], opslag=o)
         rijen = o.antwoorden(app.kind.id)

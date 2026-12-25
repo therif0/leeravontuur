@@ -16,11 +16,11 @@ from leeravontuur.terminal.scherm import BACKSPACE, Scherm
 
 try:
     from .hulp import staat_in
-    from .test_schermen import ESC, F1, OK, Basis, naar_spiekbrief
+    from .test_schermen import ESC, F1, OK, Basis, naar_spiekbrief, vaste_vraag
     from .test_schermen import naar as naar_onderwerp
 except ImportError:
     from hulp import staat_in
-    from test_schermen import ESC, F1, OK, Basis, naar_spiekbrief
+    from test_schermen import ESC, F1, OK, Basis, naar_spiekbrief, vaste_vraag
     from test_schermen import naar as naar_onderwerp
 
 D = Decimal
@@ -477,18 +477,18 @@ class TestSchermen(Basis):
     def test_maal_makkelijk_en_normaal(self):
         """#19 op het scherm: het niveau komt tot bij het rooster."""
         o = self.opslag(("Test", "5"))
-        with mock.patch.object(C.VERMENIGVULDIGEN, "maak", side_effect=[maal_vraag(), maal_vraag()]):
+        with mock.patch.object(C.VERMENIGVULDIGEN, "maak", vaste_vraag(C.VERMENIGVULDIGEN, [maal_vraag(), maal_vraag()])):
             scherm, _ = self.speel([*naar_onderwerp(C.ALLE[2], niveau="1"), *"511", TAB, *STOP], opslag=o)
         self.assertTrue(self.ergens(scherm, "Onthoud: eerst × de eenheden, dan × de tientallen"))
         self.assertTrue(self.ergens(scherm, "Rij 2: je rekent nu × de tientallen"))
-        with mock.patch.object(C.VERMENIGVULDIGEN, "maak", side_effect=[maal_vraag(), maal_vraag()]):
+        with mock.patch.object(C.VERMENIGVULDIGEN, "maak", vaste_vraag(C.VERMENIGVULDIGEN, [maal_vraag(), maal_vraag()])):
             scherm, _ = self.speel([*naar(3), *"411", TAB, F1, *STOP], opslag=o)
         self.assertTrue(self.ergens(scherm, "Hé, je hebt een redeneringsfout in rij 1 (23 × 5)."))
         self.assertFalse(self.ergens(scherm, "Rij 2: je rekent nu"))
 
     def test_optellen_in_rooster(self):
         o = self.opslag(("Test", "5"))
-        with mock.patch.object(C.OPTELLEN, "maak", side_effect=[optel_vraag(), optel_vraag()]):
+        with mock.patch.object(C.OPTELLEN, "maak", vaste_vraag(C.OPTELLEN, [optel_vraag(), optel_vraag()])):
             scherm, app = self.speel([*naar(1), F1, *"234", OK, *STOP], opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
         self.assertTrue(rij["juist"])
@@ -499,7 +499,7 @@ class TestSchermen(Basis):
     def test_onthouden_vergeten_en_onthoudrij(self):
         o = self.opslag(("Test", "5"))
         # eerst een 1 in de onthouden-rij (↑, ←, 1), dan terug naar de uitkomst en 422 typen
-        with mock.patch.object(C.OPTELLEN, "maak", side_effect=[optel_vraag(), optel_vraag()]):
+        with mock.patch.object(C.OPTELLEN, "maak", vaste_vraag(C.OPTELLEN, [optel_vraag(), optel_vraag()])):
             scherm, app = self.speel([*naar(1), curses.KEY_UP, curses.KEY_LEFT, "1", curses.KEY_DOWN, RECHTS, RECHTS,
                                       *"224", OK, *STOP], opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
@@ -508,7 +508,7 @@ class TestSchermen(Basis):
 
     def test_leeg_vakje(self):
         o = self.opslag(("Test", "5"))
-        with mock.patch.object(C.OPTELLEN, "maak", side_effect=[optel_vraag(), optel_vraag()]):
+        with mock.patch.object(C.OPTELLEN, "maak", vaste_vraag(C.OPTELLEN, [optel_vraag(), optel_vraag()])):
             scherm, app = self.speel([*naar(1), "2", " ", "4", OK, *STOP], opslag=o)
         self.assertTrue(self.ergens(scherm, "leeg vakje"))
         self.assertEqual(o.antwoorden(app.kind.id), [])
@@ -516,7 +516,7 @@ class TestSchermen(Basis):
     def test_vermenigvuldigen_met_rijen_en_klik(self):
         o = self.opslag(("Test", "5"))
         # rij 1 = 115, Tab, rij 2 = 920, Tab, uitkomst 1035 (de laatste via een klik op het vakje rechts)
-        with mock.patch.object(C.VERMENIGVULDIGEN, "maak", side_effect=[maal_vraag(), maal_vraag()]):
+        with mock.patch.object(C.VERMENIGVULDIGEN, "maak", vaste_vraag(C.VERMENIGVULDIGEN, [maal_vraag(), maal_vraag()])):
             scherm, app = self.speel([*naar(3), *"511", TAB, *"029", ("klik_op", ("cel", 2, 3)), *"5301", OK, *STOP],
                                      opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
@@ -528,7 +528,7 @@ class TestSchermen(Basis):
         v = Vraag(C.VERMENIGVULDIGEN.id, f"{C.VERMENIGVULDIGEN.id}:2,5x3", "2,5 × 3 =", D("7.5"), invoer="rooster",
                   model=Rooster("×", ["2,5", "3"], 3, 0, ["uitkomst"], ["7,5"], komma_zelf=True),
                   data={"op": "×", "a": "2.5", "b": "3", "soort": "komma", "onderwerp": "kommagetallen"})
-        with mock.patch.object(C.VERMENIGVULDIGEN, "maak", side_effect=[v, v]):
+        with mock.patch.object(C.VERMENIGVULDIGEN, "maak", vaste_vraag(C.VERMENIGVULDIGEN, [v, v])):
             scherm, app = self.speel([*naar(3), *"57", RECHTS, ",", OK, *STOP], opslag=o)
         self.assertEqual(o.antwoorden(app.kind.id)[0]["gegeven"], "7,5")
 
@@ -536,7 +536,7 @@ class TestSchermen(Basis):
         o = self.opslag(("Test", "5"))
         stappen = ["6", "42", "3", "32", "4", "28", "4"]
         toetsen = [t for st in stappen for t in (*st, OK)]
-        with mock.patch.object(C.DELEN, "maak", side_effect=[staart_vraag(), staart_vraag()]):
+        with mock.patch.object(C.DELEN, "maak", vaste_vraag(C.DELEN, [staart_vraag(), staart_vraag()])):
             scherm, app = self.speel([*naar_onderwerp(C.DELEN, niveau="1"), *toetsen, *STOP], opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
         self.assertTrue(rij["juist"])
@@ -549,7 +549,7 @@ class TestSchermen(Basis):
         """#17: Normaal = alleen de soort stap, typen in de staartdeling zelf, neer = spatie (met de stippellijn)."""
         o = self.opslag(("Test", "5"))
         toetsen = [*"6", OK, *"42", OK, *"3", OK, " ", *"4", OK, *"28", OK, *"4", OK]
-        with mock.patch.object(C.DELEN, "maak", side_effect=[staart_vraag(), staart_vraag()]):
+        with mock.patch.object(C.DELEN, "maak", vaste_vraag(C.DELEN, [staart_vraag(), staart_vraag()])):
             scherm, app = self.speel([*naar(4), *toetsen, *STOP], opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
         self.assertEqual((rij["juist"], rij["gegeven"]), (1, "64 rest 4"))
@@ -596,7 +596,7 @@ class TestSchermen(Basis):
         o = self.opslag(("Test", "5"))
         toetsen = ["r", *"42", TAB, curses.KEY_RIGHT, *"32", TAB, *"28", TAB, curses.KEY_RIGHT, "4",
                    *[curses.KEY_UP] * 4, *"64", OK]
-        with mock.patch.object(C.DELEN, "maak", side_effect=[staart_vraag(), staart_vraag()]):
+        with mock.patch.object(C.DELEN, "maak", vaste_vraag(C.DELEN, [staart_vraag(), staart_vraag()])):
             scherm, app = self.speel([*naar_onderwerp(C.DELEN, niveau="3"), *toetsen, *STOP], opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
         self.assertEqual((rij["juist"], rij["gegeven"]), (1, "64 rest 4"))
@@ -608,7 +608,7 @@ class TestSchermen(Basis):
         """Fout: de eerste fout op papier staat met ✘ en in de uitleg; bewaard met de diagnose."""
         o = self.opslag(("Test", "5"))
         toetsen = ["r", *"42", TAB, curses.KEY_RIGHT, *"31", TAB, *"21", TAB, *"10", *[curses.KEY_UP] * 4, *"63", OK]
-        with mock.patch.object(C.DELEN, "maak", side_effect=[staart_vraag(), staart_vraag()]):
+        with mock.patch.object(C.DELEN, "maak", vaste_vraag(C.DELEN, [staart_vraag(), staart_vraag()])):
             scherm, app = self.speel([*naar_onderwerp(C.DELEN, niveau="4"), *toetsen, *STOP], opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
         self.assertEqual((rij["juist"], rij["diagnose"], rij["gegeven"]), (0, "staart_neer", "63 rest 10"))
@@ -647,7 +647,7 @@ class TestSchermen(Basis):
         o = self.opslag(("Test", "5"))
         stappen = ["7", "6", "42", "3", "32", "4", "28", "4"]  # eerst 7 (te veel), daarna juist
         toetsen = [t for st in stappen for t in (*st, OK)]
-        with mock.patch.object(C.DELEN, "maak", side_effect=[staart_vraag(), staart_vraag()]):
+        with mock.patch.object(C.DELEN, "maak", vaste_vraag(C.DELEN, [staart_vraag(), staart_vraag()])):
             scherm, app = self.speel([*naar_onderwerp(C.DELEN, niveau="1"), *toetsen, *STOP], opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
         self.assertFalse(rij["juist"])
@@ -657,12 +657,12 @@ class TestSchermen(Basis):
     def test_plaatswaarden_onthouden(self):
         """#18: p bij de eerste vraag; de volgende vraag en een nieuwe start hebben ze ook (per kind bewaard)."""
         o = self.opslag(("Test", "5"))
-        with mock.patch.object(C.OPTELLEN, "maak", side_effect=[optel_vraag()] * 3):
+        with mock.patch.object(C.OPTELLEN, "maak", vaste_vraag(C.OPTELLEN, [optel_vraag()] * 3)):
             scherm, app = self.speel([*naar(1), "p", *"234", OK, OK, ESC], opslag=o)
         self.assertTrue(o.instellingen_van(app.kind.id).plaatswaarden)
         vragen = [b for b in scherm.beelden if staat_in(b, "347 + 85") and "Plaatswaarden aan" not in b]
         self.assertIn("◂ je staat bij de E (eenheden)", vragen[-1])  # de tweede vraag: meteen aan
-        with mock.patch.object(C.OPTELLEN, "maak", side_effect=[optel_vraag()] * 2):
+        with mock.patch.object(C.OPTELLEN, "maak", vaste_vraag(C.OPTELLEN, [optel_vraag()] * 2)):
             scherm, _ = self.speel([*naar(1), ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "D  H  T  E  ◂ je staat bij de E"))
 

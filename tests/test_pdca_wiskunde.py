@@ -16,10 +16,10 @@ from leeravontuur.terminal.oefenscherm import OefenScherm
 
 try:
     from .test_cijferen import STOP, naar
-    from .test_schermen import F1, Basis
+    from .test_schermen import F1, Basis, vaste_vraag
 except ImportError:
     from test_cijferen import STOP, naar
-    from test_schermen import F1, Basis
+    from test_schermen import F1, Basis, vaste_vraag
 
 
 def drie_termen():
@@ -36,7 +36,7 @@ class TestTipGaatVoor(Basis):
 
     def test_de_hele_tip_bij_cijferen(self):
         o = self.opslag(("Test", "5"))
-        with mock.patch.object(C.OPTELLEN, "maak", side_effect=[drie_termen(), drie_termen()]):
+        with mock.patch.object(C.OPTELLEN, "maak", vaste_vraag(C.OPTELLEN, [drie_termen(), drie_termen()])):
             scherm, _ = self.speel([*naar(1), "0", F1, *STOP], opslag=o)
         laatste_tip = next(b for b in reversed(scherm.beelden) if "Kolom T:" in b)
         self.assertIn("onthoud", laatste_tip)

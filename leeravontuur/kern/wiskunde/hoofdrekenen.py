@@ -32,8 +32,15 @@ def _plaats(k):
 
 # ---- tafels ---------------------------------------------------------------------------
 
-class Tafels(Onderwerp):
+class Tafels(MetRegels, Onderwerp):
     id = "wiskunde.hoofdrekenen.tafels"
+    les = {"tafel": ("Een tafel uitrekenen", "9 × 7 = 63"), "rest": ("Delen met rest", "44 : 6 = 7 rest 2"),
+           "volgorde": ("De rekenvolgorde", "20 + 3 × 4")}
+    steun = {"tafel": "Welke tafel ken je al? Reken van daaruit verder.",
+             "rest": "Welk getal van de tafel past er nog net in? Wat blijft er dan over?",
+             "namen": "Welke bewerking hoort bij dit woord: +, −, × of : ?",
+             "volgorde": "Staan er haakjes? Is er een maal of een gedeeld door?",
+             "verhaal": "Zijn er groepjes van evenveel, of wordt er iets verdeeld?"}
     naam = "Maal- en deeltafels"
     spiek_kop = "TAFELS"
     omschrijving = "de tafels, delen met rest, rekenvolgorde"

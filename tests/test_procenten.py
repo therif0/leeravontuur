@@ -12,10 +12,10 @@ from leeravontuur.kern.onderwerp import Vraag
 from leeravontuur.kern.wiskunde import procenten as P
 
 try:
-    from .test_schermen import ESC, OK, Basis, naar_spiekbrief
+    from .test_schermen import ESC, OK, Basis, naar_spiekbrief, vaste_vraag
     from .test_schermen import naar as naar_onderwerp
 except ImportError:
-    from test_schermen import ESC, OK, Basis, naar_spiekbrief
+    from test_schermen import ESC, OK, Basis, naar_spiekbrief, vaste_vraag
     from test_schermen import naar as naar_onderwerp
 
 D = Decimal
@@ -138,7 +138,7 @@ class TestSchermen(Basis):
         o = self.opslag(("Test", "5"))
         # 3 volle rijen (r), dan 3 vakjes met spatie en 2 met een klik → 35
         toetsen = ["r", NEER, "r", NEER, "r", NEER, " ", RECHTS, " ", RECHTS, " ", ("klik_op", ("vak", 33)), ("klik_op", ("vak", 34))]
-        with mock.patch.object(P.VELD, "maak", side_effect=[kleur_vraag(), kleur_vraag()]):
+        with mock.patch.object(P.VELD, "maak", vaste_vraag(P.VELD, [kleur_vraag(), kleur_vraag()])):
             scherm, app = self.speel([*naar(1), *toetsen, OK, *STOP], opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
         self.assertEqual(rij["gegeven"], "35 %")
@@ -148,7 +148,7 @@ class TestSchermen(Basis):
     def test_rij_met_klik_en_weer_leeg(self):
         o = self.opslag(("Test", "5"))
         toetsen = [("klik_op", ("rij", 0)), ("klik_op", ("rij", 1)), ("klik_op", ("rij", 1))]  # rij 1 vol, rij 2 vol en weer leeg
-        with mock.patch.object(P.VELD, "maak", side_effect=[kleur_vraag(), kleur_vraag()]):
+        with mock.patch.object(P.VELD, "maak", vaste_vraag(P.VELD, [kleur_vraag(), kleur_vraag()])):
             scherm, app = self.speel([*naar(1), *toetsen, OK, OK, *STOP], opslag=o)
         self.assertEqual(o.antwoorden(app.kind.id)[0]["gegeven"], "10 %")
 
