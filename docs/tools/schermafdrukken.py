@@ -40,7 +40,7 @@ Ik vond het de leukste uitstap van het jaar."""   # een ingeleverde tekst van Mi
 
 BASIS = ["#000000", "#cd3131", "#0dbc79", "#e5e510", "#2472c8", "#bc3fbc", "#11a8cd", "#e5e5e5",
          "#666666", "#f14c4c", "#23d18b", "#f5f543", "#3b8eea", "#d670d6", "#29b8db", "#ffffff"]
-VOOR, ACHTER = "#d4d4d4", "#1e1e1e"  # de standaardkleuren van de terminal
+VOOR, ACHTER = "#d0d0d0", "#121212"  # tekst en achtergrond van het programma (terminal/thema.py)
 CW, CH, LETTER = 9, 18, 15           # breedte en hoogte van een teken, lettergrootte
 RAND = 8
 
@@ -132,7 +132,7 @@ def naar_svg(raster, titel=""):
             eind = x
             while eind < len(rij) and rij[eind][2] == bg:
                 eind += 1
-            if bg:
+            if bg and bg != ACHTER:
                 uit.append(f'<rect x="{RAND + x * CW}" y="{top}" width="{(eind - x) * CW}" height="{CH}" fill="{bg}"/>')
             x = eind
         for x, (ch, fg, *_rest) in enumerate(rij):  # blokjes (de pixel-avatar) als rechthoeken

@@ -137,6 +137,8 @@ class TestLogboek(unittest.TestCase):
     def test_vraag_kort(self):
         self.assertEqual(rapporten.vraag_kort("7 × 8 = ?", "54"), "7 × 8 = 54")
         self.assertEqual(rapporten.vraag_kort("Hoe groot is de omtrek? ?", "1"), "Hoe groot is de omtrek? → 1")
+        self.assertEqual(rapporten.vraag_kort("Kleur 30 % van het honderdveld. ?", "30 vakjes"),
+                         "Kleur 30 % van het honderdveld. → 30 vakjes")
         self.assertEqual(rapporten.vraag_kort("9,7 ha = ? m²", "9700"), "9,7 ha = ? m² → 9700")
 
     def test_vraag_netjes_en_te_lang(self):

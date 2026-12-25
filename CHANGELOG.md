@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.58.0 — Leesbaar in elke terminal
+- **In een licht of gekleurd venster tekent Zevenmijl nu zijn eigen donkere achtergrond.** Vroeger kreeg het de kleuren van je terminal: in een wit venster was geel bijna niet te lezen, en stond er met *hoog contrast* wit op
+  wit. Is je terminal al zwart of donker, dan blijft haar achtergrond zoals ze is. Alleen *geen kleur* volgt nog je terminal.
+- **Beter te lezen kleuren:** rood is lichter, de grijze hulpregels ook, en in *hoog contrast* zijn ze gewoon wit. *Lijdend voorwerp* staat in de kleurenblinde thema's niet meer wit op groen.
+  In het Frans is *la* nu roze, zodat het niet op *fout* lijkt.
+- **Nog niet juist** begint nu overal met ✘, en *Typ eerst je antwoord* met !. Zo hangt het nooit alleen van de kleur af.
+- `Esc` staat onderaan altijd als laatste. Bij een lijst die verder loopt, staat overal *▼ meer*. Een korte tekst begint na een lege rij, zoals een menu.
+- Ouder/leraar › Antwoorden: geen los vraagteken meer achter een opdracht (*Kleur 30 % van het honderdveld.*).
+
 ## 1.57.2 — Een voorbeeld of een tip verklapt het antwoord niet meer
 - **Een voorbeeld is nooit meer toevallig het antwoord.** Bij *Wat is de schaal? (typ bv. 1:500)* was 1:500 soms juist, en bij *Waar ligt de schat? Typ bv. C4* lag hij soms op C4. Dat geldt nu
   overal: in de vraag, in de regel onder het antwoordvak en in de melding als je antwoord niet te lezen is.

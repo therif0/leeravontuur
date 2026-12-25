@@ -1,6 +1,10 @@
 # Ontwerpcontrole: eenheid en gebruik van het scherm
 
-**Status:** voorstel (25/12/2026). Wacht op de keuzes van de ontwikkelaar.
+**Status:** in aanbouw (25/12/2026: "action, starting with readability"; de volgorde kiest Claude).
+**Nu:** 1.58.0 = A + F (branch `leesbaar`), 1.58.1 = B (`vraagscherm`), dan C, D. E wacht op [ouder-en-leraar.md](ouder-en-leraar.md). Daarna F12 ([melden.md](melden.md)).
+
+**Hervatten:** elke versie op een eigen branch bovenop de vorige; de schermafdrukken in één keer na D.
+- De ontwikkelaar (25/12): een terminal die al zwart is, krijgt geen eigen achtergrond; wat een terminal moet kunnen, staat in `docs/handleiding/opties.md`.
 
 ## Waarom
 De ontwikkelaar (25/12): een laatste blik op het uiterlijk: is alles één geheel, en gebruiken we het scherm goed?

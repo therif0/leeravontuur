@@ -25,6 +25,15 @@ meteen als dat kind aan het oefenen is. Kies een regel met `↑` `↓` en druk E
 Dezelfde keuzes bestaan ook als **startargument** voor één keer (bv. `--ascii`, `--kleurenblind`); die worden niet
 bewaard en gaan voor zolang het programma loopt. Zie [Startargumenten](startargumenten.md).
 
+## Welke terminal?
+
+Zevenmijl werkt in elke gewone terminal van Windows of Linux: minstens 120 × 30 tekens, UTF-8 en liefst 256 kleuren. Is je terminal zwart of donker, dan houdt ze haar achtergrond. Is ze
+wit, groen of een andere kleur, dan tekent Zevenmijl zijn eigen donkere achtergrond, zodat alles leesbaar blijft. Op Windows doet het dat altijd: daar kan het de kleur niet opvragen. Alleen het smalle randje rond de tekst houdt de kleur van de terminal.
+
+- Kies **geen kleur** als je de kleuren van je eigen terminal wil houden.
+- Een oude terminal met 8 kleuren werkt ook, maar zonder achtergrond achter de avatar, en met minder verschil tussen de kleuren.
+- Kan een terminal geen lijnen en symbolen tonen, zet dan **Eenvoudige tekens** aan.
+
 ## De thema's naast elkaar
 
 Zo ziet hetzelfde scherm eruit in elk thema (een fout antwoord op de breukbalk):

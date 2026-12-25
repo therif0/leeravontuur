@@ -155,6 +155,10 @@ class Scherm:
         """(Opnieuw) het thema, de ASCII-terugval en de muis instellen volgens de instellingen."""
         self.ascii = tekens.ascii_nodig() if self.inst.ascii is None else self.inst.ascii
         self.c = thema.maak(self.inst.thema, self.kleuren)
+        try:
+            self.win.bkgd(" ", self.c[""])  # de eigen achtergrond, ook waar niets staat (thema.py)
+        except (curses.error, AttributeError):
+            pass
         self.muis = False
         self.windows = sys.platform == "win32" and not getattr(self.win, "nep", False)   # een test ziet overal hetzelfde beeld
         if getattr(self.win, "nep", False):
@@ -264,12 +268,20 @@ class Scherm:
         """knoppen = [(toets, uitleg, actie)]; elke knop is klikbaar en doet hetzelfde als de toets."""
         h, w = self.win.getmaxyx()
         self.put(h - 1, 0, " " * w, "voet")
+        def breed(knop):
+            return len(knop[0]) + 2 + (1 + len(knop[1]) if knop[1] else 0)
+        weg = [k for k in knoppen if k[0] == "Esc"]  # Esc staat altijd als laatste, en valt nooit weg
+        grens, x, past = w - 1 - sum(breed(k) + 2 for k in weg), 1, []
+        for knop in knoppen:
+            if knop not in weg:
+                if x + breed(knop) > grens:
+                    break
+                past.append(knop)
+                x += breed(knop) + 2
         x = 1
-        for label, uitleg, actie in knoppen:
+        for knop in past + weg:
+            (label, uitleg, actie), breedte = knop, breed(knop)
             stuk = f"[{label}]"
-            breedte = len(stuk) + (1 + len(uitleg) if uitleg else 0)
-            if x + breedte > w - 1:
-                break
             self.put(h - 1, x, stuk, "knop")
             if uitleg:
                 self.put(h - 1, x + len(stuk), " " + uitleg, "voet")
@@ -779,10 +791,11 @@ class Scherm:
                 van = next((i for i, (t, _) in enumerate(lijnen) if begin and t.strip() == begin), 0)
             nr = BL.pagina_van(bladen, van)
             self.nieuw(kruimel, knoppen)
+            y = self.eerste_rij(len(lijnen) if len(bladen) == 1 else h)
             for i, (tekst, rol) in enumerate(lijnen[slice(*bladen[nr])]):
-                self.put(2 + i, x, tekst, rol)
+                self.put(y + i, x, tekst, rol)
                 if begin and tekst.strip() == begin:  # hier staat wat bij de vraag past
-                    self.put(2 + i, 4, "▸", "accent")
+                    self.put(y + i, 4, "▸", "accent")
             if len(bladen) > 1:
                 vak.blad_rand(self, self.kader, "lezer", nr, len(bladen))
             k = self.toets()
@@ -795,6 +808,10 @@ class Scherm:
             nr = {curses.KEY_HOME: 0, curses.KEY_END: len(bladen) - 1}.get(k, nr + stap)
             if k != curses.KEY_RESIZE:
                 van = bladen[max(0, min(len(bladen) - 1, nr))][0]
+
+    def eerste_rij(self, aantal):
+        """De rij waar de tekst van een scherm begint: na een lege rij onder de rand, zoals een menu, als dat past."""
+        return 3 if aantal <= self.win.getmaxyx()[0] - 5 else 2
 
     @staticmethod
     def _gebroken(regels, breed):
@@ -820,12 +837,13 @@ class Scherm:
             zicht = h - 4
             top = max(0, min(top, len(lijnen) - zicht))
             self.nieuw(kruimel, [("↑↓", "scrollen", None)] + list(knoppen))
+            y = self.eerste_rij(len(lijnen))
             for i, (tekst, rol) in enumerate(lijnen[top:top + zicht]):
-                self.put(2 + i, 4, tekst, rol)
+                self.put(y + i, 4, tekst, rol)
                 if klik and tekst in klik:
-                    self.zones.voeg(2 + i, 4, 1, len(tekst), klik[tekst])
+                    self.zones.voeg(y + i, 4, 1, len(tekst), klik[tekst])
             if top + zicht < len(lijnen):
-                self.in_de_rand("▼ scroll voor meer")
+                self.in_de_rand("▼ meer")
             k = self.toets()
             if k in toetsen:
                 return toetsen[k]

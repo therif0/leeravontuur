@@ -388,6 +388,8 @@ def vraag_netjes(vraag):
     vraag = (vraag or "").strip()
     if vraag.endswith(" ?") and "?" in vraag[:-2]:
         vraag = vraag[:-2].rstrip()
+    if vraag.endswith((". ?", ": ?")):  # een opdracht ("Kleur 30 % van het honderdveld."): geen vraagteken
+        vraag = vraag[:-2]
     return vraag
 
 

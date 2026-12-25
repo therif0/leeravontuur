@@ -9,7 +9,7 @@ Zevenmijl is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot he
 **Wiskunde**, **Taal** en **Frans** volgens de Vlaamse leerplannen, in rust: geen reclame, geen filmpjes, geen
 internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenster dat je ook met de muis bedient.
 
-**Versie 1.57.2.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
+**Versie 1.58.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
 
 ## In het kort
 | | |
@@ -137,6 +137,8 @@ Een snelkoppeling in het startmenu maken (eenmalig): `python3 leeravontuur.py --
 `sudo dnf install python3-tkinter` (Fedora). Zonder tkinter tekent het programma de klok zelf.
 
 ### Goed om te weten
+- De terminal moet **UTF-8** en liefst **256 kleuren** aankunnen; elke terminal van vandaag kan dat. Welke kleuren jouw terminal heeft, maakt niet uit: is ze
+  niet donker, dan tekent Zevenmijl zijn eigen donkere achtergrond.
 - Het venster moet minstens **120×30** tekens groot zijn; het best is **120×40**. Is het te klein, dan vraagt het programma zelf een groter
   venster. Lukt dat niet, maak dan de letters kleiner (`Ctrl` en `-`) of zet het venster op volledig scherm.
 - Bijwerken: met een kopie van git haalt het startbestand (`zevenmijl-win.bat` of `zevenmijl-linux.sh`) bij elke start zelf de nieuwste versie op.

@@ -222,6 +222,16 @@ MAAK_KLAD = " Maak eens klad (Tab): reken stap voor stap."
 KLAD_NAKIJKEN = " Kijk je klad nog eens na."
 
 
+def tweede_kans(hulp):
+    """De melding vóór de tweede kans, met haar symbool: nooit alleen een kleur ("Bijna!" is nog niet fout)."""
+    return ("! " if hulp.startswith("Bijna!") else "✘ ") + hulp
+
+
+def met_symbool(melding, rol):
+    """Een melding in het rood zegt het ook met een symbool: heeft ze er geen, dan ! (er is nog niets fout)."""
+    return f"! {melding}" if melding and rol == "fout" and melding[0] not in "✔✘!" else melding
+
+
 def tip_titel(nr, aantal, bolletjes=False):
     """De titel van het vak Tip: "Tip 2 van 3" (met bolletjes: "Tip 2 van 3  ●●○"), of "Tip" zonder nummer."""
     if not nr:

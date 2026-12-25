@@ -210,7 +210,8 @@ class LeestekstScherm:
         vraag = vraag_regels(v.tekst, links.w - 8)
         keuzes = obj.regels(None if bezig else goed)
         melding = self.taal(getattr(self, "kans_melding", "") or obj.melding)
-        mel = melding_regels(melding, b.w, I.MELDING_ONDER_MAX) if bezig and melding else []
+        melding_rol = "fout" if getattr(self, "kans_melding", "") else obj.melding_rol
+        mel = melding_regels(melding, b.w, I.MELDING_ONDER_MAX, melding_rol) if bezig and melding else []
         hint = hint_regels(obj.hint, b.w)[:2] if bezig else []
         tiptekst = self.taal(obj.tiptekst + (KORT_HULP if spiek and obj.tips_op else "")) if obj.tiptekst else ""
         if bezig:
@@ -254,7 +255,7 @@ class LeestekstScherm:
             y += len(keuzes)
         if bezig:
             y += na if mel else 0  # een lege regel tussen de vraag (of de keuzes) en de melding, niet onderaan
-            vak.melding_hint(s, y, b.x, mel, "fout" if getattr(self, "kans_melding", "") else obj.melding_rol, hint,
+            vak.melding_hint(s, y, b.x, mel, melding_rol, hint,
                              na if not mel else None)
         # Tip of de uitleg
         if onder_r.h >= 3 and not self.hulp.stil:

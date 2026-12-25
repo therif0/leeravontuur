@@ -41,6 +41,11 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   - Kleuren uitsluitend via rollen uit `terminal/thema.py`. Geen `color_pair`/`COLOR_` elders
     (een test bewaakt dit). Juist/fout krijgt altijd ook een symbool (✔ ✘ !), want er is een
     kleurenblind-thema.
+  - **Eigen kleuren in elke terminal** (1.58.0): `thema._ACHTER` en `_TEKST` zijn de achtergrond en de tekst van het programma (`Scherm.pas_toe` zet ze met `bkgd`), en elke
+    kleur is een vast nummer vanaf 16 uit het 256-palet. De kleuren 0 tot 15 en -1 kiest de terminal zelf: gebruik ze niet. `terminal/achtergrond.py` vraagt vóór curses
+    de kleur van de terminal (OSC 11): is die al donker, dan staat `thema.eigen_achtergrond` uit en blijft haar achtergrond. Alleen *geen kleur* volgt de terminal; met 8 kleuren
+    vallen de namen terug op zwart en wit. `tests/test_contrast.py` eist in elk thema een contrast van 4,5 voor elke rol (een rand: 3).
+  - Een rode melding heeft altijd een symbool: `werkwijze.met_symbool` (!) en `werkwijze.tweede_kans` (✘).
   - Elk klikbaar element registreert een klikzone (`scherm.zones.voeg`) met dezelfde actie als de toets.
     Muis en toetsenbord delen zo één codepad.
   - Speciale tekens worden in ASCII-modus 1-op-1 vervangen (`terminal/tekens.py`); voeg nieuwe tekens daar toe

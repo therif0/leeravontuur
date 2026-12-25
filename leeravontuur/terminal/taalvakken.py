@@ -12,7 +12,7 @@ kern/taal/.
 
 from . import indeling as I
 from . import vak
-from ..kern.werkwijze import GEEN_TIPS, KORT_HULP, tip_titel, tip_zonder_nummer
+from ..kern.werkwijze import GEEN_TIPS, KORT_HULP, met_symbool, tip_titel, tip_zonder_nummer
 from .indeling import Rechthoek
 from .scherm import TAB
 from .tekst import hint_regels, regels
@@ -57,7 +57,7 @@ class TaalVakken:
         werk_h = obj.vak_hoogte(b.w, uitslag, examen)
         if bezig:
             boven = obj.opdracht_regels(b.w)
-            mel = regels(self.taal(obj.melding), b.w)[:I.MELDING_TAAL_MAX] if obj.melding else []
+            mel = regels(met_symbool(self.taal(obj.melding), obj.melding_rol), b.w)[:I.MELDING_TAAL_MAX] if obj.melding else []
             hint = hint_regels(obj.hint_tekst(), b.w)[:I.HINT_KLEIN_MAX]
             grens = links.h - 3  # het vak Tip krijgt minstens 3 rijen
 

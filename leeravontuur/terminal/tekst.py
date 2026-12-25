@@ -4,7 +4,7 @@ import re
 import textwrap
 
 from ..kern.taal import spelling as SP
-from ..kern.werkwijze import NOG_EENS
+from ..kern.werkwijze import NOG_EENS, met_symbool
 
 # de spatie in 9 971 683 (daar breekt een getal nooit), in € 6 (het bedrag blijft bij het euroteken) en in 50 g
 # (een maat blijft bij haar eenheid, 0.50)
@@ -35,9 +35,10 @@ def vraag_regels(tekst, breed):
     return regels(opdracht + ":", breed) + regels(zin, breed) if dubbelpunt and zin.strip() else regels(tekst, breed)
 
 
-def melding_regels(tekst, breed, hoogstens):
+def melding_regels(tekst, breed, hoogstens, rol=""):
     """Een melding in hoogstens zoveel regels. Past ze niet, dan valt eerst " Probeer nog eens." weg (het Maatje zegt
     het ook), zodat de uitleg zelf nooit halverwege stopt (F6: "Probeer nog" bleef staan)."""
+    tekst = met_symbool(tekst, rol)
     uit = regels(tekst, breed)
     if len(uit) > hoogstens and tekst.endswith(NOG_EENS):
         uit = regels(tekst[:-len(NOG_EENS)], breed)
