@@ -1,4 +1,4 @@
-"""Zevenmijl heette vroeger Leeravontuur (werk/zevenmijl.md). Wat iemand ziet, heeft de nieuwe naam; wat bewaard is of door anderen gebruikt
+"""Zevenmijl heette vroeger Leeravontuur (werk/afgewerkt/zevenmijl.md). Wat iemand ziet, heeft de nieuwe naam; wat bewaard is of door anderen gebruikt
 wordt, houdt de oude. Deze tests bewaken allebei. Rood omdat je een oude naam "verbeterde"? Zet ze terug: er staan gegevens op."""
 
 import json
@@ -48,7 +48,7 @@ MAG_DOCUMENT = {
     "uitleg over de vroegere naam": r"[Vv]roeger Leeravontuur|(Tot|tot versie) 1\.51\.0 heette het programma Leeravontuur",
     "de map van vroeger, die nog gelezen wordt": r"Documenten/Leeravontuur",
 }
-GESCHIEDENIS = {"docs/plan.md", "werk/zevenmijl.md", "werk/vaardigheidspunten.md"}       # en docs/voorstel-*.md, CHANGELOG.md en werk/<map>/
+GESCHIEDENIS = {"docs/plan.md", "werk/vaardigheidspunten.md"}       # en docs/voorstel-*.md, CHANGELOG.md en werk/<map>/
 SOORTEN = (".py", ".json", ".sh", ".bat", ".ps1", ".yml")
 
 

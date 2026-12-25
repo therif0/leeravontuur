@@ -47,7 +47,6 @@ bouwen, op hun gewone plaats.
 | [taal/](taal/README.md) | afgewerkt (T1–T11, 0.55.0–0.65.0): de kaart van Taal; hier blijven alleen de ideeën "Niet nu" (technisch lezen, klanken en alfabet L1–L2, klankzuivere woorden, luisteren en spreken: #142, #143) |
 | [windows-scholen.md](windows-scholen.md) | in overleg (15/12): Windows voor scholen: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen; eerst de test van de ontwikkelaar |
 | [laarzen.md](laarzen.md) | voorstel (25/12): de zevenmijlslaarzen voor wie alle badges heeft; na 1.52.0 |
-| [zevenmijl.md](zevenmijl.md) | in aanbouw (25/12): het programma krijgt de naam Zevenmijl; fasen 1 tot 4 klaar (naam, laars, starten en bouwen, documenten), fase 5 (nakijken en uitbrengen) wacht op "actie" |
 | [zelfstandig.md](zelfstandig.md) | in aanbouw (22/12): de volgorde van alles wat gepland en geparkeerd is, tot hoogstens 1.99; **begin hier na een pauze** |
 | [toetsen.md](toetsen.md) | in aanbouw (E1 tot E3 klaar): overhoring, toets en examen; de volgende fasen na elkaar |
 | [licentie.md](licentie.md) | gebouwd en uitgeschakeld (0.28.1–0.29.1): tijdslicenties en de demo; **open:** aanzetten en gebouwde versies per systeem |
@@ -73,6 +72,7 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 | [pdca.md](afgewerkt/pdca.md) | 0.99.1–0.99.7: elke module nagekeken, de handleiding herschreven; het voorstel 1.0.0 werd [naar-1.0.md](afgewerkt/naar-1.0.md) |
 | [autonoom.md](afgewerkt/autonoom.md) | 12–16/12: het zelfstandige plan (heel Taal, heel Frans, de PDCA) terwijl de ontwikkelaar weg was |
 | [verkoopklaar.md](afgewerkt/verkoopklaar.md) | 1.2.0 (1.0.1–1.0.11): de eerste start, F12, Voor jou, de instaptoets, voorstellen, opmerkingen versturen, `--demo` |
+| [zevenmijl.md](afgewerkt/zevenmijl.md) | 1.52.0 (25/12): het programma krijgt de naam Zevenmijl, een laars en een nieuw titelscherm; wat bewaard is, blijft |
 | [structuur.md](afgewerkt/structuur.md) | 23/11–23/12: de kaart van de hele code; weggehaald op 23/12, want niets gebruikte ze |
 | [ci-niveaus.md](afgewerkt/ci-niveaus.md) | 23/12: de controle op GitHub in vier niveaus, volgens wat er veranderde |
 | [nog-niet-geleerd.md](afgewerkt/nog-niet-geleerd.md) | 1.24.0 en 1.25.0: "nog niet geleerd in de klas" is iets anders dan "moeilijk"; de knop in een oefening, en voor een hele klas |
