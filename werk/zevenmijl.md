@@ -230,7 +230,8 @@ naast 1.51.0: evenveel bladzijden, en de voet is even hoog. Het icoon in het klo
   het menu wil, voert `--snelkoppeling` één keer opnieuw uit. Tot dan blijft de oude gewoon werken.
 - Een `.bat` kan op Windows geen eigen icoon hebben. De `.exe` uit de zip wel.
 
-**Bewijs:** de volledige suite met de lange aapjestest is groen (145 testbestanden, 2651 tests). De Windows-bouw op GitHub loopt nog.
+**Bewijs:** de volledige suite met de lange aapjestest is groen (145 testbestanden, 2651 tests). De Windows-bouw op GitHub
+is groen: `Zevenmijl.exe` start en heeft de laars. De gewone tests op Windows liepen op 25/12 om 10.39 u (UTC) nog.
 
 ## Fase 4: gebouwd
 - De README, de licentie, de handleiding, de snelgids, de testlijst en de andere actieve documenten hebben de nieuwe naam. De README, de
@@ -245,7 +246,8 @@ naast 1.51.0: evenveel bladzijden, en de voet is even hoog. Het icoon in het klo
 - De foto van het klokvenster toonde al lang een oud scherm. De stappen ernaartoe kloppen weer met het menu.
 - De geschiedenis blijft: oude stukken van de CHANGELOG, `docs/plan.md` (enkel de titel is nieuw), `docs/voorstel-*.md` en `werk/afgewerkt/`.
 
-**Bewijs:** de volledige suite loopt nog.
+**Bewijs:** de volledige suite met de lange aapjestest is groen (145 testbestanden, 2652 tests). De tekst van elk beeld is vergeleken met het vorige beeld,
+en een deel van de beelden is ook echt bekeken, met de snelgids op een computer en op een gsm.
 
 ## Nakijken in fase 5
 - [ ] Een kopie van echte gegevens uit 1.51.0: zelfde kinderen, antwoorden, punten, avatar en badges
