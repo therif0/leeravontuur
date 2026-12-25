@@ -69,7 +69,7 @@ def naar_spiekbrief(domein, nr=1):
     d = next(x for x in v.domeinen if x.label == domein)
     i = [x for x in v.domeinen if any(o.spiek for o in x.onderwerpen)].index(d) + 1
     titels = {o.spiek.titel for o in d.onderwerpen if o.spiek}
-    lessen = sum(1 for o in d.onderwerpen if o.les)
+    lessen = sum(1 for o in d.onderwerpen if o.les) + len(d.lessen_erbij)
     return [OK, OK, hm("Leerstof"), *leerstof_vak(v), str(i)] + ([str(lessen + nr)] if lessen or len(titels) > 1 else [])
 
 
