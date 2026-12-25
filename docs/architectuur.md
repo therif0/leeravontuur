@@ -712,6 +712,10 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   `Regel.uitleg`. `Invullen` kijkt na, en zet een ? in een latere regel voor een getal dat het kind nog zoekt (`rond_gat`). `terminal/schermen/les.py` tekent. Geen `Sessie`: het is geen oefening, er
   wordt niets bewaard. `curriculum.Onderwerp.leerstof(app, kr)` opent de les of het blad; ze geeft True als het kind wil oefenen, en wie ze opende,
   start dan de reeks. Een onderwerp erbij = `les` invullen; elke soort moet een `oplossing` hebben (`tests/test_les.py`).
+- **Kijk en Probeer bij regels** (1.62.0, Spelling): met `les_met_regels = True` geeft het onderwerp zelf de regels van het voorbeeld (`les_regels(v, p)`): een gewone
+  `Regel`, een `Keuzeregel` (het kind kiest uit een lijst eronder) of een `Woordregel` (het typt een woord; dan zijn K, N, O en P letters). Bij *Probeer* komen de
+  regels vanaf het tweede woord door elkaar (`voorbeeld(door_elkaar=True)`). `kern/taal/spelling_les.py`: wat je aan een woord ziet, per regel. Naast een vraag blijft
+  het gewone blad staan (`Leerstof.blad`): met voorbeelden, dan zonder, dan het geheugensteuntje, dan dicht. `tests/test_les_regels.py`.
 - **Speel in de Leerstof** (1.55.0, sinds 1.57.0 bij elke les): een onderwerp met `Onderwerp.les_speel` geeft per getal dat kan veranderen een `les.Draai`: de waarden, de waarde van nu, en hoe
   je de vraag met een andere waarde maakt. Alleen waarden die uitkomen; past het andere getal er niet meer bij, dan schuift het mee (`les.dichtste`). `Draai.tekst` =
   hoe het in de vraag staat (`9.15 u`, `drievoud`); zo vindt `Spelen` de plaats, en blijven andere getallen (π = 3,14) staan. Een onderwerp maakt zijn vraag in een eigen functie

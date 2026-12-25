@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.62.0 — Kijk en Probeer bij Meervoud en Verkleinwoord
+- **Leerstof › Taal › Spelling:** *Meervoud* en *Verkleinwoord* hebben nu ook *Kijk* en *Probeer*. Bij *Kijk* komt een woord stap per stap bij zijn regel. Bij *Probeer* kies je zelf de regel en schrijf je het woord. Daarna komen de regels door elkaar.
+- **De leerstof naast de vraag gaat hier ook stap voor stap dicht**, per regel: eerst de regels met voorbeelden, dan alleen de regels, dan een vraag om jezelf te stellen, dan dicht. Gaat het mis, dan komt ze terug. `F1` toont ze altijd.
+- Het blad van *Meervoud* en *Verkleinwoord* staat nu onder *Alles op 1 blad* in het onderwerp zelf.
+- **Hersteld:** *oom → ooms* kreeg de uitleg *na -el, -em, -en …*, en dat klopt niet. Het woord staat nu bij de uitzonderingen (6de leerjaar).
+
 ## 1.61.1 — De juiste leerstof bij elke vraag
 - **Naast een vraag licht nu het stuk van de *Leerstof* op dat over díe vraag gaat.** Bij *Getallenlijn*, *Sorteren en logica*, *Kans* en *Procent, breuk en kommagetal* was dat soms een ander stuk. Bij *Deelbaarheid*, *Hoeken* en *Schatkaart* is het nu alleen de regel die je nodig hebt.
 - **Spelling:** na een tip of een fout licht bij *Meervoud*, *Verkleinwoord* en *Trema, apostrof, koppelteken* de juiste regel op. Bij de andere pas na het nakijken: daar is de regel al het antwoord. Dat geldt ook voor de vragen in stappen.

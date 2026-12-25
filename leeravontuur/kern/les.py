@@ -7,6 +7,7 @@ er wordt niets bewaard. De terminal tekent (terminal/schermen/les.py)."""
 
 import random
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from fractions import Fraction
 
@@ -22,7 +23,7 @@ KLAAR = "Dat is de uitkomst."
 KIJK_ERBOVEN = NOG_NIET + " Kijk naar de regel erboven."
 EENVOUDIGER = "Dat is evenveel, maar het kan eenvoudiger."
 ALLES_JUIST = "Alles klopt!"
-ZO_KLOPT_HET = "Zo klopt het. Probeer het nu eens met andere getallen."
+ZO_KLOPT_HET = "Zo klopt het. Probeer het nu eens met andere {}."
 
 
 def _los(tekst):
@@ -41,6 +42,13 @@ class Regel:
     def getal(self):
         return self.tekst[slice(*self.gat)] if self.gat else ""
 
+    keuzes = ()       # alleen bij een Keuzeregel
+    is_woord = False
+
+    def past(self, teken):
+        """Mag dit teken in het gat?"""
+        return teken in TEKENS
+
     @property
     def is_uur(self):
         return "." in self.getal
@@ -54,6 +62,35 @@ class Regel:
         if waarde is None or waarde != _lees(self.getal)[0]:
             return KIJK_ERBOVEN
         return "" if eenvoudigst or tekst.replace(" ", "") == self.getal else EENVOUDIGER
+
+
+@dataclass(frozen=True)
+class Keuzeregel(Regel):
+    """Het kind kiest bij Probeer welke regel past, uit een lijst eronder."""
+    keuzes: tuple = ()
+
+    def past(self, teken):
+        return False
+
+    def kijk_na(self, tekst):
+        return "" if tekst == self.getal else KIJK_ERBOVEN
+
+
+@dataclass(frozen=True)
+class Woordregel(Regel):
+    """Het gat is een woord. Een trema hoeft het kind niet te typen: het ziet hem daarna staan."""
+    is_woord = True
+
+    def past(self, teken):
+        return teken.isalpha() or teken in "'’-"
+
+    def kijk_na(self, tekst):
+        return "" if _kaal(tekst) in (_kaal(self.getal), _kaal(self.getal, True)) else KIJK_ERBOVEN
+
+
+def _kaal(tekst, zonder_trema=False):
+    tekst = tekst.strip().lower().replace("’", "'")
+    return "".join(c for c in unicodedata.normalize("NFD", tekst) if not unicodedata.combining(c)) if zonder_trema else tekst
 
 
 def _lees(tekst):
@@ -78,6 +115,7 @@ class Voorbeeld:
     vraag: object
     regels: list
     tekening: object = None   # kern/tekeningen/: één tekening per regel, of niets
+    wat: str = "getallen"     # wat er anders is in een ander voorbeeld (Onderwerp.les_wat)
 
     def lichten(self, i, zoek=False):
         """[Licht] van regel i, van links naar rechts. zoek = het kind zoekt het getal nog: het gat licht niet op."""
@@ -123,10 +161,26 @@ class Invullen:
     def __post_init__(self):
         self.plaatsen = [i for i, r in enumerate(self.voorbeeld.regels) if r.gat]
 
-    @property
-    def breedte(self):
-        """Zoveel tekens passen er in elk gat: overal evenveel, zodat de plaats niets verklapt."""
-        return max(6, *(len(self.voorbeeld.regels[i].getal) for i in self.plaatsen))
+    def breedte(self, i):
+        """Zoveel tekens passen er in het gat van regel i: overal evenveel, zodat de plaats niets verklapt. Een keuze is zo
+        breed als de langste, een woord heeft altijd plaats over."""
+        r = self.voorbeeld.regels[i]
+        if r.keuzes:
+            return max(map(len, r.keuzes))
+        if r.is_woord:
+            return max(16, len(r.getal) + 4)
+        return max(6, *(len(self.voorbeeld.regels[p].getal) for p in self.plaatsen))
+
+    def kies(self, i, n):
+        """Keuze n (0 = de eerste) in regel i."""
+        keuzes = self.voorbeeld.regels[i].keuzes
+        if i not in self.juist and 0 <= n < len(keuzes):
+            self.getypt[i] = keuzes[n]
+
+    def schuif(self, i, stap):
+        """De keuze erboven (−1) of eronder (1)."""
+        keuzes, nu = self.voorbeeld.regels[i].keuzes, self.getypt.get(i)
+        self.kies(i, (keuzes.index(nu) + stap) % len(keuzes) if nu in keuzes else 0 if stap > 0 else len(keuzes) - 1)
 
     @property
     def open(self):
@@ -140,7 +194,7 @@ class Invullen:
         """(de melding, haar rol) als alles ingevuld is, anders niets."""
         if not self.klaar:
             return "", ""
-        return (ZO_KLOPT_HET, "info") if self.getoond else (ALLES_JUIST, "goed")
+        return (ZO_KLOPT_HET.format(self.voorbeeld.wat), "info") if self.getoond else (ALLES_JUIST, "goed")
 
     def volgende(self, i):
         """Het eerstvolgende gat dat nog open is, na regel i en dan weer van voren (of i zelf als alles juist is)."""
@@ -161,11 +215,14 @@ class Invullen:
 
     def typ(self, i, teken):
         """Eén teken erbij in gat i, als het past. De punt van het klavier rechts is een komma, behalve in een uur."""
-        tekst = self.getypt.get(i, "")
-        if i in self.juist or teken not in TEKENS or len(tekst) >= self.breedte or teken == " " and not tekst:
+        tekst, regel = self.getypt.get(i, ""), self.voorbeeld.regels[i]
+        if i in self.juist or not regel.past(teken) or len(tekst) >= self.breedte(i) or teken == " " and not tekst:
             return
         self.denkfout = None
-        self.getypt[i] = tekst + ("−" if teken == "-" else "," if teken == "." and not self.voorbeeld.regels[i].is_uur else teken)
+        if regel.is_woord:
+            self.getypt[i] = tekst + teken
+            return
+        self.getypt[i] = tekst + ("−" if teken == "-" else "," if teken == "." and not regel.is_uur else teken)
 
     def wis(self, i):
         self.denkfout = None
@@ -184,6 +241,8 @@ class Invullen:
             self.denkfout = i if tekening and tekening.is_denkfout(i, _lees(tekst)[0]) else None
             return melding, "info" if melding == EENVOUDIGER else "fout"
         self.juist.add(i)
+        if self.voorbeeld.regels[i].is_woord:
+            self.getypt[i] = self.voorbeeld.regels[i].getal    # met zijn trema
         return self.slot()
 
     def toon(self, i):
@@ -292,13 +351,18 @@ def jaar_met(o, soort, leerjaar):
     return next((j for j in sorted(LEERJAREN, key=lambda j: abs(LEERJAREN.index(j) - hier)) if _leden(o, soort, j)), leerjaar)
 
 
-def voorbeeld(o, soort, leerjaar, vorige=None, rng=random):
-    """Een nieuw voorbeeld van deze soort, met andere getallen dan het vorige. Een les met meer soorten toont ze om beurten."""
+def voorbeeld(o, soort, leerjaar, vorige=None, rng=random, door_elkaar=False):
+    """Een nieuw voorbeeld van deze soort, met andere getallen dan het vorige. Een les met meer soorten toont ze om beurten.
+    door_elkaar = van eender welke les (bij regels moet het kind zelf zoeken welke past)."""
+    if door_elkaar:
+        soort = rng.choice([s for s, _, _ in soorten(o, leerjaar)])
     vermijd, leden = (vorige.vraag.sleutel,) if vorige else (), _leden(o, soort, leerjaar)
     nu = o.les_soort(vorige.vraag) if vorige else None
     lid = leden[(leden.index(nu) + 1) % len(leden)] if nu in leden else leden[0]
     for _ in range(POGINGEN):
         v = o.maak(leerjaar, vermijd=vermijd, rng=rng, data=o.les_data(lid))
+        if o.les_met_regels:
+            return Voorbeeld(v, o.les_regels(v, o.parameters(o.jaar_voor(leerjaar))), wat=o.les_wat)
         tekening = o.les_tekening(v) if lid in o.les_getekend else None
         vb = Voorbeeld(v, _regels(o, v, tekening), tekening)
         if lid not in o.les_getekend or tekening and not vb.verklapt():
