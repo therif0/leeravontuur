@@ -81,4 +81,4 @@ niets gewist: de rapporten blijven te bekijken en te exporteren. Met een nieuwe 
 
 **Heeft het programma internet nodig om de licentie na te kijken?** Nee. De sleutel wordt op de computer zelf nagekeken.
 
-*(De licenties staan nu nog uit: het programma is helemaal open.)*
+**Hoe voer ik mijn sleutel in?** Kies bij het starten *Licentie*, druk op `S` en plak de sleutel. Dat moet maar één keer. Later vind je ze bij *Ouder/leraar › Licentie*.

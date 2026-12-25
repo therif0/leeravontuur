@@ -137,8 +137,6 @@ def licentie_invoeren(bestand):
     lic = licentie.bewaar(opslag, tekst)
     opslag.sluit()
     print(("✔ " if lic.geldig else "✘ ") + licentie.uitleg(lic))
-    if lic.geldig and not licentie.actief():
-        print("(De licenties staan nog uit: het programma is helemaal open.)")
     return 0 if lic.geldig else 1
 
 

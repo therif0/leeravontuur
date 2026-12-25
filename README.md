@@ -9,7 +9,7 @@ Zevenmijl is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot he
 **Wiskunde**, **Taal** en **Frans** volgens de Vlaamse leerplannen, in rust: geen reclame, geen filmpjes, geen
 internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenster dat je ook met de muis bedient.
 
-**Versie 1.71.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
+**Versie 1.72.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
 
 ## In het kort
 | | |
@@ -192,5 +192,5 @@ korte [testlijst](docs/testlijst.md).
 - Tests: `python3 -m unittest discover -s tests` (ook automatisch op Windows en Linux via GitHub Actions).
 
 ## Licentie
-Alle rechten voorbehouden ([LICENSE](LICENSE)): gebruiken, kopiëren, verspreiden of aanpassen mag alleen met een
-schriftelijke licentie van Solve It Now. Versies tot en met 0.28.0 stonden onder CC BY-NC-SA 4.0.
+Alle rechten voorbehouden ([LICENSE](LICENSE)). Wie een geldige licentiesleutel van Solve It Now heeft, mag het programma gebruiken binnen de voorwaarden
+van die sleutel. Zonder sleutel mag je de demo gebruiken. Kopiëren, verspreiden of aanpassen mag niet. Versies tot en met 0.28.0 stonden onder CC BY-NC-SA 4.0.

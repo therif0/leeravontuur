@@ -5,19 +5,17 @@ handtekening van 64 bytes). Alleen Solve It Now kan sleutels maken (met de gehei
 van de ontwikkelaar staat: tools/licentie_maken.py); het programma kent alleen de publieke sleutel en kan dus alleen
 controleren.
 
-De schakelaar: zolang ACTIEF uit staat (en LEERAVONTUUR_LICENTIE niet "1" is), is alles open zoals vroeger. Staat hij
-aan en is er geen geldige licentie, dan draait het programma als demo (kern zegt alleen *of*; wat de demo toelaat,
-beslissen het leerplan en de schermen). Een licentie nakijken geeft nooit een fout: alles wat niet klopt, is
+De licenties staan aan (ACTIEF). Is er geen geldige licentie, dan kiest de gebruiker de demo of voert hij een sleutel in
+(schermen/demo.py); wat al bewaard was, blijft te bekijken. Een licentie nakijken geeft nooit een fout: alles wat niet klopt, is
 "geen licentie".
 """
 
 import base64
 import json
-import os
 from dataclasses import dataclass
 from datetime import date, timedelta
 
-from . import ed25519, klok
+from . import ed25519, herstel, klok
 from .getal import met_eenheid
 
 ACTIEF = True   # "actie" van de ontwikkelaar, 25/12/2026
@@ -52,8 +50,8 @@ class Licentie:
 
 
 def actief():
-    """Staan de licenties aan? (ACTIEF in de code, of LEERAVONTUUR_LICENTIE=1 om te testen.)"""
-    return ACTIEF or os.environ.get("LEERAVONTUUR_LICENTIE") == "1"
+    """Staan de licenties aan? Alleen de code beslist: geen omgevingsvariabele zet ze uit."""
+    return ACTIEF
 
 
 def _publiek(publiek):

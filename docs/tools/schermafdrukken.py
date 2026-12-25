@@ -218,7 +218,7 @@ class Draai:
                     f"LEERAVONTUUR_DOCUMENTEN={self.map / 'Documenten'}")
         if uur is not None:  # het titelscherm volgt de klok: zo is het beeld altijd hetzelfde
             omgeving += f" TZ=UUR{datetime.now(timezone.utc).hour - uur}"
-        opdracht = f"cd {WORTEL} && {omgeving} {sys.executable} leeravontuur.py {' '.join(argumenten)}"
+        opdracht = f"cd {WORTEL} && {omgeving} {sys.executable} docs/tools/start_zonder_licentie.py {' '.join(argumenten)}"
         tmux("new-session", "-d", "-s", SESSIE, "-x", str(BREED), "-y", str(HOOG), opdracht)
         self.wacht(rf"{TITELSCHERM}|{NAAM}")    # op het titelscherm staat de naam in grote letters
         if re.search(r"[›>] Venster", scherm()):  # onder 120×40 eerst het scherm Venster (0.44.0; --ascii: >)

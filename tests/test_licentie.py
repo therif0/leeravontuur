@@ -1,7 +1,7 @@
 """Licenties (0.29.0, werk/licentie.md): Ed25519 volgens RFC 8032, de licentiesleutel, de schakelaar en het script
 om sleutels te maken. Nooit een crash: alles wat niet klopt, is "geen licentie"."""
 
-import os
+import ast
 import subprocess
 import sys
 import tempfile
@@ -91,12 +91,29 @@ class TestSleutel(unittest.TestCase):
         s = licentie.maak_sleutel(GEHEIM, {"klant": "x"})  # geen einddatum
         self.assertEqual(licentie.controleer(s, date(2026, 12, 4), PUBLIEK).reden, "onleesbaar")
 
+    def test_voor_altijd(self):
+        s = licentie.maak_sleutel(GEHEIM, {"id": "a1", "klant": "x", "van": "2027-01-01", "tot": ""})
+        lic = licentie.controleer(s, date(2090, 1, 1), PUBLIEK)
+        self.assertTrue(lic.geldig and lic.altijd)
+        self.assertFalse(lic.bijna_op)
+        self.assertIn("voor altijd", licentie.uitleg(lic))
+        self.assertEqual(licentie.looptijd(lic), "voor altijd")
+        self.assertEqual(licentie.controleer(s, date(2026, 12, 31), PUBLIEK).reden, "nog niet geldig")
+
+    def test_ingetrokken(self):
+        """Eén uitgelekte sleutel weigeren op haar nummer; de andere blijven werken."""
+        weg, blijft = (licentie.maak_sleutel(GEHEIM, {"id": i, "klant": "x", "tot": ""}) for i in ("a1", "b2"))
+        with mock.patch.object(licentie, "INGETROKKEN", frozenset({"a1"})):
+            lic = licentie.controleer(weg, date(2027, 1, 1), PUBLIEK)
+            self.assertEqual((lic.geldig, lic.reden, lic.nummer), (False, "ingetrokken", "a1"))
+            self.assertTrue(licentie.controleer(blijft, date(2027, 1, 1), PUBLIEK).geldig)
+
     def test_zonder_publieke_sleutel_in_het_programma(self):
         with mock.patch.object(licentie, "PUBLIEKE_SLEUTEL", None):
             self.assertEqual(licentie.controleer(sleutel(), date(2026, 12, 4)).reden, "geen publieke sleutel")
 
     def test_uitleg_voor_elke_reden(self):
-        for reden in ("uitgeschakeld", "geldig", "geen", "onleesbaar", "vervalst", "verlopen", "nog niet geldig",
+        for reden in ("uitgeschakeld", "geldig", "geen", "onleesbaar", "vervalst", "ingetrokken", "verlopen", "nog niet geldig",
                       "geen publieke sleutel"):
             self.assertTrue(licentie.uitleg(licentie.Licentie(reden == "geldig", reden, tot="2027-08-31")))
         self.assertIn("31/08/2027", licentie.uitleg(licentie.controleer(sleutel(), date(2026, 12, 4), PUBLIEK)))
@@ -106,19 +123,24 @@ class TestSchakelaar(unittest.TestCase):
     def setUp(self):
         self.o = Opslag()
         klok.zet(datetime(2026, 12, 4, 10, 0).astimezone())
-        patch = mock.patch.dict(os.environ, {"LEERAVONTUUR_LICENTIE": ""})
+        patch = mock.patch.object(licentie, "ACTIEF", False)
         patch.start()
         self.addCleanup(patch.stop)
         self.addCleanup(klok.zet, None)
 
-    def test_standaard_uit_alles_open(self):
-        self.assertFalse(licentie.ACTIEF)  # de ontwikkelaar zet hem aan
-        self.assertFalse(licentie.actief())
+    def test_in_het_programma_staan_ze_aan(self):
+        """De tests zetten ze uit (tests/hulp.py): lees daarom de code zelf."""
+        code = ast.parse((WORTEL / "leeravontuur" / "kern" / "licentie.py").read_text(encoding="utf-8"))
+        waarden = {d.targets[0].id: ast.unparse(d.value) for d in code.body if isinstance(d, ast.Assign)}
+        self.assertEqual((waarden["ACTIEF"], waarden["PUBLIEKE_SLEUTEL"]), ("True", "herstel.PUBLIEKE_SLEUTEL"))
+        self.assertNotIn("environ", ast.unparse(code))
+
+    def test_uit_is_alles_open(self):
         self.assertEqual(licentie.status(self.o, PUBLIEK).reden, "uitgeschakeld")
         self.assertTrue(licentie.status(self.o, PUBLIEK).geldig)
 
     def test_aan_zonder_sleutel_is_ongeldig(self):
-        with mock.patch.dict(os.environ, {"LEERAVONTUUR_LICENTIE": "1"}):
+        with mock.patch.object(licentie, "ACTIEF", True):
             self.assertTrue(licentie.actief())
             self.assertEqual(licentie.status(self.o, PUBLIEK).reden, "geen")
             self.assertFalse(licentie.status(self.o, PUBLIEK).geldig)
@@ -178,6 +200,20 @@ class TestScript(unittest.TestCase):
             lic = licentie.controleer(s, date(2026, 12, 4), publiek)
             self.assertEqual((lic.geldig, lic.klant, lic.kinderen), (True, "Test", 3))
             self.assertEqual(self.draai("--sleutel", pad, "--controleer", s).returncode, 0)
+
+    def test_maanden_altijd_en_de_lijst(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pad = Path(tmp) / "geheim.key"
+            pad.write_text(GEHEIM.hex(), encoding="ascii")
+            sleutels = [self.draai("--sleutel", str(pad), "--klant", "Test", "--van", van, *duur).stdout.strip()
+                        for van, duur in (("2027-01-05", ("--maanden", "10")), ("2027-04-30", ("--maanden", "10")), ("2027-01-05", ("--altijd",)))]
+            lics = [licentie.controleer(s, date(2027, 6, 1), PUBLIEK) for s in sleutels]
+            self.assertEqual([x.tot for x in lics], ["2027-11-04", "2028-02-29", ""])
+            lijst = (Path(tmp) / "licenties.csv").read_text(encoding="utf-8").splitlines()
+            self.assertEqual(lijst[0], "nummer;klant;van;tot;kinderen")
+            self.assertEqual([r.split(";")[0] for r in lijst[1:]], [x.nummer for x in lics])
+            self.assertFalse(any(s in "".join(lijst) for s in sleutels))
+            self.assertNotEqual(self.draai("--sleutel", str(pad), "--klant", "Test", "--altijd", "--maanden", "10").returncode, 0)
 
     def test_nooit_in_de_repo(self):
         uit = self.draai("--sleutel", str(WORTEL / "geheim.key"), "--nieuw")

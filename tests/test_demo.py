@@ -14,7 +14,7 @@ from unittest import mock
 
 from leeravontuur import __main__ as hoofd
 from leeravontuur.kern import demo as DM
-from leeravontuur.kern import feedback, klok, paden
+from leeravontuur.kern import feedback, klok, licentie, paden
 from leeravontuur.kern.opslag import Opslag
 from leeravontuur.terminal import curriculum as CU
 from leeravontuur.terminal.app import App
@@ -146,7 +146,7 @@ class TestHoofd(unittest.TestCase):
 
     def test_zonder_licentie_kiezen_voor_de_demo(self):
         """De licenties staan aan: eerst de keuze, dan de demo in het geheugen. In de echte opslag komt niets bij."""
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"LEERAVONTUUR_LICENTIE": "1"}):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(licentie, "ACTIEF", True):
             o = Opslag.open(Path(tmp) / "leeravontuur.db")
             o.nieuw_kind("Lien", "5")
             o.sluit()

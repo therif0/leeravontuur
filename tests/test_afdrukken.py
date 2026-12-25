@@ -15,7 +15,7 @@ from pathlib import Path
 from unittest import mock
 
 from leeravontuur import NAAM, WEBADRES
-from leeravontuur.kern import laars
+from leeravontuur.kern import laars, licentie
 from leeravontuur.kern import blad as B
 from leeravontuur.kern import bladfiguren as BF
 from leeravontuur.kern import bladvorm as BV
@@ -800,7 +800,7 @@ class TestSchermen(test_ouder.OuderBasis):
     def test_het_menu_blijft_binnen_tien(self):
         o = self.met_wachtwoord(("Test", "5"))
         self.assertEqual(self.menulengte([OK, "3", *WW, OK, ESC, ESC], o)[0], 10)
-        with mock.patch.dict(os.environ, {"LEERAVONTUUR_LICENTIE": "1"}):      # met Licentie erbij: zonder Sluiten
+        with mock.patch.object(licentie, "ACTIEF", True):      # met Licentie erbij: zonder Sluiten
             n, scherm = self.menulengte(["3", *WW, OK, "9", "4", OK, *[ESC] * 5], o)
         self.assertEqual(n, 10)
         self.assertTrue(self.ergens(scherm, "is een geldige licentie nodig"))
