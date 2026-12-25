@@ -9,6 +9,7 @@ from .basis import B, Tekening
 class Meeuwen(Tekening):
     """91 : 7 = 7 meeuwen die 91 frietjes delen in 2 rondes. Een buikje is pas vol (●) na de tweede ronde."""
     film = {2: 2}
+    speel = 1             # de berg in twee stukken
     gaten = {1: -2}       # = 70 : 7 + [21] : 7
 
     def __init__(self, a, d):

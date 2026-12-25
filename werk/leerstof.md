@@ -6,7 +6,8 @@ voor het vervagen bij de andere 11 en voor *Speel* op 25/12/2026).
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** *Kijk* en *Probeer* zijn gebouwd voor alle 12 onderwerpen (1.35.0 en 1.50.0), 15 lessen met een tekening die beweegt
   en oplicht (1.51.0). Fase 2 en 3 (vervagen) draaien bij alle 12 onderwerpen (1.39.0 en 1.54.0): het testkind deed het heel goed met *Slim × en :*.
-- **Daarna:** fase 4, *Speel* (1.55.0), eerst alleen bij *Slim × en : (splitsen)*.
+  Fase 4, *Speel* (1.55.0), eerst alleen bij *Slim × en : (splitsen)*. **Gestopt:** kijken wat het testkind ermee doet.
+- **Daarna:** "actie" vragen voor *Speel* bij de andere 11, of voor fase 5.
 - **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/tekeningen/`, `terminal/tekening.py`,
   `Onderwerp.les_tekening` (de tekeningen); `kern/vervagen.py`, `Onderwerp.steun` (fase 2);
   `tests/test_les.py`, `tests/test_tekeningen.py`, `tests/test_vervagen.py`.
@@ -140,6 +141,15 @@ De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zo
   - Verhaaltjes, *Welke manier?* en andere soorten zonder vaste stappen: eerst het gewone blad, dan het geheugensteuntje, dan dicht.
   - Bij *Hoe laat is het dan?* is er naast de grote klok geen plaats voor de leerstof in het kleinste venster, zoals vroeger. `F1` toont ze.
 
+## Fase 4: gebouwd (1.55.0)
+- *Speel* bij de 5 lessen van *Slim × en : (splitsen)*, met `S`. Een onderwerp doet mee met `Onderwerp.les_speel`.
+- Kleine keuzes:
+  - `↑` en `↓` maken het gekozen getal groter of kleiner, `←` en `→` kiezen een ander getal; `PgUp` en `PgDn` gaan 10 stappen ver. Elk getal heeft ook een pijltje om op te klikken.
+  - Het kind typt geen getal: zo kan het nooit een som maken die niet uitkomt.
+  - Bij drie getallen veranderen de 2 die samen rond zijn, altijd samen.
+  - Bovenaan staat één ding om te zoeken. Er is geen antwoord en geen controle.
+  - *Kijk* en *Probeer* houden hun eigen getallen: anders verklapt *Speel* een gat.
+
 ## Kijk en Probeer voor de andere 11: gebouwd (1.50.0)
 - Kleine keuzes:
   - Hoogstens 9 lessen per onderwerp: soorten die op elkaar lijken, delen een les en wisselen af (bij *Formules* bv. balk, kubus en cilinder).
@@ -157,7 +167,7 @@ De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zo
 1. ✔ **Kijk en Probeer** in het menu, eerst bij *Slim × en : (splitsen)*, dan bij de andere 11 onderwerpen van Wiskunde.
 2. ✔ **Vervagen, als proef:** bij *Slim × en : (splitsen)*. Het testkind gebruikt het een week.
 3. ✔ **Vervagen** bij de andere 11 (1.54.0).
-4. **Speel**, eerst voor *Slim × en : (splitsen)*.
+4. ✔ **Speel**, eerst voor *Slim × en : (splitsen)* (1.55.0). Daarna de andere 11.
 5. **De rest van Wiskunde, Taal en Frans:** eerst per soort leerstof een vorm kiezen.
 
 Na elke fase: stoppen, en kijken wat het testkind ermee doet.

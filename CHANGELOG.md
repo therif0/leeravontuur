@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.55.0 — Speel met de getallen
+- **Een derde deel in de Leerstof: *Speel*,** naast *Kijk* en *Probeer*. Je kiest een getal in de som en maakt het groter of kleiner, met de pijltjes, het wieltje
+  of een klik. Alle stappen veranderen meteen mee, en wat veranderde, krijgt een andere kleur. Bij *Splitsen bij :* verandert ook de tekening.
+- Bovenaan staat telkens iets om te zoeken, bv. *vind 2 delingen met dezelfde uitkomst*. Dat wordt niet nagekeken: het is geen oefening.
+- Elke som komt mooi uit. Kies je een andere deler, dan zoekt het programma het dichtste getal dat past.
+- Eerst alleen bij *Slim × en : (splitsen)*, bij alle 5 de lessen: Leerstof › Wiskunde › Hoofdrekenen.
+
 ## 1.54.0 — De leerstof gaat overal dicht waar je ze kan proberen
 - **Bij alle 12 onderwerpen met *Kijk* en *Probeer*** gaat de leerstof naast een vraag nu stukje voor stukje dicht als het goed gaat, en komt ze terug als het
   misgaat. Het testkind probeerde het eerst een tijd met *Slim × en :*, en dat ging heel goed. Nieuw zijn: *Optellen en aftrekken*, *Dubbel en helft*, de breuken (2),
