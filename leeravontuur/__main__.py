@@ -57,6 +57,8 @@ def snelkoppeling():
     if oud.exists():
         oud.unlink()
     konsole = shutil.which("konsole")
+    icoon = Path(__file__).resolve().parent / "inhoud" / "icoon" / "zevenmijl.png"
+    # de bestanden houden hun oude naam: zo vervangt de nieuwe snelkoppeling de oude, en staan er geen 2 in het menu
     for bestand, naam, argument in (("leeravontuur", NAAM, ""),
                                     ("leeravontuur-toetsen", NAAM_TOETSEN, " --toets")):
         opdracht = f'python3 "{starter}"{argument}'
@@ -64,7 +66,7 @@ def snelkoppeling():
             f"[Desktop Entry]\nType=Application\nName={naam}\n"
             f"Comment=Leerprogramma van {MAKER}\n"
             f"Exec={'konsole --hide-menubar -e ' if konsole else ''}{opdracht}\nTerminal={'false' if konsole else 'true'}\n"
-            "Icon=accessories-calculator\nCategories=Education;\n", encoding="utf-8")
+            f"Icon={icoon}\nCategories=Education;\n", encoding="utf-8")
         print(f"Snelkoppeling gemaakt: {map_ / bestand}.desktop")
     print(f"Je vindt '{NAAM}' en '{NAAM_TOETSEN}' nu in het startmenu (bij Onderwijs/Education).")
     return 0

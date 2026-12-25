@@ -63,5 +63,11 @@
  "herstel": {
   "vraag": "HV-AAAQE-AYEAU-DAO",
   "code": "HO1-HOBB7-NWIMY-M5ASB-IMQGP-RTPCM-J5BJV-YA5SY-THPYN-YXGYJ-DMUZZ-J3IFE-HMGTN-3MEIM-HGYCL-JHKBO-4BHDE-DTTSY-AESL5-VMEZJ-V2TXY-2BI"
+ },
+ "startbestanden": {
+  "leeravontuur-win.bat": "@echo off\nrem Leeravontuur starten op Windows: dubbelklik op dit bestand.\ncd /d \"%~dp0\"\nset \"LEERAVONTUUR_PYTHON=python\"\nwhere py >nul 2>nul\nif %errorlevel%==0 set \"LEERAVONTUUR_PYTHON=py\"\nrem tussen haakjes leest Windows alles vooraf: het bijwerken mag dit bestand zelf vervangen\n(\n    if exist \".git\\HEAD\" %LEERAVONTUUR_PYTHON% tools\\bijwerken.py %*\n    %LEERAVONTUUR_PYTHON% leeravontuur.py %*\n    if errorlevel 9009 echo Python is niet gevonden. Installeer Python 3.10 of nieuwer: zie README.md.\n    if errorlevel 1 pause\n    exit /b\n)\n",
+  "leeravontuur-linux.sh": "#!/bin/sh\n# Leeravontuur starten op Linux: ./leeravontuur-linux.sh (of dubbelklik en kies \"uitvoeren in terminal\").\ncd \"$(dirname \"$0\")\" || exit 1\n[ -e .git ] && python3 tools/bijwerken.py \"$@\"   # een kopie van git: eerst de nieuwste versie ophalen\nexec python3 leeravontuur.py \"$@\"\n",
+  "leeravontuur-toetsen-win.bat": "@echo off\nrem Leeravontuur Toetsen op Windows: een toets maken met een ID, of als leraar toetsen klaarzetten (dubbelklik).\ncall \"%~dp0leeravontuur-win.bat\" --toets %*\n",
+  "leeravontuur-toetsen-linux.sh": "#!/bin/sh\n# Leeravontuur Toetsen op Linux: een toets maken met een ID, of als leraar toetsen klaarzetten (dubbelklik, of ./dit-bestand).\nexec \"$(dirname \"$0\")/leeravontuur-linux.sh\" --toets \"$@\"\n"
  }
 }

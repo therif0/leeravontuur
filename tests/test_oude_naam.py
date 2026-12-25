@@ -39,12 +39,10 @@ MAG = {
     "de starter": r"leeravontuur\.py",
     "het startbestand met de oude naam": r"leeravontuur-(toetsen-)?(win\.bat|linux\.sh)",
     "het Python-pakket": r"(?<!\w)(from|import|-m|--collect-data|nieuw) leeravontuur\b|\bleeravontuur\.(kern|terminal|venster|papier)\b|leeravontuur[/\\]|/ \"leeravontuur\"",
-    "de naam van een snelkoppeling (tot fase 3)": r'"leeravontuur(-toetsen)?"',
+    "de bestandsnaam van een snelkoppeling: de nieuwe vervangt de oude": r'"leeravontuur(-toetsen)?"',
     "een tijdelijke map": r"leeravontuur-(demo|foto|voorbeeld)|/tmp/leeravontuur\b",
     "de vroegere naam zelf": r'OUDE_NAAM = "Leeravontuur"',
 }
-# nog te doen: wie een fase afwerkt, haalt ze hier weg
-LATER = {"fase 3": ("leeravontuur-win.bat", "leeravontuur-linux.sh", "leeravontuur-toetsen-win.bat", "leeravontuur-toetsen-linux.sh", ".github/")}
 SOORTEN = (".py", ".json", ".sh", ".bat", ".ps1", ".yml")
 
 
@@ -57,11 +55,9 @@ def nagekeken():
 
 class DeNieuweNaam(unittest.TestCase):
     def test_de_oude_naam_staat_nergens_meer(self):
-        later, gevonden = tuple(x for rij in LATER.values() for x in rij), []
+        gevonden = []
         for pad in nagekeken():
             naam = pad.relative_to(WORTEL).as_posix()
-            if naam.startswith(later):
-                continue
             for nr, regel in enumerate(pad.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
                 for mag in MAG.values():
                     regel = re.sub(mag, "", regel)

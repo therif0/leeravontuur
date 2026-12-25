@@ -1,4 +1,4 @@
-"""Vóór het starten de nieuwste versie ophalen. De startbestanden doen dit zelf: leeravontuur-win.bat en leeravontuur-linux.sh.
+"""Vóór het starten de nieuwste versie ophalen. De startbestanden doen dit zelf: zevenmijl-win.bat en zevenmijl-linux.sh.
 
 Alleen in een kopie van git; een zip heeft geen .git, daar gebeurt niets. Het starten gaat altijd door: geen internet, geen git, of
 zelf veranderde bestanden = gewoon de versie die er staat. Er gebeurt ook niets als het programma al open is, of bij een toets (elke

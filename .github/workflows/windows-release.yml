@@ -70,7 +70,7 @@ jobs:
         run: |
           set -euo pipefail
           version="${TAG#v}"
-          asset="dist/Leeravontuur-${version}-Windows.zip"
+          asset="$(find dist -maxdepth 1 -name "*-${version}-Windows.zip")"   # de naam ervoor komt uit de code van deze tag
           title="$(cat dist/release-notes/titel.txt)"
           notes="dist/release-notes/notities.md"
           if [[ ! -f "$asset" || ! -s "$notes" ]]; then
