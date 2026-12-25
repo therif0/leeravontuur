@@ -120,6 +120,15 @@ class TestScherm(Basis):
         self.assertEqual(self.standen("wiskunde.getallen.afronden", "7", "7", OK, "7", "7", OK, OK)[:4],
                          [licht.ALTIJD, licht.NA_HULP, licht.NAGEKEKEN, licht.ALTIJD])
 
+    def test_een_vraag_in_stappen_begint_weer_donker(self):
+        """De foutenjager en de verlengstap: na het nakijken licht de juiste regel op, en bij de volgende vraag weer niet."""
+        o = SP.EINDLETTERS
+        v = next(v for v in (o.maak("5", rng=random.Random(i)) for i in range(300)) if v.invoer == "spellingstappen" and v.data["vorm"] == "gat")
+        with mock.patch.object(o, "maak", return_value=v):
+            self.assertEqual(self.standen(o, "\t", *v.antwoord, OK, OK), [licht.ALTIJD, licht.NAGEKEKEN, licht.ALTIJD])
+            self.assertEqual(self.standen(o, F1), [licht.ALTIJD, licht.NA_HULP])
+            self.assertEqual(self.standen(o, "\t", "q", OK)[:2], [licht.ALTIJD, licht.NA_HULP])
+
 
 if __name__ == "__main__":
     unittest.main()
