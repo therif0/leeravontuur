@@ -77,6 +77,7 @@ class Tekening:
     """`stap` = het nummer van de regel (0 = de vraag). Een regel kan uit meer beelden bestaan, die na elkaar komen."""
     film = {}             # stap: het aantal beelden, als het er meer dan 1 is
     gaten = {}            # stap: het hoeveelste getal van die regel de tekening verbergt (en het kind dus zoekt); anders het laatste
+    speel = -1            # stap: de tekening die bij Speel meeverandert (-1 = de laatste)
     denkfouten = {}       # stap: het getal van de bekende denkfout in die regel
 
     def beelden(self, stap):

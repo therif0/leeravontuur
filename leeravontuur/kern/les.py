@@ -191,6 +191,63 @@ class Invullen:
         return self.slot()
 
 
+@dataclass(frozen=True)
+class Draai:
+    """Een getal in de vraag dat het kind bij Speel verandert. Een onderwerp geeft alleen waarden die uitkomen."""
+    waarden: tuple      # van klein naar groot
+    nu: object          # de waarde die er staat
+    vraag: object       # waarde -> de vraag met dat getal; de andere getallen mogen meeschuiven, zodat ze blijft uitkomen
+
+
+def dichtste(waarden, w):
+    """De waarde die het dichtst bij w ligt (de kleinste bij gelijke afstand)."""
+    return min(waarden, key=lambda x: (abs(x - w), x))
+
+
+class Spelen:
+    """Speel: het kind verandert zelf een getal, en het voorbeeld verandert mee."""
+
+    def __init__(self, o, voorbeeld, leerjaar):
+        self.o, self.leerjaar, self.nu = o, o.jaar_voor(leerjaar), 0     # nu = het gekozen getal in de vraag
+        self.vorige = None
+        self._zet(voorbeeld)
+
+    def _zet(self, voorbeeld):
+        self.voorbeeld = voorbeeld
+        self.zoek, self.draaien = self.o.les_speel(voorbeeld.vraag, self.o.parameters(self.leerjaar))
+        self.plaatsen = [m.span() for m in _GETAL.finditer(voorbeeld.regels[0].tekst)][:len(self.draaien)]
+
+    def kies(self, i):
+        self.nu = i % len(self.draaien)
+
+    def draai(self, stap):
+        """Zoveel waarden verder of terug, tot het einde. Geeft of er iets veranderde."""
+        d = self.draaien[self.nu]
+        i = d.waarden.index(d.nu)
+        naar = max(0, min(len(d.waarden) - 1, i + stap))
+        if naar == i:
+            return False
+        v = d.vraag(d.waarden[naar])
+        v.leerjaar = self.leerjaar
+        tekening = self.o.les_tekening(v) if self.o.les_soort(v) in self.o.les_getekend else None
+        self.vorige = self.voorbeeld
+        self._zet(Voorbeeld(v, _regels(self.o, v, tekening), tekening))
+        return True
+
+    def veranderd(self, i):
+        """[(begin, einde)] van de getallen in regel i die door de laatste draai anders werden."""
+        nieuw = list(_GETAL.finditer(self.voorbeeld.regels[i].tekst))
+        if self.vorige is None:
+            return []
+        oud = [m[0] for m in _GETAL.finditer(self.vorige.regels[i].tekst)] if i < len(self.vorige.regels) else []
+        return [m.span() for j, m in enumerate(nieuw) if j >= len(oud) or oud[j] != m[0]]
+
+
+def speelt(o, voorbeeld, leerjaar):
+    """Kan het kind in dit voorbeeld zelf getallen veranderen?"""
+    return o.les_speel(voorbeeld.vraag, o.parameters(o.jaar_voor(leerjaar))) is not None
+
+
 def soorten(o, leerjaar):
     """[(soort, naam, voorbeeld)] van de lessen van dit onderwerp in dit leerjaar, in de volgorde van Onderwerp.les."""
     return [(s, naam, bv) for s, (naam, bv) in o.les.items() if _leden(o, s, leerjaar)]

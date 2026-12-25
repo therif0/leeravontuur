@@ -263,6 +263,11 @@ class Onderwerp:
         oplossing. Bij Probeer staat dit er al vóór het kind het getal invult: verklap het niet."""
         return None
 
+    def les_speel(self, v, p):
+        """Speel in de Leerstof (kern/les.py): (wat het kind kan zoeken, een Draai per getal in de vraag v, van links naar
+        rechts), of None: bij deze soort kan het geen getallen veranderen. p = de parameters van het leerjaar."""
+        return None
+
     # de leerstof naast een vraag vervaagt als het goed gaat (kern/vervagen.py): {soort: het geheugensteuntje, één zin zonder
     # getallen van de vraag}; leeg = ze staat er altijd
     steun = {}

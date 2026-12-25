@@ -8,6 +8,7 @@ from fractions import Fraction
 
 from ..getal import decimalen, fmt
 from ..klad import DEEL, MAAL, MIN, PLUS, fout_pad, oplossing_van, stap
+from ..les import Draai, dichtste
 from ..modellen import Oplossing
 from ..onderwerp import Onderwerp, Vraag
 from ..tekeningen.getallen import Dubbel, Helft, Kikker, Meeuwen
@@ -673,15 +674,11 @@ class Splitsen(Onderwerp):
                 q_max = min(99, p["deeltal_max"] // d)
                 if q_max >= 11:
                     break
-            # geen quotiënt dat zelf in de splitsing staat (125 : 5 = 100 : 5 + 25 : 5 verklapt 25)
-            q = rng.choice([x for x in range(11, q_max + 1) if x % 10 and d * (x % 10) != x]) if q_max >= 11 else 13
-            a, f, op, antwoord = D(d * q), D(d), ":", D(q)
-            delen = [D(d * (q // 10) * 10), D(d * (q % 10))]  # een tafel met een 0, en de rest
+            a, f = D(rng.choice(self._deeltallen(p, d)) if q_max >= 11 else 13 * d), D(d)
         elif soort == "maal_compenseren":
             n = rng.choice(p["compenseer"])
             f = D(rng.randint(3, 9))
-            a, op, antwoord = D(n), "×", D(n) * f
-            delen = [D(n + 1), D(1)]  # 99 = 100 − 1
+            a = D(n)
         else:
             soort = "maal_splitsen"
             f = D(rng.randint(3, 9))
@@ -692,11 +689,62 @@ class Splitsen(Onderwerp):
                 a = D(rng.choice([x for x in range(11, 100) if x % 10])) / 10   # 2,4
             else:
                 a = D(rng.choice([x for x in range(11, max(12, p["groot"]) + 1) if x % 10]))
+        return self._vraag(soort, a, f)
+
+    @staticmethod
+    def _deeltallen(p, d):
+        """Wat je door d deelt, met een uitkomst tussen 11 en 99. Niet als die zelf in de splitsing staat (125 : 5 = 100 : 5 + 25 : 5
+        verklapt 25)."""
+        q_max = min(99, p["deeltal_max"] // d)
+        return tuple(d * q for q in range(11, q_max + 1) if q % 10 and d * (q % 10) != q)
+
+    def _vraag(self, soort, a, f):
+        a, f = D(a), D(f)
+        if soort == "deel_splitsen":
+            q, op = int(a / f), ":"
+            antwoord, delen = D(q), [f * (q // 10) * 10, f * (q % 10)]  # een tafel met een 0, en de rest
+        else:
             op, antwoord = "×", a * f
-            delen = _splits(a)
+            delen = [a + 1, D(1)] if soort == "maal_compenseren" else _splits(a)   # 99 = 100 − 1
         d_ = {"soort": soort, "a": str(a), "f": str(f), "op": op, "delen": [str(x) for x in delen], "onderwerp": soort}
         return Vraag(self.id, f"{self.id}:{soort}:{fmt(a)}{op}{fmt(f)}", f"{fmt(a)} {op} {fmt(f)} =", antwoord,
                      data=d_)
+
+    def les_speel(self, v, p):
+        s, d = v.data["soort"], v.data
+        if s == "schakelen":
+            return "Zoek eens: welke 2 getallen neem je altijd eerst samen? Waarom die?", self._speel_schakelen(d)
+        if s == "maal_handig":
+            return ("Zoek eens: wat verandert er in de stappen als je het tweede getal verandert?",
+                    self._speel_paar(s, d["a"], d["f"], I.handige_getallen, tuple(sorted(p["handig_factoren"], key=float))))
+        if s not in ("deel_splitsen", "maal_splitsen", "maal_compenseren"):
+            return None
+        a, f = D(d["a"]), D(d["f"])
+        cijfers = tuple(D(x) for x in range(3, 10))
+        if s == "deel_splitsen":
+            delers = tuple(D(x) for x in range(3, p["deler_max"] + 1) if self._deeltallen(p, x))
+            return ("Zoek eens: vind 2 delingen met dezelfde uitkomst.",
+                    self._speel_paar(s, a, f, lambda x: tuple(D(w) for w in self._deeltallen(p, int(x))), delers))
+        if s == "maal_compenseren":
+            return ("Zoek eens: hoeveel gaat er op het einde af? Hangt dat af van het eerste of van het tweede getal?",
+                    self._speel_paar(s, a, f, lambda _: tuple(D(n) for n in p["compenseer"]), cijfers))
+        schaal = 10 if a != a.to_integral_value() else 1
+        eerste = tuple(D(x) / schaal for x in range(11, (99 if schaal > 1 or f > 10 else max(12, p["groot"])) + 1) if x % 10)
+        return ("Zoek eens: wanneer heb je 3 stukken nodig, en wanneer 2?" if eerste[-1] > 100 else
+                "Zoek eens: welk getal verandert maar één stuk, en welk getal verandert ze allebei?",
+                self._speel_paar(s, a, f, lambda _: eerste, tuple(D(x) for x in range(11, 20)) if f > 10 else cijfers))
+
+    def _speel_paar(self, soort, a, f, eerste, tweede):
+        """Twee getallen: eerste(f) = wat er bij f vooraan past. Verandert f, dan schuift a mee naar het dichtste getal dat uitkomt."""
+        maak = (lambda x, y: I.vraag_maal_handig(self.id, x, y)) if soort == "maal_handig" else (lambda x, y: self._vraag(soort, x, y))
+        return [Draai(eerste(f), a, lambda x: maak(x, f)), Draai(tweede, f, lambda y: maak(dichtste(eerste(y), a), y))]
+
+    def _speel_schakelen(self, d):
+        """Het middelste getal verandert alleen, de 2 andere samen: anders is het product van dat paar niet meer rond."""
+        links, midden, rechts = d["getallen"]
+        paren = tuple(sorted({*I.RONDE_PAREN, *(p[::-1] for p in I.RONDE_PAREN)}))
+        paar = Draai(paren, (links, rechts), lambda p: I.vraag_schakelen_maal(self.id, [p[0], midden, p[1]], sorted(p)))
+        return [paar, Draai(I.SCHAKEL_MIDDEN, midden, lambda m: I.vraag_schakelen_maal(self.id, [links, m, rechts], d["paar"])), paar]
 
     def kies_onderwerp(self, gewichten, p, rng):
         w = [gewichten.get(s, 1.0) for s in p["soorten"]]

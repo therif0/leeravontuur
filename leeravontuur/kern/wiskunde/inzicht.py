@@ -378,12 +378,22 @@ def diagnose_plusmin(d, getal):
 
 # ---- slim × en : ---------------------------------------------------------------------------------------
 
+def handige_getallen(f):
+    """De getallen die je met deze handige factor vermenigvuldigt: ze komen uit bij het delen."""
+    m, k, _ = HANDIG[f]
+    return tuple(a for a in (k * i for i in range(3, 50 if m > 1 else 100)) if m == 1 or a % 10)
+
+
 def maak_maal_handig(oid, factoren, rng):
     f = rng.choice(factoren)
     m, k, _ = HANDIG[f]
     a = k * rng.randint(3, 49 if m > 1 else 99)
     if m > 1 and a % 10 == 0:
         a += k
+    return vraag_maal_handig(oid, a, f)
+
+
+def vraag_maal_handig(oid, a, f):
     d = {"soort": "maal_handig", "a": a, "f": f, "onderwerp": "maal_handig", "klad": "ja"}
     return Vraag(oid, f"{oid}:maal_handig:{a}x{f}", f"{a} × {fmt(D(f))} =", D(a) * D(f), data=d)
 
@@ -411,10 +421,18 @@ def diagnose_maal_handig(d, getal):
     return None
 
 
+RONDE_PAREN = [(2, 5), (4, 25), (5, 20), (2, 50), (4, 5)]
+SCHAKEL_MIDDEN = tuple(n for n in range(6, 50) if n % 10)
+
+
 def maak_schakelen_maal(oid, rng):
-    x, y = rng.choice([(2, 5), (4, 25), (5, 20), (2, 50), (4, 5)])
-    m = rng.choice([n for n in range(6, 50) if n % 10])
-    getallen = [x, m, y] if rng.random() < 0.5 else [y, m, x]
+    x, y = rng.choice(RONDE_PAREN)
+    m = rng.choice(SCHAKEL_MIDDEN)
+    return vraag_schakelen_maal(oid, [x, m, y] if rng.random() < 0.5 else [y, m, x], (x, y))
+
+
+def vraag_schakelen_maal(oid, getallen, paar):
+    (x, y), m = paar, getallen[1]
     d = {"soort": "schakelen", "getallen": getallen, "paar": [x, y], "onderwerp": "schakelen", "klad": "ja"}
     tekst = " × ".join(map(str, getallen))
     return Vraag(oid, f"{oid}:schakelen:{tekst}", f"{tekst} =", D(x * y * m), data=d)
