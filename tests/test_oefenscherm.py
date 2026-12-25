@@ -33,11 +33,7 @@ VROEGER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vast", "bewa
 def zoals_vroeger(test, sleutel, bewaard):
     """De nieuwe schermen bewaren hetzelfde als de oude schermen vroeger: wat die bewaarden, is vastgelegd in 0.39.0,
     toen ze er nog waren (tests/vast/bewaard_vroeger.json, per test en geval). Zo blijft dat bewaakt zonder de oude
-    code. Wat er sindsdien bij `extra` kwam voor de leerstof die vervaagt (ls_…, kern/vervagen.py), telt niet mee."""
-    for rij in bewaard:
-        if '"ls_' in (rij.get("extra") or ""):
-            oud = {k: w for k, w in json.loads(rij["extra"]).items() if not k.startswith("ls_")}
-            rij["extra"] = json.dumps(oud, ensure_ascii=False) if oud else None
+    code."""
     with open(VROEGER, encoding="utf-8") as f:
         verwacht = json.load(f)[sleutel]
     test.assertEqual(json.loads(json.dumps(bewaard)), verwacht)
@@ -527,6 +523,10 @@ class TestModellen(Basis):
                 _, app = self.speel_vast(oid, vragen, toetsen)
                 uit = [{k: r[k] for k in velden if k in r.keys()} for r in app.opslag.antwoorden(app.kind.id)]
                 self.assertTrue(uit)
+                for rij in uit:   # wat er sindsdien bij kwam voor de leerstof die vervaagt (kern/vervagen.py), telt niet mee
+                    if '"ls_' in (rij["extra"] or ""):
+                        oud = {k: w for k, w in json.loads(rij["extra"]).items() if not k.startswith("ls_")}
+                        rij["extra"] = json.dumps(oud, ensure_ascii=False) if oud else None
                 zoals_vroeger(self, f"TestModellen.test_bewaard_zoals_op_het_gewone_scherm:{i}:{oid}", uit)
 
     def test_invoer_objecten_in_het_vak_vraag(self):
