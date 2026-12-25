@@ -24,7 +24,7 @@ from leeravontuur.terminal import curriculum as CU
 from leeravontuur.terminal.scherm import TAAL
 from leeravontuur.terminal.schermen import les as schermles
 
-KAARTJES = [o for o in catalogus.ONDERWERPEN.values() if isinstance(o, Kaartjes) and o.les]
+KAARTJES = [o for o in catalogus.ONDERWERPEN.values() if isinstance(o, Kaartjes) and o.les and o.steun]   # zonder steun: test_les_onthouden.py
 ZONDER_LES = {"gesprek", "lang"}      # een gesprekje heeft geen regel, een lange zin past niet: alleen een geheugensteuntje
 
 

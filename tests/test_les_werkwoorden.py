@@ -18,7 +18,7 @@ from leeravontuur.kern.sessie import Sessie
 from leeravontuur.kern.taal import alle_tijden as AT, werkwoord_les as WL, werkwoorden as WW
 from leeravontuur.terminal.schermen import les as schermles
 
-WERKWOORDEN = [o for o in catalogus.ONDERWERPEN.values() if o.les and isinstance(o, (WW.Werkwoordspelling, AT.AlleTijden))]
+WERKWOORDEN = [o for o in catalogus.ONDERWERPEN.values() if o.steun and isinstance(o, (WW.Werkwoordspelling, AT.AlleTijden))]
 ONTHOUDEN = {"eigen", "sterk"}      # zijn, hebben en een sterk voltooid deelwoord: van buiten, dus geen les
 
 
@@ -33,9 +33,9 @@ def voorbeelden(keren=40):
 
 class TestKern(unittest.TestCase):
     def test_wie_meedoet(self):
-        """Sterke werkwoorden leer je van buiten (vorm E): die vervagen niet."""
+        """Sterke werkwoorden leer je van buiten (vorm E, tests/test_les_onthouden.py): die vervagen niet."""
         self.assertEqual([o.id.rpartition(".")[2] for o in WERKWOORDEN], ["tt", "vt_zwak", "vd", "naar_vt", "alle_tijden"])
-        self.assertEqual((WW.VERLEDEN_TIJD_STERK.les, WW.VERLEDEN_TIJD_STERK.steun), ({}, {}))
+        self.assertEqual((list(WW.VERLEDEN_TIJD_STERK.les), WW.VERLEDEN_TIJD_STERK.steun), (["rijtje"], {}))
 
     def test_elke_vraag_heeft_een_geheugensteuntje(self):
         for o in WERKWOORDEN:
