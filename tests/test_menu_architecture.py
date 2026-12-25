@@ -276,9 +276,12 @@ class TestNavigatie(TestModiStarten):
         beeld = self.speel([OK, OK, spiek, "2", "1"])[-1]   # sinds 0.61 drie: Zinsdelen, Soorten zinnen, Zin bouwen
         self.assertIn("Welke leerstof?", beeld)
         self.assertIn("3. Zin bouwen", beeld)
-        beeld = self.speel([OK, OK, spiek, "2", "1", "1"])[-1]
-        self.assertIn("Zinsontleding: zo vind je de zinsdelen", beeld)
+        beeld = self.speel([OK, OK, spiek, "2", "1", "1"])[-1]   # sinds 1.69 eerst de lessen, zoals bij Getallen
+        self.assertIn("1. De zinsdelen zoeken", beeld)
         self.assertEqual(self.app.s.kruimel[-2:], ["Zinsontleding", "Zinsdelen"])
+        beeld = self.speel([OK, OK, spiek, "2", "1", "1", self.blad(beeld)])[-1]
+        self.assertIn("Zinsontleding: zo vind je de zinsdelen", beeld)
+        self.assertEqual(self.app.s.kruimel[-3:], ["Zinsontleding", "Zinsdelen", "Alles op 1 blad"])
         beeld = self.speel([OK, OK, spiek, "2", "2", "2"])[-1]
         self.assertIn("Verleden tijd van zwakke werkwoorden: 't kofschip", beeld)
         spiek = [spiek, "1"]
