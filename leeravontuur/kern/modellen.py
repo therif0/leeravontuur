@@ -711,6 +711,12 @@ class Rasterveld:
 
 
 @dataclass
+class Plaatje:
+    """Een tekening in gewone tekens (een figuur, 2 lijnen, turven), regel per regel."""
+    regels: list
+
+
+@dataclass
 class Grondplan:
     """Een grondplan (0.51): per vakje hoeveel blokjes er op elkaar staan (rij per rij, 0 = leeg)."""
     getallen: list
@@ -776,9 +782,14 @@ def raster_tekst(vakjes):
     return " ".join(f"{r},{k}" for r, k in sorted(vakjes))
 
 
+def raster_vakjes(tekst):
+    """De vakjes {(rij, kolom)} van "0,3 1,3", ook midden in een zin."""
+    return {(int(r), int(k)) for r, k in re.findall(r"(\d+),(\d+)", tekst or "")}
+
+
 def lees_raster(tekst):
-    """Leest de vakjes ("0,3 1,3", ook midden in een zin) terug als raster_tekst, of None."""
-    vakjes = {(int(r), int(k)) for r, k in re.findall(r"(\d+),(\d+)", tekst or "")}
+    """Leest de vakjes terug als raster_tekst, of None."""
+    vakjes = raster_vakjes(tekst)
     return raster_tekst(vakjes) if vakjes else None
 
 

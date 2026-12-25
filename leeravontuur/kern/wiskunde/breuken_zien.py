@@ -8,10 +8,12 @@ balken (`waarom`). De foute keuzes bij "waarom?" zijn trucs en misverstanden, ge
 import math
 from fractions import Fraction
 
+from ..beeld_les import met_beeld, stukken, zonder_regels
 from ..getal import GetypteBreuk, lees_breuk
 from ..modellen import Breukbalk, Breukbalken, Snijbalken, meerkeuze
 from ..onderwerp import Vraag
-from .breuken import BALK_MAX, _Breuken
+from . import les_beeld as LES
+from .breuken import BALK_MAX, SPIEKBRIEF, _Breuken
 
 F = Fraction
 NAMEN = {2: "halven", 3: "derden", 4: "vierden", 5: "vijfden", 6: "zesden", 7: "zevenden", 8: "achtsten",
@@ -20,6 +22,8 @@ NAMEN = {2: "halven", 3: "derden", 4: "vierden", 5: "vijfden", 6: "zesden", 7: "
 WAAROM = ("gelijk", "noemer", "rest", "optellen", "gelijknamig", "helft")
 
 
+@met_beeld(**LES.BREUKEN, regels=lambda v, _p: LES.breuken_zien(v, NAMEN), beeld=LES.beeld_breuken,
+           kort=zonder_regels(stukken(SPIEKBRIEF, "BREUKEN ZIEN"), "1/3 ", "3/9 "), wat="breuken")
 class BreukenZien(_Breuken):
     id = "wiskunde.breuken.zien"
     naam = "Breuken zien"

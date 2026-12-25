@@ -20,11 +20,13 @@ from pathlib import Path
 
 from .. import getal
 from .. import verhaal as V
+from ..beeld_les import met_beeld, stukken, zonder_regels
 from ..getal import fmt, fmt_groot, lees_getal
 from ..klad import analyseer
 from ..modellen import Gegeven, Keuze, Rekenstap, Speur, Verhaal, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from .grootheden import duur_tekst, klok_tekst, lees_duur, lees_klok
+from . import les_vraagstukken as LES
 from .procenten import geld
 
 D, F = Decimal, Fraction
@@ -1265,6 +1267,7 @@ class _MetVerhaal(Onderwerp):
         return onderdeel and onderdeel.split("/")[0]
 
 
+@met_beeld(**LES.OPLOSSEN, regels=LES.oplossen, kort=stukken(SPIEKBRIEF, "EEN VRAAGSTUK IN 4 STAPPEN", "SLEUTELWOORDEN (lees de hele zin!)"), wat="vraagstuk")
 class Vraagstukken(_MetVerhaal):
     id = "wiskunde.vraagstukken.oplossen"
     lang = True
@@ -1273,6 +1276,15 @@ class Vraagstukken(_MetVerhaal):
     omschrijving = "verhaaltjes lezen, plannen, rekenen in je klad en controleren"
     denkfouten = DENKFOUTEN
     vast = ("structuur", "variant")
+
+    def les_soort(self, v):
+        return LES.LES
+
+    def les_soorten(self, p):
+        return (LES.LES,)
+
+    def les_data(self, soort):
+        return None
 
     def keuzes(self, p):
         return [k.split("/") for k in p["structuren"]]
@@ -1388,6 +1400,7 @@ def regel_tekst(model, st, op, ops, r):
     return f" {op} ".join(t) + f" = {uit}"
 
 
+@met_beeld(**LES.SPEURNEUS, regels=LES.speurneus, kort=zonder_regels(stukken(SPIEKBRIEF, "SLEUTELWOORDEN (lees de hele zin!)", "IN HET KLAD"), "750", "25 :"), wat="vraagstuk")
 class Speurneus(_MetVerhaal):
     id = "wiskunde.vraagstukken.speurneus"
     lang = True
@@ -1397,6 +1410,15 @@ class Speurneus(_MetVerhaal):
     denkfouten = {"vs_speur_regel": "de foute regel niet gevonden", "vs_speur_reden": "de fout gevonden, maar niet waarom",
                   "vs_speur_niets": "een fout gezien waar er geen was", "vs_speur_gemist": "de fout niet gezien"}
     vast = ("structuur", "variant")
+
+    def les_soort(self, v):
+        return LES.LES
+
+    def les_soorten(self, p):
+        return (LES.LES,)
+
+    def les_data(self, soort):
+        return None
 
     def maak_met(self, p, rng, data=None):
         for poging in range(200):
@@ -1538,6 +1560,7 @@ STIP_ZICHTBAAR = 3  # seconden
 DINGEN = ["schriften", "boeken", "potten verf", "zakjes snoep", "tickets", "balpennen", "puzzels", "kaarten"]
 
 
+@met_beeld(**LES.SCHATTEN, regels=lambda v, _p: LES.schatten(v, schat), kort=zonder_regels(stukken(SPIEKBRIEF, "KAN DAT KLOPPEN?"), "Schat eerst:"))
 class Schatten(_MetVerhaal):
     id = "wiskunde.vraagstukken.schatten"
     naam = "Schatten en controleren"
@@ -1550,6 +1573,9 @@ class Schatten(_MetVerhaal):
                   "vs_grootte": "een maat verkeerd geschat (vergelijk met iets dat je kent)",
                   "vs_aantal": "een aantal stippen verkeerd geschat"}
     vast = ("structuur", "variant", "soort")
+
+    def les_soorten(self, p):
+        return (*p["soorten"], *p["kaal"])
 
     def maak_met(self, p, rng, data=None):
         kaal = (data or {}).get("soort")

@@ -242,11 +242,17 @@ class Onderwerp:
 
     # een les over regels met voorbeelden (Spelling): naast een vraag vervaagt het blad zelf, en bij Probeer komen de regels door elkaar
     les_met_regels = False
+    les_door_elkaar = True      # met regels: komen ze bij Probeer door elkaar? Niet als elke les iets heel anders toont (een klok, een kaart)
     blad_kort = ()         # het blad zonder voorbeelden, als je ze er niet gewoon af kan knippen (een tabel met werkwoorden)
     les_wat = "getallen"   # wat er anders is in een ander voorbeeld
 
     def les_regels(self, v, p):
-        """Eigen regels voor het voorbeeld v ([kern.les.Regel]), of None: ze komen uit oplossing(v). p = de parameters van het leerjaar."""
+        """Eigen regels voor het voorbeeld v ([kern.les.Regel]), of None: ze komen uit oplossing(v). Een lege lijst: dit voorbeeld
+        past niet, neem een ander. p = de parameters van het leerjaar."""
+        return None
+
+    def les_beeld(self, v):
+        """Het beeld van de vraag zelf naast de regels: (tijdens, als alles gevonden is), modellen uit kern/modellen.py, of None."""
         return None
 
     les_getekend = ()   # de soorten met een tekening per regel (kern/tekeningen/)

@@ -6,12 +6,14 @@ import math
 from decimal import Decimal
 from fractions import Fraction
 
+from ..beeld_les import met_beeld
 from ..getal import GetypteBreuk, fmt, lees_getal, telt
 from ..klad import oplossing_van
 from ..les import Draai, dichtste
 from ..modellen import Honderdveld, Procentstrook
 from ..onderwerp import Onderwerp, Vraag
 from ..tekeningen.delen import Batterij, Prijskaartje
+from . import les_beeld as LES
 from .les_regels import MetRegels
 
 D = Decimal
@@ -114,6 +116,7 @@ class _Procenten(MetRegels, Onderwerp):
 
 # ---- het honderdveld -------------------------------------------------------------------------------------
 
+@met_beeld(**LES.VELD, regels=LES.veld, beeld=LES.beeld_veld, kort=[*SPIEKBRIEF[:1], ("  Procent betekent: van de 100.", ""), *SPIEKBRIEF[2:6]])
 class Veld(_Procenten):
     id = "wiskunde.procenten.honderdveld"
     naam = "Het honderdveld"

@@ -252,6 +252,13 @@ vrij kleuren. Elke vraag van Spelling bewaart nu al welke regel ze oefent.
 - *Tekst ordenen en verbeteren* heeft geen regel met stappen: alleen een geheugensteuntje.
 - *Teksten lezen*, *Tekstsoorten* en Frans *Korte teksten* blijven zoals ze zijn: daar staat de tekst naast de vraag, en niet het blad.
 
+### 5e: tweede deel gebouwd (1.70.0), vorm C en vraagstukken
+- `kern/beeld_les.py` en 4 bestanden in `kern/wiskunde/`: 12 onderwerpen met een beeld, en *Oplossen*, *Speurneus* en *Schatten en controleren*.
+- Het beeld is de tekening van de vraag zelf, naast de stappen. Er was geen nieuwe tekening nodig.
+- *Oplossen* en *Speurneus*: alleen verhalen met hoogstens een paar stappen, en geen uitkomst in uren en minuten.
+- Alleen een geheugensteuntje, geen les: *Ontvouwing*, *Symmetrieassen*, *Referentiematen*, *Eenheid kiezen*, *Waarom?* bij breuken, en de korte schatvragen.
+- *Meten in het echt* had geen plaats in Leerstof: nu wel, bij *Meten*.
+
 ### 5 vormen
 | Vorm | Onderwerpen | Hoe vervaagt ze? | Kijk en Probeer |
 |---|---|---|---|

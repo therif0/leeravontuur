@@ -5,8 +5,10 @@ en de ontvouwing van een kubus (op het rasterveld, B5).
 
 from decimal import Decimal
 
+from ..beeld_les import met_beeld, zonder_regels
 from ..modellen import Grondplan, Invultabel, Rasterveld, invul_tekst, invul_waarden, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
+from . import les_beeld as LES
 
 D = Decimal
 
@@ -171,6 +173,7 @@ def draai(vakjes, rng):
     return normaal(vakjes)
 
 
+@met_beeld(**LES.FIGUREN, regels=LES.figuren, beeld=LES.beeld_figuren, kort=zonder_regels(SPIEKBRIEF, "kubus en balk"), wat="figuur")
 class Figuren(Onderwerp):
     id = "wiskunde.meetkunde.figuren"
     naam = "Figuren"

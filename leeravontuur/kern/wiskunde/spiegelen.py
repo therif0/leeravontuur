@@ -3,8 +3,10 @@ een figuur symmetrisch is, symmetrieassen tellen en draaien (een kwartslag, een 
 """
 
 
-from ..modellen import Rasterveld, meerkeuze, raster_tekst
+from ..beeld_les import met_beeld, zonder_regels
+from ..modellen import Rasterveld, meerkeuze, raster_tekst, raster_vakjes as lees
 from ..onderwerp import Onderwerp, Vraag
+from . import les_beeld as LES
 
 RIJEN, KOLOMMEN = 8, 12  # het rasterveld: past in het vak Vraag in het kleinste venster, met de tekst ernaast
 
@@ -68,6 +70,8 @@ def vorm(vakjes):
     return frozenset((r - r0, k - k0) for r, k in vakjes)  # frozenset: ook als element van een verzameling
 
 
+@met_beeld(**LES.SPIEGELEN, regels=lambda v, _p: LES.spiegelen(v, RICHTINGEN), beeld=LES.beeld_spiegelen,
+           kort=zonder_regels(SPIEKBRIEF, "■", "3 naar rechts", "vierkant 4", "cirkel"), wat="figuur")
 class Spiegelen(Onderwerp):
     id = "wiskunde.meetkunde.spiegelen"
     naam = "Spiegelen"
@@ -247,10 +251,6 @@ class Spiegelen(Onderwerp):
         if s == "verschuiven":
             return "VERSCHUIVEN"
         return "DRAAIEN" if s == "draaien" else "SYMMETRIE" if s in ("symmetrisch", "assen") else self.spiek_kop
-
-
-def lees(tekst):
-    return {tuple(int(g) for g in stuk.split(",")) for stuk in (tekst or "").split()}
 
 
 SPIEGELEN = Spiegelen()

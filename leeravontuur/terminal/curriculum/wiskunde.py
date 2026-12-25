@@ -1,5 +1,7 @@
 """Wiskunde: de domeinen en onderwerpen in de volgorde van het menu."""
 
+from dataclasses import replace
+
 from ...kern import snelrekenen as SR
 from ...kern.wiskunde import breuken as BR
 from ...kern.wiskunde import breuken_zien as BZ
@@ -46,6 +48,9 @@ def maat(id_, label, maat_, uitleg):
 def eenheid(soort, id_, label):
     return maat(id_, label, soort, "  ".join(E.EENHEDEN[soort]) + VANAF.get(soort, ""))
 
+
+MATEN_GEMENGD = maat("maten_gemengd", "Maten gemengd", "alles", "alles wat bij je leerjaar hoort")
+IN_HET_ECHT = replace(MATEN_GEMENGD, label="Meten in het echt", les=M.les(ECHT), spiek=Spiekbrief("Meten in het echt", M.spiek_oefenaar(ECHT.id)))
 
 GETALLEN = "Getallen"
 HOOFDREKENEN = "Hoofdrekenen"
@@ -113,12 +118,12 @@ WISKUNDE = Vak("wiskunde", "Wiskunde", (
         eenheid(E.INHOUD, "inhoud", "Inhoud (l)"),
         eenheid(E.OPPERVLAKTE, "oppervlakte", "Oppervlakte (m²)"),
         eenheid(E.VOLUME, "volume", "Volume (m³)"),
-        maat("maten_gemengd", "Maten gemengd", "alles", "alles wat bij je leerjaar hoort"),
+        MATEN_GEMENGD,
         maat("maten_zelf_kiezen", "Maten zelf kiezen", "zelf", "duid zelf de eenheden aan"),
         oefenaar("meten.oppervlakte_omtrek", "Oppervlakte en omtrek", MK.ROOSTER, METEN, "Oppervlakte en formules"),
         oefenaar("meten.formules", "Formules", MK.FORMULES, METEN, "Oppervlakte en formules"),
         gemengd_onderwerp("wiskunde.meten", METEN),
-    ), "lengte, massa, inhoud, oppervlakte, volume"),
+    ), "lengte, massa, inhoud, oppervlakte, volume", (IN_HET_ECHT,)),
     Domein("wiskunde.tijd_geld_snelheid", TIJD_GELD_SNELHEID, (
         oefenaar("tijd_geld_snelheid.klok", "De klok", KL.KLOK, TIJD_GELD_SNELHEID, "De klok"),
         oefenaar("tijd_geld_snelheid.tijd", "Tijd", TG.TIJD, TIJD_GELD_SNELHEID, "Tijd, geld en snelheid"),

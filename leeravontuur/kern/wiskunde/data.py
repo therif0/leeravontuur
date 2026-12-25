@@ -9,9 +9,11 @@ from decimal import Decimal
 from fractions import Fraction
 from typing import NamedTuple
 
+from ..beeld_les import beeld_van, met_beeld, zonder_regels
 from ..getal import met_eenheid, telt
 from ..modellen import Diagram, Rasterveld, Tabel, meerkeuze, raster_tekst
 from ..onderwerp import Onderwerp, Vraag
+from . import les_data as LES
 
 D = Decimal
 
@@ -103,6 +105,22 @@ VERGELIJK = [("groter", "het grootst", "het kleinst"), ("ouder", "het oudst", "h
              ("sneller", "het snelst", "het traagst")]
 
 
+SPIEK_GRAFIEKEN = [
+    ("GRAFIEKEN", "accent"),
+    ("  Lees eerst de titel en wat één streepje op de as waard is.", ""),
+    ("  Staafdiagram: hoe hoger de staaf, hoe meer.", ""),
+    ("  Lijndiagram: elk punt is een waarde; zo zie je hoe iets verandert.", ""),
+    ("  Tabel: zoek de rij en de kolom; waar ze kruisen, staat het getal.", ""),
+    ("  Zelf een staafdiagram: getal : één vakje = zoveel vakjes hoog vanaf de as.", ""),
+    ("", ""),
+    ("MEDIAAN", "accent"),
+    ("  Zet de getallen in volgorde; de mediaan is het middelste getal.", ""),
+    ("  3, 5, 8, 9, 12 → mediaan 8", ""),
+    ("  Twee middelste? Tel ze op en deel door 2: 3, 5, 9, 12 → (5 + 9) : 2 = 7", ""),
+]
+
+
+@met_beeld(**LES.GRAFIEKEN, regels=LES.grafieken, beeld=LES.beeld_grafieken, kort=zonder_regels(SPIEK_GRAFIEKEN, "3, 5, 8", "Twee middelste"))
 class Grafieken(Onderwerp):
     id = "wiskunde.data.grafieken"
     naam = "Tabellen en grafieken"
@@ -292,17 +310,7 @@ class Grafieken(Onderwerp):
         return f"Kijk eerst hoeveel één streepje op de as waard is (hier {v.data['stap']})."
 
     def spiekbrief(self):
-        return [("GRAFIEKEN", "accent"),
-                ("  Lees eerst de titel en wat één streepje op de as waard is.", ""),
-                ("  Staafdiagram: hoe hoger de staaf, hoe meer.", ""),
-                ("  Lijndiagram: elk punt is een waarde; zo zie je hoe iets verandert.", ""),
-                ("  Tabel: zoek de rij en de kolom; waar ze kruisen, staat het getal.", ""),
-                ("  Zelf een staafdiagram: getal : één vakje = zoveel vakjes hoog vanaf de as.", ""),
-                ("", ""),
-                ("MEDIAAN", "accent"),
-                ("  Zet de getallen in volgorde; de mediaan is het middelste getal.", ""),
-                ("  3, 5, 8, 9, 12 → mediaan 8", ""),
-                ("  Twee middelste? Tel ze op en deel door 2: 3, 5, 9, 12 → (5 + 9) : 2 = 7", "")]
+        return SPIEK_GRAFIEKEN
 
     def kop_op_spiekbrief(self, v):
         return "MEDIAAN" if v.data.get("soort") == "mediaan" else self.spiek_kop
@@ -339,6 +347,24 @@ def _vijf(r):
     return f"{r} rode en {5 - r} blauwe"
 
 
+SPIEK_KANS = [
+    ("KANS", "accent"),
+    ("  zeker: het gebeurt altijd · onmogelijk: het kan niet gebeuren", ""),
+    ("  mogelijk: het kan gebeuren, maar niet altijd", ""),
+    ("  De grootste kans: de kleur waarvan er het meest in de zak zitten.", ""),
+    ("", ""),
+    ("DE KANS ALS BREUK", "accent"),
+    ("  De kans = wat je wil / alle mogelijkheden", ""),
+    ("  3 rode en 2 blauwe knikkers: de kans op rood = 3/5", ""),
+    ("  Een dobbelsteen: de kans op een 6 = 1/6", ""),
+    ("", ""),
+    ("EEN EXPERIMENT", "accent"),
+    ("  Hoe vaker je trekt, hoe dichter je bij de kans komt.", ""),
+    ("  3 rode van 5 → bij 20 keer trekken ongeveer 12 keer rood.", ""),
+]
+
+
+@met_beeld(**LES.KANS, regels=LES.kans, beeld=beeld_van, kort=zonder_regels(SPIEK_KANS, "3 rode", "Een dobbelsteen"))
 class Kans(Onderwerp):
     id = "wiskunde.data.kans"
     naam = "Kans"
@@ -461,19 +487,7 @@ class Kans(Onderwerp):
         return "Tel hoeveel mogelijkheden je wil (boven de streep) en hoeveel er in totaal zijn (onder de streep)."
 
     def spiekbrief(self):
-        return [("KANS", "accent"),
-                ("  zeker: het gebeurt altijd · onmogelijk: het kan niet gebeuren", ""),
-                ("  mogelijk: het kan gebeuren, maar niet altijd", ""),
-                ("  De grootste kans: de kleur waarvan er het meest in de zak zitten.", ""),
-                ("", ""),
-                ("DE KANS ALS BREUK", "accent"),
-                ("  De kans = wat je wil / alle mogelijkheden", ""),
-                ("  3 rode en 2 blauwe knikkers: de kans op rood = 3/5", ""),
-                ("  Een dobbelsteen: de kans op een 6 = 1/6", ""),
-                ("", ""),
-                ("EEN EXPERIMENT", "accent"),
-                ("  Hoe vaker je trekt, hoe dichter je bij de kans komt.", ""),
-                ("  3 rode van 5 → bij 20 keer trekken ongeveer 12 keer rood.", "")]
+        return SPIEK_KANS
 
 
 def _venn_vak(n, a, b):
@@ -481,6 +495,18 @@ def _venn_vak(n, a, b):
     return VAKKEN[0] if in_a and not in_b else VAKKEN[1] if in_b and not in_a else VAKKEN[2] if in_a else VAKKEN[3]
 
 
+SPIEK_LOGICA = [
+    ("SORTEREN", "accent"),
+    ("  Venndiagram: in A en in B = het midden waar ze overlappen", ""),
+    ("  past het bij geen van beide: buiten de cirkels", ""),
+    ("  even: 2, 4, 6 ... · oneven: 1, 3, 5 ... · veelvoud van 4: 4, 8, 12 ...", ""),
+    ("", ""),
+    ("REDENEREN", "accent"),
+    ("  Zet de namen op een rij: Lies > Tom en Tom > Ann, dus Lies > Ann.", ""),
+]
+
+
+@met_beeld(**LES.LOGICA, regels=lambda v, _p: LES.logica(v, KENMERKEN), beeld=beeld_van, kort=zonder_regels(SPIEK_LOGICA, "Zet de namen") + [("  Zet de namen op een rij, van meest naar minst.", "")])
 class Logica(Onderwerp):
     id = "wiskunde.data.logica"
     naam = "Sorteren en logica"
@@ -567,13 +593,7 @@ class Logica(Onderwerp):
         return "Zet de namen op een rij, van groot naar klein, zin per zin."
 
     def spiekbrief(self):
-        return [("SORTEREN", "accent"),
-                ("  Venndiagram: in A en in B = het midden waar ze overlappen", ""),
-                ("  past het bij geen van beide: buiten de cirkels", ""),
-                ("  even: 2, 4, 6 ... · oneven: 1, 3, 5 ... · veelvoud van 4: 4, 8, 12 ...", ""),
-                ("", ""),
-                ("REDENEREN", "accent"),
-                ("  Zet de namen op een rij: Lies > Tom en Tom > Ann, dus Lies > Ann.", "")]
+        return SPIEK_LOGICA
 
 
 GRAFIEKEN = Grafieken()

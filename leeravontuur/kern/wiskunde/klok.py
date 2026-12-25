@@ -7,10 +7,12 @@ Een wijzerklok toont maar 12 uur: daar telt 3.15 even goed als 15.15.
 import re
 from decimal import Decimal
 
+from ..beeld_les import met_beeld, zonder_regels
 from ..getal import telt
 from ..klad import oplossing_van
 from ..modellen import Wijzerklok, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
+from . import les_klok as LES
 from .grootheden import duur_tekst, klok_tekst, lees_klok
 
 D = Decimal
@@ -130,6 +132,7 @@ def lange_wijzer(m):
     return f"De lange wijzer staat {streepjes} na de {cijfer}: {cijfer} × 5 = {m - rest}, en nog {rest} = {m} minuten."
 
 
+@met_beeld(LES.LESSEN, LES.STEUN, LES.KlokLes(klok12, klok_tekst, duur_tekst, woorden, DAGDELEN), LES.beeld, zonder_regels(SPIEKBRIEF, *LES.KORT), "tijd")
 class Klok(Onderwerp):
     id = "wiskunde.eenheden.klok"
     naam = "De klok"

@@ -8,11 +8,13 @@ antwoorden staan onder de eigen vaardigheid `wiskunde.meten.echt`, zodat herhale
 import inspect
 from decimal import Decimal
 
+from ..beeld_les import beeld_van, met_beeld, zonder_regels
 from ..getal import fmt
 from ..klad import oplossing_van
 from ..modellen import Meetschaal, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from . import eenheden as E
+from . import les_data as LES
 
 D = Decimal
 
@@ -92,6 +94,7 @@ def _hoeveelheid(x, eenheid):
     return f"{fmt(x)} {eenheid}"
 
 
+@met_beeld(**LES.ECHT, regels=LES.echt, beeld=beeld_van, kort=zonder_regels(SPIEKBRIEF, "Van 0 tot 100"))
 class MetenEcht(Onderwerp):
     id = "wiskunde.meten.echt"
     naam = "Meten in het echt"
