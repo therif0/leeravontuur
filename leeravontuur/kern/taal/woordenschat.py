@@ -19,6 +19,7 @@ zijn denkfouten (het omgekeerde, hetzelfde, een andere betekenis van het woord).
 from functools import lru_cache
 
 from .. import kaartjesmaker as KM
+from .. import onthouden_les as OL
 from ..kaart_les import met_les
 from ..kaartjes import Kaartjes, juiste, laad_lijst, normaal
 from ..werkwijze import hoofdletter, met_punt
@@ -78,6 +79,9 @@ class SynoniemenTegenstellingen(Kaartjes):
     omschrijving = "synoniemen, tegenstellingen, trappen van vergelijking, overkoepelende woorden"
     lijst_pad = "taal/woordenschat/betekenis.json"
     prefix = "wb"
+    les = {"synoniem": ("Synoniemen", "blij = vrolijk"), "tegenstelling": ("Tegenstellingen", "warm ↔ koud"),
+           "trappen": ("Trappen van vergelijking", "goed, beter, best")}
+    les_wat, les_met_regels, les_door_elkaar = "woorden", True, False
     denkfouten = DENKFOUTEN_WB
     DENKFOUT_TEKST = TEKST_WB
     TIPS = {
@@ -133,6 +137,25 @@ class SynoniemenTegenstellingen(Kaartjes):
     @lru_cache(maxsize=None)
     def alle(self):
         return super().alle() + KM.uit_thesaurus(laad_lijst(THESAURUS, "families"))
+
+    def les_regel(self, k):
+        if k["soort"] == "trappen":
+            voor, _, na = k["reeks"].partition("___")
+            goed = juiste(k)
+            return OL.typen(voor, goed[0], na, "Van gewoon naar het meest.", "Zeg de 3 trappen hardop.", goed[1:])
+        return f"{k['woord']} {'=' if k['soort'] == 'synoniem' else '↔'} ", k["juist"], k["zin"]
+
+    def les_past(self, a, b):
+        """Twee woorden met bijna dezelfde betekenis staan nooit samen in een rijtje: dan zijn er 2 juiste keuzes."""
+        return a["soort"] == "trappen" or not self._familie(a) & self._familie(b)
+
+    @lru_cache(maxsize=None)
+    def _families(self):
+        return [{f["woord"], f["zelfde"], f["omgekeerd"]} for f in laad_lijst(THESAURUS, "families")]
+
+    def _familie(self, k):
+        eigen = {k["woord"], k["juist"]}
+        return eigen.union(*(f for f in self._families() if f & eigen))
 
     def gewicht(self, k, p):
         """De thesaurus weegt samen even zwaar als de geschreven synoniemen en tegenstellingen, hoeveel woorden er ook
@@ -319,6 +342,9 @@ class UitdrukkingenSpreekwoorden(Kaartjes):
     omschrijving = "uitdrukkingen, letterlijk of figuurlijk, vergelijkingen, spreekwoorden"
     lijst_pad = "taal/woordenschat/uitdrukkingen.json"
     prefix = "ud"
+    les = {"betekenis": ("Uitdrukkingen", "met de deur in huis vallen"), "vergelijking": ("Vergelijkingen", "zo koud als ijs"),
+           "spreekwoord": ("Spreekwoorden", "Wie zoet is, krijgt lekkers."), "aanvullen": ("Spreekwoorden aanvullen", "Wie niet waagt, …")}
+    les_wat, les_met_regels, les_door_elkaar = "uitdrukkingen", True, False
     denkfouten = DENKFOUTEN_UD
     DENKFOUT_TEKST = TEKST_UD
     TIPS = {
@@ -363,6 +389,15 @@ class UitdrukkingenSpreekwoorden(Kaartjes):
         ("    Wie zoet is, krijgt lekkers.", "dim"),
         ("    = wie braaf is, wordt beloond", "dim"),
     ]
+
+    def les_regel(self, k):
+        if k["soort"] == "betekenis":
+            return f"{k['uitdrukking']}: ", k["juist"], k["zin"]
+        if k["soort"] == "spreekwoord":
+            return f"{k['spreekwoord'].rstrip('.')}: ", k["juist"], "Welke les zit erin?"
+        if k["soort"] == "vergelijking":
+            return f"{k['begin']} ", k["juist"], "Een vaste vergelijking."
+        return k["begin"].replace("___", ""), k["juist"], "Hoe klinkt het verder?"
 
     def tekst(self, k):
         s = k["soort"]

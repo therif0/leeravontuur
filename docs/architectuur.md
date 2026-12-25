@@ -728,7 +728,9 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   geheugensteuntje heeft een Franse vorm in `kern/frans/hulp_fr.py`. Beelden en vraagstukken (1.70.0): `kern/beeld_les.py` (`met_beeld`: lessen, steun, regels, beeld
   en kort blad op één plaats) met de stappen in `kern/wiskunde/les_data.py`, `les_klok.py`, `les_beeld.py` en `les_vraagstukken.py`. Het beeld is het model
   van de vraag zelf (`Voorbeeld.beeld`: tijdens, en op het einde); geen regels = een ander voorbeeld. Een les zonder eigen plaats in het menu staat in
-  `Domein.lessen_erbij`. Naast een vraag blijft
+  `Domein.lessen_erbij`. Leerstof zonder regel (1.71.0): `kern/onthouden_les.py`, een
+  rijtje van 4 dingen; bij kaartjes geeft `Kaartjes.les_regel` één ding en `les_past` wat er niet samen mag. Zonder `steun`, dus zonder vervagen.
+  Naast een vraag blijft
   het gewone blad staan (`Leerstof.blad`): met voorbeelden, dan zonder, dan het geheugensteuntje, dan dicht. `tests/test_les_regels.py`.
 - **Speel in de Leerstof** (1.55.0, sinds 1.57.0 bij elke les): een onderwerp met `Onderwerp.les_speel` geeft per getal dat kan veranderen een `les.Draai`: de waarden, de waarde van nu, en hoe
   je de vraag met een andere waarde maakt. Alleen waarden die uitkomen; past het andere getal er niet meer bij, dan schuift het mee (`les.dichtste`). `Draai.tekst` =

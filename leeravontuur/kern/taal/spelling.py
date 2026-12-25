@@ -26,6 +26,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from .. import licht
+from .. import onthouden_les as OL
 from ..modellen import meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from ..werkwijze import hoofdletter
@@ -1299,6 +1300,16 @@ class EiAu(_MetGat):
     naam = "ei/ij, au/ou"
     omschrijving = "woordbeelden: trein of tijd, auto of oud"
     soort = "ei"
+    les = {("ei", "ij"): ("ei of ij", "trein, tijd"), ("au", "ou"): ("au of ou", "auto, oud")}
+    les_wat, les_door_elkaar = "woorden", False
+
+    def les_regels(self, v, p):
+        paar = next(s for s in self.les if v.data["regel"] in s)
+        woorden = [w for w in self.woorden(p) if w["regel"] in paar and juist(w) in w.get("zin", "")]
+        eerste = self.w(v)
+        rij = OL.rijtje(eerste, woorden, lambda a, b: juist(a) != juist(b), lambda w: w["regel"] != eerste["regel"]) if eerste in woorden else []
+        return OL.les([OL.typen(*w["zin"].partition(juist(w)), f"{juist(w)}, met {w['regel']}",
+                                "Je schrijft: " + re.sub(r"\[.*?]", " … ", w["gat"]).strip()) for w in rij])
 
 
 class DoffeKlank(_MetGat):

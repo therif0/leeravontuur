@@ -11,6 +11,7 @@ Een vraag is een `WwZin`: een zin met een gat en het werkwoord tussen haakjes ("
 
 import json
 import random
+import re
 from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
@@ -316,6 +317,11 @@ def _stam_stap(zin):
 def rijtje(w):
     """lopen – liep – gelopen (zo leer je een sterk werkwoord)."""
     return f"{w['inf']} – {w['vt'][0]} – {w['vd']}"
+
+
+def klanken(w):
+    """De klinkers die veranderen: blijven – bleef en schrijven – schreef zijn dezelfde."""
+    return tuple(re.sub("[^aeiouy]", "", vorm) for vorm in (w["stam"], w["vt"][0]))
 
 
 def sterk(zin):
@@ -784,6 +790,7 @@ SPIEKBRIEF_NAAR_VT = [
 
 # ---- de onderwerpen (voor de Oefenaar: reeks, vrij oefenen, herhaalbak, punten, rapport) ------------------------
 
+from .. import onthouden_les as OL  # noqa: E402
 from ..onderwerp import Onderwerp, Vraag  # noqa: E402 (onderaan: de functies hierboven hebben dit niet nodig)
 from . import werkwoord_les as WL  # noqa: E402
 
@@ -880,7 +887,7 @@ class Werkwoordspelling(Onderwerp):
 
     # ---- Kijk, Probeer en vervagen (kern/taal/werkwoord_les.py): alleen voor wie `les` en `steun` heeft ------------------
     les_met_regels = True
-    les_wat = "werkwoorden"
+    les_wat, les_door_elkaar = "werkwoorden", False
 
     def les_data(self, soort):
         return {"les": soort}
@@ -976,6 +983,17 @@ class VerledenTijdSterk(Werkwoordspelling):
     omschrijving = "liep, gaf, schreef"
     vorm = "vt"
     brief = SPIEKBRIEF_STERK
+    les = {"rijtje": ("De rijtjes", "lopen – liep – gelopen")}
+    les_wat, les_door_elkaar = "werkwoorden", False
+
+    def zin_soort(self, w, vorm, persoon):
+        return "rijtje"
+
+    def les_regels(self, v, p):
+        eerste = v.model.ww      # liefst werkwoorden met dezelfde klanken: blijven – bleef, schrijven – schreef
+        return OL.les([OL.typen(f"{w['inf']} – ", w["vt"][0], f" – {w['vd']}", f"Gisteren: één {w['vt'][0]}, meer {w['vt'][1]}.",
+                                "Hoe zeg je het als het gisteren gebeurde?")
+                       for w in OL.rijtje(eerste, self.kandidaten(p), liefst=lambda w: klanken(w) == klanken(eerste))])
 
     def past(self, w, p):
         return w["vt_soort"] == "sterk"
