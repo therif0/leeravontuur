@@ -12,7 +12,7 @@ from decimal import Decimal
 from types import SimpleNamespace
 
 from ..kern import avatar as A
-from ..kern import badges, dagboek, herhaling, leerjaren, lopend, reeks, selectie
+from ..kern import badges, dagboek, herhaling, leerjaren, licht, lopend, reeks, selectie
 from ..kern import punten as P
 from ..kern import vervagen as VV
 from ..kern.frans import taalniveau as FT
@@ -165,10 +165,12 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
         finally:
             self.s.melden_extra = vorige
 
+    licht_stand = licht.ALTIJD  # hoe ver het kind met deze vraag is (kern/licht.py)
     leerstof = None  # de leerstof die vervaagt bij deze vraag (kern/vervagen.py), of None: het gewone blad
 
     def begin_leerstof(self, o, v):
         """Bij het begin van een vraag (en opnieuw als haar toetsen niet meer passen): de stap ligt dan vast."""
+        self.licht_stand = licht.ALTIJD
         lp = self.lopend
         self.leerstof = VV.bij_vraag(self.app.opslag, self.app.kind.id, o, v, self.app.inst.leerstof_open,
                                      lp.leerstof if lp and self._af_te_spelen else None) if self.hulp.spiekbrief else None
@@ -282,7 +284,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
         Geeft (de tijd, de punten) als tekst voor de kop. In een reeks wachten de punten in de pot."""
         if self.speelt_af:  # een antwoord wordt nooit bewaard door toetsen van vroeger
             raise HerspeelFout
-        self.laatste_d = d
+        self.laatste_d, self.licht_stand = d, licht.NAGEKEKEN
         if self.leerstof:
             extra = {**(extra or {}), **self.leerstof.gegevens()}
             self.leerstof.klaar = True

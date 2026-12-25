@@ -235,7 +235,9 @@ verhouding (`Tabel`, `Drie`) en elk item in `werelden.json` hebben een verplicht
   de uitwerking ernaast), dan blijft het de tabel. Knipperen gaat via `wacht_ms()` van de vraag-lus, zonder eigen lus.
 - **Spiekbrieven breken** met `terminal/tekst.regels` (zoals meldingen): een getal (10 000), een bedrag of een maat
   blijft op één regel. Het vak Leerstof licht het stuk van de vraag op van het kopje tot de eerste lege regel: zet
-  binnen één stuk dus geen lege regel (tussenkopjes in de rol `bold`).
+  binnen één stuk dus geen lege regel (tussenkopjes in de rol `bold`). Hoort bij een vraag maar een deel van dat stuk, geef dan in
+  `Onderwerp.regels_bij(v)` hoe die regels beginnen (`kern/licht.py`, 1.61.1); verklapt zo'n regel iets, zeg dan in `regels_vanaf(v)`
+  vanaf wanneer: na een tip of een fout, of pas na het nakijken. `tests/test_licht.py` kijkt na dat elk kopje en elke regel op het blad staat.
 
 ## Vraagstukken
 - **Vraagstukken** (`kern/wiskunde/vraagstukken.py`): een verhaalmachine = rekenstructuur (Python: getallen en

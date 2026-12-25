@@ -7,7 +7,7 @@ voor het vervagen bij de andere 11, voor *Speel* en voor *Speel* bij de andere 1
 - **Nu:** *Kijk* en *Probeer* zijn gebouwd voor alle 12 onderwerpen (1.35.0 en 1.50.0), 15 lessen met een tekening die beweegt
   en oplicht (1.51.0). Fase 2 en 3 (vervagen) draaien bij alle 12 onderwerpen (1.39.0 en 1.54.0): het testkind deed het heel goed met *Slim × en :*.
   Fase 4, *Speel*, bij *Slim × en : (splitsen)* (1.55.0) en bij de andere 11 (1.57.0). **Gestopt:** kijken wat het testkind ermee doet.
-- **Wacht op de ontwikkelaar:** de 5 vragen onder *Fase 5: voorstel*, en "actie" voor 5a.
+- **Fase 5:** "actie" voor alle delen (25/12), na elkaar, zonder stop. 5a = 1.61.1. Daarna 5b.
 - **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/tekeningen/`, `terminal/tekening.py`,
   `Onderwerp.les_tekening` (de tekeningen); `kern/vervagen.py`, `Onderwerp.steun` (fase 2);
   `tests/test_les.py`, `tests/test_tekeningen.py`, `tests/test_vervagen.py`.
@@ -172,7 +172,7 @@ De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zo
   kant van 5: alleen dan klopt de tekening van de denkfout.
 - Zonder tekening: aftrekken van breuken, een duur binnen één uur of vanaf een vol uur, 1 % en 5 % korting, een schaal boven 1 : 2000, en alle andere lessen.
 
-## Fase 5: voorstel (25/12/2026, nog niets gebouwd)
+## Fase 5 ("actie" voor alles op 25/12/2026, met de 5 aanbevelingen)
 De ontwikkelaar (25/12): toont de leerstof wat bij de oefening van nu hoort, of nog het algemene van de hele reeks?
 
 ### Nagekeken in de code (1.60.0)
@@ -198,6 +198,12 @@ Bij *naam → ?* de regel *Na m: -pje* laten oplichten, is het antwoord geven. D
 
 Voorstel: de juiste regel licht pas op **na een tip, na een eerste fout en na het nakijken**. Daarvoor staan alle regels er even helder. *Woordsoorten* doet dat al bij
 vrij kleuren. Elke vraag van Spelling bewaart nu al welke regel ze oefent.
+
+### 5a: gebouwd (1.61.1)
+- Kleine keuze, anders dan het voorstel: bij *ei/ij*, *d/t, b/p, ch/g*, *De doffe klank*, *Open en gesloten lettergreep* en *Leenwoorden* licht de regel pas op **na het
+  nakijken**, niet na een tip of een fout. Daar is de regel zelf al het antwoord, en een tip geeft nooit het antwoord.
+- *Breuken herkennen*: één nieuw stuk *Wat een breuk nog zegt*, met één regel per soort vraag.
+- Gevonden door de nieuwe test: bij Frans, *Bijvoeglijk naamwoord*, wees de plaats (vóór of ná) naar een kopje dat niet bestond.
 
 ### 5 vormen
 | Vorm | Onderwerpen | Hoe vervaagt ze? | Kijk en Probeer |
@@ -236,7 +242,7 @@ Voorbeeld van B bij *Verkleinwoord*:
 
 Test bij 5a: voor elke soort vraag bestaat er een stuk op het blad dat over die soort gaat, en een regel van Spelling licht nooit op vóór een tip, een fout of het nakijken.
 
-### Vragen voor de ontwikkelaar
+### Beslist (de ontwikkelaar, 25/12: akkoord met alle aanbevelingen)
 1. **Wanneer licht bij Spelling de juiste regel op?** Aanbeveling: na een tip, na een eerste fout en na het nakijken.
 2. **Eerst 5a, dan de proef 5b met *Verkleinwoord* en *Meervoud*?** Aanbeveling: ja, en na 5b stoppen om te kijken wat het testkind ermee doet.
 3. **Vervaagt vorm E niet?** Aanbeveling: nee, ze blijft zoals ze is. De herhaalvragen doen daar het werk.
@@ -248,6 +254,6 @@ Test bij 5a: voor elke soort vraag bestaat er een stuk op het blad dat over die 
 2. ✔ **Vervagen, als proef:** bij *Slim × en : (splitsen)*. Het testkind gebruikt het een week.
 3. ✔ **Vervagen** bij de andere 11 (1.54.0).
 4. ✔ **Speel**, eerst voor *Slim × en : (splitsen)* (1.55.0), dan de andere 11 (1.57.0).
-5. **De rest van Wiskunde, Taal en Frans:** zie *Fase 5: voorstel*.
+5. **De rest van Wiskunde, Taal en Frans:** zie *Fase 5*.
 
 Na elke fase: stoppen, en kijken wat het testkind ermee doet.

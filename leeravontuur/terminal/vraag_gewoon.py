@@ -13,6 +13,7 @@ from . import digitaal as DG
 from . import indeling as I
 from . import modellen as M
 from . import tekens, vak
+from ..kern import licht
 from ..kern.frans import accenten as FA
 from ..kern.getal import fmt
 from ..kern.taal import spelling as SP
@@ -108,6 +109,7 @@ class GewoneVraag:
                 if not self.hulp.tips:  # zonder hulp (een examen): F1 doet niets
                     return
                 t.tip = tip_gebruikt = True
+                self.licht_stand = licht.NA_HULP
                 t.tip_nr += 1
                 t.tiptekst = self.volgende_tip(o, v, tips, t.tip_nr, kb, spiek)
                 if t.tiptekst is None:  # na de laatste tip: de spiekbrief (#20)
@@ -186,6 +188,7 @@ class GewoneVraag:
             if not goed and tweede and eerste_fout is None:
                 # de tweede kans: een hulpje (als de denkfout herkend is) en de vraag om klad te maken
                 eerste_fout = t.buf.strip()
+                self.licht_stand = licht.NA_HULP
                 hulp = tweede_kans(o.hint_bij_fout(v, d))
                 if kb:
                     hulp += (MAAK_KLAD if not kb.regels else

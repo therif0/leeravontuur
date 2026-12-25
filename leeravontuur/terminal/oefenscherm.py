@@ -17,6 +17,7 @@ from . import indeling as I
 from . import vak
 from ..kern import avatar as A
 from ..kern import bladeren as BL
+from ..kern import licht
 from ..kern import overzicht as OZ
 from ..kern.frans import taalniveau as FT
 from .kladblad import kort
@@ -184,17 +185,19 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
         if self.leerstof and (vaag := self.leerstof.regels()) is not None:
             self.teken_vaag(r, o, vaag)
             return
-        kop = o.kop_op_spiekbrief(v)
-        brief, i_kop, vervolg = [], None, []  # de regels, gebroken op de breedte van het vak (met dezelfde inspringing)
-        for tekst, ro in FT.leerstof(o, o.spiekbrief()):   # Frans: onderaan "Les consignes" (#180)
-            if tekst == kop:
+        heel = FT.leerstof(o, o.spiekbrief())   # Frans: onderaan "Les consignes" (#180)
+        kop, in_licht = licht.nummers(o, v, heel, self.licht_stand)
+        brief, i_kop, vervolg, helder = [], None, [], []  # de regels, gebroken op de breedte van het vak (met dezelfde inspringing)
+        for i, (tekst, ro) in enumerate(heel):
+            if i == kop:
                 i_kop = len(brief)
             inspring = " " * (len(tekst) - len(tekst.lstrip()))
             stukken = regels(tekst, b.w, inspring + "  ")  # + "▸ " = r.w - 4; 10 000 blijft heel
             vervolg += range(len(brief) + 1, len(brief) + len(stukken))
             brief += [(stuk, ro) for stuk in stukken]
+            helder += [i in in_licht] * len(stukken)
         begin, einde = (0, len(brief)) if i_kop is None else BL.stuk_van(brief, i_kop)
-        getoond = [(("▸ " if i == i_kop else "  ") + tekst, (ro or "") if begin <= i < einde else "dim")
+        getoond = [(("▸ " if i == i_kop else "  ") + tekst, (ro or "") if helder[i] else "dim")
                    for i, (tekst, ro) in enumerate(brief)]
         vak.teken(s, r.y, r.x, r.h, r.w, "Leerstof", o.naam)
         leeg, knip = [BL.is_leeg(x) for x in brief], BL.knippen(brief, vervolg)
@@ -202,7 +205,8 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
         if len(bladen) > I.SPIEK_BLADEN:
             bladen = [(begin + van, begin + tot) for van, tot in
                       BL.paginas(leeg[begin:einde], r.h - 2, knip[begin:einde])]
-        van, tot, rand = self.pagina("leerstof", bladen, i_kop or 0)
+        eerste = next((i for i in range(begin + 1, einde) if helder[i]), begin)   # een regel verder in een lang stuk: die pagina
+        van, tot, rand = self.pagina("leerstof", bladen, begin if eerste == begin + 1 else eerste)
         vak.lijst(s, r.y + 1, r.x + 2, r.h - 2, r.w - 4, getoond[van:tot])
         rand(r)
 

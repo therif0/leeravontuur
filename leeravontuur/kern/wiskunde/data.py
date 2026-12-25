@@ -349,6 +349,12 @@ class Kans(Onderwerp):
                   "kans_experiment_omgekeerd": "bij een experiment de kleuren omgedraaid"}
     vast = ("soort",)
 
+    def kop_op_spiekbrief(self, v):
+        return {"breuk": "DE KANS ALS BREUK", "experiment": "EEN EXPERIMENT"}.get(v.data["soort"], self.spiek_kop)
+
+    def regels_bij(self, v):
+        return ("De grootste kans",) if v.data["soort"] == "vergelijk" else ("zeker", "mogelijk") if v.data["soort"] == "zeker" else ()
+
     def _zakje(self, rng, kleuren, mx):
         gekozen = rng.sample(KLEUREN, kleuren)
         return {k: rng.randint(1, mx) for k in KLEUREN if k in gekozen}
@@ -458,12 +464,15 @@ class Kans(Onderwerp):
         return [("KANS", "accent"),
                 ("  zeker: het gebeurt altijd · onmogelijk: het kan niet gebeuren", ""),
                 ("  mogelijk: het kan gebeuren, maar niet altijd", ""),
+                ("  De grootste kans: de kleur waarvan er het meest in de zak zitten.", ""),
                 ("", ""),
-                ("  De kans als breuk = wat je wil / alle mogelijkheden", ""),
+                ("DE KANS ALS BREUK", "accent"),
+                ("  De kans = wat je wil / alle mogelijkheden", ""),
                 ("  3 rode en 2 blauwe knikkers: de kans op rood = 3/5", ""),
                 ("  Een dobbelsteen: de kans op een 6 = 1/6", ""),
                 ("", ""),
-                ("  Een experiment: hoe vaker je trekt, hoe dichter je bij de kans komt.", ""),
+                ("EEN EXPERIMENT", "accent"),
+                ("  Hoe vaker je trekt, hoe dichter je bij de kans komt.", ""),
                 ("  3 rode van 5 → bij 20 keer trekken ongeveer 12 keer rood.", "")]
 
 
@@ -478,6 +487,12 @@ class Logica(Onderwerp):
     spiek_kop = "SORTEREN"
     omschrijving = "Venndiagram, welk getal hoort er niet bij, redeneren"
     denkfouten = {"venn_een_kenmerk": "maar naar één kenmerk gekeken"}
+
+    def kop_op_spiekbrief(self, v):
+        return "REDENEREN" if v.data["soort"] == "redeneren" else self.spiek_kop
+
+    def regels_bij(self, v):
+        return ("even:",) if v.data["soort"] == "buitenbeentje" else ()
     vast = ("soort",)
 
     def _venn(self, p, rng):

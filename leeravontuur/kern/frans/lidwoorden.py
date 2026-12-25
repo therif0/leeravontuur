@@ -292,7 +292,7 @@ class Bijvoeglijk(_Lidwoorden):
                    "Een paar korte staan ervóór: petit, grand, beau, jeune, vieux."],
     }
     KOP = {"kies": "PETIT, PETITE, PETITS, PETITES", "typ": "PETIT, PETITE, PETITS, PETITES",
-           "plaats": "DE PLAATS"}
+           "plaats": "DE PLAATS (6de leerjaar)"}
     SPIEKBRIEF = [
         ("Frans: het bijvoeglijk naamwoord", "accent"), ("", ""),
         ("PETIT, PETITE, PETITS, PETITES", "accent"),
