@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.58.1 — Meer plaats voor de leerstof
+- **De *Leerstof* naast een vraag krijgt alle vrije plaats.** Een dichte tip is nog maar één regel, en *Wat ging er mis?* is zo hoog als zijn tekst. Vroeger bleven daar vaak lege rijen over,
+  terwijl de leerstof in bladzijden geknipt was. Druk je op `F1`, dan groeit het vak *Tip* en schuift de leerstof één keer op.
+- **Vrij oefenen** toont je score nog één keer, bovenaan. Boven de vraag staat nu gewoon *Vraag 3*.
+
 ## 1.58.0 — Leesbaar in elke terminal
 - **In een licht of gekleurd venster tekent Zevenmijl nu zijn eigen donkere achtergrond.** Vroeger kreeg het de kleuren van je terminal: in een wit venster was geel bijna niet te lezen, en stond er met *hoog contrast* wit op
   wit. Is je terminal al zwart of donker, dan blijft haar achtergrond zoals ze is. Alleen *geen kleur* volgt nog je terminal.

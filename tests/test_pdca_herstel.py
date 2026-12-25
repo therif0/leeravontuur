@@ -97,7 +97,7 @@ class TestUitlegBladert(Basis):
     """#189: een lange uitleg na het nakijken eindigde op 80×24 op "…"; nu blader je in het vak "Wat ging er mis?", zoals
     in de Leerstof (1.4.2: overal pagina's)."""
 
-    LANG = [f"Regel {i} van de uitleg." for i in range(1, 15)]
+    LANG = [f"Regel {i} van de uitleg." for i in range(1, 25)]
 
     def speel_fout(self, na):
         o = ONDERWERPEN["wiskunde.breuken.optellen"]
@@ -112,20 +112,20 @@ class TestUitlegBladert(Basis):
     def test_eerst_het_begin_met_pijl_omlaag(self):
         beeld = self.speel_fout([])[-1]
         self.assertIn("Regel 1 van de uitleg.", beeld)
-        self.assertNotIn("Regel 14 van de uitleg.", beeld)
+        self.assertNotIn("Regel 24 van de uitleg.", beeld)
         self.assertIn("pagina 1 van", beeld)
         self.assertIn("PgDn ▶", beeld)
         self.assertNotIn("│ …", beeld)
 
     def test_pgdn_toont_het_einde(self):
         beeld = self.speel_fout([curses.KEY_NPAGE, curses.KEY_NPAGE, curses.KEY_NPAGE])[-1]
-        self.assertIn("Regel 14 van de uitleg.", beeld)
+        self.assertIn("Regel 24 van de uitleg.", beeld)
         self.assertIn("◀ PgUp", beeld)
         self.assertNotIn("PgDn ▶", beeld)
 
     def test_wiel_en_klik(self):
         beelden = self.speel_fout([("wiel", 1), ("klik_op", ("blad", "uitleg", -1))])
-        self.assertTrue(any("Regel 14 van de uitleg." in b for b in beelden))
+        self.assertTrue(any("Regel 24 van de uitleg." in b for b in beelden))
         self.assertIn("Regel 1 van de uitleg.", beelden[-1])
 
 

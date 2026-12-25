@@ -194,8 +194,9 @@ class ObjectVraag:
         if self.hulp.stil:
             vraag_r, tip_r, spiek_r = kader, None, None
         elif bezig:
+            teksten = (self.taal(obj.hulp(o) + KORT_HULP), open_tip) if open_tip and spiek else (open_tip,)
             vraag_r, tip_r, spiek_r = self.verdeel_tip(links, onder - links.y + 1,
-                                                       spiek and getattr(o, "leerstof_tijdens_vraag", True), open_tip)
+                                                       spiek and getattr(o, "leerstof_tijdens_vraag", True), *teksten)
         else:
             vraag_r, tip_r, spiek_r = self.verdeel_uitleg(links, onder - links.y + 1, spiek, alles)
         ernaast = []  # past de uitleg niet onder een hoog object, dan ernaast (waar tijdens de vraag de hint stond)

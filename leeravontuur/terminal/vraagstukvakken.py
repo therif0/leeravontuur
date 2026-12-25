@@ -187,7 +187,8 @@ class VraagstukVakken:
         if not bezig:
             vraag_r = Rechthoek(links.y, links.x, vraag_h, breed)
         else:
-            vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, True, spiek) if not self.hulp.stil else (links, None, None)
+            inhoud = self.vraagstuk_tip(obj, spiek)
+            vraag_r, tip_r, spiek_r = (links, None, None) if self.hulp.stil else self.verdeel_tip(links, vraag_h, spiek, inhoud[2])
             klad_r = ind.klad
             if spiek_r:  # de spiekbrief over de hele breedte; het klad stopt erboven
                 spiek_r = Rechthoek(spiek_r.y, links.x, spiek_r.h, breed)
@@ -216,10 +217,6 @@ class VraagstukVakken:
             if not obj.uitwerking:  # een examen: wat het kind schreef, zonder ✔ of ✘
                 s.put(y + len(kop_r), x, kort("Jouw antwoord: " + obj.jouw_antwoordzin(), rechts - x), "")
         if bezig:
-            inhoud = self.vraagstuk_tip(obj, spiek)
-            tip_r, spiek_r = self.groei_tip(tip_r, spiek_r, inhoud[2])
-            # het klad stopt boven de spiekbrief (die kan door de tip gekrompen zijn)
-            klad_r = Rechthoek(klad_r.y, klad_r.x, (spiek_r.y if spiek_r else links.onder) - klad_r.y, klad_r.w)
             self.teken_vraagstuk_klad(obj, klad_r)
             if tip_r and tip_r.h >= 3:
                 self.teken_tipvak(tip_r, *inhoud)
@@ -275,21 +272,6 @@ class VraagstukVakken:
         knop = "F1 leerstof" if spiek and obj.tips_op else "F1 volgende"
         return tip_titel(obj.tip_getoond, obj.aantal_tips), knop, tekst, "accent"
 
-    @staticmethod
-    def groei_tip(tip_r, spiek_r, tekst):
-        """Past de tip niet in het vak Tip, dan groeit het vak in de spiekbrief: die krimpt, of valt weg als er minder
-        dan SPIEK_MIN rijen zouden overblijven. Geeft (tip, spiekbrief)."""
-        if tip_r is None or spiek_r is None:
-            return tip_r, spiek_r
-        nodig = len(regels(tekst, tip_r.binnen.w)) + 2
-        if nodig <= tip_r.h:
-            return tip_r, spiek_r
-        extra = nodig - tip_r.h
-        if spiek_r.h - extra >= I.SPIEK_MIN:
-            return (Rechthoek(tip_r.y, tip_r.x, nodig, tip_r.w),
-                    Rechthoek(spiek_r.y + extra, spiek_r.x, spiek_r.h - extra, spiek_r.w))
-        return Rechthoek(tip_r.y, tip_r.x, spiek_r.onder - tip_r.y, tip_r.w), None
-
     def teken_stappenvak(self, obj, r, goed):
         """Rechts: de 4 stappen (✔ gedaan, ▸ nu) met eronder kort wat er al is; een klik = naar die stap."""
         s = self.s
@@ -328,13 +310,9 @@ class VraagstukVakken:
         inhoud = list(dict.fromkeys(uitleg)) + [("Antwoord: " + VS.antwoordzin(m, v.antwoord), "")]  # geen dubbels
         if m.controle and not any(m.controle[2] in (r[0] if isinstance(r, tuple) else r) for r in inhoud):
             inhoud.append((f"Kan dat? {m.controle[2]}", "dim"))
-        nodig = sum(len(regels(r[0] if isinstance(r, tuple) else r, breed - 2 * I.BINNEN_X)) for r in inhoud) + 2
-        uh = min(I.UITLEG_H, nodig, links.onder - uy)  # zo hoog als de uitleg: de rest is voor de spiekbrief
-        if uh >= 3:
-            self.teken_uitleg(Rechthoek(uy, links.x, uh, breed), rol, inhoud)
-        sy = uy + max(0, uh)
-        if spiek and links.onder - sy >= I.SPIEK_MIN:
-            self.teken_spiek(o, v, Rechthoek(sy, links.x, links.onder - sy, breed))
+        spiek_r = self.uitleg_en_spiek(Rechthoek(uy, links.x, links.onder - uy, breed), rol, inhoud, spiek)
+        if spiek_r:
+            self.teken_spiek(o, v, spiek_r)
 
     def teken_keuzevraag(self, o, v, obj, soort, ses, nr, resultaten, vrij, goed, tip, spiek, kop, rol, uitleg,
                          gezicht, ballon, spring):
@@ -353,9 +331,9 @@ class VraagstukVakken:
         hint = hint_regels(obj.hint, b.w)[:I.HINT_KLEIN_MAX] if bezig else []
         onder = [] if bezig else regels(kop, b.w)  # juist/fout (een examen: "bewaard"; de keuze staat er met •)
         uitleg_h = I.UITLEG_MIN
-        if not bezig and obj.uitwerking:  # na het nakijken: plaats voor de hele uitleg (0.37.1), hoogstens UITLEG_H
+        if not bezig and obj.uitwerking:  # na het nakijken: plaats voor de hele uitleg (0.37.1), hoogstens LEEG_MAX
             nodig = sum(len(regels(r[0] if isinstance(r, tuple) else r, b.w)) for r in dict.fromkeys(uitleg)) + 2
-            uitleg_h = max(I.UITLEG_MIN, min(I.UITLEG_H, nodig))
+            uitleg_h = max(I.UITLEG_MIN, min(I.LEEG_MAX, nodig))
         grens = links.h - (3 if bezig else uitleg_h)
         rijen = obj.vak_regels(b.w, goed)
 
@@ -367,7 +345,16 @@ class VraagstukVakken:
             rijen = obj.vak_regels(b.w, goed, kort=True)
         self.teken_reeks(ind, ses, nr, resultaten, vrij, goed)
         titel, niveau = self.vraag_titel(links, soort, nr, vrij, goed)
-        vraag_r, tip_r, spiek_r = I.verdeel(links, min(hoogte(), links.h), bezig, spiek)
+        inhoud = ("", "", "", "")
+        if bezig:
+            if not self.hulp.tips:
+                inhoud = ("Tip", "", GEEN_TIPS, "dim")
+            elif obj.tip_aan:
+                inhoud = ("Tip", "F1 leerstof" if spiek else "F1", obj.hulp(o) + (KORT_HULP if spiek else ""),
+                          "accent")
+            else:
+                inhoud = ("Tip", "F1", "F1 = een tip.", "dim")
+        vraag_r, tip_r, spiek_r = self.verdeel_tip(links, min(hoogte(), links.h), spiek, inhoud[2])
         if self.hulp.stil:
             vraag_r, tip_r = kader, None
         vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau)
@@ -385,27 +372,11 @@ class VraagstukVakken:
             if y + i < vraag_r.onder - 1:
                 s.put(y + i, x, stuk, "dim" if bezig else rol)
         if bezig:
-            if not self.hulp.tips:
-                inhoud = ("Tip", "", GEEN_TIPS, "dim")
-            elif obj.tip_aan:
-                inhoud = ("Tip", "F1 leerstof" if spiek else "F1", obj.hulp(o) + (KORT_HULP if spiek else ""),
-                          "accent")
-            else:
-                inhoud = ("Tip", "F1", "F1 = een tip.", "dim")
-            tip_r, spiek_r = self.groei_tip(tip_r, spiek_r, inhoud[2])
             if tip_r and tip_r.h >= 3:
                 self.teken_tipvak(tip_r, *inhoud)
         elif obj.uitwerking and tip_r:
-            inhoud = list(dict.fromkeys(uitleg))
-            nodig = sum(len(regels(r[0] if isinstance(r, tuple) else r, tip_r.binnen.w)) for r in inhoud) + 2
-            uh = min(I.UITLEG_H, nodig, links.onder - tip_r.y)  # zo hoog als de uitleg; de rest: de spiekbrief
-            if inhoud and uh >= 3:
-                self.teken_uitleg(Rechthoek(tip_r.y, tip_r.x, uh, tip_r.w), rol, inhoud)
-                rest = links.onder - (tip_r.y + uh)
-                spiek_r = Rechthoek(tip_r.y + uh, links.x, rest, links.w) if spiek and rest >= I.SPIEK_MIN else None
-            else:
-                spiek_r = (Rechthoek(tip_r.y, links.x, links.onder - tip_r.y, links.w)
-                           if spiek and links.onder - tip_r.y >= I.SPIEK_MIN else None)
+            plek = Rechthoek(tip_r.y, tip_r.x, links.onder - tip_r.y, tip_r.w)
+            spiek_r = self.uitleg_en_spiek(plek, rol, list(dict.fromkeys(uitleg)), spiek)
         else:
             spiek_r = None
         if spiek_r:
