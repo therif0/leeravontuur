@@ -7,6 +7,8 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 - **Daarbij hoort de laars:** een nieuwe vorm voor je avatar, met een eigen kleur, *Laarzengeel*. Ze zijn niet te koop. De laars kan ook elke andere kleur
   krijgen, en je hoeden, haar en brillen passen erop.
 - Heb je de 12 andere badges al? Dan krijg je de laars meteen.
+- **De oude startbestanden zijn weg** (`leeravontuur-win.bat`, `leeravontuur-linux.sh` en de 2 voor de toetsen). Een snelkoppeling daarnaar werkt nog één keer. Maak er daarna
+  een naar `zevenmijl-win.bat` of `zevenmijl-linux.sh`.
 
 ## 1.52.0 — Leeravontuur heet nu Zevenmijl
 - **Een nieuwe naam:** *Zevenmijl*, naar de laarzen waarmee je met één stap 7 mijl ver komt. Het is hetzelfde programma, van dezelfde maker, Solve It Now.
@@ -18,7 +20,7 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
   - Nieuwe bestanden komen in *Documenten/Zevenmijl*. Wat in *Documenten/Leeravontuur* staat, blijft daar. Het logo van de school in die map werkt nog, tot je
     er een in de nieuwe map zet.
   - De map met de gegevens houdt haar oude naam. Hernoem ze niet.
-  - De startbestanden heten nu `zevenmijl-win.bat` en `zevenmijl-linux.sh`. Je oude snelkoppeling blijft werken. Wil je op Linux ook de nieuwe naam en de laars in het
+  - De startbestanden heten nu `zevenmijl-win.bat` en `zevenmijl-linux.sh`. Wil je op Linux ook de nieuwe naam en de laars in het
     menu, voer dan nog eens `python3 leeravontuur.py --snelkoppeling` uit.
   - Gebruik je de zip voor Windows? Die heet nu `Zevenmijl-…-Windows.zip`, met `Zevenmijl.exe` erin. Maak daarvoor een nieuwe snelkoppeling, en gooi de
     oude map met het programma weg. De gegevens staan ergens anders en blijven.

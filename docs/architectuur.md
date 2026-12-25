@@ -104,7 +104,6 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   | `leeravontuur.lock` | zo kunnen een oude en een nieuwe versie nooit samen open |
   | `LEERAVONTUUR-TOETS-1`, `LEERAVONTUUR-KLAS-1`, `leeravontuur-herstel-1:` | oude toetsen en ontgrendelcodes blijven werken |
   | alle `LEERAVONTUUR_…` | scholen, CI en tests gebruiken ze |
-  | `leeravontuur-win.bat` en de 3 andere oude startbestanden | ze starten enkel `zevenmijl-…` |
   | de map `Documenten/Leeravontuur` | wordt nog gelezen (logo, toetsen); nieuwe bestanden komen in `Documenten/Zevenmijl` |
 - De laars: de tekening staat één keer in `kern/laars.py`, in 2 kleuren en apart in één kleur. Daaruit komen het titelscherm, de laars
   onderaan elk blad, het icoon van het klokvenster en, met `python3 tools/icoon.py`, de bestanden in `inhoud/icoon/`

@@ -37,7 +37,6 @@ MAG = {
     "de gegevensmap": r'(APPDATA%|Roaming)\\Leeravontuur|share/leeravontuur|Application Support/Leeravontuur|(Path\(basis\)|"Application Support") / "[Ll]eeravontuur"',
     "de repo": r"therif0/leeravontuur|cd leeravontuur(?!\.)|leeravontuur-uitgave",
     "de starter": r"leeravontuur\.py",
-    "het startbestand met de oude naam": r"leeravontuur-(toetsen-)?(win\.bat|linux\.sh)",
     "het Python-pakket": r"(?<!\w)(from|import|-m|--collect-data|nieuw) leeravontuur\b|\bleeravontuur\.(kern|terminal|venster|papier)\b|leeravontuur[/\\]|/ \"leeravontuur\"",
     "de bestandsnaam van een snelkoppeling: de nieuwe vervangt de oude": r'"leeravontuur(-toetsen)?"',
     "een tijdelijke map": r"leeravontuur-(demo|foto|voorbeeld)|/tmp/leeravontuur\b",

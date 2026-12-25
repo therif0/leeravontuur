@@ -12,8 +12,8 @@ de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.53.0.
 ## 0aa. Nieuw in 1.52.0: de naam Zevenmijl (± 10 minuten, op een echte Windows-computer)
 - [ ] **De zip:** pak `Zevenmijl-…-Windows.zip` uit. Heeft `Zevenmijl.exe` de laars als icoon, in de map, in de taakbalk en als snelkoppeling?
 - [ ] **Alles is er nog:** start `Zevenmijl.exe` op de computer waar vroeger Leeravontuur stond. Staan de kinderen, de punten en de avatars er nog?
-- [ ] **De oude snelkoppeling:** heb je een kopie van git, start dan met de snelkoppeling van vroeger (`leeravontuur-win.bat`). Haalt ze de nieuwe versie op, en opent
-  Zevenmijl? Doe het nog eens: gaat het ook de tweede keer?
+- [ ] **De nieuwe startbestanden:** heb je een kopie van git, start dan nog één keer zoals vroeger. Haalt het programma de nieuwe versie op, en opent Zevenmijl? Maak
+  daarna een snelkoppeling naar `zevenmijl-win.bat` of `zevenmijl-linux.sh`, en gooi de oude weg.
 - [ ] **Het titelscherm:** is de laars mooi gevormd, zonder strepen tussen de blokjes? Zet ze een stap als je op een toets drukt? Kijk ook eens met *Animaties* uit.
 - [ ] **De klok:** open Tijd, geld en snelheid › De klok. Heeft het klokvenster de naam *Zevenmijl* en de laars?
 - [ ] **Een blad:** druk er een af. Staat de laars onderaan scherp? Stond er een schoollogo in Documenten/Leeravontuur/Logo, dan staat het nog op het blad.
