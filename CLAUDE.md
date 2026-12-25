@@ -1,7 +1,7 @@
 # Zevenmijl: afspraken voor wie aan deze code werkt
 
-Leerprogramma van **Solve It Now** voor kinderen in Vlaanderen ("Jij en de leerstof. Elke oefening een stap verder in
-je avontuur, zonder afleiding."). Alle rechten voorbehouden, zie `LICENSE`.
+Leerprogramma van **Solve It Now** voor kinderen in Vlaanderen ("Jij en de leerstof, zonder afleiding. Elke oefening
+een stap verder in je leeravontuur."). Alle rechten voorbehouden, zie `LICENSE`.
 Alle teksten in het programma zijn Nederlands (Vlaams), met komma als decimaalteken.
 
 **Doel:** 2 doelen, even belangrijk, om beurten: het testkind (5de leerjaar: wat hij dit jaar nodig heeft, en niets

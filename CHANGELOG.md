@@ -2,6 +2,9 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.56.1 — Een nieuwe slogan
+- Op het titelscherm staat nu: **Jij en de leerstof, zonder afleiding.** *Elke oefening een stap verder in je leeravontuur.* Zo leeft de oude naam verder, als gewoon woord.
+
 ## 1.56.0 — Een eiland met een dagboek
 - **Een avontuur, naast het oefenen.** Een boot zet je af op een onbekend eiland, en je weet niet wie er elke avond de lamp van de vuurtoren aansteekt. Dat zoek je uit in je
   **dagboek**: 12 bladzijden met een tekening, een stukje verhaal en iets dat echt waar is.

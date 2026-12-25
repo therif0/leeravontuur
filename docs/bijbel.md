@@ -16,7 +16,7 @@ antwoord. Het kind vond het leuk en vroeg meer. Zo werd het een programma voor W
 Dat begin zit er nog in: het moet een echt kind vandaag helpen. Daarnaast is er een tweede doel, even belangrijk: een **product** dat andere Vlaamse gezinnen,
 scholen en coaches kunnen gebruiken. De twee komen om beurten aan bod. Wat geen van beide dient, komt er niet.
 
-**De belofte:** *Jij en de leerstof. Elke oefening een stap verder in je avontuur, zonder afleiding.*
+**De belofte:** *Jij en de leerstof, zonder afleiding. Elke oefening een stap verder in je leeravontuur.*
 
 ## 2. Voor wie
 | Wie | Wat die nodig heeft |

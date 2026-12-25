@@ -1,13 +1,13 @@
-"""Zevenmijl: Jij en de leerstof. Elke oefening een stap verder in je avontuur, zonder afleiding. Een leerprogramma van Solve It Now."""
+"""Zevenmijl: Jij en de leerstof, zonder afleiding. Elke oefening een stap verder in je leeravontuur. Een leerprogramma van Solve It Now."""
 
 # De naam die iedereen ziet. Mappen, bestanden en code heten nog zoals vroeger (docs/architectuur.md, "De oude naam").
 NAAM = "Zevenmijl"
 NAAM_TOETSEN = NAAM + " Toetsen"
 OUDE_NAAM = "Leeravontuur"
-VERSIE = "1.56.0"
+VERSIE = "1.56.1"
 MAKER = "Solve It Now"
-MOTTO = "Jij en de leerstof."
-ONDERTITEL = "Elke oefening een stap verder in je avontuur, zonder afleiding."
+MOTTO = "Jij en de leerstof, zonder afleiding."
+ONDERTITEL = "Elke oefening een stap verder in je leeravontuur."
 LICENTIE = "alle rechten voorbehouden"
 
 # De website. Zolang WEB_AAN uit staat, ziet niemand het adres: gebruik altijd webadres(), nooit WEBADRES zelf.
