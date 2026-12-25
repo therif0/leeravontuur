@@ -117,6 +117,16 @@ class TestTellen(BadgeBasis):
         lp.antwoord(dict(antw="1", goed=True, tijd=1, d=None), 1)
         self.assertEqual(self.standen()["reeksen10"].aantal, 0)
 
+    def test_een_badge_die_niet_bewaard_raakt_komt_later(self):
+        """Een volle schijf: geen badge, en zeker geen eindeloze lus. Is er weer plaats, dan komt ze alsnog, één keer."""
+        self.antwoorden(3, juist=False)
+        self.antwoorden(1)
+        self.o.con.execute("PRAGMA query_only = ON")
+        self.assertEqual(self.verdien(), [])
+        self.o.con.execute("PRAGMA query_only = OFF")
+        self.assertEqual(self.verdien(), ["rechtgezet"])
+        self.assertEqual(self.verdien(), [])
+
     def test_rechtgezet_herhaald_en_beheerst(self):
         self.antwoorden(3, juist=False)
         self.assertEqual(self.standen()["rechtgezet"].aantal, 0)

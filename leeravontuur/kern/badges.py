@@ -135,16 +135,20 @@ def standen(opslag, kind_id, inst, domeinen):
 
 
 def verdien(opslag, kind_id, inst, domeinen):
-    """Bewaart wat nu gehaald is, met het item dat erbij hoort. Geeft de nieuwe badges."""
-    nieuw = [s.badge for s in standen(opslag, kind_id, inst, domeinen) if not s.dag and s.aantal >= s.badge.doel]
-    if nieuw:
+    """Bewaart wat nu gehaald is, met het item dat erbij hoort. Geeft de nieuwe badges. Een badge telt pas als ze bewaard is: lukt dat niet
+    (een volle schijf), dan komt ze later, en niet telkens opnieuw."""
+    alles = []
+    while nieuw := [s.badge for s in standen(opslag, kind_id, inst, domeinen) if not s.dag and s.aantal >= s.badge.doel]:
         with opslag.samen():
             for b in nieuw:
                 opslag.zet_algemeen(f"{BADGE}:{kind_id}:{b.id}", klok.iso())
                 for item in b.items:
                     opslag.zet_bezit(kind_id, *item, 0, True)
-        nieuw += verdien(opslag, kind_id, inst, domeinen)   # was dit de voorlaatste? dan komt de laatste er meteen bij
-    return nieuw
+        bewaard = [b for b in nieuw if opslag.algemeen(f"{BADGE}:{kind_id}:{b.id}")]
+        if not bewaard:
+            break
+        alles += bewaard   # was dit de voorlaatste? dan komt de laatste er meteen bij
+    return alles
 
 
 # ---- wat het kind leest ----------------------------------------------------------------------

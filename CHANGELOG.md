@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.58.2 — Minder geel
+- **De uitleg na een antwoord staat in gewoon wit;** alleen een kop is nog geel. Alles was geel, en dan valt niets meer op.
+- **Resultaat** gebruikt minder kleuren, en een lage score staat er niet meer in het rood.
+- **Hersteld:** verdiende je een badge terwijl er niets bewaard kon worden (een volle schijf), dan liep het programma vast. Nu krijg je de badge zodra er weer plaats is.
+- Ouder/leraar › Punten: alleen het getal van verdiende punten is groen. Een aankoop staat niet meer in het rood: dat is geen fout.
+
 ## 1.58.1 — Meer plaats voor de leerstof
 - **De *Leerstof* naast een vraag krijgt alle vrije plaats.** Een dichte tip is nog maar één regel, en *Wat ging er mis?* is zo hoog als zijn tekst. Vroeger bleven daar vaak lege rijen over,
   terwijl de leerstof in bladzijden geknipt was. Druk je op `F1`, dan groeit het vak *Tip* en schuift de leerstof één keer op.

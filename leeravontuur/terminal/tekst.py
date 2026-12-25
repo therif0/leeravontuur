@@ -56,11 +56,12 @@ def hint_regels(tekst, breed):
 
 
 def uitleg_regels(uitleg, breed):
-    """De regels van het vak "Wat ging er mis?", gebroken op breed: (tekst, rol); een regel zonder rol springt in."""
+    """De regels van het vak "Wat ging er mis?", gebroken op breed: (tekst, rol). De uitleg zelf is gewone tekst: alleen een
+    kop is geel (1.58.2). Een stap (een regel met rol "") springt in."""
     uit = []
     for regel in uitleg:
-        tekst, ro = regel if isinstance(regel, tuple) else (regel, "accent")
-        uit += [(stuk, ro) for stuk in regels(tekst, breed, "  " if ro == "" else "")]
+        tekst, ro = regel if isinstance(regel, tuple) else (regel, "")
+        uit += [(stuk, ro) for stuk in regels(tekst, breed, "  " if isinstance(regel, tuple) and ro == "" else "")]
     return uit
 
 

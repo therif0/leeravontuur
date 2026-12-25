@@ -114,7 +114,7 @@ class TaalVakken:
         for regel in dict.fromkeys(uitleg):  # ✔ en ✘ in hun kleur, de rest als uitleg
             tekst = regel[0] if isinstance(regel, tuple) else regel
             inhoud.append(regel if isinstance(regel, tuple) else
-                          (tekst, "goed" if tekst.startswith("✔") else "fout" if tekst.startswith("✘") else "accent"))
+                          (tekst, "goed" if tekst.startswith("✔") else "fout" if tekst.startswith("✘") else ""))
         return self.uitleg_en_spiek(Rechthoek(vraag_r.onder, links.x, links.onder - vraag_r.onder, links.w), rol, inhoud, spiek)
 
     def uitleg_en_spiek(self, plek, rol, inhoud, spiek):
