@@ -270,6 +270,13 @@ class TestScherm(Basis):
             self.assertIn(vraag, terug.laatste)
         self.assertEqual(app.opslag.recente_antwoorden(app.kind.id, SPLITSEN.id, 5), [])
 
+    def test_elke_knop_staat_op_de_balk(self):
+        """Ook [Esc] terug, helemaal achteraan: een knop te veel duwt ze van de balk, en dan kan je er niet meer op klikken."""
+        for toetsen in ([], [OK, OK, OK], ["p"], ["p", HULP], ["p", HULP, HULP, HULP], ["s"]):
+            laatste = self.les(toetsen)[0].laatste.splitlines()[-1]
+            for knop in ("[S] speel", "[O] nu oefenen", "[Esc] terug")[1 if toetsen == ["s"] else 0:]:
+                self.assertIn(knop, laatste, toetsen)
+
     def test_speel_alleen_waar_het_kan(self):
         scherm, _ = self.speel([*self.NAAR, "1", "1", "s"])               # Optellen en aftrekken
         self.assertIn("┤ Kijk ├", scherm.laatste)

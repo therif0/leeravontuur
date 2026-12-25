@@ -190,10 +190,10 @@ class Les:
             enter = "andere getallen" if self.invullen.klaar else "nakijken" if self.net is None else "verder"
         bezig = not kijk and not self.invullen.klaar
         return [("Enter", enter, ENTER_TOETS),
-                *([("Tab", "volgend vakje", TAB), ("F1", "toon het getal", HULP)] if bezig else []),
+                *([("Tab", "volgend", TAB), ("F1", "toon het getal", HULP)] if bezig else []),
                 ("P", "probeer", ord("p")) if kijk else ("K", "kijk", ord("k")),
                 *([("S", "speel", ord("s"))] if self.spelen else []),
-                *([("N", "andere getallen", ord(ANDERE))] if kijk or bezig else []),
+                *([("N", "andere getallen" if kijk else "andere", ord(ANDERE))] if kijk or bezig else []),
                 ("O", "nu oefenen", ord(OEFENEN)), ("Esc", "terug", ESC)]
 
     def uitleg_x(self):

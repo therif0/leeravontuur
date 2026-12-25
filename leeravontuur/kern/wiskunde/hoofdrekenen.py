@@ -711,7 +711,7 @@ class Splitsen(Onderwerp):
                      data=d_)
 
     def les_speel(self, v, p):
-        s, d = v.data["soort"], v.data
+        s, d = self.les_soort(v), v.data
         if s == "schakelen":
             return "Zoek eens: welke 2 getallen neem je altijd eerst samen? Waarom die?", self._speel_schakelen(d)
         if s == "maal_handig":
