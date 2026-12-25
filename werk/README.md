@@ -57,7 +57,6 @@ bouwen, op hun gewone plaats.
 | [vaardigheidspunten.md](vaardigheidspunten.md) | fase 1 gebouwd in 1.22.0, de rest wacht (4/12: punten per vaardigheid zoals ELO, oefeningen passen zich aan; een grappige rang voor het kind, de echte punten voor de leerkracht) |
 | [avontuur.md](avontuur.md) | in aanbouw: fase 1, het eiland met het dagboek, gebouwd in 1.56.0; daarna fase 2, een tweede plaats |
 | [ontwerp.md](ontwerp.md) | in aanbouw (25/12): ontwerpcontrole van 52 schermen: leesbaarheid, het vraagscherm, kleur, lege schermen |
-| [melden.md](melden.md) | klaar voor actie (25/12): bij F12 een tekst van een paar regels, een schermafdruk en een zip om te mailen; na de foutenronde |
 | [vraagstukkenbouwer.md](vraagstukkenbouwer.md) | idee (24/12): ouder of leraar maakt een eigen wereld voor de vraagstukken; na de mijlpaal van de examens |
 
 ## Afgewerkt (`werk/afgewerkt/`)

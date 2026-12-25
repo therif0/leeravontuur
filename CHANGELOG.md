@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.60.0 — Melden met een schermafdruk, en een pakje om te mailen
+- **F12: schrijven op 6 regels.** `Enter` = een nieuwe regel, `F2` = bewaren, `Esc` = toch niet. Je regels en streepjes blijven staan.
+- **F12 bewaart ook een afdruk van het scherm**, met de kleuren. Alleen van dit programma, nooit iets anders van je computer.
+- **Ouder/leraar › Opmerkingen › V** maakt van alle nieuwe opmerkingen één pakje: `zevenmijl-melding-<datum>.zip`, met per opmerking de tekst en de afdruk. De map gaat open; je sleept het pakje in een mail en verstuurt het zelf. De namen van de kinderen gaan niet mee.
+- **Hersteld:** in een melding was de rechterkant van het scherm afgeknipt.
+- **Hersteld (Linux):** na lang rondkijken in de winkel konden kleuren door elkaar lopen.
+
 ## 1.59.0 — De schermen gebruiken hun plaats
 - **Mijn avatar** is nu een gewoon menu met je avatar groot ernaast. `W`, `K`, `B` en `L` werken nog.
 - **In de winkel** zie je je avatar groot, ook terwijl je een soort kiest, past en betaalt. De som bij een aankoop staat op een band, zodat je ziet waar je typt.

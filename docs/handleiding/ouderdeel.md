@@ -163,9 +163,11 @@ rij, record, gekocht …). Met `B` geef je **bonuspunten** (een aantal en een re
 Wat het kind of de ouder met [F12](zeg-het-ons.md) liet weten, de nieuwste eerst, met de naam, de datum, waar het was en
 bij welke vraag. Bij *Er klopt iets niet* staat er ook hoe het programma rekent. Er wordt niets vanzelf verstuurd: jij beslist.
 
-Met **V** bewaar je alle nieuwe opmerkingen in één tekstbestand in Documenten/Zevenmijl (**Als bestand bewaren**), dat
-je zelf mailt naar wie het programma maakt. Kent jouw versie het adres van Solve It Now, dan kan je ook meteen je
-e-mailprogramma openen, met de mail klaar; je kijkt ze na en drukt zelf op Verzenden. **Opzijzetten** = niet versturen.
+Met **V** maak je van alle nieuwe opmerkingen één **pakje**: `zevenmijl-melding-<datum>.zip` in Documenten/Zevenmijl. Per
+opmerking zitten er een tekst en een afdruk van het scherm in (een `.svg`: ze opent in je browser). De namen van de
+kinderen gaan niet mee: er staat overal *het kind*. De map gaat open; sleep het pakje in een mail naar wie het programma
+maakt. Kent jouw versie het adres van Solve It Now, dan staat de mail al klaar. Kijk ze na en druk zelf op Verzenden.
+**Opzijzetten** = niet versturen.
 Een verstuurde of opzijgezette opmerking blijft in de lijst staan, maar gaat niet opnieuw mee.
 
 ![Opmerkingen](beelden/ouder-opmerkingen.svg)

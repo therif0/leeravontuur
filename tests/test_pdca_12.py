@@ -50,7 +50,7 @@ class Test(OuderBasis):
         o = self.opslag(("Lien", "5"))
         echt, o.con = o.con, VolleSchijf(o.con)
         self.assertFalse(F.bewaar_melding(o, "help", {}))
-        scherm, _ = self.speel([OK, OK, curses.KEY_F12, "5", *"help", OK, OK, ESC], opslag=o)
+        scherm, _ = self.speel([OK, OK, curses.KEY_F12, "5", *"help", curses.KEY_F2, OK, ESC], opslag=o)
         o.con = echt
         self.assertTrue(self.ergens(scherm, "Bewaren lukte niet"))
         self.assertFalse(self.ergens(scherm, "Je melding is bewaard"))
@@ -92,7 +92,7 @@ class Test(OuderBasis):
     def test_f12_bij_ouder_leraar_is_van_ouder_leraar(self):
         o = self.met_wachtwoord(("Lien", "5"))
         # eerst oefent Lien, dan Stoppen, en daarna opent de ouder zijn deel
-        self.speel([OK, "1", ESC, OK, "3", *WW, OK, curses.KEY_F12, "6", *"vraag", OK, OK, ESC, ESC, ESC], opslag=o)
+        self.speel([OK, "1", ESC, OK, "3", *WW, OK, curses.KEY_F12, "6", *"vraag", curses.KEY_F2, OK, ESC, ESC, ESC], opslag=o)
         (m,) = F.alle(o)
         self.assertEqual((m["naam"], m["bron"], m["kind_id"]), ("ouder/leraar", "ouder", None))
 

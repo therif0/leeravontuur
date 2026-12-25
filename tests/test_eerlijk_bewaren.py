@@ -149,7 +149,7 @@ class TestScherm(Basis):
     def test_melden(self):
         """F12 zei het al: "Bewaren lukte niet"."""
         import curses
-        scherm, _ = self.speel_vol([OK, OK, curses.KEY_F12, OK, *"abc", OK, OK])
+        scherm, _ = self.speel_vol([OK, OK, curses.KEY_F12, OK, *"abc", curses.KEY_F2, OK])
         self.assertFalse(self.ergens(scherm, "Je melding is bewaard"))
 
     def test_eerst_een_vinkje_dan_niet(self):

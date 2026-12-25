@@ -1,7 +1,7 @@
 # Ontwerpcontrole: eenheid en gebruik van het scherm
 
 **Status:** in aanbouw (25/12/2026: "action, starting with readability"; de volgorde kiest Claude).
-**Nu:** gebouwd: 1.58.0 = A + F (branch `leesbaar`), 1.58.1 = B (`vraagscherm`), 1.58.2 = C (`kleuren`), 1.59.0 = D (`volle-schermen`). Nog: samenvoegen. E wacht op [ouder-en-leraar.md](ouder-en-leraar.md). Daarna F12 ([melden.md](melden.md)).
+**Nu:** gebouwd: 1.58.0 = A + F (branch `leesbaar`), 1.58.1 = B (`vraagscherm`), 1.58.2 = C (`kleuren`), 1.59.0 = D (`volle-schermen`). Nog: samenvoegen. E wacht op [ouder-en-leraar.md](ouder-en-leraar.md).
 
 **Hervatten:** elke versie op een eigen branch bovenop de vorige; de schermafdrukken in één keer na D.
 - De ontwikkelaar (25/12): een terminal die al zwart is, krijgt geen eigen achtergrond; wat een terminal moet kunnen, staat in `docs/handleiding/opties.md`.

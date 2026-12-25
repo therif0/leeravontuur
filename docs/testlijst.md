@@ -261,9 +261,9 @@ Op een kopie van je gegevens, of op een computer zonder Zevenmijl.
   Start opnieuw en open Rapporten › je kind › Vandaag › `G`: de tijd klopt op ongeveer een minuut na en de onderwerpen
   staan er. `B` bewaart een bestand in Documenten/Zevenmijl; open het: geen naam, geen antwoorden.
 - [ ] **★ Voor jou** (2 in het hoofdmenu): de voorstellen, de instaptoets en *Wat vind je moeilijk?*; elk is te kiezen.
-- [ ] **F12** midden in een oefening: kies *Er klopt iets niet*, typ iets, Enter; je komt terug bij dezelfde vraag en zag
+- [ ] **F12** midden in een oefening: kies *Er klopt iets niet*, typ 2 regels, F2; je komt terug bij dezelfde vraag en zag
   het antwoord niet. Doe het opnieuw na het nakijken: nu zie je hoe het programma rekent. Bij Ouder/leraar › Opmerkingen staat
-  het met de vraag erbij; **V** › Als bestand bewaren maakt een bestand in Documenten/Zevenmijl.
+  het met de vraag erbij; **V** › Een pakje maken maakt een zip in Documenten/Zevenmijl. Open de `.svg` erin: het is het hele scherm, met de kleuren en zonder naam.
 - [ ] **Leerjaar en niveau** (Kinderen › je kind): zet Wiskunde een jaar hoger; bij *Hoe moeilijk?* schuiven de leerjaren mee.
 
 ## 1. Starten en kind

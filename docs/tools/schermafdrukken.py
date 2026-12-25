@@ -9,7 +9,6 @@ Gebruik (vanuit de map van het programma, tmux nodig):
     python3 docs/tools/schermafdrukken.py eenheden     alleen de beelden waarvan de naam zo begint
 """
 
-import html
 import os
 import re
 import shutil
@@ -23,6 +22,7 @@ from pathlib import Path
 WORTEL = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(WORTEL))
 from leeravontuur import NAAM  # noqa: E402
+from leeravontuur.papier.schermbeeld import ACHTER, BASIS, VOOR, kleur256, naar_svg  # noqa: E402
 
 BEELDEN = WORTEL / "docs" / "handleiding" / "beelden"
 BREED, HOOG = 120, 30
@@ -36,26 +36,7 @@ Eerst bezochten we een oud zeilschip. De gids vertelde dat de matrozen in hangma
 
 Ik vond het de leukste uitstap van het jaar."""   # een ingeleverde tekst van Mila (Zelf schrijven)
 
-# ---- ANSI → SVG ------------------------------------------------------------------------------------------
-
-BASIS = ["#000000", "#cd3131", "#0dbc79", "#e5e510", "#2472c8", "#bc3fbc", "#11a8cd", "#e5e5e5",
-         "#666666", "#f14c4c", "#23d18b", "#f5f543", "#3b8eea", "#d670d6", "#29b8db", "#ffffff"]
-VOOR, ACHTER = "#d0d0d0", "#121212"  # tekst en achtergrond van het programma (terminal/thema.py)
-CW, CH, LETTER = 9, 18, 15           # breedte en hoogte van een teken, lettergrootte
-RAND = 8
-
-
-def kleur256(n):
-    if n < 16:
-        return BASIS[n]
-    if n < 232:
-        n -= 16
-        r, g, b = n // 36, (n // 6) % 6, n % 6
-        f = lambda v: 0 if v == 0 else 55 + v * 40  # noqa: E731
-        return f"#{f(r):02x}{f(g):02x}{f(b):02x}"
-    v = 8 + (n - 232) * 10
-    return f"#{v:02x}{v:02x}{v:02x}"
-
+# ---- ANSI → SVG (de tekening zelf: leeravontuur/papier/schermbeeld.py) ------------------------------------
 
 def lees_ansi(tekst, breed=BREED, hoog=HOOG):
     """Het scherm als raster van cellen (teken, voorgrond, achtergrond, vet, dim, onderlijnd)."""
@@ -113,54 +94,6 @@ def lees_ansi(tekst, breed=BREED, hoog=HOOG):
                     raster[y][x] = (ch, fg, bg, st["vet"], st["dim"], st["ul"])
                 x += 1
     return raster
-
-
-BLOKKEN = {"█": (0, 1), "▀": (0, 0.5), "▄": (0.5, 1)}  # teken: (van, tot) als deel van de hoogte
-
-
-def naar_svg(raster, titel=""):
-    w, h = len(raster[0]) * CW + 2 * RAND, len(raster) * CH + 2 * RAND
-    uit = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
-           f'role="img" aria-label="{html.escape(titel)}">',
-           f'<rect width="{w}" height="{h}" rx="6" fill="{ACHTER}"/>',
-           f'<g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="{LETTER}">']
-    for y, rij in enumerate(raster):
-        top = RAND + y * CH
-        x = 0
-        while x < len(rij):  # achtergronden, samengevoegd per stuk met dezelfde kleur
-            bg = rij[x][2]
-            eind = x
-            while eind < len(rij) and rij[eind][2] == bg:
-                eind += 1
-            if bg and bg != ACHTER:
-                uit.append(f'<rect x="{RAND + x * CW}" y="{top}" width="{(eind - x) * CW}" height="{CH}" fill="{bg}"/>')
-            x = eind
-        for x, (ch, fg, *_rest) in enumerate(rij):  # blokjes (de pixel-avatar) als rechthoeken
-            if ch in BLOKKEN:
-                van, tot = BLOKKEN[ch]
-                uit.append(f'<rect x="{RAND + x * CW}" y="{top + van * CH:g}" width="{CW}" '
-                           f'height="{(tot - van) * CH:g}" fill="{fg or VOOR}"/>')
-        x = 0
-        while x < len(rij):  # tekst, per stuk met dezelfde stijl
-            stijl = rij[x][1:2] + rij[x][3:]
-            eind = x
-            while eind < len(rij) and rij[eind][1:2] + rij[eind][3:] == stijl and rij[eind][0] not in BLOKKEN:
-                eind += 1
-            if eind == x:
-                x += 1
-                continue
-            stuk = "".join(c[0] for c in rij[x:eind])
-            if stuk.strip():
-                fg, vet, dim, ul = stijl
-                attr = f' fill="{fg or VOOR}"'
-                attr += ' font-weight="bold"' if vet else ""
-                attr += ' opacity="0.6"' if dim else ""
-                attr += ' text-decoration="underline"' if ul else ""
-                uit.append(f'<text x="{RAND + x * CW}" y="{top + CH - 5}" textLength="{(eind - x) * CW}" '
-                           f'lengthAdjust="spacingAndGlyphs" xml:space="preserve"{attr}>{html.escape(stuk)}</text>')
-            x = eind
-    uit.append("</g></svg>")
-    return "\n".join(uit) + "\n"
 
 
 # ---- het voorbeeldkind -------------------------------------------------------------------------------------

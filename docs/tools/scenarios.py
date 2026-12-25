@@ -1245,7 +1245,7 @@ def _(d):
     d.foto("melden-stappen", "Er klopt iets niet: hoe het programma rekent")
     d.toets("Enter")
     d.wacht("Wil je er iets bij schrijven")
-    d.toets(("tekst", "Ik snap de tweede stap niet"))
+    d.toets(("tekst", "Ik snap de tweede stap niet."), "Enter", ("tekst", "Waarom doe je maal 9?"))
     d.foto("melden-tekst", "Er iets bij schrijven, als je wil")
 
 

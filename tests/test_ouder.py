@@ -219,7 +219,7 @@ class TestOpmerkingen(OuderBasis):
         from leeravontuur.kern import feedback
         o = self.met_wachtwoord(("Mila", "5"))
         tekst = "De breuken zijn leuk, maar 7/8 vs. 5/6 is moeilijk!"
-        scherm, _ = self.speel([OK, OK, curses.KEY_F12, "6", *tekst, OK, OK, ESC], opslag=o)
+        scherm, _ = self.speel([OK, OK, curses.KEY_F12, "6", *tekst, curses.KEY_F2, OK, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Bedankt!"))
         lijst = feedback.alle(o)
         self.assertEqual([(m["naam"], m["tekst"]) for m in lijst], [("Mila", tekst)])

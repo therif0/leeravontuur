@@ -453,7 +453,7 @@ class App:
         except Exception:
             pass
 
-    def melden(self, regels, kruimel):
+    def melden(self, regels, kruimel, beeld=()):
         """F12, overal: een opmerking met wat er op het scherm stond en (in een oefening) de vraag. Ze komt bij
         ouder/leraar (Opmerkingen); er wordt niets verstuurd. Esc = niets bewaren, terug naar waar je was."""
         try:
@@ -467,7 +467,7 @@ class App:
             return
         soort, naam, _ = feedback.SOORTEN[k]
         extra["melding"] = soort
-        uitleg = ["Enter = bewaren (leeg mag ook). Esc = toch niet."]
+        uitleg = ["F2 = bewaren (leeg mag ook). Enter = een nieuwe regel. Esc = toch niet."]
         if self.s.in_toets:   # geen oplossing, ook geen belofte
             extra.pop("stappen", None)
         if soort == feedback.FOUT and extra.get("stappen"):
@@ -475,14 +475,14 @@ class App:
                 self.toon_stappen(kr, extra)
             else:  # de stappen verklappen het antwoord: pas na het nakijken
                 uitleg += ["", "Druk na je antwoord weer op F12: dan zie je hoe het programma rekent."]
-        ctx = feedback.context(kruimel, regels, extra, self.s.maat())
-        tekst = self.s.invoer(kr, f"{naam} Wil je er iets bij schrijven?" if naam.endswith("!") else
-                              f"{naam}. Wil je er iets bij schrijven?", max_lengte=feedback.MAX_TEKST, breedte=60,
-                              vrij=True, uitleg=uitleg)
+        ctx = feedback.context(kruimel, regels, extra, self.s.maat(), beeld)
+        tekst = self.s.regels_invoer(kr, f"{naam} Wil je er iets bij schrijven?" if naam.endswith("!") else
+                              f"{naam}. Wil je er iets bij schrijven?", max_regels=feedback.TEKSTREGELS,
+                              max_lengte=feedback.TEKSTBREEDTE, uitleg=uitleg)
         if tekst is None:
             return
         kind = None if self.s.slot else self.kind  # in het deel ouder/leraar schrijft ouder/leraar
-        gelukt = feedback.bewaar_melding(self.opslag, tekst, ctx, kind_id=kind.id if kind else None,
+        gelukt = feedback.bewaar_melding(self.opslag, "\n".join(tekst), ctx, kind_id=kind.id if kind else None,
                                          naam=self.inst.naam if kind else "ouder/leraar",
                                          bron="kind" if kind else "ouder")
         regels_ = ([("✔ Bedankt! Je melding is bewaard.", "goed")] if gelukt else

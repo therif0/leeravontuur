@@ -1,6 +1,6 @@
 # Melden met F12: een tekst van een paar regels, en een pakje om te mailen
 
-**Status:** klaar voor actie (25/12/2026: akkoord van de ontwikkelaar). Eerst de wachtende versies samenvoegen en de foutenronde, dan bouwen.
+**Status:** afgewerkt (1.60.0, 25/12/2026).
 
 ## Waarom
 De ontwikkelaar (25/12): eerst een soort kiezen, dan vrije tekst; de tekst mag over meer dan 1 regel; en F12 neemt eerst een schermafdruk van alleen
