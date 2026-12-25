@@ -1,7 +1,7 @@
 # Technisch lezen: woorden vlot lezen (decoderen)
 
 **Status:** idee, niet nu (de kaart van Taal, 9/12/2026): vooral L1–L3, na de demo; geparkeerd in
-therif0/leeravontuur#142. Uit het leerplan Op.stap.
+therif0/Zevenmijl#142. Uit het leerplan Op.stap.
 **Vak › domein:** Taal › Begrijpend lezen (grijs) of een nieuw domein "Lezen" · **Leerjaren:** L1–L5 · **Op.stap:**
 Lezen › Vlot en vloeiend lezen (klanken en letters, woorden lezen, zinnen en teksten lezen) · **Minimumdoelen:**
 4-1.1.1–1.1.4 (woorden lezen met inzicht in de opbouw; accuraat en geautomatiseerd; met tempo en intonatie;

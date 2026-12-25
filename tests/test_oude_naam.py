@@ -36,7 +36,6 @@ MAG = {
     "de map met de geheime sleutel": r"\.leeravontuur\b",
     "de databank, het slot en de reservekopieën": r"leeravontuur\.(db|lock)|leeravontuur-(\?|\*|voor-v|\{klok)",
     "de gegevensmap": r'(APPDATA%|Roaming)\\Leeravontuur|share/leeravontuur|Application Support/Leeravontuur|(Path\(basis\)|"Application Support") / "[Ll]eeravontuur"',
-    "de repo": r"therif0/leeravontuur|cd leeravontuur(?!\.)|leeravontuur-uitgave",
     "de starter": r"leeravontuur\.py",
     "het Python-pakket": r"(?<!\w)(from|import|-m|--collect-data|nieuw) leeravontuur\b|\bleeravontuur\.(kern|terminal|venster|papier)\b|leeravontuur[/\\]|/ \"leeravontuur\"|startswith\(\"leeravontuur\.\"\)",
     "de bestandsnaam van een snelkoppeling: de nieuwe vervangt de oude": r'"leeravontuur(-toetsen)?"',
