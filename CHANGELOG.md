@@ -20,7 +20,7 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
   - De map met de gegevens houdt haar oude naam. Hernoem ze niet.
   - De startbestanden heten nu `zevenmijl-win.bat` en `zevenmijl-linux.sh`. Je oude snelkoppeling blijft werken. Wil je op Linux ook de nieuwe naam en de laars in het
     menu, voer dan nog eens `python3 leeravontuur.py --snelkoppeling` uit.
-  - Gebruik je de zip voor Windows? Die heet nu `Zevenmijl-1.52.0-Windows.zip`, met `Zevenmijl.exe` erin. Maak daarvoor een nieuwe snelkoppeling, en gooi de
+  - Gebruik je de zip voor Windows? Die heet nu `Zevenmijl-…-Windows.zip`, met `Zevenmijl.exe` erin. Maak daarvoor een nieuwe snelkoppeling, en gooi de
     oude map met het programma weg. De gegevens staan ergens anders en blijven.
 
 ## 1.51.0 — De tekeningen bewegen

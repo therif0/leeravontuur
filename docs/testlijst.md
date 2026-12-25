@@ -10,7 +10,7 @@ de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.53.0.
 - [ ] Heeft een kind alle andere badges, dan ligt de laars in de kast. Doe er ook eens een hoed, haar en een andere kleur bij.
 
 ## 0aa. Nieuw in 1.52.0: de naam Zevenmijl (± 10 minuten, op een echte Windows-computer)
-- [ ] **De zip:** pak `Zevenmijl-1.52.0-Windows.zip` uit. Heeft `Zevenmijl.exe` de laars als icoon, in de map, in de taakbalk en als snelkoppeling?
+- [ ] **De zip:** pak `Zevenmijl-…-Windows.zip` uit. Heeft `Zevenmijl.exe` de laars als icoon, in de map, in de taakbalk en als snelkoppeling?
 - [ ] **Alles is er nog:** start `Zevenmijl.exe` op de computer waar vroeger Leeravontuur stond. Staan de kinderen, de punten en de avatars er nog?
 - [ ] **De oude snelkoppeling:** heb je een kopie van git, start dan met de snelkoppeling van vroeger (`leeravontuur-win.bat`). Haalt ze de nieuwe versie op, en opent
   Zevenmijl? Doe het nog eens: gaat het ook de tweede keer?
