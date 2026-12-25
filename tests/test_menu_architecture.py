@@ -293,7 +293,7 @@ class TestNavigatie(TestModiStarten):
         self.assertEqual(self.app.s.kruimel[-3:], ["Leerstof", "Wiskunde", "Getallen"])
         beeld = self.speel([OK, OK, *spiek, str(getallen), self.blad(beeld)])[-1]
         self.assertIn("PLAATSWAARDE", beeld)
-        self.assertEqual(self.app.s.kruimel[-3:], ["Leerstof", "Wiskunde", "Getallen"])
+        self.assertEqual(self.app.s.kruimel[-4:], ["Leerstof", "Wiskunde", "Getallen", "Alles op 1 blad"])
 
     @staticmethod
     def blad(beeld):
