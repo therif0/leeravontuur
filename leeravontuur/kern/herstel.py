@@ -98,6 +98,11 @@ def ontgrendel(opslag, code, publiek=None):
     bewaard = opslag.algemeen(_SLEUTEL)
     if not bewaard or not klopt(bewaard, code, publiek):
         return False
+    wis(opslag)
+    return True
+
+
+def wis(opslag):
+    """Het wachtwoord en de vraag wissen: de volgende keer kiest de ouder een nieuw wachtwoord. Al de rest blijft."""
     opslag.zet_ouder_wachtwoord(None)
     opslag.verwijder_algemeen(_SLEUTEL)
-    return True

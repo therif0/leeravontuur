@@ -1,4 +1,4 @@
-"""Controleer dat de gebouwde Windows-executable het juiste icoon heeft en ook het klokproces kan starten."""
+"""Controleer dat de gebouwde Windows-executable het juiste icoon heeft, geen uitleg uit de code meedraagt en ook het klokproces kan starten."""
 
 import json
 import subprocess
@@ -15,6 +15,17 @@ def heeft_icoon(executable):
     return ico[ico.index(b"\x89PNG"):] in executable.read_bytes()
 
 
+def met_uitleg(executable):
+    """De eigen modules waar nog een docstring in zit. Commentaar bewaart Python nooit, docstrings wel (tenzij --optimize 2)."""
+    from PyInstaller.archive.readers import CArchiveReader
+    archief = CArchiveReader(str(executable))
+    pyz = archief.open_embedded_archive(next(naam for naam in archief.toc if naam.startswith("PYZ")))
+    namen = [naam for naam in pyz.toc if naam.startswith("leeravontuur.")]
+    if not namen:
+        raise RuntimeError("De code van het programma zit niet in de executable.")
+    return [naam for naam in namen if "__doc__" in pyz.extract(naam).co_names]
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if len(argv) != 1:
@@ -25,6 +36,9 @@ def main(argv=None):
         raise FileNotFoundError(f"Executable niet gevonden: {executable}")
     if not heeft_icoon(executable):
         raise RuntimeError("Het icoon van de laars zit niet in de executable.")
+
+    if uitleg := met_uitleg(executable):
+        raise RuntimeError(f"Er zit nog uitleg uit de code in de executable: {uitleg[:5]}")
 
     proces = subprocess.Popen(
         [str(executable), "--_klokvenster"],

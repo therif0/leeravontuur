@@ -195,10 +195,10 @@ class TestWachtwoordVergeten(unittest.TestCase):
 
 
 class TestHetScherm(unittest.TestCase):
-    def test_aanmeldscherm_toont_het_commando_niet_meer(self):
+    def test_aanmeldscherm_verwijst_naar_de_website_en_legt_zelf_niets_uit(self):
+        """Een kind leest mee: hoe je het wachtwoord wist, staat er dus niet."""
         from leeravontuur.terminal.schermen import ouder
-        self.assertNotIn("--wachtwoord-vergeten", ouder.VERGETEN)
-        self.assertIn("hallo@zevenmijl.be", ouder.VERGETEN)
+        self.assertEqual(ouder.VERGETEN, "Vergeten? Kijk op zevenmijl.be bij Hulp.")
 
 
 class TestHetProgrammaVanDeOntwikkelaar(unittest.TestCase):

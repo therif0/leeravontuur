@@ -23,6 +23,7 @@ python3 leeravontuur.py --help
 | `--contrast` | hoog contrast (zwart-wit) |
 | `--geen-kleur` | geen kleuren gebruiken |
 | `--ascii` | alleen eenvoudige tekens (voor oude terminals) |
+| `--venster [120x30 of 120x40]` | zo groot start het venster, als de terminal luistert |
 | `--geen-muis` | muis uitzetten (tekst selecteren werkt dan gewoon) |
 | `--zonder-klokvenster` | de wijzerklok in de terminal tekenen, niet in een eigen venster |
 | `--ouder` | meteen naar het deel ouder/leraar (rapporten, kinderen, Stoppen op slot openen) |
@@ -30,6 +31,7 @@ python3 leeravontuur.py --help
 | `--toetsid` | meteen de toets met dit ID openen (bv. K7M4P) |
 | `--demo` | de demo: alles is open en er wordt niets bewaard (met een demokind of een democlas om te tonen) |
 | `--wachtwoord-vergeten` | het wachtwoord van ouder/leraar ontgrendelen met een code van Solve It Now |
+| `--wachtwoord-wissen` | ==SUPPRESS== |
 | `--licentie` | een licentiesleutel uit dit bestand invoeren en tonen of ze geldig is |
 | `--snelkoppeling` | snelkoppelingen in het menu maken: Zevenmijl en Zevenmijl Toetsen (Linux) |
 | `--fouten` | de laatste fouten uit het foutenlogboek tonen |
@@ -77,6 +79,7 @@ elkaar](opties.md#de-themas-naast-elkaar).
 
 - `--kleurenblind` zonder meer = rood-groen; `--kleurenblind blauw-geel` voor blauw-geel.
 - `--ascii` is voor oude terminals (bv. een oud Windows-venster) die lijnen of symbolen als vreemde tekens tonen.
+- `--venster 120x40` (of `120x30`): zo groot wordt het venster, als de terminal luistert. Het startvenster van Windows gebruikt dit.
 - `--geen-muis`: als klikken problemen geeft, of als je tekst wil selecteren en kopiëren.
 - `--zonder-klokvenster`: de wijzerklok gewoon in de terminal, zonder het [klokvenster](wiskunde/tijd-geld-snelheid.md#het-klokvenster)
   (bv. via ssh, of als het venster op jouw computer niet goed werkt).
@@ -107,7 +110,7 @@ opent de ouder ook Stoppen op slot (Ouder/leraar › Kinderen › kind › Stopp
 `--debug` zet het vangnet uit: bij een fout stopt het programma met de volledige foutmelding in plaats van "Oei, er
 ging iets mis". Alleen nodig om een fout te zoeken.
 
-`--_klokvenster` is **intern**: alleen de Windows-uitgave (`Zevenmijl.exe`) gebruikt het om het
+`--_klokvenster` is **intern**: alleen de Windows-uitgave (`zevenmijl-terminal.exe`) gebruikt het om het
 [klokvenster](wiskunde/tijd-geld-snelheid.md#het-klokvenster) als eigen proces te starten. Zelf heb je het nooit nodig.
 
 ## Omgevingsvariabelen (voor gevorderden)

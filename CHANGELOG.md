@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.67.0 — Een startvenster voor Windows
+- **Dubbelklik op *Zevenmijl* en er opent een gewoon venster**, met een grote knop *Start*. Zevenmijl start dan in een venster van de juiste grootte. Alles staat al goed.
+- Liever andere kleuren, bijvoorbeeld voor een kleurenblind kind? Kies ze in dat venster. Al de rest staat onder *Geavanceerd*.
+- *Toetsen* en *Ouder of leraar* hebben er een eigen knop.
+- **Wachtwoord van ouder of leraar vergeten?** Op Windows los je dat voortaan zelf op, zonder mail en zonder code: open het startvenster met *Als administrator uitvoeren*. Het werk van je kind blijft.
+- Op Linux verandert er niets.
+
 ## 1.66.0 — Kijk en Probeer bij Werkwoordspelling
 - **Nieuw in Leerstof, met *Kijk* en *Probeer*:** *Tegenwoordige tijd*, *Verleden tijd: zwakke werkwoorden*, *Voltooid deelwoord*, *Zet in de verleden tijd* en *Alle tijden*. Je volgt dezelfde stappen als in de oefening: wie doet het, de stam, 't kofschip, en dan de vorm.
 - **Ook hier gaat de leerstof naast de vraag stap voor stap dicht**, en ze komt terug als het misgaat. De tweede stap is een kort blad met alleen de regels.
