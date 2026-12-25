@@ -47,7 +47,7 @@ Na elke 3 versies komt een ronde die alleen nakijkt en opruimt.
 | [x] | 🌍 | **1.14** Frans: de rest (A4), de markeerders met de muis (#179) | [aanvullen](afgewerkt/frans/aanvullen.md) |
 | [x] | | **nakijkronde 3** (in 1.15.0): een databank van 1.4 speelt verder in 1.14, en geen nieuwe dode of dubbele code | |
 | [x] | 🌍 | **1.15** schermen: een kader rond elk scherm zonder eigen vakken (#95) | |
-| wacht | 🌍 | Windows voor scholen: het installatieprogramma en de uitrolgids (eerst de test op een echte Windows-computer en de keuzes) | [windows-scholen](windows-scholen.md) |
+| 1.90 | 🌍 | Installeren op Windows en Linux: het installatieprogramma, de uitrolgids en de snelkoppeling (therif0/leeravontuur#340); eerst de test op een echte Windows-computer en de keuzes | [windows-scholen](windows-scholen.md) |
 | [x] | 🧒 | **1.16** Taal: scheidbare werkwoorden en het bijvoeglijk voltooid deelwoord (#157) | |
 | [x] | 🌍 | **1.17** Frans: uit het geheugen schrijven en een tekst aanvullen (#168) | |
 | [x] | 🧒 | **1.18** Taal: het taaldossier, een kort verhaal ontleden en in de verleden tijd zetten (#157) | |
@@ -67,5 +67,5 @@ Een fout die het kind merkt, gaat altijd voor.
 - **Releases:** in het weekend `bash tools/uitgave.sh --alles` (Linux), in de week
   `powershell -ExecutionPolicy Bypass -File tools\uitgave.ps1 --alles` (Windows). Met `--proef` erbij zie je eerst wat er gebeurt.
 - Nakijken wat alleen op een echte computer kan: `docs/testlijst.md`.
-- **Windows voor scholen:** de test in [windows-scholen](windows-scholen.md) op een echte Windows-computer, en de keuzes daar. Daarna "actie".
+- **Windows voor scholen** (pas voor 1.90): de test in [windows-scholen](windows-scholen.md) op een echte Windows-computer, en de keuzes daar. Daarna "actie".
 - De officiële Franse woordenlijst (Bijlage 1, #161): zonder die lijst blijven de woordthema's zoals ze zijn.
