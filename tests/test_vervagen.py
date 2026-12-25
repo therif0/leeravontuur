@@ -26,7 +26,8 @@ from leeravontuur.terminal.tekst import regels
 
 DAG = date(2027, 1, 11)
 MENU = "wiskunde.hoofdrekenen.slim_splitsen"
-MET_STEUN = [o for o in catalogus.ONDERWERPEN.values() if o.steun]
+ALLE = [o for o in catalogus.ONDERWERPEN.values() if o.steun]
+MET_STEUN = [o for o in ALLE if not o.les_met_regels]   # rekenen; regels: tests/test_les_regels.py
 O_, G_, S_, D_ = V.OPEN, V.GATEN, V.STEUN, V.DICHT
 
 
@@ -98,8 +99,8 @@ class TestStap(unittest.TestCase):
 class TestLeerstof(unittest.TestCase):
     def test_wie_meedoet(self):
         """Elk onderwerp met lessen (Kijk en Probeer) vervaagt, met een geheugensteuntje voor elke soort vraag die het maakt."""
-        self.assertEqual(MET_STEUN, [o for o in catalogus.ONDERWERPEN.values() if o.les])
-        for o in MET_STEUN:
+        self.assertEqual(ALLE, [o for o in catalogus.ONDERWERPEN.values() if o.les])
+        for o in ALLE:
             gemaakt = {o.les_soort(o.maak(j, rng=random.Random(i))) for j in LEERJAREN for i in range(150)}
             self.assertEqual(set(o.steun), gemaakt, o.id)
             self.assertLessEqual({s for k in o.les for s in (k if isinstance(k, tuple) else (k,))}, gemaakt, o.id)

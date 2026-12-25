@@ -12,6 +12,7 @@ from leeravontuur.kern.klad import lees_regel
 from leeravontuur.kern.leerjaren import LEERJAREN
 from leeravontuur.kern.wiskunde.hoofdrekenen import SPLITSEN
 from leeravontuur.terminal import curriculum as CU
+from leeravontuur.terminal import navigatie
 from leeravontuur.terminal.navigatie import ALLES_OP_1_BLAD
 from leeravontuur.terminal.scherm import HULP, TAB
 from leeravontuur.terminal.schermen import les as schermles
@@ -28,7 +29,8 @@ def antwoord_klopt(test, o, vb):
         test.assertIsNot(lees_regel(som).juist, False, som)
 
 
-MET_LES = [o for o in catalogus.ONDERWERPEN.values() if o.les]
+MET_LES = [o for o in catalogus.ONDERWERPEN.values() if o.les and not o.les_met_regels]   # rekenen; regels: tests/test_les_regels.py
+ALLE_LESSEN = [o for o in catalogus.ONDERWERPEN.values() if o.les]
 
 
 def voorbeelden(n=60):
@@ -121,9 +123,9 @@ class TestKern(unittest.TestCase):
         self.assertEqual(inv.getypt[a], "1,5−")
         for _ in range(20):
             inv.typ(a, "1")
-        self.assertEqual(len(inv.getypt[a]), inv.breedte)
+        self.assertEqual(len(inv.getypt[a]), inv.breedte(a))
         inv.wis(a)
-        self.assertEqual(len(inv.getypt[a]), inv.breedte - 1)
+        self.assertEqual(len(inv.getypt[a]), inv.breedte(a) - 1)
 
     def test_een_latere_regel_verklapt_niets(self):
         """30 + 165 = …: de 30 en de 165 zijn een ? tot het kind ze gevonden heeft."""
@@ -161,7 +163,7 @@ class TestKern(unittest.TestCase):
         inv.getypt[c] = inv.voorbeeld.regels[c].getal                    # in een andere volgorde mag ook
         inv.kijk_na(c)
         self.assertEqual(inv.volgende(c), b)
-        self.assertEqual(inv.toon(b), (L.ZO_KLOPT_HET, "info"))         # niet "Alles klopt!" als het programma hielp
+        self.assertEqual(inv.toon(b), (L.ZO_KLOPT_HET.format("getallen"), "info"))         # niet "Alles klopt!" als het programma hielp
         self.assertTrue(inv.klaar)
 
 
@@ -299,7 +301,7 @@ class TestScherm(Basis):
         scherm, app = self.les(["p", OK, "1", OK])
         self.assertIn("✘ " + L.KIJK_ERBOVEN, scherm.laatste)
         scherm, app = self.les(["p", HULP, TAB, curses.KEY_UP, HULP, HULP])
-        self.assertIn("! " + L.ZO_KLOPT_HET, scherm.laatste)
+        self.assertIn("! " + L.ZO_KLOPT_HET.format("getallen"), scherm.laatste)
         self.assertNotIn("✔", scherm.laatste)
         self.assertEqual(app.opslag.recente_antwoorden(app.kind.id, SPLITSEN.id, 5), [])
 
@@ -381,12 +383,16 @@ class TestScherm(Basis):
         self.assertIn("6. " + ALLES_OP_1_BLAD, scherm.laatste)
 
     def test_hoogstens_10_in_elk_menu(self):
-        for o in MET_LES:
+        for o in ALLE_LESSEN:
             for jaar in LEERJAREN:
                 self.assertLessEqual(len(L.soorten(o, jaar)) + 1, 10, o.id)
+        app = SimpleNamespace(basis=SimpleNamespace(verborgen=()))
         for vak in CU.VAKKEN:
             for d in vak.domeinen:
-                self.assertLessEqual(sum(1 for x in d.onderwerpen if x.les) + len({x.spiek.titel for x in d.onderwerpen if x.spiek}), 10)
+                if navigatie.lessen_van(app, d):
+                    with mock.patch.object(navigatie, "_menu") as menu:
+                        navigatie._lessen(app, d, [])
+                    self.assertLessEqual(len(menu.call_args.args[3]), 10, d.label)
 
     def test_elke_les_past_op_het_kleinste_scherm(self):
         """Een regel met zijn gat komt nooit tegen de uitleg, en de uitleg is hoogstens 2 regels."""

@@ -142,9 +142,15 @@ def lessen_van(app, domein_):
     return [o for o in zichtbaar(app, domein_) if o.les]
 
 
+def _eigen_blad(app, domein_, brief):
+    """Hoort dit blad bij één onderwerp, en heeft dat een les? Dan staat het in die les ("Alles op 1 blad"), niet nog eens in het menu."""
+    van = [o for o in zichtbaar(app, domein_) if o.spiek and o.spiek.titel == brief.titel]
+    return len(van) == 1 and bool(van[0].les)
+
+
 def _lessen(app, domein_, kr):
-    """Een domein met lessen: eerst die onderwerpen, en onderaan de bladen zoals vroeger."""
-    brieven = brieven_van(app, domein_)
+    """Een domein met lessen: eerst die onderwerpen, en onderaan de andere bladen."""
+    brieven = [b for b in brieven_van(app, domein_) if not _eigen_blad(app, domein_, b)]
     bladen = [_SpiekKeuze(ALLES_OP_1_BLAD if len(brieven) == 1 else b.titel, "", b) for b in brieven]
     keuzes = [_SpiekKeuze(o.label, "kijk hoe het gaat, en probeer het zelf", o) for o in lessen_van(app, domein_)] + bladen
 

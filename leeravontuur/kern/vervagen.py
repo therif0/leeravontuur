@@ -1,6 +1,7 @@
 """De leerstof naast een vraag vervaagt als het goed gaat, en komt terug als het misgaat (werk/leerstof.md, fase 2).
 
 - 4 stappen: het hele voorbeeld, het voorbeeld met gaten, alleen het geheugensteuntje, dicht. Per soort vraag.
+  Bij regels (Spelling): het blad met voorbeelden, het blad zonder voorbeelden, het geheugensteuntje, dicht. Per regel.
 - 2 keer na elkaar zelf juist = 1 stap dichter; 2 fouten na elkaar = 1 stap terug. Met een tip of spieken telt een vraag niet mee.
 - Een soort die DAGEN dagen niet aan de beurt kwam, begint 1 stap opener.
 - Berekend uit de bewaarde antwoorden (`Leerstof.gegevens` staat in `extra` van elk antwoord); er wordt niets anders bewaard.
@@ -34,7 +35,8 @@ class Leerstof:
         self.soort, self.stap, self.bericht, self.altijd_open = o.les_soort(v), stap, bericht, altijd_open
         self.naam = les.naam(o, self.soort)
         self.steun = o.steun[self.soort]
-        self.voorbeeld = _ander_voorbeeld(o, self.soort, v) if self.naam else None
+        self.op_blad = o.les_met_regels     # de regels staan op het gewone blad: eerst met hun voorbeelden, dan zonder
+        self.voorbeeld = _ander_voorbeeld(o, self.soort, v) if self.naam and not self.op_blad else None
         self.gespiekt = False
         self.klaar = False    # nagekeken: ze verklapt niets meer
         self.fout = None      # was de eerste poging fout, zonder hulp?
@@ -52,6 +54,12 @@ class Leerstof:
         """Wat er in `extra` van het antwoord bij komt."""
         uit = {"ls_soort": self.soort, "ls_stap": self.stap, "ls_spiek": self.gespiekt, "ls_fout": bool(self.fout)}
         return {k: w for k, w in uit.items() if w is not False}
+
+    def blad(self, brief):
+        """Het gewone blad bij deze vraag: met de melding erboven, en op stap GATEN zonder de voorbeelden."""
+        if self.op_blad and self.stap == GATEN and not (self.gespiekt or self.klaar):
+            brief = [(tekst, rol) for tekst, rol in brief if rol != "dim"]
+        return [(self.bericht, "info"), ("", "")] + brief if self.bericht and not self.klaar else brief
 
     def regels(self):
         """[(tekst, rol)] voor het vak Leerstof, of None: het gewone blad (een soort zonder voorbeeld in stappen)."""

@@ -28,6 +28,7 @@ from .. import licht
 from ..modellen import meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from ..werkwijze import hoofdletter
+from . import spelling_les as SL
 from .werkwoorden import Stap, getypt_woord
 from .zinnen import LT, Woord, Zin
 
@@ -301,7 +302,7 @@ DENKFOUT_TEKST = {
     "mv_s_z": "Vóór -en wordt de s hier een z.",
     "mv_eren": "Dit woord krijgt -eren in het meervoud.",
     "mv_trema": "Na -ie of -ee komt er -ën: het trema zegt dat je de e apart leest.",
-    "mv_afwijkend": "Dit woord is een uitzondering: de klank verandert in het meervoud.",
+    "mv_afwijkend": "Dit woord is een uitzondering: het volgt de gewone regel niet.",
     "vk_je": "Eindigt het woord op p, t, k, f, s, ch, g of d? Dan komt er alleen -je.",
     "vk_tje": "Na een klinker, een tweeklank of na l, n, r, w komt er -tje.",
     "vk_pje": "Een lange klank of een medeklinker + m: dan komt er -pje.",
@@ -453,7 +454,7 @@ REGEL_UITLEG = {
         "s_z": "vóór -en wordt de s een z.",
         "apostrof": "op a, o, u, i of y komt er 's (anders lees je een lange klank).",
         "ie_ee": "na -ie of -ee met de klemtoon komt er -ën, met een trema.",
-        "afwijkend": "een uitzondering: de klank verandert. Leer het uit het hoofd.",
+        "afwijkend": "een uitzondering: dit woord volgt de gewone regel niet. Leer het uit het hoofd.",
     },
     "vk": {
         "je": "op p, t, k, f, s, ch, g of d komt er -je.",
@@ -1064,8 +1065,11 @@ class Spelling(Onderwerp):
     def maak_met(self, p, rng, data=None):
         groep = (data or {}).get("onderwerp") or ""
         w = woord_van(self.soort, groep.partition("/")[2]) if groep.startswith(self.soort + "/") else None
+        regel, vorm = (data or {}).get("regel"), (data or {}).get("vorm")
         if w is None:
-            w = rng.choice(self.woorden(p))
+            w = rng.choice([x for x in self.woorden(p) if regel and x["regel"] == regel] or self.woorden(p))
+        if regel and vorm:             # een voorbeeld in de Leerstof
+            return self.vraag(w, vorm, p, rng)
         vormen = [f for f in p["vormen"] if past(self.soort, w, p, f)]
         if p.get("foutenjager_op_tien") and "foutenjager" in vormen and rng.random() < p["foutenjager_op_tien"] / 10:
             vorm = "foutenjager"
@@ -1167,6 +1171,24 @@ class Spelling(Onderwerp):
         begin = REGEL_OP_BLAD.get(self.soort, {}).get(v.data["regel"], ())
         return (begin,) if isinstance(begin, str) else begin
 
+    # ---- Kijk, Probeer en vervagen (kern/taal/spelling_les.py): per regel; alleen voor wie `les` en `steun` heeft --------
+    les_met_regels = True
+    les_wat = "woorden"
+
+    def les_soort(self, v):
+        return v.data["regel"]
+
+    def les_soorten(self, p):
+        return {w["regel"] for w in self.woorden(p)}
+
+    def les_data(self, soort):
+        return {"regel": soort, "vorm": "typ"}
+
+    def les_regels(self, v, p):
+        w = self.w(v)
+        return SL.regels(self.soort, w, juist(w), self.typ_tekst(w) + " ?", self.typ_tekst(w).rpartition("→ ")[2], self.spiekbrief(),
+                         REGEL_OP_BLAD[self.soort], self.les_soorten(p))
+
     def regels_vanaf(self, v):
         return licht.NA_HULP if self.soort in REGEL_IS_HULP else licht.NAGEKEKEN
 
@@ -1176,6 +1198,8 @@ class Meervoud(Spelling):
     naam = "Meervoud"
     omschrijving = "-en, -s, 's, -eren, f/v en s/z, uitzonderingen"
     soort = "mv"
+    les = SL.lessen("mv", SPIEKBRIEF["mv"], REGEL_OP_BLAD["mv"])
+    steun = dict.fromkeys(REGEL_OP_BLAD["mv"], SL.STEUN["mv"])
 
     def typ_tekst(self, w):
         return f"{w['lidw']} {w['woord']} → de"
@@ -1189,6 +1213,8 @@ class Verkleinwoord(Spelling):
     naam = "Verkleinwoord"
     omschrijving = "-je, -tje, -pje, -etje, -kje, -ootje"
     soort = "vk"
+    les = SL.lessen("vk", SPIEKBRIEF["vk"], REGEL_OP_BLAD["vk"])
+    steun = dict.fromkeys(REGEL_OP_BLAD["vk"], SL.STEUN["vk"])
 
     def typ_tekst(self, w):
         return f"{w['lidw']} {w['woord']} → het"
@@ -1315,8 +1341,11 @@ class HoofdlettersLeestekens(Spelling):
     def maak_met(self, p, rng, data=None):
         groep = (data or {}).get("onderwerp") or ""
         w = woord_van(self.soort, groep.partition("/")[2]) if groep.startswith(self.soort + "/") else None
+        regel, vorm = (data or {}).get("regel"), (data or {}).get("vorm")
         if w is None:
-            w = rng.choice(self.woorden(p))
+            w = rng.choice([x for x in self.woorden(p) if regel and x["regel"] == regel] or self.woorden(p))
+        if regel and vorm:             # een voorbeeld in de Leerstof
+            return self.vraag(w, vorm, p, rng)
         vormen = [f for f in p["vormen"] if self.past(w, f)] or ["leesteken" if "{" in w["zin"] else "hoofdletters"]
         if "foutenjager" in vormen and p.get("foutenjager_op_tien") and rng.random() < p["foutenjager_op_tien"] / 10:
             vorm = "foutenjager"

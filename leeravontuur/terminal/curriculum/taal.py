@@ -29,7 +29,7 @@ def oefenaar(id_, label, kern, domein, spiek):
     """Een onderwerp van de Oefenaar (reeks en vrij oefenen), met zijn spiekbrief (ook in Leerstof)."""
     modi = {"reeks": M.oefenaar(kern.id, "reeks", domein), "vrij": M.oefenaar(kern.id, "vrij", domein)}
     return Onderwerp(f"taal.{id_}", label, modi, Spiekbrief(spiek, M.spiek_oefenaar(kern.id)), (kern.id,),
-                     kern.omschrijving)
+                     kern.omschrijving, les=M.les(kern))
 
 
 TAAL = Vak("taal", "Taal", (

@@ -7,7 +7,7 @@ voor het vervagen bij de andere 11, voor *Speel* en voor *Speel* bij de andere 1
 - **Nu:** *Kijk* en *Probeer* zijn gebouwd voor alle 12 onderwerpen (1.35.0 en 1.50.0), 15 lessen met een tekening die beweegt
   en oplicht (1.51.0). Fase 2 en 3 (vervagen) draaien bij alle 12 onderwerpen (1.39.0 en 1.54.0): het testkind deed het heel goed met *Slim × en :*.
   Fase 4, *Speel*, bij *Slim × en : (splitsen)* (1.55.0) en bij de andere 11 (1.57.0). **Gestopt:** kijken wat het testkind ermee doet.
-- **Fase 5:** "actie" voor alle delen (25/12), na elkaar, zonder stop. 5a = 1.61.1. Daarna 5b.
+- **Fase 5:** "actie" voor alle delen (25/12), na elkaar, zonder stop. 5a = 1.61.1. 5b = 1.62.0. Daarna 5c.
 - **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/tekeningen/`, `terminal/tekening.py`,
   `Onderwerp.les_tekening` (de tekeningen); `kern/vervagen.py`, `Onderwerp.steun` (fase 2);
   `tests/test_les.py`, `tests/test_tekeningen.py`, `tests/test_vervagen.py`.
@@ -204,6 +204,13 @@ vrij kleuren. Elke vraag van Spelling bewaart nu al welke regel ze oefent.
   nakijken**, niet na een tip of een fout. Daar is de regel zelf al het antwoord, en een tip geeft nooit het antwoord.
 - *Breuken herkennen*: één nieuw stuk *Wat een breuk nog zegt*, met één regel per soort vraag.
 - Gevonden door de nieuwe test: bij Frans, *Bijvoeglijk naamwoord*, wees de plaats (vóór of ná) naar een kopje dat niet bestond.
+
+### 5b: gebouwd (1.62.0)
+- *Kijk*: het woord, wat je eraan ziet of hoort, de regel, het juiste woord. *Probeer*: het kind kiest de regel en schrijft het woord.
+- Het eerste woord bij *Probeer* is dat van *Kijk*. Daarna komen de regels door elkaar: anders weet het kind al welke regel past.
+- Bij *Probeer* hoeft het kind een trema niet te typen: het ziet hem daarna staan.
+- Het blad van zo'n onderwerp staat niet nog eens in het menu *Leerstof* (hoogstens 10 items), maar onder *Alles op 1 blad*.
+- Voor een volgend onderwerp: `les_met_regels`, een tabel met wat je aan het woord ziet (`kern/taal/spelling_les.py`), `les` en `steun`.
 
 ### 5 vormen
 | Vorm | Onderwerpen | Hoe vervaagt ze? | Kijk en Probeer |

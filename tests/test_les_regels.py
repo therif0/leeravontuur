@@ -1,0 +1,177 @@
+"""Kijk, Probeer en vervagen bij regels (Spelling; werk/leerstof.md, vorm B): kern/taal/spelling_les.py."""
+
+import curses
+import json
+import random
+import unittest
+from types import SimpleNamespace
+from unittest import mock
+
+try:
+    from .test_schermen import ESC, OK, Basis, hm, naar
+except ImportError:
+    from test_schermen import ESC, OK, Basis, hm, naar
+
+from leeravontuur.kern import catalogus, les as L
+from leeravontuur.kern import vervagen as V
+from leeravontuur.kern.leerjaren import LEERJAREN
+from leeravontuur.kern.sessie import Sessie
+from leeravontuur.kern.taal import spelling as SP
+from leeravontuur.terminal.scherm import HULP
+from leeravontuur.terminal.schermen import les as schermles
+
+REGELS = [o for o in catalogus.ONDERWERPEN.values() if o.les and o.les_met_regels]
+
+
+def alle_voorbeelden():
+    """(onderwerp, leerjaar, het woord uit de lijst, Voorbeeld) voor elk woord dat een kind kan krijgen."""
+    for o in REGELS:
+        for jaar in LEERJAREN:
+            p = o.parameters(o.jaar_voor(jaar))
+            for w in o.woorden(p):
+                v = o.vraag(w, "typ", p, random.Random(1))
+                yield o, jaar, w, L.Voorbeeld(v, o.les_regels(v, p), wat=o.les_wat)
+
+
+class TestKern(unittest.TestCase):
+    def test_wie_meedoet(self):
+        self.assertEqual([o.id for o in REGELS], ["taal.spelling.meervoud", "taal.spelling.verkleinwoord"])
+
+    def test_elke_regel_heeft_een_les(self):
+        for o in REGELS:
+            regels = {w["regel"] for w in SP.lijst(o.soort)}
+            self.assertEqual({r for s in o.les for r in (s if isinstance(s, tuple) else (s,))}, regels)
+            self.assertEqual(set(o.steun), regels)
+
+    def test_elk_woord_klopt(self):
+        for o, jaar, w, vb in alle_voorbeelden():
+            with self.subTest(o=o.id, jaar=jaar, woord=w["woord"]):
+                vraag, kijk, regel, woord = vb.regels
+                self.assertIn(w["woord"], vraag.tekst)
+                self.assertIn(regel.getal, regel.keuzes)
+                self.assertEqual(len(regel.keuzes), len(set(regel.keuzes)))
+                self.assertLessEqual(len(regel.keuzes), len(schermles.LETTERS))
+                self.assertEqual(woord.getal, SP.juist(w))
+                self.assertNotIn(SP.juist(w), kijk.tekst)                  # wat je ziet, verklapt het woord niet
+                self.assertEqual(regel.kijk_na(regel.getal), "")
+                for fout in set(regel.keuzes) - {regel.getal}:
+                    self.assertEqual(regel.kijk_na(fout), L.KIJK_ERBOVEN)
+                self.assertEqual(woord.kijk_na(SP.juist(w).upper()), "")
+                for fout, _ in SP.foute_vormen(o.soort, w):
+                    if L._kaal(fout, True) != L._kaal(SP.juist(w), True):  # een vergeten trema telt hier niet
+                        self.assertEqual(woord.kijk_na(fout), L.KIJK_ERBOVEN, fout)
+
+    def test_elk_voorbeeld_past_op_het_kleinste_scherm(self):
+        for o, _, _, vb in alle_voorbeelden():
+            inv = L.Invullen(vb)
+            ux = schermles.Les.uitleg_x(SimpleNamespace(voorbeeld=vb, invullen=inv))
+            for r in vb.regels[1:]:
+                self.assertLess(5 + 2 + len(r.tekst), ux, r.tekst)
+                self.assertLessEqual(len(schermles.breek(r.uitleg, 120 - 4 - ux)), 2)
+            self.assertLessEqual(5 + schermles.RIJ_H * len(vb.regels) + len(vb.regels[2].keuzes) + 1, 28)
+
+    def test_een_les_houdt_haar_regel_en_door_elkaar_niet(self):
+        for o in REGELS:
+            for jaar in LEERJAREN:
+                gezien = set()
+                for soort, _, _ in L.soorten(o, jaar):
+                    vb = None
+                    for i in range(6):
+                        nieuw = L.voorbeeld(o, soort, jaar, vb, random.Random(i))
+                        self.assertIn(o.les_soort(nieuw.vraag), soort if isinstance(soort, tuple) else (soort,))
+                        self.assertNotEqual(vb and vb.vraag.sleutel, nieuw.vraag.sleutel)
+                        vb = nieuw
+                for i in range(80):
+                    gezien.add(o.les_soort(L.voorbeeld(o, soort, jaar, None, random.Random(i), door_elkaar=True).vraag))
+                self.assertGreater(len(gezien), 2)
+
+    def test_het_blad_per_stap(self):
+        """Het blad met voorbeelden, zonder voorbeelden, het geheugensteuntje, dicht; spieken en nakijken openen alles."""
+        for o in REGELS:
+            for jaar in LEERJAREN:
+                for i in range(20):
+                    v, brief = o.maak(jaar, rng=random.Random(i)), o.spiekbrief()
+                    ls = V.Leerstof(o, v, V.OPEN)
+                    self.assertIsNone(ls.regels())
+                    self.assertEqual(ls.blad(brief), brief)
+                    ls.stap = V.GATEN
+                    self.assertIsNone(ls.regels())
+                    self.assertFalse(any("→" in t for t, _ in ls.blad(brief)))
+                    for ls.stap in (V.STEUN, V.DICHT):
+                        self.assertIsNotNone(ls.regels())
+                    ls.spiek()
+                    self.assertEqual((ls.regels(), ls.blad(brief)), (None, brief))
+                    self.assertNotIn(v.verwacht, " ".join(t for t, _ in brief).split())   # het blad toont nooit het woord zelf
+
+
+class TestScherm(Basis):
+    LES = [OK, OK, hm("Leerstof"), "2", "4"]       # Taal › Spelling
+
+    def test_het_menu_toont_elk_blad_een_keer(self):
+        scherm, _ = self.speel(self.LES)
+        self.assertEqual(scherm.laatste.count("Meervoud"), 1)
+        self.assertIn("9. Leenwoorden", scherm.laatste)
+        scherm, _ = self.speel([*self.LES, "2"])
+        self.assertIn("Alles op 1 blad", scherm.laatste)
+        self.assertIn("Met -pje", scherm.laatste)
+
+    def les(self, toetsen, woord="raam"):
+        o = SP.VERKLEINWOORD
+        p = o.parameters("5")
+        w = next(x for x in o.woorden(p) if x["woord"] == woord)
+        v = o.vraag(w, "typ", p, random.Random(1))
+        with mock.patch.object(schermles.L, "voorbeeld", return_value=L.Voorbeeld(v, o.les_regels(v, p), wat="woorden")) as maak:
+            scherm, app = self.speel([*self.LES, "2", "1", *toetsen], opslag=self.opslag(("Test", "5")))
+        return scherm, app, maak
+
+    def test_kijk(self):
+        scherm, _, _ = self.les([OK, OK, OK])
+        for tekst in ("raam: eindigt op een m", "Na m: -pje.", "het raampje", "zelf proberen"):
+            self.assertIn(tekst, scherm.laatste)
+
+    def test_probeer_met_toetsen(self):
+        """↑↓ of een letter kiest de regel; k, n, o en p zijn gewone letters in het woord."""
+        for kies in ([curses.KEY_DOWN] * 3, ["c"], [("klik_op", ("keuze", 2))]):
+            scherm, app, _ = self.les(["p", *kies, OK, *"raampje", OK])
+            self.assertIn("✔ " + L.ALLES_JUIST, scherm.laatste)
+            self.assertEqual(app.opslag.recente_antwoorden(app.kind.id, SP.VERKLEINWOORD.id, 5), [])
+        scherm, _, _ = self.les(["p", "c", OK, *"knoop"])
+        self.assertIn("het  knoop", scherm.laatste)
+        self.assertNotIn("[K]", scherm.laatste)
+
+    def test_elke_knop_staat_op_de_balk(self):
+        for toetsen in ([], ["p"], ["p", HULP, HULP]):
+            balk = self.les(toetsen)[0].laatste.splitlines()[-1]
+            for knop in ("[N]", "[O] nu oefenen", "[Esc] terug") if toetsen != ["p", HULP, HULP] else ("[O] nu oefenen", "[Esc] terug"):
+                self.assertIn(knop, balk, toetsen)
+
+    def test_een_verkeerde_regel(self):
+        scherm, _, _ = self.les(["p", "a", OK])
+        self.assertIn("✘ " + L.KIJK_ERBOVEN, scherm.laatste)
+        scherm, _, _ = self.les(["p", HULP, HULP])
+        self.assertIn(L.ZO_KLOPT_HET.format("woorden"), scherm.laatste)
+
+    def test_bij_probeer_komen_de_regels_door_elkaar(self):
+        scherm, _, maak = self.les(["n", "p", HULP, HULP, OK])
+        self.assertEqual([k.kwargs["door_elkaar"] for k in maak.call_args_list], [False, False, True])
+        self.assertIn(schermles.DOOR_ELKAAR, scherm.laatste.splitlines()[0])
+
+    def test_naast_een_vraag(self):
+        for stap, wel, niet in ((V.OPEN, "lip → lipje", "xx"), (V.GATEN, "Na m: -pje.", "lip → lipje"),
+                                (V.STEUN, SP.VERKLEINWOORD.steun["pje"][:40], "Na m: -pje."), (V.DICHT, "Dicht: je kan", "Na m: -pje.")):
+            o = self.opslag(("Test", "5"))
+            Sessie(o, o.kinderen()[0].id, "reeks", SP.VERKLEINWOORD.id, "5").antwoord(
+                "x", "x", "1", True, extra={"ls_soort": "pje", "ls_stap": stap}, leerjaar="5")
+            p = SP.VERKLEINWOORD.parameters("5")
+            w = next(x for x in SP.VERKLEINWOORD.woorden(p) if x["woord"] == "raam")
+            with mock.patch.object(type(SP.VERKLEINWOORD), "maak_met", side_effect=lambda p, rng, data=None: SP.VERKLEINWOORD.vraag(w, "typ", p, rng)):
+                scherm, app = self.speel([*naar(SP.VERKLEINWOORD), *"raampje", OK, ESC, ESC, ESC], opslag=o)
+            beeld = next(b for b in scherm.beelden if "de raam" in b or "het raam →" in b)
+            self.assertIn(wel, beeld, stap)
+            self.assertNotIn(niet, beeld, stap)
+            extra = json.loads(app.opslag.recente_antwoorden(app.kind.id, SP.VERKLEINWOORD.id, 5)[0]["extra"])
+            self.assertEqual((extra["ls_soort"], extra["ls_stap"]), ("pje", stap))
+
+
+if __name__ == "__main__":
+    unittest.main()

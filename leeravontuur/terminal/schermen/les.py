@@ -17,6 +17,8 @@ TEKENING_X, TEKENING_Y = 51, 5   # een les met een tekening: de tekening rechts,
 BEELD_MS, LICHT_MS = 900, 650    # zo lang blijft een beeld staan voor het volgende komt, en zo lang licht een getal op
 KIJK, PROBEER, SPEEL = "Kijk", "Probeer", "Speel"
 ANDERE, OEFENEN = "n", "o"
+LETTERS = "abcdefghi"            # de regels waaruit het kind kiest; hoogstens 9, en geen letter van een knop
+DOOR_ELKAAR = "Regels door elkaar"
 DELEN = {"k": KIJK, "p": PROBEER, "s": SPEEL}
 DRAAI = {curses.KEY_UP: 1, curses.KEY_DOWN: -1, ("scroll", -1): 1, ("scroll", 1): -1, curses.KEY_PPAGE: 10, curses.KEY_NPAGE: -10}
 
@@ -70,13 +72,13 @@ class Les:
                     self.film = self.film[1:]
                     continue
                 self.film = []                        # een toets wacht nooit op de tekening
-                letter = (teken_van(k) or "").lower()
+                letter = "" if self.typt_woord() else (teken_van(k) or "").lower()
                 if k == ESC:
                     return False
                 if letter == OEFENEN:
                     return True
                 if letter == ANDERE:
-                    self.nieuw(soort, self.voorbeeld)
+                    self.ander(soort)
                 elif letter in DELEN and (letter != "s" or self.spelen):
                     self.deel, self.net = DELEN[letter], None
                 else:
@@ -85,8 +87,17 @@ class Les:
             self.s.melden_extra = vorige
             self.s.cursor(False)
 
-    def nieuw(self, soort, vorige=None):
-        self.voorbeeld = L.voorbeeld(self.o, soort, self.jaar, vorige)
+    def typt_woord(self):
+        """Is het kind een woord aan het typen? Dan zijn k, n, o en p gewone letters."""
+        return self.deel == PROBEER and self.nu not in self.invullen.juist and self.voorbeeld.regels[self.nu].is_woord
+
+    def ander(self, soort):
+        """Een ander voorbeeld. Bij regels komen ze bij Probeer door elkaar: anders weet het kind al welke regel past."""
+        self.nieuw(soort, self.voorbeeld, door_elkaar=self.o.les_met_regels and self.deel == PROBEER)
+
+    def nieuw(self, soort, vorige=None, door_elkaar=False):
+        self.door_elkaar = door_elkaar
+        self.voorbeeld = L.voorbeeld(self.o, soort, self.jaar, vorige, door_elkaar=door_elkaar)
         self.zichtbaar = 1                            # Kijk: zoveel regels staan er al
         self.invullen = L.Invullen(self.voorbeeld)    # Probeer
         self.spelen = L.Spelen(self.o, self.voorbeeld, self.jaar) if L.speelt(self.o, self.voorbeeld, self.jaar) else None
@@ -139,8 +150,9 @@ class Les:
 
     def toets_probeer(self, k, soort):
         inv, net, self.net = self.invullen, self.net, None
+        keuzes = self.voorbeeld.regels[self.nu].keuzes if self.nu not in inv.juist else ()
         if k in ENTER and inv.klaar:
-            self.nieuw(soort, self.voorbeeld)
+            self.ander(soort)
         elif k in ENTER and net is not None:
             pass                                      # de tekening is bekeken: verder met het volgende gat
         elif k in ENTER or k == HULP:
@@ -150,6 +162,13 @@ class Les:
                 self.nu = inv.volgende(self.nu)
         elif isinstance(k, tuple) and k[0] == "gat":
             self.nu = k[1]
+        elif isinstance(k, tuple) and k[0] == "keuze":
+            self.kies_regel(k[1])
+        elif keuzes and k in (curses.KEY_DOWN, curses.KEY_UP):
+            inv.schuif(self.nu, 1 if k == curses.KEY_DOWN else -1)
+            self.melding = "", ""
+        elif keuzes and (letter := (teken_van(k) or "").lower()) and letter in LETTERS[:len(keuzes)]:
+            self.kies_regel(LETTERS.index(letter))
         elif k in (TAB, curses.KEY_DOWN, curses.KEY_UP):
             p = inv.plaatsen
             self.nu = p[(p.index(self.nu) + (-1 if k == curses.KEY_UP else 1)) % len(p)]
@@ -157,9 +176,15 @@ class Les:
             ch = teken_van(k)
             if k in BACKSPACE:
                 inv.wis(self.nu)
-            elif ch and ch in L.TEKENS:
+            elif ch and self.voorbeeld.regels[self.nu].past(ch):
                 inv.typ(self.nu, ch)
                 self.melding = "", ""
+
+    def kies_regel(self, n):
+        """Een letter en een klik op een regel uit de lijst kiezen ze."""
+        self.nu = next(i for i, r in enumerate(self.voorbeeld.regels) if r.keuzes)
+        self.invullen.kies(self.nu, n)
+        self.melding = "", ""
 
     def toets_speel(self, k, _soort):
         """←→ kiest een getal, ↑↓ verandert het; een klik op het getal of op een pijltje doet hetzelfde."""
@@ -187,30 +212,37 @@ class Les:
         if kijk:
             enter = "volgende regel" if self.zichtbaar < len(self.voorbeeld.regels) else "zelf proberen"
         else:
-            enter = "andere getallen" if self.invullen.klaar else "nakijken" if self.net is None else "verder"
+            enter = f"andere {self.o.les_wat}" if self.invullen.klaar else "nakijken" if self.net is None else "verder"
         bezig = not kijk and not self.invullen.klaar
-        return [("Enter", enter, ENTER_TOETS),
-                *([("Tab", "volgend", TAB), ("F1", "toon het getal", HULP)] if bezig else []),
+        toon = "toon het" if self.o.les_met_regels else "toon het getal"
+        begin = [("Enter", enter, ENTER_TOETS), *([("Tab", "volgend", TAB), ("F1", toon, HULP)] if bezig else [])]
+        if self.typt_woord():        # K, N en O zijn nu letters
+            return begin + [("Esc", "terug", ESC)]
+        if bezig and self.voorbeeld.regels[self.nu].keuzes:
+            begin.insert(0, ("↑↓", "kiezen", None))
+        return [*begin,
                 ("P", "probeer", ord("p")) if kijk else ("K", "kijk", ord("k")),
                 *([("S", "speel", ord("s"))] if self.spelen else []),
-                *([("N", "andere getallen" if kijk else "andere", ord(ANDERE))] if kijk or bezig else []),
+                *([("N", f"andere {self.o.les_wat}" if kijk else "andere", ord(ANDERE))] if kijk or bezig else []),
                 ("O", "nu oefenen", ord(OEFENEN)), ("Esc", "terug", ESC)]
 
     def uitleg_x(self):
         """Voor alle regels van een voorbeeld dezelfde plaats, ook bij Kijk en Probeer."""
-        gat = self.invullen.breedte + 2
-        return max(UITLEG_X, *(5 + 2 + len(r.tekst) - len(r.getal) + gat + 3 for r in self.voorbeeld.regels if r.gat))
+        return max(UITLEG_X, *(5 + 2 + len(r.tekst) - len(r.getal) + (self.invullen.breedte(i) + 2 if r.gat else 0) + 3
+                               for i, r in enumerate(self.voorbeeld.regels) if i))
 
     def teken(self, kr):
         s = self.s
         s.cursor(False)
-        s.nieuw(kr + [self.deel], self.knoppen(), kader=False)
+        s.nieuw(kr[:-1] + [DOOR_ELKAAR if self.door_elkaar else kr[-1], self.deel], self.knoppen(), kader=False)
         b = blok(*s.maat())
         if self.deel == SPEEL:
             self.teken_speel(b)
             return
         regels = self.voorbeeld.regels
-        vak.teken(s, b.y, b.x, b.h if self.voorbeeld.tekening else 2 + RIJ_H * len(regels) + 2, b.w, self.deel, focus=True)
+        lijst = [] if self.deel == KIJK else next((r.keuzes for r in regels if r.keuzes), [])
+        hoog = 2 + RIJ_H * len(regels) + 2 + (len(lijst) + 1 if lijst else 0)
+        vak.teken(s, b.y, b.x, b.h if self.voorbeeld.tekening else hoog, b.w, self.deel, focus=True)
         x, y, ux = b.x + 5, b.y + 2, b.x + self.uitleg_x()
         kijk = self.deel == KIJK
         for i, regel in enumerate(regels[:self.zichtbaar] if kijk else regels):
@@ -221,21 +253,33 @@ class Les:
                 for j, stuk in enumerate(breek(regel.tekst, b.rechts - 4 - x)[:2]):
                     vanaf = regel.tekst.index(stuk, vanaf)
                     self.teken_regel(ry + j, x, i, vanaf, vanaf + len(stuk), "accent" if kijk and self.zichtbaar == 1 else "bold")
-            elif kijk:
+            elif kijk or not regel.gat:
                 nieuw = kijk and i == self.zichtbaar - 1
                 self.teken_regel(ry, x + inspring, i, 0, len(regel.tekst), "accent" if nieuw else "bold")
             else:
                 self.teken_gat(ry, x + inspring, i)
             if not self.voorbeeld.tekening:
-                self.teken_uitleg(ry, ux, b.rechts - 4, regel.uitleg if kijk or i in self.invullen.juist else regel.hint)
+                self.teken_uitleg(ry, ux, b.rechts - 4, regel.uitleg if kijk or not regel.gat or i in self.invullen.juist else regel.hint)
         if self.voorbeeld.tekening:
             self.teken_tekening(b)
         tekst, rol = self.melding
         if tekst and not kijk:
             symbool = {"goed": "✔ ", "fout": "✘ "}.get(rol, "! ")
             s.put(y + RIJ_H * len(regels), x, symbool + tekst, rol)
-        if not kijk and not self.invullen.klaar:
+        if lijst:
+            self.teken_keuzes(y + RIJ_H * len(regels) + 2, x, lijst)
+        if not kijk and not self.invullen.klaar and not regels[self.nu].keuzes:
             s.cursor(True, *self.cursor_plek)
+
+    def teken_keuzes(self, y, x, keuzes):
+        """De regels waaruit het kind kiest: een letter, ↑↓ of een klik."""
+        i = next(i for i, r in enumerate(self.voorbeeld.regels) if r.keuzes)
+        gekozen, open_ = self.invullen.getypt.get(i), i not in self.invullen.juist
+        for n, keuze in enumerate(keuzes):
+            rol = "dim" if not open_ else "accent" if keuze == gekozen else ""
+            self.s.put(y + n, x, f"{'▸' if keuze == gekozen else ' '} {LETTERS[n]}) {keuze}", rol)
+            if open_:
+                self.s.zones.voeg(y + n, x, 1, len(keuze) + 5, ("keuze", n))
 
     def teken_speel(self, b):
         """Het voorbeeld met de getallen van het kind. Wat net veranderde, heeft een andere kleur."""
@@ -313,8 +357,8 @@ class Les:
         juist = i in inv.juist
         z = self.licht(i)
         rol = ("cursor" if z and z.gat else "goedvak") if juist else "cursor" if i == self.nu else "accent"
-        breed = inv.breedte + 2
-        s.put(y, gx, (" " + (tekst or "·" * inv.breedte)).ljust(breed), rol)
+        breed = inv.breedte(i) + 2
+        s.put(y, gx, (" " + (tekst or "·" * inv.breedte(i))).ljust(breed), rol)
         s.zones.voeg(y, gx, 1, breed, ("gat", i))
         self.teken_regel(y, gx + breed, i, r.gat[1], len(r.tekst), "bold", erna)
         if juist:
