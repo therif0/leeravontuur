@@ -89,7 +89,8 @@ def main():
 
             accounts = f"{start}python3 tools/startvenster_accounts.py %s {sh(gegevens)}"
             als_kind(accounts % "kind-maakt")
-            r = subprocess.run(["sh", str(van_ouder / "zevenmijl-linux.sh")], input="1\n", capture_output=True, text=True, timeout=60, cwd="/")
+            r = subprocess.run(["sh", str(van_ouder / "zevenmijl-linux.sh")], input="1\n", capture_output=True, text=True, timeout=60, cwd="/",
+                               env={**os.environ, "SUDO_UID": "0"})
             assert r.returncode == 0 and "Het wachtwoord is gewist" in r.stdout, r.stdout + r.stderr
             vreemd = [p for p in thuis.rglob("*") if p.lstat().st_uid != pwd.getpwnam(KIND).pw_uid]
             assert not vreemd, f"niet meer van het kind: {vreemd}"
