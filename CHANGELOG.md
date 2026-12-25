@@ -8,6 +8,7 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 - **Was je kind al klaar met het eiland?** Dan krijgt het na de volgende reeks gewoon de volgende bladzijde.
 - **De grote kaart:** met `Z` op de kaart zie je waar je al was. Je kan er altijd terug naar een vorige plaats, om de bladzijden opnieuw te lezen.
 - Alle nieuwe weetjes hebben een bron.
+- **Startvenster:** de eerste keuze bij *Kleuren* heet nu gewoon *Standaard*. Er verandert niets aan: je kind houdt de kleuren die het in Zevenmijl koos.
 
 ## 1.74.0 — Een nieuw startvenster
 - **Het startvenster heeft een nieuw uiterlijk**, op Windows en op Linux: bovenaan de laars in het landschap van het titelscherm, een grote gele knop *Start*, en

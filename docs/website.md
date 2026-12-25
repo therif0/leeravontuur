@@ -68,6 +68,7 @@ Pas te gebruiken als de versie uitgebracht is.
   downloadpagina. Het venster heeft een link naar `voorwaarden.html`: die pagina moet dus altijd blijven bestaan.
 - **1.75.0** Het dagboek gaat verder dan het eiland. *Hier werken we aan* (startpagina en *Over*) noemt het dorp nog als iets voor later: dat klopt dan niet meer. Eén
   zin die nieuwsgierig maakt mag, zonder iets van de oplossing en zonder beelden van de laatste bladzijden.
+- **1.75.0** Een nieuw beeld van het startvenster (Claude Code levert het): bij *Kleuren* staat nu *Standaard*, en de link *Voorwaarden en privacy* staat erop.
 - **Toetsen (bestaat al, stond nog niet op de website)** Een stuk "Zelf een toets maken" voor ouders: een overhoring, een toets of een examen; de ouder kiest de
   onderwerpen en het aantal vragen en kijkt elke vraag na, het kind maakt de toets op een rustig scherm, daarna is er een verslag. Ook op papier. In het
   startvenster is er de knop *Toetsen*. Zeg erbij dat school, praktijk en bedrijf een aparte licentie vragen.
