@@ -28,7 +28,7 @@ wordt dan gewoon bewaard, mét de stappen voor ouder/leraar.
 ## Waar gaat het naartoe?
 Alles blijft **op de computer**: niets wordt vanzelf verstuurd. De ouder of leraar leest het bij
 [Ouder/leraar](ouderdeel.md#opmerkingen) → **Opmerkingen** en kan er een pakje van maken
-om te mailen naar wie het programma maakt. (Opmerkingen
+om te mailen naar **hallo@zevenmijl.be**. (Opmerkingen
 van vóór versie 1.0.2 staan in het bestand `feedback.txt` in de gegevensmap; die blijven zichtbaar.)
 
 > **Voor het kind:** Vind je iets saai, te moeilijk of kapot? Druk F12. Zo wordt het programma beter.

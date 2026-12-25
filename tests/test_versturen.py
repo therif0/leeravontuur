@@ -1,8 +1,7 @@
 """Opmerkingen versturen via ouder/leraar (kern/feedback.py, Ouder/leraar › Opmerkingen › V).
 
 De regels die dit bewaakt: niets gaat vanzelf weg; ouder/leraar krijgt een pakje (papier/meldingpakje.py) en verstuurt het zelf;
-geen enkele naam van een kind gaat mee; een verstuurde of opzijgezette opmerking komt niet opnieuw mee; het
-adres staat niet in de repo.
+geen enkele naam van een kind gaat mee; een verstuurde of opzijgezette opmerking komt niet opnieuw mee.
 """
 
 import json
@@ -50,11 +49,6 @@ class TestKern(unittest.TestCase):
         alle = o.opmerkingen()
         feedback.markeer(o, alle[:1], "verstuurd")
         self.assertEqual([m["tekst"] for m in feedback.te_versturen(o.opmerkingen())], [alle[1]["tekst"]])
-
-    def test_geen_adres_in_de_repo(self):
-        self.assertIn("leeravontuur/kern/_contact.py", (WORTEL / ".gitignore").read_text(encoding="utf-8"))
-        bron = (WORTEL / "leeravontuur" / "kern" / "feedback.py").read_text(encoding="utf-8")
-        self.assertNotIn("@", bron.split("# ---- versturen")[1].split("MAX_MAILTO")[0].replace("ADRES", ""))
 
 
 class TestPakje(unittest.TestCase):
@@ -128,29 +122,28 @@ class TestScherm(OuderBasis):
     def naar_opmerkingen(self):
         return [OK, "3", *WW, OK, "6"]
 
-    def versturen(self, o, adres="", opent=False):
+    def versturen(self, o, opent=False):
         """V › Een pakje maken; geeft (scherm, wat er geopend werd, de pakjes)."""
         geopend = []
-        with mock.patch.object(feedback, "ADRES", adres), \
-                mock.patch.object(openen, "link", side_effect=lambda doel: geopend.append(doel) or opent):
+        with mock.patch.object(openen, "link", side_effect=lambda doel: geopend.append(doel) or opent):
             scherm, _ = self.speel([*self.naar_opmerkingen(), "v", "1", OK, ESC, ESC, ESC], opslag=o)
         return scherm, geopend, sorted(Path(self.docs.name).glob("zevenmijl-melding-*.zip"))
 
-    def test_zonder_adres_een_pakje_en_de_map(self):
+    def test_zonder_mailprogramma_een_pakje_en_het_adres(self):
         o = self.met_opmerking()
         scherm, geopend, (pad,) = self.versturen(o)
         with zipfile.ZipFile(pad) as z:
             self.assertIn("7 × 8", z.read("melding-1.txt").decode("utf-8"))
-        self.assertEqual(len(geopend), 1)
+        self.assertEqual(len(geopend), 2)
         self.assertNotIn("mailto", geopend[0])
-        for stuk in ("Er is nog niets verstuurd", pad.name, "Open de map hierboven.", "Maak een mail naar Solve It Now."):
+        for stuk in ("Er is nog niets verstuurd", pad.name, "Open de map hierboven.", "Maak een mail naar hallo@zevenmijl.be."):
             self.assertTrue(self.ergens(scherm, stuk), stuk)
         self.assertEqual(o.opmerkingen()[0]["status"], "verstuurd")
 
-    def test_met_adres_ook_de_mail_zonder_naam(self):
+    def test_de_mail_gaat_open_zonder_naam(self):
         o = self.met_opmerking()
-        scherm, geopend, (pad,) = self.versturen(o, "test@voorbeeld.invalid", opent=True)
-        self.assertTrue(geopend[1].startswith("mailto:test%40voorbeeld.invalid?subject="))
+        scherm, geopend, (pad,) = self.versturen(o, opent=True)
+        self.assertTrue(geopend[1].startswith("mailto:hallo%40zevenmijl.be?subject="))
         self.assertIn(pad.name, geopend[1])
         self.assertNotIn("Lien", geopend[1])
         self.assertTrue(self.ergens(scherm, "Je mail gaat ook open."))
@@ -164,8 +157,7 @@ class TestScherm(OuderBasis):
 
     def test_opzijzetten(self):
         o = self.met_opmerking()
-        with mock.patch.object(feedback, "ADRES", ""):
-            scherm, _ = self.speel([*self.naar_opmerkingen(), "v", "2", ESC, ESC, ESC], opslag=o)
+        scherm, _ = self.speel([*self.naar_opmerkingen(), "v", "2", ESC, ESC, ESC], opslag=o)
         self.assertEqual(o.opmerkingen()[0]["status"], "niet")
         self.assertTrue(self.ergens(scherm, "Alles is verstuurd of opzijgezet."))
         self.assertEqual(list(Path(self.docs.name).iterdir()), [])

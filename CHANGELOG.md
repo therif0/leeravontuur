@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.61.0 — Hulp vragen: hallo@zevenmijl.be
+- **Er is nu een adres voor hulp: hallo@zevenmijl.be.** Het staat overal waar je iets kan sturen: bij een pakje met opmerkingen (`V`), bij een vergeten wachtwoord en bij een fout in het programma.
+- **zevenmijl.be** staat op het titelscherm en onderaan elk blad.
+- Zevenmijl maakt nog altijd zelf nooit contact: er wordt niets vanzelf verstuurd.
+
 ## 1.60.0 — Melden met een schermafdruk, en een pakje om te mailen
 - **F12: schrijven op 6 regels.** `Enter` = een nieuwe regel, `F2` = bewaren, `Esc` = toch niet. Je regels en streepjes blijven staan.
 - **F12 bewaart ook een afdruk van het scherm**, met de kleuren. Alleen van dit programma, nooit iets anders van je computer.

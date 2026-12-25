@@ -144,13 +144,6 @@ def alle(opslag):
 
 
 # ---- versturen via ouder/leraar (werk/afgewerkt/verkoopklaar.md, deel B) ---------------------------------------------------
-# Het adres staat niet in de openbare repo: het komt uit kern/_contact.py (git-ignored, ADRES = "..."), dat bij het
-# bouwen van een uitgave gemaakt wordt. Zonder adres kan ouder/leraar de mail als bestand bewaren en zelf versturen.
-try:
-    from ._contact import ADRES  # noqa: F401
-except ImportError:  # pragma: no cover - zonder bestand: geen adres
-    ADRES = ""
-
 MAX_MAILTO = 1800  # zo lang mag een mailto-link ongeveer zijn (anders openen sommige programma's ze niet)
 
 

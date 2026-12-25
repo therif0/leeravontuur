@@ -197,7 +197,7 @@ GROOT = "  ".join(titelbeeld.LETTERS[t].split()[0] for t in NAAM).replace("#", "
 
 
 class DeWebsite(unittest.TestCase):
-    """De schakelaar WEB_AAN: uit = niemand ziet het adres. Het titelscherm, onderaan elk blad en --versie."""
+    """Het webadres staat op het titelscherm, onderaan elk blad en bij --versie."""
 
     def overal(self):
         o = OP.Opslag()
@@ -210,24 +210,9 @@ class DeWebsite(unittest.TestCase):
         blad = B.maak(B.Keuze((BRONNEN["wiskunde.hoofdrekenen.tafels"],), "4", 1, 10, 1))
         return "\n".join(scherm.beelden).replace(GROOT, NAAM), print_.call_args[0][0], pagina.html(blad)
 
-    def test_uit(self):
-        self.assertFalse(leeravontuur.WEB_AAN)
+    def test_het_webadres_staat_er(self):
         for tekst in self.overal():
-            self.assertIn(NAAM, tekst)
-            self.assertNotIn(leeravontuur.WEBADRES, tekst)
-            self.assertNotIn("@zevenmijl", tekst)
-
-    def test_aan(self):
-        with mock.patch.object(leeravontuur, "WEB_AAN", True):
-            for tekst in self.overal():
-                self.assertIn(f" · {leeravontuur.WEBADRES}", tekst)
-
-    def test_alleen_langs_de_schakelaar(self):
-        """Wie WEBADRES zelf gebruikt, toont het ook als het uit staat."""
-        self.assertEqual([p.name for p in (WORTEL / "leeravontuur").rglob("*.py") if "WEBADRES" in p.read_text(encoding="utf-8")], ["__init__.py"])
-        for pad in [WORTEL / "README.md", *(WORTEL / "docs" / "handleiding").rglob("*.*")]:
-            if pad.suffix in (".md", ".html", ".svg"):
-                self.assertNotIn(leeravontuur.WEBADRES, pad.read_text(encoding="utf-8"), pad.name)
+            self.assertIn(f" · {leeravontuur.WEBADRES}", tekst)
 
 
 if __name__ == "__main__":

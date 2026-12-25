@@ -89,7 +89,7 @@ Deze doen één ding in de terminal en starten het programma niet:
 
 | Argument | Wat je ziet |
 |---|---|
-| `--versie` | bv. `Zevenmijl 1.52.0 · een leerprogramma van Solve It Now · alle rechten voorbehouden` |
+| `--versie` | bv. `Zevenmijl 1.52.0 · een leerprogramma van Solve It Now · alle rechten voorbehouden · zevenmijl.be` |
 | `--licentie BESTAND` | De licentiesleutel uit dat bestand wordt ingevoerd; je ziet of ze geldig is en tot wanneer (zie [werk/licentie.md](../../werk/licentie.md)). |
 | `--test` | Alle automatische tests lopen (een paar honderd); op het einde `OK` of wat er misliep. |
 | `--fouten` | De laatste 3 meldingen uit het foutenlogboek, en waar het bestand staat. Zie [Problemen oplossen](problemen-oplossen.md#het-foutenlogboek). |

@@ -8,7 +8,7 @@ from pathlib import Path
 
 os.environ.setdefault("ESCDELAY", "25")  # Esc meteen laten reageren (moet vóór curses starten)
 
-from . import LICENTIE, MAKER, MOTTO, NAAM, NAAM_TOETSEN, VERSIE, webadres  # noqa: E402
+from . import LICENTIE, MAILADRES, MAKER, MOTTO, NAAM, NAAM_TOETSEN, VERSIE, WEBADRES  # noqa: E402
 
 
 def maak_parser():
@@ -82,12 +82,12 @@ def wachtwoord_vergeten(invoer=input):
             print("Er is nog geen wachtwoord voor ouder/leraar ingesteld.")
             return 0
         if not herstel.mogelijk():
-            print("Ontgrendelen kan niet in deze versie. Neem contact op met Solve It Now.")
+            print(f"Ontgrendelen kan niet in deze versie. Mail naar {MAILADRES}.")
             return 1
         vraag = herstel.vraag(opslag)
         print("Wachtwoord van ouder/leraar vergeten?")
         print()
-        print("Stuur deze vraagcode naar Solve It Now:")
+        print(f"Mail deze vraagcode naar {MAILADRES}:")
         print()
         print(f"    {vraag}")
         print()
@@ -157,7 +157,7 @@ def draai_tests():
 def main(argv=None):
     args = lees_argumenten(sys.argv[1:] if argv is None else argv)
     if args.versie:
-        print(f"{NAAM} {VERSIE} · een leerprogramma van {MAKER} · {LICENTIE}{webadres(' · ')}")
+        print(f"{NAAM} {VERSIE} · een leerprogramma van {MAKER} · {LICENTIE} · {WEBADRES}")
         return 0
     if args.test:
         return draai_tests()

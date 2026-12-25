@@ -9,7 +9,7 @@ Zevenmijl is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot he
 **Wiskunde**, **Taal** en **Frans** volgens de Vlaamse leerplannen, in rust: geen reclame, geen filmpjes, geen
 internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenster dat je ook met de muis bedient.
 
-**Versie 1.60.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
+**Versie 1.61.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
 
 ## In het kort
 | | |
@@ -152,7 +152,7 @@ Een snelkoppeling in het startmenu maken (eenmalig): `python3 leeravontuur.py --
 ```bash
 python3 leeravontuur.py --wachtwoord-vergeten
 ```
-Het programma toont een vraagcode (`HV-…`). Stuur die naar Solve It Now en plak de ontgrendelcode (`HO1-…`) die je
+Het programma toont een vraagcode (`HV-…`). Mail die naar hallo@zevenmijl.be en plak de ontgrendelcode (`HO1-…`) die je
 terugkrijgt. Alleen het wachtwoord wordt gewist; de gegevens van de kinderen blijven bewaard. Een ontgrendelcode werkt
 maar één keer. Wil je het echt afschermen, geef het kind dan een eigen (standaard) gebruikersaccount op de computer.
 

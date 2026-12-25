@@ -14,7 +14,7 @@ na 3 keer fout stopt het. Het wachtwoord wordt veilig bewaard (niet als gewone t
 ![Het wachtwoord](beelden/ouder-wachtwoord.svg)
 
 Vergeten? Start het programma met `python3 leeravontuur.py --wachtwoord-vergeten`. Het toont een **vraagcode**
-(`HV-…`). Stuur die naar Solve It Now; je krijgt een **ontgrendelcode** terug (`HO1-…`). Start opnieuw met
+(`HV-…`). Mail die naar **hallo@zevenmijl.be**; je krijgt een **ontgrendelcode** terug (`HO1-…`). Start opnieuw met
 `--wachtwoord-vergeten` (de vraagcode blijft dezelfde) en plak de ontgrendelcode: het wachtwoord wordt gewist, de
 gegevens van de kinderen blijven bewaard. De volgende keer kies je een nieuw. Zo kan een kind het wachtwoord niet zelf
 wissen; een ontgrendelcode werkt maar één keer.
@@ -166,7 +166,7 @@ bij welke vraag. Bij *Er klopt iets niet* staat er ook hoe het programma rekent.
 Met **V** maak je van alle nieuwe opmerkingen één **pakje**: `zevenmijl-melding-<datum>.zip` in Documenten/Zevenmijl. Per
 opmerking zitten er een tekst en een afdruk van het scherm in (een `.svg`: ze opent in je browser). De namen van de
 kinderen gaan niet mee: er staat overal *het kind*. De map gaat open; sleep het pakje in een mail naar wie het programma
-maakt. Kent jouw versie het adres van Solve It Now, dan staat de mail al klaar. Kijk ze na en druk zelf op Verzenden.
+maakt. De mail naar **hallo@zevenmijl.be** gaat ook open, als je computer een mailprogramma heeft. Kijk ze na en druk zelf op Verzenden.
 **Opzijzetten** = niet versturen.
 Een verstuurde of opzijgezette opmerking blijft in de lijst staan, maar gaat niet opnieuw mee.
 

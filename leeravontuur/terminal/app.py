@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from dataclasses import replace
 from datetime import timedelta
 
-from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE, webadres
+from .. import LICENTIE, MAILADRES, MAKER, MOTTO, ONDERTITEL, VERSIE, WEBADRES
 from .. import NAAM as HOOFD
 from ..kern import badges, dagboek, feedback, foutlog, herhaling, klok, leerjaren, licentie, reeks, regelmaat, schermmaat, stopslot
 from ..kern import gebruikslog as GL
@@ -327,7 +327,7 @@ class App:
             h, w = s.maat()
             kleur = avatar.kan_pixels(s) and thema.landschap_mogelijk()
             opties = dict(b=w, h=h - 1, m=titelbeeld.moment(klok.nu().hour), kleur=kleur, teksten=(MOTTO, ONDERTITEL, "rekenen · taal · Frans"),
-                          klein=f"versie {VERSIE} · {MAKER} · {LICENTIE}{webadres(' · ')}", vraag="Druk op een toets om te beginnen",
+                          klein=f"versie {VERSIE} · {MAKER} · {LICENTIE} · {WEBADRES}", vraag="Druk op een toets om te beginnen",
                           demo="Demo: alles is open, er wordt niets bewaard" if self.demo else "")
             beweegt = self.inst.animaties and not getattr(s.win, "nep", False)
 
@@ -446,7 +446,7 @@ class App:
             self.s.lezer([HOOFD, "Oeps"], [
                 ("! Oei, er ging iets mis.", "accent"), ("", ""),
                 (("" if self.demo or self.opslag.iets_kwijt else "Je punten en antwoorden zijn bewaard. ") + "Je gaat terug naar het menu.", ""), ("", ""),
-                ("Voor ouder/leraar: de fout staat in het foutenlogboek", "dim"),
+                (f"Voor ouder/leraar: mail dit bestand naar {MAILADRES}", "dim"),
                 (f"  {foutlog.pad()}", "dim"),
                 ("  (of start met --fouten om ze te bekijken).", "dim")],
                 [("Enter", "naar het menu", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})

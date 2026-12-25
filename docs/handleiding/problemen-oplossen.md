@@ -68,12 +68,12 @@ hoofdmenu. **De punten en antwoorden zijn bewaard.** De fout komt in het foutenl
 
 - `python3 leeravontuur.py --fouten` toont de laatste 3 fouten en waar het bestand staat.
 - Het deel ouder/leraar meldt onderaan als er fouten in het logboek staan.
-- Stuur het bestand `fouten.log` door aan wie het programma maakt; dan kan de fout opgelost worden.
+- Stuur het bestand `fouten.log` door naar **hallo@zevenmijl.be**; dan kan de fout opgelost worden.
 - Om een fout zelf te zoeken: start met `--debug`; dan stopt het programma met de volledige melding.
 
 ## Het wachtwoord van het deel ouder/leraar vergeten
 
-Start `python3 leeravontuur.py --wachtwoord-vergeten` en stuur de vraagcode (`HV-…`) naar Solve It Now. Plak de
+Start `python3 leeravontuur.py --wachtwoord-vergeten` en stuur de vraagcode (`HV-…`) naar hallo@zevenmijl.be. Plak de
 ontgrendelcode (`HO1-…`) die je terugkrijgt (start daarvoor gerust opnieuw: de vraagcode blijft dezelfde). Het
 wachtwoord is dan gewist; de gegevens van de kinderen blijven. De volgende keer in het deel ouder/leraar kies je een
 nieuw. Een vergeten **pincode** van een kind haal je
@@ -105,5 +105,5 @@ Elk Windows-account heeft zijn eigen gegevensmap: installeer en start Zevenmijl 
 
 ## Nog iets anders?
 
-Druk **F12** in het programma ([Zeg het ons](zeg-het-ons.md)), of geef de opmerking door aan wie het programma maakt, samen met
+Druk **F12** in het programma ([Zeg het ons](zeg-het-ons.md)), of mail naar **hallo@zevenmijl.be**, samen met
 `fouten.log` en de versie (`python3 leeravontuur.py --versie`).

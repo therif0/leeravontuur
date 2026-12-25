@@ -4,6 +4,7 @@ import curses
 import textwrap
 from datetime import date
 
+from ... import MAILADRES
 from ... import NAAM as HOOFD
 from ...kern import (feedback, foutlog, instellingen, klok, leerjaren, licentie, rapporten, reeks, regelmaat, stopslot,
                      wachtwoord, winkeltijd)
@@ -32,7 +33,7 @@ from .toetsverslag import toetsen
 KR = [HOOFD, "Ouder/leraar"]
 SLOT_SECONDEN = 600
 PIN_ITERATIES = 100_000  # een pincode van 4 cijfers is toch snel te raden; snel controleren is hier belangrijker
-VERGETEN = "Vergeten? Vraag hulp aan Solve It Now (zie de handleiding)."
+VERGETEN = f"Vergeten? Mail naar {MAILADRES} (zie de handleiding)."
 
 
 
@@ -366,12 +367,10 @@ class Ouderdeel:
         """Waar het pakje staat en hoe je het mailt. Een mailprogramma kan geen bijlage aannemen van een ander programma: de map en de mail
         gaan open, en het bestand slepen doet de ouder of leraar zelf."""
         map_open = openen.toon(pad.parent)
-        mail_open = False
-        if feedback.ADRES:
-            link, _ = feedback.mailto(feedback.ADRES, onderwerp, f"Bijlage: {pad.name}\n\n{tekst}")
-            mail_open = openen.link(link)
+        link, _ = feedback.mailto(MAILADRES, onderwerp, f"Bijlage: {pad.name}\n\n{tekst}")
+        mail_open = openen.link(link)
         stappen = ["De map gaat nu open." if map_open else "Open de map hierboven.",
-                   "Je mail gaat ook open." if mail_open else f"Maak een mail naar {feedback.ADRES or 'Solve It Now'}.",
+                   f"Je mail gaat ook open. Lukt dat niet? Mail zelf naar {MAILADRES}." if mail_open else f"Maak een mail naar {MAILADRES}.",
                    f"Sleep {pad.name} in de mail.", "Kijk de mail na en druk op Verzenden."]
         self.s.lezer(kr, [("✔ Het pakje is klaar. Er is nog niets verstuurd.", "goed"), ("", ""), (str(pad), "accent"), ("", ""),
                           *((f"{i}. {r}", "") for i, r in enumerate(stappen, 1)), ("", ""),
@@ -449,7 +448,7 @@ class Ouderdeel:
                 self.melding("Gebruik", ["✘ Bewaren lukte niet, of er is nog niets gelogd."])
             else:
                 self.melding("Gebruik", ["✔ Het gebruikslog is bewaard:", "", f"  {pad}", "",
-                                         "Delen met Solve It Now? Stuur dit bestand dan zelf in een mail.", "",
+                                         f"Delen? Mail dit bestand dan zelf naar {MAILADRES}.", "",
                                          "Erin staat voor alle kinderen op deze computer wanneer en hoelang",
                                          "ze bezig waren en wat ze openden. Geen namen, antwoorden of scores."])
 
