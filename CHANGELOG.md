@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.65.0 — Kijk en Probeer bij de rest van Spelling
+- **Nieuw in Leerstof, met *Kijk* en *Probeer*:** *Open en gesloten lettergreep*, *d/t, b/p, ch/g aan het eind*, *De doffe klank*, *Trema, apostrof, koppelteken* en *Leenwoorden*. Bij *d/t* maak je het woord eerst zelf langer.
+- **Ook hier gaat de leerstof naast de vraag stap voor stap dicht**, per regel, en ze komt terug als het misgaat.
+- **Het blad is duidelijker:** bij *Trema, apostrof, koppelteken* zegt elke regel nu ook wat je schrijft. Bij *Leenwoorden* staan ook de lange *a* (*farao*) en *-er* en *-é* (*diner*, *logé*).
+- *ei/ij, au/ou* krijgt later een eigen manier: daar is geen regel, je onthoudt hoe het woord eruitziet.
+
 ## 1.64.0 — Kijk en Probeer bij de rest van het rekenen
 - **Nieuw in Leerstof, met *Kijk* en *Probeer*:** *Plaatswaarde*, *Getallenkennis*, *Getallenlijn*, *Deelbaarheid*, de *Tafels*, *Verhoudingen*, en de 4 van *Cijferen*: optellen, aftrekken, vermenigvuldigen en de staartdeling. Zo hebben nu alle onderwerpen waar je in stappen rekent een uitgewerkt voorbeeld.
 - **Het voorbeeld naast een vraag lijkt nu meer op de vraag.** Naast *42 : 6* staat een deling, en naast *deelbaar door 9* een voorbeeld met 9.
