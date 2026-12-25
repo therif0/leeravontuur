@@ -32,14 +32,14 @@ class Nep:
 class TestKern(unittest.TestCase):
     def test_het_stuk_of_de_eigen_regel_met_haar_voorbeeld(self):
         o = Nep()
-        self.assertEqual(licht.nummers(o, None, BLAD, licht.ALTIJD), (2, {2, 3, 4, 5, 6}))
+        self.assertEqual(licht.nummers(o, None, BLAD, licht.ALTIJD), (2, {2, 3, 4, 5, 6}, False))
         o.bij = ("Tweede",)
-        self.assertEqual(licht.nummers(o, None, BLAD, licht.ALTIJD), (2, {2, 5, 6}))
+        self.assertEqual(licht.nummers(o, None, BLAD, licht.ALTIJD), (2, {2, 5, 6}, True))
         o.vanaf = licht.NA_HULP
         self.assertEqual(licht.nummers(o, None, BLAD, licht.ALTIJD)[1], {2, 3, 4, 5, 6})
         self.assertEqual(licht.nummers(o, None, BLAD, licht.NAGEKEKEN)[1], {2, 5, 6})
         o.kop = None
-        self.assertEqual(licht.nummers(o, None, BLAD, licht.ALTIJD), (None, set(range(len(BLAD)))))
+        self.assertEqual(licht.nummers(o, None, BLAD, licht.ALTIJD), (None, set(range(len(BLAD))), False))
 
     def test_elke_regel_en_elk_kopje_bestaat(self):
         for o in ONDERWERPEN.values():

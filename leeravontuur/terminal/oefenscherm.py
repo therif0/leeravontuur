@@ -186,12 +186,14 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
             self.teken_vaag(r, o, vaag)
             return
         heel = FT.leerstof(o, o.spiekbrief())   # Frans: onderaan "Les consignes" (#180)
-        kop, in_licht = licht.nummers(o, v, heel, self.licht_stand)
+        kop, in_licht, eigen = licht.nummers(o, v, heel, self.licht_stand)
         brief, i_kop, vervolg, helder = [], None, [], []  # de regels, gebroken op de breedte van het vak (met dezelfde inspringing)
         for i, (tekst, ro) in enumerate(heel):
             if i == kop:
                 i_kop = len(brief)
             inspring = " " * (len(tekst) - len(tekst.lstrip()))
+            if eigen and i in in_licht and i != kop:   # valt op tussen de gedimde regels
+                ro = {"": "bold", "dim": ""}.get(ro, ro)
             stukken = regels(tekst, b.w, inspring + "  ")  # + "▸ " = r.w - 4; 10 000 blijft heel
             vervolg += range(len(brief) + 1, len(brief) + len(stukken))
             brief += [(stuk, ro) for stuk in stukken]
