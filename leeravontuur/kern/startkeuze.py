@@ -19,6 +19,7 @@ class Start:
     def __init__(self, ini=None):
         gegevens = json.loads((INHOUD / "startvenster.json").read_text(encoding="utf-8"))
         self.momenten = gegevens["momenten"]
+        self.adres_voorwaarden = gegevens["adres_voorwaarden"]
         self.instellingen = [i for i in gegevens["instellingen"] if i.get("systeem", SYSTEEM) == SYSTEEM]
         self.teksten = {**gegevens["teksten"], **gegevens["teksten_linux"]}
         self.ini = ini or data_map() / "zevenmijl.ini"

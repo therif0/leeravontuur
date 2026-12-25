@@ -7,7 +7,7 @@ de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.74.0.
 
 ## 0ak. Nieuw in 1.74.0: het nieuwe startvenster (± 5 minuten, op Windows en op Linux)
 - [ ] Is het beeld bovenaan scherp, en staat alles netjes onder elkaar? Klik op *Geavanceerd*: past het open venster op je scherm?
-- [ ] Alleen met het toetsenbord: `Tab` tot je alles gehad hebt. Zie je altijd waar je bent? Sluit `Esc` het venster?
+- [ ] Alleen met het toetsenbord: `Tab` tot je alles gehad hebt. Zie je altijd waar je bent? Sluit `Esc` het venster? Opent *Voorwaarden en privacy* je browser?
 - [ ] Windows: zet even *Hoog contrast* aan (links Alt + links Shift + PrtSc). Is alles leesbaar?
 - [ ] *Toetsen*: klopt "ouder of leraar" overal, ook op een afgedrukte verbetersleutel?
 

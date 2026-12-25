@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 from unittest import mock
 
-from leeravontuur import MOTTO
+from leeravontuur import MOTTO, WEBADRES
 from leeravontuur.__main__ import lees_argumenten, maak_parser, main
 from leeravontuur.kern import beheerder, herstel, klok, startkeuze, wachtwoord
 from leeravontuur.kern.opslag import Opslag
@@ -65,7 +65,7 @@ class TestInstellingen(unittest.TestCase):
         self.assertEqual({n: int(k, 16) for n, k in re.findall(r"(\w+) = Kies\(0x(\w+)", CODE) if n in kleuren}, kleuren)
         maten = {n: getattr(startvenster, p) for n, p in (
             ("Links", "LINKS"), ("Rechts", "RECHTS"), ("Marge", "MARGE"), ("Onder", "ONDER"), ("Blok", "BLOK"), ("RingDik", "RINGDIK"), ("Spleet", "SPLEET"),
-            ("HoogStart", "START"), ("HoogKnop", "KNOP"), ("HoogLijst", "LIJST"), ("Woord", "WOORD"), ("Groot", "GROOT"), ("Gewone", "GEWOON"), ("Fijn", "FIJN"))}
+            ("HoogStart", "START"), ("HoogKnop", "KNOP"), ("HoogLijst", "LIJST"), ("HoogLink", "LINK"), ("Woord", "WOORD"), ("Groot", "GROOT"), ("Gewone", "GEWOON"), ("Fijn", "FIJN"))}
         self.assertEqual({n: int(m) for n, m in re.findall(r"\b(\w+) = (\d+)[,;]", CODE.split("class Venster : Form")[1]) if n in maten}, maten)
 
     def test_het_open_venster_past_op_een_kleine_laptop(self):
@@ -77,6 +77,9 @@ class TestInstellingen(unittest.TestCase):
             hoog = 28 * v.BLOK + v.ONDER + lijsten * (v.LIJST + ring) + 6 + v.KNOP + ring + v.ONDER
             self.assertLessEqual(1.5 * hoog + 46 + 72, 768)
             self.assertLessEqual(1.5 * (v.LINKS + v.RECHTS), 1366)
+
+    def test_de_voorwaarden_staan_op_de_eigen_website(self):
+        self.assertEqual(GEGEVENS["adres_voorwaarden"], f"https://{WEBADRES}/voorwaarden.html")
 
     def test_het_venster_noemt_geen_eigen_instellingen(self):
         """C# kent alleen de 2 die het zelf uitvoert; al de rest komt uit het gegevensbestand."""

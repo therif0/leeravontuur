@@ -48,6 +48,7 @@ namespace Zevenmijl
     {
         public const string Programma = "zevenmijl-terminal.exe";
         public readonly List<Instelling> Instellingen = new List<Instelling>();
+        public readonly string AdresVoorwaarden;
         public readonly List<Moment> Momenten = new List<Moment>();
         public readonly Dictionary<string, string> Teksten = new Dictionary<string, string>();
         public readonly Dictionary<string, Keuze> Gekozen = new Dictionary<string, Keuze>();
@@ -66,6 +67,7 @@ namespace Zevenmijl
                         Id = (string)k["id"], Naam = (string)k["naam"], Argumenten = ((IEnumerable)k["argumenten"]).Cast<string>().ToArray()
                     }).ToArray()
                 });
+            AdresVoorwaarden = (string)json["adres_voorwaarden"];
             foreach (IDictionary m in (IEnumerable)json["momenten"]) Momenten.Add(new Moment { Vanaf = (int)m["vanaf"], Beeld = (string)m["beeld"] });
             foreach (DictionaryEntry t in (IDictionary)json["teksten"]) Teksten[(string)t.Key] = (string)t.Value;
             Standaard();
@@ -254,6 +256,19 @@ namespace Zevenmijl
         public override void NotifyDefault(bool value) { }      // geen dikkere rand
     }
 
+    /// <summary>Een knop die eruitziet als een link. Ze tekent haar tekst zelf: een gewone knop heeft daar in zo'n klein vak geen plaats voor.</summary>
+    class LinkKnop : Knop
+    {
+        public LinkKnop() : base(Kleur.Achter, Kleur.Achter) { }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            e.Graphics.Clear(BackColor);
+            TextRenderer.DrawText(e.Graphics, Text.Replace("&", ""), Font, ClientRectangle, ForeColor,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.NoClipping | TextFormatFlags.SingleLine);
+        }
+    }
+
     /// <summary>Een keuzelijst in de kleuren van het venster: Windows tekent de pijl anders in lichtgrijs.</summary>
     class Keuzelijst : ComboBox
     {
@@ -333,7 +348,7 @@ namespace Zevenmijl
     {
         // het ontwerp, in beeldpunten bij 100 %
         const int Links = 440, Rechts = 430, Marge = 28, Onder = 12, Blok = 4, RingDik = 3, Spleet = 2, Ruim = RingDik + Spleet;
-        const int HoogStart = 54, HoogKnop = 38, HoogLijst = 32, Woord = 76, WoordAccount = 138, Tussen = 4;
+        const int HoogStart = 54, HoogKnop = 38, HoogLijst = 32, HoogLink = 19, Woord = 76, WoordAccount = 138, Tussen = 4;
         const int Groot = 21, Titel = 19, Gewone = 15, Fijn = 13;       // letters
         readonly Start start;
         readonly string map;
@@ -362,6 +377,7 @@ namespace Zevenmijl
             if (beheerder) Beheerder(accounts); else Gewoon();
             var voet = Regel(Application.ProductVersion + " · © Solve It Now", Fijn, Kleur.Zacht);
             voet.Top = y + Px(7);
+            if (!beheerder) Link(voet);
             ClientSize = new Size(Px(Links), voet.Bottom + Px(Onder));
             meer.Bounds = new Rectangle(Px(Links), meer.Top, Px(Rechts), ClientSize.Height - meer.Top);
         }
@@ -396,6 +412,22 @@ namespace Zevenmijl
             l.Bounds = new Rectangle(Px(Marge) - 3, y, breed + 6, hoog);     // Windows laat links van de tekst 3 beeldpunten vrij
             Controls.Add(l);
             return l;
+        }
+
+        /// <summary>Niet als beheerder: dan zou de browser ook met die rechten opengaan. Als laatste gemaakt: dan komt Tab er ook als laatste.</summary>
+        void Link(Label voet)
+        {
+            var tekst = start.Teksten["voorwaarden"];
+            var b = new LinkKnop { Text = tekst, Font = new Font(Letter(Fijn), FontStyle.Underline), ForeColor = Kleur.Tekst, Cursor = Cursors.Hand,
+                AccessibleRole = AccessibleRole.Link };
+            b.Click += (s, e) =>
+            {
+                try { Process.Start(start.AdresVoorwaarden); }
+                catch (Exception) { voet.Text = start.AdresVoorwaarden; b.Parent.Visible = false; }      // geen browser: dan toch het adres
+            };
+            voet.Width /= 2;                                             // anders ligt het versienummer over de link
+            var breed = TextRenderer.MeasureText(tekst.Replace("&", ""), b.Font).Width / schaal + 4;
+            Zet(b, this, Links - Marge - breed, voet.Top + voet.Height / 2 - Px(Vol(HoogLink) / 2.0), breed, HoogLink, Kleur.Achter);
         }
 
         /// <summary>x en breed zijn die van het ding zelf; de ring komt eromheen.</summary>

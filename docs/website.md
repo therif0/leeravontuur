@@ -64,8 +64,8 @@ Pas te gebruiken als de versie uitgebracht is.
 - **1.72.1** De hulp: iets melden met F12. Op Windows gaat de map open met de zip al aangeduid.
 - **1.73.0** Linux heeft ook een startvenster: `sh zevenmijl-linux.sh`, en vanaf dan het menu van de computer. De zin dat Linux-gebruikers moeten mailen, mag weg
   zodra er een download voor Linux is.
-- **1.74.0** Het startvenster ziet er anders uit: een nieuw beeld (Claude Code levert het). Vraag ook de pagina `voorwaarden.html` (*Voorwaarden en privacy*): staat
-  die online, dan komt er een link naar in het startvenster.
+- **1.74.0** Het startvenster ziet er anders uit: een nieuw beeld (Claude Code levert het); het vervangt `[TODO: schermafbeelding van het startvenster]` op de
+  downloadpagina. Het venster heeft een link naar `voorwaarden.html`: die pagina moet dus altijd blijven bestaan.
 - **Toetsen (bestaat al, stond nog niet op de website)** Een stuk "Zelf een toets maken" voor ouders: een overhoring, een toets of een examen; de ouder kiest de
   onderwerpen en het aantal vragen en kijkt elke vraag na, het kind maakt de toets op een rustig scherm, daarna is er een verslag. Ook op papier. In het
   startvenster is er de knop *Toetsen*. Zeg erbij dat school, praktijk en bedrijf een aparte licentie vragen.

@@ -5,6 +5,7 @@ Wat er te kiezen valt, staat in inhoud/startvenster.json; de logica in kern/star
 
 import os
 import subprocess
+import webbrowser
 import sys
 
 from .. import MAKER, NAAM, VERSIE
@@ -18,7 +19,7 @@ ACHTER, VAK, VAK_OP, TEKST, ZACHT, GOUD, GOUD_OP, RAND, RING = (
 LINKS, RECHTS, MARGE, ONDER = 440, 430, 28, 12            # in beeldpunten bij 100 %
 BLOK = 4                                                  # zo groot is een blokje van het beeld bovenaan
 RINGDIK, SPLEET = 3, 2                                    # de ring om wat gekozen is, en de donkere spleet ernaast
-START, KNOP, LIJST, WOORD = 54, 38, 32, 76                # hoe hoog; WOORD = hoe breed het woord voor een lijst is
+START, KNOP, LIJST, LINK, WOORD = 54, 38, 32, 19, 76              # hoe hoog; WOORD = hoe breed het woord voor een lijst is
 GROOT, GEWOON, FIJN = 21, 15, 13                          # letters
 DICHT, OPEN = "  ›", "  ‹"                                 # waar Geavanceerd heen gaat
 PROGRAMMA = str(linux.PAKKET.parent / "leeravontuur.py")
@@ -50,6 +51,7 @@ class Venster:
         self.lijsten = {}
         self._links(bericht)
         self._rechts()
+        self._link()
         w.bind("<Escape>", lambda e: w.destroy())
         self._op_het_scherm(midden=True)
         w.deiconify()
@@ -167,6 +169,25 @@ class Venster:
                 self._lijst(i, self.rechts)
         self.knop(self.rechts, "standaard", self.rechts.breed, self._alles_aanbevolen)[0].pack(pady=(self.px(6), 0))
         self.rechts.grid_remove()
+
+    def _link(self):
+        """Rechtsonder in de linkerkolom, maar als laatste gemaakt: dan komt Tab er ook als laatste."""
+        tekst, _ = _knopnaam(self.start.teksten["voorwaarden"])
+        letter = self.letters[FIJN].copy()
+        letter.configure(underline=True)
+
+        def maak(ouder):
+            b = self.tk.Button(ouder, text=tekst, command=self.open_voorwaarden, font=letter, fg=TEKST, bg=ACHTER, activeforeground=RING, activebackground=ACHTER,
+                               cursor="hand2", relief="flat", bd=0, highlightthickness=0, padx=0, pady=0)
+            return b, b
+        ring, self.voorwaarden = self.ring(self.wortel, letter.measure(tekst) / self.schaal + 2 * self.ruim + 4, LINK, maak)
+        ring.place(in_=self.links, relx=1, rely=1, y=self.px(self.ruim), anchor="se")
+        self.voorwaarden.bind("<Return>", lambda e: self.voorwaarden.invoke() and None)
+        self.wortel.bind("<Alt-v>", lambda e: self.voorwaarden.invoke())
+
+    def open_voorwaarden(self):
+        if not webbrowser.open(self.start.adres_voorwaarden):
+            self.voorwaarden.configure(text=self.start.adres_voorwaarden.split("//")[1])      # geen browser: dan toch het adres
 
     def wissel(self):
         """Geavanceerd gaat naar rechts open: naar onder past het niet op een kleine laptop."""

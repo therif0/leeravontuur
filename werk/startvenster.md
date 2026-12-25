@@ -20,7 +20,7 @@ Het ontwerp is van Claude Design; hier staat wat de code moet bewaren. Maten in 
 - **De ring:** 3 wit met 2 donker ertussen, om wat het toetsenbord gekozen heeft. De plaats is er altijd, zodat niets verspringt.
 - **Kleuren en maten** staan in `Zevenmijl.cs` en in `venster/startvenster.py`; een test houdt ze gelijk. Bij hoog contrast neemt Windows zijn eigen kleuren.
 - **Het open venster past op 1366 × 768 bij 150 %** (nog een test). Een zesde lijst onder *Geavanceerd* past daar niet meer bij.
-- **Later:** de link *Voorwaarden en privacy* naast het versienummer, zodra `voorwaarden.html` online staat.
+- **De link** *Voorwaarden en privacy* opent `https://zevenmijl.be/voorwaarden.html`, en komt met `Tab` als laatste. Niet als het venster als beheerder open is.
 
 ## Linux (gebouwd in 1.73.0, "actie" op 25/12)
 De ontwikkelaar wil Windows en Linux gelijk behandelen: een eenvoudig startvenster dat op elke Linux werkt.
