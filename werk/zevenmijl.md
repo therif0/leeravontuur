@@ -1,10 +1,10 @@
 # Leeravontuur wordt Zevenmijl
 
-**Status:** in aanbouw (25/12/2026): fasen 1 en 2 klaar, fase 3 wacht op "actie"
+**Status:** in aanbouw (25/12/2026): fasen 1 tot 3 klaar, fase 4 wacht op "actie"
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fasen 1 en 2 klaar op branch `zevenmijl` (vanaf 1.51.0, `f0576d4`), nog geen pull request. Daarna fase 3, de startbestanden.
-- **Wacht op de ontwikkelaar:** 1.51.0 uitbrengen, en "actie" voor fase 3.
+- **Nu:** fasen 1 tot 3 klaar op branch `zevenmijl` (vanaf 1.51.0, `f0576d4`), nog geen pull request. Daarna fase 4, de documenten.
+- **Wacht op de ontwikkelaar:** 1.51.0 uitbrengen, en "actie" voor fase 4.
 - **Bewijs:** per fase de volledige suite en de PR-lus; vanaf fase 1 ook de test die de oude naam bewaakt.
 - **Valkuilen:** nooit gewoon zoeken en vervangen. Fasen 1 tot 4 gaan samen naar `main`, niet vroeger.
 
@@ -176,7 +176,7 @@ Dit lost de opdracht niet vanzelf op. Het zit in de fasen, tenzij de ontwikkelaa
 | **5** | nakijken en uitbrengen als één tussenversie | de lijst hieronder is afgevinkt |
 
 **De test op de oude naam** zoekt in het programma, de startbestanden, `tools/`, `.github/` en de actieve documenten. Wat mag blijven, staat
-in één lijst met een reden. Tot fase 4 klaar is, staan de documenten en de startbestanden daar tijdelijk ook in.
+in één lijst met een reden. De documenten komen erbij in fase 4.
 
 ## Fase 1: gebouwd
 - `NAAM`, `NAAM_TOETSEN` en `OUDE_NAAM` in `leeravontuur/__init__.py`. Elk scherm, elke export, elk blad en elke mail gebruikt ze.
@@ -216,6 +216,21 @@ heeft `-N` nodig, anders valt de kleur rechts in het beeld weg.
 in de voet nog niet) en `test_woordcontrole` (de lijst was nog niet bijgewerkt). Verbeterd, en die bestanden opnieuw gedraaid: groen. In tmux bekeken: 120×30 en 120×40, de
 4 momenten van de dag, de stap van de laars, de demo, `--geen-kleur`, `--contrast`, `--ascii` en een terminal met 8 kleuren. Op 168 bladen
 naast 1.51.0: evenveel bladzijden, en de voet is even hoog. Het icoon in het klokvenster is nagekeken op Linux. Niet nagekeken: Windows.
+
+## Fase 3: gebouwd
+- 4 nieuwe startbestanden (`zevenmijl-win.bat`, `-linux.sh`, `-toetsen-win.bat`, `-toetsen-linux.sh`). De 4 oude starten enkel de nieuwe.
+- De snelkoppelingen op Linux hebben de nieuwe naam en de laars.
+- De Windows-bouw leest de naam uit de code van die versie: `Zevenmijl.exe` in `Zevenmijl-1.52.0-Windows.zip`, met het icoon van de laars.
+  Een oudere tag bouwt nog met haar oude naam en zonder icoon.
+- `tools/windows_bundle_smoke.py` kijkt na of de laars echt in de `.exe` zit.
+- `test_bijwerken`: een snelkoppeling van 1.51.0 werkt tijdens de update zelf en de keer daarna, op Linux en op Windows.
+
+**Keuzes**
+- De bestanden van de snelkoppelingen (`leeravontuur.desktop`) houden hun naam: zo vervangt de nieuwe de oude. Wie de nieuwe naam en de laars in
+  het menu wil, voert `--snelkoppeling` één keer opnieuw uit. Tot dan blijft de oude gewoon werken.
+- Een `.bat` kan op Windows geen eigen icoon hebben. De `.exe` uit de zip wel.
+
+**Bewijs:** de volledige suite met de lange aapjestest is groen (145 testbestanden, 2651 tests). De Windows-bouw op GitHub loopt nog.
 
 ## Nakijken in fase 5
 - [ ] Een kopie van echte gegevens uit 1.51.0: zelfde kinderen, antwoorden, punten, avatar en badges
