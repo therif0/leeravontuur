@@ -28,18 +28,46 @@ function Wacht($tekst, $seconden, $klaar) {
     throw "Startvenster: $tekst lukt niet binnen $seconden seconden."
 }
 
-# 1. Elk venster als beeld, en elke opdracht: kent het programma die argumenten?
+# 1. Het kind heeft een gewone account en oefent daar; deze proef draait als beheerder, op een andere account
+$kind, $geheim = "zmproef", ("Zm1!" + [guid]::NewGuid().ToString("N").Substring(0, 10))
+$python = (Get-Command python).Source
+$accounts = (Resolve-Path "tools\startvenster_accounts.py").Path
+$inlog = New-Object Management.Automation.PSCredential ".\$kind", (ConvertTo-SecureString $geheim -AsPlainText -Force)
+function AlsKind($bestand, $argumenten) {
+    $verslag = Join-Path $Uit "account-kind.txt"
+    $p = Start-Process $bestand $argumenten -Credential $inlog -LoadUserProfile -WorkingDirectory $env:PUBLIC -PassThru -Wait `
+        -RedirectStandardOutput $verslag -RedirectStandardError "$verslag.fout"
+    Get-Content $verslag, "$verslag.fout" | Write-Host
+    if ($p.ExitCode -ne 0) { throw "Als kind lukt niet: $argumenten (code $($p.ExitCode))." }
+}
+net user $kind $geheim /add | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "Een gewone account maken lukt niet." }
+AlsKind "$env:windir\System32\cmd.exe" "/c exit 0"      # de eerste keer aanmelden maakt de map van de account
+$sid = (New-Object Security.Principal.NTAccount $kind).Translate([Security.Principal.SecurityIdentifier]).Value
+$thuis = (Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\$sid").ProfileImagePath
+$vanKind = Join-Path $thuis "AppData\Roaming\Leeravontuur"
+AlsKind $python "`"$accounts`" kind-maakt `"$vanKind`""
+
+# 2. Elk venster als beeld, en elke opdracht: kent het programma die argumenten?
 $p = Start-Process $venster "--proef", "`"$Uit`"" -PassThru
 if (-not $p.WaitForExit(60000)) { $p.Kill(); throw "Startvenster: de proef stopt niet." }
 if ($p.ExitCode -ne 0) { throw "Startvenster: de proef geeft code $($p.ExitCode)." }
 python tools/startvenster_opdrachten.py (Join-Path $Uit "opdrachten.txt")
 if ($LASTEXITCODE -ne 0) { throw "Startvenster: een opdracht klopt niet." }
 
-# 2. Wissen kan alleen als beheerder na de vraag van Windows (hier stelt Windows die vraag niet)
+# 3. De ouder vindt de gegevens van het kind, en wist het wachtwoord; het kind kan daarna gewoon verder
+$gevonden = Get-Content (Join-Path $Uit "accounts.txt")
+if (-not ($gevonden -contains "$(Split-Path $thuis -Leaf)`t$vanKind")) { throw "Het startvenster vindt de gegevens van het kind niet: $gevonden" }
+python $accounts beheerder-wist $vanKind
+if ($LASTEXITCODE -ne 0) { throw "Het wachtwoord van een andere account wissen lukt niet." }
+AlsKind $python "`"$accounts`" kind-kijkt `"$vanKind`""
+net user $kind /delete | Out-Null
+
+# 4. Wissen kan alleen als beheerder na de vraag van Windows (hier stelt Windows die vraag niet)
 & $programma --wachtwoord-wissen $gegevens
 if ($LASTEXITCODE -ne 5) { throw "Het wachtwoord wissen zonder toestemming geeft code $LASTEXITCODE in plaats van 5." }
 
-# 3. Echt klikken op Start
+# 5. Echt klikken op Start
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $p = Start-Process $venster -PassThru
 $boom = [Windows.Automation.TreeScope]

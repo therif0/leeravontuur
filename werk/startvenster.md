@@ -7,7 +7,8 @@ Windows-computer, en later hetzelfde venster voor Linux.
 - **Nu:** de versie voor Windows is gebouwd. Hoe ze werkt: [`startvenster/README.md`](../startvenster/README.md).
 - **Wacht op de ontwikkelaar:** de proef in `docs/testlijst.md` (0ag). Dan pas Linux.
 - **Bewijs:** `tests/test_startvenster.py`; op GitHub `startvenster/proef.ps1` op elke Windows-bouw, met beelden (`startvenster-beelden`).
-- **Valkuilen:** GitHub kan de vraag van Windows om toestemming niet beantwoorden. Het echte wissen als beheerder test dus alleen een mens.
+- **Valkuilen:** GitHub kan de vraag van Windows om toestemming niet beantwoorden: dat deel test alleen een mens. Het wissen in de gegevens van een andere
+  account (het kind gewoon, de ouder beheerder) test `proef.ps1` wel.
 
 ## Waarom
 Een ouder dubbelklikt op een programma en verwacht een venster, geen terminal. En wie het wachtwoord vergeet, moet dat zelf kunnen oplossen,
