@@ -279,8 +279,8 @@ class TestScherm(Basis):
 
     def test_elke_tekening_past_naast_de_regels(self):
         for _, _, vb in voorbeelden():
-            for r in vb.regels[1:]:
-                breed = len(r.tekst) - len(r.getal) + max(len(r.getal), L.Invullen(vb).breedte + 2)
+            for i, r in enumerate(vb.regels[1:], 1):
+                breed = len(r.tekst) - len(r.getal) + max(len(r.getal), L.Invullen(vb).breedte(i) + 2)
                 self.assertLess(7 + breed, schermles.TEKENING_X - 1, r.tekst)
             for r in vb.regels:
                 for tekst in (r.uitleg, r.hint):
