@@ -14,8 +14,7 @@ from leeravontuur import __main__ as hoofd
 WORTEL = Path(__file__).resolve().parent.parent
 STARTBESTANDEN = {"win32": "zevenmijl-win.bat", "linux": "zevenmijl-linux.sh"}  # macOS niet meer (4/12/2026)
 TOETSEN = {s: naam.replace("zevenmijl-", "zevenmijl-toetsen-") for s, naam in STARTBESTANDEN.items()}  # met --toets
-OUDE = [naam.replace("zevenmijl-", "leeravontuur-") for naam in (*STARTBESTANDEN.values(), *TOETSEN.values())]     # tot 1.51.0
-ALLE = [*STARTBESTANDEN.values(), *TOETSEN.values(), *OUDE]
+ALLE = [*STARTBESTANDEN.values(), *TOETSEN.values()]
 
 
 def versie(opdracht):
@@ -54,14 +53,6 @@ class TestStarten(unittest.TestCase):
         for naam in (n for n in ALLE if n.endswith(".sh")):
             with self.subTest(naam):
                 self.assertTrue(os.access(WORTEL / naam, os.X_OK))
-
-    def test_de_oude_startbestanden(self):
-        """Een snelkoppeling op het bureaublad wijst nog naar de oude naam. Die start de nieuwe, zonder zelf iets te doen."""
-        for naam in OUDE:
-            with self.subTest(naam):
-                tekst = (WORTEL / naam).read_text(encoding="ascii")
-                self.assertIn(naam.replace("leeravontuur-", "zevenmijl-"), tekst.splitlines()[-1])
-                self.assertNotIn("python", tekst)
 
     def test_snelkoppeling(self):
         """Linux: 2 snelkoppelingen met de laars, in dezelfde bestanden als vroeger (anders staan er 4 in het menu)."""

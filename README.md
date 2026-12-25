@@ -9,7 +9,7 @@ Zevenmijl is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot he
 **Wiskunde**, **Taal** en **Frans** volgens de Vlaamse leerplannen, in rust: geen reclame, geen filmpjes, geen
 internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenster dat je ook met de muis bedient.
 
-**Versie 1.52.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
+**Versie 1.53.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
 
 ## In het kort
 | | |
@@ -141,8 +141,8 @@ Een snelkoppeling in het startmenu maken (eenmalig): `python3 leeravontuur.py --
   venster. Lukt dat niet, maak dan de letters kleiner (`Ctrl` en `-`) of zet het venster op volledig scherm.
 - Bijwerken: met een kopie van git haalt het startbestand (`zevenmijl-win.bat` of `zevenmijl-linux.sh`) bij elke start zelf de nieuwste versie op.
   Met de zip: pak de nieuwe zip uit. De gegevens van de kinderen blijven bewaard.
-- **Vroeger Leeravontuur:** tot versie 1.51.0 heette het programma zo. Alles wat bewaard is, blijft, en een oude snelkoppeling blijft
-  werken. Wil je op Linux ook de nieuwe naam en de laars in het startmenu? Doe dan nog eens `--snelkoppeling`.
+- **Vroeger Leeravontuur:** tot versie 1.51.0 heette het programma zo. Alles wat bewaard is, blijft. Start voortaan met
+  `zevenmijl-win.bat` of `zevenmijl-linux.sh`, en maak op Linux de snelkoppeling in het startmenu opnieuw met `--snelkoppeling`.
 - Opties bij het starten (kleurenblindheid, hoog contrast, zonder muis …): `python3 leeravontuur.py --help` of de
   [startargumenten](docs/handleiding/startargumenten.md).
 

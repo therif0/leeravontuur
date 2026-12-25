@@ -3,6 +3,8 @@
 - De lijst staat in inhoud/badges.json. Bijna alles telt het programma uit wat er al bewaard is (de antwoorden, de dagdoelen), dus wat
   het kind vroeger deed, telt ook. Enkel wat daar niet in staat, krijgt een teller (`tel`): afgemaakte reeksen en uitdagingen.
 - Verdiend = `badge:<kind>:<id>` in `algemeen`, met de dag. Zo blijft een badge, ook als ouder/leraar later iets verandert.
+- De laatste badge is er voor wie alle andere heeft. Haar doel telt zichzelf: komt er een badge bij, dan gaat het mee omhoog. Wie ze al
+  had, houdt ze.
 - Bij sommige badges hoort een item voor de avatar dat niet te koop is: het ligt meteen in de kast.
 """
 
@@ -24,6 +26,7 @@ MIN_REEKS = 5         # zoveel antwoorden in een sessie van vóór 1.6.0 tellen 
 MIN_UITDAGING = 10    # zoveel antwoorden in een uitdaging (ook Snelrekenen) maken ze "gedaan"
 BALK = 3              # zoveel badges toont het hoofdmenu
 BLOKKEN = 10
+LAATSTE = "alle"       # de laatste badge: alle andere verdiend
 
 
 @dataclass(frozen=True)
@@ -34,10 +37,15 @@ class Badge:
     wat: str
     doel: int
     item: tuple = None      # (laag, sleutel) van de avatar
+    ook: tuple = None       # nog een item erbij (de laars krijgt haar eigen kleur)
 
     @property
     def item_naam(self):
-        return A.opties(self.item[0])[self.item[1]] if self.item else ""
+        return " + ".join(A.opties(laag)[sleutel] for laag, sleutel in self.items)
+
+    @property
+    def items(self):
+        return [i for i in (self.item, self.ook) if i]
 
 
 @dataclass(frozen=True)
@@ -54,7 +62,9 @@ class Stand:
 @lru_cache(maxsize=1)
 def alle():
     d = json.loads(BESTAND.read_text(encoding="utf-8"))
-    return tuple(Badge(b["id"], s["naam"], b["naam"], b["wat"], b["doel"], tuple(b["item"]) if b.get("item") else None)
+    anderen = sum(b["id"] != LAATSTE for s in d["soorten"] for b in s["badges"])
+    return tuple(Badge(b["id"], s["naam"], b["naam"], b["wat"], anderen if b["id"] == LAATSTE else b["doel"], tuple(b["item"]) if b.get("item") else None,
+                       tuple(b["ook"]) if b.get("ook") else None)
                  for s in d["soorten"] for b in s["badges"])
 
 
@@ -120,6 +130,7 @@ def standen(opslag, kind_id, inst, domeinen):
     begin = f"{BADGE}:{kind_id}:"
     dagen = {s[len(begin):]: dag for s, dag in opslag.algemeen_met(begin)}
     hoe = _tellingen(opslag, kind_id, inst, domeinen)
+    hoe[LAATSTE] = lambda: sum(b.id in dagen for b in alle() if b.id != LAATSTE)
     return [Stand(b, b.doel, dagen[b.id]) if b.id in dagen else Stand(b, hoe[b.id]()) for b in alle()]
 
 
@@ -130,8 +141,9 @@ def verdien(opslag, kind_id, inst, domeinen):
         with opslag.samen():
             for b in nieuw:
                 opslag.zet_algemeen(f"{BADGE}:{kind_id}:{b.id}", klok.iso())
-                if b.item:
-                    opslag.zet_bezit(kind_id, *b.item, 0, True)
+                for item in b.items:
+                    opslag.zet_bezit(kind_id, *item, 0, True)
+        nieuw += verdien(opslag, kind_id, inst, domeinen)   # was dit de voorlaatste? dan komt de laatste er meteen bij
     return nieuw
 
 
@@ -149,8 +161,8 @@ def gehaald(lijst):
 
 
 def volgende(lijst):
-    """De badge die het dichtst bij is, of None als ze allemaal gehaald zijn."""
-    return max((s for s in lijst if not s.dag), key=lambda s: s.deel, default=None)
+    """De badge die het dichtst bij is, of None als ze allemaal gehaald zijn. De laatste niet: die komt vanzelf, na een andere."""
+    return max((s for s in lijst if not s.dag and s.badge.id != LAATSTE), key=lambda s: s.deel, default=None)
 
 
 def meter(s, blokken=BLOKKEN):

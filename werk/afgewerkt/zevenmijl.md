@@ -265,5 +265,7 @@ Er zijn geen echte gegevens in deze werkomgeving: alles is nagekeken met voorbee
 
 **Gevonden, en al zo in 1.51.0:** een snelkoppeling uit het startmenu van Linux haalt zelf geen nieuwe versie op (issue 340).
 
+**Daarna, in 1.53.0 (de ontwikkelaar, 25/12):** de 4 oude startbestanden zijn weg. Het programma staat maar op 3 computers.
+
 ## Buiten deze opdracht
 De website, de repo hernoemen, nieuwe functies, andere teksten verbeteren, prijzen of verkoop.

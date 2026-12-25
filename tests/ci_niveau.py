@@ -23,7 +23,6 @@ ALTIJD_MAXIMUM = (
     "leeravontuur/kern/slot.py", "leeravontuur/kern/wachtwoord.py", "leeravontuur/kern/herstel.py",
     "leeravontuur/kern/licentie.py", "leeravontuur/kern/ed25519.py", "leeravontuur/__main__.py", "leeravontuur.py",
     "zevenmijl-win.bat", "zevenmijl-linux.sh", "zevenmijl-toetsen-win.bat", "zevenmijl-toetsen-linux.sh",
-    "leeravontuur-win.bat", "leeravontuur-linux.sh", "leeravontuur-toetsen-win.bat", "leeravontuur-toetsen-linux.sh",
     "requirements.txt", "tests/ci.py", "tests/ci_niveau.py",
     ".github/", "tools/")
 ZONDER_TEST = ("werk/",)   # geen enkele test leest deze map

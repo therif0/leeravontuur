@@ -53,13 +53,13 @@ class TestLijst(unittest.TestCase):
     def test_een_item_bij_een_badge_bestaat_en_is_niet_te_koop(self):
         te_koop = {(i.laag, i.sleutel) for i in winkel.catalogus()}
         items = [b.item for b in B.alle() if b.item]
-        self.assertEqual(len(items), 4)
+        self.assertEqual(len(items), 5)
         for laag, sleutel in items:
             self.assertIn(sleutel, avatar.opties(laag))
             self.assertNotIn((laag, sleutel), te_koop)
 
     def test_elk_onderdeel_van_de_avatar_kan_je_krijgen(self):
-        krijgen = {(i.laag, i.sleutel) for i in winkel.catalogus()} | {b.item for b in B.alle() if b.item}
+        krijgen = {(i.laag, i.sleutel) for i in winkel.catalogus()} | {i for b in B.alle() for i in b.items}
         for laag in winkel.LAGEN:
             for sleutel in avatar.opties(laag):
                 self.assertIn((laag, sleutel), krijgen)
@@ -165,6 +165,11 @@ class TestTekst(BadgeBasis):
             self.assertLessEqual(len(B.scherm(lijst)), 26)   # één pagina op 120x30
         self.assertIsNone(B.volgende(lijst))
 
+    def test_de_volgende_is_er_een_waar_je_iets_voor_kan_doen(self):
+        """Met 11 van de 12 is de laatste badge het dichtst, maar het kind moet die ene andere nog halen."""
+        lijst = [B.Stand(b, 11 if b.id == B.LAATSTE else 50, "" if b.id in ("dagen100", B.LAATSTE) else "2026-11-01") for b in B.alle()]
+        self.assertEqual(B.volgende(lijst).badge.id, "dagen100")
+
     def test_de_laatste_drie_en_de_dichtste(self):
         lijst = [B.Stand(b, n, dag) for b, n, dag in zip(B.alle(), (10, 40, 40, 4, 10, 49),
                                                        ("2026-11-01", "", "", "2026-11-03", "2026-11-02", ""))]
@@ -195,7 +200,7 @@ class TestScherm(BadgeBasis):
     def test_toets_en_klik_openen_hetzelfde_scherm(self):
         for toets in ("b", "B", ("klik_op", ord("b"))):
             scherm, _ = self.speel([OK, OK, toets, OK, "0"], self.o)
-            self.assertIsNotNone(self.beeld(scherm, "Je hebt 0 van de 12 badges"), toets)
+            self.assertIsNotNone(self.beeld(scherm, "Je hebt 0 van de 13 badges"), toets)
         scherm, _ = self.speel([OK, OK, "8", "b", ESC, ESC], self.o)
         self.assertIsNotNone(self.beeld(scherm, "Mijn avatar › Badges"))
 

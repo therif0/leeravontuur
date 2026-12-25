@@ -115,32 +115,30 @@ class TestBijwerken(unittest.TestCase):
         return uit.stdout.split("\n")[:-1], uit.stderr
 
     def test_het_startbestand_van_dit_systeem(self):
-        """Van een andere map gestart: eerst bijwerken, dan de nieuwe versie starten, ook als het startbestand zelf verandert. Met de
-        nieuwe naam en met de oude, die de nieuwe start."""
-        inhoud = {naam: (WORTEL / naam).read_bytes() for naam in (NIEUW, OUD)}
+        """Van een andere map gestart: eerst bijwerken, dan de nieuwe versie starten, ook als het startbestand zelf verandert."""
+        data = (WORTEL / NIEUW).read_bytes()
         einde = "\r\n" if NIEUW.endswith("bat") else "\n"
-        anders = {n: ((einde + "echo VERKEERDE REGEL" + einde) * 40).encode() + data for n, data in inhoud.items()}
-        for naam, van, naar in ((NIEUW, "1.1.0", "1.2.0"), (OUD, "1.3.0", "1.4.0")):
-            with self.subTest(naam):
-                self.met_startbestanden(inhoud)
-                self.uitbrengen(van)
-                self.assertTrue(BW.werk_bij(self.kopie))
-                self.met_startbestanden(anders)
-                self.uitbrengen(naar)
-                uit, fout = self.start(naam)
-                self.assertEqual(uit, [f"Bijgewerkt: van versie {van} naar {naar}.", f"start {naar}"], fout)
+        self.met_startbestanden({NIEUW: data})
+        self.uitbrengen("1.1.0")
+        self.assertTrue(BW.werk_bij(self.kopie))
+        self.met_startbestanden({NIEUW: ((einde + "echo VERKEERDE REGEL" + einde) * 40).encode() + data})
+        self.uitbrengen("1.2.0")
+        uit, fout = self.start(NIEUW)
+        self.assertEqual(uit, ["Bijgewerkt: van versie 1.1.0 naar 1.2.0.", "start 1.2.0"], fout)
 
     def test_van_1_51_0_naar_de_nieuwe_naam(self):
-        """Wie met een snelkoppeling van 1.51.0 start, krijgt de nieuwe versie, en de keer daarna start diezelfde snelkoppeling ze weer."""
+        """Het startbestand van 1.51.0 bestaat niet meer. Wie het nog één keer start, haalt de nieuwe versie op, en die opent gewoon, ook al is het
+        bestand onderweg verdwenen."""
         vroeger = json.loads((WORTEL / "tests" / "oude_namen.json").read_text(encoding="utf-8"))["startbestanden"][OUD]
         self.met_startbestanden({OUD: (vroeger.replace("\n", "\r\n") if OUD.endswith("bat") else vroeger).encode()})
         self.uitbrengen("1.51.0")
         self.assertTrue(BW.werk_bij(self.kopie))
-        self.met_startbestanden({naam: (WORTEL / naam).read_bytes() for naam in (NIEUW, OUD)})
-        self.uitbrengen("1.52.0")
-        self.assertEqual(self.start(OUD)[0], ["Bijgewerkt: van versie 1.51.0 naar 1.52.0.", "start 1.52.0"])
-        self.assertTrue((self.kopie / NIEUW).exists())
-        self.assertEqual(self.start(OUD)[0], ["start 1.52.0"])
+        (self.bron / OUD).unlink()
+        self.met_startbestanden({NIEUW: (WORTEL / NIEUW).read_bytes()})
+        self.uitbrengen("1.53.0")
+        self.assertEqual(self.start(OUD)[0], ["Bijgewerkt: van versie 1.51.0 naar 1.53.0.", "start 1.53.0"])
+        self.assertFalse((self.kopie / OUD).exists())
+        self.assertEqual(self.start(NIEUW)[0], ["start 1.53.0"])
 
 
 if __name__ == "__main__":

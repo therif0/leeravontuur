@@ -87,12 +87,13 @@ Ouder/leraar kan de winkel [dichtdoen](ouderdeel.md#kinderen), altijd of tot het
 
 ![Mijn badges](beelden/avatar-badges.svg)
 
-Een badge verdien je: je kan ze niet kopen, en je verliest ze nooit. Er zijn er twaalf, in vier soorten: **regelmaat** (je dagdoel en je
+Een badge verdien je: je kan ze niet kopen, en je verliest ze nooit. Er zijn er dertien. Twaalf ervan horen bij vier soorten: **regelmaat** (je dagdoel en je
 weekdoel halen), **volhouden** (reeksen afmaken), **bijleren** (een vraag juist die eerst fout was, herhaalvragen, een onderdeel onder de
 knie) en **proberen** (elk vak, een uitdaging). Bij elke badge staat hoe ver je bent.
 
 - `B` in het hoofdmenu of bij Mijn avatar toont ze allemaal. In het hoofdmenu staan de laatste drie en de volgende onder de avatar.
-- Bij vier badges hoort een **item dat niet te koop is**: het ligt meteen in je kast.
+- De dertiende, **Zevenmijl**, krijg je als je de twaalf andere hebt. Daarbij horen de vorm *Laars* en de kleur *Laarzengeel* voor je avatar.
+- Ook bij vier andere badges hoort een **item dat niet te koop is**: het ligt meteen in je kast.
 - Wat het kind vroeger al deed, telt mee. Zonder dagdoel telt een dag van 20 minuten oefenen.
 
 ## Schermkleuren
