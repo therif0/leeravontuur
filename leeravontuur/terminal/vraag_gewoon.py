@@ -20,7 +20,7 @@ from ..kern.klad import analyseer
 from ..kern.modellen import Getallenlijn, Wijzerklok
 from ..kern.werkwijze import (KLAD_HINT, KLAD_NAKIJKEN, LEEG, LOF, MAAK_KLAD, MEER_HULP, NOG_EENS,
                               NOG_EENS_MAATJE, SPIEK_TIP, ander_voorbeeld, hint_voor, kop_fout, kop_goed,
-                              onleesbaar_voor, tip_titel, tip_zonder_nummer, zonder_verdwenen)
+                              onleesbaar_voor, tip_titel, tip_zonder_nummer, tweede_kans, zonder_verdwenen)
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .accentbalk import accentbalk
 from .invoer import _Meetvlak
@@ -186,7 +186,7 @@ class GewoneVraag:
             if not goed and tweede and eerste_fout is None:
                 # de tweede kans: een hulpje (als de denkfout herkend is) en de vraag om klad te maken
                 eerste_fout = t.buf.strip()
-                hulp = o.hint_bij_fout(v, d)
+                hulp = tweede_kans(o.hint_bij_fout(v, d))
                 if kb:
                     hulp += (MAAK_KLAD if not kb.regels else
                              KLAD_NAKIJKEN + (f" {analyse['eerste'][2]}" if analyse and analyse["eerste"] else ""))
@@ -365,7 +365,8 @@ class GewoneVraag:
             if meten:
                 fy += 1
             else:
-                mel = melding_regels(self.taal(t.melding), fw, max(1, min(I.MELDING_MAX, max_y - fy))) if t.melding and not in_klad else []  # voor de hint
+                mel = melding_regels(self.taal(t.melding), fw, max(1, min(I.MELDING_MAX, max_y - fy)),
+                                     t.melding_rol) if t.melding and not in_klad else []  # voor de hint
                 hint = hint_regels(hint_voor(v), fw)[:max(0, max_y - fy - max(1, len(mel)))]
                 fy = vak.melding_hint(s, fy, fx, mel, t.melding_rol, hint)  # de hint tot max_y (#86)
         else:

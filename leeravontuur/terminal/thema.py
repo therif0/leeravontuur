@@ -34,7 +34,7 @@ _WOORDSOORTEN_KLEURENBLIND = {
 # Frans (F1, docs/plan.md D2): het lidwoord in een kleur, zodat het geslacht mee onthouden wordt: le blauw, la rood,
 # l' en les een eigen kleur (die zeggen het geslacht niet). Het lidwoord staat er altijd bij (de kleur is een extra).
 FRANS_ROLLEN = ("fr_le", "fr_la", "fr_l")
-_FRANS = {"fr_le": ((75, "blauw"), -1, True), "fr_la": ((203, "rood"), -1, True), "fr_l": ((177, "magenta"), -1, True)}
+_FRANS = {"fr_le": ((75, "blauw"), -1, True), "fr_la": ((211, "rood"), -1, True), "fr_l": ((177, "magenta"), -1, True)}
 # kleurenblind: niet cyaan en oranje, dat zijn daar goed en fout
 _FRANS_KLEURENBLIND = {"fr_le": ((69, "blauw"), -1, True), "fr_la": ((213, "magenta"), -1, True),
                        "fr_l": ((229, "geel"), -1, True)}
@@ -43,17 +43,28 @@ ROLLEN = ("titel", "voet", "knop", "bold", "dim", "goed", "fout", "accent", "acc
           "cursor", "goedvak", "foutvak", "veld", "info", *ZINSDEEL_ROLLEN, *WOORDSOORT_ROLLEN, *VAK_ROLLEN,
           *FRANS_ROLLEN)
 
-# kleur = naam (8 kleuren) of (nummer bij 256 kleuren, naam bij 8 kleuren); -1 = achtergrond van de terminal
+# kleur = naam, of (nummer bij 256 kleuren, naam bij 8 kleuren); -1 = de achtergrond van het programma (_ACHTER).
+# Het programma tekent zijn eigen donkere achtergrond en kiest vaste nummers (vanaf 16) uit het 256-palet: de eerste 16
+# kleuren en de standaardkleuren kiest elke terminal zelf (een wit venster, groen op zwart …), en dan is een kleur niet
+# meer te lezen of betekent ze iets anders. Alleen "geen kleur" volgt de terminal. Elke rol haalt een contrast van
+# minstens 4,5 (WCAG AA, tests/test_contrast.py).
 _ZWART, _WIT = "zwart", "wit"
+_ACHTER, _TEKST = (233, "zwart"), (252, "wit")
+eigen_achtergrond = True   # False: de terminal is zelf al donker (terminal/achtergrond.py), dan laten we haar zoals ze is
+_VAST = {"zwart": 16, "wit": 255, "groen": 42, "rood": 203, "geel": 226, "cyaan": 38, "blauw": 75, "magenta": 177}
+# in elk thema: gewone tekst, gedimde tekst (nog goed te lezen) en de rand van een vak. rol: (tekst, achtergrond, vet)
+_GEWOON = {"": (_TEKST, -1, False), "bold": (_TEKST, -1, True), "veld": (_TEKST, -1, False),
+           "dim": ((247, "wit"), -1, False), "rand": ((243, "wit"), -1, False)}
 
 PALETTEN = {
     "standaard": {
+        **_GEWOON,
         "titel": ("zwart", "cyaan", False), "voet": ("zwart", "cyaan", False),
         "knop": ("cyaan", "zwart", True),
         "goed": ("groen", -1, True), "fout": ("rood", -1, True),
         "accent": ("geel", -1, True), "accent2": ("cyaan", -1, True),
         "cursor": ("zwart", "geel", False), "goedvak": ("zwart", "groen", False),
-        "foutvak": ("wit", "rood", True), "info": ("cyaan", -1, False),
+        "foutvak": ("wit", (160, "rood"), True), "info": ("cyaan", -1, False),
         "z_pv": ("zwart", (227, "geel"), False), "z_o": ("zwart", (117, "cyaan"), False),
         "z_lv": ("zwart", (120, "groen"), False), "z_mv": ("zwart", (213, "magenta"), False),
         "z_wwg": ("zwart", (215, "rood"), False), "z_nwg": ("zwart", (215, "rood"), False),
@@ -64,6 +75,7 @@ PALETTEN = {
     },
     # Okabe-Ito-kleuren: blauw en oranje blijven te onderscheiden bij rood-groen-kleurenblindheid
     "rood-groen": {
+        **_GEWOON,
         "titel": (_WIT, (25, "blauw"), True), "voet": (_WIT, (25, "blauw"), False),
         "knop": ((117, "cyaan"), "zwart", True),
         "goed": ((33, "cyaan"), -1, True), "fout": ((208, "geel"), -1, True),
@@ -71,7 +83,7 @@ PALETTEN = {
         "cursor": ("zwart", (255, "wit"), False), "goedvak": (_WIT, (25, "blauw"), True),
         "foutvak": ("zwart", (208, "geel"), False), "info": ((117, "cyaan"), -1, False),
         "z_pv": ("zwart", (227, "geel"), False), "z_o": ("zwart", (117, "cyaan"), False),
-        "z_lv": (_WIT, (36, "groen"), True), "z_mv": ("zwart", (175, "magenta"), False),
+        "z_lv": ("zwart", (36, "groen"), False), "z_mv": ("zwart", (175, "magenta"), False),
         "z_wwg": ("zwart", (214, "rood"), False), "z_nwg": ("zwart", (214, "rood"), False),
         "z_bwb": (_WIT, (25, "blauw"), True), **_WOORDSOORTEN_KLEURENBLIND, **_FRANS_KLEURENBLIND,
         "vraag": (_WIT, (236, "zwart"), True), "band": (_WIT, (236, "zwart"), False),  # oranje = fout hier
@@ -80,14 +92,15 @@ PALETTEN = {
     },
     # bij blauw-geel-kleurenblindheid blijven rood en blauwgroen goed te onderscheiden
     "blauw-geel": {
+        **_GEWOON,
         "titel": (_WIT, (124, "rood"), True), "voet": (_WIT, (124, "rood"), False),
         "knop": ((210, "rood"), "zwart", True),
-        "goed": ((37, "cyaan"), -1, True), "fout": ((160, "rood"), -1, True),
+        "goed": ((37, "cyaan"), -1, True), "fout": ((203, "rood"), -1, True),
         "accent": (_WIT, -1, True), "accent2": ((201, "magenta"), -1, True),
         "cursor": ("zwart", (255, "wit"), False), "goedvak": ("zwart", (37, "cyaan"), False),
         "foutvak": (_WIT, (160, "rood"), True), "info": ((37, "cyaan"), -1, False),
         "z_pv": ("zwart", (227, "geel"), False), "z_o": ("zwart", (117, "cyaan"), False),
-        "z_lv": (_WIT, (36, "groen"), True), "z_mv": ("zwart", (175, "magenta"), False),
+        "z_lv": ("zwart", (36, "groen"), False), "z_mv": ("zwart", (175, "magenta"), False),
         "z_wwg": ("zwart", (214, "rood"), False), "z_nwg": ("zwart", (214, "rood"), False),
         "z_bwb": (_WIT, (25, "blauw"), True), **_WOORDSOORTEN_KLEURENBLIND, **_FRANS_KLEURENBLIND,
         "vraag": (_WIT, (236, "zwart"), True), "band": (_WIT, (236, "zwart"), False),  # oranje = fout hier
@@ -95,6 +108,7 @@ PALETTEN = {
         "vraagzin": (_WIT, -1, True),  # oranje = fout hier
     },
     "contrast": {
+        **_GEWOON, "dim": ("wit", -1, False), "rand": ("wit", -1, False),
         "titel": ("zwart", "wit", False), "voet": ("zwart", "wit", False),
         "knop": ("wit", "zwart", True),
         "goed": ("wit", -1, True), "fout": ("wit", -1, True),
@@ -129,13 +143,11 @@ _ACHT = {"zwart": "COLOR_BLACK", "rood": "COLOR_RED", "groen": "COLOR_GREEN", "g
          "blauw": "COLOR_BLUE", "magenta": "COLOR_MAGENTA", "cyaan": "COLOR_CYAN", "wit": "COLOR_WHITE"}
 
 
-def _kleur(k, veel, standaard_achter):
-    if k == -1:
-        return standaard_achter
-    if isinstance(k, tuple):
-        nummer, naam = k
-        return nummer if veel else getattr(curses, _ACHT[naam])
-    return getattr(curses, _ACHT[k])
+def _kleur(k, veel):
+    if k == -1 and not eigen_achtergrond:
+        return -1
+    nummer, naam = _ACHTER if k == -1 else k if isinstance(k, tuple) else (_VAST[k], k)
+    return nummer if veel else getattr(curses, _ACHT[naam])
 
 
 def maak(naam, kleuren=True):
@@ -149,15 +161,18 @@ def maak(naam, kleuren=True):
         curses.start_color()
         _paren.clear()  # op Windows wist start_color() alle kleurparen: de pixels maken de hunne opnieuw
         try:
-            curses.use_default_colors()
-            achter = -1
+            curses.use_default_colors()  # "geen kleur" (later gekozen) volgt de terminal
         except curses.error:
-            achter = curses.COLOR_BLACK
+            pass
         veel = curses.COLORS >= 256
         attrs = dict(mono)
         for i, (rol, (vg, ag, vet)) in enumerate(PALETTEN.get(naam, PALETTEN["standaard"]).items(), 1):
-            curses.init_pair(i, _kleur(vg, veel, achter), _kleur(ag, veel, achter))
+            curses.init_pair(i, _kleur(vg, veel), _kleur(ag, veel))
             attrs[rol] = curses.color_pair(i) | (curses.A_BOLD if vet else 0)
+        attrs["veld"] |= curses.A_UNDERLINE
+        if not veel:  # 8 kleuren: geen grijs, dan dimt de terminal
+            attrs["dim"] |= curses.A_DIM
+            attrs["rand"] |= curses.A_DIM
         return attrs
     except curses.error:
         return mono
@@ -166,7 +181,7 @@ def maak(naam, kleuren=True):
 # ---- pixels (avatar) ------------------------------------------------------------
 # Kleurparen voor pixels worden pas gemaakt als ze nodig zijn, vanaf paarnummer _EERSTE.
 
-_EERSTE = 40  # na de kleurparen van het palet (0.55: 32 rollen met de woordsoorten erbij; een test bewaakt het)
+_EERSTE = 46  # na de kleurparen van het palet (een test bewaakt het)
 _paren = {}
 _ACHT_RGB = {"COLOR_BLACK": (0, 0, 0), "COLOR_RED": (205, 49, 49), "COLOR_GREEN": (13, 188, 121),
              "COLOR_YELLOW": (229, 229, 16), "COLOR_BLUE": (36, 114, 200), "COLOR_MAGENTA": (188, 63, 188),
@@ -213,10 +228,10 @@ PIXELROLLEN = {"vulling": "accent2", "rand": "accent", "lijn": ((240, "wit"),)}
 
 def _pixelkleur(rol, thema_naam, veel):
     if rol is None:
-        return -1
+        return _kleur(-1, veel)
     bron = PIXELROLLEN[rol]
     spec = bron[0] if isinstance(bron, tuple) else PALETTEN.get(thema_naam, PALETTEN["standaard"])[bron][0]
-    return _kleur(spec, veel, -1)
+    return _kleur(spec, veel)
 
 
 def _paar(voor, achter):
@@ -268,7 +283,7 @@ def pixel(voor, achter=None):
     """Curses-attribuut voor een halfblok met deze voorgrond- en achtergrondkleur ('#rrggbb' of None)."""
     try:
         omzet = _naar_256 if curses.COLORS >= 256 else _naar_8
-        return _paar(omzet(voor), omzet(achter) if achter else -1)
+        return _paar(omzet(voor), omzet(achter) if achter else _kleur(-1, curses.COLORS >= 256))
     except curses.error:
         return 0
 

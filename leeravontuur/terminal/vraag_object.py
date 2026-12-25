@@ -9,7 +9,7 @@ from . import digitaal as DG
 from . import indeling as I
 from . import tekens, vak
 from ..kern.werkwijze import (GEEN_TIPS, KORT_HULP, LOF, NOG_EENS, NOG_EENS_MAATJE, kop_fout, kop_goed,
-                              kop_onderweg)
+                              kop_onderweg, tweede_kans)
 from .scherm import HULP
 from .tekst import hint_regels, melding_regels, regels, uitleg_regels
 from .werkwijze import GEEN_TWEEDE_KANS, INVOER
@@ -95,7 +95,7 @@ class ObjectVraag:
                 self.leerstof.poging(goed, tip_gebruikt)
             if not goed and tweede and t.eerste_fout is None:  # de tweede kans (zoals _stel_gewoon)
                 t.eerste_fout = t.buf.strip()
-                self.kans_melding = o.hint_bij_fout(v, d) + NOG_EENS
+                self.kans_melding = tweede_kans(o.hint_bij_fout(v, d)) + NOG_EENS
                 t.gezicht, t.ballon = "denken", NOG_EENS_MAATJE
                 return
             t.goed = goed
@@ -176,7 +176,8 @@ class ObjectVraag:
             mx, mw, my = b.x + ob + 3, b.w - ob - 3, oy + (3 if onder - oy >= 8 else 0)
         else:
             mx, mw, my = b.x, b.w, onder + 1
-        mel = melding_regels(melding, mw, I.MELDING_NAAST_MAX if naast else I.MELDING_ONDER_MAX) if bezig and melding else []
+        mel = melding_regels(melding, mw, I.MELDING_NAAST_MAX if naast else I.MELDING_ONDER_MAX,
+                             melding_rol) if bezig and melding else []
         hint = hint_regels(obj.hint, mw) if bezig else []  # de hele hint (#86)
         grens = onder if naast else links.onder - 1 - tip_h  # de onderrand van Vraag, dan Tip (minstens 3 rijen)
         tussen = max(1, len(mel))  # een rij voor de melding, ook als er (nog) geen is

@@ -13,7 +13,7 @@ import curses
 import textwrap
 
 from ..kern.getal import fmt, lees_getal
-from ..kern.werkwijze import GEEN_GETAL, LEEG, bewaard_tekst
+from ..kern.werkwijze import GEEN_GETAL, LEEG, bewaard_tekst, met_symbool
 from ..kern.wiskunde import eenheden as E
 from .invoer import Plaats
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP
@@ -107,7 +107,7 @@ class EenheidInvoer(_Maat):
                 yy = self.regels(s, y + 3, [("Tip: " + E.regel_uitleg(v)[0], "accent"),
                                             ("Nog hulp nodig? Druk nog eens F1: de leerstof.", "dim")])
             else:
-                yy = self.regels(s, y + 3, [(self.melding, "fout")])
+                yy = self.regels(s, y + 3, [(met_symbool(self.melding, "fout"), "fout")])
             s.put(max(y + 6, yy + 1), x, "Kommagetal? Gebruik een komma: 0,25", "dim")
             s.cursor(True, y, vx + 1 + len(self.buf))
         elif not self.uitleg_na:  # zonder hulp (later een examen): niet zeggen of het juist was
@@ -232,7 +232,7 @@ class TabelInvoer(_Maat):
                 else:
                     tekst = f"Aflezen: {gelezen}, maar bij {plek} hoort geen eenheid."
                 s.put(ya + g, self.x0, tekst, "accent2")
-            self.regels(s, ya + g + 1, [(self.melding, "fout")])
+            self.regels(s, ya + g + 1, [(met_symbool(self.melding, "fout"), "fout")])
             if self.pos < n:
                 s.cursor(True, ty + 2 + kop_hoogte, tx + 1 + self.pos * (cw + 1) + cw // 2)
             else:

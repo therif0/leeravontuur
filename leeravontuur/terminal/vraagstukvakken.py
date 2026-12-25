@@ -23,7 +23,7 @@ from . import werkwoord as WW
 from . import woordsoorten as WS
 from . import zinsdelen as ZD
 from ..kern import verhaal as V
-from ..kern.werkwijze import (GEEN_TIPS, KORT_HULP, LOF, hoofdletter, kop_fout, kop_goed, tip_titel,
+from ..kern.werkwijze import (GEEN_TIPS, KORT_HULP, LOF, hoofdletter, kop_fout, kop_goed, met_symbool, tip_titel,
                               tip_zonder_nummer)
 from ..kern.wiskunde import vraagstukken as VS
 from .indeling import Rechthoek
@@ -258,7 +258,7 @@ class VraagstukVakken:
     @staticmethod
     def klad_melding(obj, klad_w):
         """De melding van Oplossen, afgebroken op de breedte van het vak Klad (de rand en een spatie aan elke kant)."""
-        return regels(obj.melding, klad_w - 4) if obj.melding else []
+        return regels(met_symbool(obj.melding, obj.melding_rol), klad_w - 4) if obj.melding else []
 
     def vraagstuk_tip(self, obj, spiek):
         """Wat in het vak Tip komt: (titel, knop in de rand, tekst, rol); de tips van het vraagstuk, "Tip n van 4"."""

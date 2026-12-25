@@ -532,7 +532,7 @@ class Ouderdeel:
                 s.put(y, 19, f"  {tekst} ", "cursor" if nr == sel else "")
                 s.zones.voeg(y, 4, 1, w - 6, ("kies", nr))
             if top + zicht < len(lijst):
-                s.put(4 + zicht, 4, f"▼ nog {len(lijst) - top - zicht} (↓ of het wieltje)", "dim")
+                s.in_de_rand("▼ meer")
             s.put(h - 3, 4, melding, "goed" if melding.startswith("✔") else "info")
             k = s.toets()
             melding = ""

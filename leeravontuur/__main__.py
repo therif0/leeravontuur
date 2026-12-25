@@ -239,8 +239,10 @@ def speel(opslag, voorrang, args, demo=False):
     import curses
 
     from .kern import foutlog
+    from .terminal import achtergrond, thema
     from .terminal.app import App
     houder = {}
+    thema.eigen_achtergrond = not achtergrond.is_donker(achtergrond.vraag())   # vóór curses: dan zijn de toetsen van ons
 
     def draai(win):
         houder["app"] = app = App(win, opslag, voorrang, demo=demo)
