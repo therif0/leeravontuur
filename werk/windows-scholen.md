@@ -3,7 +3,7 @@
 **Status:** geparkeerd tot 1.90 (de ontwikkelaar, 25/12/2026): alles rond installeren komt samen, later. Dan eerst de test op een echte
 Windows-computer, de keuzes hieronder, en "actie".
 
-**Hoort er ook bij:** de snelkoppeling in het startmenu van Linux, die zelf niets bijwerkt (therif0/leeravontuur#340). Een AppImage raadt Claude af:
+**Hoort er ook bij:** de snelkoppeling in het startmenu van Linux, die zelf niets bijwerkt (therif0/Zevenmijl#340). Een AppImage raadt Claude af:
 Zevenmijl draait in een terminal, en die zit er niet in.
 
 ## Waarom

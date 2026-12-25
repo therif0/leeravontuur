@@ -1,8 +1,8 @@
 # Klanken, letters en het alfabet
 
 **Status:** deels gebouwd: *Alfabetisch ordenen* en *Woordenboek* (L3–L4) in T11 · 0.65.0, het onderwerp Alfabet en
-woordenboek (therif0/leeravontuur#160). Open: L1–L2 (klinkers, kort en lang, tweetekenklinkers, het alfabet), geparkeerd
-in therif0/leeravontuur#142.
+woordenboek (therif0/Zevenmijl#160). Open: L1–L2 (klinkers, kort en lang, tweetekenklinkers, het alfabet), geparkeerd
+in therif0/Zevenmijl#142.
 **Vak › domein:** Taal › Spelling (grijs) · **Leerjaren:** L1–L3 · **Op.stap:** Taalsysteem › Klanken; Spelling
 (klank-tekenkoppeling, alfabet, alfabetisch ordenen) · **Minimumdoelen:** 4-1.4.7 (klanken), 4-1.4.8 (klank-teken-
 koppeling, alfabetisch principe)
