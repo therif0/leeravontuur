@@ -7,6 +7,7 @@ from types import SimpleNamespace
 from unittest import mock
 
 from leeravontuur.kern import catalogus, les as L
+from leeravontuur.kern.getal import lees_getal
 from leeravontuur.kern.klad import lees_regel
 from leeravontuur.kern.leerjaren import LEERJAREN
 from leeravontuur.kern.wiskunde.hoofdrekenen import SPLITSEN
@@ -15,6 +16,17 @@ from leeravontuur.terminal.navigatie import ALLES_OP_1_BLAD
 from leeravontuur.terminal.scherm import HULP, TAB
 from leeravontuur.terminal.schermen import les as schermles
 from test_schermen import ESC, OK, Basis, hm
+
+def antwoord_klopt(test, o, vb):
+    """De laatste regel is het antwoord van de vraag, en elke regel is evenveel als wat ervoor staat."""
+    slot = vb.regels[-1].getal
+    antwoord = lees_getal(slot) if vb.vraag.invoer == "duur" else o.lees_vraag(vb.vraag, slot)     # 135 min = 2 u 15 min: in minuten
+    test.assertEqual(getattr(antwoord, "waarde", antwoord), vb.vraag.antwoord, vb.regels[-1])
+    som = ""
+    for r in vb.regels[1:]:
+        som = f"{som} {r.tekst}".strip() if r.tekst.startswith("=") else r.tekst
+        test.assertIsNot(lees_regel(som).juist, False, som)
+
 
 MET_LES = [o for o in catalogus.ONDERWERPEN.values() if o.les]
 
@@ -68,12 +80,7 @@ class TestKern(unittest.TestCase):
                 for r in regels[1:]:
                     self.assertEqual(r.kijk_na(r.getal), "", r.tekst)
                     self.assertEqual(r.kijk_na("7777"), L.KIJK_ERBOVEN)
-                antwoord = o.lees_vraag(vb.vraag, regels[-1].getal)
-                self.assertEqual(getattr(antwoord, "waarde", antwoord), vb.vraag.antwoord, regels[-1])
-                som = ""
-                for r in regels[1:]:                                    # elke regel is evenveel als wat ervoor staat
-                    som = f"{som} {r.tekst}".strip() if r.tekst.startswith("=") else r.tekst
-                    self.assertIsNot(lees_regel(som).juist, False, som)
+                antwoord_klopt(self, o, vb)
 
     def test_het_gat_is_nieuw_in_zijn_regel(self):
         """91 : 7 = 70 : 7 + __ : 7: het gat is de 21, niet de 7 die er al stond."""
@@ -160,31 +167,84 @@ class TestKern(unittest.TestCase):
 
 class TestSpelen(unittest.TestCase):
     """Speel (1.55.0): het kind verandert zelf een getal."""
-    MET_SPEEL = [(o, jaar, soort, vb) for o in MET_LES for jaar in LEERJAREN for soort, _, _ in L.soorten(o, jaar)
-                 for vb in [L.voorbeeld(o, soort, jaar, rng=random.Random(4))] if L.speelt(o, vb, jaar)]
+    @staticmethod
+    def beurten():
+        """(onderwerp, leerjaar, les, Voorbeeld): elke soort vraag van elke les in elk leerjaar."""
+        for o in MET_LES:
+            for jaar in LEERJAREN:
+                for soort, _, _ in L.soorten(o, jaar):
+                    vb = None
+                    for i in range(len(soort) if isinstance(soort, tuple) else 1):
+                        vb = L.voorbeeld(o, soort, jaar, vb, random.Random(i + 4))
+                        yield o, jaar, soort, vb
 
-    def test_wie_speelt(self):
-        """Eerst alleen Slim × en :, maar daar wel elke les."""
-        self.assertEqual({o.id for o, *_ in self.MET_SPEEL}, {SPLITSEN.id})
-        for jaar in LEERJAREN:
-            self.assertEqual({s for _, j, s, _ in self.MET_SPEEL if j == jaar}, {s for s, _, _ in L.soorten(SPLITSEN, jaar)})
+    @staticmethod
+    def waarden(d, n=12):
+        return [*d.waarden[::max(1, len(d.waarden) // n)], d.waarden[-1]]
+
+    def test_elke_les_speelt(self):
+        """Sinds 1.57.0 bij alle 12 onderwerpen, en vanaf elk voorbeeld: wat er staat, is altijd een van de waarden."""
+        for o in MET_LES:
+            for jaar in LEERJAREN:
+                for soort, _, _ in L.soorten(o, jaar):
+                    p, rng = o.parameters(o.jaar_voor(jaar)), random.Random(4)
+                    for lid in (soort if isinstance(soort, tuple) else (soort,)):
+                        if lid in o.les_soorten(p):
+                            for _ in range(250):
+                                v = o.maak(jaar, rng=rng, data=o.les_data(lid))
+                                for d in o.les_speel(v, p)[1]:
+                                    self.assertIn(d.nu, d.waarden, v.tekst)
 
     def test_elke_waarde_geeft_een_voorbeeld_dat_klopt(self):
-        for o, jaar, soort, vb in self.MET_SPEEL:
-            sp = L.Spelen(o, vb, jaar)
+        for o, jaar, soort, vb in self.beurten():
+            sp, leden = L.Spelen(o, vb, jaar), soort if isinstance(soort, tuple) else (soort,)
+            self.assertTrue(any(len(d.waarden) > 1 for d in sp.draaien), vb.vraag.tekst)
             for i, d in enumerate(sp.draaien):
-                self.assertGreater(len(d.waarden), 1)
-                self.assertIn(d.nu, d.waarden)
-                for w in d.waarden[::max(1, len(d.waarden) // 25)]:
+                self.assertEqual(d.vraag(d.nu).tekst, vb.vraag.tekst)   # dezelfde waarde geeft dezelfde vraag
+                for w in self.waarden(d):
                     v = d.vraag(w)
-                    self.assertEqual(o.les_soort(v), soort)
-                    self.assertIs(lees_regel(f"{v.tekst} {v.verwacht}".replace(".", "")).juist, True, v.tekst)
-                    v.leerjaar = jaar
-                    anders = L.Spelen(o, L.Voorbeeld(v, L._regels(o, v)), jaar)
-                    self.assertEqual(anders.draaien[i].nu, w)           # de vraag heeft echt dat getal
-                    self.assertEqual(len(anders.plaatsen), len(sp.draaien))
-                    for ander in anders.draaien:                        # en van daaruit kan het kind verder
-                        self.assertIn(ander.nu, ander.waarden)
+                    with self.subTest(o=o.id, jaar=jaar, van=vb.vraag.tekst, naar=v.tekst):
+                        self.assertIn(o.les_soort(v), leden)
+                        v.leerjaar = jaar
+                        nieuw = L.Voorbeeld(v, L._regels(o, v))
+                        antwoord_klopt(self, o, nieuw)
+                        anders = L.Spelen(o, nieuw, jaar)
+                        self.assertEqual(anders.draaien[i].nu, w)       # de vraag heeft echt dat getal
+                        self.assertEqual(len(anders.draaien), len(sp.draaien))
+                        for ander in anders.draaien:                    # en van daaruit kan het kind verder
+                            self.assertIn(ander.nu, ander.waarden)
+
+    def test_een_tekening_blijft(self):
+        """Een getal dat niet in de tekening past, wordt overgeslagen: anders verspringt het hele scherm."""
+        for o, jaar, _, vb in self.beurten():
+            if vb.tekening:
+                sp, rng = L.Spelen(o, vb, jaar), random.Random(1)
+                for _ in range(25):
+                    sp.kies(rng.randrange(9))
+                    vorige, d = sp.voorbeeld, sp.draaien[sp.nu]
+                    stap = rng.choice((1, -1, 10, -10))
+                    if sp.draai(stap):
+                        self.assertNotEqual(sp.voorbeeld.vraag.sleutel, vorige.vraag.sleutel)
+                        nu = sp.draaien[sp.nu].nu                       # altijd in de richting van de toets
+                        self.assertGreater((d.waarden.index(nu) - d.waarden.index(d.nu)) * stap, 0)
+                    self.assertIsNotNone(sp.voorbeeld.tekening, sp.voorbeeld.vraag.tekst)
+
+    def test_een_woord_en_een_getal_dat_blijft(self):
+        """Het drievoud, een zeshoek en maart kan je ook veranderen. π = 3,14 en het derde getal van 74 − 28 = 76 − … niet."""
+        for oid, soort, jaar, i, stap, juist in (
+                ("hoofdrekenen.dubbelhelft", "voud", "5", 0, 100, "tienvoud"), ("meetkunde.formules", "veelhoek_omtrek", "6", 0, 100, "tienhoek"),
+                ("eenheden.tijd", "kalender", "5", 1, 100, "december"), ("meetkunde.formules", ("cirkel_omtrek", "cirkel_opp"), "6", 0, 100, "π = 3,14"),
+                ("hoofdrekenen.plusmin", "gelijk_verschil", "5", 1, 100, "− 199 =")):
+            o = catalogus.ONDERWERPEN["wiskunde." + oid]
+            sp = L.Spelen(o, L.voorbeeld(o, soort, jaar, rng=random.Random(2)), jaar)
+            sp.kies(i)
+            sp.draai(stap)
+            self.assertIn(juist, sp.voorbeeld.vraag.tekst)
+
+    def test_dichtste(self):
+        for rij in (range(4, 50, 6), range(3, 4), range(-20, 20)):
+            for w in range(-30, 70):
+                self.assertEqual(L.dichtste(rij, w), L.dichtste(list(rij), w), (rij, w))
 
     def test_draaien_en_wat_verandert(self):
         v = SPLITSEN._vraag("deel_splitsen", 91, 7)
@@ -278,23 +338,24 @@ class TestScherm(Basis):
                 self.assertIn(knop, laatste, toetsen)
 
     def test_speel_alleen_waar_het_kan(self):
-        scherm, _ = self.speel([*self.NAAR, "1", "1", "s"])               # Optellen en aftrekken
+        with mock.patch.object(type(SPLITSEN), "les_speel", return_value=None):
+            scherm, _ = self.les(["s"])
         self.assertIn("┤ Kijk ├", scherm.laatste)
         self.assertNotIn("speel", scherm.laatste)
 
     def test_speel_past_op_het_kleinste_scherm(self):
-        for o, jaar, soort, vb in TestSpelen.MET_SPEEL:
+        for o, jaar, _, vb in TestSpelen.beurten():
             sp = L.Spelen(o, vb, jaar)
             self.assertLessEqual(len(sp.zoek), 108)
             for d in sp.draaien:
-                for w in d.waarden[::max(1, len(d.waarden) // 25)]:
+                for w in TestSpelen.waarden(d):
                     v = d.vraag(w)
                     v.leerjaar = jaar
                     rr = L._regels(o, v)
+                    self.assertLessEqual(len(rr[0].tekst), 108)         # de vraag staat op één regel, met pijltjes erboven en eronder
                     self.assertLessEqual(5 + schermles.RIJ_H * len(rr), 28)
-                    if o.les_soort(v) in o.les_getekend:
-                        self.assertIsNotNone(o.les_tekening(v), v.tekst)
-                        self.assertLess(max(len(r.tekst) for r in rr) + 7, schermles.TEKENING_X)
+                    if vb.tekening and o.les_tekening(v):
+                        self.assertLess(max(len(r.tekst) for r in rr[1:]) + 7, schermles.TEKENING_X, rr)
 
     def test_andere_getallen_en_oefenen(self):
         scherm, _ = self.les(["n"])

@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.57.0 — Speel bij alle 12 onderwerpen
+- ***Speel* werkt nu bij elke les met *Kijk* en *Probeer*:** ook bij Optellen en aftrekken, Verdubbelen en halveren, de breuken, procenten, korting en btw, tijd, geld, snelheid,
+  formules en schaal. Kies de les in de Leerstof en druk op `S`.
+- **In een verhaaltje verander je elk getal dat telt:** de prijs, de korting, het uur, de lengte. Bij een breuk apart de teller en de noemer. Soms ook een woord: het *drievoud*, een
+  *zeshoek*, de maand *maart*.
+- Bovenaan staat bij elke les iets anders om te zoeken, bv. *vind 2 rechthoeken met dezelfde oppervlakte*. Het wordt niet nagekeken.
+- Heeft een les een tekening, dan blijft ze staan en verandert ze mee.
+
 ## 1.56.2 — Twee foutjes weg
 - **Windows:** het vinkje bij *juist* was paars en plakte aan het volgende woord. Nu is het gewoon groen, met een spatie erna.
 - **Linux:** wie Zevenmijl via het startmenu start, krijgt voortaan ook de nieuwste versie. Voer daarvoor nog één keer `python3 leeravontuur.py --snelkoppeling` uit.

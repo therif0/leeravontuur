@@ -705,8 +705,10 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   `Regel.uitleg`. `Invullen` kijkt na, en zet een ? in een latere regel voor een getal dat het kind nog zoekt (`rond_gat`). `terminal/schermen/les.py` tekent. Geen `Sessie`: het is geen oefening, er
   wordt niets bewaard. `curriculum.Onderwerp.leerstof(app, kr)` opent de les of het blad; ze geeft True als het kind wil oefenen, en wie ze opende,
   start dan de reeks. Een onderwerp erbij = `les` invullen; elke soort moet een `oplossing` hebben (`tests/test_les.py`).
-- **Speel in de Leerstof** (1.55.0): een onderwerp met `Onderwerp.les_speel` geeft per getal in de vraag een `les.Draai`: de waarden, de waarde van nu, en hoe
-  je de vraag met een andere waarde maakt. Alleen waarden die uitkomen; past het andere getal er niet meer bij, dan schuift het mee (`les.dichtste`). `les.Spelen`
+- **Speel in de Leerstof** (1.55.0, sinds 1.57.0 bij elke les): een onderwerp met `Onderwerp.les_speel` geeft per getal dat kan veranderen een `les.Draai`: de waarden, de waarde van nu, en hoe
+  je de vraag met een andere waarde maakt. Alleen waarden die uitkomen; past het andere getal er niet meer bij, dan schuift het mee (`les.dichtste`). `Draai.tekst` =
+  hoe het in de vraag staat (`9.15 u`, `drievoud`); zo vindt `Spelen` de plaats, en blijven andere getallen (π = 3,14) staan. Een onderwerp maakt zijn vraag in een eigen functie
+  (`_som`, `_vraag`, …): `maak_met` kiest de getallen, *Speel* geeft ze zelf. Een voorbeeld met een tekening houdt ze: `draai` slaat over wat er niet in past. `les.Spelen`
   maakt het voorbeeld opnieuw en zegt welke getallen veranderden. De knop `S` staat er alleen waar het kan (`les.speelt`). `Tekening.speel` = welke tekening meeverandert.
 - **Tekeningen in Kijk en Probeer** (1.50.0, 1.51.0): `kern/tekeningen/`, een recept per les (`getallen.py`, `delen.py`, `meten.py`, `vormen.py`) op een `Raster`
   van 66 × 14 vakjes (teken, kleurnaam, achtergrond; `basis.py`). `Onderwerp.les_getekend` noemt de soorten en `les_tekening(v)` geeft het recept, of None als

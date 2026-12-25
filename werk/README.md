@@ -50,7 +50,7 @@ bouwen, op hun gewone plaats.
 | [toetsen.md](toetsen.md) | in aanbouw (E1 tot E3 klaar): overhoring, toets en examen; de volgende fasen na elkaar |
 | [licentie.md](licentie.md) | gebouwd en uitgeschakeld (0.28.1–0.29.1): tijdslicenties en de demo; **open:** aanzetten en gebouwde versies per systeem |
 | [licentietekst.md](licentietekst.md) | de uitgewerkte licentietekst (de ontwikkelaar, 7/12); staat nog niet in `LICENSE` |
-| [leerstof.md](leerstof.md) | in aanbouw: fase 1 gebouwd in 1.35.0 (*Kijk* en *Probeer* in het menu Leerstof); fase 2 in 1.39.0 (de leerstof naast een vraag vervaagt), sinds 1.54.0 bij alle 12 onderwerpen; fase 4 in 1.55.0 (*Speel*, bij één onderwerp) |
+| [leerstof.md](leerstof.md) | in aanbouw: fase 1 gebouwd in 1.35.0 (*Kijk* en *Probeer* in het menu Leerstof); fase 2 in 1.39.0 (de leerstof naast een vraag vervaagt), sinds 1.54.0 bij alle 12 onderwerpen; fase 4 (*Speel*) in 1.55.0, sinds 1.57.0 bij alle 12 onderwerpen |
 | [afdrukken.md](afdrukken.md) | in aanbouw: fase 1 (het blad) gebouwd in 1.40.0, fase 2a (klok, getallenlijn, breuken) in 1.41.0, fase 2b (roosters en kaarten) in 1.42.0, fase 2c (alle andere tekeningen) in 1.43.0, fase 3 (*Verfijnen*, de kop) in 1.44.0, het logo in 1.45.0, toetsen in 1.46.0, de noodmap in 1.47.0; alleen *Resultaten invoeren* is nog open (geparkeerd) |
 | [ouder-en-leraar.md](ouder-en-leraar.md) | voorstel (24/12): wie ziet wat in het rapport? Wacht op 4 antwoorden |
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de ontwikkelaar) |

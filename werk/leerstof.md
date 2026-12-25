@@ -1,13 +1,13 @@
 # Leerstof: zelf proberen, en hulp die vervaagt
 
 **Status:** in aanbouw ("actie" voor fase 1 op 23/12/2026, voor fase 2 op 24/12/2026, voor *Kijk* en *Probeer* bij de andere 11 onderwerpen op 24/12/2026,
-voor het vervagen bij de andere 11 en voor *Speel* op 25/12/2026).
+voor het vervagen bij de andere 11, voor *Speel* en voor *Speel* bij de andere 11 op 25/12/2026).
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** *Kijk* en *Probeer* zijn gebouwd voor alle 12 onderwerpen (1.35.0 en 1.50.0), 15 lessen met een tekening die beweegt
   en oplicht (1.51.0). Fase 2 en 3 (vervagen) draaien bij alle 12 onderwerpen (1.39.0 en 1.54.0): het testkind deed het heel goed met *Slim × en :*.
-  Fase 4, *Speel* (1.55.0), eerst alleen bij *Slim × en : (splitsen)*. **Gestopt:** kijken wat het testkind ermee doet.
-- **Daarna:** "actie" vragen voor *Speel* bij de andere 11, of voor fase 5.
+  Fase 4, *Speel*, bij *Slim × en : (splitsen)* (1.55.0) en bij de andere 11 (1.57.0). **Gestopt:** kijken wat het testkind ermee doet.
+- **Daarna:** "actie" vragen voor fase 5.
 - **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/tekeningen/`, `terminal/tekening.py`,
   `Onderwerp.les_tekening` (de tekeningen); `kern/vervagen.py`, `Onderwerp.steun` (fase 2);
   `tests/test_les.py`, `tests/test_tekeningen.py`, `tests/test_vervagen.py`.
@@ -150,6 +150,15 @@ De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zo
   - Bovenaan staat één ding om te zoeken. Er is geen antwoord en geen controle.
   - *Kijk* en *Probeer* houden hun eigen getallen: anders verklapt *Speel* een gat.
 
+## Speel bij de andere 11: gebouwd (1.57.0)
+- Kleine keuzes:
+  - Elk getal dat in de vraag telt, kan veranderen. Bij een breuk zijn de teller en de noemer elk een getal. Een woord kan ook: *drievoud*, *zeshoek*, *maart*.
+  - De getallen blijven in de grenzen van het leerjaar, en elke uitkomst is een getal dat ook in een oefening kan komen.
+  - Wat blijft staan als een ander getal verandert, hoort bij de les: bij *naar de kaart* blijft de weg in het echt, bij *hoe snel* de afstand, bij *zoek het hele getal* het deel.
+  - Een breuk staat altijd in haar eenvoudigste vorm (behalve bij *zelfde noemer*): anders staat er iets anders dan het kind koos.
+  - Een voorwerp verandert niet mee met de prijs: de prijs blijft er een die bij dat voorwerp past.
+  - Een les met een tekening houdt haar tekening: een getal dat er niet in past, wordt overgeslagen.
+
 ## Kijk en Probeer voor de andere 11: gebouwd (1.50.0)
 - Kleine keuzes:
   - Hoogstens 9 lessen per onderwerp: soorten die op elkaar lijken, delen een les en wisselen af (bij *Formules* bv. balk, kubus en cilinder).
@@ -167,7 +176,7 @@ De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zo
 1. ✔ **Kijk en Probeer** in het menu, eerst bij *Slim × en : (splitsen)*, dan bij de andere 11 onderwerpen van Wiskunde.
 2. ✔ **Vervagen, als proef:** bij *Slim × en : (splitsen)*. Het testkind gebruikt het een week.
 3. ✔ **Vervagen** bij de andere 11 (1.54.0).
-4. ✔ **Speel**, eerst voor *Slim × en : (splitsen)* (1.55.0). Daarna de andere 11.
+4. ✔ **Speel**, eerst voor *Slim × en : (splitsen)* (1.55.0), dan de andere 11 (1.57.0).
 5. **De rest van Wiskunde, Taal en Frans:** eerst per soort leerstof een vorm kiezen.
 
 Na elke fase: stoppen, en kijken wat het testkind ermee doet.

@@ -10,7 +10,7 @@ import re
 from dataclasses import dataclass, field
 from fractions import Fraction
 
-from .getal import lees_breuk, lees_getal
+from .getal import fmt, lees_breuk, lees_getal
 from .klad import lees_regel
 from .leerjaren import LEERJAREN
 from .werkwijze import LEEG, NOG_NIET
@@ -23,6 +23,11 @@ KIJK_ERBOVEN = NOG_NIET + " Kijk naar de regel erboven."
 EENVOUDIGER = "Dat is evenveel, maar het kan eenvoudiger."
 ALLES_JUIST = "Alles klopt!"
 ZO_KLOPT_HET = "Zo klopt het. Probeer het nu eens met andere getallen."
+
+
+def _los(tekst):
+    """Zoekt dit getal, maar niet als stuk van een ander: niet de 5 van 25 of van 5,5."""
+    return re.compile(rf"(?<![\d,]){re.escape(str(tekst))}(?![\d]|,\d)")
 
 
 @dataclass(frozen=True)
@@ -85,7 +90,7 @@ class Voorbeeld:
                     continue
                 stuk = Licht(*r.gat, deel, True)
             else:       # het hele getal: niet de 5 van 25 of van 5,5
-                m = re.compile(rf"(?<![\d,]){re.escape(str(tekst))}(?![\d]|,\d)").search(r.tekst, vanaf)
+                m = _los(tekst).search(r.tekst, vanaf)
                 if not m:
                     continue
                 stuk = Licht(*m.span(), deel)
@@ -193,14 +198,23 @@ class Invullen:
 
 @dataclass(frozen=True)
 class Draai:
-    """Een getal in de vraag dat het kind bij Speel verandert. Een onderwerp geeft alleen waarden die uitkomen."""
-    waarden: tuple      # van klein naar groot
+    """Een getal (of een woord: drievoud, maart) in de vraag dat het kind bij Speel verandert. Een onderwerp geeft alleen
+    waarden die uitkomen."""
+    waarden: object     # een rij van klein naar groot
     nu: object          # de waarde die er staat
     vraag: object       # waarde -> de vraag met dat getal; de andere getallen mogen meeschuiven, zodat ze blijft uitkomen
+    tekst: str = ""     # hoe het in de vraag staat (9.15 u, drievoud); leeg = het getal zelf
+
+    @property
+    def staat(self):
+        return self.tekst or fmt(self.nu)
 
 
 def dichtste(waarden, w):
     """De waarde die het dichtst bij w ligt (de kleinste bij gelijke afstand)."""
+    if isinstance(waarden, range):      # soms een miljoen getallen: alleen de twee buren bekijken
+        i = max(0, min(len(waarden) - 1, int((w - waarden.start) // waarden.step)))
+        waarden = waarden[i:i + 2]
     return min(waarden, key=lambda x: (abs(x - w), x))
 
 
@@ -215,24 +229,31 @@ class Spelen:
     def _zet(self, voorbeeld):
         self.voorbeeld = voorbeeld
         self.zoek, self.draaien = self.o.les_speel(voorbeeld.vraag, self.o.parameters(self.leerjaar))
-        self.plaatsen = [m.span() for m in _GETAL.finditer(voorbeeld.regels[0].tekst)][:len(self.draaien)]
+        self.plaatsen, vanaf = [], 0      # (begin, einde) in de vraag; een ander getal in de vraag (π = 3,14) blijft zoals het is
+        for d in self.draaien:
+            self.plaatsen.append(_los(d.staat).search(voorbeeld.regels[0].tekst, vanaf).span())
+            vanaf = self.plaatsen[-1][1]
 
     def kies(self, i):
         self.nu = i % len(self.draaien)
 
     def draai(self, stap):
-        """Zoveel waarden verder of terug, tot het einde. Geeft of er iets veranderde."""
+        """Zoveel waarden verder of terug, tot het einde. Geeft of er iets veranderde. Een voorbeeld met een tekening houdt ze:
+        een waarde die er niet in past, slaat hij over."""
         d = self.draaien[self.nu]
-        i = d.waarden.index(d.nu)
+        i, kant = d.waarden.index(d.nu), 1 if stap > 0 else -1
         naar = max(0, min(len(d.waarden) - 1, i + stap))
-        if naar == i:
-            return False
-        v = d.vraag(d.waarden[naar])
-        v.leerjaar = self.leerjaar
-        tekening = self.o.les_tekening(v) if self.o.les_soort(v) in self.o.les_getekend else None
-        self.vorige = self.voorbeeld
-        self._zet(Voorbeeld(v, _regels(self.o, v, tekening), tekening))
-        return True
+        for j in (*range(naar, len(d.waarden) if stap > 0 else -1, kant), *range(naar - kant, i, -kant)):
+            if j == i:
+                break
+            v = d.vraag(d.waarden[j])
+            v.leerjaar = self.leerjaar
+            tekening = self.o.les_tekening(v) if self.o.les_soort(v) in self.o.les_getekend else None
+            if tekening or not self.voorbeeld.tekening:
+                self.vorige = self.voorbeeld
+                self._zet(Voorbeeld(v, _regels(self.o, v, tekening), tekening))
+                return True
+        return False
 
     def veranderd(self, i):
         """[(begin, einde)] van de getallen in regel i die door de laatste draai anders werden."""

@@ -3,7 +3,12 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.56.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.57.0.
+
+## 0af. Nieuw in 1.57.0: Speel bij alle 12 onderwerpen (± 10 minuten, met het kind)
+- [ ] Leerstof › Wiskunde, en daar `S` bij *Breuk van een getal*, *Korting en btw*, *Tijd* en *Formules*. Vindt het kind elk getal dat het kan veranderen?
+- [ ] Verandert het bij een breuk de teller én de noemer? Zegt het zelf wat er dan gebeurt?
+- [ ] Zijn de vragen bovenaan (*Zoek eens: …*) duidelijk, en niet te makkelijk of te moeilijk?
 
 ## 0ae. Nieuw in 1.56.0: het eiland (elke dag 2 minuten, met het kind)
 - [ ] Laat het kind gewoon een reeks maken en zeg niets. Ziet het zelf de regel over de nieuwe bladzijde, en vindt het `D`?
