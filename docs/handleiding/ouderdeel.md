@@ -13,8 +13,8 @@ na 3 keer fout stopt het. Het wachtwoord wordt veilig bewaard (niet als gewone t
 
 ![Het wachtwoord](beelden/ouder-wachtwoord.svg)
 
-Vergeten? Op Windows wis je het zelf met het startvenster: zie [Problemen oplossen](problemen-oplossen.md#het-wachtwoord-van-het-deel-ouderleraar-vergeten).
-Op Linux start je het programma met `python3 leeravontuur.py --wachtwoord-vergeten`. Het toont een **vraagcode**
+Vergeten? Als beheerder van de computer wis je het zelf met het startvenster: zie [Problemen oplossen](problemen-oplossen.md#het-wachtwoord-van-het-deel-ouderleraar-vergeten).
+Lukt dat niet, start het programma dan met `python3 leeravontuur.py --wachtwoord-vergeten`. Het toont een **vraagcode**
 (`HV-…`). Mail die naar **hallo@zevenmijl.be**; je krijgt een **ontgrendelcode** terug (`HO1-…`). Start opnieuw met
 `--wachtwoord-vergeten` (de vraagcode blijft dezelfde) en plak de ontgrendelcode: het wachtwoord wordt gewist, de
 gegevens van de kinderen blijven bewaard. De volgende keer kies je een nieuw. Zo kan een kind het wachtwoord niet zelf

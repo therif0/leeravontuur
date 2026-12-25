@@ -2,7 +2,6 @@
 
 import argparse
 import os
-import shutil
 import sys
 from pathlib import Path
 
@@ -36,6 +35,7 @@ def maak_parser():
     p.add_argument("--licentie", metavar="BESTAND",
                    help="een licentiesleutel uit dit bestand invoeren en tonen of ze geldig is")
     p.add_argument("--snelkoppeling", action="store_true", help=f"snelkoppelingen in het menu maken: {NAAM} en {NAAM_TOETSEN} (Linux)")
+    p.add_argument("--startvenster", action="store_true", help=argparse.SUPPRESS)    # zevenmijl-linux.sh zonder argumenten
     p.add_argument("--fouten", action="store_true", help="de laatste fouten uit het foutenlogboek tonen")
     p.add_argument("--debug", action="store_true", help="bij een fout meteen stoppen met de volledige melding")
     p.add_argument("--test", action="store_true", help="de automatische tests uitvoeren")
@@ -51,26 +51,18 @@ def snelkoppeling():
     if not sys.platform.startswith("linux"):
         print("Een menu-snelkoppeling maken kan voorlopig alleen op Linux.")
         return 1
-    starter = Path(__file__).resolve().parent.parent / "zevenmijl-linux.sh"   # niet leeravontuur.py: dit haalt eerst de nieuwste versie op (#340)
-    map_ = Path.home() / ".local" / "share" / "applications"
-    map_.mkdir(parents=True, exist_ok=True)
-    oud = map_ / "eenheden-oefenen.desktop"
-    if oud.exists():
-        oud.unlink()
-    konsole = shutil.which("konsole")
-    icoon = Path(__file__).resolve().parent / "inhoud" / "icoon" / "zevenmijl.png"
-    # de bestanden houden hun oude naam: zo vervangt de nieuwe snelkoppeling de oude, en staan er geen 2 in het menu
-    for bestand, naam, argument in (("leeravontuur", NAAM, ""),
-                                    ("leeravontuur-toetsen", NAAM_TOETSEN, " --toets")):
-        opdracht = f'sh "{starter}"{argument}'
-        (map_ / f"{bestand}.desktop").write_text(
-            f"[Desktop Entry]\nType=Application\nName={naam}\n"
-            f"Comment=Leerprogramma van {MAKER}\n"
-            f"Exec={'konsole --hide-menubar -e ' if konsole else ''}{opdracht}\nTerminal={'false' if konsole else 'true'}\n"
-            f"Icon={icoon}\nCategories=Education;\n", encoding="utf-8")
-        print(f"Snelkoppeling gemaakt: {map_ / bestand}.desktop")
+    from .venster import linux
+    linux.zet_in_menu()
     print(f"Je vindt '{NAAM}' en '{NAAM_TOETSEN}' nu in het startmenu (bij Onderwijs/Education).")
     return 0
+
+
+def startvenster(args):
+    if not sys.platform.startswith("linux"):
+        print(f"Het startvenster op Windows is {NAAM}.exe.")
+        return 1
+    from .venster import startvenster as sv
+    return sv.main([f"--{wat}" for wat in ("toets", "ouder") if getattr(args, wat)])
 
 
 def wachtwoord_vergeten(invoer=input):
@@ -172,6 +164,8 @@ def main(argv=None):
         return 0
     if args.test:
         return draai_tests()
+    if args.startvenster:
+        return startvenster(args)
     if args.snelkoppeling:
         return snelkoppeling()
     if args.wachtwoord_vergeten:

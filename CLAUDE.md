@@ -12,8 +12,8 @@ Elke laag kent alleen de lagen eronder:
 ```
 terminal/curriculum/  leerplan: Vak › Domein › Onderwerp = de menu's (wijst naar kern-ids en schermen)
 terminal/             weergave en invoer (curses): schermen, Oefenaar, navigatie, thema, tekens
-venster/              tkinter-vensters, elk in een eigen proces (klokvenster)
-startvenster/         het venster dat Zevenmijl start op Windows (C#); leest alleen inhoud/startvenster.json
+venster/              tkinter-vensters, elk in een eigen proces (klokvenster, startvenster op Linux)
+startvenster/         het venster dat Zevenmijl start op Windows (C#); leest alleen inhoud/startvenster.json (Linux: venster/startvenster.py)
 papier/               een blad op A4 als HTML (Ouder/leraar › Afdrukken); kent alleen de kern
 kern/                 alle logica en opslag: onderwerpen, nakijken, diagnose, klad, punten, rapporten (geen curses)
 inhoud/               data: leerlijnen per vaardigheid, vraagstukwerelden, avatar (JSON)

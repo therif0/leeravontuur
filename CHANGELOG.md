@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.73.0 — Het startvenster op Linux
+- **Linux heeft nu ook een startvenster**, zoals Windows: *Start*, *Toetsen*, *Ouder of leraar* en *Kleuren*. Alles staat goed zonder iets te kiezen. Het werkt op elk
+  bureaublad (KDE, GNOME, Xfce …) en opent je eigen terminal in de juiste maat.
+- **Eén keer `sh zevenmijl-linux.sh` in een terminal** volstaat. Daarna staat Zevenmijl in het menu van je computer, met de laars.
+- Kan Python op je computer geen vensters tonen? Dan krijg je dezelfde keuzes als tekst.
+- **Wachtwoord van ouder of leraar vergeten?** Met `sudo sh zevenmijl-linux.sh` wis je het nu zelf. Al het werk van je kind blijft.
+- Wie `zevenmijl-linux.sh` met argumenten start, merkt geen verschil.
+
 ## 1.72.1 — Het pakje staat klaar
 - Maak je een pakje van je opmerkingen (**F12**), dan gaat op Windows de map open met **de zip al aangeduid**. Je sleept ze zo in je mail.
 - Staan je Documenten in OneDrive, dan komt het pakje daar ook. Wat je vroeger bewaarde, vindt het programma nog.

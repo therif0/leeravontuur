@@ -1,16 +1,17 @@
 # Het startvenster
 
-**Status:** gebouwd voor Windows in 1.67.0 ("actie" van de ontwikkelaar op 25/12/2026). Open: de proef met een dubbelklik op een echte
-Windows-computer, en later hetzelfde venster voor Linux.
+**Status:** gebouwd voor Windows in 1.67.0 en voor Linux in 1.73.0 ("actie" van de ontwikkelaar op 25/12/2026). Open: de proef met een dubbelklik op een
+echte Windows-computer, en een klik in het menu op de Linux van de ontwikkelaar.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** de versie voor Windows is gebouwd. Hoe ze werkt: [`startvenster/README.md`](../startvenster/README.md).
-- **Wacht op de ontwikkelaar:** de proef in `docs/testlijst.md` (0ag). Het voorstel voor Linux staat hieronder en wacht op "actie".
-- **Bewijs:** `tests/test_startvenster.py`; op GitHub `startvenster/proef.ps1` op elke Windows-bouw, met beelden (`startvenster-beelden`).
+- **Nu:** allebei gebouwd. Hoe het werkt: [`startvenster/README.md`](../startvenster/README.md).
+- **Wacht op de ontwikkelaar:** de proeven in `docs/testlijst.md` (0ag en 0aj).
+- **Bewijs:** `tests/test_startvenster.py`; op GitHub `startvenster/proef.ps1` op elke Windows-bouw, met beelden (`startvenster-beelden`), en
+  `tools/startvenster_distros.sh` op 5 soorten Linux.
 - **Valkuilen:** GitHub kan de vraag van Windows om toestemming niet beantwoorden: dat deel test alleen een mens. Het wissen in de gegevens van een andere
-  account (het kind gewoon, de ouder beheerder) test `proef.ps1` wel.
+  account (het kind gewoon, de ouder beheerder) testen `proef.ps1` en `startvenster_linux.py` wel.
 
-## Voorstel: hetzelfde voor Linux (25/12, wacht op "actie")
+## Linux (gebouwd in 1.73.0, "actie" op 25/12)
 De ontwikkelaar wil Windows en Linux gelijk behandelen: een eenvoudig startvenster dat op elke Linux werkt.
 
 **Wat een ouder doet**
@@ -33,8 +34,12 @@ De ontwikkelaar wil Windows en Linux gelijk behandelen: een eenvoudig startvenst
 **Bewijs:** automatisch op Ubuntu, Debian, Fedora, Arch en openSUSE, telkens met en zonder `tkinter`, en het wissen met 2 accounts. Een echte klik in het
 menu test de ontwikkelaar op zijn eigen Linux.
 
-**Wanneer (aanbeveling):** na Leerstof 5f en vóór de opruimronde. Zo zit het in dezelfde uitgave als het venster voor Windows, en kijkt de opruimronde
-het meteen mee na.
+**Kleine keuzes van Claude**
+- tkinter, en niet Qt of GTK: het zit bij Python en ziet er op KDE, GNOME en Xfce hetzelfde uit. Er is niets apart te onderhouden.
+- Het venster kent 17 terminals. Die van het bureaublad gaat voor; lukt ze niet, dan de volgende. *Console* van GNOME laat geen maat kiezen: daar maakt de ouder het
+  venster één keer groter, en dan onthoudt ze het.
+- Wie een nieuwe zip uitpakt en start, krijgt vanaf dan de nieuwe in het menu. Een oudere kopie vervangt nooit een nieuwere.
+- Met `sudo` gaat het programma verder als de gebruiker van het kind: geen enkel bestand wordt van de beheerder.
 
 ## Waarom
 Een ouder dubbelklikt op een programma en verwacht een venster, geen terminal. En wie het wachtwoord vergeet, moet dat zelf kunnen oplossen,
@@ -46,7 +51,7 @@ zonder op een mail te wachten.
 - **Wachtwoord vergeten:** wie het startvenster als beheerder van de computer opent, kan het wissen. Al het werk van het kind blijft.
   - Wie het niet als beheerder opent, ziet er niets van. Zevenmijl zegt alleen: *Vergeten? Kijk op zevenmijl.be bij Hulp.*
   - Ouders hoeven zich nergens te registreren, en niemand moet op Solve It Now wachten.
-  - De codes `HV-…` en `HO1-…` blijven bestaan, voor Linux en als het anders niet lukt.
+  - De codes `HV-…` en `HO1-…` blijven bestaan, als het anders niet lukt.
 - De uitgave bevat geen uitleg uit de code meer (commentaar zat er nooit in).
 
 ## Kleine keuzes van Claude

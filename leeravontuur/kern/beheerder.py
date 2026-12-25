@@ -1,9 +1,10 @@
-"""Het wachtwoord van ouder/leraar wissen als beheerder van de computer (werk/startvenster.md). Het startvenster op Windows roept dit
-op, en toont die knop alleen als de ouder het met "Als administrator uitvoeren" opende.
+"""Het wachtwoord van ouder/leraar wissen als beheerder van de computer (werk/startvenster.md). Het startvenster roept dit op, en toont die
+keuze alleen als de ouder het op Windows met "Als administrator uitvoeren" opende, of op Linux met sudo.
 
 Hier kijkt het programma het zelf nog eens na: wie geen beheerder is, kan niets wissen, ook niet met het argument erbij. Een
 gewoon programma op een beheerdersaccount telt niet mee: Windows moet er echt toestemming voor gevraagd hebben."""
 
+import os
 import sys
 
 from .. import NAAM
@@ -24,9 +25,9 @@ _GEVRAAGD = 2    # TokenElevationTypeFull: Windows vroeg toestemming
 
 
 def is_beheerder():
-    """Kreeg dit programma van Windows de rechten van een beheerder, na de vraag om toestemming?"""
+    """Kreeg dit programma de rechten van een beheerder: op Windows na de vraag om toestemming, op Linux met sudo?"""
     if sys.platform != "win32":
-        return False
+        return os.geteuid() == 0
     import ctypes
     from ctypes import wintypes
     kernel, adv = ctypes.WinDLL("kernel32"), ctypes.WinDLL("advapi32")
@@ -43,10 +44,26 @@ def is_beheerder():
         kernel.CloseHandle(greep)
 
 
+def _word_eigenaar(map_):
+    """Linux: ga verder als de gebruiker van wie de gegevens zijn. Zo blijft elk bestand van het kind, en doet de beheerder nooit meer dan het kind zelf kan
+    (ook niet als er in die map een verwijzing naar iets anders staat)."""
+    if sys.platform == "win32" or os.geteuid() != 0:
+        return
+    van = map_.stat()
+    if van.st_uid:
+        os.setgroups([])
+        os.setgid(van.st_gid)
+        os.setuid(van.st_uid)
+
+
 def wis_wachtwoord():
     """Wist het wachtwoord van ouder/leraar, en niets anders. Geeft de code (zie TEKST)."""
     if not is_beheerder():
         return GEEN_BEHEERDER
+    try:
+        _word_eigenaar(data_map())
+    except OSError:
+        return MISLUKT
     if not (data_map() / BESTAND).is_file():
         return MISLUKT
     if slot.bezet():

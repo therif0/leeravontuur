@@ -57,7 +57,7 @@ class TestStarten(unittest.TestCase):
     def test_snelkoppeling(self):
         """Linux: 2 snelkoppelingen met de laars, in dezelfde bestanden als vroeger (anders staan er 4 in het menu)."""
         with tempfile.TemporaryDirectory() as thuis, mock.patch.object(hoofd.Path, "home", return_value=Path(thuis)), \
-                mock.patch("sys.platform", "linux"), mock.patch("builtins.print"):
+                mock.patch.dict(os.environ, XDG_DATA_HOME=""), mock.patch("sys.platform", "linux"), mock.patch("builtins.print"):
             hoofd.snelkoppeling()
             gemaakt = {p.name: p.read_text(encoding="utf-8") for p in Path(thuis).rglob("*.desktop")}
         self.assertEqual(set(gemaakt), {"leeravontuur.desktop", "leeravontuur-toetsen.desktop"})

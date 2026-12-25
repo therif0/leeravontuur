@@ -34,6 +34,7 @@ python3 leeravontuur.py --help
 | `--wachtwoord-wissen` | ==SUPPRESS== |
 | `--licentie` | een licentiesleutel uit dit bestand invoeren en tonen of ze geldig is |
 | `--snelkoppeling` | snelkoppelingen in het menu maken: Zevenmijl en Zevenmijl Toetsen (Linux) |
+| `--startvenster` | ==SUPPRESS== |
 | `--fouten` | de laatste fouten uit het foutenlogboek tonen |
 | `--debug` | bij een fout meteen stoppen met de volledige melding |
 | `--test` | de automatische tests uitvoeren |
@@ -79,7 +80,7 @@ elkaar](opties.md#de-themas-naast-elkaar).
 
 - `--kleurenblind` zonder meer = rood-groen; `--kleurenblind blauw-geel` voor blauw-geel.
 - `--ascii` is voor oude terminals (bv. een oud Windows-venster) die lijnen of symbolen als vreemde tekens tonen.
-- `--venster 120x40` (of `120x30`): zo groot wordt het venster, als de terminal luistert. Het startvenster van Windows gebruikt dit.
+- `--venster 120x40` (of `120x30`): zo groot wordt het venster, als de terminal luistert. Het startvenster gebruikt dit.
 - `--geen-muis`: als klikken problemen geeft, of als je tekst wil selecteren en kopiëren.
 - `--zonder-klokvenster`: de wijzerklok gewoon in de terminal, zonder het [klokvenster](wiskunde/tijd-geld-snelheid.md#het-klokvenster)
   (bv. via ssh, of als het venster op jouw computer niet goed werkt).

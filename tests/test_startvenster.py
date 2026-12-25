@@ -5,6 +5,7 @@ import io
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -14,9 +15,10 @@ from unittest import mock
 
 from leeravontuur import MOTTO
 from leeravontuur.__main__ import lees_argumenten, maak_parser, main
-from leeravontuur.kern import beheerder, herstel, wachtwoord
+from leeravontuur.kern import beheerder, herstel, startkeuze, wachtwoord
 from leeravontuur.kern.opslag import Opslag
 from leeravontuur.terminal import venstermaat
+from leeravontuur.venster import linux, startvenster
 
 WORTEL = Path(__file__).resolve().parent.parent
 GEGEVENS = json.loads((WORTEL / "leeravontuur" / "inhoud" / "startvenster.json").read_text(encoding="utf-8"))
@@ -102,8 +104,20 @@ class TestWissen(unittest.TestCase):
         self.assertNotIn("wissen", maak_parser().format_help())     # het staat nergens uitgelegd in het programma
 
     @unittest.skipIf(os.name == "nt", "op Windows hangt het van de computer af")
-    def test_buiten_windows_nooit(self):
-        self.assertFalse(beheerder.is_beheerder())
+    def test_op_linux_alleen_met_sudo(self):
+        for wie, mag in ((0, True), (1000, False)):
+            with mock.patch.object(os, "geteuid", return_value=wie):
+                self.assertEqual(beheerder.is_beheerder(), mag)
+
+    @unittest.skipIf(os.name == "nt", "alleen Linux")
+    def test_op_linux_verder_als_het_kind(self):
+        """Met sudo gaat het wissen verder als de eigenaar van de gegevens, in deze volgorde: na setuid mag de rest niet meer."""
+        gedaan = []
+        van = mock.Mock(**{"stat.return_value": mock.Mock(st_uid=1001, st_gid=1002)})
+        with mock.patch.object(os, "geteuid", return_value=0), mock.patch.object(os, "setgroups", lambda g: gedaan.append(g)), \
+                mock.patch.object(os, "setgid", gedaan.append), mock.patch.object(os, "setuid", gedaan.append):
+            beheerder._word_eigenaar(van)
+        self.assertEqual(gedaan, [[], 1002, 1001])
 
     def test_op_windows_geeft_de_vraag_een_antwoord(self):
         self.assertIn(beheerder.is_beheerder(), (True, False))
@@ -123,6 +137,120 @@ class TestWissen(unittest.TestCase):
         for stap in ("kind-maakt", "beheerder-wist", "kind-kijkt"):
             klaar = subprocess.run([sys.executable, str(proef), stap, os.path.join(self.map, "kind")], capture_output=True, text=True)
             self.assertEqual(klaar.returncode, 0, klaar.stderr)
+
+
+class TestLinux(unittest.TestCase):
+    """Het startvenster op Linux: kern/startkeuze.py, venster/linux.py en de tekst van venster/startvenster.py. Het echte venster, een echte terminal en 2
+    echte accounts: tools/startvenster_linux.py (op GitHub op 5 soorten Linux)."""
+
+    def setUp(self):
+        map_ = tempfile.TemporaryDirectory()
+        self.addCleanup(map_.cleanup)
+        self.map = Path(map_.name)
+        for m in (mock.patch.dict(os.environ, {"LEERAVONTUUR_DATA": str(self.map / "data"), "XDG_DATA_HOME": str(self.map / "deel"), "XDG_CURRENT_DESKTOP": ""}),
+                  mock.patch.object(linux, "WACHT", 0)):
+            m.start()
+            self.addCleanup(m.stop)
+
+    def test_elke_tekst_wordt_gebruikt(self):
+        bron = Path(startvenster.__file__).read_text(encoding="utf-8")
+        for sleutel in startkeuze.Start().teksten:
+            if sleutel not in ("niet_gevonden", "lukt_niet"):      # die zegt alleen Windows
+                self.assertRegex(bron, f'"{sleutel}"|\\[\'{sleutel}\'\\]', sleutel)
+
+    def test_zonder_iets_te_kiezen(self):
+        s = startkeuze.Start()
+        self.assertEqual([i["id"] for i in s.instellingen], [i["id"] for i in GEGEVENS["instellingen"] if i["id"] != "terminal"])
+        self.assertEqual(s.argumenten(s.maat((1920, 1080))), ["--venster", "120x40"])
+        self.assertEqual([s.maat(m) for m in ((1366, 768), (1180, 840), None)], ["120x30", "120x40", "120x30"])
+        self.assertFalse(s.ini.exists())
+
+    def test_de_keuze_blijft_bewaard(self):
+        s = startkeuze.Start()
+        s.kies("kleuren", s.instellingen[0]["keuzes"][2])
+        s = startkeuze.Start()
+        self.assertEqual(s.argumenten("120x30", ["--toets"]), ["--kleurenblind", "blauw-geel", "--venster", "120x30", "--toets"])
+        s.ini.write_text("[start]\nkleuren = paars\nonzin\nmuis = uit\n", encoding="utf-8")
+        self.assertEqual(startkeuze.Start().argumenten("120x30"), ["--geen-muis", "--venster", "120x30"])
+        s.ini.write_bytes(b"\xff\xfe")
+        self.assertEqual(startkeuze.Start().argumenten("120x30"), ["--venster", "120x30"])
+
+    def test_elke_terminal_krijgt_de_hele_opdracht(self):
+        wat = ["/usr/bin/python3", "/thuis/Zeven mijl/leeravontuur.py", "--venster", "120x40"]
+        for t in linux.TERMINALS:
+            o = linux.opdracht(t, "120x40", wat)
+            self.assertEqual(o[0], t)
+            self.assertTrue(o[-4:] == wat or shlex.split(o[-1]) == wat, o)
+            self.assertNotIn("{", "".join(o))
+
+    def test_de_terminal_van_het_bureaublad_eerst(self):
+        with mock.patch.object(linux.shutil, "which", side_effect=lambda t: t in ("konsole", "gnome-terminal", "kgx", "xterm")):
+            self.assertEqual(linux.terminals("KDE")[0], "konsole")
+            self.assertEqual(linux.terminals("ubuntu:GNOME")[:2], ["gnome-terminal", "kgx"])
+            self.assertEqual(set(linux.terminals("iets")), {"konsole", "gnome-terminal", "kgx", "xterm"})
+
+    def test_lukt_een_terminal_niet_dan_de_volgende(self):
+        with mock.patch.object(linux, "terminals", return_value=["konsole", "kitty", "xterm"]), \
+                mock.patch.object(linux.subprocess, "Popen", side_effect=[OSError, mock.Mock(returncode=1), mock.Mock(returncode=None)]) as start:
+            self.assertTrue(linux.open_terminal("120x40", ["zevenmijl"], self.map))
+            self.assertEqual([c[0][0][0] for c in start.call_args_list], ["konsole", "kitty", "xterm"])
+        with mock.patch.object(linux, "terminals", return_value=[]):
+            self.assertFalse(linux.open_terminal("120x40", ["zevenmijl"], self.map))
+
+    def test_in_het_menu_de_nieuwste(self):
+        pad = self.map / "deel" / "applications" / "leeravontuur.desktop"
+        self.assertTrue(linux.in_menu_bij_start())          # de eerste keer
+        self.assertFalse(linux.in_menu_bij_start())
+        nu = pad.read_text(encoding="utf-8")
+        ander = self.map / "ander" / "leeravontuur"
+        (ander / "inhoud" / "icoon").mkdir(parents=True)
+        verwijst = f"[Desktop Entry]\nIcon={(ander / 'inhoud' / 'icoon' / 'zevenmijl.png').as_posix()}\n"
+        for versie, blijft in (("99.10.0", True), ("0.9.1", False)):
+            (ander / "__init__.py").write_text(f'VERSIE = "{versie}"\n', encoding="utf-8")
+            pad.write_text(verwijst, encoding="utf-8")
+            self.assertFalse(linux.in_menu_bij_start())
+            self.assertEqual(pad.read_text(encoding="utf-8"), verwijst if blijft else nu)
+        (ander / "__init__.py").unlink()                     # die map is weg
+        pad.write_text(verwijst, encoding="utf-8")
+        linux.in_menu_bij_start()
+        self.assertEqual(pad.read_text(encoding="utf-8"), nu)
+
+    def test_een_map_met_vreemde_tekens_in_het_menu(self):
+        self.assertEqual(linux._tussen_aanhalingstekens("/thuis/100% $x"), '"/thuis/100%% \\\\$x"')
+
+    def tekst(self, antwoorden, doe):
+        uit = io.StringIO()
+        with mock.patch("builtins.input", side_effect=[*antwoorden, EOFError]), contextlib.redirect_stdout(uit):
+            klaar = doe(startkeuze.Start())
+        return klaar, uit.getvalue()
+
+    def test_als_tekst(self):
+        self.assertEqual([self.tekst([n], startvenster.als_tekst)[0] for n in ("1", "2", "3", "", "10", "x")], [(), ("--toets",), ("--ouder",), None, None, None])
+        klaar, uit = self.tekst(["4", "4", "1"], startvenster.als_tekst)
+        self.assertEqual((klaar, startkeuze.Start().argumenten("120x30")[0]), ((), "--contrast"))
+        self.assertIn("Kleuren: Hoog contrast", uit)
+        self.tekst(["9", "10"], startvenster.als_tekst)
+        self.assertEqual(startkeuze.Start().argumenten("120x30"), ["--venster", "120x30"])
+
+    def test_met_sudo_alleen_het_wachtwoord(self):
+        with mock.patch.object(startvenster, "accounts", return_value=[]):
+            self.assertIn("nog geen gegevens", self.tekst([], startvenster.als_beheerder)[1])
+        with mock.patch.object(startvenster, "accounts", return_value=[("Mila", Path("/a")), ("Noor", Path("/b"))]), \
+                mock.patch.object(startvenster.subprocess, "run", return_value=mock.Mock(returncode=0)) as wis:
+            self.assertEqual(self.tekst([""], startvenster.als_beheerder)[0], 1)
+            wis.assert_not_called()
+            code, uit = self.tekst(["2"], startvenster.als_beheerder)
+            self.assertEqual((code, wis.call_args[0][0][-2:]), (0, ["--wachtwoord-wissen", str(Path("/b"))]))
+        self.assertNotIn("Kleuren", uit)
+
+    def test_wie_het_gewoon_opent_ziet_niets_van_het_wachtwoord(self):
+        _, uit = self.tekst([""], startvenster.als_tekst)
+        self.assertNotIn("achtwoord", uit)
+
+    def test_het_startbestand(self):
+        tekst = (WORTEL / "zevenmijl-linux.sh").read_text(encoding="utf-8")
+        self.assertIn("[ $# -eq 0 ] && set -- --startvenster", tekst)
+        self.assertNotIn("startvenster", maak_parser().format_help())
 
 
 if __name__ == "__main__":

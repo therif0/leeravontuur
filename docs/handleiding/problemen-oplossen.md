@@ -84,7 +84,15 @@ hoofdmenu. **De punten en antwoorden zijn bewaard.** De fout komt in het foutenl
 Een kind met een gewone Windows-account kan dit niet. Is het kind zelf beheerder van de computer, dan kan het dit wel: geef het beter
 [een eigen, gewone account](#het-kind-een-eigen-windows-account-geven).
 
-**Op Linux, of als het zo niet lukt:** start `python3 leeravontuur.py --wachtwoord-vergeten` en stuur de vraagcode (`HV-…`) naar hallo@zevenmijl.be. Plak de
+**Op Linux:**
+1. Sluit Zevenmijl.
+2. Open een terminal in de map van Zevenmijl en doe `sudo sh zevenmijl-linux.sh`. Typ het wachtwoord van de computer.
+3. Typ het nummer van de gebruiker waarop je kind met Zevenmijl werkt. De gegevens van de kinderen blijven.
+4. Start Zevenmijl weer gewoon, als die gebruiker, en open Ouder/leraar: je kiest meteen een nieuw wachtwoord.
+
+Een kind met een gewone gebruiker (zonder `sudo`) kan dit niet.
+
+**Als het zo niet lukt:** start `python3 leeravontuur.py --wachtwoord-vergeten` en stuur de vraagcode (`HV-…`) naar hallo@zevenmijl.be. Plak de
 ontgrendelcode (`HO1-…`) die je terugkrijgt (start daarvoor gerust opnieuw: de vraagcode blijft dezelfde). Het
 wachtwoord is dan gewist; de gegevens van de kinderen blijven. De volgende keer in het deel ouder/leraar kies je een
 nieuw. Een vergeten **pincode** van een kind haal je
