@@ -839,7 +839,10 @@ class Scherm:
             self.nieuw(kruimel, [("↑↓", "scrollen", None)] + list(knoppen))
             y = self.eerste_rij(len(lijnen))
             for i, (tekst, rol) in enumerate(lijnen[top:top + zicht]):
-                self.put(y + i, 4, tekst, rol)
+                stukken = rol if isinstance(rol, tuple) else ()  # ((plaats, lengte, rol), …): alleen dat stuk in een kleur
+                self.put(y + i, 4, tekst, "" if stukken else rol)
+                for plaats, lengte, kleur in stukken:
+                    self.put(y + i, 4 + plaats, tekst[plaats:plaats + lengte], kleur)
                 if klik and tekst in klik:
                     self.zones.voeg(y + i, 4, 1, len(tekst), klik[tekst])
             if top + zicht < len(lijnen):

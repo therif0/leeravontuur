@@ -447,16 +447,18 @@ def _json_veilig(tekst):
 
 
 def punten_regels(opslag, kind_id, aantal=30):
-    """Het puntenlogboek met bij elk punt voor een antwoord ook de vraag en het antwoord (#24): [(tekst, rol)]."""
+    """Het puntenlogboek met bij elk punt voor een antwoord ook de vraag en het antwoord (#24): [(tekst, rol)]. Bij
+    verdiende punten is rol ((plaats, lengte, rol),): alleen het getal krijgt een kleur."""
     uit = []
     for p in opslag.punten_log(kind_id, aantal):
-        tekst = f"  {_wanneer(p['tijdstip'])}  {p['punten']:+5d}  {p['reden']}"
+        begin = f"  {_wanneer(p['tijdstip'])}  {p['punten']:+5d}"
+        tekst = f"{begin}  {p['reden']}"
         a = opslag.antwoord_met_sleutel(kind_id, p["sleutel"], p["tijdstip"]) if p.get("sleutel") else None
         if a:
             tekst += " · " + vraag_kort(a["vraag"], a["gegeven"])
         if len(tekst) > LEZER:
             tekst = tekst[:LEZER - 1].rstrip(" ,") + "…"
-        uit.append((tekst, "goed" if p["punten"] > 0 else "fout"))
+        uit.append((tekst, ((len(begin) - 5, 5, "goed"),) if p["punten"] > 0 else ""))  # een aankoop is geen fout
     return uit
 
 

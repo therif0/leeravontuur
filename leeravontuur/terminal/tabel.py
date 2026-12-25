@@ -125,7 +125,7 @@ class EenheidInvoer(_Maat):
                 if self.vrij:
                     uitleg += E.regel_uitleg(v)[1:] + E.tabel_uitleg(v)
             yy = self.regels(s, y + 3, [kop])
-            self.regels(s, yy + 1, [(regel, "accent") for regel in uitleg], 70)
+            self.regels(s, yy + 1, [(regel, "") for regel in uitleg], 70)
 
     def toets(self, k):
         if k == HULP and self.vrij and self.tip:  # na de tip: de spiekbrief (#20); Esc = terug naar de vraag
@@ -253,8 +253,8 @@ class TabelInvoer(_Maat):
         elif not komma_ok:
             uit.append((f"✘ Je komma stond achter {E.eenheid_bij(v.cat, self.eigen_komma) or 'een leeg vakje'}, "
                         f"maar moest achter {v.naar}.", "fout"))
-        uit += [(E.regel_uitleg(v)[0], "accent"),
-                (f"De komma springt van {v.van} naar {v.naar}: lees af → {fmt(v.antwoord)} {v.naar}.", "accent")]
+        uit += [(E.regel_uitleg(v)[0], ""),
+                (f"De komma springt van {v.van} naar {v.naar}: lees af → {fmt(v.antwoord)} {v.naar}.", "")]
         self.regels(s, ya + g, uit)
 
     def toets(self, k):

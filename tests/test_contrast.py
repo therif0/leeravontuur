@@ -5,11 +5,12 @@ import curses
 import unittest
 from unittest import mock
 
+from leeravontuur.kern import rapporten
 from leeravontuur.kern import werkwijze as W
 from leeravontuur.terminal import achtergrond as AC
 from leeravontuur.terminal import thema
 from leeravontuur.terminal.nepscherm import NepScherm
-from leeravontuur.terminal.tekst import melding_regels
+from leeravontuur.terminal.tekst import melding_regels, uitleg_regels
 
 
 def rgb(nummer):
@@ -91,6 +92,19 @@ class TestSymbool(unittest.TestCase):
     def test_de_tweede_kans(self):
         self.assertEqual(W.tweede_kans(W.NOG_NIET), "✘ " + W.NOG_NIET)
         self.assertEqual(W.tweede_kans("Bijna! Let op het accent."), "! Bijna! Let op het accent.")
+
+
+class TestWeinigKleur(unittest.TestCase):
+    def test_de_uitleg_is_gewone_tekst_en_alleen_een_kop_heeft_een_kleur(self):
+        uit = uitleg_regels([("✘ Niet juist.", "fout"), "Tel de tientallen bij elkaar op.", ("30 + 40 = 70", "")], 60)
+        self.assertEqual([rol for _, rol in uit], ["fout", "", ""])
+
+    def test_een_aankoop_is_geen_fout(self):
+        opslag = mock.Mock()
+        opslag.punten_log.return_value = [{"tijdstip": "2026-12-25T10:00:00+00:00", "punten": n, "reden": "x"} for n in (8, -40)]
+        (tekst, verdiend), (_, betaald) = rapporten.punten_regels(opslag, 1)
+        (plaats, lengte, rol), = verdiend
+        self.assertEqual((tekst[plaats:plaats + lengte].strip(), rol, betaald), ("+8", "goed", ""))
 
 
 class TestVoetbalk(unittest.TestCase):

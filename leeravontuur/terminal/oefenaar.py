@@ -647,29 +647,30 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
         elif goed >= 0.6 * totaal:
             bericht, rol = "Goed bezig! Lees de uitleg bij je fouten en probeer ze opnieuw.", "accent"
         else:
-            bericht, rol = "Blijf oefenen, je kan het! Lees de uitleg hieronder rustig na.", "fout"
+            bericht, rol = "Blijf oefenen, je kan het! Lees de uitleg hieronder rustig na.", "accent"
         n, j = self.app.vandaag()
+        # weinig kleuren (1.58.2): de score groen of geel, geel voor wat je verdiende en een kop, de rest gewone tekst
         regels = [(f"Je score: {goed} / {totaal}", rol), (bericht, rol), (soort, "dim")]
         if self.per_thema:  # Gemengd oefenen: wat zakt er weg?
-            regels.append((self.per_thema, "info"))
+            regels.append((self.per_thema, ""))
         wacht = self.wacht_regel(gestopt)
         if gestopt:  # een onderbroken reeks: het resultaat van wat al gedaan is
-            regels.insert(0, (f"Je stopte na {totaal} van de {self.totaal} vragen.", "info"))
+            regels.insert(0, (f"Je stopte na {totaal} van de {self.totaal} vragen.", ""))
         if wacht:
             regels.append(wacht)
         elif self.verdiend:
             regels.append((f"★ Je verdiende {met_eenheid(self.verdiend, 'punten')}. Je hebt er nu "
                            f"{self.app.opslag.punten_saldo(self.app.kind.id)}.", "accent"))
         if self.in_een_keer:
-            regels.append((f"In één keer afgemaakt: {self.in_een_keer} punten extra (al meegeteld).", "goed"))
-        regels += [(f"★ {tekst}", "goed") for tekst in self.regelmaat + badges.melding(self.app.nieuwe_badges())]
+            regels.append((f"In één keer afgemaakt: {self.in_een_keer} punten extra (al meegeteld).", "accent"))
+        regels += [(f"★ {tekst}", "accent") for tekst in self.regelmaat + badges.melding(self.app.nieuwe_badges())]
         blad = self.app.inst.dagboek and dagboek.Dagboek(self.app.opslag, self.app.kind.id).wacht
         if blad:
             regels.append((dagboek.NIEUW, "bold"))
         if self.app.inst.timer_zichtbaar and totaal:
             gem = round(sum(r['tijd'] for r in resultaten) / totaal / 1000)
-            regels.append((f"Gemiddeld {seconden(gem)} per vraag.", "info"))
-        regels += [("", ""), (f"Vandaag in totaal: {j} van {n} juist.", "info"), ("", "")]
+            regels.append((f"Gemiddeld {seconden(gem)} per vraag.", ""))
+        regels += [("", ""), (f"Vandaag in totaal: {j} van {n} juist.", ""), ("", "")]
         weetje = None if gestopt or not resultaten else self.weetje_van(resultaten)
         if weetje:
             regels += [("Wist je dat?", "accent"), (weetje, ""), ("", "")]
@@ -727,7 +728,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
         regels.append((f"   ✘ Jij schreef: {r['antw'].strip()}    Juist is: {juist}", "fout"))
         d = r.get("d") or o.diagnose(v, o.lees_vraag(v, r["antw"]))
         if d:   # Frans op Moeilijk: de melding en de uitleg in het Frans, zoals tijdens de vraag (#180)
-            regels.append(("   " + FT.toon(d[1], v), "accent"))
+            regels.append(("   " + FT.toon(d[1], v), ""))
         return regels + [("   " + l, "") for l in FT.toon(list(o.uitleg(v)), v)] + [("", "")]
 
     def vrij_oefenen(self, o, jaar, soort):
