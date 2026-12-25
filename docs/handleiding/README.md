@@ -161,7 +161,7 @@ deed, krijgt ze daarna nog één keer. En ze staan altijd bij [Voor jou](#voor-j
 Onderaan staat hoe je iets laat weten: met **F12**, overal (zie [Zeg het ons](zeg-het-ons.md)).
 
 Rechts staat je **avatar** met je **punten**, en daaronder je laatste **badges** en de volgende (`B`, of een klik, toont ze
-allemaal; zie [Badges](avatar-en-winkel.md#badges)). Bovenaan rechts staat **Vandaag: x/y juist** zodra je vandaag
+allemaal; zie [Badges](avatar-en-winkel.md#badges)). Onder de badges staat je [dagboek](avatar-en-winkel.md#dagboek) (`D`). Bovenaan rechts staat **Vandaag: x/y juist** zodra je vandaag
 geoefend hebt. Wat vroeger bij Opties stond (kleuren, muis, typrichting …), zet de ouder nu per kind in het
 ouder/leraar (Kinderen › Weergave, zie [Weergave](opties.md)); de schermkleuren kiest het kind zelf bij Mijn avatar.
 

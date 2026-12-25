@@ -171,7 +171,7 @@ def maak_voorbeeld(map_):
     from datetime import datetime, timedelta
 
     os.environ["LEERAVONTUUR_DATA"] = str(map_)
-    from leeravontuur.kern import avatar, catalogus, feedback, gebruikslog, herhaling, klok, sessie  # noqa: F401
+    from leeravontuur.kern import avatar, catalogus, dagboek, feedback, gebruikslog, herhaling, klok, sessie  # noqa: F401
     from leeravontuur.kern import onboarding, wachtwoord
     from leeravontuur.kern.instellingen import Instellingen
     from leeravontuur.kern.onderwerp import ONDERWERPEN
@@ -236,6 +236,13 @@ def maak_voorbeeld(map_):
     kleren = {**avatar.STANDAARD, "vorm": "rond", "kleur": "groen", "hoed": "pet", "accessoire": "zakhorloge"}
     opslag.bewaar_avatar(kind.id, kleren)
     opslag.bewaar_outfit(kind.id, "Op uitstap", kleren)
+    boek = dagboek.Dagboek(opslag, kind.id)
+    for naam in ("vuurtoren", "strand", "wrak"):      # 3 gelezen bladzijden, en één die wacht
+        klok.zet(klok.nu() - timedelta(days=1))
+        boek.verdien()
+        boek.lees(next(p for p in boek.gebied.plaatsen if p.id == f"eiland.{naam}"))
+    klok.zet(None)
+    boek.verdien()
     feedback.bewaar("Mila", "De schatkaart is leuk! Mag er ook een kaart met eilanden komen?", "hoofdmenu")
     opslag.sluit()
 

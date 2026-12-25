@@ -16,6 +16,7 @@ meteen als dat kind aan het oefenen is. Kies een regel met `↑` `↓` en druk E
 | **Muis** | aan, uit | Klikken en het scrollwiel. Uit = tekst selecteren en kopiëren werkt gewoon in de terminal. |
 | **Typrichting in tabellen** | → naar rechts, ← naar links | In welke richting de cursor gaat in de eenhedentabel (ook met `r` tijdens de oefening). |
 | **Avatar** | aan, uit | De pixel-avatar in het hoofdmenu en als oefenmaatje. Uit = een klein tekstgezichtje. |
+| **Dagboek** | aan, uit | Elke oefendag een bladzijde bij in het [dagboek](avatar-en-winkel.md#dagboek). Uit = er is niets van te zien; wat er al in staat, blijft bewaard. |
 | **Animaties** | aan, uit | De avatar springt even bij een juist antwoord. |
 | **Klok in een eigen venster** | aan, uit | Bij [De klok](wiskunde/tijd-geld-snelheid.md#het-klokvenster) staat een echte wijzerklok in een apart venster. Uit (of als het niet kan) = de klok in de terminal. |
 | **Plaatswaarden bij cijferen** | aan, uit | De letters E, T, H … boven de kolommen bij [Cijferen](wiskunde/cijferen.md). Uit = het kind zet ze zelf aan met `p`. |

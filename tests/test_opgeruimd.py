@@ -14,8 +14,8 @@ ELDERS = {p: p.read_text(encoding="utf-8") for m in ("tests", "tools", "docs/too
           if p != Path(__file__).resolve()}
 # alleen voor de tests en de hulpprogramma's (die maken er sleutels, codes, lijnen en een nepvenster mee)
 MAG = {"maak_code", "maak_sleutel", "lijn_rond", "NepKlokvenster", "JAREN", "MAX_PER_MENU", "MELDING_KLEIN_MAX"}
-# wacht op haar scherm; eens in gebruik, gaat de naam hier weg. teken_klein: het figuurtje op de kaart van het dagboek (werk/avontuur.md)
-WACHT = {"teken_klein"}
+# wacht op haar scherm; eens in gebruik, gaat de naam hier weg
+WACHT = set()
 LADEN = ("catalogus.py",)   # importeert elk onderwerp om het te laten registreren
 
 

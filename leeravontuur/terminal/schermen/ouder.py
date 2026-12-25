@@ -1107,7 +1107,8 @@ class Ouderdeel:
                       "uit (het kind zet ze aan met p)"),
                      ("Timer zichtbaar voor het kind", "ja" if inst.timer_zichtbaar else "nee (alleen in rapport)"),
                      ("Leerstof naast een vraag", "altijd helemaal open" if inst.leerstof_open else
-                      "gaat stap voor stap dicht als het goed gaat")]
+                      "gaat stap voor stap dicht als het goed gaat"),
+                     ("Dagboek", "aan (elke oefendag een bladzijde)" if inst.dagboek else "uit")]
             sel = self.lijst(kr, f"Weergave voor {kind.naam}", items, sel, melding)
             if sel is None:
                 return
@@ -1129,6 +1130,8 @@ class Ouderdeel:
                 inst.timer_zichtbaar = not inst.timer_zichtbaar
             elif sel == 8:
                 inst.leerstof_open = not inst.leerstof_open
+            elif sel == 9:
+                inst.dagboek = not inst.dagboek
             self.o.bewaar_instellingen(kind.id, inst)
             self.app.herlaad_kind()
 
