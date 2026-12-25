@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.54.0 — De leerstof gaat overal dicht waar je ze kan proberen
+- **Bij alle 12 onderwerpen met *Kijk* en *Probeer*** gaat de leerstof naast een vraag nu stukje voor stukje dicht als het goed gaat, en komt ze terug als het
+  misgaat. Het testkind probeerde het eerst een tijd met *Slim × en :*, en dat ging heel goed. Nieuw zijn: *Optellen en aftrekken*, *Dubbel en helft*, de breuken (2),
+  de procenten (2), *Tijd*, *Geld*, *Snelheid*, *Formules* en *Schaal*.
+- **Naast elke vraag een voorbeeld dat erbij past,** met andere getallen: bij een cirkel een cirkel, bij wisselgeld wisselgeld.
+- **Een geheugensteuntje voor elke soort vraag,** dat je op weg zet zonder het voor te doen.
+- **In een voorbeeld met gaten** staat het getal dat je zoekt nu ook niet meer in de regel eronder.
+- Alles blijft zoals je het kent: `F1` geeft na de tips het hele voorbeeld, en voor een kind dat de hulp nodig blijft hebben, zet ouder of leraar ze altijd open.
+
 ## 1.53.0 — De laars als avatar
 - **Een 13de badge:** *Zevenmijl*, voor wie alle andere badges verdiend heeft. Ze staat al op het scherm met de badges, zo zie je hoever je nog moet.
 - **Daarbij hoort de laars:** een nieuwe vorm voor je avatar, met een eigen kleur, *Laarzengeel*. Ze zijn niet te koop. De laars kan ook elke andere kleur

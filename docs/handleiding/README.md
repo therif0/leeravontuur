@@ -271,7 +271,7 @@ Elke oefening staat in **vakken**, overal op dezelfde plaats:
 - **Vraag** (links boven): de vraag en je antwoord. Bovenaan zie je hoeveel je al juist had en je punten.
 - **Klad** (ernaast, of eronder op een klein scherm): je rekenregels.
 - **Tip**: wat `F1` je zegt.
-- **Leerstof** (onderaan): de uitleg die bij deze vraag hoort.
+- **Leerstof** (onderaan): de uitleg die bij deze vraag hoort. Bij sommige onderwerpen gaat ze een stukje dicht als het goed gaat, en terug open als het misgaat.
 - **Maatje** (rechts): je avatar, die meekijkt en een woordje zegt.
 
 Met `F3` (**Rustig**) blijven alleen de vraag en het klad over, voor wie liever niets anders ziet:

@@ -250,6 +250,10 @@ class Onderwerp:
         """De soorten vragen van dit leerjaar, zoals `les` ze noemt."""
         return p.get("soorten", ())
 
+    def les_soort(self, v):
+        """De soort van deze vraag, zoals `les` en `steun` ze noemen."""
+        return v.data.get("soort")
+
     def les_data(self, soort):
         """De data waarmee `maak` een vraag van deze soort maakt."""
         return {"soort": soort}

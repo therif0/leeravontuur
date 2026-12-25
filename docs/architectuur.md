@@ -711,11 +711,12 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
     instelling *Animaties* uit is er geen film.
   - Een recept erbij: een subklasse van `Tekening` met `voor`, `teken`, `uitleg`, `hint` en `delen`, en `les_getekend` in het onderwerp. `tests/test_tekeningen.py`
     kijkt dan vanzelf na of alles past, niets verklapt en elk getal oplicht.
-- **De leerstof naast een vraag vervaagt** (1.39.0, een proef; `kern/vervagen.py`): alleen een onderwerp met `Onderwerp.steun` ({soort: het
-  geheugensteuntje}). Per soort vraag 4 stappen: open, met gaten, het steuntje, dicht. Een soort zonder `les` slaat de gaten over. `stand` berekent de stap uit
+- **De leerstof naast een vraag vervaagt** (1.39.0; sinds 1.54.0 bij elk onderwerp met `les`; `kern/vervagen.py`): een onderwerp met `Onderwerp.steun` ({soort: het
+  geheugensteuntje}, voor elke soort die het maakt; `les_soort` zegt welke soort een vraag is). Per soort vraag 4 stappen: open, met gaten, het steuntje, dicht. Een soort zonder `les` slaat de gaten over. `stand` berekent de stap uit
   de bewaarde antwoorden; er is dus geen eigen opslag. Elk antwoord bewaart in `extra`: `ls_soort`, `ls_stap`, `ls_spiek`, `ls_fout` (de eerste poging was
   fout, zonder hulp). De stap ligt vast als de vraag begint (`Oefenaar.begin_leerstof`), ook in een reeks die weer opengaat (`Lopend.leerstof`).
-  `teken_spiek` tekent `Leerstof.regels()`, in hetzelfde vak. In een toets is er geen leerstof (`Hulp.spiekbrief`). `Instellingen.leerstof_open` zet het uit
+  `teken_spiek` tekent `Leerstof.regels()`, in hetzelfde vak; past het voorbeeld er niet in, dan staan zijn regels naast elkaar
+  (`naast_elkaar`). Een herhaalvraag kan een soort hebben uit een ander leerjaar: het voorbeeld komt dan uit het dichtste (`les.jaar_met`). In een toets is er geen leerstof (`Hulp.spiekbrief`). `Instellingen.leerstof_open` zet het uit
   voor een kind. `tests/test_vervagen.py`.
 - **Bladeren** (1.4.2, `werk/afgewerkt/bladeren.md`): wat het kind **leest**, staat op pagina's; een lijst waarin ouder/leraar iets **opzoekt**, scrolt
   (`Scherm.lijst_lezer`), net als een lijst waaruit je kiest. `kern/bladeren.py` verdeelt regels over pagina's: hele stukken (`knippen` zegt per

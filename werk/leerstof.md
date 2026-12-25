@@ -1,11 +1,12 @@
 # Leerstof: zelf proberen, en hulp die vervaagt
 
-**Status:** in aanbouw ("actie" voor fase 1 op 23/12/2026, voor fase 2 op 24/12/2026, voor *Kijk* en *Probeer* bij de andere 11 onderwerpen op 24/12/2026).
+**Status:** in aanbouw ("actie" voor fase 1 op 23/12/2026, voor fase 2 op 24/12/2026, voor *Kijk* en *Probeer* bij de andere 11 onderwerpen op 24/12/2026,
+voor het vervagen bij de andere 11 en voor *Speel* op 25/12/2026).
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** *Kijk* en *Probeer* zijn gebouwd voor alle 12 onderwerpen (1.35.0 en 1.50.0), 15 lessen met een tekening die beweegt
-  en oplicht (1.51.0). Fase 2 (1.39.0, vervagen) draait alleen bij *Slim × en : (splitsen)*. **Gestopt:** het testkind gebruikt fase 2 een week.
-- **Daarna:** met de ontwikkelaar kijken wat het testkind ermee deed, en dan "actie" vragen voor het vervagen bij de andere 11.
+  en oplicht (1.51.0). Fase 2 en 3 (vervagen) draaien bij alle 12 onderwerpen (1.39.0 en 1.54.0): het testkind deed het heel goed met *Slim × en :*.
+- **Daarna:** fase 4, *Speel* (1.55.0), eerst alleen bij *Slim × en : (splitsen)*.
 - **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/tekeningen/`, `terminal/tekening.py`,
   `Onderwerp.les_tekening` (de tekeningen); `kern/vervagen.py`, `Onderwerp.steun` (fase 2);
   `tests/test_les.py`, `tests/test_tekeningen.py`, `tests/test_vervagen.py`.
@@ -130,6 +131,15 @@ De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zo
   - Na 7 dagen zegt het vak: *Dit is even geleden. De leerstof staat weer een stukje open.*
 - **Ouder en leraar:** de ontwikkelaar (24/12): hier begint de splitsing. Voorstel in [ouder-en-leraar.md](ouder-en-leraar.md).
 
+## Fase 3: gebouwd (1.54.0)
+- Vervagen bij de andere 11 onderwerpen, met dezelfde regels, ook zonder migratie. Elke soort vraag heeft een geheugensteuntje; een test wordt rood als er een ontbreekt.
+- Kleine keuzes:
+  - Soorten die in het menu Leerstof een les delen (een cirkel: omtrek en oppervlakte), vervagen elk apart: wie de ene kan, kan de andere nog niet.
+  - Het voorbeeld toont het antwoord op de vraag nooit, behalve een vast getal zoals 60 minuten of een schaal van 1 : 100.
+  - Past het voorbeeld niet in het vak, dan staan zijn regels naast elkaar: op een tweede blad zou het kind ze missen.
+  - Verhaaltjes, *Welke manier?* en andere soorten zonder vaste stappen: eerst het gewone blad, dan het geheugensteuntje, dan dicht.
+  - Bij *Hoe laat is het dan?* is er naast de grote klok geen plaats voor de leerstof in het kleinste venster, zoals vroeger. `F1` toont ze.
+
 ## Kijk en Probeer voor de andere 11: gebouwd (1.50.0)
 - Kleine keuzes:
   - Hoogstens 9 lessen per onderwerp: soorten die op elkaar lijken, delen een les en wisselen af (bij *Formules* bv. balk, kubus en cilinder).
@@ -146,7 +156,7 @@ De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zo
 ## Fasen (pas na de keuzes en "actie"; volgorde van 24/12)
 1. ✔ **Kijk en Probeer** in het menu, eerst bij *Slim × en : (splitsen)*, dan bij de andere 11 onderwerpen van Wiskunde.
 2. ✔ **Vervagen, als proef:** bij *Slim × en : (splitsen)*. Het testkind gebruikt het een week.
-3. **Vervagen** bij de andere 11, na die week.
+3. ✔ **Vervagen** bij de andere 11 (1.54.0).
 4. **Speel**, eerst voor *Slim × en : (splitsen)*.
 5. **De rest van Wiskunde, Taal en Frans:** eerst per soort leerstof een vorm kiezen.
 

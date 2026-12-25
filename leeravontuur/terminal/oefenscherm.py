@@ -27,6 +27,19 @@ from .vraag_gewoon import GewoneVraag
 from .vraag_object import INVOER_VAK, ObjectVraag
 
 
+def naast_elkaar(vaag, breed):
+    """De regels van het voorbeeld (rol bold) achter elkaar, zoveel als er in de breedte passen."""
+    uit = []
+    for tekst, rol in vaag:
+        stuk = tekst.strip()
+        erbij = ("   " if stuk.startswith("=") else "  ·  ") + stuk
+        if uit and rol == uit[-1][1] == "bold" and len(uit[-1][0] + erbij) <= breed:
+            uit[-1] = uit[-1][0] + erbij, rol
+        else:
+            uit.append((tekst, rol))
+    return uit
+
+
 class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
     """Het deel van de Oefenaar dat een vraag in vakken stelt en tekent (mengklasse: alleen samen met Oefenaar).
     Hier: welke soort vraag, en wat elke soort deelt (de titel, de reeks, de spiekbrief, het maatje, het vak Tip en
@@ -194,8 +207,11 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
         rand(r)
 
     def teken_vaag(self, r, o, vaag):
-        """De leerstof die vervaagt (kern/vervagen.py). Het vak blijft even groot: het scherm verspringt niet."""
+        """De leerstof die vervaagt (kern/vervagen.py). Het vak blijft even groot: het scherm verspringt niet. Past ze er niet
+        in, dan staan de regels van het voorbeeld naast elkaar: een blad verder staan ze niet bij hun vraag."""
         s = self.s
+        if sum(len(regels(tekst, r.w - 4)) for tekst, _ in vaag) > r.h - 2:
+            vaag = naast_elkaar(vaag, r.w - 4)
         rijen = [(stuk, rol) for tekst, rol in vaag for stuk in regels(tekst, r.w - 4)]
         vak.teken(s, r.y, r.x, r.h, r.w, "Leerstof", o.naam)
         van, tot, rand = self.pagina("leerstof", BL.paginas([BL.is_leeg(x) for x in rijen], r.h - 2))

@@ -316,6 +316,9 @@ class ProcentVan(_Procenten):
     les = {"van": ("Procent van een getal", "30 % van 80"),
            "geheel": ("Zoek het hele getal", "20 % is 12. Hoeveel is 100 %?"),
            "welk_procent": ("Hoeveel procent is het?", "12 van 48")}
+    steun = {"van": "Welk makkelijk procent ken je al? Reken van daar verder.",
+             "geheel": "Het geheel is altijd 100 %. Hoeveel keer past het stuk daarin?",
+             "welk_procent": "Welk deel van het geheel is het? Zet dat om naar een deel van 100."}
 
     les_getekend = ("van",)
 
@@ -449,6 +452,10 @@ class Korting(_Procenten):
     les = {"korting": ("Korting", "€ 80 met 25 % korting"),
            "btw": ("Btw", "€ 50 zonder btw, 21 % btw"),
            ("stijging", "daling"): ("Hoeveel procent duurder of goedkoper?", "van € 40 naar € 50")}
+    steun = {"korting": "Reken eerst de korting uit. Komt ze erbij of gaat ze eraf?",
+             "btw": "Reken eerst de btw uit. Komt ze erbij of gaat ze eraf?",
+             "stijging": "Hoeveel is het verschil? Vergelijk het met de oude prijs.",
+             "daling": "Hoeveel is het verschil? Vergelijk het met de oude prijs."}
 
     les_getekend = ("korting", "btw")
 

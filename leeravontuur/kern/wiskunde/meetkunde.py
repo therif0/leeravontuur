@@ -280,6 +280,23 @@ class Formules(_Meetkunde):
            ("cirkel_omtrek", "cirkel_opp"): ("Cirkel", "omtrek en oppervlakte"),
            ("balk_volume", "kubus_volume", "cilinder_volume"): ("Balk, kubus en cilinder: volume", "wat erin past"),
            ("balk_opp", "kubus_opp"): ("Balk en kubus: oppervlakte", "alle zijvlakken samen")}
+    steun = {"rechthoek_omtrek": "De omtrek is één keer helemaal rond. Welke zijden kom je tegen?",
+             "vierkant_omtrek": "De omtrek is één keer helemaal rond. Hoeveel zijden kom je tegen?",
+             "rechthoek_opp": "Hoeveel vakjes liggen er in één rij? Hoeveel rijen zijn er?",
+             "vierkant_opp": "Hoeveel vakjes liggen er in één rij? Hoeveel rijen zijn er?",
+             "driehoek_opp": "Een driehoek is de helft van een andere figuur. Welke?",
+             "parallellogram_opp": "Knip een stuk af en schuif het naar de andere kant. Welke figuur krijg je?",
+             "ruit_opp": "Teken een rechthoek rond de ruit. Welk deel ervan is de ruit?",
+             "trapezium_opp": "Leg 2 dezelfde trapeziums tegen elkaar. Welke figuur krijg je?",
+             "veelhoek_omtrek": "Alle zijden zijn even lang. Hoeveel zijn er?",
+             "cirkel_omtrek": "Welke formule is de omtrek, en welke de oppervlakte? Kijk of je de straal of de diameter kreeg.",
+             "cirkel_opp": "Welke formule is de omtrek, en welke de oppervlakte? Kijk of je de straal of de diameter kreeg.",
+             "balk_volume": "Hoeveel blokjes liggen er in één laag? Hoeveel lagen zijn er?",
+             "kubus_volume": "Hoeveel blokjes liggen er in één laag? Hoeveel lagen zijn er?",
+             "cilinder_volume": "Reken eerst de cirkel onderaan uit. Wat doe je dan met de hoogte?",
+             "balk_opp": "Tel alle zijvlakken. Welke zijn even groot?",
+             "kubus_opp": "Hoeveel zijvlakken heeft een kubus? Ze zijn allemaal even groot.",
+             "formule_woorden": "Denk aan de figuur: tel je vakjes binnenin, of ga je er één keer rond?"}
 
     les_getekend = ("driehoek_opp", "parallellogram_opp")
 
@@ -749,6 +766,9 @@ class Schaal(_Meetkunde):
     les = {"naar_echt": ("Van de kaart naar het echt", "4 cm op 1 : 200"),
            "naar_kaart": ("Van het echt naar de kaart", "8 m op 1 : 200"),
            "schaal_zoeken": ("Zoek de schaal", "4 cm is in het echt 8 m")}
+    steun = {"naar_echt": "Hoeveel is 1 cm op de kaart in het echt? Kijk daarna naar de eenheid.",
+             "naar_kaart": "Zet het echt eerst om in cm. Hoeveel keer kleiner is het op de kaart?",
+             "schaal_zoeken": "Zet eerst alles om in cm. Hoeveel is dan 1 cm op de kaart?"}
 
     les_getekend = ("naar_echt",)
 

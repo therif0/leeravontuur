@@ -527,6 +527,10 @@ class Optellen(_Breuken):
     les = {"gelijknamig": ("Zelfde noemer", "2/7 + 3/7"),
            "ongelijknamig": ("Andere noemer", "1/2 + 1/3"),
            "gemengd": ("Met helen erbij", "3 1/3 − 1 1/3")}
+    steun = {"gelijknamig": "De noemers zijn gelijk. Wat doe je met de tellers, en wat blijft er staan?",
+             "ongelijknamig": "Zijn de noemers gelijk? Zoek anders een getal dat in de tafel van allebei zit.",
+             "gemengd": "Zet eerst de helen om in stukken. Maak dan de noemers gelijk.",
+             "negatief": "Maak eerst de noemers gelijk. Kom je onder nul, dan komt er een minteken voor."}
 
     les_getekend = ("ongelijknamig",)
 
@@ -724,6 +728,13 @@ class BreukVan(_Breuken):
            "deel_nat": ("Een breuk : een getal", "3/4 : 2"),
            "nat_deel": ("Een getal : een breuk", "4 : 2/3"),
            "deel_breuk": ("Een breuk : een breuk", "3/4 : 2/5")}
+    steun = {"van": "In hoeveel gelijke stukken verdeel je? Hoeveel van die stukken neem je?",
+             "maal_raster": "Waar de 2 breuken elkaar kruisen, ligt het antwoord.",
+             "maal_nat": "Je neemt dezelfde breuk een paar keer. Verandert dan de teller of de noemer?",
+             "maal_breuk": "Teller met teller, noemer met noemer. Kan het daarna eenvoudiger?",
+             "deel_nat": "Je verdeelt een stuk in kleinere stukken. Wat gebeurt er dan met de noemer?",
+             "nat_deel": "Delen door een breuk is maal het omgekeerde. Welke breuk draai je om?",
+             "deel_breuk": "Delen door een breuk is maal het omgekeerde. Welke breuk draai je om?"}
 
     les_getekend = ("van",)
 
