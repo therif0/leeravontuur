@@ -289,7 +289,7 @@ class TestNavigatie(TestModiStarten):
         getallen = next(i for i, d in enumerate(CU.VAKKEN[0].domeinen, 1) if d.id == "wiskunde.getallen")
         # sinds 1.63 eerst de lessen, en dan alles op 1 blad (de ontwikkelaar, 25/12)
         beeld = self.speel([OK, OK, *spiek, str(getallen)])[-1]
-        self.assertIn("1. Afronden", beeld)
+        self.assertRegex(beeld, r"\d\. Afronden +kijk hoe het gaat")
         self.assertEqual(self.app.s.kruimel[-3:], ["Leerstof", "Wiskunde", "Getallen"])
         beeld = self.speel([OK, OK, *spiek, str(getallen), self.blad(beeld)])[-1]
         self.assertIn("PLAATSWAARDE", beeld)
