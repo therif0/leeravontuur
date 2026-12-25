@@ -648,6 +648,8 @@ class DubbelHelft(Onderwerp):
                      Draai(vouden, f, lambda w: maak(w, dichtste(self._klein(p, w), D(f * klein) / w)), VOUD[f])])
         getal, laag = D(d["getal"]), max(11, p["max"] // 20)
         schaal, stap = 10 ** p["decimalen"] if getal % 1 else 1, 2 if s == "helft" and not p["decimalen"] else 1
+        if schaal == 1:     # een kommagetal komt soms rond uit: 5000 honderdsten = 50
+            laag = -(-laag // 10 ** p["decimalen"])
         waarden = range(laag + laag % stap, p["max"] + 1, stap)
         if schaal > 1:      # een kommagetal blijft er een: gehele getallen hebben hun eigen rij
             waarden = [D(n) / schaal for n in waarden if n % schaal]

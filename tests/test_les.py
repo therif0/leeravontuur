@@ -183,9 +183,17 @@ class TestSpelen(unittest.TestCase):
         return [*d.waarden[::max(1, len(d.waarden) // n)], d.waarden[-1]]
 
     def test_elke_les_speelt(self):
-        """Sinds 1.57.0 bij alle 12 onderwerpen."""
-        for o, jaar, soort, vb in self.beurten():
-            self.assertTrue(L.speelt(o, vb, jaar), (o.id, jaar, soort))
+        """Sinds 1.57.0 bij alle 12 onderwerpen, en vanaf elk voorbeeld: wat er staat, is altijd een van de waarden."""
+        for o in MET_LES:
+            for jaar in LEERJAREN:
+                for soort, _, _ in L.soorten(o, jaar):
+                    p, rng = o.parameters(o.jaar_voor(jaar)), random.Random(4)
+                    for lid in (soort if isinstance(soort, tuple) else (soort,)):
+                        if lid in o.les_soorten(p):
+                            for _ in range(250):
+                                v = o.maak(jaar, rng=rng, data=o.les_data(lid))
+                                for d in o.les_speel(v, p)[1]:
+                                    self.assertIn(d.nu, d.waarden, v.tekst)
 
     def test_elke_waarde_geeft_een_voorbeeld_dat_klopt(self):
         for o, jaar, soort, vb in self.beurten():
