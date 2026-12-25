@@ -212,7 +212,9 @@ halfweg stopte, gaat verder met de nieuwe naam. De 2 versies kunnen niet ongemer
 **Voor fase 4:** `docs/tools/schermafdrukken.py` wacht op de naam als tekst, maar op het titelscherm staan nu grote letters; en `tmux capture-pane`
 heeft `-N` nodig, anders valt de kleur rechts in het beeld weg.
 
-**Bewijs:** BEWIJS
+**Bewijs:** de volledige suite met de lange aapjestest is groen (145 testbestanden, 2648 tests). In tmux bekeken: 120×30 en 120×40, de
+4 momenten van de dag, de stap van de laars, de demo, `--geen-kleur`, `--contrast`, `--ascii` en een terminal met 8 kleuren. Op 168 bladen
+naast 1.51.0: evenveel bladzijden, en de voet is even hoog. Het icoon in het klokvenster is nagekeken op Linux. Niet nagekeken: Windows.
 
 ## Nakijken in fase 5
 - [ ] Een kopie van echte gegevens uit 1.51.0: zelfde kinderen, antwoorden, punten, avatar en badges
