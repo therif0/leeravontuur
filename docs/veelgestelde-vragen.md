@@ -50,7 +50,7 @@ dat in één keer voor alle kinderen (*Ouder/leraar › Kinderen › Voor een kl
 **Kan ik de voortgang op twee computers samen houden?** Nee, dat gaat niet vanzelf. Je kan de gegevensmap wel kopiëren naar een andere computer, als het
 programma gesloten is.
 
-**Ik ben het wachtwoord vergeten.** Start met `--wachtwoord-vergeten` en stuur de vraagcode naar Solve It Now. Je krijgt een ontgrendelcode. De gegevens
+**Ik ben het wachtwoord vergeten.** Start met `--wachtwoord-vergeten` en mail de vraagcode naar hallo@zevenmijl.be. Je krijgt een ontgrendelcode. De gegevens
 blijven bewaard.
 
 **Ik denk dat het programma fout is.** Druk F12 nadat het antwoord nagekeken is en kies *Er klopt iets niet*. Je ziet dan hoe het programma rekent.

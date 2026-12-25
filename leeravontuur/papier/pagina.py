@@ -5,7 +5,7 @@ import re
 from html import escape
 from itertools import groupby
 
-from .. import MAKER, NAAM, webadres
+from .. import MAKER, NAAM, WEBADRES
 from ..kern import blad as B
 from ..kern import laars
 from ..kern import bladvorm as BV
@@ -319,7 +319,7 @@ def _document(naam, bladen, onderaan, groot):
 
 def onderaan():
     """Wat onderaan elke bladzijde staat."""
-    return f"{laars.svg()} {NAAM} · {MAKER}{webadres(' · ')}"
+    return f"{laars.svg()} {NAAM} · {MAKER} · {WEBADRES}"
 
 
 def html(blad, antwoordblad=B.STAPPEN, groot=False, logo=None):

@@ -149,7 +149,7 @@ class TestWachtwoordVergeten(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertTrue(bewaard)
         self.assertIn("HV-", uit)
-        self.assertIn("Solve It Now", uit)
+        self.assertIn("hallo@zevenmijl.be", uit)
 
     def test_enter_of_ctrl_c_wist_niets(self):
         for a in ("", EOFError(), KeyboardInterrupt()):
@@ -198,7 +198,7 @@ class TestHetScherm(unittest.TestCase):
     def test_aanmeldscherm_toont_het_commando_niet_meer(self):
         from leeravontuur.terminal.schermen import ouder
         self.assertNotIn("--wachtwoord-vergeten", ouder.VERGETEN)
-        self.assertIn("Solve It Now", ouder.VERGETEN)
+        self.assertIn("hallo@zevenmijl.be", ouder.VERGETEN)
 
 
 class TestHetProgrammaVanDeOntwikkelaar(unittest.TestCase):
