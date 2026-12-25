@@ -26,9 +26,11 @@ import re
 import sys
 import threading
 
+from leeravontuur import NAAM
+from leeravontuur.kern import laars
 from leeravontuur.venster.klokbeeld import KLEUR, vormen
 
-TITEL = "Leeravontuur · de klok"
+TITEL = f"{NAAM} · de klok"
 TOETSEN = {"Return": "Enter", "KP_Enter": "Enter", "Escape": "Escape", "Left": "Left", "Right": "Right",
            "Up": "Up", "Down": "Down", "BackSpace": "BackSpace", "Tab": "Tab", "Delete": "BackSpace", "F1": "F1"}
 MARGE = 16
@@ -158,6 +160,19 @@ class Windows:
 
 
 class Venster:
+    def icoon(self):
+        """De laars in de titelbalk en de taakbalk. Lukt het niet, dan houdt het venster het icoon van het systeem."""
+        try:
+            beeld = self.tk.PhotoImage(master=self.root, width=32, height=32)
+            for y, rij in enumerate(laars.icoon(32)):
+                for x, kleur in enumerate(rij):
+                    if kleur:
+                        beeld.put(kleur, (x, y))
+            self.root.iconphoto(True, beeld)
+            self.beeld = beeld      # tkinter houdt een beeld alleen vast zolang iemand het gebruikt
+        except self.tk.TclError:
+            pass
+
     def __init__(self, tk):
         self.tk = tk
         try:
@@ -166,6 +181,7 @@ class Venster:
             self.win = None
         self.root = tk.Tk()
         self.root.title(TITEL)
+        self.icoon()
         self.root.configure(bg=KLEUR["achtergrond"])
         self.root.minsize(MIN_BREED, int(MIN_BREED * 1.2))
         try:

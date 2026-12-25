@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from leeravontuur import NAAM
 from leeravontuur.kern import vaardigheden
 from leeravontuur.kern.instellingen import Instellingen
 from leeravontuur.kern.opslag import Opslag
@@ -177,7 +178,7 @@ class TestModiStarten(unittest.TestCase):
         app.s.klokvenster = None
         app.activeer(self.kind)
         try:
-            f(app, ["Leeravontuur", "Test"])
+            f(app, [NAAM, "Test"])
         except (ToetsenOp, SystemExit):  # SystemExit: Esc op het titelscherm sluit het programma
             pass
         return scherm.beelden
@@ -327,7 +328,7 @@ class TestNavigatie(TestModiStarten):
             i = d.onderwerpen.index(o)
             naar = [OK, OK, str(HOOFDMENU.index("Wiskunde") + 1), str((CU.VAKKEN[0].domeinen.index(d) + 1) % 10),
                     *[curses.KEY_DOWN] * i, toets, *([OK] if "reeks" in o.modi else [])]
-            for i, (woord, verwacht) in enumerate([("Leeravontuur", "Wat wil je doen?"), ("Wiskunde", "Welk onderwerp?"),
+            for i, (woord, verwacht) in enumerate([(NAAM, "Wat wil je doen?"), ("Wiskunde", "Welk onderwerp?"),
                                                     (d.label, "wat wil je oefenen?")]):
                 with self.subTest(oid, niveau=woord):
                     beelden = self.speel([*naar, ("klik_op", ("kruimel", i)), curses.KEY_LEFT, OK])

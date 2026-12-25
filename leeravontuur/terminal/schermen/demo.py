@@ -1,5 +1,6 @@
 """Starten zonder licentie, en het begin van de demo (kern/demo.py, werk/licentie.md)."""
 
+from ... import NAAM as HOOFD
 from ...kern import demo as DM
 from ...kern import licentie, onboarding
 from .. import curriculum as CU
@@ -19,7 +20,7 @@ def zonder_licentie(app):
         if app.opslag.kinderen():
             keuzes.append(("Ouder/leraar", "de bewaarde rapporten bekijken en exporteren"))
             info.append("De gegevens van de kinderen blijven op deze computer staan.")
-        k = app.s.menu(["Leeravontuur", "Licentie"], "Hoe wil je starten?", keuzes, info=info)
+        k = app.s.menu([HOOFD, "Licentie"], "Hoe wil je starten?", keuzes, info=info)
         if k is None:
             raise SystemExit
         if k == 0:
@@ -31,7 +32,7 @@ def zonder_licentie(app):
 
 def begin(app):
     """Het begin van de demo: een demokind, een democlas of leeg beginnen."""
-    kr = ["Leeravontuur", "Demo"]
+    kr = [HOOFD, "Demo"]
     k = app.s.menu(kr, "Wat wil je zien?", [
         ("Een demokind", "Mila, 5de leerjaar, ± 3 weken geoefend (voor een ouder)"),
         ("Een democlas", "5 kinderen, ± 3 weken geoefend (voor een school)"),

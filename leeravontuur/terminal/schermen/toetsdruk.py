@@ -6,7 +6,7 @@ from ...kern.toetsen import papier as PP
 from ...kern.toetsen import publicatie as PB
 from ...papier import openen, pagina
 from . import toetsbouwer as TB
-from .afdrukken import zoek_logo
+from .afdrukken import logo_fout, zoek_logo
 from .toetsverslag import mag_bewaren
 
 WAT = {pagina.TOETS: ("De toets", "voor de kinderen, zonder antwoorden"),
@@ -41,4 +41,4 @@ def maak(app, kr, p, wat, groot):
     open_ = openen.toon(pad)
     TB.zeg(app, kr, [f"✔ {WAT[wat][0]}: {'je browser opent. Druk daar af met Ctrl+P, of bewaar als pdf.' if open_ else 'klaar. Open dit bestand in een browser:'}",
                      "", str(pad), "", *([] if wat == pagina.TOETS else ["! De verbetersleutel toont alle antwoorden. Wis het bestand als kinderen deze computer gebruiken.", ""]),
-                     *(r for r in over_logo if r[0] == "!")])
+                     *logo_fout(over_logo)])

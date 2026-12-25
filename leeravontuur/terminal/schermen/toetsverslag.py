@@ -1,6 +1,7 @@
-"""De resultaten van de toetsen (werk/toetsen.md, "Het verslag"): voor ouder/leraar in Rapporten › Toetsen en in Leeravontuur
+"""De resultaten van de toetsen (werk/toetsen.md, "Het verslag"): voor ouder/leraar in Rapporten › Toetsen en in Zevenmijl
 Toetsen, en voor het kind na het vrijgeven. De tekst komt uit kern/toetsen/verslag.py."""
 
+from ... import NAAM, NAAM_TOETSEN
 from ...kern import klok, leerjaren
 from ...kern.paden import documenten_map
 from ...kern.toetsen import afname as AF
@@ -52,7 +53,7 @@ def toetsen(app, kr):
         info = ververs(app)
         lijst = [p for p in PB.alle(app.opslag) if AF.van_toets(app.opslag, p.id)]
         if not lijst:
-            return TB.zeg(app, kr, ["Er is nog geen toets gemaakt.", "", "Een toets klaarzetten doe je in Leeravontuur Toetsen."])
+            return TB.zeg(app, kr, ["Er is nog geen toets gemaakt.", "", f"Een toets klaarzetten doe je in {NAAM_TOETSEN}."])
         n = uit_lijst(app, kr, "Welke toets?", lijst, lambda p: (PB.naam(p), toets_info(app, p)), n, "Oudere toetsen", "Nieuwere toetsen",
                       info)
         if n is None:
@@ -200,7 +201,7 @@ def opnieuw(app, kr, r):
 def mag_bewaren(app, kr):
     """Een bestand maken: in de demo niet."""
     if app.demo:
-        TB.zeg(app, kr, ["In de demo wordt niets bewaard.", "", "Met een licentie komt dit in Documenten › Leeravontuur."])
+        TB.zeg(app, kr, ["In de demo wordt niets bewaard.", "", f"Met een licentie komt dit in Documenten › {NAAM}."])
     return not app.demo
 
 

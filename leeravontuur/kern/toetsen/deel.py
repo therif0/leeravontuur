@@ -117,7 +117,7 @@ def van_bestand(tekst):
 
 
 def bewaar_bestand(publicatie, map_=None):
-    """Schrijft het toetsbestand (standaard in Documenten › Leeravontuur) en geeft het pad. Mag OSError geven."""
+    """Schrijft het toetsbestand (standaard in Documenten › Zevenmijl) en geeft het pad. Mag OSError geven."""
     map_ = map_ or documenten_map()
     map_.mkdir(parents=True, exist_ok=True)
     naam = re.sub(r"[^\w\- ]", "", PB.naam(publicatie).replace(" · ", " ")).strip() or "Toets"

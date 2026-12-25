@@ -3,6 +3,7 @@ geen account heeft op deze computer."""
 
 from dataclasses import replace
 
+from ... import NAAM_TOETSEN
 from ...kern import wachtwoord
 from ...kern.paden import van_tekst
 from ...kern.toetsen import aanpassing as AP
@@ -119,7 +120,7 @@ def zet_klaar(app, kr, p):
         TB.zeg(app, kr, [f"✘ {e}", "", "Er is niets veranderd."])
         return PB.laad(app.opslag, p.id)
     TB.zeg(app, kr, [f"✔ {PB.naam(p)} staat in de toetsmap. Haar ID is  {p.id}", "", "Zo opent een kind ze, op elke computer met deze toetsmap:",
-                     "  1. Start Leeravontuur Toetsen.", f"  2. Kies Een toets maken en typ {p.id}.",
+                     f"  1. Start {NAAM_TOETSEN}.", f"  2. Kies Een toets maken en typ {p.id}.",
                      "  3. Kies je naam, of typ je voornaam en je klasnummer.", "", f"Starten: {TB.venster(p.van, p.tot)}."])
     return nieuw
 

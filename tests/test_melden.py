@@ -8,6 +8,7 @@ import curses
 import unittest
 from unittest import mock
 
+from leeravontuur import NAAM
 from leeravontuur.kern import feedback
 from leeravontuur.kern.opslag import MIGRATIES, Opslag
 from leeravontuur.kern.wiskunde.hoofdrekenen import Tafels
@@ -25,9 +26,9 @@ class TestKern(unittest.TestCase):
         self.o = Opslag()
 
     def test_context_kort_en_zonder_lege_regels(self):
-        c = feedback.context(["Leeravontuur", "", "Breuken"], ["a" * 200, "b", "", ""], {"vraag": "1/2", "x": ""},
+        c = feedback.context([NAAM, "", "Breuken"], ["a" * 200, "b", "", ""], {"vraag": "1/2", "x": ""},
                              (30, 120))
-        self.assertEqual(c["waar"], "Leeravontuur › Breuken")
+        self.assertEqual(c["waar"], f"{NAAM} › Breuken")
         self.assertEqual(c["scherm"], ["a" * feedback.MAX_BREEDTE, "b"])
         self.assertEqual(c["vraag"], "1/2")
         self.assertNotIn("x", c)
@@ -108,7 +109,7 @@ class TestF12(OuderBasis):
         o = self.opslag(("Lien", "5"))
         self.speel([OK, OK, F12, "1", *"leuk!", OK, OK], opslag=o)
         c = o.opmerkingen()[0]["context"]
-        self.assertEqual(c["waar"], "Leeravontuur")
+        self.assertEqual(c["waar"], NAAM)
         self.assertNotIn("vraag", c)
 
     def test_f12_in_het_berichtvak_doet_niets(self):

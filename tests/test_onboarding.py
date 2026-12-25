@@ -8,6 +8,7 @@ je moeilijk?*, en dat komt klaar te staan in Gemengd oefenen; ook een bestaande 
 import unittest
 from dataclasses import replace
 
+from leeravontuur import NAAM
 from leeravontuur.kern import onboarding as OB
 from leeravontuur.kern import wachtwoord
 from leeravontuur.kern.instellingen import Instellingen
@@ -58,12 +59,12 @@ class TestScherm(OuderBasis):
     def test_later_werkt_zoals_vroeger_en_komt_terug(self):
         o = self.leeg()
         scherm, app = self.speel([OK, ESC, *"Zoë", OK, OK, ESC, ESC], opslag=o)
-        self.assertTrue(self.ergens(scherm, "Welkom bij Leeravontuur!"))
+        self.assertTrue(self.ergens(scherm, f"Welkom bij {NAAM}!"))
         self.assertEqual([k.naam for k in o.kinderen()], ["Zoë"])
         self.assertIsNone(o.ouder_wachtwoord())
         self.assertTrue(OB.nodig(o))                     # Esc = later
         scherm, _ = self.speel([OK, ESC, ESC], opslag=o)  # bij de volgende start: weer het welkom
-        self.assertTrue(self.ergens(scherm, "Welkom bij Leeravontuur!"))
+        self.assertTrue(self.ergens(scherm, f"Welkom bij {NAAM}!"))
 
     def test_overgeslagen_vragen_komen_terug_na_de_eerste_start(self):
         """1.2.0: een kind dat eerder alleen begon en de vragen oversloeg, krijgt ze na de eerste start van ouder/leraar
@@ -106,7 +107,7 @@ class TestScherm(OuderBasis):
         self.assertEqual(sorted(k.naam for k in o.kinderen()), ["Bram", "Lien"])
         self.assertTrue(wachtwoord.controleer(WW, o.ouder_wachtwoord()))
         self.assertEqual(OB.rol(o), OB.OUDER)
-        self.assertTrue(self.ergens(scherm, "Leeravontuur is ingesteld."))
+        self.assertTrue(self.ergens(scherm, f"{NAAM} is ingesteld."))
         self.assertTrue(self.ergens(scherm, "Wie oefent: Lien, Bram."))
         self.assertTrue(self.ergens(scherm, "Wie ben jij?"))
         self.assertTrue(all(OB.moeilijk_vragen(o.instellingen_van(k.id)) for k in o.kinderen()))

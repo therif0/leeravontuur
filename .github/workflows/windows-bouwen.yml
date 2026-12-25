@@ -39,6 +39,9 @@ jobs:
         run: |
           $version = python -c "from leeravontuur import VERSIE; print(VERSIE)"
           "version=$version" >> $env:GITHUB_OUTPUT
+          # de naam uit de code zelf: een oudere tag houdt zo haar oude naam
+          $naam = python -c "from leeravontuur import NAAM; print(NAAM)"
+          "naam=$naam" >> $env:GITHUB_OUTPUT
 
       - name: Tag controleren
         if: inputs.tag != ''
@@ -69,34 +72,42 @@ jobs:
         run: python tests/ci.py
 
       - name: Executable bouwen
-        run: >-
-          python -m PyInstaller --clean --noconfirm --onedir --console
-          --name Leeravontuur --collect-data leeravontuur leeravontuur.py
+        shell: pwsh
+        env:
+          NAAM: ${{ steps.versie.outputs.naam }}
+        run: |
+          # een oudere tag heeft nog geen icoon
+          $icoon = Join-Path $env:GITHUB_WORKSPACE "leeravontuur\inhoud\icoon\zevenmijl.ico"
+          $extra = if (Test-Path $icoon) { @("--icon", $icoon) } else { @() }
+          python -m PyInstaller --clean --noconfirm --onedir --console --name $env:NAAM @extra --collect-data leeravontuur leeravontuur.py
+          if ($LASTEXITCODE -ne 0) { throw "PyInstaller lukt niet." }
 
       - name: Bundel controleren en inpakken
         shell: pwsh
         env:
           VERSION: ${{ steps.versie.outputs.version }}
+          NAAM: ${{ steps.versie.outputs.naam }}
         run: |
-          $bundle = Join-Path $env:GITHUB_WORKSPACE "dist\Leeravontuur"
+          $bundle = Join-Path $env:GITHUB_WORKSPACE "dist\$env:NAAM"
           Copy-Item README.md, LICENSE -Destination $bundle
           $bronbestanden = Get-ChildItem "leeravontuur\inhoud" -Recurse -File -Filter "*.json"
           $bundelbestanden = Get-ChildItem $bundle -Recurse -File -Filter "*.json"
           if ($bronbestanden.Count -eq 0 -or $bundelbestanden.Count -lt $bronbestanden.Count) {
             throw "Niet alle JSON-inhoud zit in de Windows-bundel."
           }
-          $exe = Join-Path $bundle "Leeravontuur.exe"
+          $exe = Join-Path $bundle "$env:NAAM.exe"
           Push-Location $env:RUNNER_TEMP
           try {
             $output = & $exe --versie
-            if ($LASTEXITCODE -ne 0 -or $output -notmatch [regex]::Escape("Leeravontuur $env:VERSION")) {
+            if ($LASTEXITCODE -ne 0 -or $output -notmatch [regex]::Escape("$env:NAAM $env:VERSION")) {
               throw "De gebouwde executable start niet met de verwachte versie."
             }
           } finally {
             Pop-Location
           }
           python tools/windows_bundle_smoke.py $exe
-          Compress-Archive -Path $bundle -DestinationPath "dist\Leeravontuur-$env:VERSION-Windows.zip"
+          if ($LASTEXITCODE -ne 0) { throw "De controle van de bundel lukt niet." }
+          Compress-Archive -Path $bundle -DestinationPath "dist\$env:NAAM-$env:VERSION-Windows.zip"
 
       - name: Release-informatie uit de changelog halen
         shell: pwsh
@@ -113,7 +124,7 @@ jobs:
         with:
           name: windows-uitgave
           path: |
-            dist/Leeravontuur-*-Windows.zip
+            dist/*-Windows.zip
             dist/release-notes/
           if-no-files-found: error
           retention-days: 7

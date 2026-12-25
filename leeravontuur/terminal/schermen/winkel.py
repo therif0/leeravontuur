@@ -3,6 +3,7 @@
 import curses
 import textwrap
 
+from ... import NAAM as HOOFD
 from ...kern import avatar as A
 from ...kern import winkel as W
 from ...kern import instellingen, regelmaat, winkeltijd
@@ -10,7 +11,6 @@ from ...kern.getal import met_eenheid
 from .. import avatar as AV
 from ..scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, TerugNaar, TijdOp
 
-HOOFD = "Leeravontuur"
 
 
 
@@ -143,7 +143,7 @@ class AvatarSchermen:
     # ---- de winkel --------------------------------------------------------------------
 
     def winkel(self, kr=None):
-        """De winkel; ook rechtstreeks vanuit het hoofdmenu (dan met kr = [Leeravontuur, Winkel])."""
+        """De winkel; ook rechtstreeks vanuit het hoofdmenu (dan met kr = [HOOFD, "Winkel"])."""
         kr = kr or [HOOFD, "Mijn avatar", "Winkel"]
         if dicht := regelmaat.winkel_dicht(self.app.opslag, self.app.kind.id, self.app.inst):
             self.dicht(kr, "De winkel is nu dicht.", dicht[1])

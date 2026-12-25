@@ -1,3 +1,3 @@
 @echo off
-rem Leeravontuur Toetsen op Windows: een toets maken met een ID, of als leraar toetsen klaarzetten (dubbelklik).
-call "%~dp0leeravontuur-win.bat" --toets %*
+rem De oude naam: start zevenmijl-toetsen-win.bat, zodat een oude snelkoppeling blijft werken.
+"%~dp0zevenmijl-toetsen-win.bat" %*

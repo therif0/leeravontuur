@@ -1,4 +1,4 @@
-"""Controleer dat de gebouwde Windows-executable ook het klokproces kan starten."""
+"""Controleer dat de gebouwde Windows-executable het juiste icoon heeft en ook het klokproces kan starten."""
 
 import json
 import subprocess
@@ -6,14 +6,25 @@ import sys
 from pathlib import Path
 
 
+ICOON = Path(__file__).resolve().parent.parent / "leeravontuur" / "inhoud" / "icoon" / "zevenmijl.ico"
+
+
+def heeft_icoon(executable):
+    """PyInstaller zet de beelden van het .ico letterlijk in de .exe. Het grootste beeld (een png) staat achteraan."""
+    ico = ICOON.read_bytes()
+    return ico[ico.index(b"\x89PNG"):] in executable.read_bytes()
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if len(argv) != 1:
-        raise SystemExit("Gebruik: windows_bundle_smoke.py PAD_NAAR_LEERAVONTUUR.EXE")
+        raise SystemExit("Gebruik: windows_bundle_smoke.py PAD_NAAR_ZEVENMIJL.EXE")
 
     executable = Path(argv[0])
     if not executable.is_file():
         raise FileNotFoundError(f"Executable niet gevonden: {executable}")
+    if not heeft_icoon(executable):
+        raise RuntimeError("Het icoon van de laars zit niet in de executable.")
 
     proces = subprocess.Popen(
         [str(executable), "--_klokvenster"],

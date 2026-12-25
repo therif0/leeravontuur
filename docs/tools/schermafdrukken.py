@@ -17,13 +17,17 @@ import subprocess
 import sys
 import tempfile
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 WORTEL = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(WORTEL))
+from leeravontuur import NAAM  # noqa: E402
+
 BEELDEN = WORTEL / "docs" / "handleiding" / "beelden"
 BREED, HOOG = 120, 30
 SESSIE = "handleiding"
+TITELSCHERM = "Druk op een toets"
 UITSTAP = """Een dag aan zee
 
 Vorige week gingen we met de klas naar Oostende. We vertrokken om acht uur met de trein.
@@ -244,7 +248,8 @@ def tmux(*args, uitvoer=False):
 
 
 def scherm(kleur=False):
-    return tmux("capture-pane", "-p", *(["-e"] if kleur else []), "-t", SESSIE, uitvoer=True) or ""
+    # -N: ook de spaties rechts, want die hebben soms een kleur (de titelbalk, de lucht op het titelscherm)
+    return tmux("capture-pane", "-p", *(["-e", "-N"] if kleur else []), "-t", SESSIE, uitvoer=True) or ""
 
 
 def rustig(max_s=3.0):
@@ -261,8 +266,8 @@ def rustig(max_s=3.0):
 class Draai:
     """Eén keer het programma starten en er toetsen naar sturen."""
 
-    def __init__(self, voorbeeld, zaad, argumenten=(), kind=True, leeg=False):
-        self.map = Path("/tmp/leeravontuur")
+    def __init__(self, voorbeeld, zaad, argumenten=(), kind=True, leeg=False, uur=None):
+        self.map = Path("/tmp/zevenmijl")
         shutil.rmtree(self.map, ignore_errors=True)
         if leeg:  # een nieuwe installatie: de eerste start
             self.map.mkdir(parents=True)
@@ -271,12 +276,14 @@ class Draai:
         tmux("kill-session", "-t", SESSIE)
         omgeving = (f"LEERAVONTUUR_DATA={self.map} LEERAVONTUUR_ZAAD={zaad} LEERAVONTUUR_KLOKVENSTER=0 ESCDELAY=300 "
                     f"LEERAVONTUUR_DOCUMENTEN={self.map / 'Documenten'}")
+        if uur is not None:  # het titelscherm volgt de klok: zo is het beeld altijd hetzelfde
+            omgeving += f" TZ=UUR{datetime.now(timezone.utc).hour - uur}"
         opdracht = f"cd {WORTEL} && {omgeving} {sys.executable} leeravontuur.py {' '.join(argumenten)}"
         tmux("new-session", "-d", "-s", SESSIE, "-x", str(BREED), "-y", str(HOOG), opdracht)
-        self.wacht("Leeravontuur")
+        self.wacht(rf"{TITELSCHERM}|{NAAM}")    # op het titelscherm staat de naam in grote letters
         if re.search(r"[›>] Venster", scherm()):  # onder 120×40 eerst het scherm Venster (0.44.0; --ascii: >)
             self.toets("Enter")
-            self.wacht("Druk op een toets")
+            self.wacht(TITELSCHERM)
         if kind:  # startscherm → Mila
             self.toets("Enter")
             self.wacht("Wie ben jij?")
@@ -346,7 +353,7 @@ def main(filters):
         if filters and not any(naam.startswith(x) for x in filters):
             continue
         d = Draai(voorbeeld, naam, opties.get("argumenten", ()), opties.get("kind", True),
-                  opties.get("leeg", False))
+                  opties.get("leeg", False), opties.get("uur"))
         try:
             f(d)
         except Exception as e:  # één beeld dat niet lukt, houdt de andere niet tegen

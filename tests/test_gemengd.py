@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from unittest import mock
 
+from leeravontuur import NAAM
 from leeravontuur.kern import herhaling, reeks
 from leeravontuur.kern.getal import fmt
 from leeravontuur.kern.sessie import Sessie
@@ -74,7 +75,7 @@ class TestDeReeks(Basis):
         scherm, _ = self.speel([*NAAR_GEMENGD, OK], opslag=o)
         self.assertTrue(self.ergens(scherm, "Vraag 1 van 20"))
         self.assertTrue(any("Hoofdrekenen · Tafels" in b or "Meten · Maten" in b for b in scherm.beelden))
-        self.assertTrue(self.ergens(scherm, "Leeravontuur › Herhalen › Gemengd oefenen"))
+        self.assertTrue(self.ergens(scherm, f"{NAAM} › Herhalen › Gemengd oefenen"))
         for b in scherm.beelden:
             for regel in b.splitlines():
                 self.assertLessEqual(len(regel), 120)

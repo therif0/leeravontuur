@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Leeravontuur starten: python3 leeravontuur.py   (hulp: python3 leeravontuur.py --help)
+"""Zevenmijl starten: python3 leeravontuur.py   (hulp: python3 leeravontuur.py --help)
 
 Jij en de leerstof. Elke oefening een stap verder in je avontuur, zonder afleiding.
 Een leerprogramma van Solve It Now.
@@ -8,7 +8,9 @@ Een leerprogramma van Solve It Now.
 import sys
 
 if sys.version_info < (3, 10):
-    print("Leeravontuur heeft Python 3.10 of nieuwer nodig.")
+    from leeravontuur import NAAM  # enkel namen: dat bestand leest ook een oude Python
+
+    print(f"{NAAM} heeft Python 3.10 of nieuwer nodig.")
     print(f"Je hebt nu Python {sys.version.split()[0]}. Installeer een nieuwere versie via https://www.python.org")
     sys.exit(1)
 

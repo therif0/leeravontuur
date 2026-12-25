@@ -1,4 +1,4 @@
-# Plan: "Leeravontuur": rekenen en taal leren en oefenen in de terminal (Windows, macOS, Linux)
+# Plan voor Zevenmijl (vroeger Leeravontuur): rekenen en taal leren en oefenen in de terminal (Windows, macOS, Linux)
 
 ## Context
 

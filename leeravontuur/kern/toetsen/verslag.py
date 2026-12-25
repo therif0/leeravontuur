@@ -10,6 +10,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from ... import NAAM
 from .. import catalogus, klok, leerjaren, reeks
 from . import afname as AF
 from . import matrijs as M
@@ -87,7 +88,7 @@ def regels(resultaat):
             ("DE VRAGEN", "accent"), *(regel for x in r.regels for regel in _vraag(x))]
     if r.vrijgegeven:
         uit += [("", ""), (f"Vrijgegeven op {klok.datum(r.vrijgegeven)}: de toets telt mee en het kind ziet zijn resultaat.", "dim")]
-    return uit + [("", ""), (f"ID {r.toets.id} · gemaakt met Leeravontuur {af.versie}", "dim")]
+    return uit + [("", ""), (f"ID {r.toets.id} · gemaakt met {NAAM} {af.versie}", "dim")]
 
 
 def _let_op(r):

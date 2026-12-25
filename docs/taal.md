@@ -83,7 +83,7 @@ De **bwb** (bijwoordelijke bepaling) en het **bijw** (bijwoord) zijn **extra, ni
 
 ### Wat het kind ziet: stap voor stap (Makkelijk, Normaal)
 ```
- Leeravontuur › Taal › Zinsontleding › Reeks van 10           Vandaag: 3/4 juist
+ Zevenmijl › Taal › Zinsontleding › Reeks van 10           Vandaag: 3/4 juist
     Vraag 2 van 10    ●●◉○○○○○○○    Punten: 1
     Zinsontleding · Normaal (5de leerjaar)              [Tab] vrij kleuren
 

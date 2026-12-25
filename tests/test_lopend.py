@@ -15,6 +15,7 @@ try:
 except ImportError:
     from test_schermen import ESC, OK, Basis, hm, naar
 
+from leeravontuur import NAAM, OUDE_NAAM
 from leeravontuur.kern import bewaarvorm as BV
 from leeravontuur.kern import catalogus, lopend, reeks
 from leeravontuur.kern import punten as P
@@ -380,7 +381,7 @@ class TestVijfPlaatsen(Scherm):
     def vul(self, n=lopend.MAX_OPEN):
         for i in range(n):
             r = lopend.Lopend.nieuw(self.o, self.kind, f"reeks {i}", "reeks", tafels(), dict(
-                kr=["Leeravontuur", "Tafels"], soort="Tafels · Normaal", jaar="5", vaardigheid=None, soorten=None,
+                kr=[OUDE_NAAM, "Tafels"], soort="Tafels · Normaal", jaar="5", vaardigheid=None, soorten=None,
                 themas=None, niveau=1, scherm="oefenaar"))
             r.boek(10 * (i + 1), "juist antwoord")
             r.antwoord(dict(antw="14", goed=True, tijd=1, d=None), 1)
@@ -404,6 +405,8 @@ class TestVijfPlaatsen(Scherm):
         naam = self.standen()[0].naam
         scherm, _ = self.doe([*TAFELS, "1", OK])   # Verder met … staat klaar
         self.assertTrue(self.ergens(scherm, "Vraag 2 van 10"))
+        self.assertTrue(self.ergens(scherm, f"{NAAM} › Tafels"))     # de reeks zelf bewaarde nog de oude naam
+        self.assertFalse(self.ergens(scherm, OUDE_NAAM))
         self.assertEqual((self.standen()[0].naam, len(self.standen())), (naam, 5))
 
     def test_vol_dan_terug(self):

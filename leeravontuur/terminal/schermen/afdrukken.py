@@ -7,7 +7,7 @@ from ...kern import blad as B
 from ...kern import leerjaren, verfijnen
 from ...kern import logo as LG
 from ...kern.getal import met_eenheid
-from ...kern.paden import documenten_map
+from ...kern.paden import documenten_map, documenten_mappen
 from ...papier import openen, pagina
 from .. import curriculum as CU
 from .. import klembord
@@ -29,14 +29,18 @@ def zoek_logo(app):
     """(het Logo of None, wat erover te zeggen is in regels)."""
     if app.demo:
         return None, []
-    LG.zet_klaar(documenten_map())
-    try:
-        logo = LG.zoek(documenten_map())
-    except LG.LogoFout as e:
-        return None, [f"! Het logo staat er niet op. {e}"]
+    nieuw = LG.zet_klaar(documenten_map())
+    logo, map_, fout = LG.kies(documenten_mappen())
+    if fout:
+        return None, [f"! Het logo staat er niet op. {fout}", f"  {map_}"]
     if logo:
-        return logo, ["✔ Het logo van de school staat op elk blad."]
-    return None, ["Het logo van de school erbij? Zet het in deze map (de eisen staan erbij):", f"  {documenten_map() / LG.MAP}"]
+        return logo, ["✔ Het logo van de school staat op elk blad. Het komt uit deze map:", f"  {map_}"]
+    return None, ["Het logo van de school erbij? Zet het in deze map (de eisen staan erbij):", f"  {nieuw}"]
+
+
+def logo_fout(over_logo):
+    """Wat er van over_logo ook bij het blad zelf moet staan: alleen als het logo niet kan."""
+    return over_logo if over_logo and over_logo[0].startswith("!") else []
 
 
 class Afdrukken:
@@ -242,6 +246,8 @@ class Afdrukken:
     def logo(self):
         return zoek_logo(self.app)
 
+    logo_fout = staticmethod(logo_fout)
+
     def mag_niet(self):
         """Waarom hier nu niets gemaakt mag worden ("" = het scherm zei het al), of None als het mag."""
         if not self.ouder.mag_bewaren(TITEL):
@@ -263,7 +269,7 @@ class Afdrukken:
         except OSError as e:
             return f"Het blad kan niet bewaard worden: {e.strerror or e}."
         B.onthoud(self.o, blad)
-        self.toon(blad, pad, openen.toon(pad), [r for r in over_logo if r[0] == "!"])
+        self.toon(blad, pad, openen.toon(pad), logo_fout(over_logo))
         return None
 
     def toon(self, blad, pad, open_, fouten=()):

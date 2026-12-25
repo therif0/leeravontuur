@@ -37,12 +37,13 @@ def main(python):
         ["xterm", "-maximized", "-bg", "#1e1e1e", "-fg", "#d4d4d4", "-fa", "DejaVu Sans Mono", "-fs", "11",
          "-title", "terminal", "-e",
          f"cd {WORTEL} && {python} leeravontuur.py"],
-        env=dict(env, LEERAVONTUUR_DATA=str(data), LEERAVONTUUR_ZAAD="klokvenster-scherm"))
+        env=dict(env, LEERAVONTUUR_DATA=str(data), LEERAVONTUUR_ZAAD="klokvenster-3"))  # een vraag met een wijzerklok
     try:
         time.sleep(3)
-        for t in ["Return", "Return", "2", "1", "7", "4", "1", "2"]:  # Mila → Wiskunde → De klok → vrij, normaal
+        # het scherm Venster → het titelscherm → Mila → Wiskunde → Tijd, geld en snelheid → De klok, vrij → Normaal
+        for t in ["Return", "Return", "1", "4", "7", "v", "2"]:
             subprocess.run(["xdotool", "key", t], env=env)
-            time.sleep(0.6)
+            time.sleep(1.5)  # de laars zet eerst een stap
         time.sleep(2.5)
         ruw = data / "scherm.png"
         subprocess.run(["import", "-display", scherm, "-window", "root", str(ruw)], env=env, check=True)

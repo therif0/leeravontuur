@@ -1,5 +1,6 @@
 """Een toets delen met een collega, en een toets van een collega openen (kern/toetsen/deel.py)."""
 
+from ... import NAAM_TOETSEN
 from ...kern import klok, leerjaren
 from ...kern.paden import van_tekst
 from ...kern.toetsen import deel as DL
@@ -31,7 +32,7 @@ def delen(app, kr, p):
 def kopieer(app, kr, p):
     if klembord.kopieer(DL.code(p)):
         TB.zeg(app, kr, ["✔ De deelcode staat op het klembord.", "", "Plak ze in een mail aan je collega (Ctrl+V).",
-                         "Hij opent ze in Leeravontuur Toetsen › Voor de leraar › Toets openen.", "", *GEHEIM])
+                         f"Hij opent ze in {NAAM_TOETSEN} › Voor de leraar › Toets openen.", "", *GEHEIM])
     else:
         TB.zeg(app, kr, ["! Het klembord werkt niet op deze computer.", "", "Maak een toetsbestand: dat werkt altijd."])
 

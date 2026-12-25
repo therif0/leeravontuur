@@ -28,6 +28,7 @@ from pathlib import Path
 WORTEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WORTEL))
 
+from leeravontuur import NAAM  # noqa: E402
 from leeravontuur.kern import ed25519, herstel, licentie  # noqa: E402
 
 STANDAARD = Path.home() / ".leeravontuur" / "geheim.key"
@@ -70,7 +71,7 @@ def nieuw(pad):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="licentie_maken.py", description="Licentiesleutels maken voor Leeravontuur.")
+    p = argparse.ArgumentParser(prog="licentie_maken.py", description=f"Licentiesleutels maken voor {NAAM}.")
     p.add_argument("--sleutel", type=Path, default=STANDAARD, help=f"de geheime sleutel (standaard {STANDAARD})")
     p.add_argument("--nieuw", action="store_true", help="een nieuw sleutelpaar maken")
     p.add_argument("--klant", help="voor wie de licentie is")

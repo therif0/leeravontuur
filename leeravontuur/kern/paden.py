@@ -4,9 +4,12 @@ import os
 import sys
 from pathlib import Path
 
+from .. import NAAM, OUDE_NAAM
+
 
 def data_map():
-    """De map voor instellingen en (later) de databank. LEERAVONTUUR_DATA gaat voor (handig voor tests)."""
+    """De map voor instellingen en (later) de databank. LEERAVONTUUR_DATA gaat voor (handig voor tests).
+    Hier blijft de oude naam altijd staan: anders lijkt al het werk van een kind weg."""
     eigen = os.environ.get("LEERAVONTUUR_DATA")
     if eigen:
         return Path(eigen)
@@ -19,15 +22,9 @@ def data_map():
     return Path(basis) / "leeravontuur"
 
 
-def documenten_map():
-    """Waar exports komen: de map Documenten van de gebruiker (+ submap Leeravontuur).
-
-    LEERAVONTUUR_DOCUMENTEN gaat voor (handig voor tests). Op Linux volgen we ~/.config/user-dirs.dirs,
-    zodat een Nederlandstalig systeem 'Documenten' krijgt.
-    """
-    eigen = os.environ.get("LEERAVONTUUR_DOCUMENTEN")
-    if eigen:
-        return Path(eigen)
+def _documenten():
+    """De map Documenten van de gebruiker, of zijn thuismap. Op Linux volgen we ~/.config/user-dirs.dirs, zodat een Nederlandstalig
+    systeem 'Documenten' krijgt."""
     thuis = Path.home()
     kandidaten = []
     if sys.platform.startswith("linux"):
@@ -39,10 +36,20 @@ def documenten_map():
         except OSError:
             pass
     kandidaten += [thuis / "Documents", thuis / "Documenten"]
-    for k in kandidaten:
-        if k.is_dir():
-            return k / "Leeravontuur"
-    return thuis / "Leeravontuur"
+    return next((k for k in kandidaten if k.is_dir()), thuis)
+
+
+def documenten_map():
+    """Waar elk nieuw bestand voor ouder/leraar komt: Documenten › Zevenmijl. LEERAVONTUUR_DOCUMENTEN gaat voor (handig voor tests)."""
+    eigen = os.environ.get("LEERAVONTUUR_DOCUMENTEN")
+    return Path(eigen) if eigen else _documenten() / NAAM
+
+
+def documenten_mappen():
+    """Waar we een bestand van ouder/leraar zoeken: eerst de map van nu, dan die met de oude naam van het programma, als ze er nog is.
+    In de oude map verandert het programma nooit iets."""
+    oud = _documenten() / OUDE_NAAM
+    return [documenten_map()] + ([oud] if not os.environ.get("LEERAVONTUUR_DOCUMENTEN") and oud.is_dir() else [])
 
 
 def van_tekst(tekst):
@@ -51,9 +58,9 @@ def van_tekst(tekst):
 
 
 def vindplaatsen():
-    """Waar iemand een bestand zou zetten of downloaden: Documenten (en Leeravontuur erin), Downloads en het bureaublad."""
+    """Waar iemand een bestand zou zetten of downloaden: Documenten (en de mappen van het programma), Downloads en het bureaublad."""
     eigen, thuis = documenten_map(), Path.home()
     if os.environ.get("LEERAVONTUUR_DOCUMENTEN"):
         return [eigen]
-    kandidaten = [eigen, eigen.parent, *(thuis / m for m in ("Downloads", "Desktop", "Bureaublad", "OneDrive/Desktop", "OneDrive/Bureaublad"))]
+    kandidaten = [*documenten_mappen(), eigen.parent, *(thuis / m for m in ("Downloads", "Desktop", "Bureaublad", "OneDrive/Desktop", "OneDrive/Bureaublad"))]
     return [m for m in kandidaten if m.is_dir()]

@@ -3,6 +3,7 @@ kiezen?"). Dezelfde reeks als Taal › Spelling › Gemengd (`curriculum.gemengd
 
 import unittest
 
+from leeravontuur import NAAM
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.terminal import curriculum as CU
 
@@ -56,7 +57,7 @@ class TestSpelen(Basis):
         geoefend(o, o.kinderen()[0].id, *CIJFEREN)
         scherm, app = self.speel([*naar("wiskunde.cijferen.gemengd", "Enter", niveau=None), ESC, OK], opslag=o)
         self.assertTrue(self.ergens(scherm, "Vraag 1 van 10"))
-        self.assertTrue(self.ergens(scherm, "Leeravontuur › Wiskunde › Cijferen › Gemengd"))
+        self.assertTrue(self.ergens(scherm, f"{NAAM} › Wiskunde › Cijferen › Gemengd"))
         kop = next(r for b in scherm.beelden for r in b.splitlines() if "Vraag 1 van 10" in r)
         self.assertTrue(any(lab in kop for lab in ("Optellen", "Aftrekken", "Vermenigvuldigen", "Staartdeling")), kop)
         self.assertIn("cijferen gemengd", app._vorige_voorstel()[0])
@@ -70,7 +71,7 @@ class TestSpelen(Basis):
         geoefend(o, o.kinderen()[0].id, "wiskunde.hoofdrekenen.tafels", "wiskunde.hoofdrekenen.plusmin")
         scherm, app = self.speel([*naar("wiskunde.hoofdrekenen.door_elkaar", "Enter", niveau=None), ESC, OK],
                                  opslag=o)
-        self.assertTrue(self.ergens(scherm, "Leeravontuur › Wiskunde › Hoofdrekenen › Gemengd"))
+        self.assertTrue(self.ergens(scherm, f"{NAAM} › Wiskunde › Hoofdrekenen › Gemengd"))
         self.assertEqual(app.laatste_oefening().get("menu"), "wiskunde.hoofdrekenen.door_elkaar")
         self.assertIn("hoofdrekenen gemengd", app._vorige_voorstel()[0])
 

@@ -7,6 +7,7 @@ import unittest
 from unittest import mock
 
 
+from leeravontuur import NAAM
 from leeravontuur.kern import lopend
 from leeravontuur.kern.instellingen import Instellingen
 from leeravontuur.kern.opslag import Opslag
@@ -201,7 +202,7 @@ class TestVenster(Basis):
 
     def test_onder_de_beste_maat_eerst_venster_dan_titelscherm(self):
         scherm, _ = self.speel_maat([OK])
-        self.assertIn("Leeravontuur › Venster", scherm.beelden[0])
+        self.assertIn(f"{NAAM} › Venster", scherm.beelden[0])
         self.assertIn("Je venster is nu 120 × 30.  Het best is 120 × 40.", scherm.beelden[0])
         self.assertIn("[Enter] toch verder", scherm.beelden[0].splitlines()[-1])
         self.assertNotIn(self.TITEL, scherm.beelden[0])
@@ -292,7 +293,7 @@ class TestReeks(Basis):
         toetsen = [*naar("wiskunde.meten.lengte", "Enter"), *antwoorden, ESC, ESC, ESC, ESC, ESC]
         scherm, app = self.speel(toetsen, opslag=o)
         self.assertTrue(self.ergens(scherm, "Je score:"))
-        self.assertTrue(self.ergens(scherm, "Leeravontuur › Wiskunde › Meten › Lengte (m)"))
+        self.assertTrue(self.ergens(scherm, f"{NAAM} › Wiskunde › Meten › Lengte (m)"))
         rijen = o.antwoorden(app.kind.id)
         self.assertEqual(len(rijen), 10)
         self.assertTrue(all(r["tijd_ms"] >= 0 and r["modus"] == "reeks" and r["gegeven"] == "1" for r in rijen))
@@ -379,7 +380,7 @@ class TestMuis(Basis):
         scherm, app = self.speel(toetsen, opslag=o)
         self.assertEqual(app.inst.thema, "rood-groen")
         self.assertEqual(o.instellingen_van(app.kind.id).thema, "rood-groen")
-        self.assertTrue(self.ergens(scherm, "Leeravontuur › Mijn avatar › Schermkleuren"))
+        self.assertTrue(self.ergens(scherm, f"{NAAM} › Mijn avatar › Schermkleuren"))
         self.assertTrue(self.ergens(scherm, "✔ nu"))
 
     def test_voetbalk_van_mijn_avatar(self):
@@ -467,13 +468,13 @@ class TestMuis(Basis):
         self.assertEqual(len(nrs), 10)
         self.assertTrue(all(b - a >= 2 for a, b in zip(nrs, nrs[1:])))
         scherm, _ = self.speel([OK, OK, hm("Taal"), "6"])
-        self.assertTrue(self.ergens(scherm, "Leeravontuur › Taal"))
+        self.assertTrue(self.ergens(scherm, f"{NAAM} › Taal"))
         self.assertTrue(self.ergens(scherm, "Begrijpend lezen"))  # sinds 0.62 zijn alle domeinen van Taal gebouwd
         self.assertFalse(self.ergens(scherm, "komt binnenkort"))
         scherm, app = self.speel([OK, OK, *[curses.KEY_DOWN] * 6, OK])  # Verder, Voor jou, Herhalen, Wiskunde, Taal, Frans, Leerstof
-        self.assertTrue(self.ergens(scherm, "Leeravontuur › Leerstof"))
+        self.assertTrue(self.ergens(scherm, f"{NAAM} › Leerstof"))
         scherm, _ = self.speel([OK, OK, hm("Winkel")])
-        self.assertTrue(self.ergens(scherm, "Leeravontuur › Winkel"))
+        self.assertTrue(self.ergens(scherm, f"{NAAM} › Winkel"))
 
     def test_broodkruimel_terug_naar_hoofdmenu(self):
         scherm, _ = self.speel([OK, OK, hm("Wiskunde"), "1", ("klik_op", ("kruimel", 0))])
@@ -832,7 +833,7 @@ class TestWerkwijze(Basis):
         scherm, _ = self.speel([*self.plusmin(), ESC, ("klik_op", ("bevestig", True))])
         self.assertIn("Hoofdrekenen: wat wil je oefenen?", na_het_kader(scherm))
 
-    KRUIMEL_WISKUNDE = ("klik_op", ("kruimel", 1))  # " Leeravontuur › Wiskunde › …"
+    KRUIMEL_WISKUNDE = ("klik_op", ("kruimel", 1))  # " Zevenmijl › Wiskunde › …"
 
     def test_kruimel_vraagt_eerst_en_nee_houdt_alles(self):
         """#33 (opnieuw): een klik op de broodkruimel midden in een vraag vraagt ook eerst "Wil je stoppen?"."""
@@ -1174,7 +1175,7 @@ class TestMenuToetsen(unittest.TestCase):
         win = NepScherm(toetsen)
         s = Scherm(win, Instellingen(**inst), kleuren=False)
         try:
-            return s.menu(["Leeravontuur", "Hoofdrekenen"], "Wat wil je oefenen?", self.OPTIES,
+            return s.menu([NAAM, "Hoofdrekenen"], "Wat wil je oefenen?", self.OPTIES,
                           toetsen=self.TOETSEN if met_toetsen else None), win
         except (ToetsenOp, SystemExit):  # SystemExit: Esc op het titelscherm sluit het programma
             return "op", win

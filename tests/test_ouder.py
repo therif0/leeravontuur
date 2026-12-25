@@ -6,6 +6,7 @@ from datetime import datetime
 import tempfile
 from pathlib import Path
 
+from leeravontuur import NAAM
 from leeravontuur.kern import klok, stopslot, wachtwoord
 from leeravontuur.terminal.app import App
 from leeravontuur.terminal.nepscherm import NepScherm, ToetsenOp
@@ -222,7 +223,7 @@ class TestOpmerkingen(OuderBasis):
         self.assertTrue(self.ergens(scherm, "Bedankt!"))
         lijst = feedback.alle(o)
         self.assertEqual([(m["naam"], m["tekst"]) for m in lijst], [("Mila", tekst)])
-        self.assertEqual(lijst[0]["context"]["waar"], "Leeravontuur")
+        self.assertEqual(lijst[0]["context"]["waar"], NAAM)
         # in het ouderdeel: Wie ben jij? → 3 Ouders, wachtwoord, 6 Opmerkingen
         scherm, _ = self.speel([OK, "3", *WW, OK, "6", ESC, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Opmerkingen (1)"))
@@ -319,7 +320,7 @@ class TestStoppenOpSlot(OuderBasis):
         self.assertTrue(stopslot.pin_ok(o, "4321"))
         self.assertTrue(stopslot.heeft_slot(o, kind.id))
         self.assertTrue(self.ergens(scherm, "kies je eerst een pin voor ouder/leraar"))
-        self.assertTrue(self.ergens(scherm, "opent Leeravontuur meteen bij Test"))
+        self.assertTrue(self.ergens(scherm, f"opent {NAAM} meteen bij Test"))
         self.assertTrue(self.ergens(scherm, "ja: start meteen bij dit kind"))
         # in de lijst van de kinderen staat "op slot" (met een slot start het bij het kind: de ouder via --ouder)
         scherm = self.als_ouder(o, OK, *WW, OK, "3", ESC, ESC, ESC)

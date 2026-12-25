@@ -231,7 +231,7 @@ class Scherm:
                 self.zones.voeg(0, x, 1, len(deel), ("kruimel", i))
             x += len(deel)
         self._wekkertekst = self.wekker.tekst() if self.wekker else ""
-        kwijt = W.NIET_BEWAARD_KORT if self.opslag and not self.opslag.bewaart else ""
+        kwijt = self._kwijt()
         for status in (f"{kwijt} · {self._wekkertekst}" if kwijt else self._wekkertekst, self._wekkertekst) if self.wekker else \
                 (kwijt,) if kwijt else (self.status, self.status_kort):
             if status and x + 3 + len(status) < w:
@@ -243,6 +243,14 @@ class Scherm:
         if kader:
             vak.teken(self, 1, 0, h - 2, w, delen[-1] if len(delen) > 1 else "")
         self.voet(knoppen)
+
+    def _kwijt(self):
+        return W.NIET_BEWAARD_KORT if self.opslag and not self.opslag.bewaart else ""
+
+    def meld_niet_bewaard(self):
+        """De waarschuwing rechtsboven, voor een scherm dat over de titelbalk tekent (het titelscherm)."""
+        if kwijt := self._kwijt():
+            self.put(0, self.win.getmaxyx()[1] - len(kwijt) - 2, f" {kwijt} ", "titel")
 
     def in_de_rand(self, tekst, rol="accent", boven=False, links=False):
         """Een korte tekst in de rand van het kader: hoe er meer is (▲ ▼), of een melding."""

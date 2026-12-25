@@ -1,4 +1,4 @@
-# Leeravontuur: afspraken voor wie aan deze code werkt
+# Zevenmijl: afspraken voor wie aan deze code werkt
 
 Leerprogramma van **Solve It Now** voor kinderen in Vlaanderen ("Jij en de leerstof. Elke oefening een stap verder in
 je avontuur, zonder afleiding."). Alle rechten voorbehouden, zie `LICENSE`.
@@ -50,7 +50,7 @@ hernoemen; hoogstens 10 items per menu.
 ## Platformen
 Windows en Linux, Python 3.10+. Alleen de standaardbibliotheek; op Windows `windows-curses` (requirements.txt).
 Starten: `leeravontuur.py` (kijkt de Python-versie en curses na, dan `leeravontuur/__main__.py`), met een
-dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (`.gitattributes` bewaakt CRLF/LF).
+dubbelklikbestand per systeem: `zevenmijl-win.bat`, `zevenmijl-linux.sh` (`.gitattributes` bewaakt CRLF/LF).
 `oefeningen.py` is de oude naam en start `leeravontuur.py`.
 
 ## Testen

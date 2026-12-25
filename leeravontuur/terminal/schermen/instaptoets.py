@@ -6,12 +6,13 @@ per domein *sterk*, *bijna* of *hier gaan we oefenen*, zonder score. Later = bij
 
 import random
 
+from ... import NAAM as HOOFD
 from ...kern import instaptoets as IT
 from ...kern import reeks
 from .. import curriculum as CU
 from ..scherm import ENTER, ESC, TerugNaar
 
-KR = ["Leeravontuur", "Instaptoets"]
+KR = [HOOFD, "Instaptoets"]
 WOORD = {"beheerst": "✔ sterk", "bijna": "bijna", "oefenen": "! hier gaan we samen oefenen"}
 
 
@@ -45,7 +46,7 @@ def kies_vak(app):
         try:
             doe(app, vakken[kv])
         except TerugNaar as t:
-            if t.niveau == 0:  # "Leeravontuur": naar het hoofdmenu; "Instaptoets": opnieuw "Welk vak?"
+            if t.niveau == 0:  # HOOFD: naar het hoofdmenu; "Instaptoets": opnieuw "Welk vak?"
                 raise
 
 

@@ -14,6 +14,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from unittest import mock
 
+from leeravontuur import NAAM
+from leeravontuur.kern import laars
 from leeravontuur.kern import blad as B
 from leeravontuur.kern import bladfiguren as BF
 from leeravontuur.kern import bladvorm as BV
@@ -301,7 +303,7 @@ class TestDePagina(unittest.TestCase):
     def test_bovenaan_en_onderaan(self):
         b = blad()
         html = pagina.html(b, groot=True)
-        self.assertIn("<footer>Leeravontuur · Solve It Now</footer>", html)
+        self.assertIn(f"<footer>{laars.svg()} {NAAM} · Solve It Now</footer>", html)
         voor, achter = (x.split("</header>")[0] for x in html.split("<header>")[1:])
         for tekst in ("Logo", "Naam:", "Voornaam:", "Klas:", "Datum:"):
             self.assertIn(tekst, voor)

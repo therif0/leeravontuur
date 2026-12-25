@@ -1,6 +1,8 @@
 """1.37.2: de startbestanden halen eerst de nieuwste versie op (tools/bijwerken.py). Starten gaat altijd door."""
 
+import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -14,6 +16,8 @@ WORTEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WORTEL / "tools"))
 import bijwerken as BW  # noqa: E402
 
+NIEUW = "zevenmijl-win.bat" if sys.platform == "win32" else "zevenmijl-linux.sh"
+OUD = NIEUW.replace("zevenmijl", "leeravontuur")
 GIT = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "core.autocrlf=false", "-c", "init.defaultBranch=main"]
 
 
@@ -40,7 +44,8 @@ class TestBijwerken(unittest.TestCase):
     def uitbrengen(self, versie):
         """Een nieuwe versie in de bron."""
         (self.bron / "leeravontuur").mkdir(exist_ok=True)
-        (self.bron / "leeravontuur" / "__init__.py").write_text(f'VERSIE = "{versie}"\n', encoding="utf-8")
+        (self.bron / "leeravontuur" / "__init__.py").write_text(
+            re.sub('VERSIE = ".*"', f'VERSIE = "{versie}"', (WORTEL / "leeravontuur" / "__init__.py").read_text(encoding="utf-8")), encoding="utf-8")
         (self.bron / "leeravontuur.py").write_text(f'print("start {versie}")\n', encoding="utf-8")
         self.git(self.bron, "add", "-A")
         self.git(self.bron, "commit", "-qm", versie)
@@ -94,22 +99,48 @@ class TestBijwerken(unittest.TestCase):
             self.assertEqual(BW.werk_bij(self.kopie), "")
         self.assertEqual(BW.versie(self.kopie), "1.0.0")
 
-    def test_het_startbestand_van_dit_systeem(self):
-        """Van een andere map gestart: eerst bijwerken, dan de nieuwe versie starten, ook als het startbestand zelf verandert."""
-        naam = "leeravontuur-win.bat" if sys.platform == "win32" else "leeravontuur-linux.sh"
-        (self.bron / "tools").mkdir()
-        shutil.copy(WORTEL / naam, self.bron / naam)
+    def met_startbestanden(self, inhoud):
+        """De bron krijgt deze startbestanden en alles wat ze nodig hebben."""
+        (self.bron / "tools").mkdir(exist_ok=True)
         shutil.copy(WORTEL / "tools" / "bijwerken.py", self.bron / "tools")
-        shutil.copytree(WORTEL / "leeravontuur" / "kern", self.bron / "leeravontuur" / "kern", ignore=shutil.ignore_patterns("__pycache__"))
-        self.uitbrengen("1.1.0")
-        self.assertTrue(BW.werk_bij(self.kopie))
-        einde = "\r\n" if naam.endswith("bat") else "\n"
-        (self.bron / naam).write_bytes(((einde + "echo VERKEERDE REGEL" + einde) * 40).encode() + (WORTEL / naam).read_bytes())
-        self.uitbrengen("1.2.0")
+        shutil.copytree(WORTEL / "leeravontuur" / "kern", self.bron / "leeravontuur" / "kern", ignore=shutil.ignore_patterns("__pycache__"), dirs_exist_ok=True)
+        for naam, data in inhoud.items():
+            (self.bron / naam).write_bytes(data)
+            (self.bron / naam).chmod(0o755)
+
+    def start(self, naam):
         pad = str(self.kopie / naam)
         uit = subprocess.run(["cmd", "/c", pad] if sys.platform == "win32" else ["sh", pad], cwd=self.bron.parent, text=True,
                              capture_output=True, stdin=subprocess.DEVNULL, timeout=120)
-        self.assertEqual(uit.stdout.split("\n")[:-1], ["Bijgewerkt: van versie 1.1.0 naar 1.2.0.", "start 1.2.0"], uit.stderr)
+        return uit.stdout.split("\n")[:-1], uit.stderr
+
+    def test_het_startbestand_van_dit_systeem(self):
+        """Van een andere map gestart: eerst bijwerken, dan de nieuwe versie starten, ook als het startbestand zelf verandert. Met de
+        nieuwe naam en met de oude, die de nieuwe start."""
+        inhoud = {naam: (WORTEL / naam).read_bytes() for naam in (NIEUW, OUD)}
+        einde = "\r\n" if NIEUW.endswith("bat") else "\n"
+        anders = {n: ((einde + "echo VERKEERDE REGEL" + einde) * 40).encode() + data for n, data in inhoud.items()}
+        for naam, van, naar in ((NIEUW, "1.1.0", "1.2.0"), (OUD, "1.3.0", "1.4.0")):
+            with self.subTest(naam):
+                self.met_startbestanden(inhoud)
+                self.uitbrengen(van)
+                self.assertTrue(BW.werk_bij(self.kopie))
+                self.met_startbestanden(anders)
+                self.uitbrengen(naar)
+                uit, fout = self.start(naam)
+                self.assertEqual(uit, [f"Bijgewerkt: van versie {van} naar {naar}.", f"start {naar}"], fout)
+
+    def test_van_1_51_0_naar_de_nieuwe_naam(self):
+        """Wie met een snelkoppeling van 1.51.0 start, krijgt de nieuwe versie, en de keer daarna start diezelfde snelkoppeling ze weer."""
+        vroeger = json.loads((WORTEL / "tests" / "oude_namen.json").read_text(encoding="utf-8"))["startbestanden"][OUD]
+        self.met_startbestanden({OUD: (vroeger.replace("\n", "\r\n") if OUD.endswith("bat") else vroeger).encode()})
+        self.uitbrengen("1.51.0")
+        self.assertTrue(BW.werk_bij(self.kopie))
+        self.met_startbestanden({naam: (WORTEL / naam).read_bytes() for naam in (NIEUW, OUD)})
+        self.uitbrengen("1.52.0")
+        self.assertEqual(self.start(OUD)[0], ["Bijgewerkt: van versie 1.51.0 naar 1.52.0.", "start 1.52.0"])
+        self.assertTrue((self.kopie / NIEUW).exists())
+        self.assertEqual(self.start(OUD)[0], ["start 1.52.0"])
 
 
 if __name__ == "__main__":

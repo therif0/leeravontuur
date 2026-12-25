@@ -16,7 +16,7 @@ een gemengde reeks of een toets op A4, met een antwoordblad naar keuze.
 **Let op:** als de computers uitvallen, kan je ook niet meer afdrukken. Het echte noodplan is dus een map die op voorhand klaarligt (de noodmap, fase 5).
 
 ## De balans
-Sommenmaker en Klokrekenen maken bladen om één ding te drillen, met veel schakelaars. Leeravontuur is veel breder: Wiskunde, Taal en Frans, gemengd, met
+Sommenmaker en Klokrekenen maken bladen om één ding te drillen, met veel schakelaars. Zevenmijl is veel breder: Wiskunde, Taal en Frans, gemengd, met
 uitwerking. Daarom:
 
 1. **Breed is de gewone weg.** Afdrukken werkt zoals oefenen: kies een onderwerp of *gemengd*, het leerjaar en hoe moeilijk. Zonder verdere keuze is het blad
@@ -52,11 +52,11 @@ De keuzes per vak staan onder *Fase 3: het plan*.
 1. Breed is de gewone weg; *Verfijnen* is een extra met hoogstens 3 keuzes per onderwerp.
 2. Een kind drukt niet zelf af: alleen achter het wachtwoord, door het antwoordblad.
 3. Het antwoordblad staat standaard op *alle stappen*.
-4. Een blad mag vrij gekopieerd worden, met *Leeravontuur · Solve It Now* onderaan elke bladzijde.
+4. Een blad mag vrij gekopieerd worden, met *Zevenmijl · Solve It Now* onderaan elke bladzijde.
 5. Een ouder drukt voorlopig geen toets af.
 
 ## Fasen (elke fase pas na "actie")
-Breed komt eerst: daarin verschilt Leeravontuur van de andere sites.
+Breed komt eerst: daarin verschilt Zevenmijl van de andere sites.
 1. ✔ **Het blad** (1.40.0): een reeks en een gemengde reeks met vragen in tekst en cijfers, het antwoordblad en de code. Kan een onderwerp nog niet op papier, dan zegt
    het menu dat.
 2. **De tekeningen**, in 3 stappen:
@@ -87,7 +87,7 @@ De plaats staat er sinds 1.44.0 op elk blad: 40 × 20 mm, links bovenaan. Zonder
 komt dus geen tweede toetsenmaker: `papier/` krijgt de vragen van `kern/toetsen/` in plaats van die van `kern/blad.py`.
 
 ### Wat de leraar doet
-*Leeravontuur Toetsen* › Voor de leraar › Mijn toetsen › een toets › **Afdrukken**. Dan kiest hij: gewone of grote letters, en welk deel hij afdrukt: *de toets*, *de
+*Zevenmijl Toetsen* › Voor de leraar › Mijn toetsen › een toets › **Afdrukken**. Dan kiest hij: gewone of grote letters, en welk deel hij afdrukt: *de toets*, *de
 verbetersleutel*, of *allebei*. Standaard *de toets*: zo ligt de sleutel nooit per ongeluk in de klas.
 
 ### De toets op papier ✔ (1.46.0)
@@ -103,7 +103,7 @@ verbetersleutel*, of *allebei*. Standaard *de toets*: zo ligt de sleutel nooit p
 Per vraag het antwoord, de punten en de stappen. Bovenaan de titel, het ID en *Alleen voor de leraar*.
 
 ### Het logo ✔ (1.45.0)
-- **De map:** `Documenten/Leeravontuur/Logo`, naast de map *Afdrukken*. Er staat 1 afbeelding in. De naam maakt niet uit, want Windows verbergt `.png`: *logo.png.png* is snel gebeurd. Het programma maakt de map zelf, met een `lees mij.txt`
+- **De map:** `Documenten/Zevenmijl/Logo`, naast de map *Afdrukken*. Er staat 1 afbeelding in. De naam maakt niet uit, want Windows verbergt `.png`: *logo.png.png* is snel gebeurd. Het programma maakt de map zelf, met een `lees mij.txt`
   waarin de eisen staan.
 - **Gebruiken:** staat er een goed logo, dan komt het op elk blad en elke toets. Een nieuw logo = het bestand vervangen. Staat er niets, dan blijft het vak leeg.
 - **Voldoet het bestand niet?** Het blad wordt toch gemaakt, met een leeg vak. Het scherm zegt welke eis, bv. *Je logo is 200 × 90 beeldpunten. Het moet minstens 480 breed of 240 hoog zijn.*
@@ -145,11 +145,11 @@ antwoorden. Ze zegt niets over één kind; ze is voor een hele klas van hetzelfd
 Enter maakt de map. Dat duurt enkele seconden (15 gemengde bladen: ongeveer 1,5 seconde, gemeten op 24/12).
 
 ### Wat er in de map zit
-`Documenten/Leeravontuur/Noodmap/5de leerjaar/`, met 3 bestanden:
+`Documenten/Zevenmijl/Noodmap/5de leerjaar/`, met 3 bestanden:
 - **`1 bladen.html`**: *Dag 1* tot *Dag 5*. Per dag 1 blad Wiskunde en 1 blad Taal, en op dag 2 en 4 ook 1 blad Frans. Dat zijn 12 bladen. *Dag 1* en niet *Maandag*,
   want een panne begint op elke dag.
 - **`2 antwoorden.html`**: van elk blad de antwoorden met alle stappen, met *Alleen voor de leraar*. Apart, zodat je de bladen kan kopiëren zonder de antwoorden.
-- **`lees mij.txt`**: druk ze nu af, niet pas bij een panne; 1 keer afdrukken en dan kopiëren; op een USB-stick opent elke computer met een browser ze, ook zonder Leeravontuur.
+- **`lees mij.txt`**: druk ze nu af, niet pas bij een panne; 1 keer afdrukken en dan kopiëren; op een USB-stick opent elke computer met een browser ze, ook zonder Zevenmijl.
 
 Vooraan in de antwoorden staat een **overzicht**: per dag de bladen, hun onderwerpen en hun code, en de datum waarop de map gemaakt is.
 

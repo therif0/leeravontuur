@@ -9,7 +9,8 @@ from contextlib import contextmanager
 from dataclasses import replace
 from datetime import timedelta
 
-from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE
+from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE, webadres
+from .. import NAAM as HOOFD
 from ..kern import badges, feedback, foutlog, herhaling, klok, leerjaren, licentie, reeks, regelmaat, schermmaat, stopslot
 from ..kern import gebruikslog as GL
 from ..kern import instaptoets as IT
@@ -21,10 +22,10 @@ from ..kern.instellingen import Instellingen
 from ..kern.frans import uit_het_hoofd as UH
 from ..kern.sessie import Sessie
 from ..kern.toetsen import toezicht
-from .scherm import ENTER, ENTER_TOETS, ESC, Scherm, TerugNaar, Vergrendeld
+from .scherm import ENTER, ENTER_TOETS, ESC, NIETS, Scherm, TerugNaar, Vergrendeld
 from ..kern.wiskunde import eenheden as E
 from . import curriculum as CU
-from . import navigatie, vak
+from . import avatar, navigatie, thema, titelbeeld, vak
 from .oefenaar import Oefenaar, vorm_naam
 from .schermen import eenheden as EH
 from .schermen.demo import NIETS_BEWAARD, zonder_licentie
@@ -37,8 +38,6 @@ from .schermen import reeksen as RS
 from .schermen.toetsverslag import nieuwe_resultaten
 from .tekst import klein
 from .venster import Klokvenster
-
-HOOFD = "Leeravontuur"
 
 # Ctrl-C (stoppen), Ctrl-\ (stoppen) en Ctrl-Z (stilzetten): niet zolang Stoppen op slot staat. Op Windows bestaat
 # alleen SIGINT.
@@ -317,40 +316,45 @@ class App:
             # een andere grootte (KEY_RESIZE) of een andere toets: opnieuw tekenen
 
     def startscherm(self):
-        s = self.s
+        """Het titelscherm (terminal/titelbeeld.py): een landschap dat de klok volgt. Bij het openen komen de 7 mijlstenen er één voor één
+        bij, en bij het vertrekken stapt de laars er in één keer over. Een toets slaat het eerste over; zonder Animaties
+        (en in de schermtests) staat alles meteen stil op zijn plaats."""
+        s, eerste = self.s, True
         while True:
             if s.te_klein():
                 continue
             s.cursor(False)
-            s.nieuw([HOOFD], [("Enter", "starten", ENTER_TOETS), ("Esc", "stoppen", ESC)], kader=False)
             h, w = s.maat()
-            breedte = 68  # de ondertitel past op één regel (en het geheel in 80 breed)
-            x = (w - breedte) // 2
-            y = max(2, (h - 14) // 2)
-            regels = [
-                ("", ""),
-                ("L E E R A V O N T U U R", "accent"),
-                ("", ""),
-                (MOTTO, "bold"),
-                (ONDERTITEL, ""),
-                ("", ""),
-                ("rekenen · taal · Frans", "info"),
-                (f"Een leerprogramma van {MAKER}", "dim"),
-                ("", ""),
-                *([("Demo: alles is open, er wordt niets bewaard", "accent"), ("", "")] if self.demo else []),
-                ("Druk op een toets om te beginnen", "goed"),
-                ("", ""),
-            ]
-            vak.teken(s, y, x, len(regels) + 2, breedte, rand="accent2")
-            for i, (tekst, rol) in enumerate(regels, 1):
-                s.put(y + i, x + 1 + (breedte - 2 - len(tekst)) // 2, tekst, rol)
-            s.put(y + len(regels) + 3, x, f"versie {VERSIE} · {MAKER} · {LICENTIE}", "dim")
-            s.zones.voeg(1, 0, h - 2, w, ENTER_TOETS)
-            k = s.toets()
+            kleur = avatar.kan_pixels(s) and thema.landschap_mogelijk()
+            opties = dict(b=w, h=h - 1, m=titelbeeld.moment(klok.nu().hour), kleur=kleur, teksten=(MOTTO, ONDERTITEL, "rekenen · taal · Frans"),
+                          klein=f"versie {VERSIE} · {MAKER} · {LICENTIE}{webadres(' · ')}", vraag="Druk op een toets om te beginnen",
+                          demo="Demo: alles is open, er wordt niets bewaard" if self.demo else "")
+            beweegt = self.inst.animaties and not getattr(s.win, "nep", False)
+
+            def toon(**stand):
+                s.nieuw([HOOFD], [("Enter", "starten", ENTER_TOETS), ("Esc", "stoppen", ESC)], kader=False)
+                if not kleur:
+                    s.put(0, 0, " " * w)
+                titelbeeld.teken(s, titelbeeld.beeld(**opties, **stand), kleur)
+                s.meld_niet_bewaard()     # de titelbalk is weg, deze waarschuwing niet
+                s.zones.voeg(1, 0, h - 2, w, ENTER_TOETS)
+            k = NIETS
+            for stenen in range(7 if beweegt and eerste else 0):
+                toon(stenen=stenen)
+                k = s.toets(120)
+                if k != NIETS:
+                    break
+            eerste = False
+            if k == NIETS:
+                toon()
+                k = s.toets()
             if k == curses.KEY_RESIZE:
                 continue
             if k == ESC:
                 raise SystemExit
+            for stap in range(1, titelbeeld.VERTREK if beweegt else 1):
+                toon(stap=stap)
+                s.toets(80 if stap < titelbeeld.VERTREK - 1 else 250)   # wie nog eens drukt, kiest zo niet meteen iets op het volgende scherm
             return
 
     def hoofdmenu(self):
