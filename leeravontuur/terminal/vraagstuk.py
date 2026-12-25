@@ -9,7 +9,8 @@ Meteen antwoorden mag. Is dat fout, dan krijgt het kind één keer een hulpje en
 import curses
 
 from ..kern import verhaal as V
-from ..kern.werkwijze import KLAD_NAKIJKEN, LEEG, VRAAGSTUK_ANDERE_STAP, VRAAGSTUK_HINTS, VRAAGSTUK_NAAR_REKEN, zonder_nakijken
+from ..kern.werkwijze import (KLAD_NAKIJKEN, LEEG, VRAAGSTUK_ANDERE_STAP, VRAAGSTUK_HINTS, VRAAGSTUK_NAAR_REKEN, VRAAGSTUK_ONLEESBAAR, ander_voorbeeld,
+                              zonder_nakijken)
 from ..kern.wiskunde import vraagstukken as VS
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .invoer import Plaats
@@ -248,7 +249,7 @@ class VraagstukInvoer(Plaats):
 
     def hint_tekst(self):
         """De hint van de stap van nu (de teksten in kern/werkwijze.py, VRAAGSTUK_HINTS)."""
-        hint = VRAAGSTUK_HINTS[self._hint()]
+        hint = ander_voorbeeld(VRAAGSTUK_HINTS[self._hint()], self.v.verwacht)
         if self.vakken and self.fase != LEES:  # de schermen met vakken: ↑↓ = een andere stap
             hint += VRAAGSTUK_ANDERE_STAP if self.fase < CONTROLE else VRAAGSTUK_NAAR_REKEN
         return zonder_nakijken(hint) if self.stil else hint
@@ -481,9 +482,8 @@ class VraagstukInvoer(Plaats):
             return None
         getal = self.o.lees_vraag(self.v, self.antw)
         if getal is None:
-            self.melding, self.melding_rol = {"klok": "Typ een tijdstip, bv. 11.20.",
-                                              "duur": "Typ bv. 1 u 35 min (minuten: hoogstens 59)."}.get(
-                getattr(self.m, "soort", "getal"), "Typ een getal, bv. 7,60."), "fout"
+            tekst = VRAAGSTUK_ONLEESBAAR.get(getattr(self.m, "soort", "getal"), VRAAGSTUK_ONLEESBAAR["getal"])
+            self.melding, self.melding_rol = ander_voorbeeld(tekst, self.v.verwacht), "fout"
             return None
         juist = self.o.nakijken(self.v, getal)
         analyse = VS.analyseer_klad(self.m, [r for _, r in self.klad])

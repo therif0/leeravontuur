@@ -275,7 +275,7 @@ class Herkennen(_Breuken):
         if s == "onecht":
             return f"Eén geheel is {v.data['n']}/{v.data['n']}."
         if s == "deling":
-            return "Een breuk is een deling: 3 : 4 = 3/4."
+            return "Een breuk is een deling: " + ("2 : 5 = 2/5." if v.antwoord == Fraction(3, 4) else "3 : 4 = 3/4.")
         return "Tel eerst alle stukken (de noemer), dan de gearceerde stukken (de teller)."
 
     def oplossing(self, v):
@@ -932,6 +932,8 @@ class Kommagetal(_Breuken):
         return regels
 
     def tip(self, v):
+        if Fraction(v.antwoord) == Fraction(1, 4):
+            return "Denk aan tienden en honderdsten: 0,75 = 75/100. En 3/4 = 75/100."
         return "Denk aan tienden en honderdsten: 0,25 = 25/100. En 1/4 = 25/100."
 
     def diagnose(self, v, getal):

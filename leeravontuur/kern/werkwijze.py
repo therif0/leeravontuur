@@ -67,6 +67,40 @@ ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 
               "breuk_gestapeld": "Typ de teller, dan / (of ↓) en de noemer, bv. 3/4."}
 
 
+# Het voorbeeld in een hint of een vraag is nooit het antwoord zelf: dan komt er een ander. {antwoord: ((wat er staat, wat er dan komt), …)}
+_BREUK, _REST = (("3/4", "2/5"),), (("7 r 1", "6 r 2"), ("7 rest 1", "6 rest 2"))
+ANDER_VOORBEELD = {
+    "C4": (("C4", "B3"),), "(2, −3)": (("(2, −3)", "(4, −1)"),), "(3, −2)": (("(3, −2)", "(4, −1)"),), "1:500": (("1:500", "1:250"),),
+    "3/4": _BREUK, "1 3/4": _BREUK, "7 r 1": _REST, "7 rest 1": _REST, "10": (("70 : 7 = 10", "60 : 5 = 12"),),
+    "0,25": (("0,25", "0,35"),), "7,60": (("7,60", "8,40"),), "-5": (("-5", "-8"),), "47": (("47", "58"),), "56": (("56", "38"),),
+    "2 u 15 min": (("2 u 15", "3 u 20"), ("2u15", "3u20")), "1 u 35 min": (("1 u 35", "1 u 25"), ("95", "85")),
+    "11.15": (("11.15", "10.45"), ("1115", "1045")), "11.20": (("11.20", "10.40"), ("1120", "1040")),
+    "kwart over drie": (("kwart over drie", "kwart over acht"),), "half vier": ((", half vier", ", half negen"), ("voor half vier", "voor half negen")),
+    "vijf voor half vier": (("vijf voor half vier", "vijf voor half negen"),),
+    "vierduizend zeventig": (("vierduizend zeventig", "drieduizend tachtig"),), "heeft gefietst": (("heeft gefietst", "heeft gedanst"),),
+}
+
+
+def _kort(antwoord):
+    """Een antwoord zonder spaties, € en de u van een tijdstip, zodat elke schrijfwijze gelijk is."""
+    return re.sub(r"(?<=\d)u$", "", re.sub(r"[\s€]", "", str(antwoord)).lower().replace("−", "-"))
+
+
+_ANDER = {_kort(k): paren for k, paren in ANDER_VOORBEELD.items()}
+
+
+def ander_voorbeeld(tekst, antwoord):
+    """De tekst, met een ander voorbeeld als het voorbeeld toevallig het antwoord is (ANDER_VOORBEELD)."""
+    for van, naar in _ANDER.get(_kort(antwoord), ()):
+        tekst = tekst.replace(van, naar)
+    return tekst
+
+
+def onleesbaar_voor(v):
+    """Wat er staat als het antwoord niet te lezen is."""
+    return ander_voorbeeld(ONLEESBAAR.get(soort_hint(v), GEEN_GETAL), v.verwacht)
+
+
 def hint_voor(v):
     """De hint onder het antwoordvak (HINTS). In de ASCII-modus zonder de snelcodes van Frans: é ziet er daar uit als
     e en accenten tellen er niet mee, dus "e = e'" zou onzin zijn (#177)."""
@@ -74,7 +108,7 @@ def hint_voor(v):
     soort = soort_hint(v)
     if soort in FRANS_HINT and SP.ZONDER_TEKENS:
         return FRANS_HINT[soort]
-    return HINTS.get(soort, HINTS["getal"])
+    return ander_voorbeeld(HINTS.get(soort, HINTS["getal"]), v.verwacht)
 
 
 def zonder_verdwenen(v):
@@ -152,6 +186,8 @@ VRAAGSTUK_HINTS = {
     "getal": "Typ je antwoord (een getal, met een komma) en druk Enter.",
     "getal_kort": "Typ je antwoord (een getal, met een komma), dan Enter.",  # met vakken: "↑ = Reken" erbij
 }
+VRAAGSTUK_ONLEESBAAR = {"klok": "Typ een tijdstip, bv. 11.20.", "duur": "Typ bv. 1 u 35 min (minuten: hoogstens 59).",
+                        "getal": "Typ een getal, bv. 7,60."}
 
 
 def zonder_nakijken(hint):

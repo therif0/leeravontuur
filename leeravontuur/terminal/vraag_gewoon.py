@@ -18,9 +18,9 @@ from ..kern.getal import fmt
 from ..kern.taal import spelling as SP
 from ..kern.klad import analyseer
 from ..kern.modellen import Getallenlijn, Wijzerklok
-from ..kern.werkwijze import (GEEN_GETAL, KLAD_HINT, KLAD_NAKIJKEN, LEEG, LOF, MAAK_KLAD, MEER_HULP, NOG_EENS,
-                              NOG_EENS_MAATJE, ONLEESBAAR, SPIEK_TIP, hint_voor, kop_fout, kop_goed,
-                              soort_hint, tip_titel, tip_zonder_nummer, zonder_verdwenen)
+from ..kern.werkwijze import (KLAD_HINT, KLAD_NAKIJKEN, LEEG, LOF, MAAK_KLAD, MEER_HULP, NOG_EENS,
+                              NOG_EENS_MAATJE, SPIEK_TIP, ander_voorbeeld, hint_voor, kop_fout, kop_goed,
+                              onleesbaar_voor, tip_titel, tip_zonder_nummer, zonder_verdwenen)
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .accentbalk import accentbalk
 from .invoer import _Meetvlak
@@ -171,7 +171,7 @@ class GewoneVraag:
                     t.melding, t.melding_rol, t.focus = nodig, "accent", KLAD
                     return
             if getal is None:
-                t.melding, t.melding_rol = (LEEG if not t.buf.strip() else ONLEESBAAR.get(soort_hint(v), GEEN_GETAL)), "fout"
+                t.melding, t.melding_rol = (LEEG if not t.buf.strip() else onleesbaar_voor(v)), "fout"
                 return
             if self.zet_alleen:
                 return
@@ -500,7 +500,7 @@ class GewoneVraag:
         self.spiek_open = spiek_r is not None
         t.plek = None
         if ind.klad:
-            self.teken_klad(ind, t, bezig)
+            self.teken_klad(ind, v, t, bezig)
         if ind.maatje:
             self.teken_maatje(ind.maatje, t.goed, t.tip, t.gezicht, t.ballon, t.spring)
         if not bezig:
@@ -533,7 +533,7 @@ class GewoneVraag:
             titel, tekst = self.taal(titel), self.taal(tekst)
         self.teken_tipvak(r, titel, onder, tekst, rol)
 
-    def teken_klad(self, ind, t, bezig):
+    def teken_klad(self, ind, v, t, bezig):
         """De klad-kolom: tijdens de vraag het klad (Tab in de rand); na het nakijken "Jouw klad" (✔ ✘ !) en,
         waar de kern een voorbeeld heeft, "Zo kan het" eronder. In een examen blijft het klad gewoon staan."""
         s, k, kb = self.s, ind.klad, t.kb
@@ -546,7 +546,7 @@ class GewoneVraag:
             onder = []  # onderaan in het vak: de melding van het klad, of hoe het werkt
             if actief:
                 onder = ([(stuk, t.melding_rol) for stuk in regels(t.melding, kw - 1)[:I.MELDING_UITLEG_MAX]] if t.melding else
-                         [(stuk, "dim") for deel in KLAD_HINT.split(" · ") for stuk in regels(deel, kw - 1)])
+                         [(stuk, "dim") for deel in ander_voorbeeld(KLAD_HINT, v.verwacht).split(" · ") for stuk in regels(deel, kw - 1)])
                 onder = onder if len(kb.regels) + 2 + len(onder) <= k.h - 2 else onder[:max(0, k.h - 4 - len(kb.regels))]
             if bezig:  # een klik in het vak = naar het klad (een klik op een regel haalt die terug)
                 s.zones.voeg(k.y + 1, k.x + 1, k.h - 2, k.w - 2, ("focus", KLAD))

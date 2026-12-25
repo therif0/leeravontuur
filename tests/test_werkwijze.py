@@ -96,6 +96,61 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class TestVoorbeeldIsNooitHetAntwoord(unittest.TestCase):
+    """1.57.2: "Wat is de schaal? (typ bv. 1:500)" mag niet staan als 1:500 juist is, en "bv. C4" niet als de schat op C4 ligt."""
+
+    def test_elk_voorbeeld_in_een_hint_heeft_een_ander(self):
+        from leeravontuur.kern import werkwijze as W
+        teksten = [*W.HINTS.values(), *W.ONLEESBAAR.values(), *W.VRAAGSTUK_HINTS.values(), *W.VRAAGSTUK_ONLEESBAAR.values(), W.GEEN_GETAL]
+        vorm = re.compile(r"\d u \d+ min|\d r(?:est)? \d|\(3, −2\)|C4|\d+[.]\d+|-?\d+(?:,\d+)?(?:/\d+)?|kwart over drie|vijf voor half vier|(?<=, )half vier"
+                          r"|vierduizend zeventig|heeft gefietst")
+        gezien = 0
+        for tekst in teksten:
+            for voorbeeld in vorm.findall(re.sub(r"\(of 95 voor 95 minuten\)|of 1\d\d\d|of 2u15|hoogstens 59", "", tekst)):
+                if voorbeeld == "1":      # "1 3/4": het gemengde getal, samen met 3/4
+                    voorbeeld = "1 3/4"
+                gezien += 1
+                self.assertNotIn(voorbeeld, W.ander_voorbeeld(tekst, voorbeeld), tekst)
+        self.assertGreater(gezien, 20)
+
+    def test_een_ander_antwoord_verandert_niets(self):
+        from leeravontuur.kern import werkwijze as W
+        for tekst in W.HINTS.values():
+            self.assertEqual(W.ander_voorbeeld(tekst, "12345"), tekst)
+
+    def test_in_elke_vraag_die_een_voorbeeld_geeft(self):
+        zelf = {"wiskunde.meetkunde.coordinaten": 0, "wiskunde.meetkunde.schaal": 0}
+        for vid in zelf:
+            for jaar in LEERJAREN:
+                for i in range(1500):
+                    v = ONDERWERPEN[vid].maak(jaar, rng=random.Random(i))
+                    voorbeeld = re.search(r"[Tt]yp bv\. (1:\d+|[A-Z]\d|\(.*?\))", v.tekst)
+                    if voorbeeld:
+                        zelf[vid] += voorbeeld[1] not in ("C4", "(2, −3)", "1:500")
+                        self.assertNotEqual(voorbeeld[1].replace(" ", ""), v.verwacht.replace(" ", ""), v.tekst)
+        self.assertTrue(all(zelf.values()), zelf)    # het geval kwam echt voor
+
+    # tips met een vast voorbeeld: {onderwerp: antwoorden die gewoon een woord van de uitleg zijn}
+    TIPS = {"wiskunde.meetkunde.schaal": (), "wiskunde.breuken.herkennen": (), "wiskunde.breuken.kommagetal": (), "wiskunde.eenheden.tijd": (),
+            "wiskunde.eenheden.snelheid": (), "wiskunde.eenheden.klok": (), "frans.werkwoorden.aller_faire": (), "frans.werkwoorden.etre_avoir": (),
+            "frans.werkwoorden.passe_compose": (), "frans.werkwoorden.omzetten": (), "taal.werkwoordspelling.vt_sterk": (),
+            "frans.woordenschat.getallen": ("11", "16", "un", "quatre")}
+
+    def test_een_tip_toont_het_antwoord_niet(self):
+        """1.57.2: "Tu ___ du vélo (faire)" kreeg "je fais, tu fais", en bij "Wat is de schaal?" stond de schaal in de tip."""
+        for vid, gewoon in self.TIPS.items():
+            o = ONDERWERPEN[vid]
+            for jaar in LEERJAREN:
+                for i in range(120):
+                    v = o.maak(jaar, rng=random.Random(i))
+                    antwoord = v.verwacht.lower()
+                    zoek = re.compile(rf"(?<![\w,.]){re.escape(antwoord)}(?![\w]|[,.]\d)")
+                    if antwoord in gewoon or zoek.search(v.tekst.lower()) or v.invoer in ("getal", "breuk") and antwoord.isdigit() and int(antwoord) < 10:
+                        continue
+                    for tip in o.tips(v):
+                        self.assertIsNone(zoek.search(tip.lower()), (vid, jaar, v.tekst, antwoord, tip))
+
+
 class TestTekstenInDeKern(unittest.TestCase):
     """E2 (0.43.2): de teksten van de werkwijze staan in de kern (kern/werkwijze.py); de schermen tonen ze alleen."""
 

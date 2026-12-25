@@ -306,9 +306,12 @@ def voorbeeld(o, soort, leerjaar, vorige=None, rng=random):
     return Voorbeeld(v, _regels(o, v), None)
 
 
+_TYP_BV = re.compile(r" \(typ bv\. [^)]*\)")   # hoe je antwoordt: dat hoort niet bij een voorbeeld, en naast een vraag kan het haar antwoord zijn
+
+
 def _regels(o, v, tekening=None):
     """De oplossing regel per regel, onder de vraag."""
-    vraag, stappen = v.tekst.rstrip(" ="), o.oplossing(v).stappen
+    vraag, stappen = _TYP_BV.sub("", v.tekst).rstrip(" ="), o.oplossing(v).stappen
     teksten = _teksten(vraag, [st.reken for st in stappen])
     waarom = " ".join(st.waarom for st in stappen if st.waarom)
     eigen = o.les_uitleg(v, teksten)     # ze verklapt niets; het waarom van een oplossing wel

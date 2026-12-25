@@ -292,6 +292,18 @@ def _wie_uitleg(zin):
     return f"Het onderwerp is ‘{zin.o}’: dat is {zin.vnw}."
 
 
+def _begin_rijtje(zin):
+    """Het begin van het rijtje, tot er 2 vormen staan. De vorm die het kind zoekt, staat er als … (je fais, tu fais: dan geen van beide)."""
+    uit, getoond = [], 0
+    for i, (wie, vorm) in enumerate(zip(("je", "tu", "il", "nous", "vous", "ils"), ww(zin.inf)["vormen"])):
+        zoekt = vorm == zin.vorm
+        uit.append(f"{wie} …" if zoekt else met_je(vorm) if i == 0 else f"{wie} {vorm}")
+        getoond += not zoekt
+        if getoond == 2:
+            break
+    return ", ".join(uit)
+
+
 def _vorm_stap(zin, direct):
     if regelmatig(zin.inf):
         tips = ("Wie doet het? Neem de stam (het werkwoord zonder -er) en zet de uitgang erachter.",
@@ -299,7 +311,7 @@ def _vorm_stap(zin, direct):
         kop = "-ER: DE STAM + DE UITGANG"
     else:
         tips = (f"‘{zin.inf}’ is onregelmatig: zeg het rijtje hardop tot je bij {zin.vnw} komt.",
-                f"Het rijtje begint zo: {met_je(ww(zin.inf)['vormen'][0])}, tu {ww(zin.inf)['vormen'][1]} …")
+                f"Het rijtje begint zo: {_begin_rijtje(zin)} …")
         kop = zin.inf.upper()
     if zin.je_mee:
         tips = tips + ("Voor een klinker of h wordt je: j'.",) if not zin.kies_ww else tips
