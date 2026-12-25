@@ -88,3 +88,4 @@ try {
     Get-Process zevenmijl-terminal -ErrorAction SilentlyContinue | Where-Object Path -eq $programma | Stop-Process -Force
 }
 Write-Host "Het startvenster werkt."
+exit 0     # anders blijft de code 5 van stap 4 staan, en keurt GitHub de hele stap af
