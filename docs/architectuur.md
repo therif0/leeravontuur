@@ -94,6 +94,12 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - Instellingen staan per kind in de databank. Startargumenten (`--kleurenblind` …) gelden voor die sessie
   en worden niet bewaard (`App.voorrang`).
 - Tijd altijd via `kern/klok.py` (tests zetten de klok vast).
+- De laars: de tekening staat één keer in `kern/laars.py`, in 2 kleuren en apart in één kleur. Daaruit komen het titelscherm, de laars
+  onderaan elk blad, het icoon van het klokvenster en, met `python3 tools/icoon.py`, de bestanden in `inhoud/icoon/`
+  (`tests/test_laars.py` wordt rood als die niet meer kloppen).
+- Het titelscherm (`terminal/titelbeeld.py`): `beeld()` maakt het hele landschap zonder curses (rijen van vakjes), `teken()` zet het neer.
+  `App.startscherm` doet de beweging, met *Animaties* aan. De lucht volgt `klok.nu()`. Zonder 256 kleuren, in ASCII of met hoog contrast
+  is het een eenvoudig beeld met rollen van het thema. De titelbalk is hier weg, dus tekent `Scherm.meld_niet_bewaard` de waarschuwing.
 - Avatar: pixel-art als data in `inhoud/avatar/onderdelen.json`, samengesteld door `kern/avatar.py` (raster van
   '#rrggbb'/None), getekend door `terminal/avatar.py` (▀-halfblokken; kleurparen via `thema.pixel`). `dy`, `open` en `klein` staan
   uitgelegd bovenaan de JSON. `teken_klein` geeft dezelfde avatar als figuurtje van 14 × 10, voor de kaart van het dagboek (`werk/avontuur.md`).

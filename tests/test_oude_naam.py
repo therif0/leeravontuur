@@ -18,6 +18,7 @@ from leeravontuur.kern import opslag as OP
 from leeravontuur.kern.toetsen import deel as DL
 from leeravontuur.kern.toetsen import toetsmap as TM
 from leeravontuur.papier import pagina
+from leeravontuur.terminal import titelbeeld
 from leeravontuur.terminal.app import App
 from leeravontuur.terminal.nepscherm import NepScherm
 from leeravontuur.terminal.scherm import ESC
@@ -174,6 +175,10 @@ class DeMapInDocumenten(unittest.TestCase):
         self.assertEqual({p.name for p in DL.bestanden()}, {f"in {OUDE_NAAM}.toets", f"in {NAAM}.toets"})
 
 
+# de eerste rij van de grote letters op het titelscherm
+GROOT = "  ".join(titelbeeld.LETTERS[t].split()[0] for t in NAAM).replace("#", "█").replace(".", " ").rstrip()
+
+
 class DeWebsite(unittest.TestCase):
     """De schakelaar WEB_AAN: uit = niemand ziet het adres. Het titelscherm, onderaan elk blad en --versie."""
 
@@ -186,12 +191,12 @@ class DeWebsite(unittest.TestCase):
         with mock.patch("builtins.print") as print_:
             hoofd.main(["--versie"])
         blad = B.maak(B.Keuze((BRONNEN["wiskunde.hoofdrekenen.tafels"],), "4", 1, 10, 1))
-        return "\n".join(scherm.beelden), print_.call_args[0][0], pagina.html(blad)
+        return "\n".join(scherm.beelden).replace(GROOT, NAAM), print_.call_args[0][0], pagina.html(blad)
 
     def test_uit(self):
         self.assertFalse(leeravontuur.WEB_AAN)
         for tekst in self.overal():
-            self.assertIn(NAAM.upper(), tekst.upper().replace("Z E V E N M I J L", "ZEVENMIJL"))
+            self.assertIn(NAAM, tekst)
             self.assertNotIn(leeravontuur.WEBADRES, tekst)
             self.assertNotIn("@zevenmijl", tekst)
 

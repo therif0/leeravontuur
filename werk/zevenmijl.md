@@ -1,10 +1,10 @@
 # Leeravontuur wordt Zevenmijl
 
-**Status:** in aanbouw (25/12/2026): fase 1 klaar, fase 2 wacht op "actie"
+**Status:** in aanbouw (25/12/2026): fasen 1 en 2 klaar, fase 3 wacht op "actie"
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fase 1 klaar op branch `zevenmijl` (vanaf 1.51.0, `f0576d4`), nog geen pull request. Daarna fase 2, de laars.
-- **Wacht op de ontwikkelaar:** 1.51.0 uitbrengen, en "actie" voor fase 2.
+- **Nu:** fasen 1 en 2 klaar op branch `zevenmijl` (vanaf 1.51.0, `f0576d4`), nog geen pull request. Daarna fase 3, de startbestanden.
+- **Wacht op de ontwikkelaar:** 1.51.0 uitbrengen, en "actie" voor fase 3.
 - **Bewijs:** per fase de volledige suite en de PR-lus; vanaf fase 1 ook de test die de oude naam bewaakt.
 - **Valkuilen:** nooit gewoon zoeken en vervangen. Fasen 1 tot 4 gaan samen naar `main`, niet vroeger.
 
@@ -16,7 +16,7 @@ Geen enkel kind verliest werk, en elke oude code en map blijft werken.
 
 ## Gekozen (de ontwikkelaar, 25/12)
 **De naam**
-- Altijd *Zevenmijl*: één woord, met een hoofdletter. Op het titelscherm *Z E V E N M I J L*. De toetsen: *Zevenmijl Toetsen*.
+- Altijd *Zevenmijl*: één woord, met een hoofdletter. Op het titelscherm in grote letters. De toetsen: *Zevenmijl Toetsen*.
 - `Zevenmijl.exe` en `Zevenmijl-1.x.0-Windows.zip`.
 - *Solve It Now* blijft de maker. De 2 zinnen van het motto blijven letterlijk zo.
 - De naam staat op één plaats: `NAAM` in `leeravontuur/__init__.py`.
@@ -170,7 +170,7 @@ Dit lost de opdracht niet vanzelf op. Het zit in de fasen, tenzij de ontwikkelaa
 |---|---|---|
 | **0** | deze inventaris | de ontwikkelaar heeft ze gelezen |
 | **1** | eerst voorbeelden maken met 1.51.0 (toetsbestand, klasmap, bladcode, ontgrendelcode, databank); dan de naam op één plaats, alle schermen en teksten, de map in Documenten, de constanten (uit) | suite groen, met de test op de oude naam |
-| **2** | de laars: raster, titelscherm (eerst 2 voorstellen), iconen, papier | de ontwikkelaar heeft de schermen en een blad gezien |
+| **2** | de laars: raster, titelscherm (getekend met Claude Design, 25/12), iconen, papier | de ontwikkelaar heeft de schermen en een blad gezien |
 | **3** | startbestanden, snelkoppelingen, Windows-bouw | oud en nieuw starten; `Zevenmijl.exe --versie` klopt in CI |
 | **4** | documenten, handleiding, schermafdrukken | `tests/test_handleiding.py` groen, geen dode links |
 | **5** | nakijken en uitbrengen als één tussenversie | de lijst hieronder is afgevinkt |
@@ -194,6 +194,25 @@ in één lijst met een reden. Tot fase 4 klaar is, staan de documenten en de sta
 zonder naam); verbeterd en opnieuw gedraaid. In tmux 120×30 deden 1.51.0 en deze versie dezelfde stappen op dezelfde gegevens: alle
 schermen zijn gelijk op de naam na, en de regel met de map van het logo. Elke rij in de databank is dezelfde. Een reeks die in 1.51.0
 halfweg stopte, gaat verder met de nieuwe naam. De 2 versies kunnen niet ongemerkt samen open.
+
+## Fase 2: gebouwd
+- `kern/laars.py`: de laars, op één plaats. `tests/test_laars.py` bewaakt dat alles haar volgt.
+- `terminal/titelbeeld.py` en `App.startscherm`: het titelscherm van de ontwikkelaar, een landschap met de laars en 7 mijlstenen.
+- `tools/icoon.py` maakt `inhoud/icoon/zevenmijl.ico` (16, 32, 48, 256), `.png` en `.svg`. Het klokvenster heeft hetzelfde icoon.
+- Onderaan elk blad een kleine laars in één kleur, even hoog als de tekst.
+
+**Keuzes** (anders dan in de code van Claude Design)
+- De naam komt uit `NAAM` en de laars uit `kern/laars.py`, niet nog eens in het titelscherm.
+- *Wordt niet bewaard* staat ook op dit scherm rechtsboven, al is de titelbalk er weg.
+- Het webadres staat op de regel met de versie, als de schakelaar aan staat.
+- Toetsen tijdens de stap van de laars tellen niet mee: anders kiest wie 2 keer drukt meteen het eerste kind.
+- In een laag venster zat 's morgens iets half achter de laars. Het staat nu wat meer naar rechts.
+- Iconen van 16 en 32 zijn de laars alleen. Vanaf 48 staat ze op het donkere vlak van de website.
+
+**Voor fase 4:** `docs/tools/schermafdrukken.py` wacht op de naam als tekst, maar op het titelscherm staan nu grote letters; en `tmux capture-pane`
+heeft `-N` nodig, anders valt de kleur rechts in het beeld weg.
+
+**Bewijs:** BEWIJS
 
 ## Nakijken in fase 5
 - [ ] Een kopie van echte gegevens uit 1.51.0: zelfde kinderen, antwoorden, punten, avatar en badges

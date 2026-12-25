@@ -7,6 +7,7 @@ from itertools import groupby
 
 from .. import MAKER, NAAM, webadres
 from ..kern import blad as B
+from ..kern import laars
 from ..kern import bladvorm as BV
 from ..kern import leerjaren
 from ..kern import logo as LG
@@ -36,7 +37,7 @@ table.blad{width:210mm;table-layout:fixed;margin:0 auto;border-collapse:collapse
 .boven{height:12mm}.onder{height:17mm}
 .overzicht{width:100%;border-collapse:collapse;margin:4mm 0}.overzicht td,.overzicht th{border:.2mm solid #000;padding:1.5mm 2mm;text-align:left;vertical-align:top}.overzicht td:first-child,.overzicht td:last-child{white-space:nowrap}
 footer span+span{float:right}footer{position:fixed;left:50%;margin-left:-90mm;width:180mm;bottom:7mm;
- font-size:8.5pt;border-top:.2mm solid #888;padding-top:1.5mm;background:#fff}
+ font-size:8.5pt;border-top:.2mm solid #888;padding-top:1.5mm;background:#fff}.laars{height:1.15em;vertical-align:-.2em}
 header{border-bottom:.6mm solid #000;padding-bottom:2.5mm}
 h1{font-size:1.45em;line-height:1.2;margin:0}header p{margin:.5mm 0 0;font-size:.85em;display:flex;justify-content:space-between;gap:6mm}header p span+span{white-space:nowrap}
 .kop{display:flex;gap:8mm;font-size:11pt;margin-bottom:4mm}.wie{flex:1;display:grid;grid-template-columns:1.25fr 1fr;gap:0 6mm;height:20mm}
@@ -318,7 +319,7 @@ def _document(naam, bladen, onderaan, groot):
 
 def onderaan():
     """Wat onderaan elke bladzijde staat."""
-    return f"{NAAM} · {MAKER}{webadres(' · ')}"
+    return f"{laars.svg()} {NAAM} · {MAKER}{webadres(' · ')}"
 
 
 def html(blad, antwoordblad=B.STAPPEN, groot=False, logo=None):

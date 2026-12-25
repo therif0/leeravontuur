@@ -249,6 +249,11 @@ def achtergrond_mogelijk():
         return False
 
 
+def landschap_mogelijk():
+    """Het titelscherm: 256 kleuren, en genoeg kleurparen voor elk beeld van de laars die stapt."""
+    return achtergrond_mogelijk() and curses.COLORS >= 256
+
+
 def rol_pixel(boven, onder=None, thema_naam="standaard"):
     """Curses-attribuut voor een halfblok met de kleuren van twee pixelrollen ("vulling", "rand", "lijn" of None)
     in dit thema. 0 als het niet kan (bv. de kleurparen zijn op)."""
