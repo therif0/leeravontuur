@@ -7,7 +7,7 @@ voor het vervagen bij de andere 11, voor *Speel* en voor *Speel* bij de andere 1
 - **Nu:** *Kijk* en *Probeer* zijn gebouwd voor alle 12 onderwerpen (1.35.0 en 1.50.0), 15 lessen met een tekening die beweegt
   en oplicht (1.51.0). Fase 2 en 3 (vervagen) draaien bij alle 12 onderwerpen (1.39.0 en 1.54.0): het testkind deed het heel goed met *Slim × en :*.
   Fase 4, *Speel*, bij *Slim × en : (splitsen)* (1.55.0) en bij de andere 11 (1.57.0). **Gestopt:** kijken wat het testkind ermee doet.
-- **Fase 5:** "actie" voor alle delen (25/12), na elkaar, zonder stop. 5a = 1.61.1. 5b = 1.62.0. Daarna 5c.
+- **Fase 5:** "actie" voor alle delen (25/12), na elkaar, zonder stop. 5a = 1.61.1. 5b = 1.62.0. 5c loopt: 1.63.0 = 7 van de 17.
 - **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/tekeningen/`, `terminal/tekening.py`,
   `Onderwerp.les_tekening` (de tekeningen); `kern/vervagen.py`, `Onderwerp.steun` (fase 2);
   `tests/test_les.py`, `tests/test_tekeningen.py`, `tests/test_vervagen.py`.
@@ -211,6 +211,13 @@ vrij kleuren. Elke vraag van Spelling bewaart nu al welke regel ze oefent.
 - Bij *Probeer* hoeft het kind een trema niet te typen: het ziet hem daarna staan.
 - Het blad van zo'n onderwerp staat niet nog eens in het menu *Leerstof* (hoogstens 10 items), maar onder *Alles op 1 blad*.
 - Voor een volgend onderwerp: `les_met_regels`, een tabel met wat je aan het woord ziet (`kern/taal/spelling_les.py`), `les` en `steun`.
+
+### 5c: eerste deel gebouwd (1.63.0)
+- *Afronden*, *× en : met 10, 100, 1000*, *Breuken herkennen* (het geheel, meer dan 1, breuk als deling), *Vereenvoudigen*, *Breuken vergelijken*,
+  *Breuk en kommagetal*, *Procent, breuk en kommagetal*. De regels staan in `kern/wiskunde/les_regels.py`.
+- Wat je op een tekening afleest (een balk, een getallenlijn), krijgt geen uitwerking in regels: daar staat het gewone blad, dan het geheugensteuntje, dan dicht.
+- Geen *Speel*: dat kan later.
+- Nog te doen: *Plaatswaarde*, *Getallenkennis*, *Deelbaarheid*, *Getallenlijn*, *Tafels*, *Verhoudingen* en de 4 van *Cijferen*.
 
 ### 5 vormen
 | Vorm | Onderwerpen | Hoe vervaagt ze? | Kijk en Probeer |

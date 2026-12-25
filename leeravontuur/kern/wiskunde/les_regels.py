@@ -93,8 +93,11 @@ def _kommagetal(v):
     if v.data["soort"] == "naar_komma":
         return ([] if n == m else [_r(f"{t}/{n} = §/{m}", "Maak van de noemer 10, 100 of 1000. Doe met de teller hetzelfde.", teller)]) + [
             _r(f"{teller}/{m} = §", "Zoveel nullen in de noemer, zoveel cijfers na de komma.", fmt(komma))]
-    return [_r(f"{fmt(komma)} = §/{m}", "Eén cijfer na de komma: tienden. Twee: honderdsten. Drie: duizendsten.", teller)] + (
-        [] if n == m else [_r(f"{teller}/{m} = §", "Vereenvoudig: deel teller en noemer door hetzelfde getal.", f"{t}/{n}")])
+    tienden = "Eén cijfer na de komma: tienden. Twee: honderdsten. Drie: duizendsten."
+    if n == m:
+        return [_r(f"{fmt(komma)} = §", tienden, f"{t}/{n}")]
+    return [_r(f"{fmt(komma)} = §/{m}", tienden, teller),
+            _r(f"{teller}/{m} = §", "Vereenvoudig: deel teller en noemer door hetzelfde getal.", f"{t}/{n}")]
 
 
 # ---- procenten -------------------------------------------------------------------------------------------------
