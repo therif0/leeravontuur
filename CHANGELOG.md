@@ -2,6 +2,9 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.57.1 — De winkel vraagt niets meer als je te weinig punten hebt
+- Was iets te duur, dan moest je toch een som maken: hoeveel je nog moest sparen. Nu zegt de winkel het gewoon.
+
 ## 1.57.0 — Speel bij alle 12 onderwerpen
 - ***Speel* werkt nu bij elke les met *Kijk* en *Probeer*:** ook bij Optellen en aftrekken, Verdubbelen en halveren, de breuken, procenten, korting en btw, tijd, geld, snelheid,
   formules en schaal. Kies de les in de Leerstof en druk op `S`.

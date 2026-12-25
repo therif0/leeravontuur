@@ -47,7 +47,7 @@ voor te sparen. Je draagt er van elk één tegelijk; wat je kocht, blijft in je 
 
 Bij elke aankoop stelt de winkel een **rekenvraag**: "Je hebt 3100 punten. Dit kost 90 punten. Hoeveel punten heb
 je over?" Vanaf het 5de leerjaar is er soms **korting** (10 %, 20 %, 25 %, 50 %; vanaf het 6de ook 15 %, 30 %,
-40 %): dan reken je eerst de prijs uit. Heb je te weinig punten, dan vraagt de winkel hoeveel je nog moet sparen.
+40 %): dan reken je eerst de prijs uit. Heb je te weinig punten, dan zegt de winkel hoeveel je nog moet sparen.
 
 ![Bij elke aankoop een rekenvraag](beelden/avatar-kopen.svg)
 

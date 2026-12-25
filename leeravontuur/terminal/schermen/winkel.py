@@ -259,7 +259,7 @@ class AvatarSchermen:
                     buf += chr(k)
 
     def koop(self, kr, item):
-        """Kopen, sparen of aantrekken. Een aankoop mag altijd af, en telt niet mee in de tijd."""
+        """Kopen of aantrekken. Een aankoop mag altijd af, en telt niet mee in de tijd."""
         with self.s.wekker_stil():
             self._koop(kr, item)
 
@@ -276,15 +276,7 @@ class AvatarSchermen:
             return
         saldo = self.saldo()
         if saldo < item.prijs:
-            ch = W.spaar_vraag(saldo, item.prijs)
-            antw = self.vraag(kr + [item.naam], ch.vraag, "denken", ["Dat is nog te duur."])
-            if antw is None:
-                return
-            if antw == ch.antwoord:
-                self.melding(kr + [item.naam], [f"✔ Juist! Nog {met_eenheid(ch.antwoord, 'punten')} sparen.", "",
-                                                ch.lesje[1], "Oefenen maar!"])
-            else:
-                self.melding(kr + [item.naam], [f"✘ Niet helemaal: het is {ch.antwoord}.", "", *ch.lesje])
+            self.melding(kr + [item.naam], W.te_duur(item, saldo))
             return
         ch = W.challenge(saldo, item.prijs, self.app.inst.leerjaar_voor("wiskunde"))
         antw = self.vraag(kr + [item.naam], ch.vraag, "blij", [f"{item.naam} kopen? Reken eerst even mee."])

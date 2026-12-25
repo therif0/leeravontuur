@@ -76,9 +76,10 @@ class TestChallenge(unittest.TestCase):
             self.assertLess(ch.betalen, prijs)
             self.assertIn("%", ch.vraag)
 
-    def test_sparen(self):
-        ch = W.spaar_vraag(50, 300)
-        self.assertEqual(ch.antwoord, 250)
+    def test_te_duur(self):
+        item = W.zoek("hoed", "ruimtehelm")
+        self.assertIn("Nog 111 punten sparen: dat is ongeveer 12 juiste antwoorden.", W.te_duur(item, 1000))
+        self.assertIn("Nog 1 punt sparen: dat is ongeveer 1 juist antwoord.", W.te_duur(item, 1110))
 
 
 class TestKopen(unittest.TestCase):
@@ -236,9 +237,12 @@ class TestWinkelSchermen(Basis):
 
     def test_te_weinig_punten(self):
         o = self.met_punten(10)
-        scherm, app = self.speel([*self.naar_kleuren(), *"20", OK, OK, ESC, ESC, ESC, ESC], opslag=o)
-        self.assertTrue(self.ergens(scherm, "Dat is nog te duur"))
-        self.assertTrue(self.ergens(scherm, "Juist! Nog 20 punten sparen"))
+        scherm, app = self.speel(self.naar_kleuren(), opslag=o)       # geen rekenvraag: er valt niets te kopen
+        self.assertIn("Dat is nog te duur", scherm.laatste)
+        self.assertIn("Nog 20 punten sparen", scherm.laatste)
+        self.assertNotIn("Antwoord:", scherm.laatste)
+        scherm, app = self.speel([*self.naar_kleuren(), OK], opslag=o)
+        self.assertIn("Kies iets om het te passen", scherm.laatste)   # terug in het rek
         self.assertEqual(o.punten_saldo(app.kind.id), 10)
 
     def test_kast_en_combinatie(self):
