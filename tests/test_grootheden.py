@@ -129,7 +129,7 @@ STOP = [ESC] * 7
 class TestSchermen(Basis):
     def test_uren_en_minuten_typen(self):
         o = self.opslag(("Test", "5"))
-        with mock.patch.object(T.TIJD, "maak", side_effect=[gemengd(), gemengd()]):
+        with mock.patch.object(T.TIJD, "maak", side_effect=lambda *_, **__: gemengd()):
             scherm, app = self.speel([*naar(1), *"135", OK, *[curses.KEY_BACKSPACE] * 3, *"2 u 15 min", OK, *STOP],
                                      opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
@@ -142,14 +142,14 @@ class TestSchermen(Basis):
         komt er niet in; 1610 (zonder punt) is ook goed."""
         v = T.TIJD.maak_met(T.TIJD.parameters("5"), random.Random(3), {"soort": "eindtijd"})
         o = self.opslag(("Test", "5"))
-        with mock.patch.object(T.TIJD, "maak", side_effect=[v, v]):
+        with mock.patch.object(T.TIJD, "maak", return_value=v):     # ook voor het voorbeeld in de leerstof
             scherm, app = self.speel([*naar(1), *"1a"], opslag=o)
         beeld = next(b for b in reversed(scherm.beelden) if "Je vertrekt om" in b)
         self.assertIn("░░░░", beeld)       # nog lege cijfers
         self.assertIn("   █", beeld)       # de 1, in grote cijfers
         self.assertNotIn("1a", beeld)      # een letter kan geen tijdstip worden
         uur, minuut = divmod(int(v.antwoord), 60)
-        with mock.patch.object(T.TIJD, "maak", side_effect=[v, v]):
+        with mock.patch.object(T.TIJD, "maak", return_value=v):     # ook voor het voorbeeld in de leerstof
             scherm, app = self.speel([*naar(1), *f"{uur}{minuut:02d}", OK, *STOP], opslag=o)
         self.assertTrue(o.antwoorden(app.kind.id)[-1]["juist"])
 

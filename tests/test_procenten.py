@@ -157,7 +157,7 @@ class TestSchermen(Basis):
         v = Vraag(P.PROCENT_VAN.id, f"{P.PROCENT_VAN.id}:van:20:80", "20 % van 80 =", D(16),
                   data={"soort": "van", "pct": 20, "totaal": 80, "onderwerp": "van"},
                   model=Procentstrook(D(80), D(20)), model_na=Procentstrook(D(80), D(20), toon_deel=True))
-        with mock.patch.object(P.PROCENT_VAN, "maak", side_effect=[v, v]):
+        with mock.patch.object(P.PROCENT_VAN, "maak", return_value=v):
             scherm, app = self.speel([*naar(3), *"20", OK, *"20", OK, *STOP], opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
         self.assertEqual(rij["diagnose"], "procent_als_antwoord")

@@ -33,7 +33,11 @@ VROEGER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vast", "bewa
 def zoals_vroeger(test, sleutel, bewaard):
     """De nieuwe schermen bewaren hetzelfde als de oude schermen vroeger: wat die bewaarden, is vastgelegd in 0.39.0,
     toen ze er nog waren (tests/vast/bewaard_vroeger.json, per test en geval). Zo blijft dat bewaakt zonder de oude
-    code."""
+    code. Wat er sindsdien bij `extra` kwam voor de leerstof die vervaagt (ls_…, kern/vervagen.py), telt niet mee."""
+    for rij in bewaard:
+        if '"ls_' in (rij.get("extra") or ""):
+            oud = {k: w for k, w in json.loads(rij["extra"]).items() if not k.startswith("ls_")}
+            rij["extra"] = json.dumps(oud, ensure_ascii=False) if oud else None
     with open(VROEGER, encoding="utf-8") as f:
         verwacht = json.load(f)[sleutel]
     test.assertEqual(json.loads(json.dumps(bewaard)), verwacht)
@@ -187,7 +191,7 @@ class TestScherm(Basis):
 
     def test_spiekbrief_verliest_geen_letters(self):
         """Een lange regel in de spiekbrief wordt gebroken, nooit afgeknipt (ook met "▸ " ervoor)."""
-        o = ONDERWERPEN["wiskunde.hoofdrekenen.plusmin"]
+        o = ONDERWERPEN["wiskunde.hoofdrekenen.tafels"]     # hier vervaagt ze niet: het hele blad staat er
         with mock.patch.object(OS.I, "SPIEK_BLADEN", 99):
             scherm, _ = self.speel([*naar(o, "Enter"), *[curses.KEY_PPAGE] * 5, *[curses.KEY_NPAGE] * 9],
                                    hoogte=40, breedte=120)
