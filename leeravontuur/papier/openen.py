@@ -1,4 +1,4 @@
-"""Een blad bewaren als bestand en openen in de browser."""
+"""Een blad bewaren als bestand en openen in de browser; een map of een mail openen."""
 
 import os
 import shutil
@@ -23,15 +23,20 @@ def schrijf(waar, naam, tekst):
 
 
 def toon(pad):
-    """Opent het bestand in de browser. False als dat niet kan (dan toont het scherm waar het staat)."""
+    """Opent het bestand in de browser, of de map in de verkenner. False als dat niet kan (dan toont het scherm waar het staat)."""
+    return link(str(pad) if sys.platform.startswith("linux") else pad.absolute().as_uri())
+
+
+def link(doel):
+    """Opent een link (bv. mailto:) of een pad met het programma dat er op deze computer voor dient. False als dat niet kan."""
     try:
         if sys.platform.startswith("linux"):      # stil, en nooit een browser in de terminal zelf
             open_ = shutil.which("xdg-open")
             if not open_ or not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
                 return False
-            subprocess.Popen([open_, str(pad)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            subprocess.Popen([open_, doel], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                              start_new_session=True)
             return True
-        return bool(webbrowser.open(pad.absolute().as_uri()))
-    except Exception:  # noqa: BLE001 (geen browser: het bestand staat er wel)
+        return bool(webbrowser.open(doel))
+    except Exception:  # noqa: BLE001 (geen browser of mailprogramma: het bestand staat er wel)
         return False

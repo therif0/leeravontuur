@@ -6,12 +6,13 @@ Iets leuk, te moeilijk of kapot? Druk **F12**, in het menu of midden in een oefe
 
 ![Wat wil je zeggen?](beelden/melden.svg)
 
-Daarna kan je er iets bij schrijven. Dat hoeft niet: druk Enter, en je melding is bewaard. `Esc` = toch niets bewaren. Je
-komt terug in je oefening zoals ze was, en de tijd van de vraag liep niet door.
+Daarna kan je er iets bij schrijven, tot 6 regels. `Enter` = een nieuwe regel, `F2` = bewaren, `Esc` = toch niets bewaren.
+Schrijven hoeft niet: druk meteen op `F2`, en je melding is bewaard. Je komt terug in je oefening zoals ze was, en de tijd van de vraag liep niet door.
 
 ![Er iets bij schrijven](beelden/melden-tekst.svg)
 
-Het programma bewaart ook **waar je was en wat er op het scherm stond**, en in een oefening de vraag, het juiste antwoord
+Het programma bewaart ook **waar je was en wat er op het scherm stond** (ook een afdruk met de kleuren, alleen van
+dit programma), en in een oefening de vraag, het juiste antwoord
 en hoe het programma rekent. Zo is precies te zien over welke vraag het gaat.
 
 ## Er klopt iets niet
@@ -26,7 +27,8 @@ wordt dan gewoon bewaard, mét de stappen voor ouder/leraar.
 
 ## Waar gaat het naartoe?
 Alles blijft **op de computer**: niets wordt vanzelf verstuurd. De ouder of leraar leest het bij
-[Ouder/leraar](ouderdeel.md#opmerkingen) → **Opmerkingen** en kan het doorgeven aan wie het programma maakt. (Opmerkingen
+[Ouder/leraar](ouderdeel.md#opmerkingen) → **Opmerkingen** en kan er een pakje van maken
+om te mailen naar wie het programma maakt. (Opmerkingen
 van vóór versie 1.0.2 staan in het bestand `feedback.txt` in de gegevensmap; die blijven zichtbaar.)
 
 > **Voor het kind:** Vind je iets saai, te moeilijk of kapot? Druk F12. Zo wordt het programma beter.

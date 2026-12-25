@@ -140,7 +140,7 @@ class Scherm:
         self._bewakers = []    # Scherm.bewaak: de oefenschermen die nu lopen
         self._diepte = 0       # hoeveel deelschermen (menu, lezer …) er nu open zijn
         self._in_kader = False
-        self.melder = None     # F12 (overal): melder(scherm_regels, kruimel) opent het berichtvak (App.melden)
+        self.melder = None     # F12 (overal): melder(scherm_regels, kruimel, scherm_beeld) opent het berichtvak (App.melden)
         self._meldt = False
         self.in_toets = False  # een kind maakt een toets (terminal/toetsoefenaar.py)
         self.bij_toets = None  # bij elke toets of klik van het kind (App: het gebruikslog)
@@ -340,20 +340,46 @@ class Scherm:
         regels = []
         for y in range(h):
             try:
-                regels.append(self.win.instr(y, 0, w).decode("utf-8", errors="replace").rstrip())
+                bytes_ = self.win.instr(y, 0, 4 * w)   # curses telt bytes, en een teken kan er 4 hebben (│ heeft er 3)
+                regels.append(bytes_.decode("utf-8", errors="replace").rstrip())
             except (curses.error, AttributeError, TypeError, ValueError):
                 regels.append("")
         return regels
+
+    def scherm_beeld(self, regels):
+        """De regels van scherm_regels() met hun kleuren: per regel de stukken [tekst, tekstkleur, achtergrond, vlaggen]
+        (papier/schermbeeld.py). Alleen wat het programma zelf tekende, nooit iets anders van de computer. [] als het niet kan."""
+        vlaggen = ((curses.A_BOLD, 1), (curses.A_DIM, 2), (curses.A_UNDERLINE, 4), (curses.A_REVERSE, 8))
+        kleuren = {}
+        try:
+            beeld = []
+            for y, regel in enumerate(regels):
+                rij = []
+                for x, teken in enumerate(regel.ljust(self.win.getmaxyx()[1])):
+                    a = self.win.inch(y, x)
+                    paar = curses.pair_number(a) if self.kleuren else 0
+                    if paar not in kleuren:
+                        kleuren[paar] = curses.pair_content(paar) if paar else (-1, -1)
+                    stijl = [*kleuren[paar], sum(v for b, v in vlaggen if a & b)]
+                    if rij and rij[-1][1:] == stijl:
+                        rij[-1][0] += teken
+                    else:
+                        rij.append([teken, *stijl])
+                beeld.append(rij)
+            return beeld
+        except (curses.error, AttributeError):   # het nepscherm van de tests, een terminal zonder kleuren
+            return []
 
     def _melden(self):
         """F12: het berichtvak (App.melden). De tijd van de vraag loopt niet door, behalve in een toets (in_toets: anders is
         het een gratis pauze); nooit een crash."""
         regels, kruimel = self.scherm_regels(), list(self.kruimel)
+        beeld = self.scherm_beeld(regels)
         self._meldt = True
         begin = time.monotonic()
         try:
             with contextlib.nullcontext() if self.in_toets else self.wekker_stil():
-                self.melder(regels, kruimel)
+                self.melder(regels, kruimel, beeld)
         except (TerugNaar, Vergrendeld, TijdOp):
             raise
         except Exception:  # noqa: BLE001 (melden mag een oefening nooit stoppen)

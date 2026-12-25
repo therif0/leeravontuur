@@ -793,7 +793,10 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   een reeks die nog niet af is, `schermen/reeksen.py`; wachten er meer, dan een lijst).
   F12 (`App.melden`): eerst een soort (`feedback.SOORTEN`; de ids staan in de opslag), dan een tekst die leeg mag zijn.
   Bij *Er klopt iets niet* toont het de stappen van de kern, **alleen na het nakijken** (anders verklapt F12 het antwoord);
-  bewaard worden ze altijd.
+  bewaard worden ze altijd. De tekst komt uit `Scherm.regels_invoer` (6 regels, `feedback.TEKSTREGELS`) en houdt haar regels.
+  Vóór het berichtvak opent, neemt `Scherm.scherm_beeld` elk teken met zijn kleur over: `context["beeld"]`, stukken
+  `[tekst, tekstkleur, achtergrond, vlaggen]`. Ouder/leraar › Opmerkingen › V maakt er een zip van (`papier/meldingpakje.py`; de
+  tekening is `papier/schermbeeld.py`, dezelfde als voor de handleiding). Namen gaan er nooit in mee: `zonder_namen`.
   Verder: een reeks die tot het resultaat komt, is "af" (`App.oefening_af`); dan stelt Verder eerst herhalen voor.
   Herhalen is een menu (0.24): Mijn herhaalvragen (`App.herhaalvragen`) en Gemengd oefenen (`schermen/gemengd.py`).
 - Spiekbrieven met dezelfde titel binnen een domein worden één keer getoond, dus dezelfde titel = dezelfde

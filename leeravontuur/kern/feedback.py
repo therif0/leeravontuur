@@ -13,6 +13,7 @@ from . import klok, paden
 
 MAX_REGELS = 40      # zoveel regels van het scherm gaan mee
 MAX_BREEDTE = 120    # en zo breed
+TEKSTREGELS, TEKSTBREEDTE = 6, 80   # het schrijfvak van F12
 MAX_TEKST = 500      # zo lang mag een opmerking zijn
 
 # wat het kind kan melden (F12): (id, label, uitleg). De ids staan in de opslag: nooit hernoemen.
@@ -59,15 +60,23 @@ def lees():
     return uit[::-1]
 
 
-def context(waar=(), scherm=(), extra=None, venster=None):
+def schoon(tekst):
+    """De tekst van een opmerking: de regels blijven, zonder lege regels en dubbele spaties."""
+    return "\n".join(r for r in (" ".join(r.split()) for r in (tekst or "").splitlines()) if r)
+
+
+def context(waar=(), scherm=(), extra=None, venster=None, beeld=()):
     """De context van een opmerking: waar (het kruimelpad), wat er op het scherm stond (zonder lege regels aan het
-    einde), de versie en het systeem, en wat het scherm zelf meegaf (extra: bv. onderwerp, niveau, vraag, klad)."""
+    einde), de versie en het systeem, en wat het scherm zelf meegaf (extra: bv. onderwerp, niveau, vraag, klad).
+    beeld = hetzelfde scherm met zijn kleuren (Scherm.scherm_beeld), voor de schermafdruk in het pakje (papier/schermbeeld.py)."""
     regels = [str(r)[:MAX_BREEDTE].rstrip() for r in list(scherm)[:MAX_REGELS]]
     while regels and not regels[-1]:
         regels.pop()
     uit = {"waar": " › ".join(str(w) for w in waar if w), "scherm": regels, "versie": VERSIE,
            "systeem": f"{platform.system()} {platform.release()}".strip(),
            "python": platform.python_version()}
+    if beeld:
+        uit["beeld"] = list(beeld)
     if venster:
         uit["venster"] = f"{venster[1]}×{venster[0]}"
     for k, v in (extra or {}).items():
@@ -84,7 +93,7 @@ def soort_label(soort):
 def bewaar_melding(opslag, tekst, context_, kind_id=None, naam="", bron="kind"):
     """Een opmerking met context in de opslag. Geeft True als het gelukt is; een fout geeft False, nooit een crash.
     Koos het kind een soort (context_["melding"]), dan mag de tekst leeg zijn."""
-    tekst = " ".join((tekst or "").split())[:MAX_TEKST] or soort_label((context_ or {}).get("melding"))
+    tekst = schoon(tekst)[:MAX_TEKST] or soort_label((context_ or {}).get("melding"))
     if not tekst or opslag is None:
         return False
     try:
@@ -150,7 +159,7 @@ def te_versturen(opmerkingen):
     return [m for m in opmerkingen if m.get("status", "nieuw") == "nieuw"]
 
 
-def mail(opmerkingen, kind_naam=""):
+def mail(opmerkingen):
     """(onderwerp, tekst) voor één mail met deze opmerkingen en hun context."""
     onderwerp = f"{NAAM} {VERSIE}: {len(opmerkingen)} opmerking" + ("en" if len(opmerkingen) != 1 else "")
     delen = [f"Opmerkingen uit {NAAM} {VERSIE}, doorgestuurd door ouder/leraar.", ""]
@@ -184,19 +193,8 @@ def mailto(adres, onderwerp, tekst, maximum=MAX_MAILTO):
     while len(quote(body)) > maximum and len(body) > 200:
         body, ingekort = body[: int(len(body) * 0.8)], True
     if ingekort:
-        body += f"\n\n(… ingekort; het volledige bericht staat in het bestand dat {NAAM} bewaarde)"
+        body += "\n\n(… ingekort; alles staat in het pakje)"
     return f"mailto:{quote(adres)}?subject={quote(onderwerp)}&body={quote(body)}", ingekort
-
-
-def bewaar_bestand(map_, onderwerp, tekst):
-    """De mail als tekstbestand (om zelf te versturen). Geeft het pad, of None als het niet lukte."""
-    try:
-        map_.mkdir(parents=True, exist_ok=True)
-        pad = map_ / f"opmerkingen-{klok.iso()[:16].replace(':', '').replace('T', '-')}.txt"
-        pad.write_text(f"{onderwerp}\n\n{tekst}", encoding="utf-8")
-        return pad
-    except OSError:
-        return None
 
 
 def markeer(opslag, opmerkingen, status):

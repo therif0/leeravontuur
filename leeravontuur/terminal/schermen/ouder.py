@@ -17,6 +17,8 @@ from ...kern.instellingen import MAX_TITEL, STRAFFEN
 from ...kern.paden import documenten_map
 from ...kern.taal import zelf_schrijven as ZS
 from ...kern.toetsen import aanpassing as AP
+from ...papier import meldingpakje as MP
+from ...papier import openen
 from .. import curriculum
 from ..scherm import ENTER, ENTER_TOETS, ESC, TerugNaar, Vergrendeld
 from .afdrukken import Afdrukken
@@ -309,7 +311,7 @@ class Ouderdeel:
             nieuw = feedback.te_versturen(lijst)
             regels = ([(melding, "goed" if melding.startswith("✔") else "info"), ("", "")] if melding else [])
             regels += [("Gemeld met F12, nieuwste eerst. Niets gaat vanzelf weg.", "dim"),
-                       (f"Nog te versturen: {len(nieuw)} (V = versturen; je ziet de mail eerst)."
+                       (f"Nog te versturen: {len(nieuw)} (V = versturen; je kijkt alles eerst na)."
                         if nieuw else "Alles is verstuurd of opzijgezet." if lijst else "", "dim"), ("", "")]
             if not lijst:
                 regels.append(("Nog geen opmerkingen.", ""))
@@ -319,7 +321,10 @@ class Ouderdeel:
                 regels.append((f"{m['tijdstip'][8:10]}/{m['tijdstip'][5:7]} {m['tijdstip'][11:16]} · {m['naam']}"
                                + (f" · {waar}" if waar else "") + vlag, "accent"))
                 soort = feedback.soort_label(m["context"].get("melding"))
-                regels.append((f"  {soort}: {m['tekst']}" if soort and soort != m["tekst"] else f"  {m['tekst']}", ""))
+                tekst = m["tekst"].split("\n")   # het schrijfvak van F12 heeft meer regels
+                if soort and soort != m["tekst"]:
+                    tekst[0] = f"{soort}: {tekst[0]}"
+                regels += [(f"  {r}", "") for r in tekst]
                 if m["context"].get("vraag"):
                     regels.append((f"  Bij de vraag: {m['context']['vraag']}", "dim"))
                 if m["context"].get("melding") == feedback.FOUT:
@@ -334,40 +339,44 @@ class Ouderdeel:
             melding = self.versturen(kr, nieuw)
 
     def versturen(self, kr, nieuw):
-        """De nieuwe opmerkingen in één mail: met het e-mailprogramma, of als bestand om zelf te versturen.
-        Geeft de melding voor het scherm."""
-        onderwerp, tekst = feedback.mail(nieuw)
-        adres = feedback.ADRES
-        keuzes = ([("Met je e-mailprogramma", f"naar {adres}; je ziet de mail eerst")] if adres else []) + \
-                 [("Als bestand bewaren", f"in Documenten/{HOOFD}, om zelf te mailen"),
-                  ("Opzijzetten", "niet versturen (ze blijven hier staan)")]
-        k = self.s.menu(kr + ["Versturen"], f"{len(nieuw)} opmerking" + ("en" if len(nieuw) != 1 else "")
-                        + " versturen?", keuzes)
+        """De nieuwe opmerkingen in één pakje (papier/meldingpakje.py), om zelf te mailen. Geeft de melding voor het scherm."""
+        kr = kr + ["Versturen"]
+        k = self.s.menu(kr, f"{len(nieuw)} opmerking" + ("en" if len(nieuw) != 1 else "") + " versturen?",
+                        [("Een pakje maken", f"een zip in Documenten/{HOOFD}, om te mailen"),
+                         ("Opzijzetten", "niet versturen (ze blijven hier staan)")],
+                        info=["Per opmerking: de tekst, de vraag en een afdruk van het scherm.",
+                              "De namen van de kinderen gaan niet mee: er staat overal \"het kind\"."])
         if k is None:
             return ""
-        if not adres:
-            k += 1
-        if k == 2:
+        if k == 1:
             feedback.markeer(self.o, nieuw, "niet")
             return "Opzijgezet: ze worden niet verstuurd."
         if not self.mag_bewaren("Versturen"):
             return ""
-        pad = feedback.bewaar_bestand(documenten_map(), onderwerp, tekst)
-        if k == 0:
-            import webbrowser
-            link, _ = feedback.mailto(adres, onderwerp, tekst)
-            try:
-                gelukt = webbrowser.open(link)
-            except Exception:  # noqa: BLE001 (geen e-mailprogramma: dan het bestand)
-                gelukt = False
-            if gelukt:
-                feedback.markeer(self.o, nieuw, "verstuurd")
-                return "✔ Je e-mailprogramma opent met de mail. Kijk ze na en druk daar op Verzenden."
-        if pad:
-            feedback.markeer(self.o, nieuw, "verstuurd")
-            naar = f" naar {adres}" if adres else " naar Solve It Now"
-            return f"✔ Bewaard als {pad}. Stuur dat bestand{naar} (bijlage of plakken)."
-        return "! Bewaren lukte niet. Probeer het later opnieuw."
+        namen = MP.namen_van(self.o, nieuw)
+        try:
+            pad = MP.bewaar(documenten_map(), nieuw, namen)
+        except OSError:
+            return "! Het pakje kan niet bewaard worden. Probeer het later opnieuw."
+        feedback.markeer(self.o, nieuw, "verstuurd")
+        self.toon_pakje(kr, pad, *feedback.mail(MP.zonder_namen(nieuw, namen)))
+        return "✔ Het pakje is gemaakt."
+
+    def toon_pakje(self, kr, pad, onderwerp, tekst):
+        """Waar het pakje staat en hoe je het mailt. Een mailprogramma kan geen bijlage aannemen van een ander programma: de map en de mail
+        gaan open, en het bestand slepen doet de ouder of leraar zelf."""
+        map_open = openen.toon(pad.parent)
+        mail_open = False
+        if feedback.ADRES:
+            link, _ = feedback.mailto(feedback.ADRES, onderwerp, f"Bijlage: {pad.name}\n\n{tekst}")
+            mail_open = openen.link(link)
+        stappen = ["De map gaat nu open." if map_open else "Open de map hierboven.",
+                   "Je mail gaat ook open." if mail_open else f"Maak een mail naar {feedback.ADRES or 'Solve It Now'}.",
+                   f"Sleep {pad.name} in de mail.", "Kijk de mail na en druk op Verzenden."]
+        self.s.lezer(kr, [("✔ Het pakje is klaar. Er is nog niets verstuurd.", "goed"), ("", ""), (str(pad), "accent"), ("", ""),
+                          *((f"{i}. {r}", "") for i, r in enumerate(stappen, 1)), ("", ""),
+                          ("Wil je eerst zien wat erin zit? Open de zip met een dubbelklik.", "dim")],
+                     [("Enter", "klaar", ("ok",))], {x: None for x in (*ENTER, ESC, ("ok",))})
 
     # ---- rapporten -----------------------------------------------------------------
 

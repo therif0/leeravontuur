@@ -183,6 +183,14 @@ def maak(naam, kleuren=True):
 
 _EERSTE = 46  # na de kleurparen van het palet (een test bewaakt het)
 _paren = {}
+
+
+def _hoeveel_paren():
+    """Zoveel kleurparen kunnen we gebruiken: een teken onthoudt zijn paar in 8 bits (curses.color_pair(300) geeft paar 44), ook als de
+    terminal er 65.536 belooft. Erboven krijgt een pixel de kleuren van een ander paar."""
+    return min(curses.COLOR_PAIRS, 256)
+
+
 _ACHT_RGB = {"COLOR_BLACK": (0, 0, 0), "COLOR_RED": (205, 49, 49), "COLOR_GREEN": (13, 188, 121),
              "COLOR_YELLOW": (229, 229, 16), "COLOR_BLUE": (36, 114, 200), "COLOR_MAGENTA": (188, 63, 188),
              "COLOR_CYAN": (17, 168, 205), "COLOR_WHITE": (229, 229, 229)}
@@ -217,7 +225,7 @@ def _naar_8(hexkleur):
 def pixels_mogelijk():
     """Kunnen we gekleurde pixels tekenen? (anders gebruikt de avatar een tekstgezichtje)"""
     try:
-        return curses.has_colors() and curses.COLOR_PAIRS > _EERSTE + 8
+        return curses.has_colors() and _hoeveel_paren() > _EERSTE + 8
     except curses.error:
         return False
 
@@ -239,7 +247,7 @@ def _paar(voor, achter):
     if (voor, achter) not in _paren:
         nummer = _EERSTE + len(_paren)
         try:
-            if nummer >= curses.COLOR_PAIRS:
+            if nummer >= _hoeveel_paren():
                 return 0
             curses.init_pair(nummer, voor, achter)
             _paren[voor, achter] = curses.color_pair(nummer)
@@ -251,7 +259,7 @@ def _paar(voor, achter):
 def nieuw_beeld():
     """Bij het begin van een scherm: zijn meer dan de helft van de paren op, begin dan opnieuw. Alles wordt toch
     opnieuw getekend, dus geen enkele pixel houdt een oude kleur."""
-    if _paren and len(_paren) > (curses.COLOR_PAIRS - _EERSTE) // 2:
+    if _paren and len(_paren) > (_hoeveel_paren() - _EERSTE) // 2:
         _paren.clear()
 
 
@@ -259,7 +267,7 @@ def achtergrond_mogelijk():
     """Een achtergrond achter de avatar vraagt veel kleurparen: een oude terminal (8 kleuren, 64 paren) heeft er te
     weinig, en toont de avatar dan zonder."""
     try:
-        return curses.COLOR_PAIRS >= 256
+        return _hoeveel_paren() >= 256
     except (curses.error, AttributeError):
         return False
 

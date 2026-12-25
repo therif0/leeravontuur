@@ -52,6 +52,11 @@ class TestKleurparen(unittest.TestCase):
                                 "hand": "bloem", "aura": "aurora"})
         self.assertLess(max(self.gemaakt), 256)
 
+    def test_een_terminal_die_65536_paren_belooft(self):
+        """Een teken onthoudt zijn paar in 8 bits: curses.color_pair(300) geeft paar 44, met de kleuren van iets anders."""
+        self.zet("COLOR_PAIRS", 65536)
+        self.test_heel_de_winkel_bekijken_met_256_paren()
+
     def test_na_andere_schermkleuren_houdt_de_avatar_zijn_kleuren(self):
         """Op Windows wist start_color() alle kleurparen (PDCurses): de avatar werd wit na Mijn avatar › Schermkleuren."""
         self.zet("has_colors", lambda: True)
