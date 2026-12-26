@@ -23,7 +23,7 @@ from leeravontuur.venster import startvenster as s
 echt = s.Venster.__init__
 def open_en_klik(self, *a, **k):
     echt(self, *a, **k)
-    self.wortel.after(300, self.vinkje.invoke)
+    self.wortel.after(300, self.wissel)
     self.wortel.after(800, self.klaar)
 s.Venster.__init__ = open_en_klik
 sys.exit(s.main())
