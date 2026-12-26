@@ -1,7 +1,8 @@
 """Schermen om een kind te kiezen of een nieuw kind aan te maken."""
 
 from ... import NAAM as HOOFD
-from ...kern import leerjaren, onboarding, wachtwoord
+from ...kern import leerjaren, licentie, onboarding, wachtwoord
+from ...kern.getal import met_eenheid
 from ..scherm import TerugNaar
 
 KRUIMEL = [HOOFD, "Wie ben jij?"]
@@ -35,8 +36,10 @@ def _kies_kind(app):
         opties.append(("+ Nieuw kind", "een eigen account maken"))
         opties.append(("Ouder/leraar", "rapporten en instellingen" + ("" if app.demo else " (met wachtwoord)")))
         info = [opslag.probleem] if opslag.probleem else []
+        if app.lic.bijna_op:
+            info.append("Zeg het aan je ouder of leraar. " + licentie.melding(app.lic))
         k = s.menu(KRUIMEL, "Wie ben jij?", opties, start=start, info=info,
-                   grijs=vol(app, kinderen))
+                   grijs={len(kinderen): m} if (m := vol(app, kinderen)) else None)
         if k is None:
             return None
         if k < len(kinderen):
@@ -53,9 +56,9 @@ def _kies_kind(app):
 
 
 def vol(app, kinderen):
-    """{index van "+ Nieuw kind": melding} als er met deze licentie geen kind meer bij mag (kern/licentie.py), anders {}."""
+    """De melding als er met deze licentie geen kind meer bij mag (kern/licentie.py), anders ""."""
     n = app.lic.kinderen if app.lic.geldig else 0
-    return {len(kinderen): f"Deze licentie is voor {n} kinderen."} if n and len(kinderen) >= n else {}
+    return f"Deze licentie is voor {met_eenheid(n, 'kinderen')}." if n and len(kinderen) >= n else ""
 
 
 def pincode_ok(app, kind):

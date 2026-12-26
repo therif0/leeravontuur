@@ -12,9 +12,11 @@ De licenties staan aan (ACTIEF). Is er geen geldige licentie, dan kiest de gebru
 
 import base64
 import json
+import re
 from dataclasses import dataclass
 from datetime import date, timedelta
 
+from .. import MAILADRES
 from . import ed25519, herstel, klok
 from .getal import met_eenheid
 
@@ -23,9 +25,11 @@ ACTIEF = True   # "actie" van de ontwikkelaar, 25/12/2026
 PUBLIEKE_SLEUTEL = herstel.PUBLIEKE_SLEUTEL
 INGETROKKEN = frozenset()   # de nummers (id) van sleutels die niet meer mogen werken, bv. omdat er een uitlekte
 VOORVOEGSEL = "LA1"
-WAARSCHUW_DAGEN = 30  # zoveel dagen voor het einde krijgt de ouder een melding
+WAARSCHUW_DAGEN = 30  # zoveel dagen voor het einde staat er een melding
+UITSTEL = 14   # zoveel dagen na het einde werkt alles nog, met dezelfde melding (de ontwikkelaar, 26/12)
+HANDTEKENING = 64   # bytes
 SLEUTEL_OPSLAG = "licentie"
-GEZIEN_OPSLAG = "licentie_gezien"  # de laatste datum die het programma zag (wie de klok terugzet, wint niets)
+GEZIEN_OPSLAG = "licentie_gezien"  # de laatste datum die het programma met deze sleutel zag (wie de klok terugzet, wint niets)
 SPRONG = 7   # dagen
 
 
@@ -39,6 +43,7 @@ class Licentie:
     kinderen: int = 0  # 0 = geen grens
     dagen_over: int = 0
     nummer: str = ""
+    van: str = ""
 
     @property
     def altijd(self):
@@ -69,19 +74,31 @@ def _naar_tekst(ruw):
 
 
 def _uit_tekst(tekst):
-    """De bytes uit een geplakte sleutel (spaties, regeleinden, streepjes en kleine letters mogen), of None."""
+    """De bytes uit een geplakte sleutel, of None. Alleen letters en cijfers tellen: spaties, regeleinden, > uit een mail,
+    aanhalingstekens en onzichtbare tekens mogen ertussen staan, en er mag tekst voor en na de sleutel staan. De handtekening
+    bewaakt dat er niets aan de sleutel zelf veranderde."""
     if not isinstance(tekst, str):
         return None
-    schoon = "".join(tekst.split()).replace("-", "").upper()
-    if not schoon.startswith(VOORVOEGSEL):
-        return None
-    b32 = schoon[len(VOORVOEGSEL):]
-    if not b32:
-        return None
+    schoon, eerste = re.sub(r"[^0-9A-Z]", "", tekst.upper()), None
+    for begin in re.finditer(VOORVOEGSEL, schoon):
+        ruw, volledig = _ontcijfer(re.match(r"[A-Z2-7]*", schoon[begin.end():])[0])
+        if volledig:
+            return ruw
+        eerste = eerste or ruw
+    return eerste
+
+
+def _ontcijfer(b32):
+    """(de bytes, staat de hele sleutel erin?). De gegevens zeggen zelf waar ze stoppen; daarna komt de handtekening, en wat nog volgt,
+    hoort er niet bij."""
+    while len(b32) % 8 not in (0, 2, 4, 5, 7):   # zo lang kan base32 niet zijn: er staat nog een letter van iets anders achter
+        b32 = b32[:-1]
+    ruw = base64.b32decode(b32 + "=" * (-len(b32) % 8))
     try:
-        return base64.b32decode(b32 + "=" * (-len(b32) % 8))
-    except (ValueError, TypeError):
-        return None
+        einde = json.JSONDecoder().raw_decode(ruw.decode("latin-1"))[1] + HANDTEKENING   # latin-1: 1 teken = 1 byte
+    except ValueError:
+        return ruw or None, False
+    return ruw[:einde], len(ruw) >= einde
 
 
 def maak_sleutel(geheim, gegevens):
@@ -99,9 +116,9 @@ def controleer(tekst, vandaag=None, publiek=None):
     if not tekst or not str(tekst).strip():
         return Licentie(False, "geen")
     ruw = _uit_tekst(tekst)
-    if ruw is None or len(ruw) <= 64:
+    if ruw is None or len(ruw) <= HANDTEKENING:
         return Licentie(False, "onleesbaar")
-    bericht, handtekening = ruw[:-64], ruw[-64:]
+    bericht, handtekening = ruw[:-HANDTEKENING], ruw[-HANDTEKENING:]
     if not ed25519.controleer(sleutel, bericht, handtekening):
         return Licentie(False, "vervalst")
     try:
@@ -111,26 +128,38 @@ def controleer(tekst, vandaag=None, publiek=None):
     except (ValueError, KeyError, TypeError, AttributeError):
         return Licentie(False, "onleesbaar")
     dag = vandaag or klok.nu().date()
-    gegevens = dict(klant=klant, editie=editie, tot=tot.isoformat() if tot else "", kinderen=kinderen, nummer=str(g.get("id", "")))
+    gegevens = dict(klant=klant, editie=editie, tot=tot.isoformat() if tot else "", kinderen=kinderen, nummer=str(g.get("id", "")), van=van.isoformat())
     if gegevens["nummer"] in INGETROKKEN:
         return Licentie(False, "ingetrokken", **gegevens)
     if dag < van:
         return Licentie(False, "nog niet geldig", **gegevens)
-    if tot and dag > tot:
+    if tot and dag > _laatste_dag(tot):
         return Licentie(False, "verlopen", **gegevens)
     return Licentie(True, "geldig", dagen_over=(tot - dag).days if tot else 0, **gegevens)
+
+
+def _laatste_dag(tot):
+    return tot + timedelta(days=UITSTEL)
+
+
+def volledig(tekst):
+    """Staat er een hele, echte sleutel in deze tekst (ook al is ze verlopen)? Een geplakte tekst kan over meer regels lopen."""
+    return controleer(tekst).reden not in ("geen", "onleesbaar", "vervalst")
 
 
 # ---- voor het programma (met de opslag) --------------------------------------------------------------------------
 
 def _vandaag(opslag):
-    """Vandaag, maar nooit vroeger dan de laatste datum die het programma al zag; die datum wordt bijgewerkt. Ze schuift per
-    keer hoogstens SPRONG dagen op: één start met een klok die jaren voorloopt, maakt een licentie niet voorgoed ongeldig."""
+    """Vandaag, maar nooit vroeger dan de laatste datum die het programma met de bewaarde sleutel zag; die datum wordt bijgewerkt. Ze
+    schuift per keer hoogstens SPRONG dagen op: één start met een klok die jaren voorloopt, maakt een licentie niet voorgoed ongeldig.
+    Zonder bewaarde sleutel is er niets te onthouden."""
     vandaag = klok.nu().date()
     try:
         gezien = date.fromisoformat(opslag.algemeen(GEZIEN_OPSLAG) or "")
     except (ValueError, TypeError):
         gezien = None
+    if not opslag.algemeen(SLEUTEL_OPSLAG):
+        return vandaag
     if gezien is not None and gezien > vandaag:
         return gezien
     if gezien != vandaag:
@@ -148,10 +177,38 @@ def status(opslag, publiek=None):
 
 def bewaar(opslag, tekst, publiek=None):
     """Een geplakte sleutel nakijken en, als ze geldig is, bewaren. Geeft de Licentie (ook als ze niet geldig is)."""
-    lic = controleer(tekst, _vandaag(opslag), publiek)
+    nu, vroeger = klok.nu().date(), controleer(opslag.algemeen(SLEUTEL_OPSLAG), publiek=publiek)
+    lic = controleer(tekst, nu, publiek)
+    if vroeger.van and (lic.nummer == vroeger.nummer or lic.van <= vroeger.van):   # geen nieuwere sleutel dan de bewaarde: de onthouden datum telt mee
+        return _bewaar(opslag, tekst, controleer(tekst, _vandaag(opslag), publiek))
+    return _bewaar(opslag, tekst, lic, vanaf=nu)
+
+
+def _bewaar(opslag, tekst, lic, vanaf=None):
+    """vanaf = de eerste sleutel, of een nieuwere: het onthouden van de datum begint opnieuw."""
     if lic.geldig:
-        opslag.zet_algemeen(SLEUTEL_OPSLAG, "".join(str(tekst).split()))
+        with opslag.samen():
+            opslag.zet_algemeen(SLEUTEL_OPSLAG, _naar_tekst(_uit_tekst(tekst)))
+            if vanaf:
+                opslag.zet_algemeen(GEZIEN_OPSLAG, vanaf.isoformat())
     return lic
+
+
+def melding(lic):
+    """Eén regel als de licentie bijna afloopt, of afliep en nog even werkt; anders ""."""
+    if not lic.bijna_op:
+        return ""
+    if lic.dagen_over < 0:
+        return f"De licentie liep af op {_datum(lic.tot)}. Oefenen kan nog tot en met {_datum(_laatste_dag(date.fromisoformat(lic.tot)).isoformat())}."
+    return f"De licentie loopt af op {_datum(lic.tot)} (nog {met_eenheid(lic.dagen_over, 'dagen')})."
+
+
+def _verlopen(lic):
+    """Klopt de klok niet, dan ziet de ouder het hier: anders zoekt niemand de oorzaak daar."""
+    nu = klok.nu().date()
+    if lic.tot and nu <= _laatste_dag(date.fromisoformat(lic.tot)):
+        return f"De klok van deze computer liep ooit voor. Mail naar {MAILADRES}: je krijgt een nieuwe sleutel."
+    return f"Deze licentie liep af op {_datum(lic.tot)}. Volgens deze computer is het vandaag {klok.datum(nu)}."
 
 
 def uitleg(lic):
@@ -162,18 +219,22 @@ def uitleg(lic):
         wie = f" voor {lic.klant}" if lic.klant else ""
         if lic.altijd:
             return f"Geldige licentie{wie}, voor altijd."
+        if lic.dagen_over < 0:
+            return melding(lic)
         return f"Geldige licentie{wie}, tot {_datum(lic.tot)} (nog {met_eenheid(lic.dagen_over, 'dagen')})."
     return {"geen": "Er is nog geen licentie: dit is de demo.",
             "onleesbaar": "Dat is geen licentiesleutel. Kijk of je ze helemaal gekopieerd hebt.",
             "vervalst": "Deze licentiesleutel klopt niet.",
             "ingetrokken": "Deze licentiesleutel werkt niet meer. Vraag een nieuwe aan Solve It Now.",
-            "verlopen": f"Deze licentie liep af op {_datum(lic.tot)}: dit is de demo.",
-            "nog niet geldig": "Deze licentie is nog niet geldig.",
+            "verlopen": _verlopen(lic) if lic.reden == "verlopen" else "",
+            "nog niet geldig": f"Deze licentie begint op {_datum(lic.van)}. Volgens deze computer is het vandaag {klok.datum(klok.nu().date())}.",
             "geen publieke sleutel": "In dit programma is nog geen licentie mogelijk."}.get(lic.reden, lic.reden)
 
 
 def looptijd(lic):
-    """Tot wanneer een geldige licentie loopt."""
+    """Tot wanneer de licentie loopt."""
+    if lic.reden == "geen":
+        return "nog geen licentie"
     return "voor altijd" if lic.altijd else f"tot en met {_datum(lic.tot)}"
 
 

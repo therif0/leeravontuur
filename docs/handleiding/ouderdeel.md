@@ -8,7 +8,7 @@ Hier volgt de ouder de vooruitgang op en stelt de kinderen in. Het deel ouder/le
 ## Het wachtwoord
 
 De eerste keer kies je een wachtwoord (minstens 4 tekens, twee keer typen); bij een nieuwe installatie gebeurt dat
-meteen bij [de eerste start](README.md#de-eerste-start). Daarna vraagt het programma het telkens;
+meteen bij [de eerste start](README.md#de-eerste-start). Stelde je die uit met `Esc`, dan komt ze terug zodra je ouder/leraar opent. Daarna vraagt het programma het telkens;
 na 3 keer fout stopt het. Het wachtwoord wordt veilig bewaard (niet als gewone tekst).
 
 ![Het wachtwoord](beelden/ouder-wachtwoord.svg)
@@ -259,6 +259,7 @@ een blad dat je later nog nodig hebt dus als pdf.
 
 ## Licentie
 
-Bij **Licentie** zie je voor wie de sleutel is, hoelang ze geldig is en voor hoeveel kinderen. Met `S` voer je een nieuwe sleutel in: plak ze in één keer.
-Vanaf 30 dagen voor het einde staat er een melding in het deel ouder/leraar. Loopt de licentie af, dan wordt er niets gewist: de rapporten blijven te bekijken.
+Bij **Licentie** zie je voor wie de sleutel is, hoelang ze geldig is en voor hoeveel kinderen. Met `S` voer je een nieuwe sleutel in: plak ze in één keer. Komt ze uit een
+mail, dan mag er tekst rond staan en mag ze over meer regels lopen.
+Vanaf 30 dagen voor het einde staat er een melding in het deel ouder/leraar en bij *Wie ben jij?*. Na de einddatum kan je kind nog 14 dagen oefenen. Daarna wordt er niets gewist: de rapporten blijven te bekijken.
 De licentie is voor thuis. Voor een school of een bedrijf: mail naar hallo@zevenmijl.be.

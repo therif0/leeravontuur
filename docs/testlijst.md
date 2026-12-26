@@ -3,7 +3,13 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.76.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.76.1.
+
+## 0an. Nieuw in 1.76.1: de licentie (± 10 minuten, op een kopie van de gegevens; ook op een echte Windows-computer)
+- [ ] Mail een sleutel naar jezelf en kopieer ze uit de mail, met een woord ervoor en erachter. Plak ze bij *Licentie* › `S`: staat er *Geldige licentie*? Doe het ook in
+  het gewone zwarte venster van Windows, niet alleen in Windows Terminal. Waarschuwt Windows voor meer regels? Dat mag je toelaten.
+- [ ] Maak een sleutel die over 10 dagen afloopt (`--tot`): staat er één regel bij *Wie ben jij?*
+- [ ] Begin met een lege map met gegevens, druk bij het welkom op `Esc` en open daarna *Ouder/leraar*: komt het instellen vanzelf terug?
 
 ## 0am. Nieuw in 1.76.0: kiezen met één klik (± 5 minuten)
 - [ ] *Getallen › Getallenlijn* of *Breuken › Vergelijken*, tot er <, > of = gevraagd wordt: staat de rij *Kies:* onder het vak? Klik op een teken, dan op een ander:

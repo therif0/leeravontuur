@@ -121,9 +121,10 @@ def licentie_invoeren(bestand):
     from .kern import licentie
     from .kern.opslag import Opslag
     try:
-        tekst = Path(bestand).read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as e:
-        print(f"Kan {bestand} niet lezen: {e}")
+        ruw = Path(bestand).read_bytes()
+        tekst = ruw.decode("utf-16" if ruw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8", errors="replace")   # Kladblok kan allebei
+    except OSError:
+        print(f"Het bestand {bestand} is niet te lezen. Kijk de naam en de map na.")
         return 1
     opslag = Opslag.open()
     lic = licentie.bewaar(opslag, tekst)

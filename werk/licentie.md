@@ -37,7 +37,7 @@ ontwikkelaar mag de licentie vrij veranderen.
 | Bewaren | via `kern/opslag.py` (`algemeen`): geen migratie |
 | Sleutels maken | `tools/licentie_maken.py`, alleen voor de ontwikkelaar: leest de geheime sleutel uit een bestand buiten de repo (bv. `~/.leeravontuur/geheim.key`); `--nieuw` maakt één keer een sleutelpaar en toont de publieke sleutel voor de code |
 | De demo | `kern/demo.py` en `schermen/demo.py` (1.7.0): een databank in het geheugen en een tijdelijke map; geen enkel onderwerp is dicht |
-| Ouders › Licentie | een sleutel plakken, van wie en tot wanneer; 30 dagen voor het einde een melding voor de ouder |
+| Ouders › Licentie | een sleutel plakken, van wie en tot wanneer; 30 dagen voor het einde een melding voor de ouder, sinds 1.76.1 ook bij *Wie ben jij?*; na het einde nog 14 dagen (de ontwikkelaar, 26/12) |
 
 ## Veiligheid
 - De geheime sleutel komt nooit in de repo, een chat of een pull request (`.gitignore`: `*.key`).

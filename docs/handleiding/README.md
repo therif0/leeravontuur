@@ -118,7 +118,7 @@ Een nieuwe installatie, en één keer ook een bestaande: een **volwassene** stel
 2. Het **wachtwoord** van ouder/leraar. Is er al een, dan vraagt het programma dat eerst: een kind kan dit dus niet doen.
 3. De **kinderen**, met hun naam en leerjaar.
 
-`Esc` = later: het kind kan dan gewoon oefenen, en bij de volgende start komt het welkom terug, tot het gedaan is.
+`Esc` = later: het kind kan dan gewoon oefenen, en het welkom komt terug bij de volgende start, of zodra je *Ouder/leraar* opent.
 
 **Elk kind** (ook een bestaand) krijgt daarna één keer drie vragen:
 

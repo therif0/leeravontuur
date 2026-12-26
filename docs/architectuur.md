@@ -305,6 +305,8 @@ verhouding (`Tabel`, `Drie`) en elk item in `werelden.json` hebben een verplicht
 - `kern/licentie.py`: een tijdslicentie per klant (`LA1-…`, JSON + Ed25519-handtekening, `kern/ed25519.py` in zuiver
   Python). `controleer` geeft altijd een `Licentie` (geldig, reden …), nooit een fout. `status(opslag)` gebruikt de
   bewaarde sleutel (`opslag.algemeen("licentie")`) en de laatst geziene datum (de klok terugzetten helpt niet).
+  Die datum hoort bij de bewaarde sleutel: zonder sleutel onthoudt het programma niets, en een nieuwere sleutel begint opnieuw. Na het einde werkt alles nog
+  `UITSTEL` dagen (`licentie.melding` zegt het bij *Wie ben jij?* en in ouder/leraar). `Scherm.invoer(volledig=…)`: een geplakte tekst mag over meer regels lopen.
 - De licenties staan aan (`licentie.ACTIEF`, 1.72.0). Geen omgevingsvariabele zet ze uit; de tests doen dat in `tests/hulp.py`, de afbeeldingen van de handleiding
   in `docs/tools/start_zonder_licentie.py`. Een lege `tot` = voor altijd. `INGETROKKEN` bevat de nummers van sleutels die niet meer werken. Geen geldige licentie:
   `schermen/demo.zonder_licentie` vraagt vóór het titelscherm *Demo*, *Licentie* of (met bewaarde kinderen) *Ouder/leraar*.
@@ -314,7 +316,7 @@ verhouding (`Tabel`, `Drie`) en elk item in `werelden.json` hebben een verplicht
 - **De demo (1.7.0, `kern/demo.py`)** heeft geen licentie nodig: alles is open, maar niets wordt bewaard. `__main__.speel` start ze met `Opslag()` (in het
   geheugen) binnen `demo.zonder_sporen()`, dat `LEERAVONTUUR_DATA` naar een tijdelijke map zet voor de logboeken. `App.demo` zegt alleen dat het de demo
   is; geen enkel onderwerp of menu kijkt ernaar. Een nieuw bestand buiten de gegevensmap (bv. een export) vraagt eerst `Ouderdeel.mag_bewaren`.
-- De grens van een licentie voor n kinderen: `kinderen.vol` zet *+ Nieuw kind* grijs. Nooit een controle midden in een oefening, en niets wordt gewist.
+- De grens van een licentie voor n kinderen: `kinderen.vol` zet *+ Nieuw kind* grijs, ook bij de eerste start. Nooit een controle midden in een oefening, en niets wordt gewist.
 
 ## Gemengd oefenen (een reeks uit verschillende onderwerpen)
 - **Een reeks uit verschillende onderwerpen** (0.24, `kern/reeks.py`; Gemengd oefenen nu, de examens later):
