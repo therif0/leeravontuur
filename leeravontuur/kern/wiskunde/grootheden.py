@@ -252,7 +252,8 @@ class Tijd(_Grootheid):
             if 0 < tot_uur < du:
                 return [f"Tel in stapjes: van {klok_tekst(b)} tot {klok_tekst(b + tot_uur)} is {tot_uur} min,",
                         f"dan nog tot {klok_tekst(b + du)}: samen {du} min ({duur_tekst(du)})."]
-            return [f"Van {klok_tekst(b)} tot {klok_tekst(b + du)} is {du} min{f" ({duur_tekst(du)})" if du >= 60 else ""}."]
+            ook = f" ({duur_tekst(du)})" if du >= 60 else ""   # 80 min (1 u 20 min), maar geen 30 min (30 min)
+            return [f"Van {klok_tekst(b)} tot {klok_tekst(b + du)} is {du} min{ook}."]
         return [f"{klok_tekst(b)} + {duur_tekst(du)}: tel eerst de uren, dan de minuten.",
                 f"Je komt aan om {klok_tekst(b + du)}. Na 59 minuten komt er een uur bij."]
 
