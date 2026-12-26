@@ -59,6 +59,7 @@ class TestInhoud(unittest.TestCase):
     def test_elke_bladzijde_is_volledig_en_past(self):
         for g in D.gebieden():
             self.assertLessEqual(len(g.vraag), S.TEKST_B)
+            self.assertLessEqual(len(g.bewaard), S.BLOK_B - 6)
             self.assertEqual(len({p.id for p in g.plaatsen}), len(g.plaatsen))
             for p in g.plaatsen:
                 with self.subTest(p.id):
@@ -140,9 +141,19 @@ class TestWeg(DagboekBasis):
             weg = self.d.bladen
             self.assertEqual((weg[0], weg[-1], len(set(weg)), len(weg)), (EILAND.eerst, EILAND.laatst, 12, 12))
             self.assertFalse(set(weg[:7]) & set(EILAND.laat), "een late plaats kwam te vroeg")
-            self.assertTrue(self.d.uit)
-            self.lees(1)
-            self.assertEqual((len(self.d.bladen), self.d.wacht), (12, False))
+
+    def test_na_het_eiland_komt_het_volgende_gebied_en_dan_is_het_uit(self):
+        alle = [p for g in D.gebieden() for p in g.plaatsen]
+        for i, g in enumerate(D.gebieden()):
+            self.assertIs(self.d.gebied, g)
+            self.assertFalse(self.d.uit)
+            self.lees(len(g.plaatsen), random.Random(i))
+            weg = self.d.bezocht(g)
+            self.assertEqual((weg[0], weg[-1], set(weg)), (g.eerst, g.laatst, set(g.plaatsen)))
+            self.assertFalse(set(weg[:-5]) & set(g.laat), "een late plaats kwam te vroeg")
+        self.assertTrue(self.d.uit)
+        self.lees(1)
+        self.assertEqual((len(self.d.bladen), self.d.wacht), (len(alle), False))
 
     def test_de_keuze_blijft_dezelfde_tot_je_kiest(self):
         self.lees(1)
@@ -162,19 +173,50 @@ class TestWeg(DagboekBasis):
 
 class TestKaart(unittest.TestCase):
     def test_namen_vallen_niet_over_elkaar_of_over_het_figuurtje(self):
+        for g in D.gebieden():
+            with self.subTest(g.id):
+                self.namen_kloppen(g)
+
+    def namen_kloppen(self, g):
         namen = {}
-        for p in EILAND.plaatsen:
+        for p in g.plaatsen:
             y, x = EK.naam_plek(p)
             namen[p] = {(y, x - 1 + i) for i in range(len(p.naam) + 2)}
             self.assertTrue(all(0 <= r < EK.HOOG // 2 and 0 <= k < EK.BREED for r, k in namen[p]), p.id)
-        for p in EILAND.plaatsen:
-            for q in EILAND.plaatsen:
+        for p in g.plaatsen:
+            for q in g.plaatsen:
                 self.assertFalse(p is not q and namen[p] & namen[q], (p.id, q.id))
             x, y = EK.staat(p)
             figuur = {(j // 2, i) for j in range(y - EK.MIDDEN[1], y + 5) for i in range(x - EK.MIDDEN[0], x + 6)}
             self.assertTrue(all(0 <= r < EK.HOOG // 2 and 0 <= k < EK.BREED for r, k in figuur), p.id)
-            for q in EILAND.plaatsen[:-1] if p is not EILAND.laatst else EILAND.plaatsen:
+            for q in g.plaatsen[:-1] if p is not g.laatst else g.plaatsen:
                 self.assertFalse(figuur & namen[q], (p.id, q.id))
+
+    def test_het_land_is_even_groot_als_de_kaart(self):
+        for g in D.gebieden():
+            self.assertEqual((len(g.land), {len(r) for r in g.land}, {c for r in g.land for c in r}), (EK.HOOG, {EK.BREED}, {"#", "."}), g.id)
+            self.assertEqual((len(EK.pixels(g, g.plaatsen)), {len(r) for r in EK.pixels(g, g.plaatsen)}), (EK.HOOG, {EK.BREED}))
+
+    def test_de_grote_kaart_heeft_elk_gebied(self):
+        z = D.zee()
+        self.assertEqual([p.gebied for p in z.plekken], list(D.gebieden()))
+        self.assertEqual((len(z.beeld), {len(r) for r in z.beeld}), (EK.HOOG, {EK.BREED}))
+        self.assertLessEqual(set(z.lijnen), {g.id for g in D.gebieden()})
+        namen = [{(EK.naam_plek(p)[0], EK.naam_plek(p)[1] - 1 + i) for i in range(len(p.naam) + 2)} for p in z.plekken]
+        for i, p in enumerate(z.plekken):
+            x, y = EK.naast(p)
+            figuur = {(j // 2, k) for j in range(y - EK.MIDDEN[1], y + 5) for k in range(x - EK.MIDDEN[0], x + 6)}
+            self.assertTrue(all(0 <= r < EK.HOOG // 2 and 0 <= k < EK.BREED for r, k in figuur | namen[i]), p.naam)
+            self.assertFalse([1 for j, n in enumerate(namen) if figuur & n or j != i and namen[i] & n], p.naam)
+
+    def test_de_grote_kaart_in_gewone_tekens(self):
+        z, alle = D.zee(), D.gebieden()
+        begin, eind = (EK.zee_in_tekens(z, alle, klaar, EK.naast(z.plekken[-1])) for klaar in ((), alle))
+        for r in (begin, eind):
+            self.assertEqual((len(r), {len(rij) for rij in r}), (EK.HOOG // 2, {EK.BREED}))
+            self.assertEqual("".join(r).count("@"), 1)
+            self.assertTrue(all(r[p.y // 2][p.x] == "#" for p in z.plekken))
+        self.assertEqual(("." in "".join(begin), "." in "".join(eind)), (False, True))
 
     def test_de_kaart_is_altijd_even_groot_en_de_lamp_klopt(self):
         for dag, kleur in ((True, EK.LAMP_UIT), (False, EK.LAMP_AAN)):
@@ -187,8 +229,11 @@ class TestKaart(unittest.TestCase):
         """Elk beeld past in de kleurparen van een terminal met 256 paren, met de avatar en de teksten erbij."""
         gemaakt = {}
         figuur = [[k and thema.nummer(k) for k in rij] for rij in S.A.teken_klein(S.A.STANDAARD)]
-        beelden = {p.id: p.beeld for p in EILAND.plaatsen}
-        beelden["kaart"] = EK.pixels(EILAND, EILAND.plaatsen, True, (EILAND.plaatsen[3], EILAND.laatst), figuur, EK.staat(EILAND.laatst))
+        beelden = {p.id: p.beeld for g in D.gebieden() for p in g.plaatsen}
+        for g in D.gebieden():
+            beelden[f"kaart {g.id}"] = EK.pixels(g, g.plaatsen, True, (g.plaatsen[3], g.laatst), figuur, EK.staat(g.laatst))
+        z = D.zee()
+        beelden["zee"] = EK.zee(z, D.gebieden(), D.gebieden(), z.plekken[-2:], figuur, EK.naast(z.plekken[-1]))
         beelden["nacht"] = EK.pixels(EILAND, EILAND.plaatsen, False, None, figuur, EK.staat(EILAND.laatst))
         with mock.patch.object(curses, "COLORS", 256, create=True), mock.patch.object(curses, "COLOR_PAIRS", 256, create=True), \
                 mock.patch.object(curses, "init_pair", side_effect=lambda n, v, a: gemaakt.__setitem__(n, (v, a))), \
@@ -206,15 +251,16 @@ class TestKaart(unittest.TestCase):
                     self.assertLessEqual(len(gemaakt), 100)
 
     def test_met_de_pijlen_kom_je_overal(self):
-        bereikt, rij = {EILAND.eerst}, [EILAND.eerst]
-        while rij:
-            van = rij.pop()
-            for r in S.RICHTING.values():
-                p = S.buur(van, EILAND.plaatsen, r)
-                if p not in bereikt:
-                    bereikt.add(p)
-                    rij.append(p)
-        self.assertEqual(bereikt, set(EILAND.plaatsen))
+        for plaatsen in [*[g.plaatsen for g in D.gebieden()], D.zee().plekken]:
+            bereikt, rij = {plaatsen[0]}, [plaatsen[0]]
+            while rij:
+                van = rij.pop()
+                for r in S.RICHTING.values():
+                    p = S.buur(van, plaatsen, r)
+                    if p not in bereikt:
+                        bereikt.add(p)
+                        rij.append(p)
+            self.assertEqual(bereikt, set(plaatsen))
 
 
 class TestSchermen(DagboekBasis):
@@ -280,6 +326,37 @@ class TestSchermen(DagboekBasis):
         self.assertIn("dag 12", beeld)
         self.assertNotIn("waar ga je naartoe", beeld)
         self.assertNotIn(EILAND.vraag, self.scherm("d").laatste)
+
+    def test_naar_het_volgende_gebied(self):
+        nieuw = D.gebieden()[1]
+        self.lees(12)
+        beeld = self.scherm("d").laatste                      # nog geen nieuwe bladzijde: het eiland, en het grapje werkt
+        self.assertIn(EILAND.naam, beeld)
+        self.assertNotIn(EILAND.vraag, beeld)
+        self.assertNotIn(nieuw.naam, "".join(self.scherm("d", "z").beelden))
+        self.dag(40)
+        self.reeks()
+        beelden = self.scherm("d", "\n", "\n", "\n").beelden
+        self.assertTrue(any("De zee" in b and EILAND.naam in b and nieuw.naam in b for b in beelden))
+        self.assertIn("dag 13", self.scherm("d", "z", "\n", "\n").laatste)
+        self.assertEqual(self.d.bladen[-1], nieuw.eerst)
+
+    def test_terug_naar_een_oud_gebied_kijken(self):
+        nieuw = D.gebieden()[1]
+        self.lees(14)
+        self.assertIn(nieuw.vraag, self.scherm("d").laatste)
+        for kies in ((curses.KEY_LEFT, "\n"), (("klik_op", ("gebied", EILAND.id)),)):
+            beeld = self.scherm("d", "z", *kies).laatste
+            self.assertIn(EILAND.eerst.naam, beeld)
+            self.assertNotIn("Volgende keer", beeld)
+        beeld = self.scherm("d", "z", ("klik_op", ("gebied", EILAND.id)), ("klik_op", ("lees", EILAND.eerst.id))).laatste
+        self.assertIn("dag 1", beeld)
+        self.scherm("d", *["z", "\n"] * 300, ESC)              # heen en weer blijft gewoon werken
+
+    def test_voor_het_eiland_uit_is_is_er_geen_grote_kaart(self):
+        self.lees(11)
+        self.assertNotIn("de grote kaart", self.scherm("d").laatste)
+        self.assertIn(EILAND.vraag, self.scherm("d", "z").laatste)
 
     def test_een_oude_bladzijde_opnieuw_lezen(self):
         self.lees(5)

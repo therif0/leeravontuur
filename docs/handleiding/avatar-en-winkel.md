@@ -100,7 +100,7 @@ knie) en **proberen** (elk vak, een uitdaging). Bij elke badge staat hoe ver je 
 
 ![De eerste bladzijde van het dagboek](beelden/dagboek-bladzijde.svg)
 
-Een boot zet je af op een onbekend eiland. Wie steekt daar elke avond de lamp aan? Dat zoek je uit in je dagboek: 12 bladzijden met een tekening, een stukje
+Een boot zet je af op een onbekend eiland. Wie steekt daar elke avond de lamp aan? Dat zoek je uit in je dagboek. Op elke bladzijde staan een tekening, een stukje
 verhaal en iets dat echt waar is.
 
 - Elke dag dat je oefent, komt er **één bladzijde** bij, zodra je eerste reeks af is. Je score telt daarvoor niet, en je krijgt er geen punten voor.

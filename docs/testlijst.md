@@ -3,7 +3,12 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.74.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.75.0.
+
+## 0al. Nieuw in 1.75.0: het dagboek gaat verder (± 5 minuten, op een kopie van de gegevens; er staat een oplossing in)
+- [ ] Neem een kind dat het eiland uit heeft en doe één reeks. Staat er *nieuwe bladzijde*? Brengt `D` je over de grote kaart naar de nieuwe plaats?
+- [ ] `K` en dan `Z`: zie je de grote kaart? Ga met de pijlen naar het eiland en druk op `Enter`. Kan je de oude bladzijden nog lezen, en geraak je terug?
+- [ ] Een kind dat het eiland nog niet uit heeft: er staat nergens dat er nog iets komt.
 
 ## 0ak. Nieuw in 1.74.0: het nieuwe startvenster (± 5 minuten, op Windows en op Linux)
 - [ ] Is het beeld bovenaan scherp, en staat alles netjes onder elkaar? Klik op *Geavanceerd*: past het open venster op je scherm?

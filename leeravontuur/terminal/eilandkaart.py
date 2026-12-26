@@ -5,6 +5,7 @@ Elke pixel land hoort bij de dichtste plaats. Zo klopt de kaart bij elke volgord
 
 import math
 import random
+from dataclasses import replace
 from functools import lru_cache
 
 BREED, HOOG = 116, 48        # in pixels: 116 x 24 tekens
@@ -16,18 +17,17 @@ MAAN = 7, 7, 5
 MIDDEN = 8, 5                # het midden van het lijf in het figuurtje (avatar.teken_klein)
 
 
-def _in_land(x, y):
-    dx, dy = (x * 76 / BREED - 38) / 34, (y * 52 / HOOG - 25) / 22
-    a = math.atan2(dy, dx)
-    return math.hypot(dx, dy) < 0.93 + 0.07 * math.sin(3 * a + 1) + 0.05 * math.sin(7 * a) + 0.03 * math.sin(11 * a + 2)
+def _water(land, x, y):
+    """Loopt het land door over de rand van de kaart, dan is daar geen kust."""
+    return (x, y) not in land and 0 <= x < BREED and 0 <= y < HOOG
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=4)
 def _land(g):
     """({pixel: [(afstand, nummer van de plaats)], de dichtste eerst}, de pixels aan de kust)."""
     land = {(x, y): sorted((round(math.hypot((p.x - x) * 76 / BREED, (p.y - y) * 52 / HOOG * 1.2), 3), i) for i, p in enumerate(g.plaatsen))
-            for y in range(HOOG) for x in range(BREED) if _in_land(x, y)}
-    return land, {(x, y) for x, y in land if any((x + a, y + b) not in land for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+            for y in range(HOOG) for x in range(BREED) if g.land[y][x] == "#"}
+    return land, {(x, y) for x, y in land if any(_water(land, x + a, y + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
 
 
 def _stempel(p, x, y, rijen):
@@ -35,6 +35,17 @@ def _stempel(p, x, y, rijen):
         for i, kleur in enumerate(rij):
             if kleur is not None and 0 <= x + i < BREED and 0 <= y + j < HOOG:
                 p[y + j][x + i] = kleur
+
+
+def _stippel(p, a, b, om=4):
+    """Een stippellijn van a naar b, zonder de uiteinden."""
+    n = max(4, int(math.hypot(b[0] - a[0], b[1] - a[1]) // om))
+    for t in range(1, n):
+        p[round(a[1] + (b[1] - a[1]) * t / n)][round(a[0] + (b[0] - a[0]) * t / n)] = WEG
+
+
+def _midden_op(p, x, y, rijen):
+    _stempel(p, x - len(rijen[0]) // 2, y - len(rijen) // 2, rijen)
 
 
 def _hemel(p, land, dag):
@@ -78,28 +89,61 @@ def pixels(g, bezocht, dag=True, weg=None, figuur=None, waar=None):
         else:
             p[y][x] = STIP if (x, y) in kust and (x + y * 2) % 5 == 0 else NACHT
     if weg:
-        a, b = weg
-        n = max(4, int(math.hypot(b.x - a.x, b.y - a.y) // 4))
-        for t in range(1, n):
-            p[round(a.y + (b.y - a.y) * t / n)][round(a.x + (b.x - a.x) * t / n)] = WEG
+        _stippel(p, (weg[0].x, weg[0].y), (weg[1].x, weg[1].y))
     for q in g.plaatsen:
         if q not in bezocht:
             continue
         rijen = q.tekening
-        if q is g.eerst and not dag:        # in het donker brandt de lamp altijd: anders klopt de oplossing niet
+        if g.lamp and q is g.eerst and not dag:        # in het donker brandt de lamp altijd: anders klopt de oplossing niet
             rijen = [[LAMP_AAN if k == LAMP_UIT else k for k in rij] for rij in rijen]
             for dx in (-10, -9, -7, -6, -5, 4, 5, 6, 8, 9):
                 p[q.y - 2][q.x + dx] = STRAAL
-        _stempel(p, q.x - len(rijen[0]) // 2, q.y - len(rijen) // 2, rijen)
+        _midden_op(p, q.x, q.y, rijen)
     _stempel(p, 106, 2, [[{"i": INKT, "z": STIP}.get(c) for c in rij] for rij in KOMPAS])
     if figuur and waar:
         _stempel(p, waar[0] - MIDDEN[0], waar[1] - MIDDEN[1], figuur)
     return p
 
 
+def zee(z, bekend, klaar, weg=None, figuur=None, waar=None):
+    """De grote kaart: de gebieden waar het kind al was, en de lijnen vanaf de gebieden die uit zijn. weg, figuur en waar: zoals in `pixels`."""
+    p = [list(rij) for rij in z.beeld]
+    for g in klaar:
+        if g.id in z.lijnen:
+            _stippel(p, *z.lijnen[g.id], om=2)
+    if weg:
+        _stippel(p, (weg[0].x, weg[0].y), (weg[1].x, weg[1].y))
+    for k in z.plekken:
+        if k.gebied in bekend:
+            _midden_op(p, k.x, k.y, k.tekening)
+    if figuur and waar:
+        _stempel(p, waar[0] - MIDDEN[0], waar[1] - MIDDEN[1], figuur)
+    return p
+
+
+def zee_in_tekens(z, bekend, klaar, waar, weg=None):
+    """De grote kaart in gewone tekens: # = een gebied, . = een lijn, @ = jij, ~ = de zee."""
+    leeg = replace(z, beeld=((None,) * BREED,) * HOOG)
+    land, lijn = zee(leeg, bekend, ()), zee(leeg, (), klaar, weg)
+
+    def teken(x, y):
+        if (x, y) == (waar[0], waar[1] // 2):
+            return "@"
+        for p, t in ((land, "#"), (lijn, ".")):
+            if p[2 * y][x] is not None or p[2 * y + 1][x] is not None:
+                return t
+        return "~" if (x + y * 3) % 7 == 0 else " "
+    return ["".join(teken(x, y) for x in range(BREED)) for y in range(HOOG // 2)]
+
+
 def staat(plaats):
     """Waar het figuurtje staat bij deze plaats."""
     return plaats.x + plaats.figuur[0], plaats.y + plaats.figuur[1]
+
+
+def naast(plek):
+    """Waar het figuurtje staat op de grote kaart: rechts van de tekening van het gebied."""
+    return plek.x + len(plek.tekening[0]) // 2 + MIDDEN[0], plek.y
 
 
 def lamp(g):
@@ -126,7 +170,7 @@ def in_tekens(g, breed, hoog, bezocht, hier):
             if q not in land:
                 r[y][x] = "~" if (x + y * 3) % 7 == 0 else " "
                 continue
-            kust = any(pixel(x + i, y + j) not in land for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            kust = any(_water(land, *pixel(x + i, y + j)) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))
             plaats = g.plaatsen[land[q][0][1]]
             if plaats in bezocht:
                 r[y][x] = "#" if kust else plaats.letter if (x + y) % 2 == 0 else " "
