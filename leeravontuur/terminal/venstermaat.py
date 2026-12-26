@@ -34,13 +34,14 @@ def codes_aan():
     return bool(kernel.SetConsoleMode(greep, modus.value | 4))   # 4 = ENABLE_VIRTUAL_TERMINAL_PROCESSING
 
 
-def vraag(uit=None, meet=maat, wacht=time.sleep):
-    """Is het venster te klein: vraag de kleinste goede maat (nooit kleiner dan nu). Geeft True als het nu past."""
+def vraag(uit=None, meet=maat, wacht=time.sleep, doel=None):
+    """Is het venster te klein: vraag de kleinste goede maat (nooit kleiner dan nu). doel = (breedte, hoogte) uit het
+    startvenster: precies zo groot, als het scherm het toelaat. Geeft True als het nu past."""
     uit = uit or sys.stdout
     nu = meet(uit)
     if nu is None:
         return False
-    gevraagd = schermmaat.te_vragen(*nu)
+    gevraagd = schermmaat.te_vragen(*nu) if doel in (None, nu) else doel
     if gevraagd is None:
         return True
     try:

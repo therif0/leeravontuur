@@ -20,6 +20,7 @@ def maak_parser():
     p.add_argument("--contrast", action="store_true", help="hoog contrast (zwart-wit)")
     p.add_argument("--geen-kleur", action="store_true", help="geen kleuren gebruiken")
     p.add_argument("--ascii", action="store_true", help="alleen eenvoudige tekens (voor oude terminals)")
+    p.add_argument("--venster", choices=["120x30", "120x40"], help="zo groot start het venster, als de terminal luistert")
     p.add_argument("--geen-muis", action="store_true", help="muis uitzetten (tekst selecteren werkt dan gewoon)")
     p.add_argument("--zonder-klokvenster", action="store_true",
                    help="de wijzerklok in de terminal tekenen, niet in een eigen venster")
@@ -31,6 +32,7 @@ def maak_parser():
                    help="de demo: alles is open en er wordt niets bewaard (met een demokind of een democlas om te tonen)")
     p.add_argument("--wachtwoord-vergeten", action="store_true",
                    help="het wachtwoord van ouder/leraar ontgrendelen met een code van Solve It Now")
+    p.add_argument("--wachtwoord-wissen", metavar="MAP", help=argparse.SUPPRESS)   # van het startvenster (kern/beheerder.py)
     p.add_argument("--licentie", metavar="BESTAND",
                    help="een licentiesleutel uit dit bestand invoeren en tonen of ze geldig is")
     p.add_argument("--snelkoppeling", action="store_true", help=f"snelkoppelingen in het menu maken: {NAAM} en {NAAM_TOETSEN} (Linux)")
@@ -112,6 +114,17 @@ def wachtwoord_vergeten(invoer=input):
         opslag.sluit()
 
 
+def wachtwoord_wissen(map_):
+    """Als beheerder het wachtwoord van ouder/leraar wissen. Het startvenster toont wat hier geprint wordt."""
+    from .kern import beheerder
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    os.environ["LEERAVONTUUR_DATA"] = map_   # een beheerder is soms een andere gebruiker: het gaat om de gegevens van het gezin
+    code = beheerder.wis_wachtwoord()
+    print(beheerder.TEKST[code])
+    return code
+
+
 def licentie_invoeren(bestand):
     from .kern import licentie
     from .kern.opslag import Opslag
@@ -165,6 +178,8 @@ def main(argv=None):
         return snelkoppeling()
     if args.wachtwoord_vergeten:
         return wachtwoord_vergeten()
+    if args.wachtwoord_wissen:
+        return wachtwoord_wissen(args.wachtwoord_wissen)
     if args.licentie:
         return licentie_invoeren(args.licentie)
     if args.fouten:
@@ -201,7 +216,7 @@ def main(argv=None):
         locale.setlocale(locale.LC_ALL, "")
     except locale.Error:  # een onbekende taalinstelling: dan gewoon zonder
         pass
-    venstermaat.vraag()  # te klein? Dan vraagt het programma zelf een groter venster
+    venstermaat.vraag(doel=tuple(map(int, args.venster.split("x"))) if args.venster else None)  # te klein? Dan vraagt het programma zelf een groter venster
     demo = args.demo
     if not demo:
         if not alleen_open():

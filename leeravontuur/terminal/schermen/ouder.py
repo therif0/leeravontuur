@@ -4,7 +4,7 @@ import curses
 import textwrap
 from datetime import date
 
-from ... import MAILADRES
+from ... import MAILADRES, WEBADRES
 from ... import NAAM as HOOFD
 from ...kern import (feedback, foutlog, instellingen, klok, leerjaren, licentie, rapporten, reeks, regelmaat, stopslot,
                      wachtwoord, winkeltijd)
@@ -33,7 +33,7 @@ from .toetsverslag import toetsen
 KR = [HOOFD, "Ouder/leraar"]
 SLOT_SECONDEN = 600
 PIN_ITERATIES = 100_000  # een pincode van 4 cijfers is toch snel te raden; snel controleren is hier belangrijker
-VERGETEN = f"Vergeten? Mail naar {MAILADRES} (zie de handleiding)."
+VERGETEN = f"Vergeten? Kijk op {WEBADRES} bij Hulp."
 
 
 

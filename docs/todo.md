@@ -1,4 +1,4 @@
-# Zevenmijl: to-do (stand 25/12/2026, 1.66.0)
+# Zevenmijl: to-do (stand 25/12/2026, 1.67.0)
 
 De richting en de volgorde staan in [koers.md](koers.md), de versies die eraan komen in
 [werk/zelfstandig.md](../werk/zelfstandig.md). Nieuwe ideeën: een fout die het kind merkt = meteen; past in de huidige

@@ -79,8 +79,17 @@ jobs:
           # een oudere tag heeft nog geen icoon
           $icoon = Join-Path $env:GITHUB_WORKSPACE "leeravontuur\inhoud\icoon\zevenmijl.ico"
           $extra = if (Test-Path $icoon) { @("--icon", $icoon) } else { @() }
-          python -m PyInstaller --clean --noconfirm --onedir --console --name $env:NAAM @extra --collect-data leeravontuur leeravontuur.py
+          # met een startvenster is het programma zelf zevenmijl-terminal.exe; een oudere tag heeft er nog geen
+          $venster = Test-Path "startvenster\Zevenmijl.cs"
+          $programma = if ($venster) { "zevenmijl-terminal" } else { $env:NAAM }
+          "PROGRAMMA=$programma" >> $env:GITHUB_ENV
+          # --optimize 2: geen docstrings in de uitgave (commentaar zit er nooit in)
+          python -m PyInstaller --clean --noconfirm --onedir --console --optimize 2 --name $programma @extra --collect-data leeravontuur leeravontuur.py
           if ($LASTEXITCODE -ne 0) { throw "PyInstaller lukt niet." }
+          if ($venster) {
+            Rename-Item "dist\$programma" $env:NAAM
+            & startvenster\bouwen.ps1 "dist\$env:NAAM\$env:NAAM.exe"
+          }
 
       - name: Bundel controleren en inpakken
         shell: pwsh
@@ -95,7 +104,7 @@ jobs:
           if ($bronbestanden.Count -eq 0 -or $bundelbestanden.Count -lt $bronbestanden.Count) {
             throw "Niet alle JSON-inhoud zit in de Windows-bundel."
           }
-          $exe = Join-Path $bundle "$env:NAAM.exe"
+          $exe = Join-Path $bundle "$env:PROGRAMMA.exe"
           Push-Location $env:RUNNER_TEMP
           try {
             $output = & $exe --versie
@@ -107,7 +116,17 @@ jobs:
           }
           python tools/windows_bundle_smoke.py $exe
           if ($LASTEXITCODE -ne 0) { throw "De controle van de bundel lukt niet." }
+          if (Test-Path "startvenster\proef.ps1") { & startvenster\proef.ps1 $bundle "dist\startvenster" }
           Compress-Archive -Path $bundle -DestinationPath "dist\$env:NAAM-$env:VERSION-Windows.zip"
+
+      - name: Beelden van het startvenster bewaren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: startvenster-beelden
+          path: dist/startvenster
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Release-informatie uit de changelog halen
         shell: pwsh

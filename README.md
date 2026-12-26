@@ -9,7 +9,7 @@ Zevenmijl is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot he
 **Wiskunde**, **Taal** en **Frans** volgens de Vlaamse leerplannen, in rust: geen reclame, geen filmpjes, geen
 internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenster dat je ook met de muis bedient.
 
-**Versie 1.66.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
+**Versie 1.67.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
 
 ## In het kort
 | | |
@@ -113,7 +113,7 @@ zegt daarna zelf wat het moeilijk vindt.
 
 ### Windows (het eenvoudigst)
 Download de zip met `Zevenmijl.exe` bij de [laatste release](https://github.com/therif0/leeravontuur/releases/latest),
-pak hem uit en start `Zevenmijl.exe`. Python is niet nodig.
+pak de hele zip uit, start `Zevenmijl.exe` en klik op *Start*. Python is niet nodig.
 
 ### Windows met Python
 1. Installeer **Python 3.10 of nieuwer** via [python.org](https://www.python.org/downloads/) of de Microsoft Store.
@@ -149,6 +149,10 @@ Een snelkoppeling in het startmenu maken (eenmalig): `python3 leeravontuur.py --
   [startargumenten](docs/handleiding/startargumenten.md).
 
 ## Wachtwoord van ouder/leraar vergeten?
+**Windows (met `Zevenmijl.exe`):** rechtermuisknop op `Zevenmijl.exe` › *Als administrator uitvoeren* › *Wis het wachtwoord*. Al de gegevens blijven.
+Start Zevenmijl daarna gewoon, en kies bij Ouder/leraar een nieuw wachtwoord.
+
+**Linux, of als dat niet lukt:**
 ```bash
 python3 leeravontuur.py --wachtwoord-vergeten
 ```

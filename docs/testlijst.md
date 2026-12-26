@@ -3,7 +3,16 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.57.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.67.0.
+
+## 0ag. Nieuw in 1.67.0: het startvenster (± 10 minuten, op een echte Windows-computer)
+- [ ] Pak de zip uit en dubbelklik op `Zevenmijl.exe`. Waarschuwt Windows? Noteer wat er staat.
+- [ ] Is het startvenster scherp en mooi? Klik op *Start*: is het venster van Zevenmijl groot genoeg, en werken de muis, de kleuren en de laars?
+- [ ] Kies *Kleurenblind* en iets onder *Geavanceerd*, en start opnieuw. Klopt het? Zet daarna *Alles op aanbevolen*.
+- [ ] Werken *Toetsen* en *Ouder of leraar*? Typ 3 keer een fout wachtwoord: er staat alleen *Kijk op zevenmijl.be bij Hulp*.
+- [ ] **Wachtwoord wissen** (op een kopie van de gegevens): sluit Zevenmijl, rechtermuisknop › *Als administrator uitvoeren* › *Wis het wachtwoord*. Vraagt Zevenmijl
+  daarna een nieuw wachtwoord, en is al het werk er nog?
+- [ ] Probeer dat ook met een gewone account van een kind: Windows vraagt dan het wachtwoord van de beheerder.
 
 ## 0af. Nieuw in 1.57.0: Speel bij alle 12 onderwerpen (± 10 minuten, met het kind)
 - [ ] Leerstof › Wiskunde, en daar `S` bij *Breuk van een getal*, *Korting en btw*, *Tijd* en *Formules*. Vindt het kind elk getal dat het kan veranderen?

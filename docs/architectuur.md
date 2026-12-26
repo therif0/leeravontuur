@@ -16,6 +16,8 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   rechtsboven, hoogstens een kwart breed; de Oefenaar houdt de tekst dan links van `LINKS`), versleepte plek bewaard
   (`klokvenster_plek` in de databank); F2 = de klok in de terminal. Tests gebruiken `NepKlokvenster`;
   `LEERAVONTUUR_KLOKVENSTER=0` zet het uit (schermafdrukken).
+- `startvenster/` = het venster dat het programma op Windows start (C#, 1.67.0; `startvenster/README.md`). Het kent alleen `inhoud/startvenster.json` en de argumenten van
+  het programma. Elke uitgave wordt gebouwd zonder docstrings (`--optimize 2`; `tools/windows_bundle_smoke.py` kijkt het na).
 - `leeravontuur/papier/` = een blad om af te drukken (1.40.0; `werk/afdrukken.md`). Kent alleen de kern, geen curses (een test bewaakt dit). `pagina.html(blad)`
   maakt HTML voor A4 zonder internet; alle tekst gaat door `_t()` (veilig, lijnen, breuken). `openen.py` bewaart het bestand en opent de browser.
   - `kern/blad.py` kiest de vragen: `maak(Keuze)` is altijd hetzelfde bij dezelfde keuze. **De code** bevat die keuze, het startgetal, 3 letters per bron (uit de

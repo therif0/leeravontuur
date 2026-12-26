@@ -73,7 +73,18 @@ hoofdmenu. **De punten en antwoorden zijn bewaard.** De fout komt in het foutenl
 
 ## Het wachtwoord van het deel ouder/leraar vergeten
 
-Start `python3 leeravontuur.py --wachtwoord-vergeten` en stuur de vraagcode (`HV-…`) naar hallo@zevenmijl.be. Plak de
+**Op Windows** (met `Zevenmijl.exe`):
+1. Sluit Zevenmijl.
+2. Klik met de rechtermuisknop op `Zevenmijl.exe` en kies *Als administrator uitvoeren*. Windows vraagt of het mag: *Ja*, of het wachtwoord van
+   de beheerder van de computer.
+3. Staat er een lijst *Windows-account*? Kies de account waarop je kind met Zevenmijl werkt. Klik op *Wis het wachtwoord* en sluit het venster. De
+   gegevens van de kinderen blijven.
+4. Start Zevenmijl weer gewoon, op de account van je kind, en open Ouder/leraar: je kiest meteen een nieuw wachtwoord.
+
+Een kind met een gewone Windows-account kan dit niet. Is het kind zelf beheerder van de computer, dan kan het dit wel: geef het beter
+[een eigen, gewone account](#het-kind-een-eigen-windows-account-geven).
+
+**Op Linux, of als het zo niet lukt:** start `python3 leeravontuur.py --wachtwoord-vergeten` en stuur de vraagcode (`HV-…`) naar hallo@zevenmijl.be. Plak de
 ontgrendelcode (`HO1-…`) die je terugkrijgt (start daarvoor gerust opnieuw: de vraagcode blijft dezelfde). Het
 wachtwoord is dan gewist; de gegevens van de kinderen blijven. De volgende keer in het deel ouder/leraar kies je een
 nieuw. Een vergeten **pincode** van een kind haal je
