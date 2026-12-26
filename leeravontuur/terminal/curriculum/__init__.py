@@ -51,6 +51,7 @@ class Domein:
     label: str
     onderwerpen: tuple
     uitleg: str = ""
+    lessen_erbij: tuple = ()      # een les in Leerstof van iets zonder eigen plaats in het menu: het Onderwerp waar het in zit, met een ander label
 
 
 @dataclass(frozen=True)

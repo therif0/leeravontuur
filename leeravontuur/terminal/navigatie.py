@@ -139,7 +139,8 @@ def brieven_van(app, domein_):
 
 def lessen_van(app, domein_):
     """De onderwerpen van een domein met Kijk en Probeer (kern/les.py)."""
-    return [o for o in zichtbaar(app, domein_) if o.les]
+    samen = {o.id: o for o in zichtbaar(app, domein_)}
+    return [o for o in samen.values() if o.les] + [o for o in domein_.lessen_erbij if o.id in samen]
 
 
 def _eigen_blad(app, domein_, brief):

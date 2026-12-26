@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.70.0 — Kijk en Probeer bij tekeningen en vraagstukken
+- **Nieuw in Leerstof, met *Kijk* en *Probeer*:** *Breuken zien*, *Honderdveld*, *De klok*, *Meten in het echt*, *Tabellen en grafieken*, *Kans*, *Sorteren en logica*, *Oppervlakte en omtrek*, *Hoeken*, *Schatkaart*, *Spiegelen* en *Figuren*. De klok, de grafiek of het rooster staat naast de stappen, en je leest ze stap voor stap af.
+- **Ook bij *Vraagstukken*:** *Oplossen*, *Speurneus* en *Schatten en controleren*. Je zoekt eerst wat er gevraagd wordt en wat je moet doen, en rekent pas dan.
+- **Ook hier gaat de leerstof naast de vraag stap voor stap dicht**, en ze komt terug als het misgaat.
+- *Meten in het echt* heeft nu een eigen plaats in Leerstof, bij *Meten*. In het menu zit het nog altijd in *Maten gemengd*.
+
 ## 1.69.0 — Kijk en Probeer bij zinnen
 - **Nieuw in Leerstof, met *Kijk* en *Probeer*:** *Zinsontleding*, *Woordsoorten*, *Woorden maken*, *Alfabet en woordenboek*, *Hoofdletters en leestekens*, en *Zinnen bouwen* bij Frans. Je ziet één zin helemaal uitgewerkt, stap voor stap. Daarna doe je het zelf.
 - **Ook hier gaat de leerstof naast de vraag stap voor stap dicht**, en ze komt terug als het misgaat.

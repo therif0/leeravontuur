@@ -154,7 +154,7 @@ class TestSchermen(Basis):
         self.assertTrue(o.antwoorden(app.kind.id)[-1]["juist"])
 
     def test_spiekbrief(self):
-        scherm, _ = self.speel([*naar_spiekbrief("Tijd, geld en snelheid", 2), ESC, ESC, ESC, ESC])
+        scherm, _ = self.speel([*naar_spiekbrief("Tijd, geld en snelheid"), ESC, ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "Een uur heeft 60 minuten"))
 
 

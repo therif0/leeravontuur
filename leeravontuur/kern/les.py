@@ -145,6 +145,12 @@ class Voorbeeld:
     regels: list
     tekening: object = None   # kern/tekeningen/: één tekening per regel, of niets
     wat: str = "getallen"     # wat er anders is in een ander voorbeeld (Onderwerp.les_wat)
+    beeld: tuple | None = None    # het beeld van de vraag zelf (Onderwerp.les_beeld), of niets
+
+    @property
+    def rechts(self):
+        """Staat er rechts iets getekend? Dan komt de uitleg daaronder."""
+        return bool(self.tekening or self.beeld)
 
     def lichten(self, i, zoek=False):
         """[Licht] van regel i, van links naar rechts. zoek = het kind zoekt het getal nog: het gat licht niet op."""
@@ -393,7 +399,9 @@ def voorbeeld(o, soort, leerjaar, vorige=None, rng=random, door_elkaar=False):
         v = o.maak(leerjaar, vermijd=vermijd, rng=rng, data=o.les_data(lid), p=p)
         eigen = o.les_regels(v, o.parameters(o.jaar_voor(leerjaar)))
         if eigen:
-            return Voorbeeld(v, eigen, wat=o.les_wat)
+            return Voorbeeld(v, eigen, wat=o.les_wat, beeld=o.les_beeld(v))
+        if eigen is not None:
+            continue
         tekening = o.les_tekening(v) if lid in o.les_getekend else None
         vb = Voorbeeld(v, _regels(o, v, tekening), tekening)
         if lid not in o.les_getekend or tekening and not vb.verklapt():

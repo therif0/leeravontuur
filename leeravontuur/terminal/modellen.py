@@ -11,7 +11,7 @@ from decimal import Decimal
 from fractions import Fraction
 
 from ..kern.getal import fmt
-from ..kern.modellen import (Breukbalk, Breukbalken, Diagram, Figuur, Getallenlijn, Grondplan, Groepjes, Hoek, Honderdveld,
+from ..kern.modellen import (Breukbalk, Breukbalken, Diagram, Figuur, Getallenlijn, Grondplan, Groepjes, Hoek, Honderdveld, Plaatje,
                              Kaart, Meetschaal, Procentstrook, Rasterveld, Tabel, Tekstje, Wijzerklok)
 from . import thema
 from .tekst import leesbaar
@@ -154,11 +154,11 @@ def lijn_nodig(model):
     return n * sp + links + rechts
 
 
-def teken_model(s, y, model, x0=8, uitslag=None, tekst="", breedte=None, goed_bij=None):
+def teken_model(s, y, model, x0=8, uitslag=None, tekst="", breedte=None, goed_bij=None, eigen_venster=True):
     """Tekent een model uit kern/modellen.py. Geeft (hoogte, breedte). uitslag (True/False/None, na het nakijken)
     en tekst (de vraag) gebruikt alleen de klok, voor het klokvenster. breedte = zoveel kolommen vanaf x0 (een vak);
     None = de vaste breedte van vroeger (de gewone schermen). goed_bij = op een getallenlijn: waar het juiste
-    antwoord ligt (na een fout)."""
+    antwoord ligt (na een fout). eigen_venster = de klok mag in het klokvenster staan."""
     if isinstance(model, Breukbalk):
         rechts = teken_balk(s, y, model.noemer, model.gearceerd, x0, model.label)
         return 2, rechts - x0 + 2 + len(model.label)
@@ -189,7 +189,7 @@ def teken_model(s, y, model, x0=8, uitslag=None, tekst="", breedte=None, goed_bi
     if isinstance(model, Hoek):
         return teken_hoek(s, y, model.graden, x0)
     if isinstance(model, Wijzerklok):
-        return teken_klok(s, y, model, x0, uitslag=uitslag, tekst=tekst)
+        return teken_klok(s, y, model, x0, uitslag=uitslag, tekst=tekst, eigen_venster=eigen_venster)
     if isinstance(model, Meetschaal):
         return teken_meetschaal(s, y, model, x0)
     if isinstance(model, Rasterveld):
@@ -202,6 +202,10 @@ def teken_model(s, y, model, x0=8, uitslag=None, tekst="", breedte=None, goed_bi
         return teken_tabel(s, y, model, x0)
     if isinstance(model, Tekstje):
         return teken_tekstje(s, y, model, x0)
+    if isinstance(model, Plaatje):
+        for i, regel in enumerate(model.regels):
+            s.put(y + i, x0, regel)
+        return len(model.regels), max(map(len, model.regels))
     return 0, 0
 
 
@@ -643,12 +647,12 @@ VENSTER_TEKST = "De klok staat in een eigen venster."
 VENSTER_HULP = "Zie je hem niet? Druk F2: dan komt hij hier."
 
 
-def teken_klok(s, y, klok, x0=8, actie=None, uitslag=None, juist=None, tekst=""):
+def teken_klok(s, y, klok, x0=8, actie=None, uitslag=None, juist=None, tekst="", eigen_venster=True):
     """Een ronde wijzerklok. Staat er een klokvenster open (terminal/venster.py), dan komt de klok daar en
     tekent de terminal alleen een verwijzing: geeft dan (2, breedte). Anders een klok met 12, 3, 6 en 9
     erbuiten: (13, 25). Met actie(dx, dy) is elk vakje van de wijzerplaat klikbaar (dx, dy in pixels vanaf het
     midden). uitslag (True/False/None) en juist (zo moest het) zijn voor het venster, tekst = de vraag."""
-    venster = getattr(s, "klokvenster", None)
+    venster = getattr(s, "klokvenster", None) if eigen_venster else None
     if venster is not None:
         onder, rol = "", ""
         if uitslag is True:

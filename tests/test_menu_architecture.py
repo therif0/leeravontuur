@@ -309,9 +309,11 @@ class TestNavigatie(TestModiStarten):
         meten = next(i for i, d in enumerate(CU.VAKKEN[0].domeinen, 1) if d.id == "wiskunde.meten")
         beeld = self.speel([OK, OK, str(HOOFDMENU.index("Leerstof") + 1), "1", str(meten)])[-1]
         self.assertEqual(beeld.count("Eenheden omzetten"), 1)
-        for regel in ("1. Formules", "2. Eenheden omzetten", "3. Oppervlakte en formules"):
+        # sinds 1.70 heeft ook Oppervlakte en omtrek een les, en staat ze dus zelf in de lijst (de ontwikkelaar, 25/12)
+        for regel in ("1. Oppervlakte en omtrek", "2. Formules", "3. Meten in het echt", "4. Eenheden omzetten",
+                      "5. Oppervlakte en formules"):
             self.assertIn(regel, beeld)
-        self.assertNotIn("4. ", beeld)
+        self.assertNotIn("6. ", beeld)
 
     def naar_hoofdrekenen(self):
         hr = next(i for i, d in enumerate(CU.VAKKEN[0].domeinen, 1) if d.id == "wiskunde.hoofdrekenen")

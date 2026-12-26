@@ -6,6 +6,7 @@ import hashlib
 import re
 from decimal import Decimal
 
+from ..beeld_les import beeld_van, met_beeld, stukken
 from ..getal import fmt, fmt_groot, lees_getal
 from ..klad import oplossing_van
 from ..les import Draai, dichtste
@@ -14,9 +15,51 @@ from ..onderwerp import Onderwerp, Vraag
 from ..tekeningen.meten import Harmonica
 from ..tekeningen.vormen import Driehoek, Parallellogram
 from ..werkwijze import ander_voorbeeld
+from . import les_beeld as LES
 
 D = Decimal
 PI = D("3.14")
+
+
+# twee spiekbrieven: oppervlakte en formules (in het menu bij Meten), en hoeken, coördinaten en schaal (Meetkunde)
+SPIEKBRIEF_OPPERVLAKTE = [
+    ("OPPERVLAKTE EN OMTREK", "accent"),
+    ("  Oppervlakte = hoeveel vakjes van 1 cm² erin passen (cm²).", ""),
+    ("  Omtrek = de lengte van de rand rondom (cm).", ""),
+    ("", ""),
+    ("FORMULES", "accent"),
+    ("  rechthoek    opp = l × b             omtrek = 2 × (l + b)", ""),
+    ("  vierkant     opp = z × z             omtrek = 4 × z", ""),
+    ("  driehoek     opp = b × h : 2", ""),
+    ("  parallellogram  opp = b × h          trapezium  opp = (B + b) × h : 2", ""),
+    ("  cirkel       omtrek = 2 × π × r      opp = π × r × r", ""),
+    ("               (π ≈ 3,14; straal r = de helft van de diameter d)", ""),
+    ("  balk         volume = l × b × h      kubus  volume = z × z × z", ""),
+    ("  ruit         opp = D × d : 2 (de diagonalen)", ""),
+    ("  regelmatige veelhoek   omtrek = aantal zijden × zijde", ""),
+    ("  balk         opp = 2 × (l × b + l × h + b × h)", ""),
+    ("  kubus        opp = 6 × z × z", ""),
+    ("  cilinder     volume = π × r × r × h", ""),
+]
+
+SPIEKBRIEF_MEETKUNDE = [
+    ("HOEKEN", "accent"),
+    ("  scherp: kleiner dan 90°    recht = 90°    stomp: tussen 90° en 180°", ""),
+    ("  gestrekt = 180° (een rechte lijn)    vol = 360° (helemaal rond)", ""),
+    ("  De 3 hoeken van een driehoek zijn samen 180°. Nevenhoeken samen: 180°.", ""),
+    ("  Hoeken samenstellen = de graden optellen: 2 rechte hoeken = 180°.", ""),
+    ("", ""),
+    ("COÖRDINATEN", "accent"),
+    ("  Schatkaart: eerst de letter (kolom), dan het getal (rij): C4.", ""),
+    ("  Rij 1 staat onderaan.", ""),
+    ("  Assenstelsel: eerst x (horizontaal), dan y (verticaal): (3, −2).", ""),
+    ("  Een route: zet je vinger op de start en tel de vakjes (→ ← ↑ ↓).", ""),
+    ("", ""),
+    ("SCHAAL", "accent"),
+    ("  1 : 1000 betekent: 1 cm op de kaart is 1000 cm (10 m) in het echt.", ""),
+    ("  Kaart → echt: × de schaal.   Echt → kaart: : de schaal.", ""),
+    ("  Let op de eenheden: 100 cm = 1 m, 100 000 cm = 1 km.", ""),
+]
 
 
 class _Meetkunde(Onderwerp):
@@ -56,6 +99,7 @@ def maak_figuur(vorm, p, rng):
     return Figuur(rijen, kolommen, vakjes)
 
 
+@met_beeld(**LES.ROOSTER, regels=LES.rooster, beeld=beeld_van, kort=stukken(SPIEKBRIEF_OPPERVLAKTE, "OPPERVLAKTE EN OMTREK"), wat="figuur")
 class Rooster(_Meetkunde):
     id = "wiskunde.meetkunde.rooster"
     naam = "Oppervlakte en omtrek"
@@ -479,6 +523,8 @@ SOORTEN_HOEK = ["scherp", "recht", "stomp", "gestrekt", "vol"]
 BIJVOEGLIJK = {"scherp": "scherpe", "recht": "rechte", "stomp": "stompe", "gestrekt": "gestrekte", "vol": "volle"}
 
 
+@met_beeld(**LES.HOEKEN, regels=LES.hoeken, beeld=lambda v: beeld_van(v) if isinstance(v.model, Hoek) else None,
+           kort=stukken(SPIEKBRIEF_MEETKUNDE, "HOEKEN"), wat="hoek")
 class Hoeken(_Meetkunde):
     id = "wiskunde.meetkunde.hoeken"
     naam = "Hoeken"
@@ -668,6 +714,7 @@ def lees_coord(kaart, tekst):
     return (x, y) if x in kaart.xs() and y in kaart.ys() else None
 
 
+@met_beeld(**LES.COORDINATEN, regels=LES.coordinaten, beeld=LES.beeld_coordinaten, kort=stukken(SPIEKBRIEF_MEETKUNDE, "COÖRDINATEN"), wat="plek")
 class Coordinaten(_Meetkunde):
     id = "wiskunde.meetkunde.coordinaten"
     naam = "Schatkaart"
@@ -898,46 +945,6 @@ class Schaal(_Meetkunde):
             return "schaal_niet_omgezet", "Zet eerst alles om naar cm."
         return None
 
-
-# twee spiekbrieven: oppervlakte en formules (in het menu bij Meten), en hoeken, coördinaten en schaal (Meetkunde)
-SPIEKBRIEF_OPPERVLAKTE = [
-    ("OPPERVLAKTE EN OMTREK", "accent"),
-    ("  Oppervlakte = hoeveel vakjes van 1 cm² erin passen (cm²).", ""),
-    ("  Omtrek = de lengte van de rand rondom (cm).", ""),
-    ("", ""),
-    ("FORMULES", "accent"),
-    ("  rechthoek    opp = l × b             omtrek = 2 × (l + b)", ""),
-    ("  vierkant     opp = z × z             omtrek = 4 × z", ""),
-    ("  driehoek     opp = b × h : 2", ""),
-    ("  parallellogram  opp = b × h          trapezium  opp = (B + b) × h : 2", ""),
-    ("  cirkel       omtrek = 2 × π × r      opp = π × r × r", ""),
-    ("               (π ≈ 3,14; straal r = de helft van de diameter d)", ""),
-    ("  balk         volume = l × b × h      kubus  volume = z × z × z", ""),
-    ("  ruit         opp = D × d : 2 (de diagonalen)", ""),
-    ("  regelmatige veelhoek   omtrek = aantal zijden × zijde", ""),
-    ("  balk         opp = 2 × (l × b + l × h + b × h)", ""),
-    ("  kubus        opp = 6 × z × z", ""),
-    ("  cilinder     volume = π × r × r × h", ""),
-]
-
-SPIEKBRIEF_MEETKUNDE = [
-    ("HOEKEN", "accent"),
-    ("  scherp: kleiner dan 90°    recht = 90°    stomp: tussen 90° en 180°", ""),
-    ("  gestrekt = 180° (een rechte lijn)    vol = 360° (helemaal rond)", ""),
-    ("  De 3 hoeken van een driehoek zijn samen 180°. Nevenhoeken samen: 180°.", ""),
-    ("  Hoeken samenstellen = de graden optellen: 2 rechte hoeken = 180°.", ""),
-    ("", ""),
-    ("COÖRDINATEN", "accent"),
-    ("  Schatkaart: eerst de letter (kolom), dan het getal (rij): C4.", ""),
-    ("  Rij 1 staat onderaan.", ""),
-    ("  Assenstelsel: eerst x (horizontaal), dan y (verticaal): (3, −2).", ""),
-    ("  Een route: zet je vinger op de start en tel de vakjes (→ ← ↑ ↓).", ""),
-    ("", ""),
-    ("SCHAAL", "accent"),
-    ("  1 : 1000 betekent: 1 cm op de kaart is 1000 cm (10 m) in het echt.", ""),
-    ("  Kaart → echt: × de schaal.   Echt → kaart: : de schaal.", ""),
-    ("  Let op de eenheden: 100 cm = 1 m, 100 000 cm = 1 km.", ""),
-]
 
 ROOSTER = Rooster()
 FORMULES = Formules()

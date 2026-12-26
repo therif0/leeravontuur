@@ -8,6 +8,7 @@ import curses
 from ...kern import les as L
 from .. import tekening, vak
 from ..indeling import blok
+from ..modellen import teken_model
 from ..scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, NIETS, TAB, TerugNaar, teken_van
 from ..tekst import regels as breek
 
@@ -93,7 +94,7 @@ class Les:
 
     def ander(self, soort):
         """Een ander voorbeeld. Bij regels komen ze bij Probeer door elkaar: anders weet het kind al welke regel past."""
-        self.nieuw(soort, self.voorbeeld, door_elkaar=self.o.les_met_regels and self.deel == PROBEER)
+        self.nieuw(soort, self.voorbeeld, door_elkaar=self.o.les_met_regels and self.o.les_door_elkaar and self.deel == PROBEER)
 
     def nieuw(self, soort, vorige=None, door_elkaar=False):
         self.door_elkaar = door_elkaar
@@ -158,7 +159,7 @@ class Les:
         elif k in ENTER or k == HULP:
             self.melding = inv.toon(self.nu) if k == HULP else inv.kijk_na(self.nu)
             if self.nu in inv.juist:
-                self.net = self.nu if self.voorbeeld.tekening else None
+                self.net = self.nu if self.voorbeeld.rechts else None
                 self.nu = inv.volgende(self.nu)
         elif isinstance(k, tuple) and k[0] == "gat":
             self.nu = k[1]
@@ -248,7 +249,7 @@ class Les:
         regels = self.voorbeeld.regels
         lijst = 0 if self.deel == KIJK else max(len(r.keuzes) for r in regels)
         hoog = 2 + RIJ_H * len(regels) + 2 + (lijst + 1 if lijst else 0)
-        vak.teken(s, b.y, b.x, b.h if self.voorbeeld.tekening else hoog, b.w, self.deel, focus=True)
+        vak.teken(s, b.y, b.x, b.h if self.voorbeeld.rechts else hoog, b.w, self.deel, focus=True)
         x, y, ux = b.x + 5, b.y + 2, b.x + self.uitleg_x()
         kijk = self.deel == KIJK
         for i, regel in enumerate(regels[:self.zichtbaar] if kijk else regels):
@@ -264,10 +265,12 @@ class Les:
                 self.teken_regel(ry, x + inspring, i, 0, len(regel.tekst), "accent" if nieuw else "bold")
             else:
                 self.teken_gat(ry, x + inspring, i)
-            if not self.voorbeeld.tekening:
+            if not self.voorbeeld.rechts:
                 self.teken_uitleg(ry, ux, b.rechts - 4, regel.uitleg if kijk or not regel.gat or i in self.invullen.juist else regel.hint)
         if self.voorbeeld.tekening:
             self.teken_tekening(b)
+        elif self.voorbeeld.beeld:
+            self.teken_beeld(b)
         tekst, rol = self.melding
         if tekst and not kijk:
             symbool = {"goed": "✔ ", "fout": "✘ "}.get(rol, "! ")
@@ -353,6 +356,14 @@ class Les:
             uitleg = self.voorbeeld.regels[i].uitleg if klaar else self.voorbeeld.regels[i].hint
         tekening.teken(self.s, b.y + TEKENING_Y, b.x + TEKENING_X, raster, licht)
         self.teken_uitleg(b.y + TEKENING_Y + len(raster.vakjes) + 1, b.x + TEKENING_X, b.x + TEKENING_X + 66, tekening.tekst(self.s, uitleg), "")
+
+    def teken_beeld(self, b):
+        """Het beeld van de vraag zelf, zoals bij het oefenen, met de uitleg van de regel van nu eronder."""
+        i, klaar = self.stap(), self.gevonden()
+        einde = klaar and i == len(self.voorbeeld.regels) - 1
+        hoog, _ = teken_model(self.s, b.y + TEKENING_Y, self.voorbeeld.beeld[einde], b.x + TEKENING_X, eigen_venster=False)
+        regel = self.voorbeeld.regels[i]
+        self.teken_uitleg(b.y + TEKENING_Y + hoog + 1, b.x + TEKENING_X, b.x + TEKENING_X + 66, regel.uitleg if klaar or not regel.gat else regel.hint)
 
     def teken_gat(self, y, x, i):
         s, inv = self.s, self.invullen
