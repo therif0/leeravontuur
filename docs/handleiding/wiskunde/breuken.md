@@ -232,7 +232,7 @@ ene breuk, en daarvan kleur je de andere (`1/3 × 1/4`). Vanaf het 6de: delen me
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar |
 |---|---|---|---|---|
 | **soorten vragen** | — | breuk → kommagetal, kommagetal → breuk | idem | idem |
-| **noemers** | — | 2, 5, 10 | + 4, 100 | + 8, 20, 25, 50 |
+| **noemers** | — | 2, 5, 10, 100 | + 4 | + 8, 20, 25, 50 |
 
 — = komt niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen.
 <!-- /auto -->

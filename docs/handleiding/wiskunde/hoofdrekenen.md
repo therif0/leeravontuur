@@ -34,10 +34,10 @@ rond is, anders **splitsen** in honderdtallen, tientallen en eenheden.
 <!-- auto:leerlijn wiskunde.hoofdrekenen.plusmin -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **getallen tot** | 1000 | idem | 10 000 | idem | idem |
-| **hoogstens cijfers na de komma** | 0 | 2 | 3 | idem | idem |
+| **som en verschil: getallen tot** | 1000 | idem | 10 000 | idem | idem |
 | **ook negatieve getallen** | nee | idem | idem | idem | ja |
 | **handig** | schakelen, verhaal | + gelijk_verschil, namen | + welke manier? | idem | idem |
+| **getallen in de sommen** | 100 % gehele getallen (tot 1000) | 70 % gehele getallen (tot 10 000), 15 % met 1 cijfer na de komma, 15 % met 2 cijfers na de komma | 60 % gehele getallen (tot 10 000), 15 % met 1 cijfer na de komma, 20 % met 2 cijfers na de komma, 5 % met 3 cijfers na de komma | 50 % gehele getallen (tot 10 000), 20 % met 1 cijfer na de komma, 20 % met 2 cijfers na de komma, 10 % met 3 cijfers na de komma | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**

@@ -1,10 +1,10 @@
 # Nakijkronde na 1.76.0
 
-**Status:** in aanbouw (de ontwikkelaar: "actie", 26/12). Een buitenstaander las en testte 1.76.0; Claude deed de bevindingen na. 3 versies na elkaar, daarna de release.
+**Status:** afgewerkt (1.76.1, 1.76.2 en 1.77.0, 26/12). Een buitenstaander las en testte 1.76.0; Claude deed de bevindingen na. 3 versies na elkaar, daarna de release.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 1.76.1 (`licentie-zeker`, PR 379) en 1.76.2 (`bewaren-zeker`) zijn gebouwd en wachten op groene tests. Daarna 1.77.0 (`sommen-zeker`), erop gestapeld.
-- **Wacht op de ontwikkelaar:** niets. Na 1.77.0: de testlijst op een echte Windows-computer, en de release.
+- **Nu:** alles is gebouwd.
+- **Wacht op de ontwikkelaar:** de testlijst op een echte Windows-computer, en de release.
 - **Bewijs:** per versie een test bij elke bevinding, de volledige suite, de PR-lus en de schermen bekeken.
 - **Valkuilen:** de repo is openbaar: hier staat wat er gemaakt wordt, niet hoe iemand er misbruik van kan maken.
 
@@ -21,4 +21,11 @@
   *Ouder/leraar* na *later*.
 - [x] **1.76.2 · bewaren en de klok:** pakjes en toetsen met een klok die voorliep, een reeks met 2 vensters, een beschadigd bestand, fouten in het logboek, het wissen van
   het wachtwoord op Linux, en 2 gaten in de tests.
-- [ ] **1.77.0 · de oefeningen:** *Optellen en aftrekken*, de tip bij *Formules*, en de opmerkingen per oefening die kloppen.
+- [x] **1.77.0 · de oefeningen:** *Optellen en aftrekken*, de tip bij *Formules*, en de opmerkingen per oefening die kloppen.
+
+## Opmerkingen die niet veranderd zijn
+- *Cijferend vermenigvuldigen* is in het 6de niet makkelijker dan in het 5de: gemeten over 3000 vragen is er gemiddeld evenveel rekenwerk (5,1 en 5,2 tafels per som).
+- *Slim splitsen* met een omweg (10 × 7 via 9 × 7): niet teruggevonden in 12 000 vragen.
+- *Procent, breuk en kommagetal* tegen de klok: staat bij een onderwerp dat er pas vanaf het 5de is.
+- De Speurneus: geen reden gevonden die niet klopt.
+- Weinig verschillende vragen bij Frans in het 3de en 4de: een vraag voor de ontwikkelaar, als GitHub-issue.

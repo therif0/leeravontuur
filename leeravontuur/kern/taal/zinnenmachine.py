@@ -418,4 +418,6 @@ def _maak_nwg(rng, tijd):
 
 
 def _zelfde(a, b):
-    return a is not None and b is not None and [w.tekst.lower() for w in a] == [w.tekst.lower() for w in b]
+    """Dezelfde persoon in twee groepen? "Opa" en "onze opa" ook."""
+    a, b = ({w.tekst.lower() for w in g or () if w.soort == "zn"} for g in (a, b))
+    return bool(a & b)

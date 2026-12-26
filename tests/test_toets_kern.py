@@ -284,7 +284,7 @@ class DeMatrijs(unittest.TestCase):
                     self.assertLessEqual(keuze, 3, (r.vaardigheid, leerjaar))
 
     def test_te_weinig_vragen(self):
-        r = M.Regel("wiskunde.breuken.kommagetal", aantal=((M.NORMAAL, 30),))
+        r = M.Regel("wiskunde.breuken.gelijkwaardig", aantal=((M.NORMAAL, 30),))
         m = M.Matrijs("T", "toets", "4", (r,))
         n = M.tekort(r, "4")
         self.assertTrue(n and n < 30)
@@ -388,10 +388,10 @@ class DeControles(unittest.TestCase):
 
     def test_variant_b(self):
         """Genoeg voor één toets, te weinig voor een variant B zonder herhaling: de controle zegt het."""
-        r = M.Regel("wiskunde.breuken.kommagetal", aantal=((1, 10),))
+        r = M.Regel("wiskunde.breuken.gelijkwaardig", aantal=((1, 15),))
         uit = self.staat(M.Matrijs("T", "toets", "4", (r,)))
         self.assertEqual((uit["voorraad"].staat, uit["variant_b"].staat), (C.GOED, C.LET_OP))
-        self.assertIn("variant B van Breuk en kommagetal zonder herhaling", uit["variant_b"].regels[0])
+        self.assertIn("variant B van Gelijkwaardig en vereenvoudigen zonder herhaling", uit["variant_b"].regels[0])
         teksten = len({t for t, _ in M.teksten(LEZEN, "5", 1)})
         for n, staat in ((teksten // 2, C.GOED), (teksten // 2 + 1, C.LET_OP)):
             uit = self.staat(M.Matrijs("T", "toets", "5", (replace(LEZEN, aantal=((1, n),)),)))

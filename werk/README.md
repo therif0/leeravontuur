@@ -45,7 +45,6 @@ bouwen, op hun gewone plaats.
 |---|---|
 | [wiskunde/](wiskunde/README.md) | afgewerkt (W1–W9, 0.46.0–0.54.0): de kaart van Wiskunde L3–L6; hier blijven alleen de bestanden met een open stuk (L1–L2) |
 | [taal/](taal/README.md) | afgewerkt (T1–T11, 0.55.0–0.65.0): de kaart van Taal; hier blijven alleen de ideeën "Niet nu" (technisch lezen, klanken en alfabet L1–L2, klankzuivere woorden, luisteren en spreken: #142, #143, op 25/12 gesloten: niet gepland zonder goede opnames) |
-| [nakijkronde-1.76.md](nakijkronde-1.76.md) | in aanbouw (26/12): 1.76.1, 1.76.2 en 1.77.0 na de nakijkronde; **begin hier na een pauze** |
 | [windows-scholen.md](windows-scholen.md) | geparkeerd tot 1.90 (25/12): installeren op Windows en Linux: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen, de snelkoppeling op Linux; eerst de test van de ontwikkelaar |
 | [startvenster.md](startvenster.md) | gebouwd voor Windows (1.67.0) en Linux (1.73.0), nieuw uiterlijk in 1.74.0; **open:** de proef op een echte Windows-computer en op de Linux van de ontwikkelaar |
 | [zelfstandig.md](zelfstandig.md) | in aanbouw (22/12): de volgorde van alles wat gepland en geparkeerd is, tot hoogstens 1.99; **begin hier na een pauze** |

@@ -45,6 +45,8 @@ PARAMETERS = {  # parameter → wat het betekent (vaardigheid.parameter gaat voo
     "veelvoud": "ook met tientallen (7 × 80)",
     "negatief": "ook negatieve getallen",
     "max": "getallen tot",
+    "wiskunde.hoofdrekenen.plusmin.max": "som en verschil: getallen tot",
+    "sommen": "getallen in de sommen",
     "decimalen": "hoogstens cijfers na de komma",
     "machten": "× en : met",
     "max_cijfers": "hoogstens cijfers",
@@ -393,6 +395,10 @@ def waarde(vaardigheid, naam, w):
         return ", ".join(OMREKENEN[:w])
     if naam == "cijfers" and vaardigheid == "wiskunde.eenheden.omzetten":
         return f"{w[0]}–{w[1]}"
+    if naam == "sommen":   # [[35, 1000, 10, 0], …] → 70 % geheel (tot 10 000), 15 % met 1 cijfer na de komma …
+        heel = [v for v in w if not v[3]]
+        deel = [f"{sum(v[0] for v in heel)} % gehele getallen (tot {getal(max(v[1] * v[2] for v in heel))})"]
+        return ", ".join(deel + [f"{v[0]} % met {v[3]} cijfer{'s' if v[3] > 1 else ''} na de komma" for v in w if v[3]])
     if naam == "machten":
         return ", ".join(getal(m) for m in w)
     if naam == "assen":

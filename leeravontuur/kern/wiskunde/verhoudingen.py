@@ -147,17 +147,19 @@ class Verhoudingen(MetRegels, Onderwerp):
         leeg = {k: rng.choice([0, 1]) if p.get("terug") else 1 for k in kolommen}
         if 0 not in leeg.values() and p.get("terug") and rng.random() < 0.5:
             leeg[kolommen[0]] = 0  # ook eens boven invullen (terugrekenen: delen)
+        prijs = geld if eenheid == "euro" else fmt
         rijen = [[None if leeg.get(k) == 0 else fmt(t) for k, t in enumerate(tops)],
-                 [None if leeg.get(k) == 1 else fmt(b) for k, b in enumerate(bodems)]]
+                 [None if leeg.get(k) == 1 else prijs(b) for k, b in enumerate(bodems)]]
         model = Invultabel([boven, onder], rijen)
-        waarden = [fmt(tops[k]) if rij == 0 else fmt(bodems[k]) for rij, k in model.lege()]
+        leeg = [(tops[k], fmt) if rij == 0 else (bodems[k], prijs) for rij, k in model.lege()]
         d = {"soort": "tabel", "koppen": [boven, onder], "boven": [str(t) for t in tops],
              "onder": [str(b) for b in bodems], "r": str(r), "leeg": [[rij, k] for rij, k in model.lege()],
              "onderwerp": "tabel", "klad": "nee"}
         tekst = "Vul de verhoudingstabel aan."
         return Vraag(self.id, f"{self.id}:tabel:{boven}:{'/'.join(map(fmt, tops))}x{fmt(r)}:"
                               f"{'/'.join(f'{a}{b}' for a, b in model.lege())}",
-                     tekst, invul_tekst(waarden), invoer="invultabel", model=model, data=d)
+                     tekst, invul_tekst([fmt(x) for x, _ in leeg]), invoer="invultabel", model=model, data=d,
+                     verwacht_tekst=invul_tekst([hoe(x) for x, hoe in leeg]))
 
     # ---- de regel van drie --------------------------------------------------------------------------------------
     def _regel_van_drie(self, p, rng):
@@ -278,12 +280,12 @@ class Verhoudingen(MetRegels, Onderwerp):
     def uitleg(self, v):
         d, s = v.data, v.data["soort"]
         if s == "tabel":
-            r = D(d["r"])
-            uit = [f"In elke kolom is onder = boven × {fmt(r)} (eerste kolom: {fmt(D(d['boven'][0]))} × {fmt(r)} = "
-                   f"{fmt(D(d['onder'][0]))})."]
+            r, prijs = D(d["r"]), geld if "€" in d["koppen"][1] else fmt
+            uit = [f"In elke kolom is onder = boven × {prijs(r)} (eerste kolom: {fmt(D(d['boven'][0]))} × {prijs(r)} = "
+                   f"{prijs(D(d['onder'][0]))})."]
             for rij, k in d["leeg"]:
                 t, b = D(d["boven"][k]), D(d["onder"][k])
-                uit.append(f"{fmt(t)} × {fmt(r)} = {fmt(b)}" if rij == 1 else f"{fmt(b)} : {fmt(r)} = {fmt(t)}")
+                uit.append(f"{fmt(t)} × {prijs(r)} = {prijs(b)}" if rij == 1 else f"{prijs(b)} : {prijs(r)} = {fmt(t)}")
             return [uit[0], "   ".join(uit[1:])]
         if s == "regel_van_drie":
             a, b, x, per, e = d["a"], d["b"], D(d["x"]), D(d["per"]), d["eenheid"]

@@ -191,6 +191,8 @@ def _meervoud(n):
 
 def regel_uitleg(v):
     n = abs(v.stap)
+    if not n:
+        return [f"1 {v.van} = 1 {v.naar}: ze zijn even groot.", f"Het getal verandert dus niet: {fmt(v.antwoord)} {v.naar}."]
     f = 10 ** n
     pl = _meervoud(n)
     per = VAKJES.get(v.cat, 1)

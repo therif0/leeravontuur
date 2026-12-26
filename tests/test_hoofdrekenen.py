@@ -67,7 +67,7 @@ class TestGeneratoren(unittest.TestCase):
             self.assertEqual(v.antwoord, v.antwoord.to_integral_value())
             self.assertGreaterEqual(v.antwoord, 0)
             self.assertLessEqual(v.antwoord, 1000)
-        self.assertTrue(any(H.PLUSMIN.maak("m1", rng=rng).antwoord < 0 for _ in range(300)))
+        self.assertTrue(any(H.PLUSMIN.maak("m1", rng=rng, data={"strategie": "splitsen"}).antwoord < 0 for _ in range(300)))
         self.assertTrue(H.MAALDEEL10.aangeboden("3"))  # 0.47: × en : 10 en 100 al in L3
 
     def test_herhaling_behoudt_de_tafel(self):
