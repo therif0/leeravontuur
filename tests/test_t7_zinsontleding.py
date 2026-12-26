@@ -4,7 +4,7 @@ import curses
 import random
 import unittest
 
-from hulp import altijd
+from hulp import altijd, klik_in_volgorde, toets_in_volgorde
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import kaartjes as KA
 from leeravontuur.kern import leerlijnen
@@ -199,14 +199,8 @@ def vaste_vraag(o, v):
 
 
 def zet_goed(items, juist):
-    """De toetsen die de kolom in de juiste volgorde zetten (oppakken met spatie, schuiven met ↑↓)."""
-    items, toetsen, cursor = list(items), [], 0
-    for doel, t in enumerate(juist):
-        van = items.index(t)
-        toetsen += [NEER if van > cursor else OP] * abs(van - cursor) + [" "] + [OP] * (van - doel) + [" "]
-        items.insert(doel, items.pop(van))
-        cursor = doel
-    return toetsen
+    """De toetsen die de kolom in de juiste volgorde zetten."""
+    return toets_in_volgorde(items, juist, NEER)
 
 
 class TestScherm(Basis):
@@ -226,7 +220,7 @@ class TestScherm(Basis):
         juist = v.antwoord.split(" / ")
         scherm, a = self.speel_vraag(ZBO, v, [*zet_goed(v.model.items, juist), OK])
         self.assertTrue(self.ergens(scherm, "Bouw de zin"))
-        self.assertTrue(self.ergens(scherm, f"▸ 1  [ {v.model.items[0]}"))
+        self.assertTrue(self.ergens(scherm, f" 1  [ {juist[0]}"))
         self.assertTrue(self.ergens(scherm, "✔"))
         self.assertTrue(a and a[0]["juist"], a)
         self.assertEqual(a[0]["gegeven"], v.antwoord)
@@ -234,13 +228,8 @@ class TestScherm(Basis):
     def test_zin_bouwen_met_de_muis_en_tweede_kans(self):
         v = self.bouwvraag()
         juist = v.antwoord.split(" / ")
-        items, klik = list(v.model.items), []
-        for doel, t in enumerate(juist):
-            van = items.index(t)
-            if van != doel:
-                klik += [("klik_op", ("item", van)), ("klik_op", ("item", doel))]
-                items.insert(doel, items.pop(van))
-        scherm, a = self.speel_vraag(ZBO, v, [OK, *klik, OK])   # eerst zomaar Enter: fout, dan een tweede kans
+        weg, los = [("klik_op", ("item", 0))] * len(juist), juist[::-1]   # alles weer los: elk eerste stuk gaat achteraan
+        scherm, a = self.speel_vraag(ZBO, v, [*klik_in_volgorde(v.model.items, juist[::-1]), OK, *weg, *klik_in_volgorde(los, juist), OK])   # eerst andersom: fout, dan een tweede kans
         self.assertTrue(self.ergens(scherm, "Lees de opdracht nog eens"))   # zb_begin: met welk stuk begint de zin?
         self.assertTrue(a and a[0]["juist"], a)
 

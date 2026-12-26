@@ -114,8 +114,8 @@ bepaling, nwg = naamwoordelijk gezegde, vd = voltooid deelwoord.
 
 ## Zin bouwen
 
-- **Ordenen:** de stukken van de zin staan in een kolom door elkaar. `↑` `↓` = naar een stuk, `spatie` of een klik =
-  oppakken en neerleggen, `Enter` = klaar. De opdracht zegt met welk stuk de zin begint, zodat er maar één juiste
+- **Ordenen:** de stukken van de zin staan in een kolom door elkaar. Klik ze aan in de juiste volgorde (nog een klik =
+  weer weg, `▲` `▼` = verschuiven), of gebruik `↑` `↓`, `spatie` en `←` `→`. `Enter` = klaar. De opdracht zegt met welk stuk de zin begint, zodat er maar één juiste
   volgorde is (de pv op plaats 2, aan wie vóór wat, een tweede werkwoord achteraan).
 - **Verplaatsen:** de verplaatsproef. "Zet ‘in de tuin’ vooraan. Welke zin is juist?" (een keuze).
 

@@ -8,7 +8,7 @@ from datetime import timedelta
 
 from ..kern import klok
 from ..kern.modellen import LETTERS, juiste_opties, orden_tekst
-from ..kern.werkwijze import HINTS
+from ..kern.werkwijze import HINTS, NOG_LOS
 from . import modellen as M
 from .invoer import Plaats
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, teken_van
@@ -144,13 +144,15 @@ class MeerkeuzeInvoer(_Object):
 
 
 class OrdenInvoer(_Object):
-    """B2: getallen in volgorde zetten. ←→ = naar een getal; spatie (of een klik) = het getal oppakken, ←→ schuift
-    het dan mee, spatie (of een klik op de nieuwe plek) = neerleggen; Enter = klaar."""
+    """B2: getallen, woorden of zinnen in volgorde zetten. Je kiest ze in de juiste volgorde (1.76, zoals op de website): een klik
+    (of spatie) zet een los stuk achteraan in de rij, nog eens haalt het er weer uit. Een stuk in de rij schuift een plaats op
+    met de pijltjes ernaast (of de pijltjestoetsen). Enter = klaar, als alles in de rij staat.
+    `items` = eerst de `gelegd` stukken van de rij, dan wat nog los is."""
 
     def __init__(self, v, o):
         super().__init__(v, o)
         self.items = list(self.m.items)
-        self.cursor, self.vast = 0, None  # vast = de plaats van het opgepakte getal
+        self.cursor, self.gelegd = 0, 0  # gelegd = zoveel stukken staan al in de rij, vooraan
         self.kolom = getattr(self.m, "kolom", False)   # één stuk per rij (Zin bouwen, T7)
         self.hint = HINTS["orden_kolom" if self.kolom else "orden"]
 
@@ -175,29 +177,38 @@ class OrdenInvoer(_Object):
         return len(self.items) + 2 if self.kolom else 4
 
     def knoppen(self):
-        return [("↑↓" if self.kolom else "←→", "kiezen", None), ("spatie", "oppakken", ord(" ")),
+        naar, schuif = ("↑↓", "←→") if self.kolom else ("←→", "↑↓")
+        return [(naar, "naar", None), ("spatie", "kies", ord(" ")), (schuif, "verschuif", None),
                 ("Enter", "klaar", ENTER_TOETS), ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
 
+    def pijltjes(self, s, y, x, i, tekens):
+        """De 2 pijltjes van een stuk in de rij: een plaats vroeger of later. Waar het niet verder kan, staat er niets."""
+        for stap, kx, teken, kan in ((-1, x, tekens[0], i > 0), (1, x + 2, tekens[1], i < self.gelegd - 1)):
+            if kan:
+                s.put(y, kx, teken, "accent2")
+                s.zones.voeg(y, kx, 1, 2, ("schuif", i, stap))
+
     def teken_kolom(self, s, y, bezig):
-        """Eén stuk per rij: "1  [ de juf ]". Het opgepakte stuk schuift twee plaatsen naar rechts (accent).
+        """Eén stuk per rij: "1  [ de juf ]". Wat nog los is, staat eronder, zonder nummer en wat naar rechts.
         Na het nakijken ✔ of ✘ per rij, tegen de juiste volgorde; met toon_juist (T10) staan de rijen dan in de
         juiste volgorde (✔ = het kind had dat stuk op die plaats)."""
         juist = self.v.antwoord.split(f" {self.m.teken} ") if not bezig else []
-        lang = min(max(len(leesbaar(t)) for t in self.items), self.breed_tekst() - 14)
+        lang = min(max(len(leesbaar(t)) for t in self.items), self.breed_tekst() - 17)
         toon = juist if juist and getattr(self.m, "toon_juist", False) else self.items   # T10: de juiste volgorde
         for i, tekst in enumerate(toon):
             tekst = leesbaar(tekst)
             rij, x = y + 1 + i, self.x0 + 2
             rol = "bold" if bezig and i == self.cursor else ""
-            if bezig and i == self.vast:
-                x, rol = x + 2, "accent"
-            elif not bezig:
+            los = bezig and i >= self.gelegd
+            if not bezig:
                 rol = "goed" if i < len(juist) and self.items[i] == juist[i] else "fout"
             s.put(rij, self.x0, "▸" if bezig and i == self.cursor else " ", "accent")
             kort = tekst if len(tekst) <= lang else tekst[:lang - 1].rstrip(" ,") + "…"   # pas als het echt niet past
-            s.put(rij, x, f"{i + 1}  [ {kort.ljust(lang)} ]", rol)
+            s.put(rij, x + 2 * los, f"{' ' if los else i + 1}  [ {kort.ljust(lang)} ]", rol)
             if bezig:
                 s.zones.voeg(rij, self.x0, 1, lang + 11, ("item", i))
+                if not los:
+                    self.pijltjes(s, rij, self.x0 + lang + 12, i, "▲▼")
             else:
                 s.put(rij, self.x0 + lang + 12, "✔" if rol == "goed" else "✘", rol)
 
@@ -208,51 +219,69 @@ class OrdenInvoer(_Object):
         vakken, tussen = self.vakken()
         juist = self.v.antwoord.split(f" {self.m.teken} ") if not bezig else []
         for i, (x, tekst) in enumerate(vakken):
-            if i:
-                s.put(y + 2, x - len(tussen), tussen, "dim")
+            gelegd = i < self.gelegd
             rij, rol = y + 2, "bold" if bezig and i == self.cursor else ""
-            if bezig and i == self.vast:
-                rij, rol = y + 1, "accent"  # opgepakt: een rij hoger
-            elif not bezig:
-                rol = "goed" if i < len(juist) and self.items[i] == juist[i] else "fout"
-            s.put(rij, x, tekst, rol)
             if bezig:
-                s.put(y + 3, x + len(tekst) // 2, "▲" if i == self.cursor else " ", "accent" if i == self.vast else "dim")
+                rij = y + 1 if gelegd else y + 2   # wat los is, staat een rij lager
+            else:
+                rol = "goed" if i < len(juist) and self.items[i] == juist[i] else "fout"
+            if i and (gelegd or not bezig):
+                s.put(rij, x - len(tussen), tussen, "dim")
+            s.put(rij, x, tekst, rol)
+            midden = x + len(tekst) // 2
+            if bezig:
+                s.put(y + 3, midden, "▲" if i == self.cursor else " ", "dim")
                 s.zones.voeg(y + 1, x, 3, len(tekst), ("item", i))
+                if gelegd:
+                    self.pijltjes(s, y + 2, midden - 1, i, "◂▸")
             elif rol == "fout":
-                s.put(y + 3, x + len(tekst) // 2, "✘", "fout")
+                s.put(y + 3, midden, "✘", "fout")
 
     def toets(self, k):
         if isinstance(k, tuple):
             if k[0] == "item" and 0 <= k[1] < len(self.items):
-                if self.vast is None:
-                    self.cursor = self.vast = k[1]
-                else:
-                    self.schuif(k[1])
-                    self.vast = None
+                self.kies(k[1])
+            elif k[0] == "schuif" and k[1] < self.gelegd:
+                self.schuif(k[1], k[2])
             return None
-        terug, verder = (curses.KEY_UP, curses.KEY_DOWN) if self.kolom else (curses.KEY_LEFT, curses.KEY_RIGHT)
+        terug, verder, vroeger, later = ((curses.KEY_UP, curses.KEY_DOWN, curses.KEY_LEFT, curses.KEY_RIGHT) if self.kolom else
+                                         (curses.KEY_LEFT, curses.KEY_RIGHT, curses.KEY_UP, curses.KEY_DOWN))
         if k in (terug, verder):
-            naar = min(len(self.items) - 1, max(0, self.cursor + (1 if k == verder else -1)))
-            if self.vast is not None:
-                self.schuif(naar)
-            self.cursor = naar
+            self.cursor = min(len(self.items) - 1, max(0, self.cursor + (1 if k == verder else -1)))
+        elif k in (vroeger, later):
+            self.schuif(self.cursor, 1 if k == later else -1)
         elif k == ord(" "):
-            self.vast = None if self.vast is not None else self.cursor
+            self.kies(self.cursor)
         elif k in ENTER:
-            self.vast = None
+            if self.gelegd < len(self.items):
+                self.melding, self.melding_rol = NOG_LOS, "accent"
+                return None
             tekst = orden_tekst(self.items, self.m.teken)
             return tekst, tekst
         return None
 
     def werk(self):
-        return list(self.items)
+        return list(self.items), self.gelegd
 
-    def schuif(self, naar):
-        """Het opgepakte getal naar plaats `naar` (de andere schuiven op)."""
-        item = self.items.pop(self.vast)
-        self.items.insert(naar, item)
-        self.cursor = self.vast = naar
+    def kies(self, i):
+        """Een los stuk achteraan in de rij, of een stuk uit de rij weer los. De cursor gaat naar het eerste losse stuk."""
+        self.melding = ""
+        stuk = self.items.pop(i)
+        if i < self.gelegd:
+            self.gelegd -= 1
+            self.items.append(stuk)
+        else:
+            self.items.insert(self.gelegd, stuk)
+            self.gelegd += 1
+        self.cursor = min(self.gelegd, len(self.items) - 1)
+
+    def schuif(self, i, stap):
+        """Een stuk in de rij een plaats vroeger (-1) of later (1)."""
+        naar = i + stap
+        if i < self.gelegd and 0 <= naar < self.gelegd:
+            self.melding = ""
+            self.items[i], self.items[naar] = self.items[naar], self.items[i]
+            self.cursor = naar
 
 
 INVOER = {"meerkeuze": MeerkeuzeInvoer, "orden": OrdenInvoer}

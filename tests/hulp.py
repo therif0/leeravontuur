@@ -60,3 +60,18 @@ def altijd(onderwerp, maak):
     soort = onderwerp if isinstance(onderwerp, type) else type(onderwerp)
     with mock.patch.object(soort, "maak_met", side_effect=maak) as m, mock.patch.object(soort, "pogingen", 1):
         yield m
+
+
+def klik_in_volgorde(items, juist):
+    """De klikken die de stukken in deze volgorde in de rij zetten (terminal/keuzes.py, OrdenInvoer)."""
+    items, klik = list(items), []
+    for doel, stuk in enumerate(juist):
+        van = items.index(stuk, doel)
+        klik.append(("klik_op", ("item", van)))
+        items.insert(doel, items.pop(van))
+    return klik
+
+
+def toets_in_volgorde(items, juist, verder):
+    """Hetzelfde met de toetsen: na elk stuk staat de cursor op het eerste losse stuk. verder = pijl omlaag (een kolom) of rechts."""
+    return [t for doel, (_, (_, van)) in enumerate(klik_in_volgorde(items, juist)) for t in [*[verder] * (van - doel), " "]]

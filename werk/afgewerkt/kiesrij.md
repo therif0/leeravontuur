@@ -15,6 +15,13 @@ De ontwikkelaar (26/12): bij `<`, `=` en `>` moet het kind ook met de muis kunne
 - De kern zegt welke antwoorden er zijn (`Onderwerp.kleine_keuze`, `Stap.keuzes`), `terminal/kiesrij.py` tekent ze.
 - Het werkt ook in een toets. Op papier verandert er niets.
 
+## Ook in 1.76.0: aanklikken in volgorde
+De ontwikkelaar (26/12) vroeg of een Franse zin bouwen werkt zoals op de website (het eerste woord aanklikken, dan het tweede …). Dat was niet zo: je pakte een stuk op en legde
+het ergens neer. Nu wel, overal waar je iets op volgorde zet (`OrdenInvoer`):
+- een klik (of spatie) zet een los stuk achteraan in de rij, nog een klik haalt het er weer uit;
+- `▲` `▼` (naast elkaar: `◂` `▸`) schuiven een stuk een plaats op, met de muis of de pijltjestoetsen. Slepen kan niet in een terminal;
+- Enter kijkt pas na als alles in de rij staat.
+
 ## Niet gedaan
 - Geen cijfertoetsen (1, 2, 3) voor de rij: die vragen op AZERTY zelf Shift.
 - Meerkeuzevragen en de stappen met keuzes waren al klikbaar.

@@ -64,9 +64,8 @@ class TestHoeken(unittest.TestCase):
         v = HOEKEN.maak("5", rng=random.Random(3), data={"soort": "ordenen"})
         obj = OrdenInvoer(v, HOEKEN)
         juist = v.antwoord.split(" < ")
-        for plaats, item in enumerate(juist):  # met een klik oppakken en neerleggen
-            obj.toets(("item", obj.items.index(item)))
-            obj.toets(("item", plaats))
+        for plaats, item in enumerate(juist):  # aanklikken in de juiste volgorde
+            obj.toets(("item", obj.items.index(item, plaats)))
         tekst, gelezen = obj.toets(ENTER_TOETS)
         self.assertTrue(HOEKEN.nakijken(v, HOEKEN.lees_vraag(v, gelezen)))
 

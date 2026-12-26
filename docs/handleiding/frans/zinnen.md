@@ -27,7 +27,7 @@ volgorde; de rest is **kiezen met één klik**, en elke foute keuze is een denkf
 
 ## Zinnen maken
 
-De stukken van de zin staan in een kolom door elkaar, met de Nederlandse zin erbij. `↑` `↓` = naar een stuk, `spatie` of een klik = oppakken en neerleggen, `Enter` = klaar (zoals bij [Zin bouwen](../taal/zinsontleding.md#zin-bouwen) in Taal).
+De stukken van de zin staan in een kolom door elkaar, met de Nederlandse zin erbij. Klik de stukken aan in de juiste volgorde; nog een klik haalt een stuk weer weg, en `▲` `▼` ernaast verschuiven het. Met de toetsen: `↑` `↓` = naar een stuk, `spatie` = kiezen, `←` `→` = verschuiven. `Enter` = klaar (zoals bij [Zin bouwen](../taal/zinsontleding.md#zin-bouwen) in Taal).
 
 **Per leerjaar**
 

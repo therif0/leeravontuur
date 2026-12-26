@@ -5,6 +5,8 @@ zinnen verbinden (parce qu'), de leerlijnen, het menu en de schermen."""
 import random
 import unittest
 
+from hulp import klik_in_volgorde
+
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern.frans import zinnen as Z
 from leeravontuur.kern.kaartjes import opties, vorm
@@ -188,12 +190,7 @@ class TestScherm(Basis):
     def test_ordenen_met_de_muis(self):
         k = Z.BOUWEN.kaartje("pomme")
         v = Z.BOUWEN.vraag(k, random.Random(0))
-        items, klik = list(v.model.items), []
-        for doel, t in enumerate(k["juist"]):
-            van = items.index(t)
-            if van != doel:
-                klik += [("klik_op", ("item", van)), ("klik_op", ("item", doel))]
-                items.insert(doel, items.pop(van))
+        klik = klik_in_volgorde(v.model.items, k["juist"])
         scherm, a = self.speel_vast(Z.BOUWEN, lambda: Z.BOUWEN.vraag(k, random.Random(0)), [*klik, OK])
         self.assertTrue(self.ergens(scherm, "Ik eet een appel."))
         self.assertTrue(a and a[0]["juist"], a)
