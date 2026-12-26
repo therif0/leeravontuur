@@ -5,8 +5,8 @@ import curses
 import random
 import textwrap
 import unittest
-from unittest import mock
 
+from hulp import altijd
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern.taal import spelling as S
 try:
@@ -250,7 +250,7 @@ class TestStappen(unittest.TestCase):
 def vaste_vraag(o, woord, vorm, jaar="5"):
     """Elke vraag van de reeks is dit woord in deze vorm (de parameters van het gekozen niveau)."""
     w = S.woord_van(o.soort, woord)
-    return mock.patch.object(type(o), "maak_met", side_effect=lambda p, rng, data=None: o.vraag(w, vorm, p, rng))
+    return altijd(o, lambda p, rng, data=None: o.vraag(w, vorm, p, rng))
 
 
 BS = curses.KEY_BACKSPACE

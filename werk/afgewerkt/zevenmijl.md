@@ -136,7 +136,7 @@ Oude stukken in `CHANGELOG.md`, `werk/afgewerkt/`, `docs/voorstel-*.md` (samen 1
 `werk/wiskunde/splitsen.md` 77: daar staat wat de ontwikkelaar toen zei.
 
 ### F. Niet in de opdracht genoemd
-`docs/plan.md` 1, 27, 575, 588 · `docs/todo.md` 1 · `docs/taal.md` 86 · `docs/werkwijzen.md` 69 · `docs/leerkracht-coach.md` 46: zie antwoord 8.
+`docs/plan.md` 1, 27, 575, 588 · `docs/todo.md` 1 · `docs/taal.md` 86 · `docs/werkwijzen.md` (nu in `werk/afgewerkt/`) 69 · `docs/leerkracht-coach.md` 46: zie antwoord 8.
 
 ## Wat ik vond in de code
 Dit lost de opdracht niet vanzelf op. Het zit in de fasen, tenzij de ontwikkelaar anders beslist.

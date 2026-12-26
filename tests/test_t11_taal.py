@@ -8,6 +8,7 @@ import re
 import unittest
 from unittest import mock
 
+from hulp import altijd
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import foutlog, leerlijnen
 from leeravontuur.kern.modellen import LETTERS
@@ -216,7 +217,7 @@ class TestToekomendeTijd(unittest.TestCase):
 
 
 def vaste_vraag(o, v):
-    return mock.patch.object(type(o), "maak_met", side_effect=lambda p_, rng, data=None: v)
+    return altijd(o, lambda p_, rng, data=None: v)
 
 
 class TestScherm(Basis):

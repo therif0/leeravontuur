@@ -13,6 +13,7 @@ try:
 except ImportError:
     from test_schermen import OK, Basis, hm, naar
 
+from hulp import altijd
 from leeravontuur.kern import bewaarvorm as BV
 from leeravontuur.kern.catalogus import ONDERWERPEN
 from leeravontuur.kern.modellen import invul_waarden
@@ -238,7 +239,7 @@ class TestScherm(Basis):
         v = een_spin()
         o = self.opslag(("Test", "5"))
         maak = lambda p, rng, data=None: BV.pak_uit(json.loads(json.dumps(BV.pak(v))))  # noqa: E731
-        with mock.patch.object(type(GK), "maak_met", side_effect=maak):
+        with altijd(GK, maak):
             self.speel([*naar(GK, "Enter"), "7", RECHTS_T, "8", NEER, "9", TAB], opslag=o)   # het programma valt weg
             scherm, _ = self.speel([OK, OK, hm("▶ Verder")], opslag=o)
         beeld = next(b for b in reversed(scherm.beelden) if "Vul de spin aan" in b)

@@ -20,7 +20,7 @@ periode = in de rij; al de rest = geparkeerd als GitHub-issue of hieronder.
       punten voor de leerkracht. Zie [werk/vaardigheidspunten.md](../werk/vaardigheidspunten.md) (4/12).
 - [ ] Avatar Fase D: een eigen avatar of uiterlijk voor scholen die hun eigen stijl willen; zie
       [werk/afgewerkt/avatar-aanpassen.md](../werk/afgewerkt/avatar-aanpassen.md).
-- [ ] [werkwijzen.md](werkwijzen.md): Ctrl-C, Enter op het resultaat, toets q, Maten volgens de vaste werkwijze, lange
+- [ ] [werkwijzen.md](../werk/afgewerkt/werkwijzen.md): Ctrl-C, Enter op het resultaat, toets q, Maten volgens de vaste werkwijze, lange
       voetregels, de tip bij "Hoe laat kom je aan?"
 - [ ] Handleidingproject (een volledige test + de handleiding voor kind, ouder en coach). Daarbij: de handleiding zegt
       nog "spiekbrief" (in het programma heet het Leerstof); de pagina `spiekbrieven.md` wordt `leerstof.md`.

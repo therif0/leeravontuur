@@ -5,8 +5,8 @@ import curses
 import random
 import re
 import unittest
-from unittest import mock
 
+from hulp import altijd
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern.frans import accenten as A
 from leeravontuur.kern.frans import consignes as C
@@ -520,7 +520,7 @@ class TestWoordenschatGat(unittest.TestCase):
 
 class TestScherm(Basis):
     def speel_vast(self, o, maak, toetsen, niveau=(OK,)):
-        with mock.patch.object(type(o), "maak_met", side_effect=lambda p, rng, data=None: maak()):
+        with altijd(o, lambda p, rng, data=None: maak()):
             scherm, app = self.speel([*naar(o.id, "Enter", niveau=None), *niveau, *toetsen, ESC, ESC, ESC])
         return scherm, app.opslag.recente_antwoorden(app.kind.id, o.id, 5)
 
