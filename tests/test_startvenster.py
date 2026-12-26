@@ -10,14 +10,15 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest import mock
 
-from leeravontuur import MOTTO
+from leeravontuur import MOTTO, WEBADRES
 from leeravontuur.__main__ import lees_argumenten, maak_parser, main
-from leeravontuur.kern import beheerder, herstel, startkeuze, wachtwoord
+from leeravontuur.kern import beheerder, herstel, klok, startkeuze, wachtwoord
 from leeravontuur.kern.opslag import Opslag
-from leeravontuur.terminal import venstermaat
+from leeravontuur.terminal import titelbeeld, venstermaat
 from leeravontuur.venster import linux, startvenster
 
 WORTEL = Path(__file__).resolve().parent.parent
@@ -44,9 +45,41 @@ class TestInstellingen(unittest.TestCase):
         self.assertEqual([i["id"] for i in GEGEVENS["instellingen"] if not i["geavanceerd"]], ["kleuren"])
 
     def test_elke_tekst_bestaat_en_wordt_gebruikt(self):
-        gebruikt = set(re.findall(r'"(\w+)"', " ".join(re.findall(r'Teksten\[([^]]+)\]', CODE))))
+        gebruikt = set(re.findall(r'"(\w+)"', " ".join(re.findall(r'(?:Teksten\[|Knop\()([^],]+)', CODE))))
         self.assertEqual(gebruikt, set(GEGEVENS["teksten"]))
         self.assertEqual(GEGEVENS["teksten"]["motto"], MOTTO)
+
+    def test_het_beeld_volgt_het_titelscherm(self):
+        s = startkeuze.Start()
+        for uur in range(24):
+            with mock.patch.object(klok, "nu", return_value=datetime(2027, 1, 4, uur)):
+                pad, _ = s.beeld()
+            self.assertEqual(pad.stem, titelbeeld.moment(uur), uur)
+            self.assertTrue(pad.is_file())
+
+    def test_windows_en_linux_hetzelfde_ontwerp(self):
+        """De kleuren en de maten staan in 2 talen: ze moeten gelijk blijven."""
+        kleuren = {n: int(getattr(startvenster, p)[1:], 16) for n, p in (
+            ("Achter", "ACHTER"), ("Vak", "VAK"), ("VakOp", "VAK_OP"), ("Tekst", "TEKST"), ("Zacht", "ZACHT"), ("Goud", "GOUD"), ("GoudOp", "GOUD_OP"),
+            ("Rand", "RAND"), ("Ring", "RING"))}
+        self.assertEqual({n: int(k, 16) for n, k in re.findall(r"(\w+) = Kies\(0x(\w+)", CODE) if n in kleuren}, kleuren)
+        maten = {n: getattr(startvenster, p) for n, p in (
+            ("Links", "LINKS"), ("Rechts", "RECHTS"), ("Marge", "MARGE"), ("Onder", "ONDER"), ("Blok", "BLOK"), ("RingDik", "RINGDIK"), ("Spleet", "SPLEET"),
+            ("HoogStart", "START"), ("HoogKnop", "KNOP"), ("HoogLijst", "LIJST"), ("HoogLink", "LINK"), ("Woord", "WOORD"), ("Groot", "GROOT"), ("Gewone", "GEWOON"), ("Fijn", "FIJN"))}
+        self.assertEqual({n: int(m) for n, m in re.findall(r"\b(\w+) = (\d+)[,;]", CODE.split("class Venster : Form")[1]) if n in maten}, maten)
+
+    def test_het_open_venster_past_op_een_kleine_laptop(self):
+        """1366 × 768 bij 150 %, met een titelbalk van 46 en een taakbalk van 72 (werk/startvenster.md)."""
+        v = startvenster
+        ring = 2 * (v.RINGDIK + v.SPLEET)
+        for systeem in ("windows", "linux"):
+            lijsten = sum(i["geavanceerd"] and i.get("systeem", systeem) == systeem for i in GEGEVENS["instellingen"])
+            hoog = 28 * v.BLOK + v.ONDER + lijsten * (v.LIJST + ring) + 6 + v.KNOP + ring + v.ONDER
+            self.assertLessEqual(1.5 * hoog + 46 + 72, 768)
+            self.assertLessEqual(1.5 * (v.LINKS + v.RECHTS), 1366)
+
+    def test_de_voorwaarden_staan_op_de_eigen_website(self):
+        self.assertEqual(GEGEVENS["adres_voorwaarden"], f"https://{WEBADRES}/voorwaarden.html")
 
     def test_het_venster_noemt_geen_eigen_instellingen(self):
         """C# kent alleen de 2 die het zelf uitvoert; al de rest komt uit het gegevensbestand."""

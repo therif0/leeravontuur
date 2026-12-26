@@ -3,6 +3,7 @@
 De aapjestests: willekeurige veranderingen aan een ontwerp, en willekeurige toetsen in de schermen van de leraar.
 LEERAVONTUUR_AAP_RONDES=20 maakt ze 20 keer zo lang."""
 
+import ast
 import curses
 import os
 import random
@@ -32,6 +33,7 @@ from leeravontuur.terminal.schermen import toetsdruk
 from tests.test_toets_afname import SOORTEN
 from tests.test_toets_kern import alle_regels, heen_en_terug
 
+PAKKET = Path(__file__).resolve().parent.parent / "leeravontuur"
 KEER = int(os.environ.get("LEERAVONTUUR_AAP_RONDES", "1"))
 VORIGE, VOLGENDE, OMLAAG, LINKS, RECHTS = (curses.KEY_PPAGE, curses.KEY_NPAGE, curses.KEY_DOWN, curses.KEY_LEFT, curses.KEY_RIGHT)
 ENTER = 10
@@ -517,6 +519,18 @@ class Schermen(unittest.TestCase):
                 self.speel([*self.NAAR_LERAAR, *rng.choices(kan, k=120)])
                 for sleutel, tekst in self.opslag.algemeen_met(OW.ONTWERP):
                     self.assertIsNotNone(OW.lees(tekst), sleutel)
+
+
+class Woorden(unittest.TestCase):
+    def test_ouder_of_leraar(self):
+        """Een toets is ook voor thuis: nergens alleen "leraar", behalve waar het echt over een klas gaat."""
+        klas = ("toetsmap van je leraar", "Die kiest een toetswachtwoord op zijn computer")
+        for pad in [p for m in ("terminal", "kern/toetsen") for p in (PAKKET / m).rglob("toe[tz]*.py")]:
+            boom = ast.parse(pad.read_text(encoding="utf-8"))
+            uitleg = {id(n.body[0].value) for n in ast.walk(boom) if isinstance(n, (ast.Module, ast.FunctionDef, ast.ClassDef)) and isinstance(n.body[0], ast.Expr)}
+            for n in ast.walk(boom):
+                if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in uitleg and not any(k in n.value for k in klas):
+                    self.assertNotRegex(n.value, r"(?<!ouder/)(?<!ouder of )\bleraar\b", pad.name)
 
 
 if __name__ == "__main__":

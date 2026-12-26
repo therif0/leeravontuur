@@ -124,12 +124,12 @@ class OpPapier(unittest.TestCase):
     def test_geen_antwoord_op_de_toets(self):
         p = papier()
         blad, sleutel = pagina.toets(p), pagina.toets(p, pagina.SLEUTEL)
-        for woord in ("antwoorden", "Verbetersleutel", "Alleen voor de leraar"):
+        for woord in ("antwoorden", "Verbetersleutel", "Alleen voor ouder of leraar"):
             self.assertNotIn(woord, blad.split("</style>")[1])
         for i in (i for d in p.delen for i in d.items):
             for stap in i.stappen:
                 self.assertNotIn(pagina._t(stap, i.vraag), blad.split("</style>")[1])
-        self.assertIn("Alleen voor de leraar", sleutel)
+        self.assertIn("Alleen voor ouder of leraar", sleutel)
         self.assertEqual(nummers(sleutel.replace("<div><strong>", "<div>")), list(range(1, len(p.delen[0].items) + 1)))
 
     def test_allebei_begint_met_de_toets(self):

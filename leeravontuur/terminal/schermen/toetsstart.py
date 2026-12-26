@@ -34,7 +34,7 @@ class ToetsStart:
             af = AF.Afname.laad(self.app.opslag, self.app.kind.id, self.p.toets,
                                 AF.laatste_poging(self.app.opslag, self.app.kind.id, self.p.id))
         except Onleesbaar:   # nooit een crash, en nooit stil opnieuw beginnen
-            return self.melding(["! Je toets is niet meer te lezen.", "", "Zeg het aan je leraar."])
+            return self.melding(["! Je toets is niet meer te lezen.", "", "Zeg het aan je ouder of leraar."])
         if af and af.staat == AF.INGELEVERD:
             r = RS.Resultaat(self.app.opslag, af)
             if not r.opnieuw:
@@ -86,7 +86,7 @@ class ToetsStart:
 
     def startscherm(self, stand):
         s = self.s
-        begin = {PB.BINNEN: "beginnen", PB.ALTIJD_VRAGEN: "beginnen, met je leraar"}.get(stand, "vraag je leraar")
+        begin = {PB.BINNEN: "beginnen", PB.ALTIJD_VRAGEN: "beginnen, met je ouder of leraar"}.get(stand, "vraag je ouder of leraar")
         while True:
             if s.te_klein():
                 continue
@@ -147,8 +147,8 @@ class ToetsStart:
     def verder(self, af):
         """Alleen de leraar laat het kind verdergaan, of sluit de toets af. Geeft de Afname, of None."""
         self.s.lezer(self.kr, [("Je toets is onderbroken.", "bold"), ("", ""), ("Alles wat je maakte, is bewaard.", ""),
-                               ("Vraag je leraar om verder te doen.", "")],
-                     [("Enter", "je leraar is er", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
+                               ("Vraag je ouder of leraar om verder te doen.", "")],
+                     [("Enter", "je ouder of leraar is er", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
         reden = self.toezicht.mag_met_reden("Waarom was de toets onderbroken?")
         if reden is None:
             return None
@@ -180,13 +180,13 @@ class ToetsStart:
             self.melding(eerst)
             voor_het_kind(self.app, self.kr, r)
         else:
-            self.melding([*eerst, "", "Zeg het aan je leraar."])
+            self.melding([*eerst, "", "Zeg het aan je ouder of leraar."])
         return True
 
     def ingeleverd(self, r):
         """De toets nog eens openen: het resultaat, als de leraar het vrijgaf."""
         if not r.vrijgegeven:
-            return self.melding(["Je hebt deze toets al ingeleverd.", "", "Je ziet je resultaat als je leraar alles nagekeken heeft."])
+            return self.melding(["Je hebt deze toets al ingeleverd.", "", "Je ziet je resultaat als je ouder of leraar alles nagekeken heeft."])
         voor_het_kind(self.app, self.kr, r)
         return False
 

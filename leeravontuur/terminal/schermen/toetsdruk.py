@@ -10,7 +10,7 @@ from .afdrukken import logo_fout, zoek_logo
 from .toetsverslag import mag_bewaren
 
 WAT = {pagina.TOETS: ("De toets", "voor de kinderen, zonder antwoorden"),
-       pagina.SLEUTEL: ("De verbetersleutel", "alleen voor de leraar: de antwoorden, de punten en de stappen"),
+       pagina.SLEUTEL: ("De verbetersleutel", "alleen voor ouder of leraar: de antwoorden, de punten en de stappen"),
        pagina.ALLEBEI: ("De toets en de sleutel", "in 1 bestand: kijk goed welke bladen je uitdeelt")}
 
 

@@ -7,7 +7,7 @@ from ..kern.toetsen import toezicht as TZ
 from . import digitaal, vak
 from .scherm import ENTER, ENTER_TOETS, ESC
 
-VRAAG_WACHTWOORD = "Wachtwoord van je leraar:"
+VRAAG_WACHTWOORD = "Wachtwoord van je ouder of leraar:"
 MAX_REDEN = 60
 GEEN_SLOT = ("Deze toets kan hier nog niet starten.", "", "Vraag het aan je leraar. Die kiest een toetswachtwoord op zijn computer:",
              "Mijn toetsen › de toets › Voor een klas. Daarmee start de toets op elke computer.")

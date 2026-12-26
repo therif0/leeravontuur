@@ -17,7 +17,7 @@ _ASCII = {
     # … na een spatie, vooraan of na een teken is een gat ("0,2 is … van 1", "wij …"): in ASCII een _ (een punt leek
     # een leesteken, #155). Direct na een letter of cijfer is het afgekapte tekst ("uitdrukkingen…"): een punt
     # (naar_ascii, _AFGEKAPT).
-    "…": "_", "≈": "~", "²": "2", "³": "3", "★": "*", "☆": "*", "−": "-", "÷": ":",
+    "…": "_", "©": "c", "‹": "<", "≈": "~", "²": "2", "³": "3", "★": "*", "☆": "*", "−": "-", "÷": ":",
     "⋮": ":", "⌫": "<", "◂": "<", "▸": ">", "°": "o", "↔": "-", "■": "#", "□": ".", "▢": "_", "€": "E", "«": '"', "»": '"', "–": "-", "—": "-",
     "▒": "%", "▪": "o", "π": "p", "╱": "/", "╲": "\\", "✦": "*", "┃": "|", "┆": ":",
     "≤": "<", "≥": ">", "±": "~", "┄": "-", "┈": ".", "∥": "=", "⊥": "+",  # ASCII heeft ze niet: één teken blijft één teken

@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.74.0 — Een nieuw startvenster
+- **Het startvenster heeft een nieuw uiterlijk**, op Windows en op Linux: bovenaan de laars in het landschap van het titelscherm, een grote gele knop *Start*, en
+  daaronder *Toetsen* en *Ouder of leraar*. *Geavanceerd* gaat naar rechts open, zodat alles ook op een kleine laptop past.
+- **Je ziet altijd wat gekozen is** met het toetsenbord: er staat een witte ring om. `Esc` sluit het venster. Onderaan staat een link naar de voorwaarden.
+- **Bij *Toetsen* staat nu overal "ouder of leraar"**, ook op de verbetersleutel. Een toets maak je ook thuis.
+
 ## 1.73.0 — Het startvenster op Linux
 - **Linux heeft nu ook een startvenster**, zoals Windows: *Start*, *Toetsen*, *Ouder of leraar* en *Kleuren*. Alles staat goed zonder iets te kiezen. Het werkt op elk
   bureaublad (KDE, GNOME, Xfce …) en opent je eigen terminal in de juiste maat.

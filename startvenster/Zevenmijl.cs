@@ -37,11 +37,19 @@ namespace Zevenmijl
         public Keuze[] Keuzes;      // de eerste is de standaard
     }
 
+    class Moment
+    {
+        public int Vanaf;           // het uur
+        public string Beeld;
+    }
+
     /// <summary>Wat er te kiezen valt, wat er gekozen is (zevenmijl.ini), en de opdracht die daaruit volgt. Zonder venster.</summary>
     class Start
     {
         public const string Programma = "zevenmijl-terminal.exe";
         public readonly List<Instelling> Instellingen = new List<Instelling>();
+        public readonly string AdresVoorwaarden;
+        public readonly List<Moment> Momenten = new List<Moment>();
         public readonly Dictionary<string, string> Teksten = new Dictionary<string, string>();
         public readonly Dictionary<string, Keuze> Gekozen = new Dictionary<string, Keuze>();
         readonly string ini;
@@ -59,6 +67,8 @@ namespace Zevenmijl
                         Id = (string)k["id"], Naam = (string)k["naam"], Argumenten = ((IEnumerable)k["argumenten"]).Cast<string>().ToArray()
                     }).ToArray()
                 });
+            AdresVoorwaarden = (string)json["adres_voorwaarden"];
+            foreach (IDictionary m in (IEnumerable)json["momenten"]) Momenten.Add(new Moment { Vanaf = (int)m["vanaf"], Beeld = (string)m["beeld"] });
             foreach (DictionaryEntry t in (IDictionary)json["teksten"]) Teksten[(string)t.Key] = (string)t.Value;
             Standaard();
             Lees();
@@ -211,161 +221,330 @@ namespace Zevenmijl
         }
     }
 
+    /// <summary>De kleuren van het ontwerp (werk/startvenster.md; Linux gebruikt dezelfde), of die van Windows bij hoog contrast.</summary>
+    static class Kleur
+    {
+        static readonly bool contrast = SystemInformation.HighContrast;
+        public static readonly Color Achter = Kies(0x1e1e1e, SystemColors.Control), Vak = Kies(0x303030, SystemColors.Control), VakOp = Kies(0x454545, SystemColors.Control),
+            Tekst = Kies(0xf0f0f0, SystemColors.ControlText), Zacht = Kies(0xc8c8c8, SystemColors.ControlText), Goud = Kies(0xffd700, SystemColors.Control),
+            GoudOp = Kies(0xffe97a, SystemColors.Control), OpGoud = Kies(0x1e1e1e, SystemColors.ControlText), Rand = Kies(0x8a8a8a, SystemColors.ControlText),
+            Ring = Kies(0xffffff, SystemColors.Highlight), Gekozen = Kies(0xffd700, SystemColors.Highlight), OpGekozen = Kies(0x1e1e1e, SystemColors.HighlightText);
+
+        static Color Kies(int rgb, Color windows) { return contrast ? windows : Color.FromArgb(0xff << 24 | rgb); }
+    }
+
+    /// <summary>De letter met het streepje eronder is altijd te zien, en de ring zegt wat gekozen is: zo tekent Windows er niets bij.</summary>
+    class Knop : Button
+    {
+        readonly Color gewoon, muisErop;
+
+        public Knop(Color gewoon, Color muisErop)
+        {
+            this.gewoon = gewoon;
+            this.muisErop = muisErop;
+            FlatStyle = FlatStyle.Flat;
+            FlatAppearance.BorderSize = 0;
+            Kleurt(gewoon);
+        }
+
+        void Kleurt(Color kleur) { BackColor = FlatAppearance.MouseOverBackColor = FlatAppearance.MouseDownBackColor = kleur; }
+
+        protected override void OnMouseEnter(EventArgs e) { Kleurt(muisErop); base.OnMouseEnter(e); }
+        protected override void OnMouseLeave(EventArgs e) { Kleurt(gewoon); base.OnMouseLeave(e); }
+        protected override bool ShowFocusCues { get { return false; } }
+        protected override bool ShowKeyboardCues { get { return true; } }
+        public override void NotifyDefault(bool value) { }      // geen dikkere rand
+    }
+
+    /// <summary>Een knop die eruitziet als een link. Ze tekent haar tekst zelf: een gewone knop heeft daar in zo'n klein vak geen plaats voor.</summary>
+    class LinkKnop : Knop
+    {
+        public LinkKnop() : base(Kleur.Achter, Kleur.Achter) { }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            e.Graphics.Clear(BackColor);
+            TextRenderer.DrawText(e.Graphics, Text.Replace("&", ""), Font, ClientRectangle, ForeColor,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.NoClipping | TextFormatFlags.SingleLine);
+        }
+    }
+
+    /// <summary>Een keuzelijst in de kleuren van het venster: Windows tekent de pijl anders in lichtgrijs.</summary>
+    class Keuzelijst : ComboBox
+    {
+        public Keuzelijst()
+        {
+            DropDownStyle = ComboBoxStyle.DropDownList;
+            DrawMode = DrawMode.OwnerDrawFixed;
+            FlatStyle = FlatStyle.Flat;
+            BackColor = Kleur.Vak;
+            ForeColor = Kleur.Tekst;
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
+        }
+
+        void Regel(Graphics g, string tekst, Rectangle vak, Color kleur, Color achter)
+        {
+            using (var kwast = new SolidBrush(achter)) g.FillRectangle(kwast, vak);
+            vak.X += Font.Height / 4;
+            TextRenderer.DrawText(g, tekst, Font, vak, kleur, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Regel(e.Graphics, Text, ClientRectangle, Kleur.Tekst, Kleur.Vak);
+            var pijl = Font.Height;
+            int x = Width - pijl, midden = x + pijl / 2, y = Height / 2, p = pijl / 4;
+            using (var lijn = new Pen(Kleur.Rand)) e.Graphics.DrawLine(lijn, x, 0, x, Height);
+            using (var kwast = new SolidBrush(Kleur.Tekst))
+                e.Graphics.FillPolygon(kwast, new[] { new Point(midden - p, y - p / 2), new Point(midden + p + 1, y - p / 2), new Point(midden, y + p / 2 + 1) });
+        }
+
+        protected override void OnDrawItem(DrawItemEventArgs e)
+        {
+            if (e.Index < 0) return;
+            var gekozen = (e.State & DrawItemState.Selected) != 0;
+            Regel(e.Graphics, Items[e.Index].ToString(), e.Bounds, gekozen ? Kleur.OpGekozen : Kleur.Tekst, gekozen ? Kleur.Gekozen : Kleur.Vak);
+        }
+
+        protected override void OnSelectedIndexChanged(EventArgs e) { base.OnSelectedIndexChanged(e); Invalidate(); }
+    }
+
+    /// <summary>Een knop of een lijst met een dunne rand, een donkere spleet, en een witte ring als ze gekozen is met het toetsenbord.</summary>
+    class Ring : Panel
+    {
+        readonly int dik, spleet;
+        readonly Color rand;
+
+        public Ring(Control ding, Rectangle plaats, int dik, int spleet, Color rand)
+        {
+            this.dik = dik;
+            this.spleet = spleet;
+            this.rand = rand;
+            Bounds = plaats;
+            BackColor = Kleur.Achter;
+            var ruim = dik + spleet + 1;
+            ding.Bounds = new Rectangle(ruim, ruim, Width - 2 * ruim, Height - 2 * ruim);
+            Controls.Add(ding);
+            ding.Top = (Height - ding.Height) / 2;          // een lijst kiest haar hoogte zelf
+            ding.GotFocus += (s, e) => Invalidate();
+            ding.LostFocus += (s, e) => Invalidate();
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Vul(e.Graphics, Controls[0].Focused ? Kleur.Ring : Kleur.Achter, 0);
+            Vul(e.Graphics, Kleur.Achter, dik);
+            Vul(e.Graphics, rand, dik + spleet);
+            Vul(e.Graphics, Controls[0].BackColor, dik + spleet + 1);      // een lijst is soms een beeldpunt lager dan haar vak
+        }
+
+        void Vul(Graphics g, Color kleur, int in_)
+        {
+            using (var kwast = new SolidBrush(kleur)) g.FillRectangle(kwast, in_, in_, Width - 2 * in_, Height - 2 * in_);
+        }
+    }
+
     class Venster : Form
     {
-        static readonly Color Achter = Color.FromArgb(0x1e, 0x1e, 0x1e), Vak = Color.FromArgb(0x30, 0x30, 0x30), Tekst = Color.FromArgb(0xf0, 0xf0, 0xf0),
-            Zacht = Color.FromArgb(0xc0, 0xc0, 0xc0), Goud = Color.FromArgb(0xff, 0xd7, 0x00), Rand = Color.FromArgb(0x8a, 0x8a, 0x8a);
-        const int Breed = 440, Links = 160;
+        // het ontwerp, in beeldpunten bij 100 %
+        const int Links = 440, Rechts = 430, Marge = 28, Onder = 12, Blok = 4, RingDik = 3, Spleet = 2, Ruim = RingDik + Spleet;
+        const int HoogStart = 54, HoogKnop = 38, HoogLijst = 32, HoogLink = 19, Woord = 76, WoordAccount = 138, Tussen = 4;
+        const int Groot = 21, Titel = 19, Gewone = 15, Fijn = 13;       // letters
         readonly Start start;
         readonly string map;
-        readonly bool contrast = SystemInformation.HighContrast;      // dan kiest Windows de kleuren
-        readonly FlowLayoutPanel kolom = Rij(FlowDirection.TopDown), meer = Rij(FlowDirection.TopDown);
+        readonly float schaal;
+        readonly Panel meer = new Panel();
         readonly Dictionary<string, ComboBox> lijsten = new Dictionary<string, ComboBox>();
-        readonly CheckBox geavanceerd = new CheckBox();
+        Button geavanceerd;
+        int y;                                                          // tot waar de linkerkolom al vol is
 
-        public Venster(Start start, string map, bool beheerder, List<Keuze> accounts)
+        public Venster(Start start, string map, bool beheerder, List<Keuze> accounts, float schaal = 0, int uur = -1)
         {
             this.start = start;
             this.map = map;
-            SuspendLayout();
-            AutoScaleDimensions = new SizeF(96, 96);
-            AutoScaleMode = AutoScaleMode.Dpi;
+            using (var g = Graphics.FromHwnd(IntPtr.Zero)) this.schaal = schaal > 0 ? schaal : Math.Max(1, g.DpiX / 96);
+            AutoScaleMode = AutoScaleMode.None;                         // Px rekent alles om
             Text = "Zevenmijl";
-            Font = new Font("Segoe UI", 10.5f);
-            if (!contrast) { BackColor = Achter; ForeColor = Tekst; }
+            Font = Letter(Gewone);
+            BackColor = Kleur.Achter;
+            ForeColor = Kleur.Tekst;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
-            AutoSize = true;
-            AutoSizeMode = AutoSizeMode.GrowAndShrink;
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch (Exception) { }
-            kolom.Padding = new Padding(28, 22, 28, 24);
-            Controls.Add(kolom);
-
-            var kop = Rij(FlowDirection.LeftToRight);
-            kop.Controls.Add(new PictureBox { Image = Hulp.Beeld("zevenmijl.png"), SizeMode = PictureBoxSizeMode.Zoom, Size = new Size(72, 72), Margin = new Padding(0, 0, 16, 0) });
-            var naam = Rij(FlowDirection.TopDown);
-            naam.Controls.Add(Regel("Zevenmijl", 22, Goud, 0));
-            naam.Controls.Add(Regel(start.Teksten["motto"], 10, Zacht, 0));
-            kop.Controls.Add(naam);
-            kop.Margin = new Padding(0, 0, 0, 18);
-            kolom.Controls.Add(kop);
+            Beeld(uur < 0 ? DateTime.Now.Hour : uur);
+            y += Px(Onder);
             if (beheerder) Beheerder(accounts); else Gewoon();
-            ResumeLayout(true);
+            var voet = Regel(Application.ProductVersion + " · © Solve It Now", Fijn, Kleur.Zacht);
+            voet.Top = y + Px(7);
+            if (!beheerder) Link(voet);
+            ClientSize = new Size(Px(Links), voet.Bottom + Px(Onder));
+            meer.Bounds = new Rectangle(Px(Links), meer.Top, Px(Rechts), ClientSize.Height - meer.Top);
         }
 
-        static FlowLayoutPanel Rij(FlowDirection richting)
+        int Px(double n) { return (int)Math.Round(n * schaal); }
+
+        Font Letter(int grootte, bool vet = false) { return new Font("Segoe UI", Px(grootte), vet ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel); }
+
+        /// <summary>Hele blokjes, bij elke vergroting. Het beeld is breed genoeg voor het open venster, en wordt rechts afgeknipt.</summary>
+        void Beeld(int uur)
         {
-            return new FlowLayoutPanel { FlowDirection = richting, WrapContents = false, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Margin = Padding.Empty };
+            var nu = start.Momenten.Last(m => m.Vanaf <= uur);
+            var blok = Px(Blok);
+            using (var klein = new Bitmap(Hulp.Beeld(nu.Beeld + ".png")))
+            {
+                var groot = new Bitmap(Math.Max(klein.Width * blok, Px(Links + Rechts)), klein.Height * blok);
+                using (var g = Graphics.FromImage(groot))
+                    for (var x = 0; x * blok < groot.Width; x++)        // bij 110 of 130 % is het net te smal: dan de laatste rij blokjes nog eens
+                        for (var h = 0; h < klein.Height; h++)
+                            using (var kwast = new SolidBrush(klein.GetPixel(Math.Min(x, klein.Width - 1), h))) g.FillRectangle(kwast, x * blok, h * blok, blok, blok);
+                Controls.Add(new PictureBox { Image = groot, Size = groot.Size, AccessibleName = "Zevenmijl", AccessibleRole = AccessibleRole.Graphic });
+                y = meer.Top = groot.Height;
+            }
         }
 
-        Label Regel(string tekst, float grootte, Color kleur, int breed)
+        /// <summary>Een regel tekst in de linkerkolom, op de plaats waar die nu is.</summary>
+        Label Regel(string tekst, int letter, Color kleur, bool vet = false)
         {
-            var l = new Label { Text = tekst, AutoSize = true, Font = new Font("Segoe UI", grootte), Margin = new Padding(0, 0, 0, 4), MaximumSize = new Size(breed, 0) };
-            if (!contrast) l.ForeColor = kleur;
+            var l = new Label { Text = tekst, Font = Letter(letter, vet), ForeColor = kleur, UseMnemonic = false, UseCompatibleTextRendering = false };
+            var breed = Px(Links - 2 * Marge);
+            var hoog = TextRenderer.MeasureText(tekst, l.Font, new Size(breed, 0), TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix).Height;
+            l.Bounds = new Rectangle(Px(Marge) - 3, y, breed + 6, hoog);     // Windows laat links van de tekst 3 beeldpunten vrij
+            Controls.Add(l);
             return l;
         }
 
-        Button Knop(string tekst, int breed, bool groot, EventHandler klik)
+        /// <summary>Niet als beheerder: dan zou de browser ook met die rechten opengaan. Als laatste gemaakt: dan komt Tab er ook als laatste.</summary>
+        void Link(Label voet)
         {
-            var b = new Button { Text = tekst, Size = new Size(breed, groot ? 60 : 40), Margin = new Padding(0, 0, 0, 10), FlatStyle = FlatStyle.Flat };
-            if (groot) b.Font = new Font("Segoe UI", 16, FontStyle.Bold);
-            if (!contrast)
+            var tekst = start.Teksten["voorwaarden"];
+            var b = new LinkKnop { Text = tekst, Font = new Font(Letter(Fijn), FontStyle.Underline), ForeColor = Kleur.Tekst, Cursor = Cursors.Hand,
+                AccessibleRole = AccessibleRole.Link };
+            b.Click += (s, e) =>
             {
-                b.BackColor = groot ? Goud : Vak;
-                b.ForeColor = groot ? Achter : Tekst;
-                b.FlatAppearance.BorderColor = groot ? Goud : Rand;
-            }
-            b.Click += klik;
-            return b;
+                try { Process.Start(start.AdresVoorwaarden); }
+                catch (Exception) { voet.Text = start.AdresVoorwaarden; b.Parent.Visible = false; }      // geen browser: dan toch het adres
+            };
+            voet.Width /= 2;                                             // anders ligt het versienummer over de link
+            var breed = TextRenderer.MeasureText(tekst.Replace("&", ""), b.Font).Width / schaal + 4;
+            Zet(b, this, Links - Marge - breed, voet.Top + voet.Height / 2 - Px(Vol(HoogLink) / 2.0), breed, HoogLink, Kleur.Achter);
         }
 
-        ComboBox Lijst(string naam, IEnumerable<Keuze> keuzes, Keuze gekozen, Control waar)
+        /// <summary>x en breed zijn die van het ding zelf; de ring komt eromheen.</summary>
+        T Zet<T>(T ding, Control waar, double x, int boven, double breed, int hoog, Color rand) where T : Control
         {
-            var rij = Rij(FlowDirection.LeftToRight);
-            rij.Margin = new Padding(0, 4, 0, 4);
-            var label = new Label { Text = naam, Size = new Size(Links, 28), TextAlign = ContentAlignment.MiddleLeft, Margin = Padding.Empty };
-            rij.Controls.Add(label);
-            var c = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = Breed - Links, FlatStyle = FlatStyle.Flat, AccessibleName = naam, Margin = Padding.Empty };
-            if (!contrast) { c.BackColor = Vak; c.ForeColor = Tekst; }
+            waar.Controls.Add(new Ring(ding, new Rectangle(Px(x - Ruim), boven, Px(x + breed + Ruim) - Px(x - Ruim), Px(hoog) + 2 * (Px(RingDik) + Px(Spleet))),
+                Px(RingDik), Px(Spleet), rand));
+            return ding;
+        }
+
+        static int Vol(int hoog) { return hoog + 2 * Ruim; }
+
+        Button Knop(string sleutel, Control waar, double x, int boven, double breed, bool groot, EventHandler klik)
+        {
+            var b = new Knop(groot ? Kleur.Goud : Kleur.Vak, groot ? Kleur.GoudOp : Kleur.VakOp) { Text = start.Teksten[sleutel], ForeColor = groot ? Kleur.OpGoud : Kleur.Tekst };
+            if (groot) b.Font = Letter(Groot, true);
+            b.Click += klik;
+            return Zet(b, waar, x, boven, breed, groot ? HoogStart : HoogKnop, groot ? Kleur.Goud : Kleur.Rand);
+        }
+
+        ComboBox Lijst(string naam, IEnumerable<Keuze> keuzes, Keuze gekozen, Control waar, int x, int boven, int breed, int woord)
+        {
+            waar.Controls.Add(new Label { Text = naam, UseMnemonic = false, TextAlign = ContentAlignment.MiddleLeft,
+                Bounds = new Rectangle(Px(x) - 3, boven, Px(woord - Ruim) + 3, Px(Vol(HoogLijst))) });
+            var c = new Keuzelijst { AccessibleName = naam, Font = Font, ItemHeight = Px(HoogLijst) - 8 };
             c.Items.AddRange(keuzes.ToArray());
             c.SelectedItem = gekozen;
-            rij.Controls.Add(c);
-            waar.Controls.Add(rij);
-            return c;
+            return Zet(c, waar, x + woord, boven, breed - woord, HoogLijst, Kleur.Rand);
         }
 
         void Gewoon()
         {
-            var groot = Knop(start.Teksten["start"], Breed, true, (s, e) => StartNu());
-            kolom.Controls.Add(groot);
-            AcceptButton = groot;
-            var rij = Rij(FlowDirection.LeftToRight);
-            var toetsen = Knop(start.Teksten["toetsen"], (Breed - 10) / 2, false, (s, e) => StartNu("--toets"));
-            toetsen.Margin = new Padding(0, 0, 10, 10);
-            rij.Controls.Add(toetsen);
-            rij.Controls.Add(Knop(start.Teksten["ouder"], (Breed - 10) / 2, false, (s, e) => StartNu("--ouder")));
-            kolom.Controls.Add(rij);
-            foreach (var i in start.Instellingen.Where(i => !i.Geavanceerd)) Instel(i, kolom);
+            const int breed = Links - 2 * Marge;
+            y = Regel(start.Teksten["motto"], Gewone, Kleur.Zacht).Bottom + Px(2 * Tussen);
+            AcceptButton = Knop("start", this, Marge, y, breed, true, (s, e) => StartNu());
+            y += Px(Vol(HoogStart) + Tussen);
+            const double half = breed / 2.0 - Ruim;
+            Knop("toetsen", this, Marge, y, half, false, (s, e) => StartNu("--toets"));
+            Knop("ouder", this, Marge + half + 2 * Ruim, y, half, false, (s, e) => StartNu("--ouder"));
+            y += Px(Vol(HoogKnop) + Tussen);
+            foreach (var i in start.Instellingen.Where(i => !i.Geavanceerd)) { Instel(i, this, Marge, y, breed); y += Px(Vol(HoogLijst)); }
+            y += Px(Tussen);
+            geavanceerd = Knop("geavanceerd", this, Marge, y, breed, false, (s, e) => Wissel());
+            geavanceerd.Text += Dicht;
+            y += Px(Vol(HoogKnop));
 
-            geavanceerd.Text = start.Teksten["geavanceerd"];
-            geavanceerd.AutoSize = true;
-            geavanceerd.Margin = new Padding(0, 10, 0, 6);
-            geavanceerd.CheckedChanged += (s, e) => { meer.Visible = geavanceerd.Checked; OpHetScherm(); };
-            kolom.Controls.Add(geavanceerd);
-            foreach (var i in start.Instellingen.Where(i => i.Geavanceerd)) Instel(i, meer);
-            var terug = Knop(start.Teksten["standaard"], Breed, false, (s, e) =>
+            const int rechts = Rechts - Marge - Ruim;
+            var r = Px(Onder);
+            foreach (var i in start.Instellingen.Where(i => i.Geavanceerd)) { Instel(i, meer, Ruim, r, rechts); r += Px(Vol(HoogLijst)); }
+            Knop("standaard", meer, Ruim, r + Px(6), rechts, false, (s, e) =>
             {
                 start.Standaard();
                 foreach (var l in lijsten) l.Value.SelectedItem = start.Gekozen[l.Key];
             });
-            terug.Margin = new Padding(0, 10, 0, 0);
-            meer.Controls.Add(terug);
             meer.Visible = false;
-            kolom.Controls.Add(meer);
+            Controls.Add(meer);
         }
 
-        /// <summary>Het venster groeide: helemaal op het scherm houden, ook op een kleine laptop.</summary>
-        void OpHetScherm()
+        const string Dicht = "  ›", Open = "  ‹";       // waar Geavanceerd heen gaat
+
+        /// <summary>Geavanceerd gaat naar rechts open: naar onder past het niet op een kleine laptop.</summary>
+        public void Wissel()
         {
-            PerformLayout();
+            var open = !meer.Visible;
+            if (!open && meer.ContainsFocus) geavanceerd.Focus();
+            meer.Visible = open;
+            geavanceerd.Text = start.Teksten["geavanceerd"] + (open ? Open : Dicht);
+            ClientSize = new Size(Px(open ? Links + Rechts : Links), ClientSize.Height);
             var vrij = Screen.FromControl(this).WorkingArea;
-            Location = new Point(Left, Math.Max(vrij.Top, Math.Min(Top, vrij.Bottom - Height)));
+            Left = Math.Max(vrij.Left, Math.Min(Left, vrij.Right - Width));      // helemaal op het scherm houden
         }
 
-        void Instel(Instelling i, Control waar)
+        void Instel(Instelling i, Control waar, int x, int boven, int breed)
         {
-            var c = Lijst(i.Naam, i.Keuzes, start.Gekozen[i.Id], waar);
+            var c = Lijst(i.Naam, i.Keuzes, start.Gekozen[i.Id], waar, x, boven, breed, Woord);
             c.SelectedIndexChanged += (s, e) => { start.Gekozen[i.Id] = (Keuze)c.SelectedItem; start.Bewaar(); };
             lijsten[i.Id] = c;
         }
 
-        public void ToonGeavanceerd() { geavanceerd.Checked = true; }
+        protected override bool ProcessDialogKey(Keys toets)
+        {
+            if (toets != Keys.Escape) return base.ProcessDialogKey(toets);
+            Close();
+            return true;
+        }
 
         /// <summary>Alleen het wachtwoord: als beheerder oefenen zou de gegevens van een andere gebruiker openen.</summary>
         void Beheerder(List<Keuze> accounts)
         {
-            kolom.Controls.Add(Regel(start.Teksten["beheerder_titel"], 14, Tekst, Breed));
-            var uitleg = Regel(start.Teksten[accounts.Count > 0 ? "beheerder_uitleg" : "geen_gegevens"], 10.5f, Tekst, Breed);
-            uitleg.Margin = new Padding(0, 0, 0, 14);
-            kolom.Controls.Add(uitleg);
-            if (accounts.Count > 0)
+            const int breed = Links - 2 * Marge;
+            y = Regel(start.Teksten["beheerder_titel"], Titel, Kleur.Tekst, true).Bottom + Px(Tussen);
+            var uitleg = Regel(start.Teksten[accounts.Count > 0 ? "beheerder_uitleg" : "geen_gegevens"], Gewone, Kleur.Tekst);
+            y = uitleg.Bottom + Px(6);
+            if (accounts.Count == 0)
             {
-                var wie = accounts.Count > 1 ? Lijst(start.Teksten["account"], accounts, accounts[0], kolom) : null;
-                Button wis = null;
-                wis = Knop(start.Teksten["wis"], Breed, true, (s, e) =>
-                {
-                    int code;
-                    uitleg.Text = Wis((wie == null ? accounts[0] : (Keuze)wie.SelectedItem).Id, out code);
-                    wis.Enabled = code != 0 || wie != null;
-                });
-                kolom.Controls.Add(wis);
-                kolom.Controls.Add(Regel(start.Teksten["beheerder_tip"], 9.5f, Zacht, Breed));
+                Knop("sluiten", this, Marge, y, breed, false, (s, e) => Close());
+                y += Px(Vol(HoogKnop));
+                return;
             }
-            var sluit = Knop(start.Teksten["sluiten"], Breed, false, (s, e) => Close());
-            sluit.Margin = new Padding(0, 12, 0, 0);
-            kolom.Controls.Add(sluit);
-            CancelButton = sluit;
+            ComboBox wie = null;
+            if (accounts.Count > 1)
+            {
+                wie = Lijst(start.Teksten["account"], accounts, accounts[0], this, Marge, y, breed, WoordAccount);
+                y += Px(Vol(HoogLijst) + Tussen);
+            }
+            const double wisBreed = (breed + 2 * Ruim) * .66 - 2 * Ruim;
+            Button wis = null;
+            wis = Knop("wis", this, Marge, y, wisBreed, false, (s, e) =>
+            {
+                int code;
+                uitleg.Text = Wis((wie == null ? accounts[0] : (Keuze)wie.SelectedItem).Id, out code);
+                wis.Enabled = code != 0 || wie != null;
+            });
+            ActiveControl = wis;
+            Knop("sluiten", this, Marge + wisBreed + 2 * Ruim, y, breed - wisBreed - 2 * Ruim, false, (s, e) => Close());
+            y += Px(Vol(HoogKnop) + Tussen);
+            y = Regel(start.Teksten["beheerder_tip"], Fijn, Kleur.Zacht).Bottom;
         }
 
         /// <summary>Het programma wist zelf, en zegt zelf wat er gebeurde.</summary>
@@ -437,11 +616,12 @@ namespace Zevenmijl
         {
             Directory.CreateDirectory(uit);
             var mila = new List<Keuze> { new Keuze { Id = "a", Naam = "Mila" }, new Keuze { Id = "b", Naam = "Ouders" } };
-            foreach (var naam in new[] { "gewoon", "geavanceerd", "beheerder", "beheerder-een", "beheerder-leeg" })
-                using (var v = new Venster(start, uit, naam.StartsWith("beheerder"), naam == "beheerder" ? mila : mila.Take(naam == "beheerder-een" ? 1 : 0).ToList()))
+            foreach (var naam in new[] { "gewoon", "geavanceerd", "geavanceerd-150", "geavanceerd-130", "beheerder", "beheerder-een", "beheerder-leeg" })
+                using (var v = new Venster(start, uit, naam.StartsWith("beheerder"), naam == "beheerder" ? mila : mila.Take(naam == "beheerder-een" ? 1 : 0).ToList(),
+                    naam.EndsWith("150") ? 1.5f : naam.EndsWith("130") ? 1.3f : 1, naam == "gewoon" ? 7 : naam == "geavanceerd-150" ? 18 : 12))
                 {
                     v.Show();
-                    if (naam == "geavanceerd") v.ToonGeavanceerd();
+                    if (naam.StartsWith("geavanceerd")) v.Wissel();
                     for (var n = 0; n < 5; n++) { Application.DoEvents(); System.Threading.Thread.Sleep(60); }
                     using (var b = new Bitmap(v.Width, v.Height))
                     {

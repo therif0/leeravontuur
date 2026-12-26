@@ -297,7 +297,7 @@ class Schermen(Basis):
             pass
         return self.scherm.beelden
 
-    NAAR = [ord("2"), *typ("geheim"), ENTER, ord("4")]     # Voor de leraar › Resultaten
+    NAAR = [ord("2"), *typ("geheim"), ENTER, ord("4")]     # Voor ouder of leraar › Resultaten
 
     def test_verbeteren_en_vrijgeven(self):
         """De leraar rekent een antwoord alsnog goed, ook bij wie hetzelfde typte, en geeft iedereen vrij."""
@@ -333,7 +333,7 @@ class Schermen(Basis):
         """Voor het vrijgeven niets; daarna één keer bij de start, en altijd met het ID. Bespreken toont alleen wat niet juist was."""
         p = self.publiceer()
         r = self.maak(p, fout=(5, 6))
-        self.assertIn("als je leraar alles nagekeken heeft", self.speel([ord("1")], id_=p.id)[-1])
+        self.assertIn("als je ouder of leraar alles nagekeken heeft", self.speel([ord("1")], id_=p.id)[-1])
         r.geef_vrij()
         app = self.app([ENTER, VOLGENDE, VOLGENDE], self.mila)
         from leeravontuur.terminal.schermen.toetsverslag import nieuwe_resultaten
