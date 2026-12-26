@@ -10,6 +10,7 @@ import unittest
 from datetime import date, timedelta
 from unittest import mock
 
+from leeravontuur.kern import foutlog
 from leeravontuur.kern import gebruikslog as GL
 from leeravontuur.kern import instaptoets as IT
 from leeravontuur.kern import klok
@@ -153,10 +154,12 @@ class TestScherm(OuderBasis):
 
     def test_een_fout_breekt_het_menu_niet(self):
         o, kind = self.kind(instap=self.vroeger())
-        with mock.patch.object(type(o), "telling_per_leerjaar", side_effect=RuntimeError("expres")):
+        with mock.patch.object(type(o), "telling_per_leerjaar", side_effect=RuntimeError("expres")), \
+                mock.patch.object(foutlog, "streng", False), mock.patch.object(foutlog, "schrijf", wraps=foutlog.schrijf) as log:
             scherm, app = self.speel([OK, OK, ESC], opslag=o)
             self.assertEqual((app.check(), app.uitdaging()), (None, None))
         self.assertTrue(self.ergens(scherm, "Wat wil je doen?"))
+        self.assertLessEqual({"korte check", "uitdaging"}, {c.args[0] for c in log.call_args_list})
 
 
 if __name__ == "__main__":
