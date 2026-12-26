@@ -127,6 +127,8 @@ py leeravontuur.py
 Daarna start je het ook met een **dubbelklik op `zevenmijl-win.bat`**, en de toetsen met `zevenmijl-toetsen-win.bat`.
 
 ### Linux
+Download de zip voor Linux bij de [laatste release](https://github.com/therif0/Zevenmijl/releases/latest), pak ze uit en doe in die map
+`sh zevenmijl-linux.sh`. Python 3.10 of nieuwer is nodig. Of met git:
 ```bash
 git clone https://github.com/therif0/Zevenmijl.git
 cd Zevenmijl

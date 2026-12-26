@@ -853,5 +853,5 @@ niveau van alle veranderde bestanden telt:
 - **CI klaar** is de enige controle die telt om samen te voegen: groen als alles van het niveau echt draaide en slaagde.
 - Leest een nieuwe test een document of een bestand in `werk/`? Pas dan het niveau in `ci_niveau.py` aan. Een nieuw
   bestand met gegevens, een wachtwoord of een sleutel hoort in `ALTIJD_MAXIMUM`.
-- Workflows: `tests.yml` (de niveaus), `windows-bouwen.yml` (de Windows-versie bouwen), `windows-release.yml` (de nieuwste
+- Workflows: `tests.yml` (de niveaus), `windows-bouwen.yml` (de Windows-versie bouwen, en de zip voor Linux met `tools/linux_zip.py`), `windows-release.yml` (de nieuwste
   tag: Maximum op die versie, dan pas de release; een oudere tag van dezelfde reeks slaat hij over).

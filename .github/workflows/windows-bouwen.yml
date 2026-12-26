@@ -98,7 +98,9 @@ jobs:
           NAAM: ${{ steps.versie.outputs.naam }}
         run: |
           $bundle = Join-Path $env:GITHUB_WORKSPACE "dist\$env:NAAM"
-          Copy-Item README.md, LICENSE -Destination $bundle
+          # een oudere tag heeft nog geen LEESMIJ.txt
+          $lees = if (Test-Path LEESMIJ.txt) { "LEESMIJ.txt" } else { "README.md" }
+          Copy-Item $lees, LICENSE -Destination $bundle
           $bronbestanden = Get-ChildItem "leeravontuur\inhoud" -Recurse -File -Filter "*.json"
           $bundelbestanden = Get-ChildItem $bundle -Recurse -File -Filter "*.json"
           if ($bronbestanden.Count -eq 0 -or $bundelbestanden.Count -lt $bronbestanden.Count) {
@@ -118,6 +120,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "De controle van de bundel lukt niet." }
           if (Test-Path "startvenster\proef.ps1") { & startvenster\proef.ps1 $bundle "dist\startvenster" }
           Compress-Archive -Path $bundle -DestinationPath "dist\$env:NAAM-$env:VERSION-Windows.zip"
+          if (Test-Path tools\linux_zip.py) {
+            python tools/linux_zip.py dist
+            if ($LASTEXITCODE -ne 0) { throw "De zip voor Linux lukt niet." }
+          }
 
       - name: Beelden van het startvenster bewaren
         if: always()
@@ -144,6 +150,7 @@ jobs:
           name: windows-uitgave
           path: |
             dist/*-Windows.zip
+            dist/*-Linux.zip
             dist/release-notes/
           if-no-files-found: error
           retention-days: 7

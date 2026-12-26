@@ -87,4 +87,5 @@ jobs:
             gh release create "$TAG" --repo "$REPOSITORY" --verify-tag \
               --title "$title" --notes-file "$notes" --latest="$make_latest"
           fi
-          gh release upload "$TAG" "$asset" --repo "$REPOSITORY" --clobber
+          linux="$(find dist -maxdepth 1 -name "*-${version}-Linux.zip")"   # een oudere tag heeft er geen
+          gh release upload "$TAG" "$asset" ${linux:+"$linux"} --repo "$REPOSITORY" --clobber

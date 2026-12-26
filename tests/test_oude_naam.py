@@ -61,7 +61,7 @@ def nagekeken():
 
 def documenten():
     """Wat iemand vandaag leest: de README, de licentie, docs/, de handleiding met haar beelden, en het lopende werk."""
-    lijst = [WORTEL / n for n in ("README.md", "CLAUDE.md", "LICENSE")]
+    lijst = [WORTEL / n for n in ("README.md", "LEESMIJ.txt", "CLAUDE.md", "LICENSE")]
     lijst += [*(WORTEL / "docs").glob("*.md"), *(WORTEL / "werk").glob("*.md")]
     lijst += [p for p in (WORTEL / "docs" / "handleiding").rglob("*") if p.suffix in (".md", ".html", ".svg")]
     return [p for p in lijst if p.relative_to(WORTEL).as_posix() not in GESCHIEDENIS and not p.name.startswith("voorstel-")]
