@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.76.0 — Kiezen met één klik
+- **Waar je uit een paar antwoorden kiest, staan die nu onder het antwoordvak.** Klik erop, of kies met de pijlen ← en →, en druk op *Enter*. Typen kan nog altijd.
+- Dat is zo bij **<, = en >** (ook ≤ en ≥), bij **ja of nee**, bij de **soorten hoeken** (scherp, recht, stomp …) en bij Spelling (**ei of ij**, **d of t**).
+- Handig met de muis, en op een Belgisch toetsenbord, waar < en > lastig te vinden zijn.
+- Een klik kijkt nog niet na: je kind kan zich altijd nog bedenken.
+
 ## 1.75.0 — Het verhaal in het dagboek gaat verder
 - **Is het eiland uit? Dan gaat het verhaal verder**, op een nieuwe plaats, met 12 nieuwe bladzijden en een nieuwe vraag. Alles blijft zoals het was: één bladzijde
   per oefendag, wat de score ook is, en niets loopt af.

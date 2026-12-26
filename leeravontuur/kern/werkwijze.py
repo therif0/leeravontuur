@@ -201,6 +201,7 @@ KORT_HULP = " Nog eens F1: de leerstof."  # na de hulp van een invoer-object
 SPIEK_TIP = "Kijk in de leerstof hieronder: het stuk met ▸ hoort bij deze vraag."
 LEERSTOF_DICHT = "Dicht: je kan het al zelf. Toch nodig? F1 geeft eerst een tip, en dan de leerstof."  # kern/vervagen.py
 ACCENT_KLIK = "Klik: "   # Frans: vóór de rij letters met een accent onder het antwoordvak (terminal/vraag_gewoon.py)
+KIESRIJ = "Kies: "   # vóór een paar antwoorden om uit te kiezen, onder het antwoordvak (terminal/kiesrij.py)
 GEEN_TIPS = "Geen tips in deze reeks."  # zonder hulp (een examen)
 BEWAARD = "Je antwoord is bewaard."  # zonder hulp (een examen): na het nakijken
 # de schijf is vol, of de databank gaat niet open: nooit "bewaard" of "+10 punten" zeggen als het niet zo is

@@ -616,6 +616,13 @@ class Hoeken(_Meetkunde):
                      f"Je legt een hoek van {a}° en een hoek van {b}° tegen elkaar. Hoe groot is de hoek samen?",
                      D(a + b), eenheid="°", data=d)
 
+    def kleine_keuze(self, v):
+        """De soorten hoeken van dit leerjaar (een oude vraag kan er een van een ander jaar vragen: dan allemaal)."""
+        if v.invoer != "woord":
+            return super().kleine_keuze(v)
+        soorten = (self.parameters(v.leerjaar) or {}).get("hoeken", ())
+        return tuple(soorten if v.antwoord in soorten else SOORTEN_HOEK)
+
     def lees_vraag(self, v, tekst):
         if v.invoer == "woord":
             t = re.sub(r"\s*hoek$", "", (tekst or "").strip().lower())

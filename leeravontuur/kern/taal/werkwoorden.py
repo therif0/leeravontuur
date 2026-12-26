@@ -279,6 +279,7 @@ class Stap:
     kofschip: str = ""    # deze letter licht op in 't kofschip zodra de stap klaar is
     kop: str = ""         # het kopje op de spiekbrief bij deze stap
     sub: str = ""         # een regel onder de vraag (wat je nodig hebt om te antwoorden)
+    keuzes: tuple = ()    # typ: de paar antwoorden waaruit je kiest (ei of ij): ze staan ook onder het vakje (1.76)
     vraag_fr: str = ""    # Frans (#180): de vraag in het Frans (op Normaal en Moeilijk, kern/frans/taalniveau.py)
     voor_fr: str = ""     # Frans: wat vóór het vakje staat, in het Frans ("radical:")
 

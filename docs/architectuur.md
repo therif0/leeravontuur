@@ -177,6 +177,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   tweede kans, de koppen na het nakijken, `tip_titel` "Tip 2 van 3"), de tips van een vraagstuk in
   `kern/wiskunde/vraagstukken.py` (`tip`, `speur_vraag`). Een test (`TestTekstenInDeKern`) kijkt na dat de terminal
   geen eigen kopie heeft. Een melding en de hint eronder tekent elk scherm met `vak.melding_hint`.
+- **De kiesrij** (1.76): heeft een vraag maar een paar mogelijke antwoorden, dan geeft `Onderwerp.kleine_keuze(v)` ze (bij Spelling in stappen
+  `Stap.keuzes`) en staan ze onder het antwoordvak (`terminal/kiesrij.py`). Een klik of ←→ zet er een in het vak, zoals typen; Enter kijkt na. Een
+  nieuwe soort vraag met een paar vaste antwoorden geeft ze daar ook.
 - **Woordenlijst** (dezelfde naam = hetzelfde begrip):
 
   | Naam | Wat |

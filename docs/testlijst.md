@@ -3,7 +3,13 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.75.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.76.0.
+
+## 0am. Nieuw in 1.76.0: kiezen met één klik (± 3 minuten)
+- [ ] *Getallen › Getallenlijn* of *Breuken › Vergelijken*, tot er <, > of = gevraagd wordt: staat de rij *Kies:* onder het vak? Klik op een teken, dan op een ander:
+  staat het laatste in het vak, en wordt er pas nagekeken met `Enter`?
+- [ ] Kies ook eens met ← en →, en typ eens zelf een teken.
+- [ ] Een vraag met *ja of nee*, een soort hoek, en bij Spelling *ei of ij*: staat de rij er ook?
 
 ## 0al. Nieuw in 1.75.0: het dagboek gaat verder (± 5 minuten, op een kopie van de gegevens; er staat een oplossing in)
 - [ ] Neem een kind dat het eiland uit heeft en doe één reeks. Staat er *nieuwe bladzijde*? Brengt `D` je over de grote kaart naar de nieuwe plaats?

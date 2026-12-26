@@ -287,7 +287,8 @@ Elke oefening werkt op dezelfde manier. Zo moet een kind het maar één keer ler
    `70 : 7 = 10` of `47 + 100 = 147`, en druk Enter: elke regel krijgt meteen ✔ (klopt) of ✘ (rekenfout), met een
    hint die het antwoord niet verklapt. Je typt `x` voor maal en `:` voor delen. Een lege regel + Enter (of `Tab`)
    = terug naar het antwoord. Backspace op een lege regel of een klik op een regel haalt ze terug.
-3. **Antwoord** in het vak Vraag, en Enter.
+3. **Antwoord** in het vak Vraag, en Enter. Kies je uit een paar antwoorden (`<`, `=` of `>`, ja of nee, ei of ij …), dan staan die onder het vak:
+   klik erop of kies met `←` `→`. Nagekeken wordt er pas met Enter.
 
 Verder overal hetzelfde:
 

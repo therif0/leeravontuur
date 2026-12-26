@@ -74,6 +74,7 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 | [werkwijzen.md](afgewerkt/werkwijzen.md), [menu-inventaris.md](afgewerkt/menu-inventaris.md), [voorstel-0.21.md](afgewerkt/voorstel-0.21.md), [voorstel-0.22.md](afgewerkt/voorstel-0.22.md) | 0.20–0.23: de eerste inventarissen en schetsen; op 26/12 uit `docs/` verhuisd |
 | [autonoom.md](afgewerkt/autonoom.md) | 12–16/12: het zelfstandige plan (heel Taal, heel Frans, de PDCA) terwijl de ontwikkelaar weg was |
 | [verkoopklaar.md](afgewerkt/verkoopklaar.md) | 1.2.0 (1.0.1–1.0.11): de eerste start, F12, Voor jou, de instaptoets, voorstellen, opmerkingen versturen, `--demo` |
+| [kiesrij.md](afgewerkt/kiesrij.md) | 1.76.0 (26/12): een paar antwoorden (<, = en >, ja of nee, ei of ij …) staan onder het antwoordvak om uit te kiezen |
 | [laarzen.md](afgewerkt/laarzen.md) | 1.53.0 (25/12): de 13de badge *Zevenmijl*, met de laars als avatar |
 | [zevenmijl.md](afgewerkt/zevenmijl.md) | 1.52.0 (25/12): het programma krijgt de naam Zevenmijl, een laars en een nieuw titelscherm; wat bewaard is, blijft |
 | [structuur.md](afgewerkt/structuur.md) | 23/11–23/12: de kaart van de hele code; weggehaald op 23/12, want niets gebruikte ze |

@@ -3,6 +3,7 @@ de laatste tip en de schakelaars die de Oefenaar volgens de `Hulp` zet. Zo maakt
 geen derde kopie. StapVoorStap is er voor een denkschema uit de kern (Werkwoordspelling, Frans, Spelling)."""
 
 from .invoer import Plaats
+from .kiesrij import KNOP as KIESRIJ_KNOP
 from .scherm import ENTER_TOETS, ESC, HULP, TAB
 
 SPATIE = ord(" ")
@@ -79,7 +80,7 @@ class StapVoorStap(StappenHulp):
         k = {"keuze": [("↑↓", "kies", None), ("Enter", "ok", ENTER_TOETS)],
              "woord": [("←→", "woord", None), ("Enter", "kies", ENTER_TOETS)],
              "woorden": [("←→", "woord", None), ("Spatie", "aan/uit", SPATIE), ("Enter", "klaar", ENTER_TOETS)],
-             }.get(self.nu.soort, [("Enter", "controleren", ENTER_TOETS)])
+             }.get(self.nu.soort, [*([KIESRIJ_KNOP] if self.nu.keuzes else []), ("Enter", "controleren", ENTER_TOETS)])
         k.append(("F1", "tip", HULP))
         if self.kan_wisselen:
             k.append(("Tab", "stappen" if self.direct else "meteen typen", TAB))

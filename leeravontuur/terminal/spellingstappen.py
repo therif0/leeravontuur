@@ -24,6 +24,7 @@ from ..kern.frans import taalniveau as FT
 from ..kern.taal import spelling as S
 from ..kern.taal.zinnen import LT
 from ..kern.werkwijze import HINTS
+from .kiesrij import gekozen, kiesrij
 from .scherm import BACKSPACE, ENTER, HULP, TAB, teken_van
 from .stappenhulp import SPATIE, StapVoorStap
 
@@ -125,7 +126,15 @@ class SpellingInvoer(StapVoorStap):
                 s.tekstvak(y, tx, self.buf, min(MAX_WOORD, max(4, breed - len(voor) - 3)), "veld")
                 self.cursor_pos = (y, tx + 1 + len(self.buf))
             y += 1
+            if stap.keuzes:
+                y = kiesrij(s, y + 1, x, breed, stap.keuzes, self.keuze_nr)
         return y - y0
+
+    @property
+    def keuze_nr(self):
+        """Het hoeveelste antwoord van de kiesrij er in het vakje staat, of None."""
+        getypt = S.normaal(self.buf)
+        return next((i for i, keuze in enumerate(self.nu.keuzes) if S.normaal(keuze) == getypt), None)
 
     @staticmethod
     def juist_met_hulp(w):
@@ -202,6 +211,9 @@ class SpellingInvoer(StapVoorStap):
     # ---- toetsen ------------------------------------------------------------------------------------
     def toets(self, k):
         stap = self.nu
+        if stap.soort == "typ" and (keuze := gekozen(k, stap.keuzes, self.keuze_nr)) is not None:
+            self.buf, self.melding = keuze, ""
+            return None
         if isinstance(k, tuple) and k[0] != "teken":
             if k[0] == "optie" and stap.soort == "keuze" and k[1] < len(stap.opties):
                 self.keuze = k[1]
