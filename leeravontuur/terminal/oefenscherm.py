@@ -183,11 +183,12 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
         in het menu Leerstof."""
         s, b = self.s, r.binnen
         if self.leerstof and (vaag := self.leerstof.regels()) is not None:
-            self.teken_vaag(r, o, vaag)
+            self.teken_vaag(r, o, self.taal(vaag))   # Frans op Moeilijk: het geheugensteuntje in het Frans
             return
-        heel = FT.leerstof(o, o.spiekbrief())   # Frans: onderaan "Les consignes" (#180)
+        heel = o.spiekbrief()
         if self.leerstof:
             heel = self.leerstof.blad(heel)
+        heel = [(self.taal(t) if ro == "info" else t, ro) for t, ro in FT.leerstof(o, heel)]   # Frans: onderaan "Les consignes" (#180)
         kop, in_licht, eigen = licht.nummers(o, v, heel, self.licht_stand)
         brief, i_kop, vervolg, helder = [], None, [], []  # de regels, gebroken op de breedte van het vak (met dezelfde inspringing)
         for i, (tekst, ro) in enumerate(heel):

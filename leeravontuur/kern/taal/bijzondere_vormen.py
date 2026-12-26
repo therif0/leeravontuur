@@ -3,7 +3,9 @@ op te ruimen) en het voltooid deelwoord vóór een naamwoord (de gebakken taart,
 inhoud/taal/werkwoordspelling/bijzondere_vormen.json. Zonder curses.
 """
 
+from ..kaart_les import met_les
 from ..kaartjes import Kaartjes, juiste
+from . import bijzondere_les as BL
 from . import werkwoorden as WW
 
 DENKFOUTEN = {
@@ -25,6 +27,7 @@ DENKFOUTEN = {
 }
 
 
+@met_les(BL.LESSEN, BL.STEUN, BL.KORT, BL.stappen)
 class BijzondereVormen(Kaartjes):
     id = "taal.werkwoordspelling.bijzonder"
     naam = "Bijzondere vormen"

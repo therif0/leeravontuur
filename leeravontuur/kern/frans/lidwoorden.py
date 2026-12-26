@@ -12,7 +12,9 @@ geslacht komt altijd uit de lijst, het kind moet nooit raden):
 Altijd kiezen met één klik (behalve typen bij Petit, petite en aanduiden bij De -e en de -s); elke foute keuze is een denkfout met haar eigen uitleg.
 """
 
+from ..kaart_les import met_les
 from ..kaartjes import juiste
+from . import lessen as L
 from . import consignes as C
 from . import taalniveau as T
 from .kaartjes import FransKaartjes, invullen, met_lidwoord
@@ -110,6 +112,7 @@ class _Lidwoorden(FransKaartjes):
 
 
 # ---- Le, la, un, une -------------------------------------------------------------------------------------------------
+@met_les(**L.LIDWOORD)
 class Lidwoord(_Lidwoorden):
     id = "frans.lidwoorden.lidwoord"
     naam = "Le, la, un, une"
@@ -185,6 +188,7 @@ DEEL_REGEL = {
 AIMER_REGEL = "Na aimer, adorer en détester: le, la, l' of les (iets in het algemeen)."
 
 
+@met_les(**L.DEEL)
 class Deelaanduidend(_Lidwoorden):
     id = "frans.lidwoorden.deel"
     naam = "Du, de la, des"
@@ -232,6 +236,7 @@ SAMEN_REGEL = {"au": "à + le = au", "à la": "à + la = à la", "à l'": "à + 
                "du": "de + le = du", "de la": "de + la = de la", "de l'": "de + l' = de l'", "des": "de + les = des"}
 
 
+@met_les(**L.SAMEN)
 class Samentrekking(_Lidwoorden):
     id = "frans.lidwoorden.samen"
     naam = "Au, à la, du, de la"
@@ -277,6 +282,7 @@ ONREGELMATIG = {"blanc": "blanc, blanche", "beau": "beau, belle, beaux", "vieux"
 ONREGELMATIG_FR = {"orange": "orange ne change jamais", "gris": "gris: il y a déjà un s, donc pas de deuxième s"}
 
 
+@met_les(**L.BIJVOEGLIJK)
 class Bijvoeglijk(_Lidwoorden):
     id = "frans.lidwoorden.bijvoeglijk"
     naam = "Petit, petite"
@@ -349,6 +355,7 @@ STRUCTUUR_REGEL = {
 }
 
 
+@met_les(**L.STRUCTUREN)
 class Structuren(_Lidwoorden):
     id = "frans.lidwoorden.structuren"
     naam = "À vélo, en été"
