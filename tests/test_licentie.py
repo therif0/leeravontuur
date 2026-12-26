@@ -5,6 +5,7 @@ import ast
 import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -64,13 +65,29 @@ class TestSleutel(unittest.TestCase):
     def test_de_grenzen_van_de_periode(self):
         self.assertTrue(licentie.controleer(sleutel(), date(2026, 9, 1), PUBLIEK).geldig)
         self.assertTrue(licentie.controleer(sleutel(), date(2027, 8, 31), PUBLIEK).geldig)
-        self.assertEqual(licentie.controleer(sleutel(), date(2027, 9, 1), PUBLIEK).reden, "verlopen")
+        self.assertTrue(licentie.controleer(sleutel(), date(2027, 9, 14), PUBLIEK).geldig)    # 14 dagen uitstel
+        self.assertEqual(licentie.controleer(sleutel(), date(2027, 9, 15), PUBLIEK).reden, "verlopen")
         self.assertEqual(licentie.controleer(sleutel(), date(2026, 8, 31), PUBLIEK).reden, "nog niet geldig")
 
     def test_geplakt_met_spaties_regeleinden_en_kleine_letters(self):
         s = sleutel()
         rommelig = "  " + s.lower().replace("-", " - ")[:30] + "\n" + s.lower().replace("-", " - ")[30:] + "\n"
         self.assertTrue(licentie.controleer(rommelig, date(2026, 12, 4), PUBLIEK).geldig)
+
+    def test_geplakt_uit_een_mail(self):
+        """Een mailprogramma breekt regels af, zet er > voor, of plakt er iets onzichtbaars bij; en een ouder kopieert al eens te veel."""
+        s = sleutel(klant="Één gezin")
+        regels = textwrap.wrap(s, 70)
+        for tekst in ("\n".join(regels), "> " + "\n> ".join(regels), f'"{s}"', f"„{s}”", f"Dit is je sleutel LA1: {s}", f"{s}.", f"{s} Groeten, de makers",
+                      s.replace("-", "\u2013"), s.replace("-", "\u2011"), "\ufeff" + s, s[:50] + "\u200b\u00ad" + s[50:], f"La1\n{s}\nLA1"):
+            with self.subTest(tekst=tekst[:20]):
+                self.assertTrue(licentie.controleer(tekst, date(2026, 12, 4), PUBLIEK).geldig)
+        for plek in (8, 60, len(s) - 9):
+            fout = s[:plek] + ("A" if s[plek] != "A" else "B") + s[plek + 1:]
+            if s[plek] != "-":
+                self.assertFalse(licentie.controleer(fout, date(2026, 12, 4), PUBLIEK).geldig)
+        for te_kort in (s[:-1], s[:-30], s[:40]):
+            self.assertFalse(licentie.controleer(te_kort, date(2026, 12, 4), PUBLIEK).geldig)
 
     def test_vervalst(self):
         s = sleutel()
@@ -156,7 +173,7 @@ class TestSchakelaar(unittest.TestCase):
     def test_de_klok_terugzetten_helpt_niet(self):
         with mock.patch.object(licentie, "ACTIEF", True):
             licentie.bewaar(self.o, sleutel(), PUBLIEK)
-            for dag in range(0, 280, 7):   # wie gewoon oefent
+            for dag in range(0, 294, 7):   # wie gewoon oefent
                 klok.zet(datetime(2026, 12, 4, 10, 0).astimezone() + timedelta(days=dag))
                 licentie.status(self.o, PUBLIEK)
             self.assertEqual(licentie.status(self.o, PUBLIEK).reden, "verlopen")
@@ -170,6 +187,46 @@ class TestSchakelaar(unittest.TestCase):
             self.assertEqual(licentie.status(self.o, PUBLIEK).reden, "verlopen")
             klok.zet(datetime(2026, 12, 5, 10, 0).astimezone())
             self.assertTrue(licentie.status(self.o, PUBLIEK).geldig)
+
+    def test_een_verkeerde_klok_bij_de_allereerste_start(self):
+        with mock.patch.object(licentie, "ACTIEF", True):
+            klok.zet(datetime(2099, 1, 1, 10, 0).astimezone())
+            licentie.status(self.o, PUBLIEK)
+            lic = licentie.bewaar(self.o, sleutel(), PUBLIEK)
+            self.assertEqual(lic.reden, "verlopen")
+            self.assertIn("Volgens deze computer is het vandaag 01/01/2099", licentie.uitleg(lic))
+            klok.zet(datetime(2026, 12, 4, 10, 0).astimezone())
+            self.assertTrue(licentie.bewaar(self.o, sleutel(), PUBLIEK).geldig)
+            self.assertTrue(licentie.status(self.o, PUBLIEK).geldig)
+
+    def test_een_datum_die_al_vastzat(self):
+        """Een oudere versie onthield de datum ook zonder sleutel."""
+        with mock.patch.object(licentie, "ACTIEF", True):
+            self.o.zet_algemeen(licentie.GEZIEN_OPSLAG, "2099-01-01")
+            self.assertTrue(licentie.bewaar(self.o, sleutel(), PUBLIEK).geldig)
+            self.assertTrue(licentie.status(self.o, PUBLIEK).geldig)
+
+    def test_een_klok_die_vaak_voorliep_vraagt_een_nieuwere_sleutel(self):
+        with mock.patch.object(licentie, "ACTIEF", True):
+            licentie.bewaar(self.o, sleutel(), PUBLIEK)
+            klok.zet(datetime(2099, 1, 1, 10, 0).astimezone())
+            for _ in range(80):
+                licentie.status(self.o, PUBLIEK)
+            klok.zet(datetime(2026, 12, 4, 10, 0).astimezone())
+            lic = licentie.status(self.o, PUBLIEK)
+            self.assertEqual(lic.reden, "verlopen")
+            self.assertIn("je krijgt een nieuwe sleutel", licentie.uitleg(lic))
+            for oud in (sleutel(), sleutel(id="ouder", van="2026-08-01")):     # dezelfde of een oudere: niets gewonnen
+                self.assertEqual(licentie.bewaar(self.o, oud, PUBLIEK).reden, "verlopen")
+            self.assertTrue(licentie.bewaar(self.o, sleutel(id="nieuw", van="2026-12-03"), PUBLIEK).geldig)
+            self.assertTrue(licentie.status(self.o, PUBLIEK).geldig)
+
+    def test_de_melding(self):
+        zeg = lambda dag: licentie.melding(licentie.controleer(sleutel(), dag, PUBLIEK))   # noqa: E731
+        self.assertEqual(zeg(date(2027, 7, 31)), "")
+        self.assertEqual(zeg(date(2027, 8, 30)), "De licentie loopt af op 31/08/2027 (nog 1 dag).")
+        self.assertEqual(zeg(date(2027, 9, 3)), "De licentie liep af op 31/08/2027. Oefenen kan nog tot en met 14/09/2027.")
+        self.assertEqual(zeg(date(2027, 9, 15)), "")
 
     def test_rare_datum_in_de_opslag(self):
         with mock.patch.object(licentie, "ACTIEF", True):

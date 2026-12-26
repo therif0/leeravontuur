@@ -76,7 +76,7 @@ programma om een licentie vraagt.
 
 **Mag ik de demo tonen op een computer waar een kind op oefent?** Ja. De demo raakt de echte gegevens niet aan.
 
-**Wat als mijn licentie afloopt?** Je krijgt 30 dagen vooraf een melding. Daarna kan het kind niet verder oefenen met zijn eigen account, maar er wordt
+**Wat als mijn licentie afloopt?** Je krijgt 30 dagen vooraf een melding, en na de einddatum kan je kind nog 14 dagen oefenen. Daarna kan het kind niet verder oefenen met zijn eigen account, maar er wordt
 niets gewist: de rapporten blijven te bekijken en te exporteren. Met een nieuwe sleutel gaat het verder waar het stopte.
 
 **Mag ik Zevenmijl in mijn klas of praktijk gebruiken?** Niet met een gewone licentie: die is voor thuis. Wil je het op school, in een praktijk of in een bedrijf

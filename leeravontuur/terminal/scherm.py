@@ -23,6 +23,7 @@ TAB = 9
 BACKSPACE = (curses.KEY_BACKSPACE, 127, 8)
 ESC = 27
 NIETS = -1
+PLAKTIJD = 1000  # ms: zo lang na een regeleinde kan de volgende regel van een geplakte tekst nog komen
 MELDEN = curses.KEY_F12  # overal: een opmerking met wat er op het scherm staat (kern/feedback.py)
 HULP = curses.KEY_F1  # de hulp-toets (tip, hulp, spiekbrief). Niet ?: dat typt het kind in zijn klad (#14, 0.21.7)
 TAAL = curses.KEY_F4  # Frans (#180): de vraag in het Frans of in het Nederlands (de schakelaar, ook de knop NL/FR)
@@ -944,14 +945,16 @@ class Scherm:
 
     @deelscherm
     def invoer(self, kruimel, vraag, start="", max_lengte=20, verborgen=False, uitleg=(), cijfers=False,
-               vrij=False, breedte=None):
+               vrij=False, breedte=None, volledig=None):
         """Eén regel tekst laten typen (bv. een naam of wachtwoord). Geeft de tekst of None bij Esc.
 
         verborgen = toon bolletjes in plaats van de tekens; cijfers = alleen cijfers (pincode);
         vrij = alle tekens (ook leestekens), bv. voor een opmerking; breedte = zo breed is het vak (standaard
-        max_lengte): een langere tekst schuift, het einde blijft zichtbaar (bv. een licentiesleutel).
+        max_lengte): een langere tekst schuift, het einde blijft zichtbaar (bv. een licentiesleutel);
+        volledig = een functie die zegt of deze tekst af is, voor iets langs dat je plakt: zolang ze False geeft en er meteen tekst volgt, was
+        Enter een regeleinde in het geplakte stuk. Is ze af, dan valt de rest van het geplakte stuk weg.
         """
-        buf = start
+        buf, volgende = start, None
         breedte = breedte or max_lengte
         knoppen = [("Enter", "ok", ENTER_TOETS), ("Esc", "terug", ESC)]
         while True:
@@ -964,11 +967,18 @@ class Scherm:
             for i, regel in enumerate(uitleg):
                 self.put(8 + i, 4, regel, "dim")
             self.cursor(True, 6, 5 + len(zicht))
-            k = self.toets()
+            k, volgende = self.toets() if volgende is None else volgende, None
             if k == ESC:
                 self.cursor(False)
                 return None
+            if k in ENTER and buf and volledig and not volledig(buf):
+                volgende = self.toets(PLAKTIJD)
+                if volgende in ENTER or teken_van(volgende) is not None:
+                    continue
             if k in ENTER:
+                if volledig:
+                    with contextlib.suppress(curses.error):   # zonder echte terminal (de tests) is er niets weg te gooien
+                        curses.flushinp()
                 self.cursor(False)
                 return buf.strip()
             ch = teken_van(k)

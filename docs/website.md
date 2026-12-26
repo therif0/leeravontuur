@@ -61,6 +61,7 @@ Pas te gebruiken als de versie uitgebracht is.
   van het kind blijft bewaard.
 - **1.72.0** De licentie: een sleutel plak je één keer, zonder internet. Zonder sleutel is er de demo, die niets bewaart. Alleen voor thuis; school, praktijk of
   bedrijf: mailen.
+- **1.76.1** De veelgestelde vragen: na de einddatum van de licentie kan een kind nog 14 dagen oefenen.
 - **1.72.1** De hulp: iets melden met F12. Op Windows gaat de map open met de zip al aangeduid.
 - **1.73.0** Linux heeft ook een startvenster: `sh zevenmijl-linux.sh`, en vanaf dan het menu van de computer. De zin dat Linux-gebruikers moeten mailen, mag weg
   zodra er een download voor Linux is.

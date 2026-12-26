@@ -10,6 +10,7 @@ from ...kern import (feedback, foutlog, instellingen, klok, leerjaren, licentie,
                      wachtwoord, winkeltijd)
 from ...kern import gebruikslog as GL
 from ...kern import niet_geleerd as NG
+from ...kern import onboarding as OB
 from ...kern import voor_jou as VJ
 from ...kern import voorstel as VS
 from ...kern.frans import uit_het_hoofd as UH
@@ -88,6 +89,9 @@ class Ouderdeel:
             return False
         if not opgeslagen and self.app.demo:   # niets te beschermen: meteen tonen wat de volwassene ziet
             return True
+        if not opgeslagen and self.app.lic.geldig and OB.nodig(self.o):   # Esc = later: de volwassene stelt het hier alsnog in
+            from .onboarding import eerste_start
+            return eerste_start(self.app)
         if not opgeslagen:
             return self.nieuw_wachtwoord(eerste=True)
         for poging in range(3):
@@ -271,7 +275,7 @@ class Ouderdeel:
             if self.app.demo:
                 info.append(NIETS_BEWAARD)
             elif lic.bijna_op:
-                info.append(f"! De licentie loopt af op {licentie._datum(lic.tot)} (nog {met_eenheid(lic.dagen_over, 'dagen')}).")
+                info.append("! " + licentie.melding(lic))
             k = self.s.menu(KR, "Ouder/leraar", [(label, uitleg) for label, uitleg, _ in keuzes], info=info)
             if k is None or keuzes[k][2] is None:
                 return
@@ -297,8 +301,8 @@ class Ouderdeel:
                                        {ord("s"): "s", ord("S"): "s", ("sleutel",): "s", ESC: None, ("terug",): None})
             if keuze is None:
                 return
-            tekst = self.s.invoer(kr + ["Sleutel"], "Plak de licentiesleutel en druk Enter:", max_lengte=600,
-                                  breedte=70, vrij=True, uitleg=["De sleutel is lang: plak ze in één keer."])
+            tekst = self.s.invoer(kr + ["Sleutel"], "Plak de licentiesleutel en druk Enter:", max_lengte=1000, volledig=licentie.volledig,
+                                  breedte=70, vrij=True, uitleg=["Plak ze in één keer. Meer regels, of tekst errond, is geen probleem."])
             if not tekst:
                 continue
             nieuw = licentie.bewaar(self.o, tekst)

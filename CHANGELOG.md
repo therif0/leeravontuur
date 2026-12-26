@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.76.1 — De licentie zonder verrassingen
+- **Een sleutel plakken lukt nu ook uit een mail:** op meer regels, met `>` ervoor, tussen aanhalingstekens of met tekst errond.
+- **Een computer met een verkeerde datum** maakt je licentie niet meer ongeldig. Klopt de datum niet, dan zegt het programma wat de computer denkt.
+- **De licentie loopt af?** Vanaf 30 dagen vooraf staat dat nu ook bij *Wie ben jij?*, niet alleen in het deel ouder/leraar. Na de einddatum kan je kind nog
+  14 dagen verder oefenen, zodat je tijd hebt voor een nieuwe sleutel.
+- **De eerste start uitgesteld met `Esc`?** Open je daarna *Ouder/leraar*, dan stel je alles alsnog in één keer in.
+- Bij de eerste start kan je niet meer kinderen toevoegen dan je licentie toelaat. Later kon dat al niet.
+
 ## 1.76.0 — Kiezen met één klik
 - **Waar je uit een paar antwoorden kiest, staan die nu onder het antwoordvak.** Klik erop, of kies met de pijlen ← en →, en druk op *Enter*. Typen kan nog altijd.
 - Dat is zo bij **<, = en >** (ook ≤ en ≥), bij **ja of nee**, bij de **soorten hoeken** (scherp, recht, stomp …) en bij Spelling (**ei of ij**, **d of t**).

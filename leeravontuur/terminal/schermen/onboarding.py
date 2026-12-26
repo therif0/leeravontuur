@@ -17,7 +17,7 @@ def _lees(app, kr, regels, knoppen, toetsen):
 def eerste_start(app):
     """De eerste start: voor een nieuwe installatie en voor een bestaande die ze nog niet deed. Geeft True als ze
     helemaal doorlopen werd; False = later (Esc, of het wachtwoord niet gekend): bij de volgende start komt ze terug."""
-    from .kinderen import nieuw_kind
+    from .kinderen import nieuw_kind, vol
     from .ouder import Ouderdeel
     opslag = app.opslag
     bestaand = opslag.kinderen()
@@ -47,8 +47,9 @@ def eerste_start(app):
     namen = [kind.naam for kind in bestaand]
     while True:
         if namen:
+            m = vol(app, opslag.kinderen())
             nog = app.s.menu(KR + ["Kinderen"], f"Wie oefent: {', '.join(namen)}.",
-                             [(w["nog"], ""), ("Klaar", "naar Wie ben jij?")], start=1)
+                             [(w["nog"], ""), ("Klaar", "naar Wie ben jij?")], start=1, grijs={0: m} if m else None)
             if nog != 0:
                 break
         kind = nieuw_kind(app, door_volwassene=True)
