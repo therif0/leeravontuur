@@ -139,6 +139,17 @@ class TestWissen(unittest.TestCase):
             self.assertEqual(klaar.returncode, 0, klaar.stderr)
 
 
+class TestZonderVenster(unittest.TestCase):
+    def test_zonder_lettertypen_komt_de_tekst(self):
+        """Een Linux zonder één lettertype: tkinter opent wel, maar elk venster met tekst crasht."""
+        for fout in (None, RuntimeError("failed to allocate font")):
+            tk = mock.MagicMock()
+            tk.font.nametofont.return_value.actual.side_effect = fout
+            with mock.patch.dict(sys.modules, {"tkinter": tk, "tkinter.font": tk.font}), mock.patch.dict(os.environ, {"DISPLAY": ":1"}):
+                self.assertIs(startvenster._tkinter(), None if fout else tk)
+            tk.Tk.return_value.destroy.assert_called_once()
+
+
 class TestLinux(unittest.TestCase):
     """Het startvenster op Linux: kern/startkeuze.py, venster/linux.py en de tekst van venster/startvenster.py. Het echte venster, een echte terminal en 2
     echte accounts: tools/startvenster_linux.py (op GitHub op 5 soorten Linux)."""

@@ -191,7 +191,12 @@ def _tkinter():
         return None
     try:
         import tkinter as tk
-        tk.Tk().destroy()
+        from tkinter import font
+        w = tk.Tk()
+        try:
+            font.nametofont("TkDefaultFont", root=w).actual("family")    # zonder één lettertype op de computer kan er geen venster komen
+        finally:
+            w.destroy()
         return tk
     except Exception:  # noqa: BLE001 (niet geïnstalleerd, of het scherm wil niet: dan de tekst)
         return None
