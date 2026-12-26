@@ -16,5 +16,7 @@ Een klein venster dat Zevenmijl start in een terminal van de juiste maat. Een ou
 - Een nieuwe instelling: alleen in `startvenster.json`. De eerste keuze is de aanbevolen, zonder argumenten (`tests/test_startvenster.py`).
 - Is Windows Terminal 1.17 of nieuwer er, dan opent het die in de juiste maat. Anders het klassieke venster (`--venster 120x40`).
 - **Als beheerder geopend** toont het alleen het stuk over het wachtwoord. Oefenen kan dan niet: dat zou de gegevens van een andere gebruiker openen.
-- **Linux, later:** een venster dat hetzelfde `startvenster.json` leest.
+- **Linux** (1.73.0): `sh zevenmijl-linux.sh` zonder argumenten. `kern/startkeuze.py` (de keuzes en de ini), `venster/startvenster.py` (het venster met tkinter,
+  of dezelfde keuzes als tekst) en `venster/linux.py` (welke terminal, en het menu van de computer). Met `sudo` alleen het wachtwoord: `kern/beheerder.py`
+  gaat dan verder als de eigenaar van de gegevens. Bewijs: `tools/startvenster_linux.py`, op GitHub op 5 soorten Linux (`tools/startvenster_distros.sh`).
 - Zonder Windows kijken: `mcs` en `mono` (met `xvfb-run`) bouwen en tekenen het venster ook op Linux, met `Zevenmijl.exe --proef MAP`.

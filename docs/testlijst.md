@@ -3,7 +3,14 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.72.1.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.73.0.
+
+## 0aj. Nieuw in 1.73.0: het startvenster op Linux (± 10 minuten, op je eigen Linux)
+- [ ] Open een terminal in de map en doe `sh zevenmijl-linux.sh`. Is het venster scherp en mooi? Staat Zevenmijl daarna in het menu, met de laars?
+- [ ] Klik in het menu op Zevenmijl, en op *Start*: is het venster groot genoeg, en werken de muis, de kleuren en de klok?
+- [ ] Werken *Toetsen*, *Ouder of leraar* en de keuzes onder *Geavanceerd*?
+- [ ] **Wachtwoord wissen** (alleen als je een nieuw wilt kiezen): sluit Zevenmijl en doe `sudo sh zevenmijl-linux.sh`. Vraagt Zevenmijl daarna een nieuw
+  wachtwoord, en is al het werk er nog?
 
 ## 0ai. Nieuw in 1.72.1: het pakje (± 2 minuten, op een echte Windows-computer)
 - [ ] **F12**, een opmerking, en dan Ouder/leraar › Opmerkingen › `V`. Gaat de verkenner open met de zip aangeduid, vóór de mail? Staat hij in de Documenten die

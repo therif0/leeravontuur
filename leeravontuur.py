@@ -26,7 +26,7 @@ except ImportError:
     if sys.platform == "win32":
         print("Doe eerst (één keer):   py -m pip install -r requirements.txt")
     else:
-        print("Doe eerst (één keer):   python3 -m pip install -r requirements.txt")
+        print("Installeer (één keer) het pakket python3-curses met het programma voor software van je computer.")
     sys.exit(1)
 
 from leeravontuur.__main__ import main  # noqa: E402

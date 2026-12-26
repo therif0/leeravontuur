@@ -89,6 +89,9 @@ jobs:
         run: |
           python leeravontuur.py --versie
           python oefeningen.py --versie
+      - name: Startvenster op 5 soorten Linux
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.14'
+        run: tools/startvenster_distros.sh
 
   windows:
     name: Windows

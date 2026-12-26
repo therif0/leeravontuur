@@ -9,7 +9,7 @@ Zevenmijl is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot he
 **Wiskunde**, **Taal** en **Frans** volgens de Vlaamse leerplannen, in rust: geen reclame, geen filmpjes, geen
 internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenster dat je ook met de muis bedient.
 
-**Versie 1.72.1.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
+**Versie 1.73.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
 
 ## In het kort
 | | |
@@ -132,9 +132,9 @@ git clone https://github.com/therif0/Zevenmijl.git
 cd Zevenmijl
 ./zevenmijl-linux.sh
 ```
-Een snelkoppeling in het startmenu maken (eenmalig): `python3 leeravontuur.py --snelkoppeling`. De toetsen starten met
-`./zevenmijl-toetsen-linux.sh`. De wijzerklok gebruikt tkinter; installeer het zo nodig met `sudo apt install python3-tk` (Ubuntu, Debian) of
-`sudo dnf install python3-tkinter` (Fedora). Zonder tkinter tekent het programma de klok zelf.
+Het startvenster gaat open. Vanaf dan staat Zevenmijl ook in het menu van je computer, bij Onderwijs: een klik volstaat. Het startvenster en de wijzerklok
+gebruiken tkinter; installeer het zo nodig met `sudo apt install python3-tk` (Ubuntu, Debian) of `sudo dnf install python3-tkinter` (Fedora). Zonder tkinter
+staan de keuzes als tekst in de terminal, en tekent het programma de klok zelf.
 
 ### Goed om te weten
 - De terminal moet **UTF-8** en liefst **256 kleuren** aankunnen; elke terminal van vandaag kan dat. Welke kleuren jouw terminal heeft, maakt niet uit: is ze
@@ -144,7 +144,7 @@ Een snelkoppeling in het startmenu maken (eenmalig): `python3 leeravontuur.py --
 - Bijwerken: met een kopie van git haalt het startbestand (`zevenmijl-win.bat` of `zevenmijl-linux.sh`) bij elke start zelf de nieuwste versie op.
   Met de zip: pak de nieuwe zip uit. De gegevens van de kinderen blijven bewaard.
 - **Vroeger Leeravontuur:** tot versie 1.51.0 heette het programma zo. Alles wat bewaard is, blijft. Start voortaan met
-  `zevenmijl-win.bat` of `zevenmijl-linux.sh`, en maak op Linux de snelkoppeling in het startmenu opnieuw met `--snelkoppeling`.
+  `zevenmijl-win.bat` of `zevenmijl-linux.sh`.
 - Opties bij het starten (kleurenblindheid, hoog contrast, zonder muis …): `python3 leeravontuur.py --help` of de
   [startargumenten](docs/handleiding/startargumenten.md).
 
@@ -152,7 +152,9 @@ Een snelkoppeling in het startmenu maken (eenmalig): `python3 leeravontuur.py --
 **Windows (met `Zevenmijl.exe`):** rechtermuisknop op `Zevenmijl.exe` › *Als administrator uitvoeren* › *Wis het wachtwoord*. Al de gegevens blijven.
 Start Zevenmijl daarna gewoon, en kies bij Ouder/leraar een nieuw wachtwoord.
 
-**Linux, of als dat niet lukt:**
+**Linux:** open een terminal in de map van Zevenmijl en doe `sudo sh zevenmijl-linux.sh`. Kies de gebruiker van je kind. Al de gegevens blijven.
+
+**Als dat niet lukt:**
 ```bash
 python3 leeravontuur.py --wachtwoord-vergeten
 ```

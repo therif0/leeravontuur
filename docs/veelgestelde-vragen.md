@@ -51,7 +51,7 @@ dat in één keer voor alle kinderen (*Ouder/leraar › Kinderen › Voor een kl
 programma gesloten is.
 
 **Ik ben het wachtwoord vergeten.** Op Windows wis je het zelf: klik met de rechtermuisknop op Zevenmijl, kies *Als administrator uitvoeren* en dan *Wis het
-wachtwoord*. Op Linux start je met `--wachtwoord-vergeten` en mail je de vraagcode naar hallo@zevenmijl.be. De gegevens blijven bewaard. Zie
+wachtwoord*. Op Linux open je een terminal in de map van Zevenmijl en doe je `sudo sh zevenmijl-linux.sh`. De gegevens blijven bewaard. Zie
 [Problemen oplossen](handleiding/problemen-oplossen.md).
 
 **Ik denk dat het programma fout is.** Druk F12 nadat het antwoord nagekeken is en kies *Er klopt iets niet*. Je ziet dan hoe het programma rekent.
