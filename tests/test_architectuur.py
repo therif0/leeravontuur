@@ -1,5 +1,6 @@
 """Bewaakt de afspraken uit CLAUDE.md: kleuren alleen via het thema, tkinter alleen in venster/. De kern: test_pr_lus.py."""
 
+import ast
 import re
 import unittest
 from pathlib import Path
@@ -33,6 +34,19 @@ class TestArchitectuur(unittest.TestCase):
                 tekst = pad.read_text(encoding="utf-8")
                 self.assertIsNone(re.search(r"color_pair|COLOR_|init_pair", tekst),
                                   "gebruik een rol uit thema.py in plaats van een kleur")
+
+
+class TestVangnetten(unittest.TestCase):
+    def test_een_scherm_slikt_nooit_een_fout_in(self):
+        """Een scherm mag altijd openen, maar een onverwachte fout komt in het logboek: anders vindt niemand ze. Alleen de melding "Oeps" zelf
+        (App.oeps) staat na het logboek."""
+        stil = []
+        for pad in sorted((PAKKET / "terminal").rglob("*.py")):
+            for n in ast.walk(ast.parse(pad.read_text(encoding="utf-8"))):
+                if isinstance(n, ast.ExceptHandler) and (n.type is None or ast.unparse(n.type) in ("Exception", "BaseException")):
+                    if not re.search(r"\braise\b|foutlog\.schrijf|\.oeps\(", ast.unparse(n)):
+                        stil.append(pad.name)
+        self.assertEqual(stil, ["app.py"])
 
 
 class TestThemas(unittest.TestCase):

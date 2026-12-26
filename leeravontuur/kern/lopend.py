@@ -84,6 +84,7 @@ class Stand:
         self.leerstof = data.get("leerstof")                       # de stap van de leerstof toen de vraag begon (kern/vervagen.py)
         self.fouten = int(data.get("fouten") or 0)                 # zo vaak liep het programma vast in deze vraag
         self.gewijzigd = str(data.get("gewijzigd") or "")
+        self.nieuwe = not self.gewijzigd       # nog nooit bewaard
         self.open = True
 
     @property
@@ -113,8 +114,14 @@ class Stand:
         self.gewijzigd = klok.iso()
         velden = ("naam", "modus", "totaal", "begin", "volledig", "in_een_keer", "antwoorden", "boekingen", "op_rij",
                   "sessies", "toetsen", "tijd", "plaatswaarden", "blad", "leerstof", "fouten", "gewijzigd")
-        self.opslag.zet_algemeen(self.sleutel(STAND), json.dumps({v: getattr(self, v) for v in velden},
-                                                                 ensure_ascii=False))
+        self.opslag.zet_algemeen(self.sleutel(STAND), json.dumps({v: getattr(self, v) for v in velden}, ensure_ascii=False), self._mag_nieuw)
+        self.nieuwe = False
+
+    @property
+    def _mag_nieuw(self):
+        """Een reeks die een 2de venster intussen afmaakte (en uitbetaalde), komt nooit terug. Raakte er eerder iets niet bewaard, dan is ze
+        misschien daarom weg, en komt ze er wel weer bij."""
+        return self.nieuwe or self.opslag.iets_kwijt
 
     def wis(self):
         """False als de reeks er al niet meer was (afgemaakt in een 2de venster)."""
@@ -195,7 +202,7 @@ class Lopend(Stand):
         self.opslag.zet_algemeen(self.sleutel(VRAGEN), json.dumps(
             {"kader": pak(self.kader), "onderwerpen": [onderwerp_data(o) for o in soorten], "vragen": rij,
              "items": [[i["vaardigheid"], i["onderwerp"]] for i in self.items] if self.items else None},
-            ensure_ascii=False))
+            ensure_ascii=False), self._mag_nieuw)
 
     @classmethod
     def laad(cls, stand):

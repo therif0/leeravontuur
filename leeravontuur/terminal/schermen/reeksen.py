@@ -2,7 +2,7 @@
 alle plaatsen vol zijn. Eén weg terug voor elke reeks: open_weer maakt het juiste scherm en speelt ze af."""
 
 from ... import NAAM as HOOFD
-from ...kern import lopend
+from ...kern import foutlog, lopend
 from ...kern.getal import met_eenheid
 from ..kladblad import kort
 from ..scherm import ENTER, ESC
@@ -16,7 +16,8 @@ def open_van(app):
         alle = lopend.open_reeksen(app.opslag, app.kind.id)
         dicht = app.dichte_vaardigheden()
         return [st for st in alle if not dicht & lopend.vaardigheden(st)] if dicht else alle
-    except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
+    except Exception as e:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
+        foutlog.schrijf("lopende reeksen", e)
         return []
 
 

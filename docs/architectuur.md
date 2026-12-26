@@ -101,7 +101,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     `LEERAVONTUUR_AAP_RONDES=15`. In de CI krijgt elke run nieuwe zaadjes (`tests/ci.py`); naspelen met `LEERAVONTUUR_AAP_BEGIN`, het getal staat in de log.
 - Instellingen staan per kind in de databank. Startargumenten (`--kleurenblind` …) gelden voor die sessie
   en worden niet bewaard (`App.voorrang`).
-- Tijd altijd via `kern/klok.py` (tests zetten de klok vast).
+- Tijd altijd via `kern/klok.py` (tests zetten de klok vast). Een bewaard tijdstip kan in de toekomst liggen, als de klok van de computer ooit voorliep: wie er
+  verder mee telt, gebruikt `klok.niet_later` of laat het niet meetellen.
+- Een scherm vangt een onverwachte fout alleen op als ze ook in het logboek komt (`foutlog.schrijf`; bewaakt door `tests/test_architectuur.py`).
 - **De naam:** `NAAM` in `leeravontuur/__init__.py`, en nergens anders (`tests/test_oude_naam.py`). Tot 1.51.0 heette het programma Leeravontuur. Wat
   je niet ziet, houdt de oude naam, want anders raakt iemand zijn werk kwijt:
 

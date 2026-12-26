@@ -160,6 +160,24 @@ class TestDatabank(TempData):
         self.assertTrue(list(Path(self.tmp.name).glob("leeravontuur.db.beschadigd-*")))
         o.sluit()
 
+    def test_schade_op_een_willekeurige_plaats(self):
+        """Soms geeft Python dan de fout (UnicodeDecodeError, een versie die geen getal is), en niet SQLite. Openen lukt altijd."""
+        self.met_mila()
+        heel, rng = self.pad().read_bytes(), random.Random(5)
+        for n in range(200):
+            stuk = bytearray(heel)
+            for _ in range(40):
+                stuk[rng.randrange(len(stuk))] = rng.randrange(256)
+            self.pad().write_bytes(stuk)
+            with self.subTest(n=n):
+                Opslag.open(self.pad()).con.close()
+        self.pad().write_bytes(heel)
+        con = sqlite3.connect(self.pad())
+        con.execute("DELETE FROM schema")
+        con.commit()
+        con.close()
+        self.assertEqual(self.namen()[0], ["Mila"])
+
     def met_mila(self):
         o = Opslag.open(self.pad())
         o.nieuw_kind("Mila", "5")

@@ -12,6 +12,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import avatar as A
+from . import klok
 from .getal import met_eenheid, telt
 from .leerjaren import LEERJAREN
 
@@ -160,7 +161,14 @@ def voortgang(opslag, kind_id, bezit):
 
 
 def onderweg(opslag, kind_id):
-    return [b for b in opslag.bezit(kind_id) if not b["geleverd"]]
+    """De pakjes die nog moeten komen. Liep de klok voor toen het kind het kocht, dan telt het vanaf nu: anders komt het pas aan na die datum."""
+    uit = [b for b in opslag.bezit(kind_id) if not b["geleverd"]]
+    for b in uit:
+        gekocht = klok.niet_later(b["gekocht"])
+        if gekocht != b["gekocht"]:
+            opslag.zet_gekocht(kind_id, b["laag"], b["sleutel"], gekocht)
+            b["gekocht"] = gekocht
+    return uit
 
 
 def lever_pakjes(opslag, kind_id):

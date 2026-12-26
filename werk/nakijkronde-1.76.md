@@ -3,7 +3,7 @@
 **Status:** in aanbouw (de ontwikkelaar: "actie", 26/12). Een buitenstaander las en testte 1.76.0; Claude deed de bevindingen na. 3 versies na elkaar, daarna de release.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 1.76.1, branch `licentie-zeker`. Daarna 1.76.2 en 1.77.0, elk op de vorige gestapeld.
+- **Nu:** 1.76.1 (`licentie-zeker`, PR 379) en 1.76.2 (`bewaren-zeker`) zijn gebouwd en wachten op groene tests. Daarna 1.77.0 (`sommen-zeker`), erop gestapeld.
 - **Wacht op de ontwikkelaar:** niets. Na 1.77.0: de testlijst op een echte Windows-computer, en de release.
 - **Bewijs:** per versie een test bij elke bevinding, de volledige suite, de PR-lus en de schermen bekeken.
 - **Valkuilen:** de repo is openbaar: hier staat wat er gemaakt wordt, niet hoe iemand er misbruik van kan maken.
@@ -19,6 +19,6 @@
 ## Fasen
 - [x] **1.76.1 · de licentie en het wachtwoord:** een sleutel plakken uit een mail, een klok die verkeerd staat, de melding en het uitstel, de grens bij de eerste start,
   *Ouder/leraar* na *later*.
-- [ ] **1.76.2 · bewaren en de klok:** pakjes en toetsen met een klok die voorliep, een reeks met 2 vensters, een beschadigd bestand, fouten in het logboek, het wissen van
+- [x] **1.76.2 · bewaren en de klok:** pakjes en toetsen met een klok die voorliep, een reeks met 2 vensters, een beschadigd bestand, fouten in het logboek, het wissen van
   het wachtwoord op Linux, en 2 gaten in de tests.
 - [ ] **1.77.0 · de oefeningen:** *Optellen en aftrekken*, de tip bij *Formules*, en de opmerkingen per oefening die kloppen.

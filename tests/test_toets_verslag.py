@@ -13,7 +13,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
-from leeravontuur.kern import klok, onboarding, rapporten, wachtwoord
+from leeravontuur.kern import catalogus, klok, onboarding, rapporten, wachtwoord
 from leeravontuur.kern import punten as P
 from leeravontuur.kern.opslag import Opslag
 from leeravontuur.kern.toetsen import afname as AF
@@ -123,6 +123,19 @@ class HetResultaat(Basis):
         self.assertEqual((ses["start"][:10], ses["einde"][:10]), ("2027-01-12", "2027-01-12"))
         self.assertTrue(self.opslag.herhaalbak(self.mila.id))
         self.assertEqual({i["vaardigheid"] for i in self.opslag.herhaalbak(self.mila.id)}, {OPTELLEN})
+
+    def test_wat_niet_juist_was_komt_in_de_herhaalbak(self):
+        """Elk apart: fout, half en leeg. Wat juist was, of door de leraar juist gerekend, komt er niet in."""
+        for hoe, opties in (("fout", {"fout": (6,)}), ("half", {"fout": (6,)}), ("leeg", {"leeg": (6,)}), ("juist", {}), ("verbeterd", {"fout": (6,)})):
+            with self.subTest(hoe=hoe):
+                kind = self.opslag.nieuw_kind(f"Kind {hoe}", "5")
+                r = self.maak(self.publiceer(), kind=kind, **opties)
+                if hoe in ("half", "verbeterd"):
+                    r.verbeter(6, RS.HALF if hoe == "half" else RS.GOED, "x")
+                r.geef_vrij()
+                v = dict((n, v) for n, (_, v) in r.toets.vragen)[6]
+                verwacht = [] if hoe in ("juist", "verbeterd") else [(OPTELLEN, catalogus.ONDERWERPEN[OPTELLEN].onderwerp(v))]
+                self.assertEqual([(i["vaardigheid"], i["onderwerp"]) for i in self.opslag.herhaalbak(kind.id)], verwacht)
 
     def test_daarna_in_het_gewone_rapport(self):
         """Een vrijgegeven toets staat in het rapport van die dag, met haar eigen manier van oefenen."""

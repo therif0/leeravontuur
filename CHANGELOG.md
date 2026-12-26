@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.76.2 — Bewaren, ook als er iets raars gebeurt
+- **Een pakje uit de winkel komt altijd aan**, ook als de datum van de computer verkeerd stond toen je kind het kocht.
+- **Een toets die onderbroken werd terwijl de datum verkeerd stond**, houdt de onderwerpen niet langer dicht dan afgesproken.
+- **Een reeks die al af is, blijft af**, ook met Zevenmijl in 2 vensters open.
+- **Een beschadigd bestand:** in een paar zeldzame gevallen startte het programma niet meer. Nu komt ook dan de laatste goede reservekopie terug.
+- Gaat er iets mis bij een voorstel of een rapport, dan staat dat voortaan in het foutenlogboek. Het scherm blijft gewoon werken.
+
 ## 1.76.1 — De licentie zonder verrassingen
 - **Een sleutel plakken lukt nu ook uit een mail:** op meer regels, met `>` ervoor, tussen aanhalingstekens of met tekst errond.
 - **Een computer met een verkeerde datum** maakt je licentie niet meer ongeldig. Klopt de datum niet, dan zegt het programma wat de computer denkt.

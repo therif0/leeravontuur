@@ -141,6 +141,9 @@ class TestWissen(unittest.TestCase):
         for wie, mag in ((0, True), (1000, False)):
             with mock.patch.object(os, "geteuid", return_value=wie):
                 self.assertEqual(beheerder.is_beheerder(), mag)
+        for kaart, mag in (("0 0 4294967295", True), ("0 1000 1", False), ("", True)):
+            with mock.patch.object(os, "geteuid", return_value=0), mock.patch.object(Path, "read_text", return_value=kaart):
+                self.assertEqual(beheerder.is_beheerder(), mag)
 
     @unittest.skipIf(os.name == "nt", "alleen Linux")
     def test_op_linux_verder_als_het_kind(self):

@@ -458,7 +458,8 @@ class App:
         ouder/leraar (Opmerkingen); er wordt niets verstuurd. Esc = niets bewaren, terug naar waar je was."""
         try:
             extra = self.s.melden_extra() if self.s.melden_extra else {}
-        except Exception:  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001 (melden moet altijd kunnen)
+            foutlog.schrijf("Melden", e)
             extra = {}
         kr = [*(kruimel or [HOOFD]), "Melden"]
         k = self.s.menu(kr, "Wat wil je zeggen?", [(naam, uitleg) for _, naam, uitleg in feedback.SOORTEN],
@@ -649,7 +650,8 @@ class App:
                     uit[vid] = uit.get(vid, 0) + n
                 return uit
             return IT.check(vakken, self.inst.instap, telling, self.inst.check_later)
-        except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
+        except Exception as e:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
+            foutlog.schrijf("korte check", e)
             return None
 
     def uitdaging(self):
@@ -669,7 +671,8 @@ class App:
                     if (modus != "reeks" or CU.domein_van(o).id not in sterk) and \
                             id_ not in self.inst.niet_geleerd and id_ not in self.toets_dicht():
                         return d, o, "Enter" if modus == "reeks" else CU.TOETS[modus]
-        except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
+        except Exception as e:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
+            foutlog.schrijf("uitdaging", e)
             pass
         return None
 
@@ -709,7 +712,8 @@ class App:
             themas = [(d.id, CU.domein_naam(d), list(ids)) for _, d, ids in (CU.gemengd_themas() if themas is None else themas)]
             return VJ.domeinen(themas, self.opslag.telling_per_vaardigheid(kind.id, sinds), inst.moeilijk,
                                inst.instap)
-        except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
+        except Exception as e:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
+            foutlog.schrijf("Voor jou", e)
             return []
 
     def vak_van_id(self, opslag_id):
@@ -743,7 +747,8 @@ class App:
             vakken = [(v.id, v.label, [d.id for vv, d, _ in gt if vv is v]) for v in CU.VAKKEN]
             jr = VS.jaren(vakken, themas, telling, {v.id: inst.leerjaar_voor(v.id) for v in CU.VAKKEN})
             return niv, jr
-        except Exception:  # noqa: BLE001 (een voorstel mag het deel ouder/leraar nooit breken)
+        except Exception as e:  # noqa: BLE001 (een voorstel mag het deel ouder/leraar nooit breken)
+            foutlog.schrijf("voorstellen voor ouder/leraar", e)
             return [], []
 
     def kruimel_van(self, opslag_id):

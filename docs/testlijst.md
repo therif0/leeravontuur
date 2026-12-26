@@ -3,7 +3,7 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.76.1.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.76.2.
 
 ## 0an. Nieuw in 1.76.1: de licentie (± 10 minuten, op een kopie van de gegevens; ook op een echte Windows-computer)
 - [ ] Mail een sleutel naar jezelf en kopieer ze uit de mail, met een woord ervoor en erachter. Plak ze bij *Licentie* › `S`: staat er *Geldige licentie*? Doe het ook in

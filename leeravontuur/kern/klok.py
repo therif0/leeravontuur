@@ -20,6 +20,11 @@ def iso(tijdstip=None):
     return (tijdstip or nu()).isoformat(timespec="seconds")
 
 
+def niet_later(tekst):
+    """Een bewaard tijdstip, maar nooit later dan nu: de klok van de computer liep toen voor. Wat al voorbij is, blijft letterlijk zo."""
+    return iso() if datetime.fromisoformat(tekst).astimezone() > nu() else tekst
+
+
 def datum(d):
     """Een datum (date, datetime of ISO-tekst) zoals iemand ze leest: 22/12/2026."""
     return (datetime.fromisoformat(d) if isinstance(d, str) else d).strftime("%d/%m/%Y")
