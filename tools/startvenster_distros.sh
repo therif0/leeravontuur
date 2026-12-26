@@ -13,7 +13,7 @@ proef ubuntu ubuntu:24.04 "$apt python3 procps" "$apt python3-tk xvfb xterm" &
 proef debian debian:12 "$apt python3 procps" "$apt python3-tk xvfb xterm" &
 proef fedora fedora:latest "dnf install -y python3 procps-ng util-linux util-linux-script shadow-utils" "dnf install -y python3-tkinter xorg-x11-server-Xvfb xterm" &
 proef arch archlinux:latest "pacman -Syu --noconfirm python procps-ng" "pacman -S --noconfirm tk xorg-server-xvfb xterm ttf-dejavu" &
-proef opensuse opensuse/tumbleweed "zypper -n install python3 python3-curses procps util-linux shadow" "zypper -n install python3-tk xorg-x11-server-Xvfb xterm" &
+proef opensuse opensuse/tumbleweed "zypper -n install python3 python3-curses procps util-linux shadow" "zypper -n install python3-tk xorg-x11-server-Xvfb xterm dejavu-fonts" &
 wait
 fout=0
 for d in ubuntu debian fedora arch opensuse; do
