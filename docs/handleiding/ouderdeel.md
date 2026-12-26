@@ -166,7 +166,7 @@ bij welke vraag. Bij *Er klopt iets niet* staat er ook hoe het programma rekent.
 
 Met **V** maak je van alle nieuwe opmerkingen één **pakje**: `zevenmijl-melding-<datum>.zip` in Documenten/Zevenmijl. Per
 opmerking zitten er een tekst en een afdruk van het scherm in (een `.svg`: ze opent in je browser). De namen van de
-kinderen gaan niet mee: er staat overal *het kind*. De map gaat open; sleep het pakje in een mail naar wie het programma
+kinderen gaan niet mee: er staat overal *het kind*. De map gaat open (op Windows is het pakje al aangeduid); sleep het pakje in een mail naar wie het programma
 maakt. De mail naar **hallo@zevenmijl.be** gaat ook open, als je computer een mailprogramma heeft. Kijk ze na en druk zelf op Verzenden.
 **Opzijzetten** = niet versturen.
 Een verstuurde of opzijgezette opmerking blijft in de lijst staan, maar gaat niet opnieuw mee.

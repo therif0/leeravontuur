@@ -125,7 +125,8 @@ class TestScherm(OuderBasis):
     def versturen(self, o, opent=False):
         """V › Een pakje maken; geeft (scherm, wat er geopend werd, de pakjes)."""
         geopend = []
-        with mock.patch.object(openen, "link", side_effect=lambda doel: geopend.append(doel) or opent):
+        with mock.patch.object(openen, "link", side_effect=lambda doel: geopend.append(doel) or opent), \
+                mock.patch.object(openen, "toon_in_map", side_effect=lambda pad: geopend.append(str(pad)) or opent):
             scherm, _ = self.speel([*self.naar_opmerkingen(), "v", "1", OK, ESC, ESC, ESC], opslag=o)
         return scherm, geopend, sorted(Path(self.docs.name).glob("zevenmijl-melding-*.zip"))
 
@@ -135,7 +136,7 @@ class TestScherm(OuderBasis):
         with zipfile.ZipFile(pad) as z:
             self.assertIn("7 × 8", z.read("melding-1.txt").decode("utf-8"))
         self.assertEqual(len(geopend), 2)
-        self.assertNotIn("mailto", geopend[0])
+        self.assertEqual(geopend[1], str(pad))           # de map als laatste: zo staat ze vooraan
         for stuk in ("Er is nog niets verstuurd", pad.name, "Open de map hierboven.", "Maak een mail naar hallo@zevenmijl.be."):
             self.assertTrue(self.ergens(scherm, stuk), stuk)
         self.assertEqual(o.opmerkingen()[0]["status"], "verstuurd")
@@ -143,9 +144,9 @@ class TestScherm(OuderBasis):
     def test_de_mail_gaat_open_zonder_naam(self):
         o = self.met_opmerking()
         scherm, geopend, (pad,) = self.versturen(o, opent=True)
-        self.assertTrue(geopend[1].startswith("mailto:hallo%40zevenmijl.be?subject="))
-        self.assertIn(pad.name, geopend[1])
-        self.assertNotIn("Lien", geopend[1])
+        self.assertTrue(geopend[0].startswith("mailto:hallo%40zevenmijl.be?subject="))
+        self.assertIn(pad.name, geopend[0])
+        self.assertNotIn("Lien", geopend[0])
         self.assertTrue(self.ergens(scherm, "Je mail gaat ook open."))
 
     def test_een_map_waar_niets_in_kan(self):

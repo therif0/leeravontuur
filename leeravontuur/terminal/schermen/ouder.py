@@ -367,10 +367,10 @@ class Ouderdeel:
     def toon_pakje(self, kr, pad, onderwerp, tekst):
         """Waar het pakje staat en hoe je het mailt. Een mailprogramma kan geen bijlage aannemen van een ander programma: de map en de mail
         gaan open, en het bestand slepen doet de ouder of leraar zelf."""
-        map_open = openen.toon(pad.parent)
         link, _ = feedback.mailto(MAILADRES, onderwerp, f"Bijlage: {pad.name}\n\n{tekst}")
         mail_open = openen.link(link)
-        stappen = ["De map gaat nu open." if map_open else "Open de map hierboven.",
+        map_open = openen.toon_in_map(pad)           # als laatste: zo staat de map vooraan
+        stappen = [f"De map met {pad.name} gaat nu open." if map_open else "Open de map hierboven.",
                    f"Je mail gaat ook open. Lukt dat niet? Mail zelf naar {MAILADRES}." if mail_open else f"Maak een mail naar {MAILADRES}.",
                    f"Sleep {pad.name} in de mail.", "Kijk de mail na en druk op Verzenden."]
         self.s.lezer(kr, [("✔ Het pakje is klaar. Er is nog niets verstuurd.", "goed"), ("", ""), (str(pad), "accent"), ("", ""),
