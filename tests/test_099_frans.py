@@ -8,8 +8,8 @@ Deze tests bewaken dat elk Frans onderwerp met kaartjes op elk niveau genoeg kaa
 import copy
 import random
 import unittest
-from unittest import mock
 
+from hulp import altijd
 from leeravontuur.kern import catalogus as C, leerlijnen as L
 from leeravontuur.kern.frans.woordenschat import woord
 from leeravontuur.kern.kaartjes import Kaartjes
@@ -159,7 +159,7 @@ class TestJijEnU(Basis):
 
     def test_op_het_scherm(self):
         v = self.vraag("s_il_te_plait", "lees_typ")
-        with mock.patch.object(type(self.O), "maak_met", side_effect=lambda p, rng, data=None: copy.deepcopy(v)):
+        with altijd(self.O, lambda p, rng, data=None: copy.deepcopy(v)):
             scherm, _ = self.speel([*naar(self.O.id, "Enter", niveau=OK), *"alstublieft", OK, ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "✔ "))
         self.assertTrue(self.ergens(scherm, "tegen jij zeg je alsjeblieft"))

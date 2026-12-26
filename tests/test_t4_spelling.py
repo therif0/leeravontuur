@@ -6,8 +6,8 @@ import curses
 import random
 import textwrap
 import unittest
-from unittest import mock
 
+from hulp import altijd
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import reeks
 from leeravontuur.kern.taal import spelling as S
@@ -279,8 +279,7 @@ class TestDenkfouten(unittest.TestCase):
 def vaste_zin(o, zin_id, vorm, seed=0):
     """Elke vraag is deze zin in deze vorm (de foutenjager: altijd dezelfde fout)."""
     w = S.woord_van("hl", zin_id)
-    return mock.patch.object(type(o), "maak_met",
-                             side_effect=lambda p, rng, data=None: o.vraag(w, vorm, p, random.Random(seed)))
+    return altijd(o, lambda p, rng, data=None: o.vraag(w, vorm, p, random.Random(seed)))
 
 
 class TestScherm(Basis):

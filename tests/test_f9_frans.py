@@ -7,6 +7,7 @@ import unittest
 from types import SimpleNamespace
 from unittest import mock
 
+from hulp import altijd
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern.frans import lezen as LZ
 from leeravontuur.kern.frans.woordenschat import JAAR_NAAM
@@ -81,7 +82,7 @@ class TestSchermAscii(Basis):
     def test_soeur_niet_sour(self):
         v = gat(FAMILLE, "très")
         with mock.patch.object(SP, "ZONDER_TEKENS", True), \
-                mock.patch.object(type(FAMILLE), "maak_met", side_effect=lambda p, rng, data=None: copy.deepcopy(v)):
+                altijd(FAMILLE, lambda p, rng, data=None: copy.deepcopy(v)):
             scherm, _ = self.speel([*naar(FAMILLE.id, "Enter", niveau=OK), *"tres", OK, ESC, ESC, ESC],
                                    voorrang={"ascii": True})
         self.assertTrue(self.ergens(scherm, "soeur"))
@@ -137,7 +138,7 @@ class TestAsciiOveral(Basis):
         from leeravontuur.kern.frans.zinnen import BOUWEN
         import random
         v = BOUWEN.vraag(next(k for k in BOUWEN.alle() if k["id"] == "devoirs"), random.Random(1))
-        with mock.patch.object(type(BOUWEN), "maak_met", side_effect=lambda p, rng, data=None: copy.deepcopy(v)):
+        with altijd(BOUWEN, lambda p, rng, data=None: copy.deepcopy(v)):
             scherm, _ = self.speel([*naar(BOUWEN.id, "Enter", niveau=OK), ESC, ESC, ESC], voorrang={"ascii": True})
         self.assertTrue(self.ergens(scherm, "soeur"))
         self.assertFalse(self.ergens(scherm, " sour"))
@@ -200,7 +201,7 @@ class TestOeTypen(Basis):
 
     def test_in_het_antwoordvak(self):
         v = gat(FAMILLE, "sœur")
-        with mock.patch.object(type(FAMILLE), "maak_met", side_effect=lambda p, rng, data=None: copy.deepcopy(v)):
+        with altijd(FAMILLE, lambda p, rng, data=None: copy.deepcopy(v)):
             scherm, _ = self.speel([*naar(FAMILLE.id, "Enter", niveau=OK), *"soeur", OK, ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "[?].   sœur  "))   # het vak toont sœur terwijl je typt
         self.assertTrue(self.ergens(scherm, "✔ "))   # juist (de lof zelf is willekeurig)
@@ -232,10 +233,10 @@ class TestMerci(Basis):
 
     def test_op_het_scherm(self):
         v = self.v
-        with mock.patch.object(type(self.O), "maak_met", side_effect=lambda p, rng, data=None: copy.deepcopy(v)):
+        with altijd(self.O, lambda p, rng, data=None: copy.deepcopy(v)):
             scherm, _ = self.speel([*naar(self.O.id, "Enter", niveau=OK), *"dankje", OK, ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "Dank je en dank u schrijf je los"))
-        with mock.patch.object(type(self.O), "maak_met", side_effect=lambda p, rng, data=None: copy.deepcopy(v)):
+        with altijd(self.O, lambda p, rng, data=None: copy.deepcopy(v)):
             scherm, _ = self.speel([*naar(self.O.id, "Enter", niveau=OK), *"dank u", OK, ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "✔ "))
 

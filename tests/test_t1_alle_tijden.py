@@ -3,8 +3,8 @@ het nakijken, de denkfouten, de uitleg en het scherm."""
 
 import random
 import unittest
-from unittest import mock
 
+from hulp import altijd
 from leeravontuur.kern import catalogus  # noqa: F401
 from leeravontuur.kern import leerlijnen
 from leeravontuur.kern.taal import alle_tijden as A
@@ -117,7 +117,7 @@ def vaste_vraag(groep):
 
     def maak(p, rng, data=None):
         return echt(p, random.Random(5), {"onderwerp": groep})
-    return mock.patch.object(A.AlleTijden, "maak_met", side_effect=maak)
+    return altijd(A.AlleTijden, maak)
 
 
 class TestScherm(Basis):

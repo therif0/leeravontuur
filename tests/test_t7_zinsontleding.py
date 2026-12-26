@@ -3,8 +3,8 @@
 import curses
 import random
 import unittest
-from unittest import mock
 
+from hulp import altijd
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import kaartjes as KA
 from leeravontuur.kern import leerlijnen
@@ -195,7 +195,7 @@ class TestPunt(unittest.TestCase):
 
 
 def vaste_vraag(o, v):
-    return mock.patch.object(type(o), "maak_met", side_effect=lambda p, rng, data=None: v)
+    return altijd(o, lambda p, rng, data=None: v)
 
 
 def zet_goed(items, juist):

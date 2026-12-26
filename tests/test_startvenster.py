@@ -146,7 +146,7 @@ class TestWissen(unittest.TestCase):
     def test_op_linux_verder_als_het_kind(self):
         """Met sudo gaat het wissen verder als de eigenaar van de gegevens, in deze volgorde: na setuid mag de rest niet meer."""
         gedaan = []
-        van = mock.Mock(**{"stat.return_value": mock.Mock(st_uid=1001, st_gid=1002)})
+        van = mock.Mock(**{"lstat.return_value": mock.Mock(st_uid=1001, st_gid=1002)})
         with mock.patch.object(os, "geteuid", return_value=0), mock.patch.object(os, "setgroups", lambda g: gedaan.append(g)), \
                 mock.patch.object(os, "setgid", gedaan.append), mock.patch.object(os, "setuid", gedaan.append):
             beheerder._word_eigenaar(van)

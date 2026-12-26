@@ -8,6 +8,7 @@ import random
 import unittest
 from unittest import mock
 
+from hulp import altijd
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import leerlijnen
 from leeravontuur.kern.frans import cultuur as FC
@@ -237,7 +238,7 @@ class TestEigenTekst(Schoon):
 class TestScherm(Basis, Schoon):
     def speel_vast(self, o, maak, toetsen, **opties):
         v = maak()   # vooraf: maak() gebruikt zelf maak_met
-        with mock.patch.object(type(o), "maak_met", side_effect=lambda p, rng, data=None: copy.deepcopy(v)):
+        with altijd(o, lambda p, rng, data=None: copy.deepcopy(v)):
             scherm, app = self.speel([*naar(o.id, "Enter", niveau=OK), *toetsen, ESC, ESC, ESC], **opties)
         for b in scherm.beelden:
             for regel in b.splitlines():

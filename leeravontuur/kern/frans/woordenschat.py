@@ -226,13 +226,12 @@ class Woorden(Onderwerp):
     def andere(self, w, rng, aantal=3, max_leerjaar=6, past=None):
         """Foute keuzes uit hetzelfde thema: dezelfde soort (een zn bij een zn), een andere betekenis, niet apart.
         past(x): een extra voorwaarde (de zin met een gat: het woord moet in de zin passen)."""
-        eigen = juiste_nl(w)
+        eigen, frans, zn = juiste_nl(w), juiste_frans(w), is_zn(w)
 
         def kan(x):
-            return (x["id"] != w["id"] and is_zn(x) == is_zn(w) and not eigen & juiste_nl(x)
-                    and not any(A.gelijk(x["fr"], y, False) for y in juiste_frans(w))
+            return (x["id"] != w["id"] and is_zn(x) == zn and (past is None or past(x))
                     and x["id"] not in w.get("apart", ()) and w["id"] not in x.get("apart", ())
-                    and (past is None or past(x)))
+                    and not eigen & juiste_nl(x) and not any(A.gelijk(x["fr"], y, False) for y in frans))
         pool = [x for x in woorden(self.thema) if kan(x)]
         binnen = [x for x in pool if x["leerjaar"] <= max_leerjaar]   # niet boven het niveau (anders te makkelijk)
         if len(binnen) >= aantal:

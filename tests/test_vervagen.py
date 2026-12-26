@@ -14,6 +14,7 @@ try:
 except ImportError:
     from test_schermen import ESC, OK, Basis, hm, naar
 
+from hulp import altijd
 from leeravontuur.kern import catalogus, les, lopend, rapporten, reeks
 from leeravontuur.kern import vervagen as V
 from leeravontuur.kern.leerjaren import LEERJAREN
@@ -211,7 +212,7 @@ class TestScherm(Basis):
         o = self.opslag(("Test", "5", opties or {}))
         if stap:
             self.zet_stap(o, stap)
-        with mock.patch.object(type(SPLITSEN), "maak_met", side_effect=lambda p, rng, data=None: deel()):
+        with altijd(SPLITSEN, lambda p, rng, data=None: deel()):
             scherm, app = self.speel([*naar(MENU, "Enter", niveau=OK), *toetsen, ESC, ESC, ESC], opslag=o)
         antwoorden = [a for a in app.opslag.recente_antwoorden(app.kind.id, SPLITSEN.id, 5) if a["vraag"] != "x"]
         return scherm, [json.loads(a["extra"] or "{}") for a in antwoorden], o
@@ -297,7 +298,7 @@ class TestScherm(Basis):
         o = self.opslag(("Test", "5"))
         kind = o.kinderen()[0]
         self.zet_stap(o, G_)
-        with mock.patch.object(type(SPLITSEN), "maak_met", side_effect=lambda p, rng, data=None: deel()):
+        with altijd(SPLITSEN, lambda p, rng, data=None: deel()):
             stop = [ESC, curses.KEY_LEFT, OK]
             self.speel([*naar(MENU, "Enter", niveau=OK), *self.KLAD, *"13", OK, OK, *"70:7", *stop], opslag=o)
             self.assertEqual(lopend.open_reeksen(o, kind.id)[0].leerstof, S_)

@@ -12,6 +12,7 @@ try:
 except ImportError:
     from test_schermen import ESC, OK, Basis, hm, naar
 
+from hulp import altijd
 from leeravontuur.kern import catalogus, les as L
 from leeravontuur.kern import vervagen as V
 from leeravontuur.kern.leerjaren import LEERJAREN
@@ -193,7 +194,7 @@ class TestScherm(Basis):
                 "x", "x", "1", True, extra={"ls_soort": "pje", "ls_stap": stap}, leerjaar="5")
             p = SP.VERKLEINWOORD.parameters("5")
             w = next(x for x in SP.VERKLEINWOORD.woorden(p) if x["woord"] == "raam")
-            with mock.patch.object(type(SP.VERKLEINWOORD), "maak_met", side_effect=lambda p, rng, data=None: SP.VERKLEINWOORD.vraag(w, "typ", p, rng)):
+            with altijd(SP.VERKLEINWOORD, lambda p, rng, data=None: SP.VERKLEINWOORD.vraag(w, "typ", p, rng)):
                 scherm, app = self.speel([*naar(SP.VERKLEINWOORD), *"raampje", OK, ESC, ESC, ESC], opslag=o)
             beeld = next(b for b in scherm.beelden if "de raam" in b or "het raam →" in b)
             self.assertIn(wel, beeld, stap)

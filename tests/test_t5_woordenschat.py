@@ -8,6 +8,7 @@ import unittest
 from collections import Counter
 from unittest import mock
 
+from hulp import altijd
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import kaartjes as KA
 from leeravontuur.kern import leerlijnen
@@ -262,7 +263,7 @@ class TestDenkfouten(unittest.TestCase):
 def vast_kaartje(o, id_):
     """Elke vraag van de reeks is dit kaartje (de keuzes altijd in dezelfde volgorde)."""
     k = o.kaartje(id_)
-    return mock.patch.object(type(o), "maak_met", side_effect=lambda p, rng, data=None: o.vraag(k, random.Random(0)))
+    return altijd(o, lambda p, rng, data=None: o.vraag(k, random.Random(0)))
 
 
 class TestScherm(Basis):

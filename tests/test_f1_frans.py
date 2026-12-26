@@ -7,6 +7,7 @@ import re
 import unittest
 from unittest import mock
 
+from hulp import altijd
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import leerlijnen
 from leeravontuur.kern.frans import accenten as A
@@ -33,7 +34,7 @@ def vast_woord(id_, vorm, seed=0):
     """Elke vraag van de reeks is dit woord in deze vorm."""
     w = W.woord(id_)
     o = W.WOORDEN[w["thema"]]
-    return mock.patch.object(type(o), "maak_met", side_effect=lambda p, rng, data=None: o.vraag(w, vorm,
+    return altijd(o, lambda p, rng, data=None: o.vraag(w, vorm,
                                                                                                 random.Random(seed)))
 
 

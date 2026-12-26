@@ -333,11 +333,13 @@ class Onderwerp:
                 return jaar
         return leerjaar
 
+    pogingen = 400   # zo vaak zoekt maak naar een vraag die het kind niet net zag
+
     def maak(self, leerjaar, vermijd=(), gewichten=None, rng=random, data=None, p=None):
         leerjaar = self.jaar_voor(leerjaar)
         p = p or self.parameters(leerjaar)
         laatste = None
-        for poging in range(400):
+        for _ in range(self.pogingen):
             v = self.maak_met(p, rng, data or (self.kies_onderwerp(gewichten, p, rng) if gewichten else None))
             v.leerjaar = leerjaar
             v.gestapeld = self.gestapeld

@@ -1,6 +1,9 @@
 """Hulpjes voor de schermtests, op één plaats (E3, 0.43.3): een tekst zoeken in een beeld zoals je hem leest, de plek
 van een tekst, het beeld van een vraag. Geen tests: unittest neemt dit bestand niet mee (het begint niet met test_)."""
 
+import contextlib
+from unittest import mock
+
 from leeravontuur.kern import licentie
 
 # de tests oefenen zonder sleutel: niemand kan er hier een maken met de echte geheime sleutel. test_licentie*.py zetten de licenties weer aan
@@ -48,3 +51,12 @@ def vraagbeeld(scherm, tekst="┤ Vraag 1 van 10 ├"):
 def laatste(scherm, tekst):
     """Het laatste beeld waarin tekst staat."""
     return next(b for b in reversed(scherm.beelden) if tekst in b)
+
+
+@contextlib.contextmanager
+def altijd(onderwerp, maak):
+    """Elke vraag van dit onderwerp (of zijn klasse) komt van maak(p, rng, data=None). Is dat telkens dezelfde, dan zoekt het programma anders bij elke
+    vraag 400 keer naar een andere: hier neemt het meteen de eerste."""
+    soort = onderwerp if isinstance(onderwerp, type) else type(onderwerp)
+    with mock.patch.object(soort, "maak_met", side_effect=maak) as m, mock.patch.object(soort, "pogingen", 1):
+        yield m

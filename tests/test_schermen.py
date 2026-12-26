@@ -7,6 +7,7 @@ import unittest
 from unittest import mock
 
 
+from hulp import altijd
 from leeravontuur import NAAM
 from leeravontuur.kern import lopend
 from leeravontuur.kern.instellingen import Instellingen
@@ -128,7 +129,7 @@ class Basis(unittest.TestCase):
 
     def speel_vast(self, o, maak, toetsen, **opties):
         """Een reeks van onderwerp o waarin elke vraag `maak()` is. Geeft (nepscherm, de laatste antwoorden)."""
-        with mock.patch.object(type(o), "maak_met", side_effect=lambda p, rng, data=None: maak()):
+        with altijd(o, lambda p, rng, data=None: maak()):
             scherm, app = self.speel([*naar(o.id, "Enter", niveau=OK), *toetsen, ESC, ESC, ESC], **opties)
         return scherm, app.opslag.recente_antwoorden(app.kind.id, o.id, 5)
 
