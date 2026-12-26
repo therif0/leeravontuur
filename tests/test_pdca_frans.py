@@ -2,6 +2,7 @@
 
 import random
 import unittest
+from decimal import Decimal
 
 from leeravontuur.kern import catalogus  # noqa: F401  (alle onderwerpen laden)
 from leeravontuur.kern.leerjaren import LEERJAREN
@@ -48,11 +49,12 @@ class TestGetalHintPerOnderwerp(unittest.TestCase):
                 self.assertEqual(hint_voor(v), HINTS["getal_komma"], vid)
 
     def test_zelfde_hint_voor_elke_vraag_van_een_onderwerp(self):
-        """Niet per vraag: anders verklapt de hint of het antwoord een kommagetal is."""
+        """Niet per vraag: anders verklapt de hint of het antwoord een kommagetal is. Alleen als het antwoord zelf 0,25 is, staat er
+        een ander kommagetal als voorbeeld."""
         rng = random.Random(3)
-        hints = {hint_voor(v) for v in (ONDERWERPEN["wiskunde.hoofdrekenen.plusmin"].maak("5", rng=rng)
-                                         for _ in range(60)) if v.invoer == "getal"}
-        self.assertEqual(hints, {HINTS["getal_komma"]})
+        hints = {(v.antwoord == Decimal("0.25"), hint_voor(v)) for v in (ONDERWERPEN["wiskunde.hoofdrekenen.plusmin"].maak("5", rng=rng)
+                                                                        for _ in range(2000)) if v.invoer == "getal"}
+        self.assertEqual(hints, {(False, HINTS["getal_komma"]), (True, HINTS["getal_komma"].replace("0,25", "0,35"))})
 
     def test_hangt_af_van_het_leerjaar(self):
         o, rng = ONDERWERPEN["wiskunde.hoofdrekenen.plusmin"], random.Random(4)
