@@ -464,7 +464,8 @@ class Ouderdeel:
             inst = self.o.instellingen_van(kind.id)
             return (VJ.rapport_regels(self.app.voor_jou(kind, inst), kind.naam)
                     + NG.rapport_regels(inst.niet_geleerd, kind.naam, curriculum.geleerd_namen()))
-        except Exception:  # noqa: BLE001 (het rapport moet altijd openen)
+        except Exception as e:  # noqa: BLE001 (het rapport moet altijd openen)
+            foutlog.schrijf("Rapporten: wat het kind zegt en wat het programma meet", e)
             return []
 
     def exporteer(self, r):

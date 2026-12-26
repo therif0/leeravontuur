@@ -15,6 +15,7 @@ from . import afname as AF
 ANDERE = "andere"
 REDENEN = ("klas voorbereiden", "te laat", "ziek geweest", "technisch probleem", ANDERE)
 REDENEN_PAUZE = ("toilet", "even rust", ANDERE)
+KLOK_VOOR = timedelta(days=1)   # ligt het laatste teken van leven verder dan dit in de toekomst, dan liep de klok voor: het telt niet
 OPEN_NA = timedelta(days=7)     # zo lang na het laatste teken van leven blijven Leerstof en de onderwerpen dicht
 MELDING_BIJ = 5                 # minuten: één rustige melding
 SLIEP = 30                      # seconden zonder dat het programma liep: de computer sliep, dat telt niet als toetstijd
@@ -69,7 +70,7 @@ def onderbroken(opslag, kind_id, nu=None):
     for _, tekst in opslag.algemeen_met(f"{AF.AFNAME}:{kind_id}:"):
         try:
             d = json.loads(tekst)
-            if d["staat"] == AF.BEZIG and (nu or klok.nu()) - datetime.fromisoformat(d["leven"]) < OPEN_NA:
+            if d["staat"] == AF.BEZIG and -KLOK_VOOR < (nu or klok.nu()) - datetime.fromisoformat(d["leven"]) < OPEN_NA:
                 uit += [tuple(o) for o in d["onderwerpen"]]
         except (ValueError, KeyError, TypeError):   # vreemde gegevens houden niets dicht
             continue

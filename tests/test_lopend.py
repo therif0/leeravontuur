@@ -109,6 +109,20 @@ class TestDePot(MetKind):
         self.assertEqual(lopend.open_reeksen(self.o, self.kind), [])
         self.assertEqual(self.o.algemeen_met("reeks:") + self.o.algemeen_met("stand:"), [])
 
+    def test_een_2de_venster_haalt_een_betaalde_reeks_niet_terug(self):
+        een = self.nieuw()
+        self.antwoord(een)
+        twee = lopend.Lopend.laad(lopend.open_reeksen(self.o, self.kind)[0])
+        for _ in range(9):
+            self.antwoord(een)
+        saldo = self.o.punten_saldo(self.kind)
+        for _ in range(9):
+            self.antwoord(twee)
+            self.assertEqual(self.o.algemeen_met("reeks:") + self.o.algemeen_met("stand:"), [])
+        twee.bewaar_vragen()
+        self.assertEqual(self.o.algemeen_met("reeks:"), [])
+        self.assertEqual(self.o.punten_saldo(self.kind), saldo)
+
     def test_in_een_keer(self):
         """Zelf stoppen kost enkel de bonus van 5; de bonus voor een reeks zonder fout blijft mogelijk."""
         r = self.nieuw()

@@ -2,9 +2,11 @@ import curses
 import random
 import re
 import unittest
+from datetime import datetime, timedelta
 from unittest import mock
 
 from leeravontuur.kern import avatar as A
+from leeravontuur.kern import klok
 from leeravontuur.kern import winkel as W
 from leeravontuur.kern.opslag import Opslag
 
@@ -41,6 +43,38 @@ class TestCatalogus(unittest.TestCase):
         self.assertEqual(sorted(lagen), sorted(A.LAGEN))
         self.assertLessEqual(len(W.CATEGORIEEN), 10)
         self.assertTrue(all(i.prijs == 0 for i in W.catalogus("vorm") if i.sleutel == "vierkant"))
+
+
+class TestPakje(unittest.TestCase):
+    def setUp(self):
+        self.addCleanup(klok.zet, None)
+        self.nu = datetime(2026, 12, 4, 10, 0).astimezone()
+        self.o = Opslag()
+        self.kind = self.o.nieuw_kind("Test", "5").id
+        self.item = next(i for i in W.catalogus() if i.prijs)
+
+    def oefen(self, n):
+        ses = self.o.start_sessie(self.kind, "reeks", "x", "5")
+        for i in range(n):
+            self.o.bewaar_antwoord(ses, self.kind, "x", "5", "reeks", str(i), "1 + 1", "2", True)
+
+    def test_de_klok_liep_voor_bij_het_kopen(self):
+        klok.zet(self.nu + timedelta(days=365))
+        W.koop(self.o, self.kind, self.item, 1, False)
+        klok.zet(self.nu)
+        self.assertEqual(W.lever_pakjes(self.o, self.kind), [])      # vanaf nu telt het
+        klok.zet(self.nu + timedelta(minutes=5))
+        self.oefen(9)
+        self.assertEqual(W.lever_pakjes(self.o, self.kind), [])
+        self.oefen(1)
+        self.assertEqual(W.lever_pakjes(self.o, self.kind), [self.item])
+
+    def test_een_gewone_aankoop_houdt_haar_tijd(self):
+        klok.zet(self.nu)
+        W.koop(self.o, self.kind, self.item, 1, False)
+        gekocht = self.o.bezit(self.kind)[0]["gekocht"]
+        klok.zet(self.nu + timedelta(days=3))
+        self.assertEqual(W.onderweg(self.o, self.kind)[0]["gekocht"], gekocht)
 
 
 class TestChallenge(unittest.TestCase):

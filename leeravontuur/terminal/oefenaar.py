@@ -12,7 +12,7 @@ from decimal import Decimal
 from types import SimpleNamespace
 
 from ..kern import avatar as A
-from ..kern import badges, dagboek, herhaling, leerjaren, licht, lopend, reeks, selectie
+from ..kern import badges, dagboek, foutlog, herhaling, leerjaren, licht, lopend, reeks, selectie
 from ..kern import punten as P
 from ..kern import vervagen as VV
 from ..kern.frans import taalniveau as FT
@@ -377,7 +377,8 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
         """Hoe het programma aan het antwoord komt, als gewone regels (F12 › Er klopt iets niet)."""
         try:
             return [r[0] if isinstance(r, tuple) else str(r) for r in self.uitwerking(o, v) or []]
-        except Exception:  # noqa: BLE001 (melden mag een oefening nooit stoppen)
+        except Exception as e:  # noqa: BLE001 (melden mag een oefening nooit stoppen)
+            foutlog.schrijf(f"Melden: {v.sleutel}", e)
             return []
 
     @staticmethod

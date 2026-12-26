@@ -6,6 +6,7 @@ gewoon programma op een beheerdersaccount telt niet mee: Windows moet er echt to
 
 import os
 import sys
+from pathlib import Path
 
 from .. import NAAM
 from . import herstel, slot
@@ -27,7 +28,7 @@ _GEVRAAGD = 2    # TokenElevationTypeFull: Windows vroeg toestemming
 def is_beheerder():
     """Kreeg dit programma de rechten van een beheerder: op Windows na de vraag om toestemming, op Linux met sudo?"""
     if sys.platform != "win32":
-        return os.geteuid() == 0
+        return os.geteuid() == 0 and _echte_root()
     import ctypes
     from ctypes import wintypes
     kernel, adv = ctypes.WinDLL("kernel32"), ctypes.WinDLL("advapi32")
@@ -42,6 +43,15 @@ def is_beheerder():
         return bool(adv.GetTokenInformation(greep, 18, ctypes.byref(soort), 4, ctypes.byref(lengte))) and soort.value == _GEVRAAGD   # 18 = het soort rechten
     finally:
         kernel.CloseHandle(greep)
+
+
+def _echte_root():
+    """Is nummer 0 ook buiten dit programma de beheerder?"""
+    try:
+        binnen, buiten, _ = Path("/proc/self/uid_map").read_text(encoding="utf-8").split()[:3]
+    except (OSError, ValueError):      # een ander systeem dan Linux
+        return True
+    return binnen == buiten == "0"
 
 
 def _word_eigenaar(bestand):

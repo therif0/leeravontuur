@@ -8,7 +8,7 @@ import time
 from dataclasses import dataclass
 
 from ..kern import bladeren as BL
-from ..kern import schermmaat
+from ..kern import foutlog, schermmaat
 from ..kern import werkwijze as W
 from ..kern.taal import spelling as SP
 from . import tekens, thema, vak
@@ -383,8 +383,8 @@ class Scherm:
                 self.melder(regels, kruimel, beeld)
         except (TerugNaar, Vergrendeld, TijdOp):
             raise
-        except Exception:  # noqa: BLE001 (melden mag een oefening nooit stoppen)
-            pass
+        except Exception as e:  # noqa: BLE001 (melden mag een oefening nooit stoppen)
+            foutlog.schrijf("Melden", e)
         finally:
             self._meldt = False
             duur = 0 if self.in_toets else time.monotonic() - begin

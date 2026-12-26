@@ -178,8 +178,13 @@ class Kind:
     leerjaar: str
 
 
+ONLEESBAAR = (sqlite3.Error, UnicodeDecodeError)   # zit de schade in een naam in de databank, dan geeft Python de fout, niet SQLite
+
+
 def _beschadigd(fout):
     """Is dit een beschadigd bestand (en niet bv. een vergrendelde databank)?"""
+    if not isinstance(fout, sqlite3.Error):
+        return True
     if isinstance(fout, sqlite3.OperationalError):
         return False
     tekst = str(fout).lower()
@@ -198,7 +203,7 @@ def _goed(pad):
                 con.execute("SELECT 1 FROM kinderen LIMIT 1").fetchone() is not None
         finally:
             con.close()
-    except (OSError, TypeError, sqlite3.Error):
+    except (OSError, TypeError, *ONLEESBAAR):
         return False
 
 
@@ -303,7 +308,7 @@ class Opslag:
                 else:
                     opslag = cls(pad)
                     opslag.controleer()
-            except sqlite3.DatabaseError as e:
+            except ONLEESBAAR as e:
                 if not _beschadigd(e):
                     raise
                 opslag = cls._herstel(pad)
@@ -319,7 +324,11 @@ class Opslag:
 
     def controleer(self):
         """Geeft een sqlite3.DatabaseError als het bestand beschadigd is."""
-        uitslag = self.con.execute("PRAGMA quick_check").fetchone()[0]
+        try:
+            uitslag = self.con.execute("PRAGMA quick_check").fetchone()[0]
+        except ONLEESBAAR:
+            self.con.close()
+            raise
         if uitslag != "ok":
             self.con.close()
             raise sqlite3.DatabaseError(f"database disk image is malformed ({uitslag})")
@@ -404,6 +413,8 @@ class Opslag:
             c.execute("INSERT INTO schema VALUES (0)")
             c.commit()
         huidig = self.versie
+        if not isinstance(huidig, int) or (not huidig and c.execute("SELECT 1 FROM sqlite_master WHERE name = 'kinderen'").fetchone()):
+            raise sqlite3.DatabaseError("malformed (de versie)")   # er staan gegevens in, maar niet van welke versie
         if huidig > len(MIGRATIES):
             raise OpslagFout("de databank is van een nieuwere versie van het programma")
         if 0 < huidig < len(MIGRATIES):  # een bestaande databank wordt omgezet: eerst een kopie
@@ -486,7 +497,7 @@ class Opslag:
         self.leest = True
         try:
             return self.con.execute(sql, waarden).fetchall()
-        except sqlite3.Error as e:
+        except (sqlite3.Error, UnicodeDecodeError) as e:
             self.leest = False
             self.probleem = f"Lezen uit de databank lukte niet ({e})."
             return []
@@ -509,7 +520,11 @@ class Opslag:
         rij = self._een("SELECT waarde FROM algemeen WHERE sleutel = ?", (sleutel,))
         return rij[0] if rij else standaard
 
-    def zet_algemeen(self, sleutel, waarde):
+    def zet_algemeen(self, sleutel, waarde, nieuw=True):
+        """nieuw=False: alleen als het er nog staat. Wat een 2de venster intussen wegdeed, komt dan niet terug."""
+        if not nieuw:
+            self._schrijf("UPDATE algemeen SET waarde = ? WHERE sleutel = ?", (waarde, sleutel))
+            return
         self._schrijf("INSERT INTO algemeen (sleutel, waarde) VALUES (?, ?) "
                       "ON CONFLICT(sleutel) DO UPDATE SET waarde = excluded.waarde", (sleutel, waarde))
 
@@ -842,6 +857,9 @@ class Opslag:
                       (kind_id, laag, sleutel, klok.iso(), int(prijs), int(bool(geleverd)),
                        json.dumps(levering) if levering else None,
                        None if challenge_juist is None else int(bool(challenge_juist))))
+
+    def zet_gekocht(self, kind_id, laag, sleutel, tijdstip):
+        self._schrijf("UPDATE bezit SET gekocht = ? WHERE kind_id = ? AND laag = ? AND sleutel = ?", (tijdstip, kind_id, laag, sleutel))
 
     def lever(self, kind_id, laag, sleutel):
         self._schrijf("UPDATE bezit SET geleverd = 1 WHERE kind_id = ? AND laag = ? AND sleutel = ?",

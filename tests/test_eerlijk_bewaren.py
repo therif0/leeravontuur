@@ -68,6 +68,22 @@ class TestOpslag(Basis):
             o.punten_bij(kind, 1, "a")
         self.assertTrue(o.bewaart)
 
+    def test_een_blok_in_een_blok_is_ook_samen(self):
+        """Lukt het binnenste blok niet, dan komt er niets van het buitenste, ook niet als iemand de fout opvangt."""
+        o = self.opslag(("Test", "5"))
+        with o.samen():
+            o.zet_algemeen("a", "1")
+            try:
+                with o.samen():
+                    o.zet_algemeen("b", "2")
+                    raise ValueError
+            except ValueError:
+                pass
+            o.zet_algemeen("c", "3")
+        self.assertEqual([o.algemeen(x) for x in "abc"], [None] * 3)
+        o.zet_algemeen("d", "4")
+        self.assertEqual(o.algemeen("d"), "4")
+
     def test_alleen_in_het_geheugen(self):
         with mock.patch("leeravontuur.kern.opslag._beschadigd", return_value=False):
             (pad := Path(self.tmp.name) / "leeravontuur.db").write_bytes(b"kapot" * 99)

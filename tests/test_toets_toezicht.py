@@ -406,6 +406,14 @@ class ZolangDeToetsNietAfIs(Toezicht):
         self.assertFalse(app.toets_dicht())
         self.assertEqual(self.afname.staat, AF.BEZIG)   # de toets zelf blijft onderbroken
 
+    def test_een_klok_die_voorliep_houdt_niets_dicht(self):
+        nu = klok.nu()
+        for dagen, dicht in ((-400, False), (-6, True), (0, True), (2, False), (400, False)):
+            with self.subTest(dagen=dagen):
+                for sleutel, tekst in self.opslag.algemeen_met(f"{AF.AFNAME}:{self.kind.id}:"):
+                    self.opslag.zet_algemeen(sleutel, json.dumps({**json.loads(tekst), "leven": (nu + timedelta(days=dagen)).isoformat()}))
+                self.assertEqual(bool(TZ.onderbroken(self.opslag, self.kind.id, nu)), dicht)
+
     def test_open_na_het_inleveren(self):
         self.speel(["\n", *WW, "4", "2", "\n"])
         app = self.app_nu()
