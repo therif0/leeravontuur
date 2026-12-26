@@ -20,8 +20,8 @@ from leeravontuur.kern.taal import spelling as SP
 from leeravontuur.terminal.scherm import HULP
 from leeravontuur.terminal.schermen import les as schermles
 
-# Werkwoordspelling: tests/test_les_werkwoorden.py; hoofdletters en leestekens (een zin): tests/test_les_zinnen.py
-REGELS = [o for o in catalogus.ONDERWERPEN.values() if o.les and isinstance(o, SP.Spelling) and not o.alleen_zin]
+# ei/ij en au/ou: tests/test_les_onthouden.py; Werkwoordspelling: tests/test_les_werkwoorden.py; hoofdletters en leestekens (een zin): tests/test_les_zinnen.py
+REGELS = [o for o in catalogus.ONDERWERPEN.values() if o.steun and isinstance(o, SP.Spelling) and not o.alleen_zin]
 
 
 def alle_voorbeelden():
@@ -120,7 +120,7 @@ class TestScherm(Basis):
     def test_het_menu_toont_elk_blad_een_keer(self):
         scherm, _ = self.speel(self.LES)
         self.assertEqual(scherm.laatste.count("Meervoud"), 1)
-        self.assertIn("8. Leenwoorden", scherm.laatste)
+        self.assertIn("9. Leenwoorden", scherm.laatste)
         scherm, _ = self.speel([*self.LES, "2"])
         self.assertIn("Alles op 1 blad", scherm.laatste)
         self.assertIn("Met -pje", scherm.laatste)

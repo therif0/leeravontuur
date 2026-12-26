@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.71.0 — Onthouden wat geen regel heeft
+- **Nieuw in Leerstof, met *Kijk* en *Probeer*:** *ei/ij, au/ou*, *Sterke werkwoorden*, *Synoniemen en tegenstellingen* en *Uitdrukkingen en spreekwoorden*. Hier is geen regel: je onthoudt het. Je kijkt naar 4 dingen, zegt ze hardop, bedekt ze, en vult ze dan zelf in.
+- Sterke werkwoorden met dezelfde klank komen samen: *blijven – bleef*, *schrijven – schreef*.
+- De leerstof naast zo'n vraag blijft zoals ze was: ze gaat niet stap voor stap dicht.
+- Zo heeft nu elk onderwerp van Wiskunde en Taal waar het past, een uitleg om te bekijken en zelf te proberen.
+
 ## 1.70.0 — Kijk en Probeer bij tekeningen en vraagstukken
 - **Nieuw in Leerstof, met *Kijk* en *Probeer*:** *Breuken zien*, *Honderdveld*, *De klok*, *Meten in het echt*, *Tabellen en grafieken*, *Kans*, *Sorteren en logica*, *Oppervlakte en omtrek*, *Hoeken*, *Schatkaart*, *Spiegelen* en *Figuren*. De klok, de grafiek of het rooster staat naast de stappen, en je leest ze stap voor stap af.
 - **Ook bij *Vraagstukken*:** *Oplossen*, *Speurneus* en *Schatten en controleren*. Je zoekt eerst wat er gevraagd wordt en wat je moet doen, en rekent pas dan.

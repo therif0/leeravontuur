@@ -9,7 +9,7 @@ Zevenmijl is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot he
 **Wiskunde**, **Taal** en **Frans** volgens de Vlaamse leerplannen, in rust: geen reclame, geen filmpjes, geen
 internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenster dat je ook met de muis bedient.
 
-**Versie 1.70.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
+**Versie 1.71.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
 
 ## In het kort
 | | |
@@ -112,15 +112,15 @@ Bij de eerste start stelt een ouder of leraar het programma in (± 2 minuten): e
 zegt daarna zelf wat het moeilijk vindt.
 
 ### Windows (het eenvoudigst)
-Download de zip met `Zevenmijl.exe` bij de [laatste release](https://github.com/therif0/leeravontuur/releases/latest),
+Download de zip met `Zevenmijl.exe` bij de [laatste release](https://github.com/therif0/Zevenmijl/releases/latest),
 pak de hele zip uit, start `Zevenmijl.exe` en klik op *Start*. Python is niet nodig.
 
 ### Windows met Python
 1. Installeer **Python 3.10 of nieuwer** via [python.org](https://www.python.org/downloads/) of de Microsoft Store.
 2. Open **Windows Terminal** en doe:
 ```bat
-git clone https://github.com/therif0/leeravontuur.git
-cd leeravontuur
+git clone https://github.com/therif0/Zevenmijl.git
+cd Zevenmijl
 py -m pip install -r requirements.txt
 py leeravontuur.py
 ```
@@ -128,8 +128,8 @@ Daarna start je het ook met een **dubbelklik op `zevenmijl-win.bat`**, en de toe
 
 ### Linux
 ```bash
-git clone https://github.com/therif0/leeravontuur.git
-cd leeravontuur
+git clone https://github.com/therif0/Zevenmijl.git
+cd Zevenmijl
 ./zevenmijl-linux.sh
 ```
 Een snelkoppeling in het startmenu maken (eenmalig): `python3 leeravontuur.py --snelkoppeling`. De toetsen starten met

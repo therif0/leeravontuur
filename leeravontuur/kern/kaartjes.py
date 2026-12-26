@@ -21,6 +21,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from . import onthouden_les as OL
 from .modellen import Ordenlijst, juiste_opties, meerkeuze, orden_tekst
 from .onderwerp import Onderwerp, Vraag
 from .werkwijze import met_punt
@@ -64,6 +65,7 @@ def _letter_met_teken(tekst):
 
 
 normaal = SP.normaal
+MEESTE_LES = 104    # zo breed zijn een rij van een les en haar uitleg samen
 TEKEN = "/"   # tussen de stukken van een volgorde (orden)
 
 
@@ -102,6 +104,32 @@ class Kaartjes(Onderwerp):
         groepen = [f"{self.prefix}/{k['id']}" for k in ks]
         w = [gewichten.get(g, 1.0) * self.gewicht(k, p) for g, k in zip(groepen, ks)]
         return {"onderwerp": rng.choices(groepen, weights=w, k=1)[0]}
+
+    # ---- Kijk en Probeer bij wat je onthoudt (kern/onthouden_les.py) -----------------
+    def les_parameters(self, p, soort):
+        return {**p, "soorten": [soort]}
+
+    def les_regel(self, k):
+        """(wat er vooraan staat, wat erbij hoort, uitleg) van dit kaartje, of een Regel om te typen."""
+        raise NotImplementedError
+
+    def les_past(self, a, b):
+        """Mogen deze twee kaartjes samen in een rijtje?"""
+        return True
+
+    def _les_samen(self, a, b):
+        """Passen deze twee samen: elk zijn eigen antwoord, en de zin erbij nog op 2 regels naast het langste antwoord?"""
+        x, y = self.les_regel(a), self.les_regel(b)
+        if not isinstance(x, tuple):
+            return a is b or x.tekst != y.tekst
+        plaats = MEESTE_LES - max(len(x[0]), len(y[0])) - max(len(x[1]), len(y[1]))
+        return max(len(x[2]), len(y[2])) + 12 <= 2 * plaats and (a is b or x[1] != y[1] and self.les_past(a, b))
+
+    def les_regels(self, v, p):
+        eerste, groep = self.kaartje(v.data["id"]), self.kaartjes(self.les_parameters(p, v.data["soort"]))
+        rij = OL.rijtje(eerste, groep, self._les_samen) if self._les_samen(eerste, eerste) else []
+        regels = [self.les_regel(k) for k in rij]
+        return OL.les(OL.kiezen(regels) if regels and isinstance(regels[0], tuple) else regels)
 
     # ---- de vraag ------------------------------------------------------------------
     def tekst(self, k):
