@@ -26,7 +26,7 @@ ALTIJD_MAXIMUM = (
     "requirements.txt", "tests/ci.py", "tests/ci_niveau.py",
     ".github/", "tools/")
 ZONDER_TEST = ("werk/",)   # geen enkele test leest deze map
-LOSSE_DOCUMENTEN = ("README.md", "CHANGELOG.md", "CLAUDE.md", "LICENSE")
+LOSSE_DOCUMENTEN = ("README.md", "LEESMIJ.txt", "CHANGELOG.md", "CLAUDE.md", "LICENSE")
 
 # de jobs van tests.yml die bij een niveau moeten slagen
 JOBS = {GEEN: (), DOCUMENTEN: ("documenten",), NORMAAL: ("tests", "windows"), MAXIMUM: ("tests", "windows", "aapjes")}

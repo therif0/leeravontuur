@@ -15,6 +15,7 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 - ***Welk getal hoort er niet bij?*** heeft nog maar één goed antwoord, ook voor wie aan een andere tafel denkt.
 - ***Breuk en kommagetal*** heeft in het 4de leerjaar ook honderdsten (37/100 = 0,37). Zo komt er in een reeks geen vraag meer terug.
 - ***Zinsdelen* en *Zin bouwen*:** dezelfde persoon komt niet meer twee keer in een zin.
+- **In de zip zit nu een korte `LEESMIJ.txt`** voor de ouder: starten, de sleutel plakken, de demo, bijwerken en hulp. En er is een zip voor Linux.
 
 ## 1.76.2 — Bewaren, ook als er iets raars gebeurt
 - **Een pakje uit de winkel komt altijd aan**, ook als de datum van de computer verkeerd stond toen je kind het kocht.

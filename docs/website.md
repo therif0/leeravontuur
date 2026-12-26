@@ -29,7 +29,8 @@ Kijk na of de versie iets verandert dat op de website staat. Zo ja: een regel er
    ontwikkelaar, in één blok om te kopiëren. Is er niets veranderd, dan vraagt de prompt alleen het nieuwe nummer en de datum.
 2. De ontwikkelaar geeft de prompt aan Claude Design en krijgt de zip terug.
 3. Claude kijkt de zip na: het nummer op de 3 plaatsen, de links, de afspraken, of `voorwaarden.html` gelijk is aan `LICENSE`, en of alles wat er staat klopt met het programma.
-4. De ontwikkelaar zet ze online, **na** de release: de downloadpagina mag nooit naar iets wijzen dat er nog niet is.
+4. De release heeft 2 zips, met precies de namen van de downloadknoppen: `Zevenmijl-<nummer>-Windows.zip` en `Zevenmijl-<nummer>-Linux.zip`. Ze komen naast de
+   pagina's in `www`. De ontwikkelaar zet alles online, **na** de release: de downloadpagina mag nooit naar iets wijzen dat er nog niet is.
 5. Claude maakt de lijst leeg en past *Online* aan.
 
 ## De vaste tekst van de prompt
