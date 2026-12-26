@@ -21,6 +21,7 @@ from .werkwijze import NOG_NIET, met_punt
 ONDERWERPEN = {}  # vaardigheid-id -> Onderwerp
 # vergelijken met ≤ en ≥ (bouwsteen B3, 0.46; een vraag met data["met_gelijk"]): zo typt het kind ze
 GELIJK_TEKENS = {"<=": "≤", "=<": "≤", ">=": "≥", "=>": "≥"}
+VERGELIJK_TEKENS = ("<", "=", ">")
 
 
 def teken_klopt(a, b, teken):
@@ -364,6 +365,23 @@ class Onderwerp:
     def lees(self, tekst):
         return lees_getal(tekst)
 
+    def kleine_keuze(self, v):
+        """Heeft de vraag maar een paar mogelijke antwoorden, dan staan die hier, zoals je ze typt: ze komen onder het
+        antwoordvak om uit te kiezen (1.76). Anders ()."""
+        if v.invoer == "janee":
+            return "ja", "nee"
+        if v.invoer == "vergelijk":
+            from .taal import spelling as SP   # hier, niet bovenaan: spelling gebruikt dit bestand al bij het laden
+            gelijk = ("<=", ">=") if SP.ZONDER_TEKENS else ("≤", "≥")   # in ASCII ziet ≤ eruit als <
+            return VERGELIJK_TEKENS + (gelijk if v.data.get("met_gelijk") else ())
+        return ()
+
+    def gekozen_nr(self, v, tekst):
+        """Het hoeveelste antwoord van kleine_keuze er getypt staat, of None."""
+        keuzes = self.kleine_keuze(v)
+        getypt = self.lees_vraag(v, tekst) if keuzes and tekst.strip() else None
+        return next((i for i, keuze in enumerate(keuzes) if getypt is not None and self.lees_vraag(v, keuze) == getypt), None)
+
     def lees_vraag(self, v, tekst):
         """Leest het antwoord voor deze vraag (getal, of ja/nee)."""
         if v.invoer == "janee":
@@ -373,8 +391,8 @@ class Onderwerp:
             t = tekst.replace(" ", "")
             if v.data.get("met_gelijk"):
                 t = GELIJK_TEKENS.get(t, t)
-                return t if t in ("<", ">", "=", "≤", "≥") else None
-            return t if t in ("<", ">", "=") else None
+                return t if t in (*VERGELIJK_TEKENS, "≤", "≥") else None
+            return t if t in VERGELIJK_TEKENS else None
         if v.invoer in ("breuk", "balk"):
             return lees_breuk(tekst)
         if v.invoer == "meerkeuze":  # "b", "b) 1 250" of "1 250": de tekst van de optie

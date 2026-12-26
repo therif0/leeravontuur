@@ -25,6 +25,9 @@ from ..kern.werkwijze import (KLAD_HINT, KLAD_NAKIJKEN, LEEG, LOF, MAAK_KLAD, ME
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .accentbalk import accentbalk
 from .invoer import _Meetvlak
+from .kiesrij import ACTIE as KIESRIJ_ACTIE
+from .kiesrij import KNOP as KIESRIJ_KNOP
+from .kiesrij import gekozen, kiesrij
 from .kladblad import LEEG_ENTER, Kladblad, kort
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .tekst import hint_regels, melding_regels, regels, uitleg_regels, vraag_regels
@@ -66,7 +69,7 @@ class GewoneVraag:
         t = SimpleNamespace(buf="", melding="", melding_rol="fout", goed=None, tip=False, tiptekst="", tip_nr=0,
                             kb=kb, focus=KLAD if verplicht else ANTWOORD, plek=None, kop="", rol="", na=[], zo=[],
                             waarom=[], status=None, gezicht="normaal", ballon="", spring=False, lijnen=lijnen,
-                            cursor=0, verborgen=False, obj=None)
+                            keuzes=o.kleine_keuze(v), keuze_nr=None, cursor=0, verborgen=False, obj=None)
         tips = o.tips(v)
         spiek = bool(o.spiekbrief()) and self.hulp.spiekbrief
         aantal = max(1, len(tips) + (kb is not None))  # zoals Oefenaar.volgende_tip
@@ -88,6 +91,8 @@ class GewoneVraag:
             else:
                 eerst = ([("Tab", "antwoord" if t.focus == KLAD else "klad", TAB)] if kb else []) + [
                     ("Enter", REGEL_NAKIJKEN if t.focus == KLAD else "controleren", ENTER_TOETS)]
+                if t.keuzes and t.focus != KLAD:
+                    eerst.insert(-1, KIESRIJ_KNOP)
             return eerst + ([("F1", tip_knop, HULP)] if self.hulp.tips else []) + [
                 ("Esc", "stoppen", ESC), ("F3", "alles tonen" if rustig else "rustig", RUSTIG)]
 
@@ -131,6 +136,9 @@ class GewoneVraag:
                 if t.focus != KLAD:
                     kb.rond_af()
                 return
+            if isinstance(k, tuple) and k[0] == KIESRIJ_ACTIE and kb:   # een klik op een antwoord: weg uit het klad
+                kb.rond_af()
+                t.focus = ANTWOORD
             if kb and k == TAB:
                 t.melding = ""
                 if t.focus == KLAD:  # een regel zonder Enter verdwijnt niet: eerst nakijken (#22)
@@ -153,6 +161,9 @@ class GewoneVraag:
             elif v.invoer == "breuk" and getattr(v, "gestapeld", False) and \
                     (nieuw := BR.breuk_toets(t.buf, k)) is not None:  # ↓ naar de noemer, ↑ terug naar de teller
                 t.buf, t.melding = nieuw, ""
+                return
+            elif (keuze := gekozen(k, t.keuzes, o.gekozen_nr(v, t.buf))) is not None:
+                t.buf, t.melding = keuze, ""
                 return
             elif k not in ENTER:
                 if digi and (ch := teken_van(k)) is not None and klok_cijfers(t.buf + ch) is None:
@@ -364,6 +375,8 @@ class GewoneVraag:
         in_klad = bool(t.kb and t.focus == KLAD)  # de melding staat dan bij het klad
         if bezig and v.invoer == "frans" and not SP.ZONDER_TEKENS:  # Frans: de letters met een accent
             fy = accentbalk(s, fy, fx, fw, meten)
+        if bezig and t.keuzes:  # maar een paar antwoorden: ze staan er om uit te kiezen
+            fy = kiesrij(s, fy, fx, fw, t.keuzes, t.keuze_nr)
         if bezig:
             if meten:
                 fy += 1
@@ -457,6 +470,7 @@ class GewoneVraag:
         s = self.s
         rustig = self.rustig
         bezig = t.goed is None
+        t.keuze_nr = o.gekozen_nr(v, t.buf)
         model = self.huidig_model(v, t)
         if isinstance(model, Wijzerklok) and s.klokvenster is not None:  # eerst de klok in het venster zetten (of
             M.teken_model(_Meetvlak(s), 0, model, uitslag=t.goed, tekst=v.tekst)  # niet): dan weet toont() het

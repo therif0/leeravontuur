@@ -8,11 +8,14 @@ import unittest
 from decimal import Decimal
 from unittest import mock
 
+from hulp import klik_in_volgorde, toets_in_volgorde
+
 from leeravontuur.kern import leerjaren
 from leeravontuur.kern.modellen import Ordenlijst, meerkeuze, orden_tekst
 from leeravontuur.kern.onderwerp import Vraag, teken_klopt
-from leeravontuur.kern.werkwijze import HINTS, soort_hint
+from leeravontuur.kern.werkwijze import HINTS, NOG_LOS, soort_hint
 from leeravontuur.kern.wiskunde import getallen as G
+from leeravontuur.terminal.keuzes import OrdenInvoer
 
 try:
     from .test_schermen import ESC, OK, Basis, vaste_vraag
@@ -123,18 +126,45 @@ class TestSchermen(Basis):
         self.assertTrue(rijen[0]["juist"])
 
     def test_ordenen_met_toetsen(self):
-        # 1 250 · 1 025 · 1 520 · 1 205 → de 1 025 vooraan, de 1 205 op de tweede plaats
-        toetsen = [RECHTS, " ", LINKS, " ", RECHTS, RECHTS, RECHTS, " ", LINKS, LINKS, " ", OK]
+        # 1 250 · 1 025 · 1 520 · 1 205 → 1 025, 1 205, 1 250, 1 520
+        toetsen = [*toets_in_volgorde(orden_vraag().model.items, orden_vraag().antwoord.split(" < "), RECHTS), OK]
         scherm, rijen = self.speel_vraag(orden_vraag(), toetsen)
         self.assertEqual((rijen[0]["gegeven"], rijen[0]["juist"]), ("1 025 < 1 205 < 1 250 < 1 520", True))
-        self.assertTrue(self.ergens(scherm, "[ 1 250 ] < [ 1 025 ]"))
+        self.assertTrue(self.ergens(scherm, "[ 1 025 ] < [ 1 205 ]"))
 
     def test_ordenen_met_de_muis_en_tweede_kans(self):
-        klik = [("klik_op", ("item", 1)), ("klik_op", ("item", 0)), ("klik_op", ("item", 3)), ("klik_op", ("item", 1))]
-        scherm, rijen = self.speel_vraag(orden_vraag(), [OK, *klik, OK])  # eerst fout: een tweede kans
+        items, juist = orden_vraag().model.items, orden_vraag().antwoord.split(" < ")
+        fout = [juist[1], juist[0], *juist[2:]]
+        scherm, rijen = self.speel_vraag(orden_vraag(), [*klik_in_volgorde(items, fout), OK, ("klik_op", ("schuif", 0, 1)), OK])  # eerst fout: een tweede kans
         self.assertEqual(len(rijen), 1)
         self.assertEqual((rijen[0]["gegeven"], rijen[0]["juist"]), ("1 025 < 1 205 < 1 250 < 1 520", True))
         self.assertTrue(self.ergens(scherm, "Probeer nog eens"))
+
+    def test_ordenen_eerst_alles_in_de_rij(self):
+        scherm, rijen = self.speel_vraag(orden_vraag(), [("klik_op", ("item", 1)), OK])
+        self.assertEqual(rijen, [])
+        self.assertTrue(self.ergens(scherm, NOG_LOS[:40]))
+
+    def test_ordenen_terug_en_verschuiven(self):
+        """Een klik legt een stuk, nog een klik neemt het terug; schuiven kan alleen in de rij; toets en pijltje doen hetzelfde."""
+        obj = OrdenInvoer(orden_vraag(), O)   # 1 250, 1 025, 1 520, 1 205
+        begin = obj.werk()
+        obj.toets(("item", 1))
+        self.assertNotEqual(obj.werk(), begin)
+        obj.toets(("item", 0))
+        self.assertEqual(obj.gelegd, 0)
+        self.assertEqual(sorted(obj.items), sorted(begin[0]))
+        obj.items = list(begin[0])
+        for i in (0, 1, 2):
+            obj.toets(("item", i))
+        obj.toets(("schuif", 0, 1))
+        self.assertEqual(obj.items, ["1 025", "1 250", "1 520", "1 205"])
+        obj.toets(NEER)   # de cursor ging mee: nog een plaats later
+        self.assertEqual(obj.items, ["1 025", "1 520", "1 250", "1 205"])
+        staat = obj.werk()
+        for k in (NEER, ("schuif", 0, -1), ("schuif", 2, 1), ("schuif", 3, -1)):   # nooit voorbij de rij, en nooit een los stuk
+            obj.toets(k)
+            self.assertEqual(obj.werk(), staat, k)
 
     def test_vergelijken_met_gelijk_in_het_scherm(self):
         scherm, rijen = self.speel_vraag(vergelijk_vraag("7", "7"), [*"<=", OK])

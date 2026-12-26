@@ -8,7 +8,7 @@ import re
 import unittest
 from unittest import mock
 
-from hulp import altijd
+from hulp import altijd, klik_in_volgorde
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import foutlog, leerlijnen
 from leeravontuur.kern.modellen import LETTERS
@@ -234,7 +234,7 @@ class TestScherm(Basis):
 
     def test_ordenen_fout_toont_de_juiste_volgorde(self):
         v = WB.maak_met(p("5"), random.Random(0), {"onderwerp": "wb/orden"})
-        scherm, a = self.speel_vraag(WB, v, [OK, OK])
+        scherm, a = self.speel_vraag(WB, v, [*klik_in_volgorde(v.model.items, v.model.items), OK, OK])
         code = WB.diagnose(v, " / ".join(v.model.items))
         self.assertTrue(code and self.ergens(scherm, code[1][:40]), code)
         laatste = next(b for b in reversed(scherm.beelden) if "┤ Wat ging er mis? ├" in b)
@@ -269,7 +269,8 @@ class TestScherm(Basis):
                   for z, g in enumerate(("wb/orden", "wb/tussen"))]
         vragen += [WB.vraag(k, random.Random(0)) for k in WB.alle()]
         for v in vragen:
-            fout = [OK, OK] if v.invoer == "orden" else [LETTERS[(v.model.juist + 1) % len(v.model.opties)]]
+            fout = ([*klik_in_volgorde(v.model.items, v.model.items), OK, OK] if v.invoer == "orden" else
+                    [LETTERS[(v.model.juist + 1) % len(v.model.opties)]])
             for h, b in ((30, 120), (40, 120)):
                 with self.subTest(v=v.sleutel, grootte=(h, b)):
                     scherm, _ = self.speel_vraag(WB, v, fout, hoogte=h, breedte=b)

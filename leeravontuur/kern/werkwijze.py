@@ -34,8 +34,8 @@ HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -
          "leestekst_zin": "↑↓ = een andere zin · Enter of klik op een zin = kies · PgUp PgDn = bladeren",
          "snij": "↑↓ (of klik op de balk) = elk stuk in meer of minder stukken snijden · Enter = klaar",
          "snij_twee": "↑↓ (of klik) = elk stuk snijden · ←→ = de andere balk · Enter = klaar",
-         "orden": "←→ = naar een getal · spatie of klik = oppakken en neerleggen · Enter = klaar",
-         "orden_kolom": "↑↓ = naar een stuk · spatie of klik = oppakken en neerleggen · Enter = klaar",
+         "orden": "Klik ze aan in de juiste volgorde (of ←→ en spatie). Nog eens = terug · ◂ ▸ of ↑↓ = verschuiven",
+         "orden_kolom": "Klik ze aan in de juiste volgorde (of ↑↓ en spatie). Nog eens = terug · ▲ ▼ of ←→ = verschuiven",
          "invultabel": "Typ het getal in het lege vakje · pijltjes, Tab of klik = ander vakje · Enter = klaar",
          "frans_woord": "Typ (é = e', è = e`), Enter = klaar",
          "typ_woord": "Typ het woord, Enter = klaar",
@@ -201,6 +201,8 @@ KORT_HULP = " Nog eens F1: de leerstof."  # na de hulp van een invoer-object
 SPIEK_TIP = "Kijk in de leerstof hieronder: het stuk met ▸ hoort bij deze vraag."
 LEERSTOF_DICHT = "Dicht: je kan het al zelf. Toch nodig? F1 geeft eerst een tip, en dan de leerstof."  # kern/vervagen.py
 ACCENT_KLIK = "Klik: "   # Frans: vóór de rij letters met een accent onder het antwoordvak (terminal/vraag_gewoon.py)
+NOG_LOS = "Zet eerst alles in de juiste volgorde: er is nog iets los."   # ordenen: Enter te vroeg (terminal/keuzes.py)
+KIESRIJ = "Kies: "   # vóór een paar antwoorden om uit te kiezen, onder het antwoordvak (terminal/kiesrij.py)
 GEEN_TIPS = "Geen tips in deze reeks."  # zonder hulp (een examen)
 BEWAARD = "Je antwoord is bewaard."  # zonder hulp (een examen): na het nakijken
 # de schijf is vol, of de databank gaat niet open: nooit "bewaard" of "+10 punten" zeggen als het niet zo is

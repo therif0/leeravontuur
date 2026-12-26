@@ -962,7 +962,8 @@ def stappen(v, direct=False):
     # het gat: eerst splitsen (de lettergreep) of verlengen (de eindletters), dan het gat
     gat_, letters, keuzes = gatwoord(w)
     typ = Stap("vorm", "typ", f"Typ wat er op de plaats van {GAT} komt: {' of '.join(keuzes)}?",
-               juist=(letters, normaal(w["antwoord"])), uitleg=uitleg(soort, w)[0], tips=tips, kop=KOP[soort], voor=gat_)
+               juist=(letters, normaal(w["antwoord"])), uitleg=uitleg(soort, w)[0], tips=tips, kop=KOP[soort], voor=gat_,
+               keuzes=keuzes)
     if direct:
         return [typ]
     if soort == "el":
@@ -1147,6 +1148,10 @@ class Spelling(Onderwerp):
 
     def w(self, v):
         return woord_van(self.soort, v.data["woord"])
+
+    def kleine_keuze(self, v):
+        """De letters die op de plaats van _ kunnen komen: ze staan ook in de vraag."""
+        return tuple(gatwoord(self.w(v))[2]) if v.invoer == "spelling" and v.data["vorm"] == "gat" else ()
 
     def lees_vraag(self, v, tekst):
         if v.invoer == "meerkeuze":

@@ -123,8 +123,8 @@ Tussentaal (*ge zijt*, *da's*) leert het kind herkennen; het is nooit het juiste
 
 ## Alfabet en woordenboek
 
-- **Op alfabet:** 4 woorden in een kolom in de volgorde van het alfabet zetten. `↑` `↓` = naar een woord,
-  `spatie` of een klik = oppakken en neerleggen, `Enter` = klaar. Hoe hoger het leerjaar, hoe meer eerste letters de
+- **Op alfabet:** 4 woorden in een kolom in de volgorde van het alfabet zetten. Klik ze aan in de juiste volgorde
+  (nog een klik = weer weg, `▲` `▼` = verschuiven), of gebruik `↑` `↓`, `spatie` en `←` `→`. `Enter` = klaar. Hoe hoger het leerjaar, hoe meer eerste letters de
   woorden delen (*bal, balk*).
 - **Tussen welke trefwoorden?** Tussen welke twee trefwoorden staat het woord in het woordenboek (een keuze)?
 - **Welk woord zoek je op?** voor *liep*, *katten*, *huisje*, *mooiste* (een keuze).

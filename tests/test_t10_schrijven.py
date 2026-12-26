@@ -8,7 +8,7 @@ import re
 import unittest
 from unittest import mock
 
-from hulp import altijd
+from hulp import altijd, klik_in_volgorde
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import kaartjes as KA
 from leeravontuur.kern import leerlijnen
@@ -158,8 +158,8 @@ class TestScherm(Basis):
         """Twee keer fout (de tweede kans met een denkfout); daarna staat de kolom in de juiste volgorde, met ✔ en ✘,
         en de kop herhaalt de hele tekst niet."""
         k = TO.kaartje("to09")
-        scherm, a = self.speel_kaartje(TO, "to09", [OK, OK])
         v = TO.vraag(k, random.Random(0))
+        scherm, a = self.speel_kaartje(TO, "to09", [*klik_in_volgorde(v.model.items, v.model.items), OK, OK])
         self.assertTrue(self.ergens(scherm, "Probeer nog"))
         code = TO.diagnose(v, " / ".join(v.model.items))
         self.assertTrue(code and self.ergens(scherm, code[1][:40]), code)
@@ -179,12 +179,7 @@ class TestScherm(Basis):
     def test_ordenen_met_de_muis(self):
         k = TO.kaartje("to01")
         v = TO.vraag(k, random.Random(0))
-        items, klik = list(v.model.items), []
-        for doel, t in enumerate(k["juist"]):
-            van = items.index(t)
-            if van != doel:
-                klik += [("klik_op", ("item", van)), ("klik_op", ("item", doel))]
-                items.insert(doel, items.pop(van))
+        klik = klik_in_volgorde(v.model.items, k["juist"])
         scherm, a = self.speel_kaartje(TO, "to01", [*klik, OK])
         self.assertTrue(a and a[0]["juist"], a)
 
@@ -217,7 +212,7 @@ class TestScherm(Basis):
             for k in o.alle():
                 v = o.vraag(k, random.Random(0))
                 if v.invoer == "orden":
-                    fout = [OK, OK]
+                    fout = [*klik_in_volgorde(v.model.items, v.model.items), OK, OK]
                 else:
                     fout = [LETTERS[(v.model.juist + 1) % len(v.model.opties)]]
                 for h, b in ((30, 120), (40, 120)):

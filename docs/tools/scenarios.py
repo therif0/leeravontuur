@@ -1339,6 +1339,7 @@ def _(d):
     taal(d, 1, 3)
     d.wacht("Vrij oefenen")
     d.zoek("Bouw de zin", OPNIEUW)
+    d.toets("Space", "Down", "Space")   # al 2 stukken in de rij
     d.foto("taal-zin-bouwen", "Zin bouwen: de stukken in de juiste volgorde")
 
 
@@ -1527,6 +1528,7 @@ def _(d):
 def _(d):
     frans(d, 5, 1)
     d.wacht("Vrij oefenen")
+    d.toets("Space", "Down", "Space")   # al 2 stukken in de rij
     d.foto("frans-zin-bouwen", "Zinnen maken: de stukken in de juiste volgorde")
 
 

@@ -99,8 +99,8 @@ Elk stukje staat apart, met één vraag (geen "waar staat het?"). De titel verkl
 
 Het kind schrijft niet vrij: het ordent of kiest, en leert uit de fout.
 
-- **De volgorde:** de zinnen van een kort verhaal, recept of uitleg staan in een kolom door elkaar. `↑` `↓` = naar
-  een zin, `spatie` of een klik = oppakken en neerleggen, `Enter` = klaar.
+- **De volgorde:** de zinnen van een kort verhaal, recept of uitleg staan in een kolom door elkaar. Klik ze aan in de juiste volgorde
+  (nog een klik = weer weg, `▲` `▼` = verschuiven), of gebruik `↑` `↓`, `spatie` en `←` `→`. `Enter` = klaar.
 - **Begin, midden of slot?** Waar hoort deze zin (3de en 4de)?
 - **Het kernidee** (vanaf het 4de): welke zin of titel vat het stukje het best samen?
 - **Verbeteren** (vanaf het 4de): wat kan er beter in dit stukje? Vanaf het 5de: welke versie is het best?
