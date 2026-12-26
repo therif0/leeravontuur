@@ -44,12 +44,12 @@ def is_beheerder():
         kernel.CloseHandle(greep)
 
 
-def _word_eigenaar(map_):
-    """Linux: ga verder als de gebruiker van wie de gegevens zijn. Zo blijft elk bestand van het kind, en doet de beheerder nooit meer dan het kind zelf kan
+def _word_eigenaar(bestand):
+    """Linux: ga verder als de gebruiker van wie dit bestand met de gegevens is. Zo blijft elk bestand van het kind, en doet de beheerder nooit meer dan het kind zelf kan
     (ook niet als er in die map een verwijzing naar iets anders staat)."""
     if sys.platform == "win32" or os.geteuid() != 0:
         return
-    van = map_.stat()
+    van = bestand.lstat()      # het bestand zelf, niet waar een verwijzing naartoe gaat
     if van.st_uid:
         os.setgroups([])
         os.setgid(van.st_gid)
@@ -61,7 +61,7 @@ def wis_wachtwoord():
     if not is_beheerder():
         return GEEN_BEHEERDER
     try:
-        _word_eigenaar(data_map())
+        _word_eigenaar(data_map() / BESTAND)
     except OSError:
         return MISLUKT
     if not (data_map() / BESTAND).is_file():
