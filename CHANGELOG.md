@@ -2,6 +2,20 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.77.0 — Sommen op maat van het leerjaar
+- ***Optellen en aftrekken* past weer bij het leerjaar.** Er kwamen te veel moeilijke kommagetallen. Nu:
+  - 3de leerjaar: gehele getallen tot 1 000, zoals het was;
+  - 4de: meestal gehele getallen tot 10 000 (4 640 − 830), soms 1 of 2 cijfers na de komma;
+  - 5de: iets meer kommagetallen; 3 cijfers na de komma alleen in makkelijke sommen (1 + 0,375);
+  - vanaf het 6de: ongeveer half om half.
+- **Snelrekenen** (*Plus en min* en *Gemengd*): gehele getallen, en hoogstens 1 cijfer na de komma. Je oude record is dus makkelijker te verbeteren.
+- **Een afgedrukt blad met zulke sommen** opnieuw maken met zijn oude code lukt niet meer. Een toets die al klaarstaat, houdt haar vragen.
+- **Uitleg die beter helpt:** een tip over het volume bij *Formules*, geen "0 plaatsen naar links" meer bij m² en ca, een prijs is altijd 7,50 en niet 7,5, en bij
+  *Vergelijken* legt de uitleg uit waaróm 1/5 kleiner is dan 1/4.
+- ***Welk getal hoort er niet bij?*** heeft nog maar één goed antwoord, ook voor wie aan een andere tafel denkt.
+- ***Breuk en kommagetal*** heeft in het 4de leerjaar ook honderdsten (37/100 = 0,37). Zo komt er in een reeks geen vraag meer terug.
+- ***Zinsdelen* en *Zin bouwen*:** dezelfde persoon komt niet meer twee keer in een zin.
+
 ## 1.76.2 — Bewaren, ook als er iets raars gebeurt
 - **Een pakje uit de winkel komt altijd aan**, ook als de datum van de computer verkeerd stond toen je kind het kocht.
 - **Een toets die onderbroken werd terwijl de datum verkeerd stond**, houdt de onderwerpen niet langer dicht dan afgesproken.

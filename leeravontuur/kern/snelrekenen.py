@@ -29,7 +29,7 @@ def _alleen_kaal(onderwerp, rng):
     if onderwerp is H.TAFELS:
         return {"soort": "tafel"}
     if onderwerp is H.PLUSMIN:
-        return {"strategie": rng.choice(["compenseren", "splitsen"])}
+        return {"strategie": rng.choice(["compenseren", "splitsen"]), "hoogstens_decimalen": 1}
     if onderwerp is PR.OMZETTEN:
         return {"paraat": True}
     if onderwerp is H.DUBBELHELFT:  # geen zinnen ("118 is de helft van …"): zo blijven de records vergelijkbaar

@@ -5,6 +5,7 @@
 - Sorteren en logica: waar hoort een getal in een Venndiagram, welk getal hoort er niet bij, wie is de grootste.
 """
 
+import math
 from decimal import Decimal
 from fractions import Fraction
 from typing import NamedTuple
@@ -99,6 +100,9 @@ VENN = [" ┌───────────────┐",
         " │       └───────┼───────┘",
         " └───────────────┘   buiten"]
 # buitenbeentje: de kenmerken die een groep kunnen maken (en die we nakijken: geen tweede juist antwoord)
+# Wat een kind ook kan zien bij "Welk getal hoort er niet bij?": dan mag een ander getal daardoor niet alleen staan.
+OOK_TE_ZIEN = [*(lambda n, k=k: n % k == 0 for k in range(2, 11)), *(lambda n, c=c: len(str(n)) == c for c in (1, 2, 3, 4)),
+               lambda n: n % 11 == 0, lambda n: math.isqrt(n) ** 2 == n]
 GROEPEN = ["even", "oneven", "deelbaar door 3", "deelbaar door 5", "een veelvoud van 4", "deelbaar door 10"]
 NAMEN = ["Lies", "Tom", "Ann", "Sam", "Noor", "Daan", "Emma", "Wout"]
 VERGELIJK = [("groter", "het grootst", "het kleinst"), ("ouder", "het oudst", "het jongst"),
@@ -535,17 +539,21 @@ class Logica(Onderwerp):
                      f"Waar hoort het getal {n} in het Venndiagram?", invoer="meerkeuze", data=d,
                      **meerkeuze(VAKKEN, _venn_vak(n, a, b), boven=boven))
 
+    @staticmethod
+    def _alleen(kenmerk, getallen):
+        """Het getal dat door dit kenmerk alleen staat (3 wel en 1 niet, of omgekeerd), of None."""
+        wel = [n for n in getallen if kenmerk(n)]
+        niet = [n for n in getallen if n not in wel]
+        return wel[0] if len(wel) == 1 else niet[0] if len(niet) == 1 else None
+
     def _buitenbeentje(self, p, rng):
-        for _ in range(200):
+        while True:
             groep = rng.choice(GROEPEN)
             ja = [n for n in range(2, p["max"] + 1) if KENMERKEN[groep](n)]
             nee = [n for n in range(2, p["max"] + 1) if not KENMERKEN[groep](n)]
             getallen = rng.sample(ja, 3) + [rng.choice(nee)]
             ander = getallen[3]
-            # geen tweede kenmerk dat een ander getal alleen laat staan
-            if all(not (sum(map(KENMERKEN[k], getallen)) in (1, 3) and
-                        [n for n in getallen if KENMERKEN[k](n) == (sum(map(KENMERKEN[k], getallen)) == 1)][0] != ander)
-                   for k in GROEPEN if k != groep):
+            if all(self._alleen(k, getallen) in (None, ander) for k in OOK_TE_ZIEN):
                 break
         opties = sorted(map(str, getallen), key=int)
         d = {"soort": "buitenbeentje", "onderwerp": "buitenbeentje", "klad": "nee", "groep": groep}

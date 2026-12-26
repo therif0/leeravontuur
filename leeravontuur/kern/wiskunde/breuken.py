@@ -481,7 +481,10 @@ class Vergelijken(_Breuken):
         if b == d:
             return [f"Zelfde noemer ({b}): vergelijk de tellers. {a} {v.antwoord} {c}, dus {a}/{b} {v.antwoord} {c}/{d}."]
         if a == c:
-            return ["Zelfde teller: hoe groter de noemer, hoe kleiner de stukken.",
+            zelfde = "Zelfde teller: hoe groter de noemer, hoe kleiner de stukken."
+            if a == 1:   # 1/5 < 1/4 is dan al de uitkomst
+                return [zelfde, f"{max(b, d)} is de grootste noemer: 1/{max(b, d)} is het kleinst. {a}/{b} {v.antwoord} {c}/{d}."]
+            return [zelfde,
                     f"1/{b} {'>' if b < d else '<'} 1/{d}, dus {a}/{b} {v.antwoord} {c}/{d}."]
         k = _kgv(b, d)
         tekst = " en ".join(f"{t}/{n} = {t * k // n}/{k}" for t, n in ((a, b), (c, d)) if n != k)

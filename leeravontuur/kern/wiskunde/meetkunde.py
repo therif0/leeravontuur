@@ -486,8 +486,11 @@ class Formules(_Meetkunde):
         return {"driehoek_opp": "Driehoek: basis × hoogte, en dan : 2.",
                 "trapezium_opp": "Trapezium: (grote basis + kleine basis) × hoogte : 2.",
                 "rechthoek_omtrek": "Omtrek = alle 4 zijden samen.",
-                "vierkant_omtrek": "Omtrek = alle 4 zijden samen."}.get(
-            s, "Oppervlakte = hoeveel vakjes van 1 cm² erin passen. Kijk in de leerstof voor de formule.")
+                "vierkant_omtrek": "Omtrek = alle 4 zijden samen.",
+                "balk_volume": "Volume = hoeveel blokjes erin passen: lengte × breedte × hoogte.",
+                "kubus_volume": "Volume = hoeveel blokjes erin passen: zijde × zijde × zijde.",
+                "parallellogram_opp": "Een parallellogram kan je tot een rechthoek verleggen: basis × hoogte."}.get(
+            s, "Oppervlakte = hoeveel vakjes er op één rij passen × hoeveel rijen er zijn.")
 
     def diagnose(self, v, getal):
         if getal is None or getal == v.antwoord:
@@ -791,7 +794,7 @@ class Coordinaten(_Meetkunde):
             return [f"Eerst x (naar rechts of links): {fmt_geheel(d['x'])}, dan y (naar boven of onder): "
                     f"{fmt_geheel(d['y'])}.", f"Het punt is {v.antwoord}. Eerst door de gang, dan de trap op!"]
         return [f"Eerst de kolom (de letter onderaan): {v.antwoord[0]}, dan de rij (het getal links): {d['y']}.",
-                f"De schat ligt op {v.antwoord}. Rij 1 staat onderaan."]
+                f"{'De schat ligt' if v.data['soort'].endswith('aflezen') else 'Het kruisje komt'} op {v.antwoord}. Rij 1 staat onderaan."]
 
     def tip(self, v):
         if "dx" in v.data:

@@ -278,8 +278,6 @@ class PlusMin(Onderwerp):
         return oplossing_van(*regels)
 
     def maak_met(self, p, rng, data=None):
-        schaal = 10 ** p["decimalen"]
-        maximum = self._maximum(p)
         op = data["op"] if data and "op" in data else rng.choice("+−")
         handig = p["handig"]
         if data and "strategie" in data:
@@ -290,6 +288,7 @@ class PlusMin(Onderwerp):
             strategie = rng.choice(["compenseren", "splitsen"])
         if strategie in I.PLUSMIN_SOORTEN:
             return self._maak_handig(strategie, p, rng, (data or {}).get("op"))
+        maximum, maal, decimalen = self._vorm(p, rng, (data or {}).get("hoogstens_decimalen"))
         d = {}
         if strategie == "compenseren":
             k = rng.randint(1, max(1, len(str(maximum)) - 2))
@@ -309,21 +308,26 @@ class PlusMin(Onderwerp):
                 a, b = rng.randint(1, max(2, b - 1)), b  # uitkomst onder nul
         if p["negatief"] and op == "+" and rng.random() < 0.3:
             a = -a
-        return self._som(strategie, op, a, b, schaal, **d)
+        return self._som(strategie, op, a, b, (maximum, maal, decimalen), **d)
 
     @staticmethod
-    def _maximum(p):
-        """Het grootste getal, zonder de komma gelezen."""
-        return p["max"] * 10 ** p["decimalen"] // (10 if p["decimalen"] else 1)
+    def _vorm(p, rng, hoogstens=None):
+        """Wat voor getallen (leerlijn, sommen: hoe vaak, het grootste getal, maal, cijfers na de komma). Uit het hoofd kan een kind niet veel cijfers
+        tegelijk onthouden: 2 400 = 240 maal 10, en 1,25 = 50 maal 0,025."""
+        vormen = [v for v in p["sommen"] if hoogstens is None or v[3] <= hoogstens]
+        return vormen[0][1:] if len(vormen) == 1 else rng.choices(vormen, weights=[v[0] for v in vormen])[0][1:]
 
     @staticmethod
     def _om_te_splitsen(maximum):
         return range(max(11, maximum // 50), max(12, maximum // 3) + 1)
 
-    def _som(self, strategie, op, a, b, schaal, **d):
+    def _som(self, strategie, op, a, b, vorm, **d):
         """a en b zijn zonder komma: 347 met schaal 100 is 3,47. d = het ronde getal en het verschil, bij compenseren."""
+        _, maal, decimalen = vorm
+        schaal = 10 ** decimalen
+        a, b, d = a * maal, b * maal, {k: x * maal for k, x in d.items()}
         A_, B_, U = D(a) / schaal, D(b) / schaal, D(a + b if op == "+" else a - b) / schaal
-        d.update(a=str(A_), b=str(B_), op=op, strategie=strategie, schaal=schaal,
+        d.update(a=str(A_), b=str(B_), op=op, strategie=strategie, schaal=schaal, vorm_som=list(vorm),
                  onderwerp=f"{'plus' if op == '+' else 'min'} {strategie}")
         return Vraag(self.id, f"{self.id}:{d['onderwerp']}:{fmt(A_)}{op}{fmt(B_)}", f"{fmt(A_)} {op} {fmt(B_)} =",
                      U, data=d)
@@ -345,8 +349,12 @@ class PlusMin(Onderwerp):
                      Draai(sorted(bij), b, lambda w: I.vraag_gelijk_verschil(self.id, dichtste(eerste(w), a), w, bij[w]))])
         if s not in ("compenseren", "splitsen"):
             return None
-        op, schaal, maximum, onder_nul = d["op"], d["schaal"], self._maximum(p), p["negatief"]
-        a, b = (int(D(d[k]) * schaal) for k in "ab")
+        op, vorm, onder_nul = d["op"], d.get("vorm_som"), p["negatief"]
+        if not vorm:      # een vraag van vóór 1.77.0, uit een reeks die nog liep
+            return None
+        maximum, maal, decimalen = vorm
+        a, b = (int(D(d[k]) * 10 ** decimalen) // maal for k in "ab")
+        lees = lambda n: fmt(D(n * maal) / 10 ** decimalen)   # noqa: E731
         rond = {r - n: {"rond": r, "verschil": n} for macht in range(1, max(1, len(str(maximum)) - 2) + 1)
                 for r in range(10 ** macht, 5 * 10 ** macht, 10 ** macht) for n in (1, 2, 10 ** (macht - 1), 2 * 10 ** (macht - 1))}
 
@@ -356,12 +364,12 @@ class PlusMin(Onderwerp):
             return range(1 if onder_nul else b + 1, max(b + 2, maximum) + 1)
 
         def maak(a, b):
-            return self._som(s, op, a, b, schaal, **(rond[b] if s == "compenseren" else {}))
+            return self._som(s, op, a, b, vorm, **(rond[b] if s == "compenseren" else {}))
         zoek, tweede = (("Zoek eens: verander het tweede getal. Hoeveel moet je op het einde nog verbeteren?", sorted(rond))
                         if s == "compenseren" else
                         ("Zoek eens: wanneer splits je het tweede getal in 3 stukken? En wanneer in minder?", self._om_te_splitsen(maximum)))
-        return zoek, [Draai(eerste(b), a, lambda w: maak(w, b), fmt(D(a) / schaal)),
-                      Draai(tweede, b, lambda w: maak(dichtste(eerste(w), a), w), fmt(D(b) / schaal))]
+        return zoek, [Draai(eerste(b), a, lambda w: maak(w, b), lees(a)),
+                      Draai(tweede, b, lambda w: maak(dichtste(eerste(w), a), w), lees(b))]
 
     def _maak_handig(self, strategie, p, rng, op):
         if strategie == "schakelen":
@@ -417,7 +425,7 @@ class PlusMin(Onderwerp):
             return I.tip_plusmin(v.data)
         if v.data["strategie"] == "compenseren":
             return "Maak er eerst een rond getal van, en verbeter daarna."
-        return "Splits het tweede getal in honderdtallen, tientallen en eenheden."
+        return "Splits het tweede getal in stukken, en begin met het grootste stuk."
 
     def diagnose(self, v, getal):
         d = v.data
