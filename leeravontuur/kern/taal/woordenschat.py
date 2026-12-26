@@ -19,8 +19,10 @@ zijn denkfouten (het omgekeerde, hetzelfde, een andere betekenis van het woord).
 from functools import lru_cache
 
 from .. import kaartjesmaker as KM
+from ..kaart_les import met_les
 from ..kaartjes import Kaartjes, juiste, laad_lijst, normaal
 from ..werkwijze import hoofdletter, met_punt
+from . import zinnen_les as ZL
 
 DENKFOUTEN_WB = {
     "wd_omgekeerd": "bij een synoniem het tegenovergestelde gekozen (blij = verdrietig)",
@@ -178,6 +180,7 @@ class SynoniemenTegenstellingen(Kaartjes):
         return [f"Het juiste antwoord is {met_punt(j)}"]
 
 
+@met_les(**ZL.WOORDEN_MAKEN, stappen=ZL.woorden_maken, wat="woorden")
 class WoordenMaken(Kaartjes):
     id = "taal.woordenschat.woorden_maken"
     naam = "Woorden maken"

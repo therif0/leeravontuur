@@ -30,6 +30,7 @@ from ..modellen import meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from ..werkwijze import hoofdletter
 from . import spelling_les as SL
+from . import zinnen_les as ZL
 from .werkwoorden import Stap, getypt_woord
 from .zinnen import LT, Woord, Zin
 
@@ -1364,6 +1365,17 @@ class HoofdlettersLeestekens(Spelling):
     omschrijving = "namen, dagen en maanden; . ? ! , :"
     soort = "hl"
     alleen_zin = True
+    les, steun, les_wat = ZL.HOOFDLETTERS["lessen"], ZL.HOOFDLETTERS["steun"], "zinnen"
+
+    def les_soorten(self, p):
+        return {w.get("regel", "hoofdletters") for w in self.woorden(p)}
+
+    def les_data(self, soort):
+        return {"regel": soort, "vorm": "hoofdletters" if soort == "hoofdletters" else "leesteken"}
+
+    def les_regels(self, v, p):
+        w = self.w(v)
+        return ZL.hoofdletters(v, w, next(t for t, lt in stukken(w["zin"]) if not lt), lt_juiste_zin(w) if v.data["vorm"] == "leesteken" else "")
 
     def juiste_zin(self, v):
         """[(woord, veranderd?)]: de zin met de juiste hoofdletters."""
@@ -1395,7 +1407,7 @@ class HoofdlettersLeestekens(Spelling):
         w = woord_van(self.soort, groep.partition("/")[2]) if groep.startswith(self.soort + "/") else None
         regel, vorm = (data or {}).get("regel"), (data or {}).get("vorm")
         if w is None:
-            w = rng.choice([x for x in self.woorden(p) if regel and x["regel"] == regel] or self.woorden(p))
+            w = rng.choice([x for x in self.woorden(p) if regel and x.get("regel", "hoofdletters") == regel] or self.woorden(p))
         if regel and vorm:             # een voorbeeld in de Leerstof
             return self.vraag(w, vorm, p, rng)
         vormen = [f for f in p["vormen"] if self.past(w, f)] or ["leesteken" if "{" in w["zin"] else "hoofdletters"]

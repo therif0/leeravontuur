@@ -27,7 +27,7 @@ DENKFOUTEN = {
 }
 
 
-@met_les(BL.LESSEN, BL.STEUN, BL.KORT, BL.stappen)
+@met_les(BL.LESSEN, BL.STEUN, BL.stappen, BL.KORT)
 class BijzondereVormen(Kaartjes):
     id = "taal.werkwoordspelling.bijzonder"
     naam = "Bijzondere vormen"

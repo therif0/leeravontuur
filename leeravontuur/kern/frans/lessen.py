@@ -5,7 +5,7 @@ geheugensteuntjes (Moeilijk) staat in hulp_fr.py."""
 
 import re
 
-from ..kaart_les import keuze, kop
+from ..kaart_les import bouw, keuze, kop
 from . import woordenschat as W
 
 KLINKER = "begint met een klinker of een h"
@@ -176,7 +176,7 @@ MARKEERDERS = dict(
     kort=kop("Frans: de markeerders",
               ("DE -E VAN HET VROUWELIJK", "Zonder de -e blijft er een mannelijk woord over.", "Hoort de -e bij het woord, of is het een werkwoord? Dan niet."),
               ("DE -S VAN HET MEERVOUD", "De -s staat er omdat er meer dan één is.", "Hoort de -s bij het woord, of is het een werkwoord? Dan niet.")),
-    stappen=_markeerders, antwoord=False)
+    stappen=_markeerders)
 
 # ---- voornaamwoorden -------------------------------------------------------------------------------------------------
 GEMENGD = "Is er iets mannelijks bij? Dan telt de hele groep als mannelijk."
@@ -393,3 +393,19 @@ VERBINDEN = dict(
     kort=kop("Frans: zinnen verbinden",
               ("ZINNEN VERBINDEN", "en: et", "maar: mais", "of: ou", "omdat: parce que, voor een klinker parce qu'", "dus: alors", "wanneer, toen: quand", "als (op voorwaarde dat): si, en s' voor il")),
     stappen=_verbinden)
+
+VRAAG_BEGIN = ("Een vraagwoord of est-ce que staat vooraan.", "Waarmee begint een vraag?")
+VOLGORDE = ("Eerst wie het doet, dan het werkwoord, dan de rest.", "Welk stuk komt er nu?")
+_BIJ_STUK = {"ne": ("Ne staat vóór het werkwoord.", "Wat staat er vlak vóór het werkwoord?"), "pas": ("Pas staat meteen na het werkwoord.", "Wat komt er meteen na het werkwoord?")}
+
+
+def _bouwen(k, soorten):
+    waarom = [VRAAG_BEGIN if k["soort"] == "vraag" and i == 0 else _BIJ_STUK["ne"] if s.startswith("n'") else _BIJ_STUK.get(s, VOLGORDE) for i, s in enumerate(k["juist"])]
+    return bouw(k["juist"], waarom)
+
+
+BOUWEN = dict(
+    lessen={"zin": ("Een gewone zin", "Je mange une pomme."), "ontkennend": ("Met ne … pas", "Je ne mange pas."), "vraag": ("Een vraag", "Où est mon livre?")},
+    steun={"zin": "Wie doet het? Wat is het werkwoord? En dan de rest.", "ontkennend": "Waar staat het werkwoord? Wat komt er vlak voor, en wat vlak na?",
+           "vraag": "Waarmee begint een vraag? Wat komt er dan?", "lang": "Uit welke 2 delen bestaat de zin? Wat staat ertussen?"},
+    stappen=_bouwen)

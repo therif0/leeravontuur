@@ -2,6 +2,10 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.69.0 — Kijk en Probeer bij zinnen
+- **Nieuw in Leerstof, met *Kijk* en *Probeer*:** *Zinsontleding*, *Woordsoorten*, *Woorden maken*, *Alfabet en woordenboek*, *Hoofdletters en leestekens*, en *Zinnen bouwen* bij Frans. Je ziet één zin helemaal uitgewerkt, stap voor stap. Daarna doe je het zelf.
+- **Ook hier gaat de leerstof naast de vraag stap voor stap dicht**, en ze komt terug als het misgaat.
+
 ## 1.68.0 — Kijk en Probeer bij Frans
 - **Nieuw in Leerstof, met *Kijk* en *Probeer*:** 16 onderwerpen van Frans, bij *Lidwoorden en naamwoorden*, *Voornaamwoorden* en *Zinnen*. Je stelt jezelf eerst de juiste vraag (is het mannelijk, begint het met een klinker, is het er meer dan één?), en kiest dan pas het antwoord.
 - **Ook *Bijzondere vormen* bij Werkwoordspelling** (*ruimt … op*, *de gebakken taart*) heeft nu *Kijk* en *Probeer*.

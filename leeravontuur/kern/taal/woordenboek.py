@@ -16,9 +16,11 @@ import json
 import random
 
 from ..getal import rang
+from ..kaart_les import met_les
 from ..kaartjes import PAD, TEKEN, Kaartjes
 from ..modellen import Ordenlijst, meerkeuze, orden_tekst
 from ..onderwerp import Vraag
+from . import zinnen_les as ZL
 
 LIJST = "taal/woordenschat/woordenboek.json"
 GEMAAKT = ("orden", "tussen")   # de soorten die niet uit een kaartje komen
@@ -75,6 +77,7 @@ TEKST = {
 }
 
 
+@met_les(**ZL.WOORDENBOEK, stappen=ZL.woordenboek, wat="woorden")
 class Woordenboek(Kaartjes):
     """Taal › Woordenschat › Alfabet en woordenboek. Het groepje voor herhaling: "wb/orden", "wb/tussen" of
     "wb/<id van een kaartje>"."""
@@ -240,6 +243,17 @@ class Woordenboek(Kaartjes):
 
     def k(self, v):
         return self.kaartje(v.data.get("id"))
+
+    def les_kaartje(self, v, p):
+        """Ordenen en tussen worden gemaakt: die vragen hebben geen kaartje."""
+        soort = v.data["soort"]
+        if soort not in GEMAAKT:
+            return super().les_kaartje(v, p)
+        ws = v.data["woorden"]
+        if soort == "orden":
+            return {"soort": soort, "juist": ws, "waarom": [waarom(a, b) for a, b in zip(ws, ws[1:])]}
+        i, doel = ws.index(v.data["doel"]), v.data["doel"]
+        return {"soort": soort, "woord": doel, "eerste": ws[i - 1], "gelijk": gedeeld(ws[i - 1], doel), "waarom": [waarom(ws[i - 1], doel)]}
 
 
 WOORDENBOEK = Woordenboek()

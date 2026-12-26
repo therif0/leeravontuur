@@ -25,10 +25,12 @@ import re
 from functools import lru_cache
 
 from .. import kaartjesmaker as KM
+from ..kaart_les import met_les
 from ..kaartjes import Kaartjes
 from ..modellen import Ordenlijst, meerkeuze, orden_tekst
 from ..onderwerp import Onderwerp, Vraag
 from ..werkwijze import hoofdletter
+from . import zinnen_les as ZL
 from . import zinnenmachine as M
 
 # ---- Soorten zinnen -------------------------------------------------------------------------------------------------
@@ -90,6 +92,7 @@ SJABLONEN_SZ = (
 )
 
 
+@met_les(**ZL.SOORTEN_ZINNEN, stappen=ZL.soorten_zinnen)
 class SoortenZinnen(Kaartjes):
     id = "taal.zinsontleding.soorten"
     naam = "Soorten zinnen"
@@ -240,6 +243,16 @@ class ZinBouwen(Onderwerp):
     omschrijving = "de zinsdelen in volgorde, de verplaatsproef"
     denkfouten = DENKFOUTEN_ZB
     DENKFOUT_TEKST = TEKST_ZB
+    les, steun, les_wat, les_met_regels = ZL.ZIN_BOUWEN["lessen"], ZL.ZIN_BOUWEN["steun"], "zinnen", True
+
+    def les_data(self, soort):
+        return None
+
+    def les_parameters(self, p, soort):
+        return {**p, "soorten": [soort]}
+
+    def les_regels(self, v, p):
+        return ZL.zin_bouwen(v, TEKEN)
 
     def soorten(self, p):
         return [(s, zb) for s in p["soorten"] for zb in (p["ordenen"] if s == "ordenen" else VERPLAATSEN)

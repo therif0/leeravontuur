@@ -50,8 +50,9 @@ dat in één keer voor alle kinderen (*Ouder/leraar › Kinderen › Voor een kl
 **Kan ik de voortgang op twee computers samen houden?** Nee, dat gaat niet vanzelf. Je kan de gegevensmap wel kopiëren naar een andere computer, als het
 programma gesloten is.
 
-**Ik ben het wachtwoord vergeten.** Start met `--wachtwoord-vergeten` en mail de vraagcode naar hallo@zevenmijl.be. Je krijgt een ontgrendelcode. De gegevens
-blijven bewaard.
+**Ik ben het wachtwoord vergeten.** Op Windows wis je het zelf: klik met de rechtermuisknop op Zevenmijl, kies *Als administrator uitvoeren* en dan *Wis het
+wachtwoord*. Op Linux start je met `--wachtwoord-vergeten` en mail je de vraagcode naar hallo@zevenmijl.be. De gegevens blijven bewaard. Zie
+[Problemen oplossen](handleiding/problemen-oplossen.md).
 
 **Ik denk dat het programma fout is.** Druk F12 nadat het antwoord nagekeken is en kies *Er klopt iets niet*. Je ziet dan hoe het programma rekent.
 
@@ -67,7 +68,7 @@ maak zelf af en toe een kopie van de gegevensmap.
 wissen. Een eigen computeraccount voor het kind is de beste bescherming.
 
 **Windows waarschuwt bij het starten.** Het programma is nog niet ondertekend, en dan toont Windows soms een blauwe melding. Download het alleen via
-Solve It Now, en twijfel je, start het dan niet en vraag het ons.
+zevenmijl.be, en twijfel je, start het dan niet en vraag het ons.
 
 ## De demo en de licentie
 **Wat is de demo?** Het hele programma, alles open, maar er wordt niets bewaard. Sluit je het, dan is alles weg. Start met `--demo`, of kies *Demo* als het

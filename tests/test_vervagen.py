@@ -99,7 +99,8 @@ class TestStap(unittest.TestCase):
 class TestLeerstof(unittest.TestCase):
     def test_wie_meedoet(self):
         """Elk onderwerp met lessen (Kijk en Probeer) vervaagt, met een geheugensteuntje voor elke soort vraag die het maakt."""
-        self.assertEqual(ALLE, [o for o in catalogus.ONDERWERPEN.values() if o.les])
+        self.assertEqual([o for o in ALLE if o.les], [o for o in catalogus.ONDERWERPEN.values() if o.les])
+        self.assertEqual([o.id for o in ALLE if not o.les], ["taal.lezen.ordenen"])     # geen regel met stappen: alleen het geheugensteuntje
         for o in ALLE:
             gemaakt = {o.les_soort(o.maak(j, rng=random.Random(i))) for j in LEERJAREN for i in range(150)}
             self.assertEqual(set(o.steun), gemaakt, o.id)

@@ -7,7 +7,8 @@ voor het vervagen bij de andere 11, voor *Speel* en voor *Speel* bij de andere 1
 - **Nu:** *Kijk* en *Probeer* zijn gebouwd voor alle 12 onderwerpen (1.35.0 en 1.50.0), 15 lessen met een tekening die beweegt
   en oplicht (1.51.0). Fase 2 en 3 (vervagen) draaien bij alle 12 onderwerpen (1.39.0 en 1.54.0): het testkind deed het heel goed met *Slim × en :*.
   Fase 4, *Speel*, bij *Slim × en : (splitsen)* (1.55.0) en bij de andere 11 (1.57.0). **Gestopt:** kijken wat het testkind ermee doet.
-- **Fase 5:** "actie" voor alle delen (25/12), na elkaar, zonder stop. 5a = 1.61.1. 5b = 1.62.0. 5c = 1.63.0 en 1.64.0. 5d = 1.65.0 (Spelling) 1.66.0 (Werkwoordspelling) en 1.68.0 (Frans en *Bijzondere vormen*). Nu 5e.
+- **Fase 5:** "actie" voor alle delen (25/12), na elkaar, zonder stop. 5a = 1.61.1. 5b = 1.62.0. 5c = 1.63.0 en 1.64.0. 5d = 1.65.0 (Spelling) 1.66.0 (Werkwoordspelling) en 1.68.0 (Frans en *Bijzondere vormen*). 5e = 1.69.0 (zinnen) en 1.70.0 (tekeningen). Dan 5f, en meteen daarna
+  een **opruimronde** vóór de uitgave (gevraagd door de ontwikkelaar op 25/12): dode en dubbele code, trage of dubbele tests, verouderde documenten.
 - **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les` (fase 1); `kern/tekeningen/`, `terminal/tekening.py`,
   `Onderwerp.les_tekening` (de tekeningen); `kern/vervagen.py`, `Onderwerp.steun` (fase 2);
   `tests/test_les.py`, `tests/test_tekeningen.py`, `tests/test_vervagen.py`.
@@ -243,6 +244,13 @@ vrij kleuren. Elke vraag van Spelling bewaart nu al welke regel ze oefent.
   dezelfde stappen nooit een ander antwoord hebben. Een nieuw kaartje heeft dus vanzelf zijn les.
 - *Een gesprekje* heeft geen regel: alleen een geheugensteuntje. *Zinnen bouwen* en *Korte teksten* komen bij vorm D (5e).
 - Op *Moeilijk* staan het geheugensteuntje en de meldingen in het Frans; `F4` toont het Nederlands. *Kijk* en *Probeer* leggen uit in het Nederlands.
+
+### 5e: eerste deel gebouwd (1.69.0), vorm D
+- `kern/taal/zinnen_les.py`: Zinsdelen, Soorten zinnen, Zin bouwen, Zinnen verbinden, Taaldossier, Woordsoorten, Woorden maken, Alfabet en woordenboek, en
+  Hoofdletters en leestekens. Frans *Zinnen bouwen* in `kern/frans/lessen.py`.
+- Eén zin wordt helemaal uitgewerkt, met hoogstens 4 stappen. Een zin met 2 persoonsvormen en een lange Franse zin passen niet: alleen een geheugensteuntje.
+- *Tekst ordenen en verbeteren* heeft geen regel met stappen: alleen een geheugensteuntje.
+- *Teksten lezen*, *Tekstsoorten* en Frans *Korte teksten* blijven zoals ze zijn: daar staat de tekst naast de vraag, en niet het blad.
 
 ### 5 vormen
 | Vorm | Onderwerpen | Hoe vervaagt ze? | Kijk en Probeer |

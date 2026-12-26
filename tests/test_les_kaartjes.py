@@ -1,4 +1,5 @@
-"""Kijk, Probeer en vervagen bij kaartjes met een regel: Frans en Bijzondere vormen (werk/leerstof.md, vorm B; kern/kaart_les.py)."""
+"""Kijk, Probeer en vervagen bij kaartjes: Frans, Bijzondere vormen, Woordenschat en Zinsontleding (werk/leerstof.md, vorm B en D;
+kern/kaart_les.py)."""
 
 import curses
 import itertools
@@ -24,7 +25,7 @@ from leeravontuur.terminal.scherm import TAAL
 from leeravontuur.terminal.schermen import les as schermles
 
 KAARTJES = [o for o in catalogus.ONDERWERPEN.values() if isinstance(o, Kaartjes) and o.les]
-ZONDER_LES = {"gesprek"}      # een gesprekje heeft geen regel: alleen een geheugensteuntje
+ZONDER_LES = {"gesprek", "lang"}      # een gesprekje heeft geen regel, een lange zin past niet: alleen een geheugensteuntje
 
 
 def alle_voorbeelden():
@@ -41,14 +42,16 @@ def alle_voorbeelden():
 
 class TestKern(unittest.TestCase):
     def test_wie_meedoet(self):
-        self.assertEqual({o.id for o in KAARTJES}, {"taal.werkwoordspelling.bijzonder", *(f"frans.{x}" for x in (
+        self.assertEqual({o.id for o in KAARTJES}, {
+            "taal.werkwoordspelling.bijzonder", "taal.zinsontleding.soorten", "taal.zinsontleding.verbinden", "taal.woordenschat.woorden_maken",
+            "taal.woordenschat.woordenboek", "frans.zinnen.bouwen", *(f"frans.{x}" for x in (
             "lidwoorden.lidwoord", "lidwoorden.deel", "lidwoorden.samen", "lidwoorden.bijvoeglijk", "lidwoorden.structuren", "lidwoorden.markeerders",
             "voornaamwoorden.onderwerp", "voornaamwoorden.beklemtoond", "voornaamwoorden.bezittelijk", "voornaamwoorden.aanwijzend",
             "voornaamwoorden.vragend", "voornaamwoorden.lijdend", "zinnen.ontkennen", "zinnen.vragen", "zinnen.antwoorden", "zinnen.verbinden"))})
 
     def test_elke_soort_heeft_een_les_en_een_geheugensteuntje(self):
         for o in KAARTJES:
-            soorten = {k["soort"] for k in o.alle()}
+            soorten = {s for jaar in LEERJAREN for s in o.parameters(o.jaar_voor(jaar))["soorten"]}
             self.assertEqual(set(o.steun), soorten, o.id)
             self.assertEqual({r for s in o.les for r in (s if isinstance(s, tuple) else (s,))}, soorten - ZONDER_LES, o.id)
 
@@ -64,7 +67,9 @@ class TestKern(unittest.TestCase):
                         self.assertIn(r.getal, r.keuzes)
                         self.assertEqual(len(set(r.keuzes)), len(r.keuzes))
                         self.assertLessEqual(len(r.keuzes), len(schermles.LETTERS))
-                if o.id != "frans.lidwoorden.markeerders":
+                if o.id == "frans.zinnen.bouwen":
+                    self.assertEqual(vb.regels[-1].tekst, " ".join(k["juist"]))
+                elif o.id != "frans.lidwoorden.markeerders":
                     self.assertEqual(vb.regels[-1].getal, vb.vraag.antwoord if vb.vraag.invoer == "meerkeuze" else juiste(k)[0])
 
     def test_elk_voorbeeld_past_op_het_kleinste_scherm(self):
@@ -110,8 +115,11 @@ class TestKern(unittest.TestCase):
             for k in o.alle():
                 v = o.vraag(k, random.Random(1))
                 ls = V.Leerstof(o, v, V.GATEN)
-                self.assertEqual(ls.blad(brief), list(o.blad_kort))
-                self.assertIsNotNone(licht.nummers(o, v, o.blad_kort, licht.ALTIJD)[0], (o.id, k["soort"]))
+                kort = ls.blad(brief)
+                if o.blad_kort:
+                    self.assertEqual(kort, list(o.blad_kort))
+                self.assertFalse([t for t, rol in kort if rol == "dim" or t.endswith(":") and not o.blad_kort and (t, "") not in brief])
+                self.assertIsNotNone(licht.nummers(o, v, kort, licht.ALTIJD)[0], (o.id, k["soort"]))
                 ls.spiek()
                 self.assertEqual(ls.blad(brief), brief)
 

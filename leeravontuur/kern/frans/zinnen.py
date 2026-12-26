@@ -81,6 +81,7 @@ class _Zinnen(FransKaartjes):
 
 
 # ---- Zin bouwen ------------------------------------------------------------------------------------------------------
+@met_les(**L.BOUWEN)
 class Bouwen(_Zinnen):
     id = "frans.zinnen.bouwen"
     naam = "Zinnen maken"

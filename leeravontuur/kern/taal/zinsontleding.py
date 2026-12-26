@@ -353,6 +353,8 @@ def nakijken_verdeling(zin, stukken):
 
 from ..onderwerp import Onderwerp, Vraag  # noqa: E402 (onderaan: de functies hierboven hebben dit niet nodig)
 from . import nagekeken as N  # noqa: E402
+from . import zinnen_bouwen as ZB  # noqa: E402
+from . import zinnen_les as ZL  # noqa: E402
 from . import zinnenmachine as M  # noqa: E402
 
 NAGEKEKEN, TWEE_LIJST = "nagekeken", "twee_lijst"  # zinsbouw van een zin uit de nagekeken lijst (inhoud/taal/zinnen.json)
@@ -457,6 +459,23 @@ class Zinsontleding(Onderwerp):
     naam = "Zinsdelen"
     omschrijving = "de pv, het onderwerp, het lijdend en meewerkend voorwerp aanduiden"
     denkfouten = DENKFOUTEN
+    les, steun, les_wat, les_met_regels = ZL.ZINSDELEN["lessen"], ZL.ZINSDELEN["steun"], "zinnen", True
+
+    def les_soorten(self, p):
+        return tuple(self.les)
+
+    def les_soort(self, v):
+        """Een zin met 2 persoonsvormen vervaagt apart; een voorbeeld heeft er altijd één."""
+        return "twee" if v.model.samengesteld else "zin"
+
+    def les_data(self, soort):
+        return None
+
+    def les_parameters(self, p, soort):
+        return {**p, "twee_op_tien": 0}
+
+    def les_regels(self, v, p):
+        return ZL.zinsdelen(v.model, stappen(v.model, p["delen"]), [t for _, t in ZB.stukken(v.model)], _tekst, uitleg)
     vast = ("zinsbouw",)
 
     def kies_onderwerp(self, gewichten, p, rng):

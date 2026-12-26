@@ -146,6 +146,10 @@ class Kaartjes(Onderwerp):
     def k(self, v):
         return self.kaartje(v.data["id"])
 
+    def les_kaartje(self, v, p):
+        """Het kaartje waar een les haar stappen uit haalt (kern/kaart_les.py)."""
+        return self.voor_niveau(self.k(v), p)
+
     def onderwerp_van_sleutel(self, sleutel):
         return self.groep_van_sleutel(sleutel, self.prefix)
 
