@@ -259,5 +259,6 @@ een blad dat je later nog nodig hebt dus als pdf.
 
 ## Licentie
 
-Het deel ouder/leraar heeft ook een keuze **Licentie** als het programma met licenties werkt. In deze versie staan de
-licenties uit: alles is open en de keuze staat er niet.
+Bij **Licentie** zie je voor wie de sleutel is, hoelang ze geldig is en voor hoeveel kinderen. Met `S` voer je een nieuwe sleutel in: plak ze in één keer.
+Vanaf 30 dagen voor het einde staat er een melding in het deel ouder/leraar. Loopt de licentie af, dan wordt er niets gewist: de rapporten blijven te bekijken.
+De licentie is voor thuis. Voor een school of een bedrijf: mail naar hallo@zevenmijl.be.

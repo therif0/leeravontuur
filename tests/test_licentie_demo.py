@@ -36,7 +36,7 @@ def sleutel(van="2026-01-01", tot="2099-12-31", kinderen=0):
 class DemoBasis(OuderBasis):
     def setUp(self):
         super().setUp()
-        for patch in (mock.patch.dict(os.environ, {"LEERAVONTUUR_LICENTIE": "1"}),
+        for patch in (mock.patch.object(licentie, "ACTIEF", True),
                       mock.patch.object(licentie, "PUBLIEKE_SLEUTEL", PUBLIEK)):
             patch.start()
             self.addCleanup(patch.stop)
@@ -109,7 +109,7 @@ class TestZonderLicentie(DemoBasis):
 
 class TestUitgeschakeld(OuderBasis):
     def test_geen_licentie_in_het_ouderdeel_en_alles_open(self):
-        with mock.patch.dict(os.environ, {"LEERAVONTUUR_LICENTIE": ""}):
+        with mock.patch.object(licentie, "ACTIEF", False):
             o = self.met_wachtwoord(("Test", "5"))
             scherm, app = self.speel([OK, "3", *WW, OK, ESC, ESC], opslag=o)
             self.assertFalse(app.demo)

@@ -36,7 +36,7 @@ def main(python):
     term = subprocess.Popen(
         ["xterm", "-maximized", "-bg", "#1e1e1e", "-fg", "#d4d4d4", "-fa", "DejaVu Sans Mono", "-fs", "11",
          "-title", "terminal", "-e",
-         f"cd {WORTEL} && {python} leeravontuur.py"],
+         f"cd {WORTEL} && {python} docs/tools/start_zonder_licentie.py"],
         env=dict(env, LEERAVONTUUR_DATA=str(data), LEERAVONTUUR_ZAAD="klokvenster-3"))  # een vraag met een wijzerklok
     try:
         time.sleep(3)

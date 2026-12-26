@@ -30,6 +30,11 @@ from leeravontuur.terminal.scherm import ESC, HULP, NIET_GELEERD, TAB
 from leeravontuur.terminal.toetsoefenaar import ToetsOefenaar
 from leeravontuur.terminal.toezicht import Toezicht
 
+try:
+    from . import hulp  # noqa: F401 (zet de licenties uit)
+except ImportError:
+    import hulp  # noqa: F401
+
 KEER = int(os.environ.get("LEERAVONTUUR_AAP_RONDES", "1"))
 VORIGE, VOLGENDE = curses.KEY_PPAGE, curses.KEY_NPAGE
 VERKLAPT = ("✔", "✘", "Tip", "[F1]", "Leerstof", "in de pot", "Maatje", "[F5]", "[F3]", "F3 ", "nakijken")

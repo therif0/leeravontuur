@@ -3,7 +3,15 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.67.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.72.0.
+
+## 0ah. Nieuw in 1.72.0: de licentie (± 10 minuten)
+**Doe dit vóór je deze versie op een computer zet waar een kind op oefent.** Zonder sleutel start daar alleen de demo; het bewaarde werk blijft wel staan.
+- [ ] Maak op je eigen computer een sleutel voor altijd: `python3 tools/licentie_maken.py --klant "Eigen gezin" --kinderen 3 --altijd`.
+- [ ] Maak er een van 10 maanden: `python3 tools/licentie_maken.py --klant "Tester 1" --kinderen 2 --maanden 10`. Staan ze allebei in `licenties.csv`, naast
+  de geheime sleutel?
+- [ ] Voer op een kopie van de gegevens een sleutel in. Start opnieuw: komt het gewone titelscherm, en is al het werk er nog?
+- [ ] Lees `LICENSE`: klopt de tekst voor de eerste gebruikers?
 
 ## 0ag. Nieuw in 1.67.0: het startvenster (± 10 minuten, op een echte Windows-computer)
 - [ ] Pak de zip uit en dubbelklik op `Zevenmijl.exe`. Waarschuwt Windows? Noteer wat er staat.
@@ -506,11 +514,10 @@ Op een kopie van je gegevens, of op een computer zonder Zevenmijl.
   --ontgrendel HV-…` geeft de ontgrendelcode; plakken: "✔ Het wachtwoord is gewist". Dezelfde code een tweede keer
   (na een nieuw wachtwoord) werkt niet meer.
 
-## 6b. Licenties (pas als de ontwikkelaar ze aanzet; nu uitgeschakeld)
-- [ ] Zonder licentie: "Demo" op het titelscherm; alleen de demo-domeinen zijn open, de rest staat grijs met "in de
-  volledige versie". Eén kind kan oefenen.
-- [ ] Ouder/leraar: alleen **Licentie**. Een sleutel plakken (`tools/licentie_maken.py`): "✔ Geldige licentie …", daarna is
-  alles open. Een verlopen of valse sleutel: "✘ …", de demo blijft.
+## 6b. Licenties (sinds 1.72.0 staan ze aan)
+- [ ] Zonder licentie: vóór het titelscherm de keuze *Demo*, *Licentie* en (met bewaarde kinderen) *Ouder/leraar*. In de demo is alles open en wordt niets
+  bewaard.
+- [ ] *Licentie* › `S` en een sleutel plakken: "✔ Geldige licentie …". Een verlopen of valse sleutel: "✘ …", en de keuze blijft staan.
 
 ## 7. Speciale standen
 - [ ] `python3 leeravontuur.py --kleurenblind`: juist en fout zijn nog altijd duidelijk (✔ ✘ en andere kleuren).

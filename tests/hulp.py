@@ -1,6 +1,11 @@
 """Hulpjes voor de schermtests, op één plaats (E3, 0.43.3): een tekst zoeken in een beeld zoals je hem leest, de plek
 van een tekst, het beeld van een vraag. Geen tests: unittest neemt dit bestand niet mee (het begint niet met test_)."""
 
+from leeravontuur.kern import licentie
+
+# de tests oefenen zonder sleutel: niemand kan er hier een maken met de echte geheime sleutel. test_licentie*.py zetten de licenties weer aan
+licentie.ACTIEF = False
+
 RAND = "│╭╮╰╯"
 
 

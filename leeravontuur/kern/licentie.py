@@ -5,23 +5,23 @@ handtekening van 64 bytes). Alleen Solve It Now kan sleutels maken (met de gehei
 van de ontwikkelaar staat: tools/licentie_maken.py); het programma kent alleen de publieke sleutel en kan dus alleen
 controleren.
 
-De schakelaar: zolang ACTIEF uit staat (en LEERAVONTUUR_LICENTIE niet "1" is), is alles open zoals vroeger. Staat hij
-aan en is er geen geldige licentie, dan draait het programma als demo (kern zegt alleen *of*; wat de demo toelaat,
-beslissen het leerplan en de schermen). Een licentie nakijken geeft nooit een fout: alles wat niet klopt, is
+De licenties staan aan (ACTIEF). Is er geen geldige licentie, dan kiest de gebruiker de demo of voert hij een sleutel in
+(schermen/demo.py); wat al bewaard was, blijft te bekijken. Een licentie nakijken geeft nooit een fout: alles wat niet klopt, is
 "geen licentie".
 """
 
 import base64
 import json
-import os
 from dataclasses import dataclass
 from datetime import date, timedelta
 
-from . import ed25519, klok
+from . import ed25519, herstel, klok
 from .getal import met_eenheid
 
-ACTIEF = False  # de ontwikkelaar zet dit aan als de licenties gebruikt worden
-PUBLIEKE_SLEUTEL = None  # de ontwikkelaar zet hier zijn publieke sleutel (hex), gemaakt met tools/licentie_maken.py --nieuw
+ACTIEF = True   # "actie" van de ontwikkelaar, 25/12/2026
+# geen omgevingsvariabele kan de publieke sleutel vervangen: wie dat kon, maakte zijn eigen licenties
+PUBLIEKE_SLEUTEL = herstel.PUBLIEKE_SLEUTEL
+INGETROKKEN = frozenset()   # de nummers (id) van sleutels die niet meer mogen werken, bv. omdat er een uitlekte
 VOORVOEGSEL = "LA1"
 WAARSCHUW_DAGEN = 30  # zoveel dagen voor het einde krijgt de ouder een melding
 SLEUTEL_OPSLAG = "licentie"
@@ -32,21 +32,26 @@ SPRONG = 7   # dagen
 @dataclass(frozen=True)
 class Licentie:
     geldig: bool
-    reden: str  # "uitgeschakeld", "geldig", "geen", "onleesbaar", "vervalst", "verlopen", "nog niet geldig", "geen publieke sleutel"
+    reden: str  # "uitgeschakeld", "geldig", "geen", "onleesbaar", "vervalst", "ingetrokken", "verlopen", "nog niet geldig", "geen publieke sleutel"
     klant: str = ""
     editie: str = ""
-    tot: str = ""
+    tot: str = ""  # leeg bij een geldige licentie = voor altijd
     kinderen: int = 0  # 0 = geen grens
     dagen_over: int = 0
+    nummer: str = ""
+
+    @property
+    def altijd(self):
+        return self.reden == "geldig" and not self.tot
 
     @property
     def bijna_op(self):
-        return self.reden == "geldig" and self.dagen_over <= WAARSCHUW_DAGEN
+        return self.reden == "geldig" and not self.altijd and self.dagen_over <= WAARSCHUW_DAGEN
 
 
 def actief():
-    """Staan de licenties aan? (ACTIEF in de code, of LEERAVONTUUR_LICENTIE=1 om te testen.)"""
-    return ACTIEF or os.environ.get("LEERAVONTUUR_LICENTIE") == "1"
+    """Staan de licenties aan? Alleen de code beslist: geen omgevingsvariabele zet ze uit."""
+    return ACTIEF
 
 
 def _publiek(publiek):
@@ -101,17 +106,19 @@ def controleer(tekst, vandaag=None, publiek=None):
         return Licentie(False, "vervalst")
     try:
         g = json.loads(bericht.decode("utf-8"))
-        van, tot = date.fromisoformat(g.get("van", "2000-01-01")), date.fromisoformat(g["tot"])
+        van, tot = date.fromisoformat(g.get("van", "2000-01-01")), g["tot"] and date.fromisoformat(g["tot"])   # tot = "": voor altijd
         klant, editie, kinderen = str(g.get("klant", "")), str(g.get("editie", "volledig")), int(g.get("kinderen", 0))
     except (ValueError, KeyError, TypeError, AttributeError):
         return Licentie(False, "onleesbaar")
     dag = vandaag or klok.nu().date()
-    gegevens = dict(klant=klant, editie=editie, tot=tot.isoformat(), kinderen=kinderen)
+    gegevens = dict(klant=klant, editie=editie, tot=tot.isoformat() if tot else "", kinderen=kinderen, nummer=str(g.get("id", "")))
+    if gegevens["nummer"] in INGETROKKEN:
+        return Licentie(False, "ingetrokken", **gegevens)
     if dag < van:
         return Licentie(False, "nog niet geldig", **gegevens)
-    if dag > tot:
+    if tot and dag > tot:
         return Licentie(False, "verlopen", **gegevens)
-    return Licentie(True, "geldig", dagen_over=(tot - dag).days, **gegevens)
+    return Licentie(True, "geldig", dagen_over=(tot - dag).days if tot else 0, **gegevens)
 
 
 # ---- voor het programma (met de opslag) --------------------------------------------------------------------------
@@ -153,13 +160,21 @@ def uitleg(lic):
         return "Licenties staan uit: alles is open."
     if lic.reden == "geldig":
         wie = f" voor {lic.klant}" if lic.klant else ""
+        if lic.altijd:
+            return f"Geldige licentie{wie}, voor altijd."
         return f"Geldige licentie{wie}, tot {_datum(lic.tot)} (nog {met_eenheid(lic.dagen_over, 'dagen')})."
     return {"geen": "Er is nog geen licentie: dit is de demo.",
             "onleesbaar": "Dat is geen licentiesleutel. Kijk of je ze helemaal gekopieerd hebt.",
             "vervalst": "Deze licentiesleutel klopt niet.",
+            "ingetrokken": "Deze licentiesleutel werkt niet meer. Vraag een nieuwe aan Solve It Now.",
             "verlopen": f"Deze licentie liep af op {_datum(lic.tot)}: dit is de demo.",
             "nog niet geldig": "Deze licentie is nog niet geldig.",
             "geen publieke sleutel": "In dit programma is nog geen licentie mogelijk."}.get(lic.reden, lic.reden)
+
+
+def looptijd(lic):
+    """Tot wanneer een geldige licentie loopt."""
+    return "voor altijd" if lic.altijd else f"tot en met {_datum(lic.tot)}"
 
 
 def _datum(iso):

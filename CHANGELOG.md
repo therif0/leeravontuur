@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.72.0 — Een licentiesleutel
+- **Zevenmijl werkt voortaan met een licentiesleutel.** Je krijgt ze van Solve It Now en plakt ze één keer, bij het starten. Internet is er niet voor nodig.
+- **Geen sleutel?** Kies dan *Demo*: alles is open, maar er wordt niets bewaard.
+- **Loopt een licentie af?** Je krijgt 30 dagen vooraf een melding. Er wordt niets gewist, en de rapporten blijven te bekijken. Met een nieuwe sleutel gaat je kind verder waar het stopte.
+- Een sleutel kan ook voor altijd gelden.
+- De licentie is voor thuis, in het gezin. Voor een school, een praktijk of een bedrijf: mail naar hallo@zevenmijl.be.
+- De volledige licentietekst staat in `LICENSE`.
+
 ## 1.71.0 — Onthouden wat geen regel heeft
 - **Nieuw in Leerstof, met *Kijk* en *Probeer*:** *ei/ij, au/ou*, *Sterke werkwoorden*, *Synoniemen en tegenstellingen* en *Uitdrukkingen en spreekwoorden*. Hier is geen regel: je onthoudt het. Je kijkt naar 4 dingen, zegt ze hardop, bedekt ze, en vult ze dan zelf in.
 - Sterke werkwoorden met dezelfde klank komen samen: *blijven – bleef*, *schrijven – schreef*.

@@ -11,6 +11,7 @@ from leeravontuur.kern import catalogus as C
 from leeravontuur.kern import werkwijze as W
 from leeravontuur.kern.rapporten import seconden
 from leeravontuur.terminal.app import klein
+import hulp  # noqa: F401 (zet de licenties uit)
 import test_menu_architecture as TM
 
 KERN = Path(__file__).resolve().parents[1] / "leeravontuur" / "kern"

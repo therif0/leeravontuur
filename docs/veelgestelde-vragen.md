@@ -79,6 +79,11 @@ programma om een licentie vraagt.
 **Wat als mijn licentie afloopt?** Je krijgt 30 dagen vooraf een melding. Daarna kan het kind niet verder oefenen met zijn eigen account, maar er wordt
 niets gewist: de rapporten blijven te bekijken en te exporteren. Met een nieuwe sleutel gaat het verder waar het stopte.
 
+**Mag ik Zevenmijl in mijn klas of praktijk gebruiken?** Niet met een gewone licentie: die is voor thuis. Wil je het op school, in een praktijk of in een bedrijf
+gebruiken, mail dan naar hallo@zevenmijl.be. Dan bekijken we samen wat je nodig hebt.
+
+**Hoelang geldt mijn sleutel?** Dat zie je bij *Ouder/leraar › Licentie*. De maanden tellen vanaf de dag dat we de sleutel voor je maken.
+
 **Heeft het programma internet nodig om de licentie na te kijken?** Nee. De sleutel wordt op de computer zelf nagekeken.
 
-*(De licenties staan nu nog uit: het programma is helemaal open.)*
+**Hoe voer ik mijn sleutel in?** Kies bij het starten *Licentie*, druk op `S` en plak de sleutel. Dat moet maar één keer. Later vind je ze bij *Ouder/leraar › Licentie*.

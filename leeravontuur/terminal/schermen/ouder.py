@@ -264,7 +264,7 @@ class Ouderdeel:
                  "wat je kind zelf schreef (Taal › Begrijpend lezen › Zelf schrijven)", self.teksten),
                 ("Afdrukken", "een reeks of een gemengde reeks op papier, met antwoordblad", Afdrukken(self, KR).open)]
             if licentie.actief() and not self.app.demo:  # de licenties staan aan (kern/licentie.py)
-                keuzes.append(("Licentie", f"tot {licentie._datum(lic.tot)}", self.licentie))
+                keuzes.append(("Licentie", licentie.looptijd(lic), self.licentie))
             if len(keuzes) < curriculum.MAX_PER_MENU:    # is het menu vol, dan sluit Esc
                 keuzes.append(("Sluiten", "", None))
             info = ["Het deel ouder/leraar sluit vanzelf na 10 minuten zonder toets."] + self.fouten_info()
@@ -287,9 +287,10 @@ class Ouderdeel:
             lic = self.app.lic
             regels = [(licentie.uitleg(lic), "goed" if lic.geldig else "accent"), ("", "")]
             if lic.geldig and lic.reden == "geldig":
-                regels += [(f"Voor:       {lic.klant or '-'}", ""), (f"Tot en met: {licentie._datum(lic.tot)}", ""),
-                           (f"Kinderen:   {lic.kinderen or 'geen grens'}", "")]
-            regels += [("", ""), ("Een licentiesleutel krijg je van Solve It Now. Ze begint met LA1-.", "dim")]
+                regels += [(f"Voor:       {lic.klant or '-'}", ""), (f"Looptijd:   {licentie.looptijd(lic)}", ""),
+                           (f"Kinderen:   {lic.kinderen or 'geen grens'}", ""), (f"Nummer:     {lic.nummer or '-'}", "dim")]
+            regels += [("", ""), ("Een licentiesleutel krijg je van Solve It Now. Ze begint met LA1-.", "dim"),
+                       (f"De licentie is voor thuis. Voor een school of een bedrijf: mail naar {MAILADRES}.", "dim")]
             if melding:
                 regels += [("", ""), (melding, "goed" if melding.startswith("✔") else "fout")]
             keuze = self.s.lijst_lezer(kr, regels, [("S", "sleutel invoeren", ("sleutel",)), ("Esc", "terug", ("terug",))],

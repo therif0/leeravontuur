@@ -299,7 +299,8 @@ verhouding (`Tabel`, `Drie`) en elk item in `werelden.json` hebben een verplicht
 - `kern/licentie.py`: een tijdslicentie per klant (`LA1-…`, JSON + Ed25519-handtekening, `kern/ed25519.py` in zuiver
   Python). `controleer` geeft altijd een `Licentie` (geldig, reden …), nooit een fout. `status(opslag)` gebruikt de
   bewaarde sleutel (`opslag.algemeen("licentie")`) en de laatst geziene datum (de klok terugzetten helpt niet).
-- De schakelaar `licentie.ACTIEF` staat uit (alles open); `LEERAVONTUUR_LICENTIE=1` zet hem aan om te testen. Aan en geen geldige licentie:
+- De licenties staan aan (`licentie.ACTIEF`, 1.72.0). Geen omgevingsvariabele zet ze uit; de tests doen dat in `tests/hulp.py`, de afbeeldingen van de handleiding
+  in `docs/tools/start_zonder_licentie.py`. Een lege `tot` = voor altijd. `INGETROKKEN` bevat de nummers van sleutels die niet meer werken. Geen geldige licentie:
   `schermen/demo.zonder_licentie` vraagt vóór het titelscherm *Demo*, *Licentie* of (met bewaarde kinderen) *Ouder/leraar*.
 - Sleutels maken: `tools/licentie_maken.py`, alleen bij Solve It Now. De geheime sleutel staat buiten de repo
   (`*.key` in `.gitignore`, het script weigert een pad in de repo); het programma kent alleen `PUBLIEKE_SLEUTEL`.
